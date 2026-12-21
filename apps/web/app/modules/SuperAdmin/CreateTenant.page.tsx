@@ -45,6 +45,7 @@ export default function CreateTenantPage() {
       maxUsersOverflowPercentage: "",
       adminFirstName: "",
       adminLastName: "",
+      adminNationalId: "",
       adminEmail: "",
     },
   });
@@ -135,6 +136,25 @@ export default function CreateTenantPage() {
                     <Input
                       data-testid={TENANT_FORM_HANDLES.ADMIN_LAST_NAME_INPUT}
                       id="adminLastName"
+                      {...field}
+                    />
+                  )}
+                />
+                <TenantFormField
+                  control={form.control}
+                  name="adminNationalId"
+                  label={t("identity.label")}
+                  className="md:col-span-2"
+                  renderControl={(field) => (
+                    <Input
+                      id="adminNationalId"
+                      type="text"
+                      inputMode="numeric"
+                      dir="ltr"
+                      autoComplete="off"
+                      maxLength={10}
+                      required
+                      className="text-left"
                       {...field}
                     />
                   )}

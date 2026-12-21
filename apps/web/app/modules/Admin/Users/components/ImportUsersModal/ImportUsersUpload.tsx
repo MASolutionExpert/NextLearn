@@ -55,7 +55,7 @@ export const ImportUsersUpload = ({
       <DialogHeader className="border-b border-neutral-200 bg-primary-50/50 px-6 py-5 pr-12">
         <DialogTitle>{t("adminUsersView.modal.title.import")}</DialogTitle>
         <DialogDescription className="body-sm pt-1 leading-6 text-muted-foreground">
-          {t("adminUsersView.modal.description.import")}
+          {t("adminUsersView.modal.description.import")} {t("identity.file")}
         </DialogDescription>
       </DialogHeader>
 

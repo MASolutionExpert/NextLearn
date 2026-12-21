@@ -1,17 +1,8 @@
+import { matchesUser } from "src/common/helpers/matchesUser";
+import { userNationalIds } from "src/storage/schema";
 import { Inject, Injectable } from "@nestjs/common";
 import { PERMISSIONS, type SupportedLanguages } from "@repo/shared";
-import {
-  and,
-  count,
-  eq,
-  getTableColumns,
-  ilike,
-  inArray,
-  isNull,
-  or,
-  sql,
-  type SQL,
-} from "drizzle-orm";
+import { and, count, eq, getTableColumns, inArray, isNull, sql, type SQL } from "drizzle-orm";
 import { alias, type AnyPgColumn } from "drizzle-orm/pg-core";
 
 import { DatabasePg, type UUIDType } from "src/common";
@@ -59,7 +50,7 @@ export class UserRepository {
     private readonly localizationService: LocalizationService,
   ) {}
 
-  async directory(tenantId: UUIDType, page: number, roles: string[]) {
+  async directory(tenantId: UUIDType, page: number, roles: string[], keyword?: string) {
     // Restrict before pagination. A privileged secondary role always excludes the account.
     const assignments = this.db
       .select({
@@ -95,6 +86,7 @@ export class UserRepository {
           eq(users.archived, false),
           isNull(users.deletedAt),
           inArray(assignments.role, roles),
+          keyword?.trim() ? matchesUser(keyword) : undefined,
         ),
       )
       .orderBy(users.firstName, users.lastName, users.id)
@@ -198,6 +190,7 @@ export class UserRepository {
     const [user] = await dbInstance
       .select({
         ...getTableColumns(users),
+        hasNationalId: sql<boolean>`exists(select 1 from ${userNationalIds} where ${userNationalIds.userId}=${users.id} and ${userNationalIds.nationalId} is not null)`,
         groups: sql<LocalizedGroup[]>`COALESCE(json_agg(DISTINCT jsonb_build_object('id', ${
           groups.id
         }, 'name', ${this.localizationService.getLocalizedSqlField(
@@ -398,14 +391,7 @@ export class UserRepository {
     const conditions: (SQL | undefined)[] = [isNull(users.deletedAt)];
 
     if (filters.keyword) {
-      const keywordPattern = `%${filters.keyword.toLowerCase()}%`;
-      conditions.push(
-        or(
-          ilike(users.firstName, keywordPattern),
-          ilike(users.lastName, keywordPattern),
-          ilike(users.email, keywordPattern),
-        ),
-      );
+      conditions.push(matchesUser(filters.keyword));
     }
 
     if (filters.archived !== undefined) {

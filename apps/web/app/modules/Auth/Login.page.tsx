@@ -1,3 +1,4 @@
+import { nationalIdOf } from "@repo/shared";
 import { SUPPORTED_LANGUAGES, isSupportedLanguage } from "@repo/shared";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,7 +42,13 @@ const CHANGELOG_URL = "https://github.com/Selleo/mentingo/blob/main/CHANGELOG.md
 
 const loginSchema = (t: (key: string) => string) =>
   z.object({
-    email: z.string().email({ message: t("loginView.validation.email") }),
+    email: z
+      .string()
+      .trim()
+      .refine(
+        (v) => !!nationalIdOf(v) || z.string().email().safeParse(v).success,
+        t("identity.loginInvalid"),
+      ),
     password: z.string().min(1, { message: t("loginView.validation.password") }),
     rememberMe: z.boolean().optional(),
   });
@@ -175,13 +182,15 @@ export default function LoginPage() {
               data-testid={LOGIN_PAGE_HANDLES.PASSWORD_LOGIN_FORM}
             >
               <div className="grid gap-2">
-                <Label htmlFor="email">{t("loginView.field.email")}</Label>
+                <Label htmlFor="email">{t("identity.login")}</Label>
                 <Input
                   id="email"
                   data-testid={LOGIN_PAGE_HANDLES.EMAIL}
-                  type="email"
-                  placeholder="user@example.com"
-                  className={cn({ "border-red-500": errors.email })}
+                  type="text"
+                  dir="ltr"
+                  autoComplete="username"
+                  placeholder={t("identity.login")}
+                  className={cn("text-left", { "border-red-500": errors.email })}
                   {...register("email")}
                 />
                 {errors.email && <div className="text-sm text-red-500">{errors.email.message}</div>}

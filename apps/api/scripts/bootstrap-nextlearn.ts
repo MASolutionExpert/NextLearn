@@ -16,6 +16,7 @@ import {
   settings,
   tenants,
   userDetails,
+  userNationalIds,
   userOnboarding,
   users,
 } from "../src/storage/schema";
@@ -64,6 +65,7 @@ async function bootstrap() {
         createdAt: now,
         updatedAt: now,
       });
+      await db.insert(userNationalIds).values({ userId, tenantId, bootstrap: true });
       await db.insert(credentials).values({
         id: randomUUID(),
         userId,

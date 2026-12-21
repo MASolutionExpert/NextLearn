@@ -19,7 +19,7 @@ vi.mock("~/utils/downloadFile", () => ({
   triggerBrowserDownload: vi.fn(),
 }));
 
-const importFile = new File(["firstName,lastName,email"], "users.csv", {
+const importFile = new File(["nationalId,firstName,lastName,email"], "users.csv", {
   type: "text/csv",
 });
 
@@ -101,8 +101,8 @@ describe("ImportUsersUpload", () => {
 
     await expect(readBlobText(blob)).resolves.toBe(
       [
-        "firstName,lastName,email,role,groups,language",
-        'Sample,Student,sample.student@example.com,student,"group1,group2",en',
+        "nationalId,firstName,lastName,email,role,groups,language",
+        'XXXXXXXXXX,Sample,Student,sample.student@example.com,student,"group1,group2",en',
       ].join("\n"),
     );
     expect(filename).toBe("users-import-sample.csv");
@@ -119,8 +119,8 @@ describe("ImportUsersUpload", () => {
 
     await expect(readBlobText(blob)).resolves.toBe(
       [
-        "firstName,lastName,email,role,groups,language",
-        'Jan,Kowalski,jan.kowalski@example.com,student,"grupa1,grupa2",pl',
+        "nationalId,firstName,lastName,email,role,groups,language",
+        'XXXXXXXXXX,Jan,Kowalski,jan.kowalski@example.com,student,"grupa1,grupa2",pl',
       ].join("\n"),
     );
     expect(filename).toBe("przyklad-importu-uzytkownikow.csv");

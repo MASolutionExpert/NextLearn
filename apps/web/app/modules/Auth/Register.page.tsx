@@ -75,6 +75,7 @@ export default function RegisterPage() {
     defaultValues: {
       firstName: "",
       lastName: "",
+      nationalId: "",
       email: "",
       password: "",
       language: selectedLanguage,
@@ -277,6 +278,23 @@ export default function RegisterPage() {
                     </div>
                   )}
 
+                  <div className="grid gap-2">
+                    <Label htmlFor="nationalId">{t("identity.label")}</Label>
+                    <Input
+                      id="nationalId"
+                      type="text"
+                      inputMode="numeric"
+                      dir="ltr"
+                      autoComplete="off"
+                      maxLength={10}
+                      required
+                      className="text-left"
+                      {...register("nationalId")}
+                    />
+                    {errors.nationalId?.message && (
+                      <FormValidationError message={errors.nationalId.message} />
+                    )}
+                  </div>
                   <div className="grid gap-2">
                     <Label htmlFor="email">{t("registerView.field.email")}</Label>
                     <Input

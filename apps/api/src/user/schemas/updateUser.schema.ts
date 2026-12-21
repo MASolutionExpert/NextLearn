@@ -4,6 +4,7 @@ import { type Static, Type } from "@sinclair/typebox";
 import { UUIDSchema } from "src/common";
 
 export const updateUserSchema = Type.Object({
+  nationalId: Type.Optional(Type.String({ minLength: 10, maxLength: 10 })),
   firstName: Type.Optional(Type.String({ maxLength: MAX_USER_NAME_LENGTH })),
   lastName: Type.Optional(Type.String({ maxLength: MAX_USER_NAME_LENGTH })),
   groups: Type.Optional(Type.Union([Type.Array(Type.String()), Type.Null()])),

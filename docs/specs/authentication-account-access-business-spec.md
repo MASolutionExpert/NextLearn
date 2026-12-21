@@ -18,7 +18,8 @@ The main workflow begins on the auth pages. A visitor signs in, registers, follo
 
 ## Feature Functions
 
-- Let users sign in with email and password when password login is allowed.
+- Let users enter an email or national ID with their password when password login is enabled. The organization is selected by the site address.
+- Require an administrator to complete legacy accounts before the next sign-in. Only the first installation administrator may sign in before adding a national ID.
 - Let visitors register new accounts when password login is enabled and invite-only registration does not block self-registration.
 - Let invited users create a password from an email link.
 - Let users request password recovery emails and set a new password from a reset link.

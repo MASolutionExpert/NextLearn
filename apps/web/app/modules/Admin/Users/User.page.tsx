@@ -1,3 +1,6 @@
+import { nationalIdOf } from "@repo/shared";
+import { Input } from "~/components/ui/input";
+import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
 import { useParams } from "@remix-run/react";
 import { useMatrix } from "./components/RoleEditor";
 import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
@@ -46,6 +49,7 @@ const displayedFields: Array<keyof UpdateUserBody> = [
 const User = () => {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
+  const { data: actor } = useCurrentUserSessionSuspense();
   const language = useLanguageStore((state) => state.language);
 
   if (!id) throw new Error(t("adminUserView.error.userNotFound"));
@@ -58,7 +62,9 @@ const User = () => {
   const {
     control,
     handleSubmit,
-    formState: { isDirty },
+    register,
+    resetField,
+    formState: { isDirty, errors },
   } = useForm<UpdateUserBody>();
 
   const permissionsOrder = useMemo(() => Object.values(PERMISSIONS) as PermissionKey[], []);
@@ -118,7 +124,9 @@ const User = () => {
   if (!user) throw new Error(t("adminUserView.error.userNotFound"));
 
   const onSubmit = (data: UpdateUserBody) => {
+    if (!data.nationalId) delete data.nationalId;
     updateUser({ data, userId: id }).then(() => {
+      resetField("nationalId", { defaultValue: "" });
       queryClient.invalidateQueries(userQueryOptions(id, language));
       queryClient.invalidateQueries({ queryKey: [ENROLLED_USERS_QUERY_KEY], exact: false });
     });
@@ -201,6 +209,36 @@ const User = () => {
                 </Button>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
+                {actor?.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN) && (
+                  <div className="md:col-span-2">
+                    <Label
+                      htmlFor="nationalId"
+                      className="mb-2 inline-block text-xs font-semibold uppercase tracking-wide text-neutral-500"
+                    >
+                      {t("identity.label")}
+                    </Label>
+                    <Input
+                      id="nationalId"
+                      dir="ltr"
+                      type="text"
+                      className="text-left"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      maxLength={10}
+                      {...register("nationalId", {
+                        validate: (v) => !v || !!nationalIdOf(v) || t("identity.invalid"),
+                      })}
+                    />
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {t(user.hasNationalId ? "identity.keep" : "identity.missing")}
+                    </p>
+                    {errors.nationalId && (
+                      <p role="alert" className="text-sm text-red-500">
+                        {errors.nationalId.message}
+                      </p>
+                    )}
+                  </div>
+                )}
                 {displayedFields.map((field) => (
                   <div key={field} className={field === "email" ? "md:col-span-2" : ""}>
                     <Label className="mb-2 inline-block text-xs font-semibold uppercase tracking-wide text-neutral-500">

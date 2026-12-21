@@ -1,3 +1,4 @@
+import { matchesUser } from "src/common/helpers/matchesUser";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   PERMISSIONS,
@@ -9,7 +10,6 @@ import {
   countDistinct,
   eq,
   exists,
-  ilike,
   inArray,
   isNull,
   not,
@@ -144,11 +144,7 @@ export class LearningPathEnrollmentRepository {
 
     if (keyword) {
       const searchKeyword = keyword.toLowerCase();
-      const keywordCondition = or(
-        ilike(users.firstName, `%${searchKeyword}%`),
-        ilike(users.lastName, `%${searchKeyword}%`),
-        ilike(users.email, `%${searchKeyword}%`),
-      );
+      const keywordCondition = matchesUser(searchKeyword);
 
       if (keywordCondition) conditions.push(keywordCondition);
     }

@@ -20,6 +20,7 @@ const actor = (role: SystemRoleSlug) =>
 const admin = actor(R.ADMIN);
 const operator = actor(R.CONTENT_CREATOR);
 const student = {
+  nationalId: "0499370899",
   firstName: "Test",
   lastName: "User",
   email: "test@example.invalid",

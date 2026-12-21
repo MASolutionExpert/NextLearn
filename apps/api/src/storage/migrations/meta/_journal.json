@@ -1996,6 +1996,34 @@
       "when": 1797594392501,
       "tag": "0284_protect_installation_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 285,
+      "version": "7",
+      "when": 1797884355859,
+      "tag": "0285_national_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 286,
+      "version": "7",
+      "when": 1797884364109,
+      "tag": "0286_protect_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 287,
+      "version": "7",
+      "when": 1797884769574,
+      "tag": "0287_global_person_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 288,
+      "version": "7",
+      "when": 1797884778105,
+      "tag": "0288_maintain_person_keys",
+      "breakpoints": true
     }
   ]
 }

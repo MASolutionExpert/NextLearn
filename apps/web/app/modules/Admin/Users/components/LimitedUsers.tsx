@@ -30,11 +30,14 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
     email: string;
   } | null>(null);
   const [page, setPage] = useState(1);
+  const [keyword, setKeyword] = useState("");
   const directory = useQuery({
-    queryKey: ["users", "directory", page],
+    queryKey: ["users", "directory", page, keyword],
     enabled: read,
     gcTime: 0,
-    queryFn: async () => (await ApiClient.api.userControllerGetUserDirectory({ page })).data.data,
+    queryFn: async () =>
+      (await ApiClient.api.userControllerGetUserDirectory({ page, keyword: keyword || undefined }))
+        .data.data,
   });
   const rows = directory.data ?? [];
   const title = t("navigationSideBar.users");
@@ -51,6 +54,30 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
         </div>
         {read && (
           <>
+            <form
+              className="flex gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                setKeyword(String(new FormData(event.currentTarget).get("keyword") ?? "").trim());
+                setPage(1);
+              }}
+            >
+              <Input
+                name="keyword"
+                dir="auto"
+                type="search"
+                maxLength={100}
+                aria-label={t("identity.search")}
+                placeholder={t("identity.search")}
+                onChange={(event) => {
+                  if (!event.target.value) {
+                    setKeyword("");
+                    setPage(1);
+                  }
+                }}
+              />
+              <Button type="submit">{t("identity.find")}</Button>
+            </form>
             {directory.isError ? (
               <p role="alert">{t("common.toast.somethingWentWrong")}</p>
             ) : directory.isPending ? (

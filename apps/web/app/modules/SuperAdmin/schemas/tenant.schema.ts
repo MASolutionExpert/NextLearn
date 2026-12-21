@@ -1,3 +1,4 @@
+import { nationalIdOf } from "@repo/shared";
 import { z } from "zod";
 
 import type i18next from "i18next";
@@ -38,6 +39,10 @@ export const createTenantFormSchema = (t: typeof i18next.t) =>
     status: z.enum(["active", "inactive"]).default("active"),
     accessEndsAt: z.string().optional(),
     ...createUserCapacityFields(t),
+    adminNationalId: z
+      .string()
+      .trim()
+      .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
     adminEmail: z.string().email(t("superAdminTenantsView.validation.adminEmailRequired")),
     adminFirstName: z.string().min(1, t("superAdminTenantsView.validation.adminFirstNameRequired")),
     adminLastName: z.string().min(1, t("superAdminTenantsView.validation.adminLastNameRequired")),

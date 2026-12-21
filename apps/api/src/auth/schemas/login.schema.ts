@@ -3,7 +3,10 @@ import { type Static, Type } from "@sinclair/typebox";
 import { baseUserResponseSchema, userOnboardingStatusSchema } from "src/user/schemas/user.schema";
 
 export const loginSchema = Type.Object({
-  email: Type.String({ format: "email" }),
+  email: Type.Union([
+    Type.String({ format: "email" }),
+    Type.String({ pattern: "^[0-9۰-۹٠-٩]{10}$" }),
+  ]),
   password: Type.String({ minLength: 8, maxLength: 64 }),
   rememberMe: Type.Optional(Type.Boolean()),
 });

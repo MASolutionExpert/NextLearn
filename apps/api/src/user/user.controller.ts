@@ -151,6 +151,7 @@ export class UserController {
         name: "page",
         schema: Type.Number({ minimum: 1, maximum: 1000000, multipleOf: 1 }),
       },
+      { type: "query", name: "keyword", required: false, schema: Type.String({ maxLength: 100 }) },
     ],
     response: baseResponse(
       Type.Array(
@@ -165,8 +166,12 @@ export class UserController {
       ),
     ),
   })
-  async getUserDirectory(@Query("page") page: number, @CurrentUser() actor: CurrentUserType) {
-    return new BaseResponse(await this.usersService.directory(actor, page ?? 1));
+  async getUserDirectory(
+    @Query("page") page: number,
+    @Query("keyword") keyword: string,
+    @CurrentUser() actor: CurrentUserType,
+  ) {
+    return new BaseResponse(await this.usersService.directory(actor, page ?? 1, keyword));
   }
 
   @Patch("directory/:id")

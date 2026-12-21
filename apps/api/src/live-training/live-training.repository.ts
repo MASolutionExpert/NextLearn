@@ -1,3 +1,4 @@
+import { matchesUser } from "src/common/helpers/matchesUser";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   CALENDAR_EVENT_STATUSES,
@@ -8,19 +9,7 @@ import {
   LIVE_TRAINING_STATUSES,
   SYSTEM_ROLE_SLUGS,
 } from "@repo/shared";
-import {
-  and,
-  asc,
-  count,
-  desc,
-  eq,
-  getTableColumns,
-  ilike,
-  inArray,
-  isNull,
-  or,
-  sql,
-} from "drizzle-orm";
+import { and, asc, count, desc, eq, getTableColumns, inArray, isNull, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
 import { DatabasePg, type UUIDType } from "src/common";
@@ -151,11 +140,7 @@ export class LiveTrainingRepository {
     ];
 
     if (keyword) {
-      const keywordCondition = or(
-        ilike(users.firstName, `%${keyword}%`),
-        ilike(users.lastName, `%${keyword}%`),
-        ilike(users.email, `%${keyword}%`),
-      );
+      const keywordCondition = matchesUser(keyword);
 
       if (keywordCondition) conditions.push(keywordCondition);
     }

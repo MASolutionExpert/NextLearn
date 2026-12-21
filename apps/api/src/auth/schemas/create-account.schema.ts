@@ -6,6 +6,7 @@ import { UUIDSchema } from "src/common";
 import { passwordSchema } from "./password.schema";
 
 export const createAccountSchema = Type.Object({
+  nationalId: Type.String({ minLength: 10, maxLength: 10 }),
   email: Type.String({ format: "email" }),
   firstName: Type.String({ minLength: 1, maxLength: 64 }),
   lastName: Type.String({ minLength: 1, maxLength: 64 }),

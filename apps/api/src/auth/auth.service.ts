@@ -1,3 +1,5 @@
+import { userNationalIds } from "src/storage/schema";
+import { nationalIdOf } from "@repo/shared";
 import {
   BadRequestException,
   ConflictException,
@@ -112,6 +114,7 @@ export class AuthService {
   ) {}
 
   public async register({
+    nationalId,
     email,
     firstName,
     lastName,
@@ -136,6 +139,7 @@ export class AuthService {
       const user = await this.createRegisteredUser(
         {
           email,
+          nationalId,
           firstName,
           lastName,
           language,
@@ -175,12 +179,20 @@ export class AuthService {
   }
 
   private async createRegisteredUser(
-    { email, firstName, lastName, language, hashedPassword }: RegisterUserWithHashedPasswordInput,
+    {
+      nationalId,
+      email,
+      firstName,
+      lastName,
+      language,
+      hashedPassword,
+    }: RegisterUserWithHashedPasswordInput,
     dbInstance: DatabasePg = this.db,
   ) {
     const createdUser = await this.userService.createUser(
       {
         email,
+        nationalId,
         firstName,
         lastName,
         roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT],
@@ -435,6 +447,7 @@ export class AuthService {
   }
 
   public async validateUser(email: string, password: string) {
+    const code = nationalIdOf(email);
     await this.loginMethodsService.assertLoginMethodEnabled(LOGIN_METHODS.PASSWORD);
     const [userWithCredentials] = await this.db
       .select({
@@ -453,7 +466,16 @@ export class AuthService {
       })
       .from(users)
       .leftJoin(credentials, eq(users.id, credentials.userId))
-      .where(and(eq(users.email, email), isNull(users.deletedAt)));
+      .leftJoin(
+        userNationalIds,
+        and(eq(userNationalIds.userId, users.id), eq(userNationalIds.tenantId, users.tenantId)),
+      )
+      .where(
+        and(
+          code ? eq(userNationalIds.nationalId, code) : eq(users.email, email),
+          isNull(users.deletedAt),
+        ),
+      );
 
     if (!userWithCredentials || !userWithCredentials.password)
       throw new UnauthorizedException({ message: "auth.error.invalidEmailOrPassword" });
@@ -477,6 +499,23 @@ export class AuthService {
     authContext: AuthContext = {},
   ) {
     const { id: userId, email, tenantId } = user;
+    const [identity] = await this.db
+      .select({
+        bootstrap: userNationalIds.bootstrap,
+        present: sql<boolean>`${userNationalIds.nationalId} is not null`,
+      })
+      .from(userNationalIds)
+      .where(and(eq(userNationalIds.userId, userId), eq(userNationalIds.tenantId, tenantId)));
+    if (
+      !identity?.present &&
+      !(
+        identity?.bootstrap &&
+        (await this.permissionsService.getUserAccess(userId)).roleSlugs.includes(
+          SYSTEM_ROLE_SLUGS.ADMIN,
+        )
+      )
+    )
+      throw new UnauthorizedException("identity.incomplete");
     const policy = await this.sessionService.getUserMfaPolicy(tenantId, userId);
 
     if (policy.required && !authContext.mfaVerified) {

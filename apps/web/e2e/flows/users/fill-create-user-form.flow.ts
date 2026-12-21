@@ -8,6 +8,7 @@ import type { SupportedLanguages } from "@repo/shared";
 type FillCreateUserFormFlowInput = {
   firstName?: string;
   lastName?: string;
+  nationalId?: string;
   email?: string;
   roleSlugs?: string[];
   language?: SupportedLanguages;
@@ -15,7 +16,7 @@ type FillCreateUserFormFlowInput = {
 
 export const fillCreateUserFormFlow = async (
   page: Page,
-  { firstName, lastName, email, roleSlugs, language }: FillCreateUserFormFlowInput,
+  { firstName, lastName, nationalId, email, roleSlugs, language }: FillCreateUserFormFlowInput,
 ) => {
   if (firstName !== undefined) {
     await page.getByTestId(CREATE_USER_PAGE_HANDLES.FIRST_NAME_INPUT).fill(firstName);
@@ -24,6 +25,8 @@ export const fillCreateUserFormFlow = async (
   if (lastName !== undefined) {
     await page.getByTestId(CREATE_USER_PAGE_HANDLES.LAST_NAME_INPUT).fill(lastName);
   }
+
+  if (nationalId !== undefined) await page.locator("#nationalId").fill(nationalId);
 
   if (email !== undefined) {
     await page.getByTestId(CREATE_USER_PAGE_HANDLES.EMAIL_INPUT).fill(email);

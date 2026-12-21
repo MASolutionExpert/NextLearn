@@ -1,3 +1,4 @@
+import { nationalIdOf } from "@repo/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@remix-run/react";
 import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
@@ -58,6 +59,10 @@ const createUserFormSchema = (t: TFunction) =>
         MAX_USER_NAME_LENGTH,
         t("common.validation.nameMaxLength", { max: MAX_USER_NAME_LENGTH }),
       ),
+    nationalId: z
+      .string()
+      .trim()
+      .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
     email: z.string().email("Please enter a valid email address."),
     roleSlugs: z.array(z.string()).min(1, "Please select at least one role."),
     language: z.nativeEnum(SUPPORTED_LANGUAGES),
@@ -94,6 +99,7 @@ export default function CreateNewUserPage() {
     defaultValues: {
       firstName: "",
       lastName: "",
+      nationalId: "",
       email: "",
       roleSlugs: limited ? choices.slice(0, 1) : [],
       managedGroupIds: [],
@@ -174,6 +180,29 @@ export default function CreateNewUserPage() {
                       <Input
                         id="lastName"
                         data-testid={CREATE_USER_PAGE_HANDLES.LAST_NAME_INPUT}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="nationalId"
+                render={({ field }) => (
+                  <FormItem className="md:col-span-2">
+                    <Label htmlFor="nationalId">{t("identity.label")}</Label>
+                    <FormControl>
+                      <Input
+                        id="nationalId"
+                        type="text"
+                        inputMode="numeric"
+                        dir="ltr"
+                        autoComplete="off"
+                        maxLength={10}
+                        required
+                        className="text-left"
                         {...field}
                       />
                     </FormControl>

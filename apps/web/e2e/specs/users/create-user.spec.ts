@@ -27,6 +27,7 @@ test("admin can create a user from the create page", async ({
     await openCreateUserPageFlow(page);
     await fillCreateUserFormFlow(page, {
       firstName: "Create",
+      nationalId: "۰۴۹۹۳۷۰۸۹۹",
       lastName: "User",
       email,
       roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT],
@@ -81,6 +82,7 @@ test("admin sees a conflict when creating a duplicate email", async ({
     await openCreateUserPageFlow(page);
     await fillCreateUserFormFlow(page, {
       firstName: "Duplicate",
+      nationalId: "0499370899",
       lastName: "User",
       email: existingUser.email,
       roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT],

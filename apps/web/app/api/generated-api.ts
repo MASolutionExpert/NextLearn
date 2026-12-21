@@ -99,6 +99,11 @@ export interface GetThumbnailResponse {
 }
 
 export interface RegisterBody {
+  /**
+   * @minLength 10
+   * @maxLength 10
+   */
+  nationalId: string;
   /** @format email */
   email: string;
   /**
@@ -146,7 +151,6 @@ export interface RegisterResponse {
 }
 
 export interface LoginBody {
-  /** @format email */
   email: string;
   /**
    * @minLength 8
@@ -1976,6 +1980,7 @@ export interface GetRolesResponse {
 
 export interface GetUserByIdResponse {
   data: {
+    hasNationalId?: boolean;
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -2016,6 +2021,11 @@ export interface GetUserDetailsResponse {
 }
 
 export interface UpdateUserBody {
+  /**
+   * @minLength 10
+   * @maxLength 10
+   */
+  nationalId?: string;
   /** @maxLength 64 */
   firstName?: string;
   /** @maxLength 64 */
@@ -2059,6 +2069,11 @@ export interface UpsertUserDetailsResponse {
 }
 
 export interface AdminUpdateUserBody {
+  /**
+   * @minLength 10
+   * @maxLength 10
+   */
+  nationalId?: string;
   /** @maxLength 64 */
   firstName?: string;
   /** @maxLength 64 */
@@ -2168,6 +2183,11 @@ export interface SendBulkPasswordCreationEmailsResponse {
 }
 
 export interface CreateUserBody {
+  /**
+   * @minLength 10
+   * @maxLength 10
+   */
+  nationalId: string;
   /** @format email */
   email: string;
   /**
@@ -38862,6 +38882,11 @@ export interface CreateTenantBody {
    * @max 100
    */
   maxUsersOverflowPercentage?: number;
+  /**
+   * @minLength 10
+   * @maxLength 10
+   */
+  adminNationalId: string;
   /** @format email */
   adminEmail: string;
   /** @minLength 1 */
@@ -45685,6 +45710,8 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
          * @max 1000000
          */
         page?: number;
+        /** @maxLength 100 */
+        keyword?: string;
       },
       params: RequestParams = {},
     ) =>

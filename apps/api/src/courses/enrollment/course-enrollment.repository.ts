@@ -1,3 +1,4 @@
+import { matchesUser } from "src/common/helpers/matchesUser";
 import { Inject, Injectable } from "@nestjs/common";
 import { COURSE_ENROLLMENT, PERMISSIONS } from "@repo/shared";
 import {
@@ -6,7 +7,6 @@ import {
   desc,
   eq,
   getTableColumns,
-  ilike,
   inArray,
   isNotNull,
   isNull,
@@ -630,13 +630,7 @@ export class CourseEnrollmentRepository {
       eq(users.archived, false),
       isNull(users.deletedAt),
       or(ne(users.id, courses.authorId), eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED)),
-      searchKeyword
-        ? or(
-            ilike(users.firstName, `%${searchKeyword}%`),
-            ilike(users.lastName, `%${searchKeyword}%`),
-            ilike(users.email, `%${searchKeyword}%`),
-          )
-        : undefined,
+      searchKeyword ? matchesUser(searchKeyword) : undefined,
       groupIds?.length ? getGroupFilterConditions(groupIds) : undefined,
     ];
   }

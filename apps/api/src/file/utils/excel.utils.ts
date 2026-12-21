@@ -13,6 +13,8 @@ export function normalizeHeader(h: unknown) {
   const raw = String(h ?? "")
     .trim()
     .replace(/\r/g, " ");
+  if (raw === "کد ملی" || raw === "کدملی" || raw.toLowerCase() === "nationalid")
+    return "nationalId";
   let normalized = "";
 
   if (/[^a-zA-Z0-9]+/.test(raw)) {

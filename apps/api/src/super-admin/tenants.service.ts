@@ -124,6 +124,7 @@ export class TenantsService {
       await this.gamificationSetupService.seedNewTenantPredefinedAchievements();
 
       const adminUser = {
+        nationalId: input.adminNationalId,
         email: input.adminEmail,
         firstName: adminFirstName,
         lastName: adminLastName,

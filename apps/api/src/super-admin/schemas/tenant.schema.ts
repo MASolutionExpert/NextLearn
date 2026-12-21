@@ -100,6 +100,7 @@ export const createTenantSchema = Type.Object(
     accessEndedPageUrl: Type.Optional(tenantAccessEndedPageUrlSchema),
     maxUsers: Type.Optional(tenantMaxUsersSchema),
     maxUsersOverflowPercentage: Type.Optional(tenantMaxUsersOverflowPercentageSchema),
+    adminNationalId: Type.String({ minLength: 10, maxLength: 10 }),
     adminEmail: Type.String({ format: "email" }),
     adminFirstName: Type.String({ minLength: 1 }),
     adminLastName: Type.String({ minLength: 1 }),

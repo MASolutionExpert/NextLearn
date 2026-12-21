@@ -197,6 +197,35 @@ export const users = pgTable(
   })),
 );
 
+// Global person keys are maintained by a database trigger. Application queries use tenant memberships only.
+export const nationalPersons = pgTable("national_persons", {
+  ...id,
+  nationalId: varchar("national_id", { length: 10 }).notNull().unique(),
+});
+
+// The same person can have one account per tenant. Keep identifiers out of user projections.
+export const userNationalIds = pgTable(
+  "user_national_ids",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tenantId,
+    nationalId: varchar("national_id", { length: 10 }).references(() => nationalPersons.nationalId),
+    bootstrap: boolean("bootstrap").notNull().default(false),
+  },
+  (t) => ({
+    membership: uniqueIndex("national_id_membership").on(t.tenantId, t.nationalId),
+    initial: uniqueIndex("one_bootstrap_account")
+      .on(t.bootstrap)
+      .where(sql`${t.bootstrap}`),
+    valid: check(
+      "national_id_valid",
+      sql`(national_id is null and bootstrap) or (national_id is not null and valid_iranian_id(national_id))`,
+    ),
+  }),
+);
+
 export const userDetails = pgTable(
   "user_details",
   {

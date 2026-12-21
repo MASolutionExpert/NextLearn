@@ -1,3 +1,7 @@
+import { nationalIdOf } from "@repo/shared";
+import { userNationalIds } from "src/storage/schema";
+import { saveIdentities } from "../national-identity";
+import { inArray } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 
 import {
@@ -132,6 +136,15 @@ export class UserImportService {
       this.userImportRepository.findImportValidationData(importValidationLookup, trx),
     ]);
 
+    const codes = usersData
+      .map((row) => nationalIdOf(row.nationalId))
+      .filter((id): id is string => !!id);
+    const existing = codes.length
+      ? await trx
+          .select({ code: userNationalIds.nationalId })
+          .from(userNationalIds)
+          .where(inArray(userNationalIds.nationalId, codes))
+      : [];
     const existingEmails = new Set(usersWithExistingEmails.map(({ email }) => email));
     const rolesByNormalizedSlug = this.mapResolvedRolesByNormalizedSlug(resolvedImportData.roles);
 
@@ -141,6 +154,7 @@ export class UserImportService {
     );
 
     return {
+      nationalIds: new Set(existing.map((row) => row.code ?? "")),
       existingEmails,
       rolesByNormalizedSlug,
       groupsByNormalizedName: this.mapResolvedGroupsByNormalizedName(resolvedImportData.groups),
@@ -177,6 +191,7 @@ export class UserImportService {
         continue;
       }
 
+      rowResolutionContext.nationalIds.add(importRowResolution.validUser.nationalId);
       acceptedImportEmails.add(userData.email);
       validUsers.push(importRowResolution.validUser);
     }
@@ -226,6 +241,10 @@ export class UserImportService {
   ): UserImportRowResolutionResult {
     const { existingEmails, isTrainerRoleAvailable, acceptedImportEmails } = context;
 
+    const nationalId = nationalIdOf(userData.nationalId);
+    if (!nationalId) return this.skipImportRow(userData.email, "identity.invalid");
+    if (context.nationalIds.has(nationalId))
+      return this.skipImportRow(userData.email, "identity.duplicate");
     if (existingEmails.has(userData.email)) {
       return this.skipImportRow(userData.email, "files.import.userFailReason.alreadyExists");
     }
@@ -258,6 +277,7 @@ export class UserImportService {
     return {
       validUser: {
         ...userInsertData,
+        nationalId,
         roleIds: resolvedRoles.roleIds,
         roleSlugs: resolvedRoles.roleSlugs,
         groupIds,
@@ -459,7 +479,7 @@ export class UserImportService {
       createdUsers.map((createdUser) => [createdUser.email, createdUser]),
     );
 
-    return userImportRows.map((importRow) => {
+    const paired = userImportRows.map((importRow) => {
       const createdUser = createdUserByEmail.get(importRow.email);
 
       if (!createdUser) {
@@ -468,14 +488,28 @@ export class UserImportService {
 
       return { importRow, createdUser };
     });
+    await saveIdentities(
+      trx,
+      paired.map(({ createdUser, importRow }) => ({
+        userId: createdUser.id,
+        tenantId: createdUser.tenantId,
+        nationalId: importRow.nationalId,
+      })),
+    );
+    return paired;
   }
 
   private prepareUserInsertRows(
     userImportRows: CreateUsersCoreBulkItem[],
   ): CreateUsersCoreBulkUserData[] {
     return userImportRows.map(
-      ({ groupIds: _groupIds, roleIds: _roleIds, roleSlugs: _roleSlugs, ...userInsertRow }) =>
-        userInsertRow,
+      ({
+        nationalId: _nationalId,
+        groupIds: _groupIds,
+        roleIds: _roleIds,
+        roleSlugs: _roleSlugs,
+        ...userInsertRow
+      }) => userInsertRow,
     );
   }
 

@@ -73,7 +73,7 @@ export function UsersTableFilters({ filters, roleOptions, groupOptions }: UsersT
     <DataTableToolbar
       searchValue={filters.searchInput}
       onSearchChange={filters.setSearchInput}
-      searchPlaceholder={t("adminUsersView.filters.placeholder.searchByKeyword")}
+      searchPlaceholder={t("identity.search")}
       searchTestId={USERS_PAGE_HANDLES.SEARCH_INPUT}
       activeFilters={activeFilters}
       canResetFilters={filters.activeFilterCount > 0}

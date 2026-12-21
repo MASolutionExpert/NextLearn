@@ -19,7 +19,7 @@ The main workflow starts on the admin users page. An administrator finds users t
 ## Feature Functions
 
 - Browse, search, filter, sort, paginate, and select users.
-- Create individual users with name, email, language, and one or more roles.
+- Create individual users with a ten-digit Iranian national ID, name, email, language, and one or more roles.
 - Import many users from an Excel/CSV-style file and show imported versus skipped results.
 - Update a user's identity fields, status, roles, and groups.
 - Bulk-update roles for selected users.
@@ -33,6 +33,8 @@ The main workflow starts on the admin users page. An administrator finds users t
 User Management reduces manual administration and supports structured learning delivery. Admins can onboard individuals or groups, keep access aligned with organizational changes, and safely clean up old learner records without accidentally removing privileged accounts.
 
 ## How It Works
+
+An administrator can search for the full national ID, a name, a phone number or an email within the organization. A person can hold multiple roles and join multiple organizations. Each organization has one membership per national ID. Only an administrator can correct a saved ID. The editor indicates whether a code exists and leaves the field blank for privacy.
 
 An admin opens the users page and filters by keyword, role, archived status, or group. The table supports sorting, pagination, row selection, role/group badges, and navigation to a user's details page. The details page lets the admin edit core fields, roles, groups, and archived status, and review effective permissions.
 

@@ -9,6 +9,7 @@ export type TokenUser = (CommonUser | UserResponse) & { tenantId: string };
 export type MagicLinkToken = InferSelectModel<typeof magicLinkTokens>;
 
 export type RegisterUserWithHashedPasswordInput = {
+  nationalId: string;
   email: string;
   firstName: string;
   lastName: string;

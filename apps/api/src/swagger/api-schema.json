@@ -2409,6 +2409,15 @@
               "multipleOf": 1,
               "type": "number"
             }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -30643,6 +30652,11 @@
       "RegisterBody": {
         "type": "object",
         "properties": {
+          "nationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "email": {
             "format": "email",
             "type": "string"
@@ -30737,6 +30751,7 @@
           }
         },
         "required": [
+          "nationalId",
           "email",
           "firstName",
           "lastName",
@@ -30873,8 +30888,16 @@
         "type": "object",
         "properties": {
           "email": {
-            "format": "email",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "pattern": "^[0-9۰-۹٠-٩]{10}$",
+                "type": "string"
+              }
+            ]
           },
           "password": {
             "minLength": 8,
@@ -40112,6 +40135,9 @@
           "data": {
             "type": "object",
             "properties": {
+              "hasNationalId": {
+                "type": "boolean"
+              },
               "id": {
                 "type": "string"
               },
@@ -40325,6 +40351,11 @@
       "UpdateUserBody": {
         "type": "object",
         "properties": {
+          "nationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "firstName": {
             "maxLength": 64,
             "type": "string"
@@ -40478,6 +40509,11 @@
       "AdminUpdateUserBody": {
         "type": "object",
         "properties": {
+          "nationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "firstName": {
             "maxLength": 64,
             "type": "string"
@@ -40884,6 +40920,11 @@
       "CreateUserBody": {
         "type": "object",
         "properties": {
+          "nationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "email": {
             "format": "email",
             "type": "string"
@@ -40949,6 +40990,7 @@
           }
         },
         "required": [
+          "nationalId",
           "email",
           "firstName",
           "lastName",
@@ -200477,6 +200519,11 @@
             "maximum": 100,
             "type": "integer"
           },
+          "adminNationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "adminEmail": {
             "format": "email",
             "type": "string"
@@ -200529,6 +200576,7 @@
         "required": [
           "name",
           "host",
+          "adminNationalId",
           "adminEmail",
           "adminFirstName",
           "adminLastName"

@@ -91,6 +91,7 @@ export * from "./utils/emailTemplateLayout";
 export * from "./utils/formatFileSize";
 export * from "./utils/iframeUrls";
 export * from "./utils/mentions";
+export * from "./utils/nationalId";
 export * from "./utils/normalizeAuthoringQuizQuestionOrder";
 export * from "./utils/permissions";
 export * from "./utils/requireDefined";

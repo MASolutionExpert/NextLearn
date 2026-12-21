@@ -1,3 +1,4 @@
+import { requireNationalId, saveIdentities } from "./national-identity";
 import {
   BadRequestException,
   ConflictException,
@@ -141,8 +142,13 @@ export class UserService {
     };
   }
 
-  public async directory(actor: CurrentUserType, page: number) {
-    const rows = await this.userRepository.directory(actor.tenantId, page, directoryScope(actor));
+  public async directory(actor: CurrentUserType, page: number, keyword?: string) {
+    const rows = await this.userRepository.directory(
+      actor.tenantId,
+      page,
+      directoryScope(actor),
+      keyword,
+    );
     return rows.map(({ email, synced, ...row }) => {
       const canEdit = !synced && canEditDirectory(actor, [row.role]);
       return { ...row, canEdit, ...(canEdit ? { email } : {}) };
@@ -298,7 +304,28 @@ export class UserService {
       }
       const previousSnapshot = actor ? await this.buildUserActivitySnapshot(id, trx) : null;
 
-      const { groups, managedGroupIds: _managedGroupIds, roleSlugs, ...userData } = data;
+      const {
+        nationalId,
+        groups,
+        managedGroupIds: _managedGroupIds,
+        roleSlugs,
+        ...userData
+      } = data;
+      if (nationalId !== undefined) {
+        if (!actor?.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) || actor.isSupportMode)
+          throw new ForbiddenException();
+        await saveIdentities(
+          trx,
+          [
+            {
+              userId: id,
+              tenantId: existingUser.tenantId,
+              nationalId: requireNationalId(nationalId),
+            },
+          ],
+          true,
+        );
+      }
 
       const hasUserDataToUpdate = Object.keys(userData).length > 0;
       const updatedUserRow = hasUserDataToUpdate
@@ -525,10 +552,11 @@ export class UserService {
   }
 
   public async createUser(
-    data: CreateUserBody,
+    input: Omit<CreateUserBody, "nationalId"> & { nationalId?: string },
     dbInstance?: DatabasePg,
     context: CreateUserContext = { flowType: USER_CREATION_FLOW_TYPE.PASSWORD_REMINDER },
   ) {
+    let data: CreateUserBody = { ...input, nationalId: requireNationalId(input.nationalId) };
     if (context.flowType === USER_CREATION_FLOW_TYPE.ADMIN)
       data = authorizeCreation(context.creator, data);
     const createUser = async (trx: DatabasePg) => {
@@ -923,12 +951,13 @@ export class UserService {
     data: CreateUserBody,
     context: CreateUserContext,
   ): Promise<CreateUserCoreResult> {
-    const { roleSlugs, managedGroupIds = [], ...userData } = data;
+    const { nationalId, roleSlugs, managedGroupIds = [], ...userData } = data;
     const createdUser = await this.userRepository.insertUser(userData, trx);
 
     if (!createdUser) throw new InternalServerErrorException("common.toast.somethingWentWrong");
 
     const userScope = { userId: createdUser.id, tenantId: createdUser.tenantId };
+    await saveIdentities(trx, [{ ...userScope, nationalId }]);
 
     await this.userLimitService.enforceTenantUserLimit(createdUser.tenantId, trx);
 

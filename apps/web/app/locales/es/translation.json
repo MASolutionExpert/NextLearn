@@ -1,4 +1,17 @@
 {
+  "identity": {
+    "label": "National ID",
+    "invalid": "Enter a valid 10-digit Iranian national ID.",
+    "duplicate": "This national ID is already registered in this organization.",
+    "login": "Email or national ID",
+    "loginInvalid": "Enter a valid email address or national ID.",
+    "incomplete": "Ask an administrator to complete your national ID before signing in.",
+    "search": "Search by name, national ID, phone or email",
+    "find": "Search",
+    "keep": "National ID on file. Leave blank to keep it unchanged.",
+    "missing": "No national ID on file. Enter the ten digits including leading zeros.",
+    "file": "Replace XXXXXXXXXX in nationalId with ten digits. Format the column as text to preserve leading zeros."
+  },
   "directoryEdit": { "edit": "Edit user" },
   "sms": {
     "title": "Kavenegar SMS",

@@ -3297,6 +3297,11 @@
             "maximum": 100,
             "type": "integer"
           },
+          "adminNationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "adminEmail": {
             "format": "email",
             "type": "string"
@@ -3349,6 +3354,7 @@
         "required": [
           "name",
           "host",
+          "adminNationalId",
           "adminEmail",
           "adminFirstName",
           "adminLastName"
@@ -4983,6 +4989,9 @@
           "data": {
             "type": "object",
             "properties": {
+              "hasNationalId": {
+                "type": "boolean"
+              },
               "id": {
                 "type": "string"
               },
@@ -5099,6 +5108,11 @@
       "CreateUserBody": {
         "type": "object",
         "properties": {
+          "nationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "email": {
             "format": "email",
             "type": "string"
@@ -5164,6 +5178,7 @@
           }
         },
         "required": [
+          "nationalId",
           "email",
           "firstName",
           "lastName",
@@ -5197,6 +5212,11 @@
       "UpdateUserBody": {
         "type": "object",
         "properties": {
+          "nationalId": {
+            "minLength": 10,
+            "maxLength": 10,
+            "type": "string"
+          },
           "firstName": {
             "maxLength": 64,
             "type": "string"

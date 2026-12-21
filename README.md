@@ -25,6 +25,12 @@ Open Settings → Environments → Email delivery at /settings?tab=environments#
 
 Test connection checks SMTP authentication or SES quota access. Send test email requests delivery to the address entered in the form. Provider acceptance does not guarantee inbox delivery. Save explicitly to activate the configuration. Secrets are encrypted with the existing tenant secret service. Protect MASTER_KEY with the database backups. A saved secret can be retained when connection details are unchanged. Test email and real credentials are never required for CI.
 
+## National identity
+
+Use the ten-digit Iranian national ID as text in the `nationalId` field, including the leading zeros. CSV and XLSX imports accept the same header. The organization creation API takes `adminNationalId`. For password sign-in the existing `email` parameter accepts either identifier. Registration and invitations still require email. Pre-provision accounts for providers that cannot supply a national ID. Existing accounts without an ID need administrator completion before sign-in, except the installation administrator.
+
+The [Persian Tools checksum reference](https://persian-tools.js.org/functions/verifyIranianNationalId.html) describes the control digit. NextLearn accepts Persian, Arabic and Latin digits, requires all ten positions and rejects uniform sequences. This check cannot establish identity or ownership. Access to database backups and logs containing user search terms should be restricted.
+
 ## Initial password
 
 Creating a user through Users schedules an email invitation with a password setup link. Configure delivery and verify the invitation workflow before onboarding. Password login requires an email address. SMS configuration alone does not enable sign-in.

@@ -55,7 +55,7 @@ export type CreateUsersCoreBulkItem = CreateUserBody & {
 
 export type CreateUsersCoreBulkUserData = Omit<
   CreateUsersCoreBulkItem,
-  "groupIds" | "roleIds" | "roleSlugs"
+  "nationalId" | "groupIds" | "roleIds" | "roleSlugs"
 >;
 
 export type CreateUsersCoreBulkRoleAssignment = {
@@ -124,6 +124,7 @@ export type UserImportValidationLookupData = {
 export type UserImportParsedRow = ImportUser;
 
 export type UserImportRowResolutionContext = {
+  nationalIds: Set<string>;
   existingEmails: Set<string>;
   rolesByNormalizedSlug: Map<string, UserImportResolvedRole>;
   groupsByNormalizedName: Map<string, UserImportResolvedGroup[]>;

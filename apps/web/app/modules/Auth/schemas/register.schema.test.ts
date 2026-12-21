@@ -9,6 +9,7 @@ const t = ((key: string) => key) as unknown as typeof i18next.t;
 const validBaseData = {
   firstName: "John",
   lastName: "Doe",
+  nationalId: "0499370899",
   email: "john@example.com",
   password: "StrongPass123!",
   language: "en",

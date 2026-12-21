@@ -1,3 +1,4 @@
+import { nationalIdOf } from "@repo/shared";
 import { MAX_USER_NAME_LENGTH, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { z } from "zod";
 
@@ -26,6 +27,10 @@ export const makeRegisterSchema = (
         .max(MAX_USER_NAME_LENGTH, {
           message: t("common.validation.nameMaxLength", { max: MAX_USER_NAME_LENGTH }),
         }),
+      nationalId: z
+        .string()
+        .trim()
+        .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
       email: z.string().email({ message: t("registerView.validation.email") }),
       password: passwordSchema,
       language: z.nativeEnum(SUPPORTED_LANGUAGES),

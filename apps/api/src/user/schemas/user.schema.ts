@@ -69,6 +69,7 @@ export const roleSchema = Type.Object({
 export const allRolesSchema = Type.Array(roleSchema);
 
 export const userSchema = Type.Composite([
+  Type.Object({ hasNationalId: Type.Optional(Type.Boolean()) }),
   Type.Omit(commonUserSchema, ["avatarReference"]),
   Type.Object({
     profilePictureUrl: Type.Union([Type.String(), Type.Null()]),
