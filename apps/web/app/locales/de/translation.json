@@ -1,4 +1,27 @@
 {
+  "mailSettings": {
+    "title": "E-Mail-Versand",
+    "provider": "Anbieter",
+    "inherit": "Serverstandard",
+    "disabled": "Deaktiviert",
+    "clear": "Beim Speichern werden die eigenen Zugangsdaten dieser Organisation gelöscht.",
+    "host": "SMTP-Host",
+    "security": "Port und Verschlüsselung",
+    "user": "Benutzername",
+    "password": "Passwort",
+    "keep": "Leer lassen, um den gespeicherten Wert zu behalten",
+    "region": "AWS-Region",
+    "from": "Absenderadresse",
+    "sender": "Absendername",
+    "recipient": "Testempfänger",
+    "save": "Speichern",
+    "verify": "Verbindung testen",
+    "send": "Testmail senden",
+    "saved": "Gespeichert.",
+    "verified": "Verbindung bestätigt.",
+    "sent": "Testmail angenommen. Posteingang prüfen.",
+    "error": "Anbieter, Zugangsdaten und Absender prüfen."
+  },
   "voiceLimits": {
     "request": {
       "title": "Mehr Zeit anfragen",

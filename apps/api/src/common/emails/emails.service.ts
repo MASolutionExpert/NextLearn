@@ -1,3 +1,5 @@
+import { MailSettingsService } from "src/env/services/mail-settings.service";
+import { dbAls } from "src/storage/db/db-als.store";
 import { Inject, Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { DEFAULT_EMAIL_PRIMARY_COLOR, SUPPORTED_LANGUAGES } from "@repo/shared";
@@ -28,6 +30,7 @@ export class EmailService {
     private settingsService: SettingsService,
     private readonly tenantDbRunnerService: TenantDbRunnerService,
     private configService: ConfigService,
+    private readonly mail?: MailSettingsService,
   ) {
     this.fromEmail = this.configService.get<EmailConfigSchema["SMTP_EMAIL_FROM"]>(
       "email.SMTP_EMAIL_FROM",
@@ -35,6 +38,10 @@ export class EmailService {
   }
 
   async sendEmail(email: Email): Promise<void> {
+    if (this.mail && dbAls.getStore()?.tenantId) {
+      const settings = await this.mail.read();
+      if (settings.mode !== "inherit") return this.mail.deliver(settings, email);
+    }
     await this.emailAdapter.sendMail({ ...email, from: this.fromEmail });
   }
 
@@ -42,13 +49,12 @@ export class EmailService {
     email: Omit<Email, "from">,
     options: BrandedEmailSendOptions,
   ): Promise<void> {
-    const { logoBuffer, borderCircleBuffer } = await this.tenantDbRunnerService.runWithTenant(
-      options.tenantId,
-      async () => ({
+    const { logoBuffer, borderCircleBuffer, delivery } =
+      await this.tenantDbRunnerService.runWithTenant(options.tenantId, async () => ({
+        delivery: await this.mail?.read(),
         logoBuffer: await this.settingsService.getPlatformLogoBuffer(),
         borderCircleBuffer: await this.settingsService.getEmailBorderCircleBuffer(),
-      }),
-    );
+      }));
 
     const attachments: Attachment[] = [...(email.attachments ?? [])];
 
@@ -75,6 +81,7 @@ export class EmailService {
       from: this.fromEmail,
       attachments: attachments.length > 0 ? attachments : undefined,
     };
+    if (delivery && delivery.mode !== "inherit") return this.mail!.deliver(delivery, payload);
     await this.emailAdapter.sendMail(payload);
   }
 

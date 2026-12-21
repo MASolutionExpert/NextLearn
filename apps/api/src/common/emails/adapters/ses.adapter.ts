@@ -36,6 +36,10 @@ export class AWSSESAdapter extends EmailAdapter {
   }
 
   async sendMail(email: Email): Promise<void> {
+    return AWSSESAdapter.send(this.ses, email);
+  }
+
+  static async send(ses: SES, email: Email) {
     const mail = new MailComposer({
       from: email.from,
       to: email.to,
@@ -52,13 +56,6 @@ export class AWSSESAdapter extends EmailAdapter {
 
     const message = await mail.compile().build();
 
-    try {
-      await this.ses.sendRawEmail({
-        RawMessage: { Data: message },
-      });
-    } catch (error) {
-      console.error("Error sending email via AWS SES:", error);
-      throw error;
-    }
+    await ses.sendRawEmail({ RawMessage: { Data: message } });
   }
 }

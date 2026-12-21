@@ -55,6 +55,7 @@ export const ALLOWED_SECRETS = [
  * the last-usable-method check. The env API never accepts them.
  */
 export const INTERNAL_SECRETS = [
+  "TENANT_MAIL_TRANSPORT",
   "CONTENT_MARKETPLACE_BASE_URL",
   "CONTENT_MARKETPLACE_API_KEY",
   "PASSWORD_LOGIN_ENABLED",

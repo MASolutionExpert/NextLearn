@@ -12614,6 +12614,75 @@
         }
       }
     },
+    "/api/env/mail/settings": {
+      "get": {
+        "operationId": "EnvController_mailSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "EnvController_saveMailSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveMailSettingsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveMailSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/env/mail/test": {
+      "post": {
+        "operationId": "EnvController_testMail",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestMailBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestMailResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/env/{envName}": {
       "get": {
         "operationId": "EnvController_getEnvKey",
@@ -76167,6 +76236,313 @@
               "aiCapabilities",
               "hasIssues",
               "isWarningDismissed"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "MailSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "anyOf": [
+                  {
+                    "const": "inherit",
+                    "type": "string"
+                  },
+                  {
+                    "const": "disabled",
+                    "type": "string"
+                  },
+                  {
+                    "const": "smtp",
+                    "type": "string"
+                  },
+                  {
+                    "const": "ses",
+                    "type": "string"
+                  }
+                ]
+              },
+              "host": {
+                "maxLength": 253,
+                "pattern": "^[^\\r\\n\\x00]*$",
+                "type": "string"
+              },
+              "port": {
+                "minimum": 1,
+                "maximum": 65535,
+                "type": "integer"
+              },
+              "tls": {
+                "anyOf": [
+                  {
+                    "const": "tls",
+                    "type": "string"
+                  },
+                  {
+                    "const": "starttls",
+                    "type": "string"
+                  }
+                ]
+              },
+              "username": {
+                "maxLength": 320,
+                "pattern": "^[^\\r\\n\\x00]*$",
+                "type": "string"
+              },
+              "region": {
+                "maxLength": 40,
+                "pattern": "^[^\\r\\n\\x00]*$",
+                "type": "string"
+              },
+              "from": {
+                "maxLength": 254,
+                "pattern": "^[^\\r\\n\\x00]*$",
+                "type": "string"
+              },
+              "sender": {
+                "maxLength": 100,
+                "pattern": "^[^\\r\\n\\x00]*$",
+                "type": "string"
+              },
+              "hasPassword": {
+                "type": "boolean"
+              },
+              "defaultAdapter": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode",
+              "host",
+              "port",
+              "tls",
+              "username",
+              "region",
+              "from",
+              "sender",
+              "hasPassword",
+              "defaultAdapter"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SaveMailSettingsBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "mode": {
+            "anyOf": [
+              {
+                "const": "inherit",
+                "type": "string"
+              },
+              {
+                "const": "disabled",
+                "type": "string"
+              },
+              {
+                "const": "smtp",
+                "type": "string"
+              },
+              {
+                "const": "ses",
+                "type": "string"
+              }
+            ]
+          },
+          "host": {
+            "maxLength": 253,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "port": {
+            "minimum": 1,
+            "maximum": 65535,
+            "type": "integer"
+          },
+          "tls": {
+            "anyOf": [
+              {
+                "const": "tls",
+                "type": "string"
+              },
+              {
+                "const": "starttls",
+                "type": "string"
+              }
+            ]
+          },
+          "username": {
+            "maxLength": 320,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "region": {
+            "maxLength": 40,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "from": {
+            "maxLength": 254,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "sender": {
+            "maxLength": 100,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 1024,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "recipient": {
+            "format": "email",
+            "maxLength": 254,
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "host",
+          "port",
+          "tls",
+          "username",
+          "region",
+          "from",
+          "sender"
+        ]
+      },
+      "SaveMailSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "TestMailBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "mode": {
+            "anyOf": [
+              {
+                "const": "inherit",
+                "type": "string"
+              },
+              {
+                "const": "disabled",
+                "type": "string"
+              },
+              {
+                "const": "smtp",
+                "type": "string"
+              },
+              {
+                "const": "ses",
+                "type": "string"
+              }
+            ]
+          },
+          "host": {
+            "maxLength": 253,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "port": {
+            "minimum": 1,
+            "maximum": 65535,
+            "type": "integer"
+          },
+          "tls": {
+            "anyOf": [
+              {
+                "const": "tls",
+                "type": "string"
+              },
+              {
+                "const": "starttls",
+                "type": "string"
+              }
+            ]
+          },
+          "username": {
+            "maxLength": 320,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "region": {
+            "maxLength": 40,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "from": {
+            "maxLength": 254,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "sender": {
+            "maxLength": 100,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 1024,
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "type": "string"
+          },
+          "recipient": {
+            "format": "email",
+            "maxLength": 254,
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "host",
+          "port",
+          "tls",
+          "username",
+          "region",
+          "from",
+          "sender"
+        ]
+      },
+      "TestMailResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
             ]
           }
         },

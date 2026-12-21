@@ -1,4 +1,27 @@
 {
+  "mailSettings": {
+    "title": "El. pašto siuntimas",
+    "provider": "Teikėjas",
+    "inherit": "Serverio numatytasis",
+    "disabled": "Išjungta",
+    "clear": "Išsaugojus bus pašalinti organizacijos prisijungimo duomenys.",
+    "host": "SMTP serveris",
+    "security": "Prievadas ir šifravimas",
+    "user": "Naudotojas",
+    "password": "Slaptažodis",
+    "keep": "Palikite tuščią, jei norite išsaugoti raktą",
+    "region": "AWS regionas",
+    "from": "Siuntėjo adresas",
+    "sender": "Siuntėjo vardas",
+    "recipient": "Bandomasis gavėjas",
+    "save": "Išsaugoti",
+    "verify": "Tikrinti ryšį",
+    "send": "Siųsti bandomąjį laišką",
+    "saved": "Nustatymai išsaugoti.",
+    "verified": "Ryšys patvirtintas.",
+    "sent": "Laiškas priimtas. Patikrinkite paštą.",
+    "error": "Patikrinkite teikėją, prisijungimo duomenis ir siuntėją."
+  },
   "voiceLimits": {
     "request": {
       "title": "Prašyti daugiau laiko",

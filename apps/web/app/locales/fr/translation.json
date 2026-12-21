@@ -1,4 +1,27 @@
 {
+  "mailSettings": {
+    "title": "Envoi des e-mails",
+    "provider": "Fournisseur",
+    "inherit": "Par défaut du serveur",
+    "disabled": "Désactivé",
+    "clear": "Enregistrer ce choix supprime les identifiants personnalisés de cette organisation.",
+    "host": "Hôte SMTP",
+    "security": "Port et chiffrement",
+    "user": "Identifiant",
+    "password": "Mot de passe",
+    "keep": "Laisser vide pour conserver le secret",
+    "region": "Région AWS",
+    "from": "Adresse d’envoi",
+    "sender": "Nom de l’expéditeur",
+    "recipient": "Destinataire du test",
+    "save": "Enregistrer",
+    "verify": "Tester la connexion",
+    "send": "Envoyer un test",
+    "saved": "Paramètres enregistrés.",
+    "verified": "Connexion vérifiée.",
+    "sent": "Message accepté. Vérifiez la boîte de réception.",
+    "error": "Vérifiez le fournisseur, les identifiants et l’expéditeur."
+  },
   "voiceLimits": {
     "request": {
       "title": "Demander plus de temps",

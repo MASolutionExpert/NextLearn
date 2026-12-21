@@ -102,7 +102,7 @@ async function isPluginHostAllowed(url: URL): Promise<boolean> {
   return addresses.every((address) => !isNonPublicAddress(address));
 }
 
-async function resolveHostAddresses(hostname: string): Promise<string[]> {
+export async function resolveHostAddresses(hostname: string): Promise<string[]> {
   if (isIP(hostname)) return [hostname];
 
   let deadline: ReturnType<typeof setTimeout> | undefined;
@@ -130,7 +130,7 @@ async function resolveHostAddresses(hostname: string): Promise<string[]> {
 }
 
 /** IPv4-mapped IPv6 addresses such as `::ffff:127.0.0.1` are matched against the IPv4 ranges. */
-function isNonPublicAddress(address: string): boolean {
+export function isNonPublicAddress(address: string): boolean {
   const family = match(isIP(address))
     .with(4, () => "ipv4" as const)
     .otherwise(() => "ipv6" as const);

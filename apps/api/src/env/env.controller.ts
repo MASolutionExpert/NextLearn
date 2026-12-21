@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from "@nestjs/common";
+import { NotFoundException, Body, Controller, Get, Param, Post, UseGuards } from "@nestjs/common";
 import { PERMISSIONS } from "@repo/shared";
 import { Type } from "@sinclair/typebox";
 import { Validate } from "nestjs-typebox";
@@ -27,12 +27,15 @@ import {
 import { EnvService } from "src/env/services/env.service";
 import { LoginMethodsService } from "src/env/services/login-methods.service";
 
+import { MailSettingsService } from "./services/mail-settings.service";
+import { mailInput, mailView, mailResult, type MailInput } from "./mail.schema";
 @Controller("env")
 @UseGuards(PermissionsGuard)
 export class EnvController {
   constructor(
     private readonly envService: EnvService,
     private readonly loginMethodsService: LoginMethodsService,
+    private readonly mail: MailSettingsService,
   ) {}
 
   @Public()
@@ -143,6 +146,27 @@ export class EnvController {
     return new BaseResponse(setup);
   }
 
+  @Get("mail/settings")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ response: baseResponse(mailView) })
+  async mailSettings() {
+    return new BaseResponse(await this.mail.view());
+  }
+
+  @Post("mail/settings")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ request: [{ type: "body", schema: mailInput }], response: baseResponse(mailResult) })
+  async saveMailSettings(@Body() data: MailInput, @CurrentUser() user: CurrentUserType) {
+    return new BaseResponse(await this.mail.save(data, user));
+  }
+
+  @Post("mail/test")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ request: [{ type: "body", schema: mailInput }], response: baseResponse(mailResult) })
+  async testMail(@Body() data: MailInput) {
+    return new BaseResponse(await this.mail.test(data));
+  }
+
   @Get(":envName")
   @RequirePermission(PERMISSIONS.ENV_MANAGE)
   @Validate({
@@ -150,6 +174,7 @@ export class EnvController {
     response: baseResponse(getEnvResponseSchema),
   })
   async getEnvKey(@Param("envName") envName: string) {
+    if (envName === "TENANT_MAIL_TRANSPORT") throw new NotFoundException();
     return new BaseResponse(await this.envService.getEnv(envName));
   }
 }

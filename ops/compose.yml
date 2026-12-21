@@ -1,0 +1,66 @@
+name: nextlearn
+x-service: &base
+  restart: unless-stopped
+  logging:
+    driver: local
+services:
+  db:
+    <<: *base
+    image: pgvector/pgvector:pg16
+    env_file: ${NL_PRIVATE:?}/db.env
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d nextlearn"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  cache:
+    <<: *base
+    image: redis:8.0-M02-alpine3.20
+    command: ["redis-server","--appendonly","yes"]
+    volumes: [cache:/data]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  storage:
+    <<: *base
+    image: rustfs/rustfs@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
+    env_file: ${NL_PRIVATE:?}/rustfs.env
+    volumes: [objects:/data]
+    ports: ["127.0.0.1:29100:9000"]
+  api:
+    <<: *base
+    image: nextlearn-api:${NL_TAG:?}
+    env_file: ${NL_PRIVATE:?}/api.env
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+      storage: {condition: service_started}
+    ports: ["127.0.0.1:23120:3120"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3120/api/healthcheck').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 6s
+      retries: 10
+      start_period: 60s
+  web:
+    <<: *base
+    image: nextlearn-web:${NL_TAG:?}
+    ports: ["127.0.0.1:25173:80"]
+  gateway:
+    <<: *base
+    image: caddy:2-alpine
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${NL_PRIVATE:?}/caddy:/data
+    depends_on:
+      api: {condition: service_healthy}
+      web: {condition: service_started}
+volumes:
+  pg:
+  cache:
+  objects:

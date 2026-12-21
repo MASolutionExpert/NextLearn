@@ -1,3 +1,4 @@
+import { MailSettings } from "./MailSettings";
 import { useLocation } from "@remix-run/react";
 import { AlertTriangle, Check, ChevronDown, Eye, EyeOff, Plus, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -353,6 +354,7 @@ const Envs = () => {
           {t("adminEnvsView.overview.description")}
         </p>
       </header>
+      <MailSettings />
       <Tabs value={filter} onValueChange={(value) => setFilter(value as typeof filter)}>
         <div className="mb-6 overflow-x-auto border-b">
           <TabsList

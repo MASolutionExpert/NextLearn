@@ -1,3 +1,4 @@
+import { MailSettingsService } from "./services/mail-settings.service";
 import { forwardRef, Global, Module } from "@nestjs/common";
 
 import { EnvController } from "src/env/env.controller";
@@ -11,7 +12,18 @@ import { SettingsModule } from "src/settings/settings.module";
 @Module({
   controllers: [EnvController],
   imports: [forwardRef(() => SettingsModule)],
-  providers: [EnvService, EnvRepository, LoginMethodsService, LegacySSOEnforcementBackfillService],
-  exports: [EnvService, LoginMethodsService, LegacySSOEnforcementBackfillService],
+  providers: [
+    MailSettingsService,
+    EnvService,
+    EnvRepository,
+    LoginMethodsService,
+    LegacySSOEnforcementBackfillService,
+  ],
+  exports: [
+    MailSettingsService,
+    EnvService,
+    LoginMethodsService,
+    LegacySSOEnforcementBackfillService,
+  ],
 })
 export class EnvModule {}

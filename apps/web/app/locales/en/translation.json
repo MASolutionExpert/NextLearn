@@ -1,4 +1,27 @@
 {
+  "mailSettings": {
+    "title": "Email delivery",
+    "provider": "Provider",
+    "inherit": "Server default",
+    "disabled": "Disabled",
+    "clear": "Saving this option removes this organization’s custom credentials.",
+    "host": "SMTP host",
+    "security": "Port and encryption",
+    "user": "Username",
+    "password": "Password",
+    "keep": "Leave blank to keep the saved secret",
+    "region": "AWS region",
+    "from": "From address",
+    "sender": "Sender name",
+    "recipient": "Test recipient",
+    "save": "Save settings",
+    "verify": "Test connection",
+    "send": "Send test email",
+    "saved": "Settings saved.",
+    "verified": "Connection verified.",
+    "sent": "Provider accepted the test message. Check the recipient’s inbox.",
+    "error": "Request failed. Check the provider, credentials and sender address."
+  },
   "voiceLimits": {
     "request": {
       "title": "Request more time",

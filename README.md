@@ -1,30 +1,30 @@
 # NextLearn
 
-Independent LMS based on Selleo/Mentingo snapshot 7aa00136f746736f178df35ac4d3f34e68a40138. See LICENSE for the original MIT notice. MENTINGO.md is historical documentation. Its setup and demo seed commands must never target this installation.
+Independent LMS based on Selleo/Mentingo snapshot 7aa00136f746736f178df35ac4d3f34e68a40138. Keep the original MIT notice in LICENSE. MENTINGO.md documents the original development setup. Do not run demo seeds against a populated database.
 
-## Server preview
+## Docker preview
 
-Work in /srv/nextlearn/app. Use Node 24.22.3 and pnpm 10.34.9. The preview uses a Remix SPA, NestJS API, PostgreSQL 18 with vector, Redis 8.0-m02 (source tag matching Compose) and RustFS 1.1.0. Caddy terminates HTTPS. API, S3 and cache listeners are loopback-only. Service definitions are in ops. This host is a single development environment.
+The current development deployment uses ops/compose.yml. The original docker-compose.yml is still available for the base project. The preview runs NestJS on Node 24, Remix behind Nginx, Caddy for automatic HTTPS, PostgreSQL 16 with pgvector, Redis and RustFS. Caddy uses host networking on Linux. Only Caddy should accept public application traffic. The API, web and storage ports are bound to loopback. PostgreSQL and Redis are internal.
 
-Keep /srv/nextlearn/private mode 0700 and its files mode 0600. api.env contains database URLs, keys and the application origin. rustfs.env holds the matching RUSTFS_ACCESS_KEY and RUSTFS_SECRET_KEY. Never include secret files in Git, logs, screenshots or frontend builds. apps/web/.env contains only VITE_APP_URL and VITE_API_URL, both set to the HTTPS origin without a trailing slash. The generated client supplies /api.
+Use the existing host in /srv/nextlearn/app. Keep the compose interpolation file, db.env, api.env, rustfs.env and Caddy state outside the repository. NL_PRIVATE points to that private directory. NL_TAG identifies the tested API and web images. Use mode 0700 on the private directory and 0600 for credential files. Never export Docker inspection output or rendered configuration with secrets. Configure the registry mirror at the Docker daemon level if required by the network.
 
-## Build and update
+## Updating an existing deployment
 
-Run the following on the development host. Build sequentially to limit peak memory.
+Use the pinned Node and pnpm versions on Linux x86_64. Run tests before publishing. The build script accepts an image tag and needs Docker access. It builds from the workspace with the locked dependency tree, then packages production dependencies, compiled API and browser assets into separate images. Set only public VITE_API_URL and VITE_APP_URL to the HTTPS origin in apps/web/.env. Clear text secrets must never enter web builds.
 
-    export PATH=/srv/nextlearn/runtime/node_modules/.bin:$PATH
-    export NODE_OPTIONS=--max-old-space-size=3400
-    HUSKY=0 pnpm install --frozen-lockfile
-    pnpm exec turbo build --filter=api --filter=web --concurrency=1
+    ops/build-images.sh <tag>
+    docker compose --env-file /srv/nextlearn/private/docker/compose.env -f ops/compose.yml config --quiet
+    docker compose --env-file /srv/nextlearn/private/docker/compose.env -f ops/compose.yml up -d --wait --pull never
+    ops/check-preview.sh
 
-Run relevant tests against disposable infrastructure. Back up the database and storage before schema changes. From the repository root apply pending migrations in a subshell.
+Before changing NL_TAG take coordinated database, Redis, storage and key backups. Keep the previous image pair. API startup applies migrations. Roll back to the prior tag only after verifying schema compatibility, otherwise restore the corresponding backups in isolation first. Do not start the legacy systemd stack beside the Compose deployment. New installations require separate database role provisioning and a guarded first-admin bootstrap. This is an update procedure, not a production installer.
 
-    (set -a && . ../private/api.env && set +a && cd apps/api && pnpm db:migrate)
+## Email settings
 
-On a fresh migrated database only, source the same environment plus ../private/initial containing NL_ADMIN_PASSWORD. Provide NL_ADMIN_EMAIL and run pnpm db:seed-prod from apps/api. This initializes one tenant and one administrator transactionally. Change the password at first login and remove the bootstrap credential. Never run setup.sh, db:seed, seed-staging or truncate on this host.
+Open the existing admin integrations page at /admin/envs and expand Email delivery. Configuration is per organization, protected by ENV_MANAGE. Server default uses EMAIL_ADAPTER. Disabled rejects sending. Saving either removes the custom credentials. SMTP requires a public hostname with IPv4, authenticated TLS on 465 or mandatory STARTTLS on 587, 2525 or 25. SES uses region and API credentials. Use an authorized sender identity.
 
-After successful checks restart nextlearn-api, verify the journal, run ops/publish-web.sh and test the public sign-in page and API. Refresh the browser to see the new build. The previous web directory remains under /var/www/nextlearn for symlink rollback. Rebuild API from a compatible commit for rollback. Database rollback requires a verified backup and a compatibility check.
+Test connection checks SMTP authentication or SES quota access. Send test email requests delivery to the address entered in the form. Provider acceptance does not guarantee inbox delivery. Save explicitly to activate the configuration. Secrets are encrypted with the existing tenant secret service. Protect MASTER_KEY with the database backups. A saved secret can be retained when connection details are unchanged. Test email and real credentials are never required for CI.
 
-## Release gates
+## Release planning
 
-Provision separate production secrets and infrastructure, test restoration, restrict database privileges for administrative API paths, switch EMAIL_ADAPTER from disabled to smtp with valid credentials, isolate SCORM and user content origins, and run browser, access-control and load tests. LiveKit, external AI, payment and OAuth services require separate configuration. No vendor deployment workflow is active.
+Keep LiveKit. Add plugNmeet through a separate provider with independent enablement, credentials, capability discovery, class and webinar support, verified callbacks and reporting. Preserve the provider and external session ID for historical reports. Add other providers through the same contract later. Never move a running meeting automatically. The interactive installer is scheduled after the final component inventory, followed by clean-server installation and recovery tests.

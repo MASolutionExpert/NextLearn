@@ -1,4 +1,27 @@
 {
+  "mailSettings": {
+    "title": "Wysyłka e-mail",
+    "provider": "Dostawca",
+    "inherit": "Domyślne serwera",
+    "disabled": "Wyłączona",
+    "clear": "Zapis usunie własne dane dostępowe organizacji.",
+    "host": "Serwer SMTP",
+    "security": "Port i szyfrowanie",
+    "user": "Nazwa użytkownika",
+    "password": "Hasło",
+    "keep": "Pozostaw puste, aby zachować zapisany sekret",
+    "region": "Region AWS",
+    "from": "Adres nadawcy",
+    "sender": "Nazwa nadawcy",
+    "recipient": "Odbiorca testowy",
+    "save": "Zapisz",
+    "verify": "Testuj połączenie",
+    "send": "Wyślij wiadomość testową",
+    "saved": "Zapisano ustawienia.",
+    "verified": "Połączenie potwierdzone.",
+    "sent": "Dostawca przyjął wiadomość. Sprawdź skrzynkę.",
+    "error": "Sprawdź dostawcę, dane logowania i nadawcę."
+  },
   "voiceLimits": {
     "request": {
       "title": "Poproś o więcej czasu",

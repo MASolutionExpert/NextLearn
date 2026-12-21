@@ -9475,6 +9475,147 @@ export interface GetIsConfigSetupResponse {
   };
 }
 
+export interface MailSettingsResponse {
+  data: {
+    mode: "inherit" | "disabled" | "smtp" | "ses";
+    /**
+     * @maxLength 253
+     * @pattern ^[^\r\n\x00]*$
+     */
+    host: string;
+    /**
+     * @min 1
+     * @max 65535
+     */
+    port: number;
+    tls: "tls" | "starttls";
+    /**
+     * @maxLength 320
+     * @pattern ^[^\r\n\x00]*$
+     */
+    username: string;
+    /**
+     * @maxLength 40
+     * @pattern ^[^\r\n\x00]*$
+     */
+    region: string;
+    /**
+     * @maxLength 254
+     * @pattern ^[^\r\n\x00]*$
+     */
+    from: string;
+    /**
+     * @maxLength 100
+     * @pattern ^[^\r\n\x00]*$
+     */
+    sender: string;
+    hasPassword: boolean;
+    defaultAdapter: string;
+  };
+}
+
+export interface SaveMailSettingsBody {
+  mode: "inherit" | "disabled" | "smtp" | "ses";
+  /**
+   * @maxLength 253
+   * @pattern ^[^\r\n\x00]*$
+   */
+  host: string;
+  /**
+   * @min 1
+   * @max 65535
+   */
+  port: number;
+  tls: "tls" | "starttls";
+  /**
+   * @maxLength 320
+   * @pattern ^[^\r\n\x00]*$
+   */
+  username: string;
+  /**
+   * @maxLength 40
+   * @pattern ^[^\r\n\x00]*$
+   */
+  region: string;
+  /**
+   * @maxLength 254
+   * @pattern ^[^\r\n\x00]*$
+   */
+  from: string;
+  /**
+   * @maxLength 100
+   * @pattern ^[^\r\n\x00]*$
+   */
+  sender: string;
+  /**
+   * @maxLength 1024
+   * @pattern ^[^\r\n\x00]*$
+   */
+  password?: string;
+  /**
+   * @format email
+   * @maxLength 254
+   */
+  recipient?: string;
+}
+
+export interface SaveMailSettingsResponse {
+  data: {
+    ok: boolean;
+  };
+}
+
+export interface TestMailBody {
+  mode: "inherit" | "disabled" | "smtp" | "ses";
+  /**
+   * @maxLength 253
+   * @pattern ^[^\r\n\x00]*$
+   */
+  host: string;
+  /**
+   * @min 1
+   * @max 65535
+   */
+  port: number;
+  tls: "tls" | "starttls";
+  /**
+   * @maxLength 320
+   * @pattern ^[^\r\n\x00]*$
+   */
+  username: string;
+  /**
+   * @maxLength 40
+   * @pattern ^[^\r\n\x00]*$
+   */
+  region: string;
+  /**
+   * @maxLength 254
+   * @pattern ^[^\r\n\x00]*$
+   */
+  from: string;
+  /**
+   * @maxLength 100
+   * @pattern ^[^\r\n\x00]*$
+   */
+  sender: string;
+  /**
+   * @maxLength 1024
+   * @pattern ^[^\r\n\x00]*$
+   */
+  password?: string;
+  /**
+   * @format email
+   * @maxLength 254
+   */
+  recipient?: string;
+}
+
+export interface TestMailResponse {
+  data: {
+    ok: boolean;
+  };
+}
+
 export interface GetEnvKeyResponse {
   data: {
     name: string;
@@ -47505,6 +47646,52 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<GetIsConfigSetupResponse, any>({
         path: `/api/env/config/setup`,
         method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerMailSettings
+     * @request GET:/api/env/mail/settings
+     */
+    envControllerMailSettings: (params: RequestParams = {}) =>
+      this.request<MailSettingsResponse, any>({
+        path: `/api/env/mail/settings`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerSaveMailSettings
+     * @request POST:/api/env/mail/settings
+     */
+    envControllerSaveMailSettings: (data: SaveMailSettingsBody, params: RequestParams = {}) =>
+      this.request<SaveMailSettingsResponse, any>({
+        path: `/api/env/mail/settings`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerTestMail
+     * @request POST:/api/env/mail/test
+     */
+    envControllerTestMail: (data: TestMailBody, params: RequestParams = {}) =>
+      this.request<TestMailResponse, any>({
+        path: `/api/env/mail/test`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

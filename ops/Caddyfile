@@ -3,19 +3,17 @@ nextlearn.portablepowerbank.ir {
  header X-Content-Type-Options nosniff
  @backend path /api /api/* /socket.io/* /.well-known/workflow/*
  handle @backend {
-  reverse_proxy 127.0.0.1:3120
+  reverse_proxy 127.0.0.1:23120
  }
  @media path /nextlearn-media /nextlearn-media/*
  handle @media {
   header Content-Security-Policy "sandbox; default-src 'none'"
-  reverse_proxy 127.0.0.1:9100 {
+  reverse_proxy 127.0.0.1:29100 {
    header_up -Cookie
    header_down -Set-Cookie
   }
  }
  handle {
-  root * /var/www/nextlearn/current
-  try_files {path} /index.html
-  file_server
+  reverse_proxy 127.0.0.1:25173
  }
 }

@@ -1,4 +1,27 @@
 {
+  "mailSettings": {
+    "title": "Envío de correo",
+    "provider": "Proveedor",
+    "inherit": "Predeterminado del servidor",
+    "disabled": "Desactivado",
+    "clear": "Al guardar se eliminarán las credenciales personalizadas de la organización.",
+    "host": "Servidor SMTP",
+    "security": "Puerto y cifrado",
+    "user": "Usuario",
+    "password": "Contraseña",
+    "keep": "Dejar en blanco para conservar la clave",
+    "region": "Región AWS",
+    "from": "Correo del remitente",
+    "sender": "Nombre del remitente",
+    "recipient": "Destinatario de prueba",
+    "save": "Guardar",
+    "verify": "Probar conexión",
+    "send": "Enviar prueba",
+    "saved": "Configuración guardada.",
+    "verified": "Conexión verificada.",
+    "sent": "Mensaje aceptado. Revise la bandeja de entrada.",
+    "error": "Revise el proveedor, las credenciales y el remitente."
+  },
   "voiceLimits": {
     "request": {
       "title": "Solicitar más tiempo",

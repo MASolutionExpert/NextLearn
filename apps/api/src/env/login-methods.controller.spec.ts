@@ -1,3 +1,4 @@
+import type { MailSettingsService } from "./services/mail-settings.service";
 import { LOGIN_METHODS } from "@repo/shared";
 
 import { EnvController } from "./env.controller";
@@ -7,7 +8,11 @@ import type { LoginMethodsService } from "./services/login-methods.service";
 import type { CurrentUserType } from "src/common/types/current-user.type";
 
 const createController = (loginMethodsService: Partial<LoginMethodsService>) =>
-  new EnvController({} as EnvService, loginMethodsService as LoginMethodsService);
+  new EnvController(
+    {} as EnvService,
+    loginMethodsService as LoginMethodsService,
+    {} as MailSettingsService,
+  );
 
 describe("login method API", () => {
   it("exposes only boolean methods publicly and keeps setup separate", async () => {

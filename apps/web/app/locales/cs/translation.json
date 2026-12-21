@@ -1,4 +1,27 @@
 {
+  "mailSettings": {
+    "title": "Odesílání e-mailů",
+    "provider": "Poskytovatel",
+    "inherit": "Výchozí nastavení serveru",
+    "disabled": "Vypnuto",
+    "clear": "Uložením odstraníte vlastní přihlašovací údaje organizace.",
+    "host": "Server SMTP",
+    "security": "Port a šifrování",
+    "user": "Uživatelské jméno",
+    "password": "Heslo",
+    "keep": "Ponechte prázdné pro zachování klíče",
+    "region": "Oblast AWS",
+    "from": "Adresa odesílatele",
+    "sender": "Jméno odesílatele",
+    "recipient": "Testovací příjemce",
+    "save": "Uložit",
+    "verify": "Otestovat spojení",
+    "send": "Odeslat test",
+    "saved": "Nastavení uloženo.",
+    "verified": "Spojení ověřeno.",
+    "sent": "Zpráva přijata. Zkontrolujte schránku.",
+    "error": "Zkontrolujte poskytovatele, přihlašovací údaje a odesílatele."
+  },
   "voiceLimits": {
     "request": {
       "title": "Požádat o více času",

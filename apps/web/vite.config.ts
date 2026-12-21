@@ -120,7 +120,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       outDir: "build",
-      sourcemap: true,
+      sourcemap: process.env.BUILD_SOURCEMAPS !== "false",
       rollupOptions: {
         external: ["fsevents"],
         output: {
