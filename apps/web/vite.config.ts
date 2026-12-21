@@ -11,7 +11,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 import { routes } from "./routes";
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
   return {
@@ -30,32 +30,34 @@ export default defineConfig(({ mode }) => {
         ssr: false, // SPA MODE - Might migrate to React Router 7
         routes: (defineRoutes) => routes(defineRoutes, { includeDevRoutes: mode !== "production" }),
       }),
-      viteStaticCopy({
-        targets: [
-          {
-            src: "app/assets/svgs/app-signet.svg",
-            dest: "",
-          },
-          {
-            src: "app/locales/en/translation.json",
-            dest: "locales/en",
-          },
-          {
-            src: "app/locales/pl/translation.json",
-            dest: "locales/pl",
-          },
-          ...(process.env.NODE_ENV === "production"
-            ? [
-                { src: "app/assets/svgs/app-logo.svg", dest: "app/assets/svgs" },
-                { src: "app/assets/svgs/app-email-logo.svg", dest: "app/assets/svgs" },
-                {
-                  src: "app/assets/svgs/app-email-border-circle.svg",
-                  dest: "app/assets/svgs",
-                },
-              ]
-            : []),
-        ],
-      }),
+      // Remix removes the temporary server output during SPA generation. Only copy browser assets.
+      !isSsrBuild &&
+        viteStaticCopy({
+          targets: [
+            {
+              src: "app/assets/svgs/app-signet.svg",
+              dest: "",
+            },
+            {
+              src: "app/locales/en/translation.json",
+              dest: "locales/en",
+            },
+            {
+              src: "app/locales/pl/translation.json",
+              dest: "locales/pl",
+            },
+            ...(process.env.NODE_ENV === "production"
+              ? [
+                  { src: "app/assets/svgs/app-logo.svg", dest: "app/assets/svgs" },
+                  { src: "app/assets/svgs/app-email-logo.svg", dest: "app/assets/svgs" },
+                  {
+                    src: "app/assets/svgs/app-email-border-circle.svg",
+                    dest: "app/assets/svgs",
+                  },
+                ]
+              : []),
+          ],
+        }),
       tsconfigPaths(),
       sentryVitePlugin({
         org: env.SENTRY_ORG,

@@ -48,3 +48,13 @@ The webinar switch applies to new plugNmeet rooms. Moderators can present while 
 Allow HTTPS POST requests to /api/live-training/plugnmeet/webhook on each tenant host. The server verifies signed events and matches both room and session IDs. Attendance depends on delivery of participant events. Missed events are not reconstructed automatically. Session reports list downloadable artifacts including analytics when the provider generates them. The recording and artifact lists are requested on demand.
 
 Before production, test with a moderator and a student in separate browsers. Check permissions, reconnection, polls, ending the room from both sides, attendance durations, analytics and recording downloads. Confirm the remote server allows framing and the browser grants camera, microphone and screen sharing permissions.
+
+## Kavenegar SMS
+
+Open Settings → Environments → Kavenegar SMS at /settings?tab=environments#sms. Only administrators with ENV_MANAGE can manage these settings. Configure each organization independently. Enter its API key and optionally a sender line. Test connection reads the account credit in IRR without sending an SMS. Saving an empty key field keeps the existing key. Disable the service and select removal to erase the stored key. Keep API keys out of deployment logs, request recordings and frontend bundles. The provider includes credentials in API paths.
+
+After saving and enabling the service, Send test SMS submits a fixed Persian message to one Iranian mobile number. It can incur charges. The test endpoint allows one attempt per organization per minute. A returned message ID indicates acceptance. It does not confirm delivery. Check the provider panel if the request times out before trying again.
+
+For a future SMS login flow, configure the approved Kavenegar verification template name with a single %token placeholder. The server-side KavenegarService exposes sendText and sendVerificationCode for tenant-scoped calls. Verification uses the SMS channel and requires a compatible account and approved template. Confirm the template and fallback policy in Kavenegar before production. This adapter does not generate, store or validate codes. No SMS login or public sending endpoint is enabled.
+
+Provider reference: https://kavenegar.com/rest.html

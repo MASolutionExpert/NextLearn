@@ -9663,6 +9663,80 @@ export interface TestConferenceResponse {
   };
 }
 
+export interface SmsSettingsResponse {
+  data: {
+    enabled: boolean;
+    /**
+     * @maxLength 20
+     * @pattern ^[0-9]*$
+     */
+    sender: string;
+    /**
+     * @maxLength 100
+     * @pattern ^[a-zA-Z0-9-]*$
+     */
+    template: string;
+    hasKey: boolean;
+  };
+}
+
+export interface SaveSmsSettingsBody {
+  enabled: boolean;
+  /**
+   * @maxLength 20
+   * @pattern ^[0-9]*$
+   */
+  sender: string;
+  /**
+   * @maxLength 100
+   * @pattern ^[a-zA-Z0-9-]*$
+   */
+  template: string;
+  /**
+   * @minLength 1
+   * @maxLength 512
+   * @pattern ^[a-zA-Z0-9-]+$
+   */
+  key?: string;
+  removeKey?: boolean;
+}
+
+export interface SaveSmsSettingsResponse {
+  data: {
+    ok: boolean;
+  };
+}
+
+export interface CheckSmsBody {
+  /**
+   * @minLength 1
+   * @maxLength 512
+   * @pattern ^[a-zA-Z0-9-]+$
+   */
+  key?: string;
+}
+
+export interface CheckSmsResponse {
+  data: {
+    credit: number;
+  };
+}
+
+export interface SendTestSmsBody {
+  /**
+   * @minLength 10
+   * @maxLength 24
+   */
+  recipient: string;
+}
+
+export interface SendTestSmsResponse {
+  data: {
+    messageId: string;
+    status: number;
+  };
+}
+
 export interface MailSettingsResponse {
   data: {
     mode: "inherit" | "disabled" | "smtp" | "ses";
@@ -50123,6 +50197,68 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     envControllerTestConference: (data: TestConferenceBody, params: RequestParams = {}) =>
       this.request<TestConferenceResponse, any>({
         path: `/api/env/conference/test`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerSmsSettings
+     * @request GET:/api/env/sms/settings
+     */
+    envControllerSmsSettings: (params: RequestParams = {}) =>
+      this.request<SmsSettingsResponse, any>({
+        path: `/api/env/sms/settings`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerSaveSmsSettings
+     * @request POST:/api/env/sms/settings
+     */
+    envControllerSaveSmsSettings: (data: SaveSmsSettingsBody, params: RequestParams = {}) =>
+      this.request<SaveSmsSettingsResponse, any>({
+        path: `/api/env/sms/settings`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerCheckSms
+     * @request POST:/api/env/sms/check
+     */
+    envControllerCheckSms: (data: CheckSmsBody, params: RequestParams = {}) =>
+      this.request<CheckSmsResponse, any>({
+        path: `/api/env/sms/check`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerSendTestSms
+     * @request POST:/api/env/sms/test
+     */
+    envControllerSendTestSms: (data: SendTestSmsBody, params: RequestParams = {}) =>
+      this.request<SendTestSmsResponse, any>({
+        path: `/api/env/sms/test`,
         method: "POST",
         body: data,
         type: ContentType.Json,

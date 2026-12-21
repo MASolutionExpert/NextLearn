@@ -1,3 +1,17 @@
+import { KavenegarService } from "./services/kavenegar.service";
+import {
+  SMS_KEY,
+  smsInput,
+  smsTest,
+  smsRecipient,
+  smsView,
+  smsResult,
+  accountResult,
+  sendResult,
+  type SmsInput,
+  type SmsTest,
+  type SmsRecipient,
+} from "./sms.schema";
 import { NotFoundException, Body, Controller, Get, Param, Post, UseGuards } from "@nestjs/common";
 import { PERMISSIONS } from "@repo/shared";
 import { Type } from "@sinclair/typebox";
@@ -37,6 +51,7 @@ export class EnvController {
     private readonly envService: EnvService,
     private readonly loginMethodsService: LoginMethodsService,
     private readonly mail: MailSettingsService,
+    private readonly kavenegarService: KavenegarService,
   ) {}
 
   @Public()
@@ -174,6 +189,33 @@ export class EnvController {
     return new BaseResponse(await this.envService.setConference(input, actor, true));
   }
 
+  @Get("sms/settings")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ response: baseResponse(smsView) })
+  async smsSettings() {
+    return new BaseResponse(await this.kavenegarService.view());
+  }
+  @Post("sms/settings")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ request: [{ type: "body", schema: smsInput }], response: baseResponse(smsResult) })
+  async saveSmsSettings(@Body() input: SmsInput, @CurrentUser() actor: CurrentUserType) {
+    return new BaseResponse(await this.kavenegarService.save(input, actor));
+  }
+  @Post("sms/check")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ request: [{ type: "body", schema: smsTest }], response: baseResponse(accountResult) })
+  async checkSms(@Body() input: SmsTest) {
+    return new BaseResponse(await this.kavenegarService.account(input.key));
+  }
+  @Post("sms/test")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({
+    request: [{ type: "body", schema: smsRecipient }],
+    response: baseResponse(sendResult),
+  })
+  async sendTestSms(@Body() input: SmsRecipient, @CurrentUser() actor: CurrentUserType) {
+    return new BaseResponse(await this.kavenegarService.sendTest(input.recipient, actor));
+  }
   @Get("mail/settings")
   @RequirePermission(PERMISSIONS.ENV_MANAGE)
   @Validate({ response: baseResponse(mailView) })
@@ -202,7 +244,7 @@ export class EnvController {
     response: baseResponse(getEnvResponseSchema),
   })
   async getEnvKey(@Param("envName") envName: string) {
-    if (envName === CONFERENCE_KEY || envName === "TENANT_MAIL_TRANSPORT")
+    if (envName === SMS_KEY || envName === CONFERENCE_KEY || envName === "TENANT_MAIL_TRANSPORT")
       throw new NotFoundException();
     return new BaseResponse(await this.envService.getEnv(envName));
   }

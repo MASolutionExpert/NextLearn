@@ -1,3 +1,4 @@
+import type { KavenegarService } from "./services/kavenegar.service";
 import type { MailSettingsService } from "./services/mail-settings.service";
 import { LOGIN_METHODS } from "@repo/shared";
 
@@ -12,6 +13,7 @@ const createController = (loginMethodsService: Partial<LoginMethodsService>) =>
     {} as EnvService,
     loginMethodsService as LoginMethodsService,
     {} as MailSettingsService,
+    {} as KavenegarService,
   );
 
 describe("login method API", () => {

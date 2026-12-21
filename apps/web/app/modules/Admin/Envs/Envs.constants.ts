@@ -4,6 +4,7 @@ import {
   CalendarSync,
   Clapperboard,
   Mail,
+  MessageSquareText,
   Milestone,
   Presentation,
   ShieldCheck,
@@ -227,6 +228,12 @@ export const ENV_GROUPS = [
     secretNames: ["LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"],
   },
   {
+    id: "sms",
+    titleKey: "sms.title",
+    descriptionKey: "sms.description",
+    secretNames: [],
+  },
+  {
     id: "mail",
     titleKey: "mailSettings.title",
     descriptionKey: "mailSettings.description",
@@ -283,6 +290,7 @@ export const ENV_GROUP_PRESENTATION = {
   payments: { icon: WalletCards, category: "payments", services: ["stripe"] },
   videoStreaming: { icon: Clapperboard, category: "video", services: ["bunny"] },
   artificialIntelligence: { icon: BrainCircuit, category: "ai", services: ["openAI", "luma"] },
+  sms: { icon: MessageSquareText, category: "sms", services: [] },
   mail: { icon: Mail, category: "mail", services: [] },
   liveTraining: { icon: Presentation, category: "liveTraining", services: ["livekit"] },
   phishingSimulations: { icon: ShieldCheck, category: "security", services: ["phishing"] },

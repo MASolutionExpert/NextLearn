@@ -1,3 +1,4 @@
+import { KavenegarService } from "./services/kavenegar.service";
 import { MailSettingsService } from "./services/mail-settings.service";
 import { forwardRef, Global, Module } from "@nestjs/common";
 
@@ -14,6 +15,7 @@ import { SettingsModule } from "src/settings/settings.module";
   imports: [forwardRef(() => SettingsModule)],
   providers: [
     MailSettingsService,
+    KavenegarService,
     EnvService,
     EnvRepository,
     LoginMethodsService,
@@ -21,6 +23,7 @@ import { SettingsModule } from "src/settings/settings.module";
   ],
   exports: [
     MailSettingsService,
+    KavenegarService,
     EnvService,
     LoginMethodsService,
     LegacySSOEnforcementBackfillService,

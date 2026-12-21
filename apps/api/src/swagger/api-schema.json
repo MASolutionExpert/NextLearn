@@ -13114,6 +13114,102 @@
         }
       }
     },
+    "/api/env/sms/settings": {
+      "get": {
+        "operationId": "EnvController_smsSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "EnvController_saveSmsSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSmsSettingsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveSmsSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/env/sms/check": {
+      "post": {
+        "operationId": "EnvController_checkSms",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckSmsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckSmsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/env/sms/test": {
+      "post": {
+        "operationId": "EnvController_sendTestSms",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendTestSmsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendTestSmsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/env/mail/settings": {
       "get": {
         "operationId": "EnvController_mailSettings",
@@ -78138,6 +78234,161 @@
             },
             "required": [
               "ok"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SmsSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "sender": {
+                "maxLength": 20,
+                "pattern": "^[0-9]*$",
+                "type": "string"
+              },
+              "template": {
+                "maxLength": 100,
+                "pattern": "^[a-zA-Z0-9-]*$",
+                "type": "string"
+              },
+              "hasKey": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled",
+              "sender",
+              "template",
+              "hasKey"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SaveSmsSettingsBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "sender": {
+            "maxLength": 20,
+            "pattern": "^[0-9]*$",
+            "type": "string"
+          },
+          "template": {
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9-]*$",
+            "type": "string"
+          },
+          "key": {
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[a-zA-Z0-9-]+$",
+            "type": "string"
+          },
+          "removeKey": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "sender",
+          "template"
+        ]
+      },
+      "SaveSmsSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CheckSmsBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "key": {
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[a-zA-Z0-9-]+$",
+            "type": "string"
+          }
+        }
+      },
+      "CheckSmsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "credit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "credit"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SendTestSmsBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "recipient": {
+            "minLength": 10,
+            "maxLength": 24,
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient"
+        ]
+      },
+      "SendTestSmsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": "string"
+              },
+              "status": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "messageId",
+              "status"
             ]
           }
         },

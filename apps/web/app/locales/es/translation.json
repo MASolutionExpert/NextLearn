@@ -1,4 +1,26 @@
 {
+  "sms": {
+    "title": "Kavenegar SMS",
+    "description": "Connect Kavenegar for text messages and configure a verification template.",
+    "enabled": "Enable SMS delivery",
+    "key": "Kavenegar API key",
+    "keep": "A key is stored. Leave blank to keep it.",
+    "clear": "Remove stored key on save",
+    "sender": "Sender number",
+    "default": "Optional. Leave blank for the default account line.",
+    "template": "Verification template name",
+    "hint": "Enter the approved English template name for %token. Optional for ordinary text messages.",
+    "recipient": "Test mobile number",
+    "cost": "A test SMS incurs charges. Save and enable SMS first. Limit one per minute.",
+    "check": "Test connection",
+    "send": "Send test SMS",
+    "credit": "Connected. Remaining credit is {{amount}} IRR.",
+    "accepted": "Kavenegar accepted message {{id}}. Delivery has not been checked.",
+    "saved": "SMS settings saved.",
+    "loading": "Checking…",
+    "cooldown": "Wait a minute before sending another test.",
+    "error": "Request failed. Check your key, balance, sender and mobile number."
+  },
   "conference": {
     "title": "Conferencing engines",
     "help": "Choose the preferred engine for new sessions. Configure LiveKit credentials below. The options below apply to plugNmeet and require support on its server.",

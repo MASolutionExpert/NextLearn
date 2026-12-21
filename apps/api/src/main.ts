@@ -42,7 +42,17 @@ async function bootstrap() {
   if (process.env.SENTRY_DSN) {
     Sentry.init({
       dsn: process.env.SENTRY_DSN,
-      integrations: [nodeProfilingIntegration()],
+      // The SMS API key is part of the provider URL. Exclude both spans and breadcrumbs.
+      integrations: [
+        nodeProfilingIntegration(),
+        Sentry.nativeNodeFetchIntegration({
+          ignoreOutgoingRequests: (url) => url.includes("api.kavenegar.com/"),
+        }),
+      ],
+      beforeSend(event) {
+        if (event.request?.url?.includes("/api/env/sms/")) delete event.request.data;
+        return event;
+      },
       tracesSampleRate: 1.0,
       profilesSampleRate: 1.0,
       environment: environmentValidation(String(process.env.NODE_ENV)),

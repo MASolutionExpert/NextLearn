@@ -1,3 +1,5 @@
+import { SmsSettings } from "./SmsSettings";
+import { useSmsSettings } from "~/api/queries/admin/useSmsSettings";
 import { ConfigurationStatus } from "~/modules/Dashboard/Settings/components/admin/ConfigurationStatus";
 import { ConferenceSettings, useConferenceSettings } from "./ConferenceSettings";
 import { MailSettings, useMailSettings } from "./MailSettings";
@@ -270,7 +272,9 @@ const GroupEditor = ({ group, status, missingKeys, active, onClose }: GroupEdito
           </p>
         </div>
       )}
-      {group.id === "mail" ? (
+      {group.id === "sms" ? (
+        <SmsSettings />
+      ) : group.id === "mail" ? (
         <MailSettings />
       ) : group.id === "liveTraining" ? (
         <ConferenceSettings onClose={discardChanges} saveLiveKit={handleSubmit(saveSecrets)}>
@@ -327,6 +331,7 @@ const Envs = () => {
   }, [hash]);
 
   const { data: mail } = useMailSettings();
+  const { data: sms } = useSmsSettings();
   const { data: conference } = useConferenceSettings();
   const groups = ENV_GROUPS.map((group) => {
     const services: readonly string[] = ENV_GROUP_PRESENTATION[group.id].services;
@@ -342,6 +347,18 @@ const Envs = () => {
       .filter(({ service }) => services.includes(service))
       .flatMap(({ missingKeys }) => missingKeys)
       .filter((key) => (group.secretNames as readonly string[]).includes(key));
+    if (group.id === "sms")
+      return {
+        group,
+        missingKeys: [],
+        configuredCount: 0,
+        caption: "Kavenegar",
+        status: !sms
+          ? ENV_STATUS.UNKNOWN
+          : sms.enabled && sms.hasKey
+            ? ENV_STATUS.CONFIGURED
+            : ENV_STATUS.NOT_CONFIGURED,
+      };
     if (group.id === "mail") {
       const adapter = mail?.mode === "inherit" ? mail.defaultAdapter : mail?.mode;
       return {
@@ -557,7 +574,10 @@ const Envs = () => {
                         "sm:order-9 xl:order-5": index >= 8,
                       })}
                     >
-                      {(active || (group.id !== "liveTraining" && group.id !== "mail")) && (
+                      {(active ||
+                        (group.id !== "liveTraining" &&
+                          group.id !== "mail" &&
+                          group.id !== "sms")) && (
                         <GroupEditor
                           group={group}
                           status={status}
