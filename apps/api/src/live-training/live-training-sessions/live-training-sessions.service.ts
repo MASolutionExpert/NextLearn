@@ -7,6 +7,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import {
+  SYSTEM_ROLE_SLUGS,
   LIVE_TRAINING_DELIVERY_TYPES,
   LIVE_TRAINING_PARTICIPANT_ROLES,
   LIVE_TRAINING_SESSION_STATUSES,
@@ -346,19 +347,22 @@ export class LiveTrainingSessionsService {
     }
 
     const role = this.getParticipantRole(liveTraining, currentUser);
+    const teacher =
+      role === LIVE_TRAINING_PARTICIPANT_ROLES.HOST &&
+      currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER);
     const identity = this.liveKitService.buildParticipantIdentity(currentSession.id, user.id);
     const canManageSession = this.canManageSession(liveTraining, currentUser);
     const token = await this.liveKitService.createParticipantToken({
       roomName: session.livekitRoomName,
       identity,
-      displayName: user.fullName,
+      displayName: teacher ? [user.fullName, "(استاد)"].filter(Boolean).join(" ") : user.fullName,
       metadata: {
         liveTrainingId,
         sessionId: currentSession.id,
         userId: user.id,
         role,
       },
-      attributes: { userId: user.id },
+      attributes: { userId: user.id, ...(teacher ? { teachingRole: "trainer" } : {}) },
       canPublishAudio:
         canManageSession || liveTraining.settings.viewerPermissions.microphoneEnabled,
       canPublishVideo: canManageSession || liveTraining.settings.viewerPermissions.cameraEnabled,

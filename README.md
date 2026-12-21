@@ -25,6 +25,14 @@ Open the existing admin integrations page at /admin/envs and expand Email delive
 
 Test connection checks SMTP authentication or SES quota access. Send test email requests delivery to the address entered in the form. Provider acceptance does not guarantee inbox delivery. Save explicitly to activate the configuration. Secrets are encrypted with the existing tenant secret service. Protect MASTER_KEY with the database backups. A saved secret can be retained when connection details are unchanged. Test email and real credentials are never required for CI.
 
+## Role permissions
+
+Open Users → Permissions matrix to compare grants for the current organization. Select a role, change its checkboxes and save. Restore defaults removes that role’s local customization. A user with several roles gets the union of their grants. Navigation follows the existing route requirements and enabled features. Public routes remain public.
+
+Only administrators with user management access outside support mode may edit the matrix. The administrator role, core self-service access and privileged capabilities outside the selected role’s allowed set are locked. Student creation by a Content Creator uses the standard user creation flow with a single student role and no managed groups. Trainers can view active user names and assigned courses. The trainer label is included in LiveKit credentials for assigned trainer hosts.
+
+Saving replaces grants in one tenant-scoped transaction. The role stays a system role while its default rule set becomes tenant-owned. Both startup backfill and system role repair preserve tenant-owned grants. A reset opts back into future defaults. Existing access tokens for assigned users are invalidated after changes. Keep a database backup before rollout. Rolling back to a build without this policy can reintroduce revoked grants during startup.
+
 ## Release planning
 
 Keep LiveKit. Add plugNmeet through a separate provider with independent enablement, credentials, capability discovery, class and webinar support, verified callbacks and reporting. Preserve the provider and external session ID for historical reports. Add other providers through the same contract later. Never move a running meeting automatically. The interactive installer is scheduled after the final component inventory, followed by clean-server installation and recovery tests.

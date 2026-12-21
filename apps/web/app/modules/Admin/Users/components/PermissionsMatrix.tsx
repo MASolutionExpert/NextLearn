@@ -11,6 +11,7 @@ import {
 import type { PermissionKey } from "@repo/shared";
 
 type PermissionsMatrixProps = {
+  control?: (key: PermissionKey, description: string) => React.ReactNode;
   roles: PermissionMatrixRole[];
   permissionsOrder: PermissionKey[];
   title?: string;
@@ -20,6 +21,7 @@ type PermissionsMatrixProps = {
 };
 
 export const PermissionsMatrix = ({
+  control,
   roles,
   permissionsOrder,
   title,
@@ -73,13 +75,13 @@ export const PermissionsMatrix = ({
         <table className="w-full caption-bottom bg-background text-sm">
           <thead className="[&_tr]:border-b">
             <tr className="border-b">
-              <th className="sticky top-0 z-30 h-12 min-w-80 bg-background px-4 text-left align-middle font-medium text-muted-foreground">
+              <th className="sticky top-0 z-30 h-12 min-w-44 sm:min-w-80 bg-background px-4 text-start align-middle font-medium text-muted-foreground">
                 {t("adminUsersView.permissionsMatrix.permission")}
               </th>
               {roles.map((role) => (
                 <th
                   key={role.slug}
-                  className="sticky top-0 z-30 h-12 min-w-fit px-4 bg-background text-left align-middle font-medium text-muted-foreground"
+                  className="sticky top-0 z-30 h-12 min-w-fit px-4 bg-background text-start align-middle font-medium text-muted-foreground"
                 >
                   <Badge className="grid place-items-center whitespace-nowrap" variant="secondary">
                     {role.label}
@@ -116,11 +118,12 @@ export const PermissionsMatrix = ({
                           key={`${row.permission}-${role.slug}`}
                           className="p-4 text-center align-middle"
                         >
-                          {granted ? (
-                            <Check className="mx-auto size-4 text-primary-700" />
-                          ) : (
-                            <Minus className="mx-auto size-4 text-neutral-500" />
-                          )}
+                          {control?.(row.permission, getPermissionDescription(row.permission)) ??
+                            (granted ? (
+                              <Check className="mx-auto size-4 text-primary-700" />
+                            ) : (
+                              <Minus className="mx-auto size-4 text-neutral-500" />
+                            ))}
                         </td>
                       );
                     })}

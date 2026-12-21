@@ -68,3 +68,13 @@ describe("checkRouteAccess", () => {
     expect(checkRouteAccess("non/existing/route", [PERMISSIONS.USER_MANAGE])).toBe(false);
   });
 });
+
+it("separates student creation and directory viewing from unrestricted user management", () => {
+  for (const key of [PERMISSIONS.USER_DIRECTORY_READ, PERMISSIONS.USER_CREATE_STUDENT]) {
+    expect(checkRouteAccess("admin/users", [key])).toBe(true);
+    expect(checkRouteAccess("admin/users/123", [key])).toBe(false);
+    expect(checkRouteAccess("admin/users/new", [key])).toBe(
+      key === PERMISSIONS.USER_CREATE_STUDENT,
+    );
+  }
+});

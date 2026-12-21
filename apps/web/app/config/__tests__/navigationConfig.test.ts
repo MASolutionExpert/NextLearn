@@ -95,7 +95,7 @@ describe("mapNavigationItems", () => {
     });
   });
 
-  it("should handle items with wildcard routes", () => {
+  it("uses the directory access requirement for the users link", () => {
     const items: NavigationItem[] = [
       {
         label: "users",
@@ -115,7 +115,11 @@ describe("mapNavigationItems", () => {
     const mapped = mappedGroups[0].items;
 
     expect(mapped[0].accessRequirement).toEqual({
-      allOf: [PERMISSIONS.USER_MANAGE],
+      anyOf: [
+        PERMISSIONS.USER_MANAGE,
+        PERMISSIONS.USER_DIRECTORY_READ,
+        PERMISSIONS.USER_CREATE_STUDENT,
+      ],
     });
   });
 

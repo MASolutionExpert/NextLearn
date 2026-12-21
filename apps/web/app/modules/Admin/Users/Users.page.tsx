@@ -1,5 +1,5 @@
 import { Link, useNavigate, type MetaFunction } from "@remix-run/react";
-import { DIRECTORY_SYNC_ERROR_KEYS, PERMISSIONS, SYSTEM_ROLE_PERMISSIONS } from "@repo/shared";
+import { DIRECTORY_SYNC_ERROR_KEYS, PERMISSIONS } from "@repo/shared";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import {
   Archive,
@@ -42,7 +42,9 @@ import { useToast } from "~/components/ui/use-toast";
 import { cn } from "~/lib/utils";
 import { type DropdownItems, EditDropdown } from "~/modules/Admin/Users/components/EditDropdown";
 import { EditModal } from "~/modules/Admin/Users/components/EditModal";
-import { PermissionsMatrix } from "~/modules/Admin/Users/components/PermissionsMatrix";
+import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
+import { LimitedUsers } from "./components/LimitedUsers";
+import { RoleEditor } from "./components/RoleEditor";
 import { getRoleLabel } from "~/modules/Admin/Users/utils/getRoleLabel";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 import { setPageTitle } from "~/utils/setPageTitle";
@@ -54,7 +56,6 @@ import { getUsersTableColumns } from "./components/UsersTable.columns";
 import { UsersTableFilters } from "./components/UsersTableFilters";
 import { useUsersTableFilters } from "./hooks/useUsersTableFilters";
 
-import type { PermissionKey } from "@repo/shared";
 import type { BulkAssignUsersToGroupBody } from "~/api/generated-api";
 
 const MailKey = ({ className }: { className?: string }) => (
@@ -69,6 +70,18 @@ type ModalTypes = "group" | "role" | "delete" | "archive" | "passwordEmail" | nu
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.users");
 
 const Users = () => {
+  const { data: actor } = useCurrentUserSessionSuspense();
+  const permissions = actor?.permissions ?? [];
+  return permissions.includes(PERMISSIONS.USER_MANAGE) ? (
+    <ManagedUsers />
+  ) : (
+    <LimitedUsers
+      read={permissions.includes(PERMISSIONS.USER_DIRECTORY_READ)}
+      create={permissions.includes(PERMISSIONS.USER_CREATE_STUDENT)}
+    />
+  );
+};
+const ManagedUsers = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
@@ -120,20 +133,6 @@ const Users = () => {
     totalItems: userData.pagination.totalItems,
     setPage: filters.setPage,
   });
-
-  const permissionsOrder = useMemo(() => Object.values(PERMISSIONS) as PermissionKey[], []);
-
-  const systemRolesForMatrix = useMemo(
-    () =>
-      roles
-        .filter((role) => role.isSystem)
-        .map((role) => ({
-          slug: role.slug,
-          label: getRoleLabel(role.slug, t, roles),
-          permissions: SYSTEM_ROLE_PERMISSIONS[role.slug] ?? [],
-        })),
-    [roles, t],
-  );
 
   const dropdownItems: DropdownItems[] = [
     {
@@ -274,7 +273,7 @@ const Users = () => {
               <DialogTitle>{t("adminUsersView.permissionsMatrix.title")}</DialogTitle>
             </DialogHeader>
             <div className="overflow-auto">
-              <PermissionsMatrix roles={systemRolesForMatrix} permissionsOrder={permissionsOrder} />
+              <RoleEditor />
             </div>
           </DialogContent>
         </Dialog>

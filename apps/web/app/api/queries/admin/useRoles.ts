@@ -21,8 +21,8 @@ export const rolesQueryOptions = (options: QueryOptions = { enabled: true }) => 
   ...options,
 });
 
-export function useRoles() {
-  return useQuery(rolesQueryOptions());
+export function useRoles(options?: QueryOptions) {
+  return useQuery(rolesQueryOptions(options));
 }
 
 export function useRolesSuspense() {

@@ -62,6 +62,7 @@ import { buildAnonymizedUserIdentity } from "src/user/utils/deleted-user.utils";
 import { haveSameDistinctValues } from "src/user/utils/set-equality.utils";
 import { WsGateway } from "src/websocket/websocket.gateway";
 
+import { authorizeCreation, editableGrants, roleGrants } from "./role-policy";
 import { UserSortFields, type UsersQuery } from "./schemas/userQuery";
 import { USER_LONG_INACTIVITY_DAYS, USER_SHORT_INACTIVITY_DAYS } from "./user.constants";
 
@@ -132,6 +133,38 @@ export class UserService {
       data: usersWithProfilePictures,
       pagination: { totalItems, page, perPage },
     };
+  }
+
+  public directory(tenantId: UUIDType, page: number) {
+    return this.userRepository.directory(tenantId, page);
+  }
+
+  public async permissionMatrix(actor: CurrentUserType) {
+    return Promise.all(
+      Object.values(SYSTEM_ROLE_SLUGS).map(async (slug) => ({
+        slug,
+        permissions: await this.userAccessService.getPermissionsForRoleSlugs(
+          [slug],
+          actor.tenantId,
+        ),
+        editable:
+          !actor.isSupportMode && actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN)
+            ? editableGrants(slug)
+            : [],
+      })),
+    );
+  }
+
+  public async updatePermissionMatrix(
+    actor: CurrentUserType,
+    input: { slug: string; selected: string[]; reset: boolean },
+  ) {
+    const { role, grants } = roleGrants(actor, input.slug, input.selected, input.reset);
+    const ids = await this.tenantDbRunnerService.transactionWithHandle((db) =>
+      this.userAccessService.saveRoleGrants(actor.tenantId, role, grants, input.reset, db),
+    );
+    await this.expireAccessTokensAndNotifyUsers(ids);
+    return this.permissionMatrix(actor);
   }
 
   public async getRoles(tenantId: UUIDType) {
@@ -453,6 +486,8 @@ export class UserService {
     dbInstance?: DatabasePg,
     context: CreateUserContext = { flowType: USER_CREATION_FLOW_TYPE.PASSWORD_REMINDER },
   ) {
+    if (context.flowType === USER_CREATION_FLOW_TYPE.ADMIN)
+      data = authorizeCreation(context.creator, data);
     const createUser = async (trx: DatabasePg) => {
       await this.assertUserEmailAvailable(data.email, trx);
 

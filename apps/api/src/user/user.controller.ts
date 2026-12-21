@@ -116,6 +116,24 @@ import type { ArchiveUsersSchemaResponse } from "./schemas/archiveUsers.schema";
 import type { UsersFilterSchema } from "./schemas/userQuery";
 import type { Static } from "@sinclair/typebox";
 
+const matrixResponse = baseResponse(
+  Type.Array(
+    Type.Object({
+      slug: Type.String(),
+      permissions: Type.Array(Type.String()),
+      editable: Type.Array(Type.String()),
+    }),
+  ),
+);
+const matrixUpdate = Type.Object(
+  {
+    slug: Type.String(),
+    selected: Type.Array(Type.String(), { uniqueItems: true, maxItems: 200 }),
+    reset: Type.Boolean(),
+  },
+  { additionalProperties: false },
+);
+
 @Controller("user")
 export class UserController {
   constructor(
@@ -123,6 +141,43 @@ export class UserController {
     private readonly userImportService: UserImportService,
     private readonly userPasswordEmailService: UserPasswordEmailService,
   ) {}
+
+  @Get("directory")
+  @RequirePermission(PERMISSIONS.USER_DIRECTORY_READ)
+  @Validate({
+    request: [
+      {
+        type: "query",
+        name: "page",
+        schema: Type.Number({ minimum: 1, maximum: 1000000, multipleOf: 1 }),
+      },
+    ],
+    response: baseResponse(
+      Type.Array(
+        Type.Object({ id: UUIDSchema, firstName: Type.String(), lastName: Type.String() }),
+      ),
+    ),
+  })
+  async getUserDirectory(@Query("page") page: number, @CurrentUser() actor: CurrentUserType) {
+    return new BaseResponse(await this.usersService.directory(actor.tenantId, page ?? 1));
+  }
+
+  @Get("permission-matrix")
+  @RequirePermission(PERMISSIONS.USER_MANAGE)
+  @Validate({ response: matrixResponse })
+  async getPermissionMatrix(@CurrentUser() actor: CurrentUserType) {
+    return new BaseResponse(await this.usersService.permissionMatrix(actor));
+  }
+
+  @Patch("permission-matrix")
+  @RequirePermission(PERMISSIONS.USER_MANAGE)
+  @Validate({ response: matrixResponse, request: [{ type: "body", schema: matrixUpdate }] })
+  async updatePermissionMatrix(
+    @Body() data: { slug: string; selected: string[]; reset: boolean },
+    @CurrentUser() actor: CurrentUserType,
+  ) {
+    return new BaseResponse(await this.usersService.updatePermissionMatrix(actor, data));
+  }
 
   @Get("all")
   @RequirePermission(PERMISSIONS.USER_MANAGE)
@@ -498,7 +553,7 @@ export class UserController {
   }
 
   @Post()
-  @RequirePermission(PERMISSIONS.USER_MANAGE)
+  @RequirePermission(PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_CREATE_STUDENT)
   @Validate({
     response: baseResponse(Type.Object({ id: UUIDSchema, message: Type.String() })),
     request: [{ type: "body", schema: createUserSchema }],

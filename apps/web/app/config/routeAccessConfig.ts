@@ -195,6 +195,14 @@ export const routeAccessConfig = createRouteConfig({
     allOf: [PERMISSIONS.LEARNING_PATH_CREATE],
   },
   "admin/development-paths/:id": LEARNING_PATH_ADMIN_ACCESS,
+  "admin/users": {
+    anyOf: [
+      PERMISSIONS.USER_MANAGE,
+      PERMISSIONS.USER_DIRECTORY_READ,
+      PERMISSIONS.USER_CREATE_STUDENT,
+    ],
+  },
+  "admin/users/new": { anyOf: [PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_CREATE_STUDENT] },
   "admin/users/*": USER_MANAGEMENT_ACCESS,
   "admin/automations": {
     anyOf: [

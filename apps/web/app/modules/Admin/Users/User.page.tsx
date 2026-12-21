@@ -1,5 +1,6 @@
 import { useParams } from "@remix-run/react";
-import { PERMISSIONS, SYSTEM_ROLE_PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
+import { useMatrix } from "./components/RoleEditor";
+import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { startCase } from "lodash-es";
 import { Info, KeyRound, UserCircle2 } from "lucide-react";
 import { useMemo } from "react";
@@ -79,14 +80,20 @@ const User = () => {
     SYSTEM_ROLE_SLUGS.GROUP_MANAGER,
   );
 
+  const { data: matrix } = useMatrix();
   const userPermissionsUnion = useMemo(
     () =>
       buildPermissionsUnionForRoleSlugs({
         roleSlugs: userRoleSlugs,
-        permissionsByRoleSlug: SYSTEM_ROLE_PERMISSIONS,
+        permissionsByRoleSlug: Object.fromEntries(
+          (matrix ?? []).map((row) => [
+            row.slug,
+            permissionsOrder.filter((key) => row.permissions.includes(key)),
+          ]),
+        ),
         permissionsOrder,
       }),
-    [permissionsOrder, userRoleSlugs],
+    [permissionsOrder, userRoleSlugs, matrix],
   );
 
   const permissionsRole = useMemo(
@@ -238,7 +245,11 @@ const User = () => {
                   <h3 className="h5 text-neutral-950">{t("adminUserView.permissions.title")}</h3>
                 </div>
               </div>
-              <PermissionsMatrix roles={permissionsRole} permissionsOrder={permissionsOrder} />
+              {matrix ? (
+                <PermissionsMatrix roles={permissionsRole} permissionsOrder={permissionsOrder} />
+              ) : (
+                <p>{t("common.button.loading")}</p>
+              )}
             </div>
           </TabsContent>
         </Tabs>

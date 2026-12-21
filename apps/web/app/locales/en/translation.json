@@ -2752,8 +2752,15 @@
         "forum_post_create": "Reply in forum topics.",
         "forum_post_delete": "Delete any forum post.",
         "forum_post_react": "React to forum posts.",
-        "directory_sync_manage": "Configure Google Workspace directory sync."
-      }
+        "directory_sync_manage": "Configure Google Workspace directory sync.",
+        "user_create_student": "Create student accounts only",
+        "user_directory_read": "View active user names in this organization"
+      },
+      "allRoles": "Compare all roles",
+      "restore": "Restore defaults",
+      "confirmReset": "Restore the default permissions for this role?",
+      "saved": "Permissions saved.",
+      "policy": "Select a role to edit its checkboxes. Menu access follows permissions. Users with multiple roles receive their combined grants."
     },
     "dropdown": {
       "roles": "Roles",

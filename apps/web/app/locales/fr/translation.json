@@ -2746,8 +2746,15 @@
         "forum_post_create": "Répondez aux sujets du forum.",
         "forum_post_delete": "Supprimez n'importe quel message du forum.",
         "forum_post_react": "Réagissez aux messages du forum.",
-        "directory_sync_manage": "Configurer la synchronisation de l'annuaire Google Workspace."
-      }
+        "directory_sync_manage": "Configurer la synchronisation de l'annuaire Google Workspace.",
+        "user_create_student": "Create student accounts only",
+        "user_directory_read": "View active user names in this organization"
+      },
+      "allRoles": "Compare all roles",
+      "restore": "Restore defaults",
+      "confirmReset": "Restore the default permissions for this role?",
+      "saved": "Permissions saved.",
+      "policy": "Select a role to edit its checkboxes. Menu access follows permissions. Users with multiple roles receive their combined grants."
     },
     "dropdown": {
       "roles": "Rôles",

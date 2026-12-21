@@ -210,6 +210,8 @@ export interface CurrentUserResponse {
       | "account.read_self"
       | "account.update_self"
       | "user.read_self"
+      | "user.create_student"
+      | "user.directory_read"
       | "user.manage"
       | "settings.read_self"
       | "settings.update_self"
@@ -1868,6 +1870,41 @@ export interface GetDashboardDeadlineRiskGroupsResponse {
     perPage: number;
   };
   appliedFilters?: object;
+}
+
+export interface GetUserDirectoryResponse {
+  data: {
+    /** @format uuid */
+    id: string;
+    firstName: string;
+    lastName: string;
+  }[];
+}
+
+export interface GetPermissionMatrixResponse {
+  data: {
+    slug: string;
+    permissions: string[];
+    editable: string[];
+  }[];
+}
+
+export interface UpdatePermissionMatrixBody {
+  slug: string;
+  /**
+   * @maxItems 200
+   * @uniqueItems true
+   */
+  selected: string[];
+  reset: boolean;
+}
+
+export interface UpdatePermissionMatrixResponse {
+  data: {
+    slug: string;
+    permissions: string[];
+    editable: string[];
+  }[];
 }
 
 export interface GetUsersResponse {
@@ -45383,6 +45420,64 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/api/statistics/dashboard/deadline-risks/courses/${courseId}/groups`,
         method: "GET",
         query: query,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name UserControllerGetUserDirectory
+     * @request GET:/api/user/directory
+     */
+    userControllerGetUserDirectory: (
+      query?: {
+        /**
+         * @min 1
+         * @multipleOf 1
+         * @max 1000000
+         */
+        page?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<GetUserDirectoryResponse, any>({
+        path: `/api/user/directory`,
+        method: "GET",
+        query: query,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name UserControllerGetPermissionMatrix
+     * @request GET:/api/user/permission-matrix
+     */
+    userControllerGetPermissionMatrix: (params: RequestParams = {}) =>
+      this.request<GetPermissionMatrixResponse, any>({
+        path: `/api/user/permission-matrix`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name UserControllerUpdatePermissionMatrix
+     * @request PATCH:/api/user/permission-matrix
+     */
+    userControllerUpdatePermissionMatrix: (
+      data: UpdatePermissionMatrixBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<UpdatePermissionMatrixResponse, any>({
+        path: `/api/user/permission-matrix`,
+        method: "PATCH",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

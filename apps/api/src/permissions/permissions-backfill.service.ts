@@ -1,6 +1,11 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { SYSTEM_ROLE_PERMISSIONS, SYSTEM_ROLE_SLUGS, SYSTEM_RULE_SET_SLUGS } from "@repo/shared";
-import { and, eq } from "drizzle-orm";
+import {
+  PERMISSIONS,
+  SYSTEM_ROLE_PERMISSIONS,
+  SYSTEM_ROLE_SLUGS,
+  SYSTEM_RULE_SET_SLUGS,
+} from "@repo/shared";
+import { and, eq, inArray } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
 import { DB } from "src/storage/db/db.providers";
@@ -54,6 +59,23 @@ export class PermissionsBackfillService {
 
       insertedCount += systemRowsInsertedCount;
 
+      // A tenant-owned rule set replaces the defaults, including intentionally revoked grants.
+      const current = await this.findRuleSet(tenantId, SYSTEM_RULE_SET_SLUGS[roleSlug]);
+      if (current?.isSystem === false) continue;
+      if (roleSlug === SYSTEM_ROLE_SLUGS.TRAINER) {
+        await this.db
+          .delete(permissionRuleSetPermissions)
+          .where(
+            and(
+              eq(permissionRuleSetPermissions.tenantId, tenantId),
+              eq(permissionRuleSetPermissions.ruleSetId, ruleSetId),
+              inArray(permissionRuleSetPermissions.permission, [
+                PERMISSIONS.LIVE_TRAINING_UPDATE_OWN,
+                PERMISSIONS.LIVE_TRAINING_DELETE_OWN,
+              ]),
+            ),
+          );
+      }
       const existingPermissions = await this.db
         .selectDistinct({
           permission: permissionRuleSetPermissions.permission,
@@ -172,7 +194,7 @@ export class PermissionsBackfillService {
 
   private async findRuleSet(tenantId: UUIDType, ruleSetSlug: string) {
     const [ruleSet] = await this.db
-      .select({ id: permissionRuleSets.id })
+      .select({ id: permissionRuleSets.id, isSystem: permissionRuleSets.isSystem })
       .from(permissionRuleSets)
       .where(
         and(eq(permissionRuleSets.tenantId, tenantId), eq(permissionRuleSets.slug, ruleSetSlug)),

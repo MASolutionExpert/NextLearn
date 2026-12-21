@@ -59,6 +59,16 @@ export class UserRepository {
     private readonly localizationService: LocalizationService,
   ) {}
 
+  async directory(tenantId: UUIDType, page: number) {
+    return this.db
+      .select({ id: users.id, firstName: users.firstName, lastName: users.lastName })
+      .from(users)
+      .where(and(eq(users.tenantId, tenantId), eq(users.archived, false), isNull(users.deletedAt)))
+      .orderBy(users.firstName, users.lastName, users.id)
+      .limit(51)
+      .offset((page - 1) * 50);
+  }
+
   async findUsersPage({ filters, sort, page, perPage }: UserListQuery) {
     const { sortOrder, sortedField } = getSortOptions(sort);
 

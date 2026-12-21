@@ -70,11 +70,61 @@ export class UserRoleRepository {
       .values({ ...definition, isSystem: true })
       .onConflictDoUpdate({
         target: [permissionRuleSets.tenantId, permissionRuleSets.slug],
-        set: { name: definition.name, isSystem: true, updatedAt: sql`NOW()` },
+        set: { name: definition.name, updatedAt: sql`NOW()` },
       })
-      .returning({ id: permissionRuleSets.id });
+      .returning({ id: permissionRuleSets.id, isSystem: permissionRuleSets.isSystem });
 
     return ruleSet;
+  }
+
+  async replaceGrants(
+    tenantId: UUIDType,
+    slug: string,
+    ruleSlug: string,
+    grants: PermissionKey[],
+    reset: boolean,
+    db: DatabasePg,
+  ) {
+    const [set] = await db
+      .select({ id: permissionRuleSets.id, roleId: permissionRoles.id })
+      .from(permissionRuleSets)
+      .innerJoin(
+        permissionRoleRuleSets,
+        and(
+          eq(permissionRoleRuleSets.ruleSetId, permissionRuleSets.id),
+          eq(permissionRoleRuleSets.tenantId, tenantId),
+        ),
+      )
+      .innerJoin(
+        permissionRoles,
+        and(
+          eq(permissionRoles.id, permissionRoleRuleSets.roleId),
+          eq(permissionRoles.tenantId, tenantId),
+        ),
+      )
+      .where(
+        and(
+          eq(permissionRuleSets.tenantId, tenantId),
+          eq(permissionRuleSets.slug, ruleSlug),
+          eq(permissionRoles.slug, slug),
+          eq(permissionRoles.isSystem, true),
+        ),
+      )
+      .for("update");
+    if (!set) throw new Error("Missing role rule set");
+    await db
+      .update(permissionRuleSets)
+      .set({ isSystem: reset, updatedAt: sql`NOW()` })
+      .where(and(eq(permissionRuleSets.tenantId, tenantId), eq(permissionRuleSets.id, set.id)));
+    await this.deleteRuleSetPermissions(tenantId, set.id, db);
+    await this.insertRuleSetPermissions(tenantId, set.id, grants, db);
+    const users = await db
+      .select({ id: permissionUserRoles.userId })
+      .from(permissionUserRoles)
+      .where(
+        and(eq(permissionUserRoles.tenantId, tenantId), eq(permissionUserRoles.roleId, set.roleId)),
+      );
+    return users.map((row) => row.id);
   }
 
   async linkRoleToRuleSet(

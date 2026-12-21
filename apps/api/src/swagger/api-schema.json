@@ -2395,6 +2395,77 @@
         }
       }
     },
+    "/api/user/directory": {
+      "get": {
+        "operationId": "UserController_getUserDirectory",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 1000000,
+              "multipleOf": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUserDirectoryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/permission-matrix": {
+      "get": {
+        "operationId": "UserController_getPermissionMatrix",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPermissionMatrixResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "UserController_updatePermissionMatrix",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePermissionMatrixBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatePermissionMatrixResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/user/all": {
       "get": {
         "operationId": "UserController_getUsers",
@@ -30764,6 +30835,14 @@
                       "type": "string"
                     },
                     {
+                      "const": "user.create_student",
+                      "type": "string"
+                    },
+                    {
+                      "const": "user.directory_read",
+                      "type": "string"
+                    },
+                    {
                       "const": "user.manage",
                       "type": "string"
                     },
@@ -39377,6 +39456,134 @@
         "required": [
           "data",
           "pagination"
+        ]
+      },
+      "GetUserDirectoryResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "firstName": {
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "firstName",
+                "lastName"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "GetPermissionMatrixResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "editable": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "slug",
+                "permissions",
+                "editable"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "UpdatePermissionMatrixBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "selected": {
+            "uniqueItems": true,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reset": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "slug",
+          "selected",
+          "reset"
+        ]
+      },
+      "UpdatePermissionMatrixResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "editable": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "slug",
+                "permissions",
+                "editable"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
         ]
       },
       "GetUsersResponse": {

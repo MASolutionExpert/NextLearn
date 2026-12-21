@@ -1,4 +1,4 @@
-import { SUPPORTED_LANGUAGES, SYSTEM_ROLE_SLUGS, requireDefined } from "@repo/shared";
+import { PERMISSIONS, SUPPORTED_LANGUAGES, SYSTEM_ROLE_SLUGS, requireDefined } from "@repo/shared";
 import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -16,6 +16,9 @@ const { createUser } = vi.hoisted(() => ({
   createUser: vi.fn().mockResolvedValue({ data: { id: "created-user" } }),
 }));
 
+vi.mock("~/api/queries/useCurrentUserSessionSuspense", () => ({
+  useCurrentUserSessionSuspense: () => ({ data: { permissions: [PERMISSIONS.USER_MANAGE] } }),
+}));
 vi.mock("~/api/mutations/admin/useCreateUser", () => ({
   useCreateUser: () => ({ mutateAsync: createUser }),
 }));

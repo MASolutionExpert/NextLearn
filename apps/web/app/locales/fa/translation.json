@@ -2570,12 +2570,12 @@
       "edit": "ویرایش",
       "import": "کاربران واردات",
       "bulkEdit": "ویرایش گروهی",
-      "permissionsMatrix": "مجوز ماتریس"
+      "permissionsMatrix": "مدیریت مجوزها"
     },
     "permissionsMatrix": {
-      "title": "سیستم اجازه می دهد ماتریس",
-      "permission": "مجوز مجوز",
-      "empty": "هیچ نقشی در دسترس نیست",
+      "title": "ماتریس مجوز نقش‌ها",
+      "permission": "مجوز",
+      "empty": "نقشی یافت نشد.",
       "descriptionTemplates": {
         "base": "اجازه می دهد کاربر {{action}} {{resource}}.",
         "withScope": "اجازه می دهد کاربر {{action}} {{scope}} {{resource}}."
@@ -2604,8 +2604,8 @@
         "manageable": "مدیریت پذیر"
       },
       "resources": {
-        "account": "جزئیات حساب",
-        "user": "پروفایل های کاربر",
+        "account": "حساب کاربری",
+        "user": "کاربران",
         "settings": "تنظیمات",
         "env": "محیط زیست Configuration",
         "category": "دسته‌بندی‌ها",
@@ -2630,7 +2630,7 @@
         "integration_api": "یکپارچه سازی API",
         "tenant": "سازمان پیکربندی",
         "calendar": "تقویم",
-        "live_training": "آموزش های زنده",
+        "live_training": "کلاس آنلاین",
         "activity_log": "فعالیت log",
         "competencies": "صلاحیت",
         "other": "قابلیت های Platform",
@@ -2654,7 +2654,7 @@
         "account_read_self": "جزئیات حساب خود را مشاهده کنید.",
         "account_update_self": "جزئیات حساب خود را ویرایش کنید.",
         "user_read_self": "پروفایل کاربر خود را مشاهده کنید.",
-        "user_manage": "مدیریت کاربران، از جمله نقش ها و وضعیت حساب.",
+        "user_manage": "مدیریت کامل کاربران، نقش‌ها و وضعیت حساب",
         "settings_read_self": "پروفایل و تنظیمات اولویت خود را مشاهده کنید.",
         "settings_update_self": "پروفایل و تنظیمات اولویت خود را به روز کنید.",
         "dashboard_read": "داشبورد خود را مشاهده کنید.",
@@ -2678,9 +2678,9 @@
         "learning_path_course_update_own": "اضافه کردن، حذف و دوباره دوره ها در مسیر های توسعه خود.",
         "learning_path_enrollment": "مدیریت ثبت نام مسیر توسعه",
         "learning_path_export": "مسیر توسعه صادرات به مستاجران",
-        "course_read_assigned": "مشاهده دوره‌های اختصاص داده شده به این کاربر.",
+        "course_read_assigned": "مشاهدهٔ دوره‌های اختصاص‌یافته",
         "course_read_manageable": "مشاهده دوره‌هایی که این کاربر می تواند مدیریت کند.",
-        "course_read": "مشاهده محتوا",
+        "course_read": "مشاهدهٔ دوره‌ها",
         "course_create": "ایجاد دوره‌های جدید",
         "course_update": "ویرایش هر دوره.",
         "course_update_own": "دوره‌های ویرایش ایجاد شده توسط این کاربر",
@@ -2726,15 +2726,15 @@
         "tenant_manage": "مدیریت پیکربندی سطح سازمان",
         "calendar_read": "مشاهده رویدادهای تقویمی",
         "live_training_read": "آموزش های زنده را مشاهده کنید.",
-        "live_training_create": "آموزش های زنده را ایجاد کنید.",
+        "live_training_create": "ساخت کلاس آنلاین",
         "live_training_update": "هر گونه آموزش زنده را ویرایش کنید.",
-        "live_training_update_own": "آموزش های زنده را ویرایش کنید که در آن این کاربر به عنوان یک میزبان اختصاص داده می شود.",
+        "live_training_update_own": "ویرایش کلاس‌های خود",
         "live_training_delete": "آموزش های زنده را حذف کنید",
-        "live_training_delete_own": "حذف آموزش های زنده ایجاد شده توسط این کاربر",
-        "live_training_join": "به جلسات آموزشی زنده بپیوندید.",
-        "live_training_start": "جلسات آموزشی را شروع کنید.",
-        "live_training_end": "پایان دادن به جلسات آموزشی زنده",
-        "live_training_statistics": "مشاهده حضور و آمار آموزشی زنده",
+        "live_training_delete_own": "حذف کلاس‌های خود",
+        "live_training_join": "ورود به کلاس",
+        "live_training_start": "شروع کلاس",
+        "live_training_end": "پایان کلاس",
+        "live_training_statistics": "مشاهدهٔ آمار کلاس",
         "ai_thread_read": "مشاهده تمام مکالمات AI و ارزیابی های ذخیره شده آنها.",
         "activity_log_read": "مشاهده فعالیت logs",
         "competencies_use": "استفاده از توانایی در محدوده مجاز.",
@@ -2752,8 +2752,15 @@
         "forum_post_create": "پاسخ در موضوعات انجمن",
         "forum_post_delete": "حذف هر پست انجمن",
         "forum_post_react": "واکنش به پست های انجمن",
-        "directory_sync_manage": "همگام سازی دایرکتوری Google Workspace را درک کنید."
-      }
+        "directory_sync_manage": "همگام سازی دایرکتوری Google Workspace را درک کنید.",
+        "user_create_student": "ساخت کاربر فقط با نقش دانشجو",
+        "user_directory_read": "مشاهدهٔ نام کاربران فعال سازمان"
+      },
+      "allRoles": "مقایسهٔ همهٔ نقش‌ها",
+      "restore": "بازگشت به پیش‌فرض",
+      "confirmReset": "مجوزهای این نقش به حالت پیش‌فرض بازگردد؟",
+      "saved": "مجوزها ذخیره شدند.",
+      "policy": "برای ویرایش، نقش را انتخاب کنید. فقط موارد دارای کادر انتخاب قابل تغییرند. دسترسی منوها از مجوزها پیروی می‌کند. مجوزهای چند نقش با هم جمع می‌شوند."
     },
     "dropdown": {
       "roles": "نقش‌ها",

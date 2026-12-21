@@ -1,0 +1,91 @@
+import { ForbiddenException } from "@nestjs/common";
+import {
+  PERMISSIONS as P,
+  SYSTEM_ROLE_PERMISSIONS as defaults,
+  SYSTEM_ROLE_SLUGS as R,
+  type SystemRoleSlug,
+} from "@repo/shared";
+
+import { authorizeCreation, roleGrants, editableGrants } from "./role-policy";
+import type { CurrentUserType } from "src/common/types/current-user.type";
+
+const actor = (role: SystemRoleSlug) =>
+  ({ roleSlugs: [role], permissions: defaults[role] }) as CurrentUserType;
+const admin = actor(R.ADMIN);
+const operator = actor(R.CONTENT_CREATOR);
+const student = {
+  firstName: "Test",
+  lastName: "User",
+  email: "test@example.invalid",
+  roleSlugs: [R.STUDENT],
+};
+describe("Tenant role boundaries", () => {
+  it("limits the creator to one student role and whitelists account fields", () => {
+    const user = authorizeCreation(operator, {
+      ...student,
+      ...{ archived: true, tenantId: "other" },
+    });
+    expect(user).toEqual(student);
+    for (const roleSlugs of [[], [R.ADMIN], [R.STUDENT, R.TRAINER], [R.STUDENT, R.STUDENT]]) {
+      expect(() => authorizeCreation(operator, { ...student, roleSlugs })).toThrow(
+        ForbiddenException,
+      );
+    }
+    expect(() =>
+      authorizeCreation(operator, {
+        ...student,
+        managedGroupIds: ["00000000-0000-4000-8000-000000000001"],
+      }),
+    ).toThrow(ForbiddenException);
+    expect(() => authorizeCreation(actor(R.TRAINER), student)).toThrow(ForbiddenException);
+    expect(() => authorizeCreation({ ...operator, permissions: [] }, student)).toThrow(
+      ForbiddenException,
+    );
+    expect(authorizeCreation(admin, { ...student, roleSlugs: [R.TRAINER] }).roleSlugs).toEqual([
+      R.TRAINER,
+    ]);
+  });
+  it("protects the administrator, support sessions and nondelegable capabilities", () => {
+    for (const role of [R.ADMIN, "unknown", "constructor"])
+      expect(() => roleGrants(admin, role, [], false)).toThrow(ForbiddenException);
+    for (const user of [operator, { ...admin, isSupportMode: true }])
+      expect(() => roleGrants(user, R.STUDENT, [], false)).toThrow(ForbiddenException);
+    for (const p of [
+      P.USER_MANAGE,
+      P.TENANT_MANAGE,
+      P.LIVE_TRAINING_DELETE_OWN,
+      P.COURSE_UPDATE,
+      P.USER_CREATE_STUDENT,
+    ])
+      expect(() => roleGrants(admin, R.TRAINER, [p], false)).toThrow(ForbiddenException);
+  });
+  it("preserves the host controls and leaves course and user access read-only", () => {
+    const grants = defaults[R.TRAINER];
+    expect(grants).toEqual(
+      expect.arrayContaining([
+        P.USER_DIRECTORY_READ,
+        P.COURSE_READ_ASSIGNED,
+        P.LIVE_TRAINING_START,
+        P.LIVE_TRAINING_END,
+      ]),
+    );
+    for (const p of [
+      P.LIVE_TRAINING_UPDATE_OWN,
+      P.LIVE_TRAINING_DELETE_OWN,
+      P.COURSE_CREATE,
+      P.USER_MANAGE,
+    ])
+      expect(grants).not.toContain(p);
+  });
+  it("supports revocation, protected self access, and reset", () => {
+    const allowed = editableGrants(R.CONTENT_CREATOR).filter(
+      (p) => p !== P.USER_CREATE_STUDENT && defaults[R.CONTENT_CREATOR].includes(p),
+    );
+    const { grants } = roleGrants(admin, R.CONTENT_CREATOR, allowed, false);
+    expect(grants).not.toContain(P.USER_CREATE_STUDENT);
+    expect(grants).toContain(P.ACCOUNT_READ_SELF);
+    expect(roleGrants(admin, R.CONTENT_CREATOR, [], true).grants).toEqual(
+      defaults[R.CONTENT_CREATOR],
+    );
+  });
+});

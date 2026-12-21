@@ -231,7 +231,7 @@ export const getNavigationConfig = (
           path: "admin/users",
           iconName: "User",
           testId: NAVIGATION_HANDLES.USERS_LINK,
-          accessRequirement: routeAccessConfig["admin/users/*"],
+          accessRequirement: routeAccessConfig["admin/users"],
         },
         {
           label: t("automations.title"),

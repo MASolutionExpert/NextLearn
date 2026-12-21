@@ -1,6 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@remix-run/react";
-import { MAX_USER_NAME_LENGTH, SUPPORTED_LANGUAGES, SYSTEM_ROLE_SLUGS } from "@repo/shared";
+import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
+import {
+  PERMISSIONS,
+  MAX_USER_NAME_LENGTH,
+  SUPPORTED_LANGUAGES,
+  SYSTEM_ROLE_SLUGS,
+} from "@repo/shared";
 import { Info, UserPlus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -66,8 +72,13 @@ export default function CreateNewUserPage() {
   const { t } = useTranslation();
 
   const { data: adminsSettings } = useUserSettings();
-  const { data: roles = [] } = useRoles();
-  const { data: groups = [] } = useGroupsQuery({ language: adminsSettings?.language });
+  const { data: actor } = useCurrentUserSessionSuspense();
+  const limited = !actor?.permissions.includes(PERMISSIONS.USER_MANAGE);
+  const { data: roles = [] } = useRoles({ enabled: !limited });
+  const { data: groups = [] } = useGroupsQuery(
+    { language: adminsSettings?.language },
+    { enabled: !limited },
+  );
   const { mutateAsync: createUser } = useCreateUser();
 
   const form = useForm<FormValues>({
@@ -76,14 +87,18 @@ export default function CreateNewUserPage() {
       firstName: "",
       lastName: "",
       email: "",
-      roleSlugs: [],
+      roleSlugs: limited ? [SYSTEM_ROLE_SLUGS.STUDENT] : [],
       managedGroupIds: [],
       language: adminsSettings?.language,
     },
   });
 
   const onSubmit = (values: FormValues) => {
-    createUser({ data: values }).then(() => {
+    createUser({
+      data: limited
+        ? { ...values, roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT], managedGroupIds: [] }
+        : values,
+    }).then(() => {
       queryClient.invalidateQueries({ queryKey: ALL_COURSES_QUERY_KEY });
       navigate("/admin/users");
     });
@@ -183,19 +198,27 @@ export default function CreateNewUserPage() {
                   <FormItem>
                     <Label>{t("adminUsersView.dropdown.roles")}</Label>
                     <FormControl>
-                      <UserMultiSelect
-                        testId={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}
-                        getOptionTestId={(option) =>
-                          CREATE_USER_PAGE_HANDLES.roleOption(option.value)
-                        }
-                        value={field.value ?? []}
-                        options={roles.map((role) => ({
-                          value: role.slug,
-                          label: getRoleLabel(role.slug, t, roles),
-                        }))}
-                        onChange={field.onChange}
-                        placeholder={t("adminUsersView.filters.placeholder.roles")}
-                      />
+                      {limited ? (
+                        <Input
+                          disabled
+                          value={t("common.roles.student")}
+                          data-testid={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}
+                        />
+                      ) : (
+                        <UserMultiSelect
+                          testId={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}
+                          getOptionTestId={(option) =>
+                            CREATE_USER_PAGE_HANDLES.roleOption(option.value)
+                          }
+                          value={field.value ?? []}
+                          options={roles.map((role) => ({
+                            value: role.slug,
+                            label: getRoleLabel(role.slug, t, roles),
+                          }))}
+                          onChange={field.onChange}
+                          placeholder={t("adminUsersView.filters.placeholder.roles")}
+                        />
+                      )}
                     </FormControl>
                     <FormMessage />
                   </FormItem>

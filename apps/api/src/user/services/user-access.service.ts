@@ -3,6 +3,7 @@ import {
   SYSTEM_ROLE_PERMISSIONS,
   SYSTEM_ROLE_SLUGS,
   SYSTEM_RULE_SET_SLUGS,
+  type SystemRoleSlug,
   type PermissionKey,
 } from "@repo/shared";
 import { match } from "ts-pattern";
@@ -58,6 +59,7 @@ export class UserAccessService {
         { tenantId, roleId: role.id, ruleSetId: ruleSet.id },
         dbInstance,
       );
+      if (ruleSet.isSystem === false) continue;
       await this.userRoleRepository.deleteRuleSetPermissions(tenantId, ruleSet.id, dbInstance);
       await this.userRoleRepository.insertRuleSetPermissions(
         tenantId,
@@ -66,6 +68,23 @@ export class UserAccessService {
         dbInstance,
       );
     }
+  }
+
+  async saveRoleGrants(
+    tenantId: UUIDType,
+    slug: SystemRoleSlug,
+    grants: PermissionKey[],
+    reset: boolean,
+    db: DatabasePg,
+  ) {
+    return this.userRoleRepository.replaceGrants(
+      tenantId,
+      slug,
+      SYSTEM_RULE_SET_SLUGS[slug],
+      grants,
+      reset,
+      db,
+    );
   }
 
   async getPermissionsForRoleSlugs(

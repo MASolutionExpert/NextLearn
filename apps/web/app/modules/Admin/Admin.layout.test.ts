@@ -4,6 +4,10 @@ import { describe, expect, it } from "vitest";
 import { canAccessAdminLayout } from "./Admin.layout";
 
 describe("canAccessAdminLayout", () => {
+  it("allows limited users through the layout before route-specific checks", () => {
+    expect(canAccessAdminLayout([PERMISSIONS.USER_DIRECTORY_READ])).toBe(true);
+    expect(canAccessAdminLayout([PERMISSIONS.USER_CREATE_STUDENT])).toBe(true);
+  });
   it("allows AI conversation readers into the admin layout", () => {
     expect(canAccessAdminLayout([PERMISSIONS.AI_THREAD_READ])).toBe(true);
   });
