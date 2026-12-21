@@ -39,6 +39,7 @@
     "next": "Next"
   },
   "mailSettings": {
+    "description": "Configure and test email delivery with SMTP or Amazon SES.",
     "title": "Envoi des e-mails",
     "provider": "Fournisseur",
     "inherit": "Par défaut du serveur",
@@ -2999,7 +3000,7 @@
       },
       "liveTraining": {
         "title": "Formations en direct",
-        "description": "Serveur LiveKit utilisé pour les formations en direct."
+        "description": "Configure LiveKit and plugNmeet for classes and webinars."
       },
       "competencies": {
         "title": "Compétences",
@@ -4955,6 +4956,7 @@
       "save": "Enregistrer"
     },
     "tabs": {
+      "environments": "Environnements",
       "account": "Compte",
       "integrations": "Intégrations",
       "organization": "Organisation",

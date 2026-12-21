@@ -1,5 +1,6 @@
-import { ConferenceSettings } from "./ConferenceSettings";
-import { MailSettings } from "./MailSettings";
+import { ConfigurationStatus } from "~/modules/Dashboard/Settings/components/admin/ConfigurationStatus";
+import { ConferenceSettings, useConferenceSettings } from "./ConferenceSettings";
+import { MailSettings, useMailSettings } from "./MailSettings";
 import { useLocation } from "@remix-run/react";
 import { AlertTriangle, Check, ChevronDown, Eye, EyeOff, Plus, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -17,7 +18,7 @@ import { match } from "ts-pattern";
 import { useBulkUpsertSecret } from "~/api/mutations/admin/useBulkUpsertSecret";
 import { useConfigurationState } from "~/api/queries/admin/useConfigurationState";
 import { useSecret } from "~/api/queries/admin/useSecret";
-import { PageWrapper } from "~/components/PageWrapper";
+
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
@@ -126,12 +127,15 @@ const SecretField = ({
         <span aria-hidden="true" className="text-neutral-600">
           ·
         </span>
-        <code className="details break-all text-neutral-600">{name}</code>
+        <code dir="ltr" className="details break-all text-neutral-600">
+          {name}
+        </code>
       </div>
       <div className="relative">
         <Input
           data-testid={ENV_PAGE_HANDLES.input(name)}
           id={name}
+          dir="ltr"
           {...register(name)}
           type={viewSecret ? "text" : "password"}
           disabled={!viewSecret || isFetching}
@@ -216,84 +220,95 @@ const GroupEditor = ({ group, status, missingKeys, active, onClose }: GroupEdito
     setRevision((value) => value + 1);
   };
 
+  const fields = (
+    <div key={revision} className="grid gap-x-6 gap-y-6 md:grid-cols-2">
+      {group.secretNames.map((name) => (
+        <SecretField
+          key={name}
+          name={name}
+          missing={status === ENV_STATUS.ATTENTION && missingKeys.includes(name)}
+          register={register}
+          setValue={setValue}
+          getFieldState={getFieldState}
+          resetField={resetField}
+        />
+      ))}
+    </div>
+  );
   return (
     <section
       id={`${group.id}-editor`}
       aria-labelledby={`${group.id}-title`}
       className="col-span-full rounded-lg border border-neutral-200 bg-white p-5 shadow-sm md:p-6"
     >
-      <form
-        data-testid={active ? ENV_PAGE_HANDLES.FORM : undefined}
-        onSubmit={handleSubmit(saveSecrets)}
-      >
-        <header className="mb-5 flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
-            <GroupIcon className="size-6" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 id={`${group.id}-title`} className="h6 text-neutral-950">
-              {t(group.titleKey)}
-            </h2>
-            <p className="body-sm mt-1 text-neutral-600">{t(group.descriptionKey)}</p>
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            disabled={isPending}
-            onClick={discardChanges}
-            aria-label={t("adminEnvsView.overview.close")}
-          >
-            <X className="size-5" />
-          </Button>
-        </header>
-        {status === ENV_STATUS.ATTENTION && (
-          <div className="mb-6 flex items-start gap-3 rounded-lg border border-warning-200 bg-warning-50 p-4 text-sm text-warning-800">
-            <AlertTriangle className="size-5 shrink-0" />
-            <p className="min-w-0 break-words">
-              {t("adminEnvsView.overview.missingKeys", { keys: missingKeys.join(", ") })}
-            </p>
-          </div>
-        )}
-        <div key={revision} className="grid gap-x-6 gap-y-6 md:grid-cols-2">
-          {group.secretNames.map((name) => (
-            <SecretField
-              key={name}
-              name={name}
-              missing={status === ENV_STATUS.ATTENTION && missingKeys.includes(name)}
-              register={register}
-              setValue={setValue}
-              getFieldState={getFieldState}
-              resetField={resetField}
-            />
-          ))}
+      <header className="mb-5 flex items-start gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
+          <GroupIcon className="size-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 id={`${group.id}-title`} className="h6 text-neutral-950">
+            {t(group.titleKey)}
+          </h2>
+          <p className="body-sm mt-1 text-neutral-600">{t(group.descriptionKey)}</p>
         </div>
-        <footer className="-mx-5 -mb-5 mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-neutral-200 px-5 py-3 md:-mx-6 md:-mb-6 md:px-6">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={isPending}
-            onClick={discardChanges}
-          >
-            {t("adminEnvsView.overview.cancel")}
-          </Button>
-          <Button
-            type="submit"
-            size="sm"
-            data-testid={active ? ENV_PAGE_HANDLES.SUBMIT : undefined}
-            disabled={!hasChanges || isPending}
-          >
-            {t("adminEnvsView.overview.saveChanges")}
-          </Button>
-        </footer>
-      </form>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          disabled={isPending}
+          onClick={discardChanges}
+          aria-label={t("adminEnvsView.overview.close")}
+        >
+          <X className="size-5" />
+        </Button>
+      </header>
+      {status === ENV_STATUS.ATTENTION && missingKeys.length > 0 && (
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-warning-200 bg-warning-50 p-4 text-sm text-warning-800">
+          <AlertTriangle className="size-5 shrink-0" />
+          <p className="min-w-0 break-words">
+            {t("adminEnvsView.overview.missingKeys", { keys: missingKeys.join(", ") })}
+          </p>
+        </div>
+      )}
+      {group.id === "mail" ? (
+        <MailSettings />
+      ) : group.id === "liveTraining" ? (
+        <ConferenceSettings onClose={discardChanges} saveLiveKit={handleSubmit(saveSecrets)}>
+          {fields}
+        </ConferenceSettings>
+      ) : (
+        <form
+          data-testid={active ? ENV_PAGE_HANDLES.FORM : undefined}
+          onSubmit={handleSubmit(saveSecrets)}
+        >
+          {fields}
+          <footer className="-mx-5 -mb-5 mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-neutral-200 px-5 py-3 md:-mx-6 md:-mb-6 md:px-6">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isPending}
+              onClick={discardChanges}
+            >
+              {t("adminEnvsView.overview.cancel")}
+            </Button>
+            <Button
+              type="submit"
+              size="sm"
+              data-testid={active ? ENV_PAGE_HANDLES.SUBMIT : undefined}
+              disabled={!hasChanges || isPending}
+            >
+              {t("adminEnvsView.overview.saveChanges")}
+            </Button>
+          </footer>
+        </form>
+      )}
     </section>
   );
 };
 
 const Envs = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
   const { hash } = useLocation();
   const [activeGroupId, setActiveGroupId] = useState(hash.slice(1));
@@ -311,6 +326,8 @@ const Envs = () => {
       ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
   }, [hash]);
 
+  const { data: mail } = useMailSettings();
+  const { data: conference } = useConferenceSettings();
   const groups = ENV_GROUPS.map((group) => {
     const services: readonly string[] = ENV_GROUP_PRESENTATION[group.id].services;
     const knownServices = configuration && [
@@ -325,6 +342,44 @@ const Envs = () => {
       .filter(({ service }) => services.includes(service))
       .flatMap(({ missingKeys }) => missingKeys)
       .filter((key) => (group.secretNames as readonly string[]).includes(key));
+    if (group.id === "mail") {
+      const adapter = mail?.mode === "inherit" ? mail.defaultAdapter : mail?.mode;
+      return {
+        group,
+        missingKeys: [],
+        configuredCount: 0,
+        caption: adapter?.toUpperCase() ?? "—",
+        status: !adapter
+          ? ENV_STATUS.UNKNOWN
+          : adapter.toLowerCase() === "disabled"
+            ? ENV_STATUS.NOT_CONFIGURED
+            : ENV_STATUS.CONFIGURED,
+      };
+    }
+    if (group.id === "liveTraining") {
+      const enabled = [
+        conference?.livekit && "LiveKit",
+        conference?.plugnmeet && "plugNmeet",
+      ].filter(Boolean);
+      const ready =
+        Number(conference?.livekit && conference.livekitReady) +
+        Number(conference?.plugnmeet && conference.hasCredentials);
+      return {
+        group,
+        missingKeys: conference?.livekit ? missingKeys : [],
+        configuredCount: ready,
+        caption: enabled.join(" · ") || "—",
+        status: !conference
+          ? ENV_STATUS.UNKNOWN
+          : !ready
+            ? conference.livekit && missingKeys.length > 0 && missingKeys.length < 3
+              ? ENV_STATUS.ATTENTION
+              : ENV_STATUS.NOT_CONFIGURED
+            : ready === enabled.length
+              ? ENV_STATUS.CONFIGURED
+              : ENV_STATUS.ATTENTION,
+      };
+    }
     const configuredCount = group.secretNames.length - missingKeys.length;
     const status = match({
       known: Boolean(knownServices && services.every((service) => knownServices.includes(service))),
@@ -345,19 +400,19 @@ const Envs = () => {
   const attentionGroups = groups.filter(({ status }) => status === ENV_STATUS.ATTENTION);
 
   return (
-    <PageWrapper
-      breadcrumbs={[{ title: t("adminEnvsView.breadcrumbs.envs"), href: "/admin/envs" }]}
-      data-testid={ENV_PAGE_HANDLES.PAGE}
-    >
+    <div className="min-w-0" data-testid={ENV_PAGE_HANDLES.PAGE}>
       <header className="mb-6">
         <h1 className="h4">{t("adminEnvsView.name")}</h1>
         <p className="body-base mt-2 max-w-2xl text-neutral-600">
           {t("adminEnvsView.overview.description")}
         </p>
       </header>
-      <MailSettings />
-      <ConferenceSettings />
-      <Tabs value={filter} onValueChange={(value) => setFilter(value as typeof filter)}>
+
+      <Tabs
+        dir={i18n.dir()}
+        value={filter}
+        onValueChange={(value) => setFilter(value as typeof filter)}
+      >
         <div className="mb-6 overflow-x-auto border-b">
           <TabsList
             className="h-auto min-w-max justify-start gap-2 rounded-none bg-transparent p-0"
@@ -412,7 +467,7 @@ const Envs = () => {
               <p className="min-w-0 flex-1 text-sm">
                 <strong>
                   {t("adminEnvsView.overview.attention", { count: attentionGroups.length })}
-                </strong>{" "}
+                </strong>
                 {attentionGroups.map(({ group }) => t(group.titleKey)).join(", ")}.
               </p>
               <Button
@@ -427,85 +482,95 @@ const Envs = () => {
             </div>
           )}
           <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {visibleGroups.map(({ group, status, configuredCount, missingKeys }, index) => {
-              const presentation = STATUS_PRESENTATION[status];
-              const GroupIcon = ENV_GROUP_PRESENTATION[group.id].icon;
-              const StatusIcon = presentation.icon;
-              const active = activeGroupId === group.id;
-              return (
-                <Fragment key={group.id}>
-                  <motion.button
-                    layout={prefersReducedMotion ? false : "position"}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    type="button"
-                    id={group.id}
-                    aria-expanded={active}
-                    aria-controls={`${group.id}-editor`}
-                    onClick={() => setActiveGroupId(active ? "" : group.id)}
-                    className={cn(
-                      "flex h-full min-h-[240px] scroll-mt-6 flex-col rounded-lg border border-neutral-200 bg-white p-5 text-left shadow-sm transition-colors hover:border-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
-                      {
-                        "border-primary-500 ring-2 ring-primary-100": active,
-                        "sm:order-none xl:order-none": index < 2,
-                        "sm:order-2 xl:order-none": index >= 2 && index < 4,
-                        "sm:order-4 xl:order-2": index >= 4 && index < 6,
-                        "sm:order-6 xl:order-2": index >= 6 && index < 8,
-                        "sm:order-8 xl:order-4": index >= 8,
-                      },
-                    )}
-                  >
-                    <span className="mb-4 flex w-full items-center justify-between gap-2">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
-                        <GroupIcon className="size-5" />
+            {visibleGroups.map(
+              ({ group, status, configuredCount, missingKeys, caption }, index) => {
+                const presentation = STATUS_PRESENTATION[status];
+                const GroupIcon = ENV_GROUP_PRESENTATION[group.id].icon;
+                const StatusIcon = presentation.icon;
+                const active = activeGroupId === group.id;
+                return (
+                  <Fragment key={group.id}>
+                    <motion.button
+                      layout={prefersReducedMotion ? false : "position"}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      type="button"
+                      id={group.id}
+                      aria-expanded={active}
+                      aria-controls={`${group.id}-editor`}
+                      onClick={() => setActiveGroupId(active ? "" : group.id)}
+                      className={cn(
+                        "flex h-full min-h-[240px] scroll-mt-6 flex-col rounded-lg border border-neutral-200 bg-white p-5 text-start shadow-sm transition-colors hover:border-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
+                        {
+                          "border-primary-500 ring-2 ring-primary-100": active,
+                          "sm:order-none xl:order-none": index < 2,
+                          "sm:order-2 xl:order-none": index >= 2 && index < 4,
+                          "sm:order-4 xl:order-2": index >= 4 && index < 6,
+                          "sm:order-6 xl:order-2": index >= 6 && index < 8,
+                          "sm:order-8 xl:order-4": index >= 8,
+                        },
+                      )}
+                    >
+                      <span className="mb-4 flex w-full items-center justify-between gap-2">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
+                          <GroupIcon className="size-5" />
+                        </span>
+                        <span
+                          className={cn(
+                            "details-md inline-flex items-center gap-1.5 rounded-lg border px-2 py-1",
+                            presentation.badge,
+                            presentation.text,
+                          )}
+                        >
+                          <StatusIcon className="size-3.5 shrink-0" />
+                          {t(`adminEnvsView.overview.status.${status}`)}
+                        </span>
                       </span>
-                      <span
-                        className={cn(
-                          "details-md inline-flex items-center gap-1.5 rounded-lg border px-2 py-1",
-                          presentation.badge,
-                          presentation.text,
-                        )}
-                      >
-                        <StatusIcon className="size-3.5 shrink-0" />
-                        {t(`adminEnvsView.overview.status.${status}`)}
+                      <span className="body-base-md text-neutral-950">{t(group.titleKey)}</span>
+                      <span className="body-sm mb-5 mt-1 text-neutral-600">
+                        {t(group.descriptionKey)}
                       </span>
-                    </span>
-                    <span className="body-base-md text-neutral-950">{t(group.titleKey)}</span>
-                    <span className="body-sm mb-5 mt-1 text-neutral-600">
-                      {t(group.descriptionKey)}
-                    </span>
-                    <span className="mt-auto flex w-full items-center gap-2 border-t border-neutral-200 pt-3 text-xs">
-                      <span className="details flex-1 text-neutral-600">
-                        {status === ENV_STATUS.UNKNOWN ? "—" : configuredCount}/
-                        {group.secretNames.length} ENV
+                      <span className="mt-auto flex w-full items-center gap-2 border-t border-neutral-200 pt-3 text-xs">
+                        <span className="details flex-1 text-neutral-600">
+                          {caption ? (
+                            <bdi>{caption}</bdi>
+                          ) : (
+                            <>
+                              {status === ENV_STATUS.UNKNOWN ? "—" : configuredCount}/
+                              {group.secretNames.length} ENV
+                            </>
+                          )}
+                        </span>
+                        <ChevronDown
+                          className={cn("size-4 shrink-0 text-neutral-600 transition-transform", {
+                            "rotate-180": active,
+                          })}
+                        />
                       </span>
-                      <ChevronDown
-                        className={cn("size-4 shrink-0 text-neutral-600 transition-transform", {
-                          "rotate-180": active,
-                        })}
-                      />
-                    </span>
-                  </motion.button>
-                  <ExpandableEditor
-                    active={active}
-                    className={cn("col-span-full min-w-0 overflow-hidden", {
-                      "sm:order-1 xl:order-1": index < 2,
-                      "sm:order-3 xl:order-1": index >= 2 && index < 4,
-                      "sm:order-5 xl:order-3": index >= 4 && index < 6,
-                      "sm:order-7 xl:order-3": index >= 6 && index < 8,
-                      "sm:order-9 xl:order-5": index >= 8,
-                    })}
-                  >
-                    <GroupEditor
-                      group={group}
-                      status={status}
-                      missingKeys={missingKeys}
+                    </motion.button>
+                    <ExpandableEditor
                       active={active}
-                      onClose={() => setActiveGroupId("")}
-                    />
-                  </ExpandableEditor>
-                </Fragment>
-              );
-            })}
+                      className={cn("col-span-full min-w-0 overflow-hidden", {
+                        "sm:order-1 xl:order-1": index < 2,
+                        "sm:order-3 xl:order-1": index >= 2 && index < 4,
+                        "sm:order-5 xl:order-3": index >= 4 && index < 6,
+                        "sm:order-7 xl:order-3": index >= 6 && index < 8,
+                        "sm:order-9 xl:order-5": index >= 8,
+                      })}
+                    >
+                      {(active || (group.id !== "liveTraining" && group.id !== "mail")) && (
+                        <GroupEditor
+                          group={group}
+                          status={status}
+                          missingKeys={missingKeys}
+                          active={active}
+                          onClose={() => setActiveGroupId("")}
+                        />
+                      )}
+                    </ExpandableEditor>
+                  </Fragment>
+                );
+              },
+            )}
           </div>
           {visibleGroups.length === 0 && (
             <p className="py-12 text-center text-sm text-neutral-600">
@@ -514,7 +579,10 @@ const Envs = () => {
           )}
         </TabsContent>
       </Tabs>
-    </PageWrapper>
+      <div className="mt-6">
+        <ConfigurationStatus />
+      </div>
+    </div>
   );
 };
 

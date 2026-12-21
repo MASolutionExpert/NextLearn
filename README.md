@@ -21,7 +21,7 @@ Before changing NL_TAG take coordinated database, Redis, storage and key backups
 
 ## Email settings
 
-Open the existing admin integrations page at /admin/envs and expand Email delivery. Configuration is per organization, protected by ENV_MANAGE. Server default uses EMAIL_ADAPTER. Disabled rejects sending. Saving either removes the custom credentials. SMTP requires a public hostname with IPv4, authenticated TLS on 465 or mandatory STARTTLS on 587, 2525 or 25. SES uses region and API credentials. Use an authorized sender identity.
+Open Settings → Environments → Email delivery at /settings?tab=environments#mail. Configuration is per organization, protected by ENV_MANAGE. Server default uses EMAIL_ADAPTER. Disabled rejects sending. Saving either removes the custom credentials. SMTP requires a public hostname with IPv4, authenticated TLS on 465 or mandatory STARTTLS on 587, 2525 or 25. SES uses region and API credentials. Use an authorized sender identity.
 
 Test connection checks SMTP authentication or SES quota access. Send test email requests delivery to the address entered in the form. Provider acceptance does not guarantee inbox delivery. Save explicitly to activate the configuration. Secrets are encrypted with the existing tenant secret service. Protect MASTER_KEY with the database backups. A saved secret can be retained when connection details are unchanged. Test email and real credentials are never required for CI.
 
@@ -39,7 +39,7 @@ Keep LiveKit. Add plugNmeet through a separate provider with independent enablem
 
 ## Conferencing
 
-Use Admin → Environment settings → Conferencing engines. LiveKit retains its existing URL, key and secret. plugNmeet requires a separate deployment with a public HTTPS origin, IPv4 connectivity, API key and secret. Allow embedding its web client from the LMS origin and permit WebRTC traffic. Avoid logging query strings on the conference server. The join URL contains a temporary bearer token.
+Use Settings → Environments → Live Training. LiveKit retains its existing URL, key and secret. plugNmeet requires a separate deployment with a public HTTPS origin, IPv4 connectivity, API key and secret. Allow embedding its web client from the LMS origin and permit WebRTC traffic. Avoid logging query strings on the conference server. The join URL contains a temporary bearer token.
 
 Use Test plugNmeet to call the active rooms API without saving. Enable an engine and save. New sessions prefer the selected engine and can use the other configured, enabled engine when the preferred one is disabled or lacks credentials. Network failures do not silently create a second room. Disabling an engine blocks new joins and starts. End active sessions before changing credentials or origins. Previous remote files require the original server and valid credentials.
 

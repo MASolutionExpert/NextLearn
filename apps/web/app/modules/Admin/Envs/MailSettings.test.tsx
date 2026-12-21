@@ -34,7 +34,7 @@ describe("Mail settings", () => {
       },
     });
     renderWith({ withQuery: true }).render(<MailSettings />);
-    fireEvent.click(screen.getByText("Email delivery"));
+
     const password = (await screen.findByLabelText("Password")) as HTMLInputElement;
     expect(password.value).toBe("");
     expect(password.dir).toBe("ltr");

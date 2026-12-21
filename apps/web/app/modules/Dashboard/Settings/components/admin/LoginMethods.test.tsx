@@ -35,15 +35,15 @@ const envApi = vi.hoisted(() => ({
 vi.mock("~/api/api-client", () => ({ ApiClient: { api: envApi } }));
 
 const EnvsPageLocation = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
 
-  return <p>{`${pathname}${hash}`}</p>;
+  return <p>{`${pathname}${search}${hash}`}</p>;
 };
 
 const renderLoginMethods = async () => {
   const RemixStub = createRemixStub([
     { path: "/", Component: LoginMethods },
-    { path: "/admin/envs", Component: EnvsPageLocation },
+    { path: "/settings", Component: EnvsPageLocation },
   ]);
   renderWith({ withQuery: true }).render(<RemixStub />);
 
@@ -66,7 +66,7 @@ it("blocks enabling a provider with missing credentials and links to its env sec
     screen.getByTestId(SETTINGS_PAGE_HANDLES.loginMethodEnvsLink(LOGIN_METHODS.MICROSOFT)),
   );
 
-  expect(await screen.findByText("/admin/envs#microsoftSignIn")).toBeInTheDocument();
+  expect(await screen.findByText("/settings?tab=environments#microsoftSignIn")).toBeInTheDocument();
   expect(envApi.envControllerUpdateLoginMethod).not.toHaveBeenCalled();
 });
 

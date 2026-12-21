@@ -101,7 +101,7 @@ export default function LoginMethods() {
                 {isOAuthLoginMethod(method) && isMissingCredentials && (
                   <Button variant="ghost" size="sm" asChild>
                     <Link
-                      to={`/admin/envs#${OAUTH_LOGIN_METHOD_ENV_GROUP_IDS[method]}`}
+                      to={`/settings?tab=environments#${OAUTH_LOGIN_METHOD_ENV_GROUP_IDS[method]}`}
                       data-testid={SETTINGS_PAGE_HANDLES.loginMethodEnvsLink(method)}
                     >
                       {t("loginMethods.goToConfiguration")}

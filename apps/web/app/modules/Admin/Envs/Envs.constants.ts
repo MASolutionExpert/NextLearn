@@ -3,6 +3,7 @@ import {
   BrainCircuit,
   CalendarSync,
   Clapperboard,
+  Mail,
   Milestone,
   Presentation,
   ShieldCheck,
@@ -226,6 +227,12 @@ export const ENV_GROUPS = [
     secretNames: ["LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"],
   },
   {
+    id: "mail",
+    titleKey: "mailSettings.title",
+    descriptionKey: "mailSettings.description",
+    secretNames: [],
+  },
+  {
     id: "phishingSimulations",
     titleKey: "adminEnvsView.groups.phishingSimulations.title",
     descriptionKey: "adminEnvsView.groups.phishingSimulations.description",
@@ -276,6 +283,7 @@ export const ENV_GROUP_PRESENTATION = {
   payments: { icon: WalletCards, category: "payments", services: ["stripe"] },
   videoStreaming: { icon: Clapperboard, category: "video", services: ["bunny"] },
   artificialIntelligence: { icon: BrainCircuit, category: "ai", services: ["openAI", "luma"] },
+  mail: { icon: Mail, category: "mail", services: [] },
   liveTraining: { icon: Presentation, category: "liveTraining", services: ["livekit"] },
   phishingSimulations: { icon: ShieldCheck, category: "security", services: ["phishing"] },
   competencies: { icon: Milestone, category: "learning", services: ["competencies"] },

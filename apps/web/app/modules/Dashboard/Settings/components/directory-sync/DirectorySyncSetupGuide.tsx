@@ -30,7 +30,7 @@ export function DirectorySyncSetupGuide({
       >
         <p className="text-neutral-700">{t("directorySync.setup.keyMissingDescription")}</p>
         <Button asChild size="sm" variant="outline" className="mt-2">
-          <Link to="/admin/envs">{t("directorySync.setup.openEnvs")}</Link>
+          <Link to="/settings?tab=environments">{t("directorySync.setup.openEnvs")}</Link>
         </Button>
       </DirectorySyncNotice>
     );

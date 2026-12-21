@@ -1,5 +1,5 @@
 import { useSearchParams } from "@remix-run/react";
-import { Building2, Palette, Plug, ToggleRight, UserRound } from "lucide-react";
+import { Building2, SlidersHorizontal, Palette, Plug, ToggleRight, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
 
@@ -20,6 +20,7 @@ interface SettingsNavigationTabsProps {
   integrationsContent?: React.ReactNode;
   organizationContent?: React.ReactNode;
   customizePlatformContent?: React.ReactNode;
+  environmentsContent?: React.ReactNode;
   featuresContent?: React.ReactNode;
   hasConfigurationIssues?: boolean;
   hasIntegrationsAvailable?: boolean;
@@ -33,11 +34,12 @@ export function SettingsNavigationTabs({
   integrationsContent,
   organizationContent,
   customizePlatformContent,
+  environmentsContent,
   featuresContent,
   hasConfigurationIssues,
   hasIntegrationsAvailable = true,
 }: SettingsNavigationTabsProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const adminTabs = [
@@ -58,6 +60,15 @@ export function SettingsNavigationTabs({
       ? [{ value: SETTINGS_TABS.INTEGRATIONS, label: t("settings.tabs.integrations"), icon: Plug }]
       : []),
     ...(canManageSettings ? adminTabs : []),
+    ...(environmentsContent
+      ? [
+          {
+            value: SETTINGS_TABS.ENVIRONMENTS,
+            label: t("settings.tabs.environments"),
+            icon: SlidersHorizontal,
+          },
+        ]
+      : []),
   ];
 
   const header = <h4 className="h4 text-neutral-950">{t("settings.title")}</h4>;
@@ -80,8 +91,7 @@ export function SettingsNavigationTabs({
     );
   }
 
-  const defaultTab =
-    hideAccountTab && canManageSettings ? SETTINGS_TABS.ORGANIZATION : SETTINGS_TABS.ACCOUNT;
+  const defaultTab = allTabs[0]?.value ?? SETTINGS_TABS.ACCOUNT;
   const requestedTab = searchParams.get(SETTINGS_TAB_QUERY_PARAM);
   const activeTab = allTabs.find((tab) => tab.value === requestedTab)?.value ?? defaultTab;
 
@@ -93,6 +103,7 @@ export function SettingsNavigationTabs({
 
   return (
     <Tabs
+      dir={i18n.dir()}
       value={activeTab}
       onValueChange={handleTabChange}
       className="flex w-full flex-col gap-y-6 bg-transparent"
@@ -110,6 +121,7 @@ export function SettingsNavigationTabs({
               key={value}
               value={value}
               data-testid={match(value)
+                .with(SETTINGS_TABS.ENVIRONMENTS, () => "settings-environments-tab")
                 .with(SETTINGS_TABS.ACCOUNT, () => SETTINGS_PAGE_HANDLES.ACCOUNT_TAB)
                 .with(SETTINGS_TABS.INTEGRATIONS, () => SETTINGS_PAGE_HANDLES.INTEGRATIONS_TAB)
                 .with(SETTINGS_TABS.ORGANIZATION, () => SETTINGS_PAGE_HANDLES.ORGANIZATION_TAB)
@@ -119,12 +131,16 @@ export function SettingsNavigationTabs({
             >
               <Icon className="size-4" aria-hidden="true" />
               {label}
-              {hasConfigurationIssues && value === SETTINGS_TABS.ORGANIZATION && (
-                <span
-                  className="absolute top-2 right-1 size-2 rounded-full bg-error-500"
-                  data-testid={SETTINGS_PAGE_HANDLES.ORGANIZATION_WARNING_INDICATOR}
-                />
-              )}
+              {hasConfigurationIssues &&
+                value ===
+                  (environmentsContent
+                    ? SETTINGS_TABS.ENVIRONMENTS
+                    : SETTINGS_TABS.ORGANIZATION) && (
+                  <span
+                    className="absolute top-2 right-1 size-2 rounded-full bg-error-500"
+                    data-testid={SETTINGS_PAGE_HANDLES.ORGANIZATION_WARNING_INDICATOR}
+                  />
+                )}
             </TabsTrigger>
           ))}
         </TabsList>
@@ -173,6 +189,11 @@ export function SettingsNavigationTabs({
       >
         {customizePlatformContent}
       </TabsContent>
+      {environmentsContent && (
+        <TabsContent value={SETTINGS_TABS.ENVIRONMENTS} className="m-0 min-w-0">
+          {environmentsContent}
+        </TabsContent>
+      )}
     </Tabs>
   );
 }

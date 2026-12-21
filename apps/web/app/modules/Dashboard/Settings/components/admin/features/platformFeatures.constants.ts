@@ -210,4 +210,4 @@ export const PLATFORM_FEATURE_SECTIONS: PlatformFeatureSection[] = [
   },
 ];
 
-export const INTEGRATIONS_PAGE_PATH = "/admin/envs";
+export const INTEGRATIONS_PAGE_PATH = "/settings?tab=environments";

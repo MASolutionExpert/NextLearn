@@ -93,7 +93,7 @@ export const routes: (
           route("courses", "modules/Admin/Courses/CoursesTableRedirect.page.tsx", {
             index: true,
           });
-          route("envs", "modules/Admin/Envs/Envs.page.tsx");
+          route("envs", "modules/Admin/Envs/LegacyEnvs.page.tsx");
           route("beta-courses/new", "modules/Admin/AddCourse/CourseTypeSelector.page.tsx");
           route("beta-courses/new/standard", "modules/Admin/AddCourse/AddCourse.tsx", () => {
             route("ai", "modules/CourseAuthoring/CourseAuthoringDraft.page.tsx");

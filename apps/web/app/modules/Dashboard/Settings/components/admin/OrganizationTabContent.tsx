@@ -4,7 +4,6 @@ import { InviteOnlyRegistration } from "~/modules/Dashboard/Settings/components/
 import { LiveTrainingMaxParallelSessionsSetting } from "~/modules/Dashboard/Settings/components/admin/LiveTrainingMaxParallelSessionsSetting";
 import { UploadFilesToLoginPage } from "~/modules/Dashboard/Settings/components/admin/UploadFilesToLoginPage";
 
-import { ConfigurationStatus } from "./ConfigurationStatus";
 import { DefaultCourseCurrencySelect } from "./DefaultCourseCurrencySelect";
 import LoginMethods from "./LoginMethods";
 import RoleBasedMFAEnforcementSwitch from "./RoleBasedMFAEnforcementSwitch";
@@ -25,7 +24,6 @@ export default function OrganizationTabContent({
 
   return (
     <>
-      <ConfigurationStatus />
       <VoiceUsage />
       {canManageEnvs && <LoginMethods />}
       <InviteOnlyRegistration inviteOnlyRegistration={globalSettings.inviteOnlyRegistration} />

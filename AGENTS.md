@@ -1,6 +1,7 @@
 # NextLearn project rules
 
 - Work on the SentinelX server in /srv/nextlearn/app. Keep all source edits there. Read this file and applicable nested AGENTS.md before each change.
+- Reuse the surrounding UI, navigation, shared components, interaction patterns and responsive RTL behavior. Put related features in their existing section. Avoid standalone controls above the main navigation.
 - The independent repository is MASolutionExpert/NextLearn. Only origin is permitted. Preserve MIT copyright and license. Never attach an upstream, import vendor deployment workflows or force-push.
 - Build real features end to end through existing UI, domain services, permissions, migrations, and reports. Never ship mocks, demo accounts, fake integrations or disconnected substitute screens.
 - Preserve the original stack and white-label behavior unless a change is agreed. Record evolving product choices in the roadmap. Enforce access in the API and UI.

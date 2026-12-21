@@ -39,6 +39,7 @@
     "next": "بعدی"
   },
   "mailSettings": {
+    "description": "تنظیم ارسال ایمیل و آزمایش اتصال SMTP یا Amazon SES.",
     "title": "ارسال ایمیل",
     "provider": "سرویس ارسال",
     "inherit": "پیش‌فرض سرور",
@@ -2075,22 +2076,22 @@
     }
   },
   "environmentConfigurationView": {
-    "header": "محیط زیست Configuration",
-    "description": "مشاهده اطلاعات دقیق در مورد پیکربندی محیط خود از جمله خدمات به طور کامل پیکربندی شده، خدمات پیکربندی شده و متغیرهای محیط از دست رفته.",
+    "header": "وضعیت پیکربندی",
+    "description": "سرویس‌های تنظیم‌شده و کلیدهای باقی‌مانده را بررسی کنید.",
     "button": {
-      "viewStatus": "وضعیت View Status",
+      "viewStatus": "نمایش وضعیت",
       "loading": "در حال بارگذاری…",
-      "dismissWarning": "هشدار"
+      "dismissWarning": "نادیده گرفتن هشدار"
     },
     "dialog": {
-      "title": "وضعیت تنظیمات محیط زیست",
-      "fullyConfigured": "به طور کامل درک",
-      "partiallyConfigured": "جزئی از Configure",
-      "youMightWantToSetThisUp": "ممکن است بخواهید این را تنظیم کنید.",
-      "noFullyConfigured": "هیچ خدمات کاملاً پیکربندی نشده است.",
-      "noPartiallyConfigured": "هیچ خدمات پیکربندی شده ای را به طور جزئی تنظیم نمی کند.",
-      "allConfigured": "تمام کلید های محیط به درستی پیکربندی می شوند.",
-      "dismissWarning": "عدم فرار",
+      "title": "وضعیت پیکربندی سرویس‌ها",
+      "fullyConfigured": "تنظیمات کامل",
+      "partiallyConfigured": "تنظیمات ناقص",
+      "youMightWantToSetThisUp": "سرویس‌های تنظیم‌نشده",
+      "noFullyConfigured": "هنوز هیچ سرویسی کامل تنظیم نشده است.",
+      "noPartiallyConfigured": "سرویسی با تنظیمات ناقص وجود ندارد.",
+      "allConfigured": "همه سرویس‌ها تنظیم شده‌اند.",
+      "dismissWarning": "نادیده گرفتن هشدار",
       "aiCapabilities": {
         "title": "قابلیت های AI",
         "names": {
@@ -2932,32 +2933,32 @@
   },
   "adminEnvsView": {
     "overview": {
-      "show": "نمایش راز",
-      "hide": "راز مخفی",
-      "saveError": "نمی تواند تغییرات را نجات دهد. لطفا دوباره امتحان کنید.",
-      "platformSettings": "تنظیمات Platform",
-      "description": "این پلت فرم را به خدمات خارجی متصل کنید. یک ادغام را انتخاب کنید تا کلید های آن را اضافه یا جایگزین کنید.",
-      "filters": "فیلترسازی",
+      "show": "نمایش مقدار",
+      "hide": "پنهان کردن مقدار",
+      "saveError": "تغییرات ذخیره نشد. دوباره تلاش کنید.",
+      "platformSettings": "تنظیمات سامانه",
+      "description": "برای تنظیم اتصال به هر سرویس، کارت آن را انتخاب کنید.",
+      "filters": "فیلتر وضعیت",
       "status": {
         "all": "همه",
-        "configured": "Configured",
-        "attention": "نیاز به توجه",
-        "notConfigured": "پیکربندی نکردن",
+        "configured": "تنظیم شده",
+        "attention": "ناقص",
+        "notConfigured": "تنظیم نشده",
         "unknown": "وضعیت در دسترس نیست"
       },
-      "attention": "{{count}} ادغام ها نیاز به توجه دارند:",
-      "showIssues": "نشان دادن مسائل",
-      "missingKeys": "پیکربندی گم شده: {{keys}}",
-      "close": "ویرایشگر نزدیک",
+      "attention": "تنظیمات {{count}} سرویس ناقص است.",
+      "showIssues": "نمایش موارد ناقص",
+      "missingKeys": "کلیدهای ثبت‌نشده‌ {{keys}}",
+      "close": "بستن ویرایشگر",
       "cancel": "انصراف",
-      "saveChanges": "تغییرات Save changes",
-      "empty": "هیچ یکپارچگیی با این فیلتر مطابقت ندارد.",
-      "statusError": "وضعیت تنظیمات را نمی توان بارگیری کرد.",
+      "saveChanges": "ذخیره تغییرات",
+      "empty": "سرویسی با این وضعیت پیدا نشد.",
+      "statusError": "دریافت وضعیت تنظیمات ممکن نشد.",
       "retry": "دوباره امتحان کنید",
-      "secretError": "راز را نمی توان بارگیری کرد. دوباره آن را فاش کنید.",
+      "secretError": "دریافت مقدار ممکن نشد. دوباره تلاش کنید.",
       "legend": "سبز یعنی همهٔ کلیدها وارد شده‌اند. نارنجی یعنی برخی کلیدها وارد نشده‌اند. خط‌چین خاکستری یعنی هیچ کلیدی وارد نشده است. این نشانگر فقط کامل بودن تنظیمات را نشان می‌دهد و وضعیت اتصال را بررسی نمی‌کند.",
       "categories": {
-        "signIn": "ثبت نام-in",
+        "signIn": "ورود",
         "calendar": "تقویم",
         "payments": "پرداخت",
         "video": "ویدئو",
@@ -3005,7 +3006,7 @@
       },
       "liveTraining": {
         "title": "آموزش زنده",
-        "description": "سرور LiveKit برای جلسات آموزشی زنده استفاده می شود."
+        "description": "تنظیم موتور کلاس و وبینار با LiveKit و plugNmeet."
       },
       "competencies": {
         "title": "صلاحیت",
@@ -3020,15 +3021,15 @@
         "description": "حساب خدمات برای خواندن کاربران و گروه ها از Google Workspace استفاده می شود."
       }
     },
-    "name": "محیط زیست Variables",
-    "keysTitle": "کلیدهای کلیدی",
-    "updateSuccessful": "اسرار به روز شده",
+    "name": "متغیرهای محیطی",
+    "keysTitle": "کلیدها",
+    "updateSuccessful": "تنظیمات ذخیره شد.",
     "form": {
       "COMPETENCIES_BASE_URL": {
-        "label": "خدمات URL"
+        "label": "نشانی سرویس شایستگی‌ها"
       },
       "COMPETENCIES_API_KEY": {
-        "label": "ویژگی های API Key"
+        "label": "کلید API شایستگی‌ها"
       },
       "placeholder": "xxxxxxxxxxxxxxxx",
       "MICROSOFT_CLIENT_ID": {
@@ -3075,13 +3076,13 @@
         "label": "Google Client Secret"
       },
       "STRIPE_WEBHOOK_SECRET": {
-        "label": "صفحه اصلی Webhook راز"
+        "label": "کلید محرمانه وب‌هوک Stripe"
       },
       "STRIPE_SECRET_KEY": {
-        "label": "راز کلید"
+        "label": "کلید محرمانه Stripe"
       },
       "VITE_STRIPE_PUBLISHABLE_KEY": {
-        "label": "کلیدهای قابل پخش"
+        "label": "کلید عمومی Stripe"
       },
       "SLACK_CLIENT_ID": {
         "label": "Slack Client ID"
@@ -3097,19 +3098,19 @@
         "label": "Entra ID Client ID"
       },
       "ENTRA_ID_CLIENT_SECRET": {
-        "label": "Entra ID Client راز"
+        "label": "کلید محرمانه Entra ID"
       },
       "LUMA_API_KEY": {
         "label": "کلید API Luma"
       },
       "LIVEKIT_URL": {
-        "label": "LiveKit URL"
+        "label": "نشانی سرور LiveKit"
       },
       "LIVEKIT_API_KEY": {
-        "label": "LiveKit API Key"
+        "label": "کلید API"
       },
       "LIVEKIT_API_SECRET": {
-        "label": "LiveKit API راز"
+        "label": "کلید محرمانه"
       },
       "save": "ذخیره",
       "DIRECTORY_SYNC_GOOGLE_SERVICE_ACCOUNT_KEY": {
@@ -3118,7 +3119,7 @@
       }
     },
     "breadcrumbs": {
-      "envs": "محیط زیست Variables"
+      "envs": "متغیرهای محیطی"
     }
   },
   "adminGroupsView": {
@@ -5230,6 +5231,7 @@
       "save": "ذخیره"
     },
     "tabs": {
+      "environments": "محیط‌ها",
       "account": "حساب کاربری",
       "integrations": "اتصال به سرویس‌ها",
       "organization": "سازمان",

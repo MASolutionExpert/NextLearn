@@ -1,7 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Mail } from "lucide-react";
 
 import { ApiClient } from "~/api/api-client";
 import { Button } from "~/components/ui/button";
@@ -12,35 +11,14 @@ const api = ApiClient.api;
 type Draft = Parameters<typeof api.envControllerSaveMailSettings>[0];
 const read = async () => (await api.envControllerMailSettings()).data.data;
 
+export const useMailSettings = () =>
+  useQuery({ queryKey: ["admin", "mailSettings"], queryFn: read, staleTime: 30000, gcTime: 0 });
 export function MailSettings() {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const query = useQuery({
-    queryKey: ["admin", "mailSettings"],
-    queryFn: read,
-    enabled: open,
-    staleTime: 0,
-    gcTime: 0,
-  });
-  return (
-    <details
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-      className="mb-6 rounded-xl border border-neutral-200 bg-white p-5"
-    >
-      <summary className="cursor-pointer font-semibold">
-        <Mail className="mx-2 inline h-5 w-5" />
-        {t("mailSettings.title")}
-      </summary>
-      {open &&
-        (query.isError ? (
-          <p role="alert">{t("mailSettings.error")}</p>
-        ) : query.data ? (
-          <MailForm data={query.data} refresh={() => query.refetch()} />
-        ) : (
-          <p aria-busy="true">…</p>
-        ))}
-    </details>
-  );
+  const query = useMailSettings();
+  if (!query.data)
+    return <p role="status">{t(query.isError ? "mailSettings.error" : "conference.loading")}</p>;
+  return <MailForm data={query.data} refresh={() => query.refetch()} />;
 }
 type Action = "save" | "verify" | "send";
 function MailForm({
@@ -125,7 +103,7 @@ function MailForm({
         if (!action.isPending) action.mutate(kind || "save");
       }}
     >
-      <fieldset disabled={action.isPending} className="grid gap-4 md:grid-cols-2">
+      <fieldset disabled={action.isPending} className="grid min-w-0 gap-6 md:grid-cols-2">
         <div>
           <Label htmlFor="mail-mode">{t("mailSettings.provider")}</Label>
           <select
@@ -210,16 +188,16 @@ function MailForm({
             </div>
           </>
         )}
-        <div className="flex flex-wrap gap-3 md:col-span-2">
-          <Button type="submit" value="save">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-3 md:col-span-2">
+          <Button size="sm" type="submit" value="save">
             {t("mailSettings.save")}
           </Button>
           {active && (
             <>
-              <Button type="submit" variant="outline" value="verify">
+              <Button size="sm" type="submit" variant="outline" value="verify">
                 {t("mailSettings.verify")}
               </Button>
-              <Button type="submit" variant="outline" value="send" disabled={!recipient}>
+              <Button size="sm" type="submit" variant="outline" value="send" disabled={!recipient}>
                 {t("mailSettings.send")}
               </Button>
             </>

@@ -39,6 +39,7 @@
     "next": "Next"
   },
   "mailSettings": {
+    "description": "Configure and test email delivery with SMTP or Amazon SES.",
     "title": "El. pašto siuntimas",
     "provider": "Teikėjas",
     "inherit": "Serverio numatytasis",
@@ -3004,7 +3005,7 @@
       },
       "liveTraining": {
         "title": "Tiesioginiai mokymai",
-        "description": "LiveKit serveris tiesioginiams mokymams."
+        "description": "Configure LiveKit and plugNmeet for classes and webinars."
       },
       "competencies": {
         "title": "Kompetencijos",
@@ -5235,6 +5236,7 @@
       "save": "Išsaugoti"
     },
     "tabs": {
+      "environments": "Aplinkos",
       "account": "sąskaita",
       "integrations": "Integracijos",
       "organization": "Organizacija",

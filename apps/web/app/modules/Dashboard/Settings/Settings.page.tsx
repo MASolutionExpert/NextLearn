@@ -11,6 +11,7 @@ import { useUserSettings } from "~/api/queries/useUserSettings";
 import { hasAnyPermission, hasPermission } from "~/common/permissions/permission.utils";
 import { PageWrapper } from "~/components/PageWrapper";
 import { usePermissions } from "~/hooks/usePermissions";
+import Environments from "~/modules/Admin/Envs/Envs.page";
 import Loader from "~/modules/common/Loader/Loader";
 import CustomizePlatformTabContent from "~/modules/Dashboard/Settings/components/admin/CustomizePlatformTabContent";
 import { setPageTitle } from "~/utils/setPageTitle";
@@ -112,6 +113,7 @@ export default function SettingsPage() {
         }
       >
         <SettingsNavigationTabs
+          environmentsContent={canManageEnvs ? <Environments /> : null}
           canManageSettings={canManageSettings}
           isSupportMode={isSupportMode}
           hideAccountTab={isSupportMode}
