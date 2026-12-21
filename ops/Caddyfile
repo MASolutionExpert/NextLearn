@@ -8,7 +8,7 @@ nextlearn.portablepowerbank.ir {
  @media path /nextlearn-media /nextlearn-media/*
  handle @media {
   header Content-Security-Policy "sandbox; default-src 'none'"
-  reverse_proxy 127.0.0.1:8333 {
+  reverse_proxy 127.0.0.1:9100 {
    header_up -Cookie
    header_down -Set-Cookie
   }

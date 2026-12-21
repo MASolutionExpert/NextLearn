@@ -1,8 +1,8 @@
 [Unit]
 Description=NextLearn api
 After=network.target postgresql.service
-Wants=nextlearn-cache.service nextlearn-storage.service
-After=nextlearn-cache.service nextlearn-storage.service
+Wants=nextlearn-redis.service nextlearn-rustfs.service
+After=nextlearn-redis.service nextlearn-rustfs.service
 [Service]
 DynamicUser=true
 StateDirectory=nextlearn-api

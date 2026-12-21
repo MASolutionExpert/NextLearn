@@ -1,0 +1,18 @@
+[Unit]
+Description=NextLearn storage
+After=network.target postgresql.service
+[Service]
+DynamicUser=true
+StateDirectory=nextlearn-rustfs
+WorkingDirectory=/var/lib/nextlearn-rustfs
+EnvironmentFile=/srv/nextlearn/private/rustfs.env
+ExecStartPre=/usr/bin/mkdir -p /var/lib/nextlearn-rustfs/data
+ExecStart=/usr/local/bin/rustfs server --address 127.0.0.1:9100 --console-address 127.0.0.1:9101 /var/lib/nextlearn-rustfs/data
+Restart=on-failure
+RestartSec=8
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

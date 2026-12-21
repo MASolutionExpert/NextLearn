@@ -4,9 +4,9 @@ Independent LMS based on Selleo/Mentingo snapshot 7aa00136f746736f178df35ac4d3f3
 
 ## Server preview
 
-Work in /srv/nextlearn/app. Use Node 24.22.3 and pnpm 10.34.9. The preview uses a Remix SPA, NestJS API, PostgreSQL 18 with vector, Valkey 8.1.5 and SeaweedFS 4.58. Caddy terminates HTTPS. API, S3 and cache listeners are loopback-only. Service definitions are in ops. This host is a single development environment.
+Work in /srv/nextlearn/app. Use Node 24.22.3 and pnpm 10.34.9. The preview uses a Remix SPA, NestJS API, PostgreSQL 18 with vector, Redis 8.0-m02 (source tag matching Compose) and RustFS 1.1.0. Caddy terminates HTTPS. API, S3 and cache listeners are loopback-only. Service definitions are in ops. This host is a single development environment.
 
-Keep /srv/nextlearn/private mode 0700 and its files mode 0600. api.env contains database URLs, keys and the application origin. storage.env holds the matching AWS-compatible credentials and S3_BUCKET. Never include secret files in Git, logs, screenshots or frontend builds. apps/web/.env contains only VITE_APP_URL and VITE_API_URL, both set to the HTTPS origin without a trailing slash. The generated client supplies /api.
+Keep /srv/nextlearn/private mode 0700 and its files mode 0600. api.env contains database URLs, keys and the application origin. rustfs.env holds the matching RUSTFS_ACCESS_KEY and RUSTFS_SECRET_KEY. Never include secret files in Git, logs, screenshots or frontend builds. apps/web/.env contains only VITE_APP_URL and VITE_API_URL, both set to the HTTPS origin without a trailing slash. The generated client supplies /api.
 
 ## Build and update
 

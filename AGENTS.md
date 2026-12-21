@@ -3,10 +3,8 @@
 - Work on the SentinelX server in /srv/nextlearn/app. Keep all source edits there. Read this file and applicable nested AGENTS.md before each change.
 - The independent repository is MASolutionExpert/NextLearn. Only origin is permitted. Preserve MIT copyright and license. Never attach an upstream, import vendor deployment workflows or force-push.
 - Build real features end to end through existing UI, domain services, permissions, migrations, and reports. Never ship mocks, demo accounts, fake integrations or disconnected substitute screens.
-- Keep existing system roles and identifiers. Map business responsibilities onto them. The managing tenant admin handles organizations and users. Target operator scope is course and quiz authoring plus ordinary student creation only, without broad user management or privilege assignment. Enforce permissions server-side and reflect them in navigation.
-- Keep courses central, with scheduled sessions and real attendance. Retain white-label branding through settings. Do not rename internal Mentingo identifiers or replace branding in code for now.
+- Preserve the original stack and white-label behavior unless a change is agreed. Record evolving product choices in the roadmap. Enforce access in the API and UI.
 - Persian must be selectable with true RTL layout. Keep email, Latin login IDs and password fields LTR and left aligned. Isolate mixed-direction content and verify desktop and mobile layouts.
-- Release requirement: deliver a complete interactive production installer for the customized application and verify on a clean server without sample data. The current preview setup is not that installer.
 - Never run demo seeds, reset scripts or destructive migrations on preview or release data. Keep secrets outside Git and browser bundles. Use isolated databases for automated tests.
 - Run relevant tests and builds before syncing reviewed changes to main. Publish the tested preview, verify HTTPS, API and changed behavior, and compare the remote SHA. Report failures and untested areas explicitly.
 - Keep production deployment separate from preview. Back up before schema changes on populated environments. Require a tested restore and rollback plan before release.

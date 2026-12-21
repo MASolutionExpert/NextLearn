@@ -3,9 +3,9 @@ Description=NextLearn cache
 After=network.target postgresql.service
 [Service]
 DynamicUser=true
-StateDirectory=nextlearn-cache
-WorkingDirectory=/var/lib/nextlearn-cache
-ExecStart=/usr/local/bin/valkey-server --bind 127.0.0.1 --port 6381 --appendonly yes
+StateDirectory=nextlearn-redis
+WorkingDirectory=/var/lib/nextlearn-redis
+ExecStart=/usr/local/bin/redis-server --bind 127.0.0.1 --port 6379 --appendonly yes
 Restart=on-failure
 RestartSec=8
 NoNewPrivileges=true
