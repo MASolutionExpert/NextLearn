@@ -1,0 +1,20 @@
+[Unit]
+Description=NextLearn api
+After=network.target postgresql.service
+Wants=nextlearn-cache.service nextlearn-storage.service
+After=nextlearn-cache.service nextlearn-storage.service
+[Service]
+DynamicUser=true
+StateDirectory=nextlearn-api
+WorkingDirectory=/srv/nextlearn/app/apps/api
+Environment=NODE_PATH=/srv/nextlearn/app/apps/api/dist
+EnvironmentFile=/srv/nextlearn/private/api.env
+ExecStart=/srv/nextlearn/runtime/node_modules/.bin/node dist/src/main.js
+Restart=on-failure
+RestartSec=8
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target
