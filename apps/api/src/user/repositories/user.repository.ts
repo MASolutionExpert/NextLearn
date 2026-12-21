@@ -59,14 +59,73 @@ export class UserRepository {
     private readonly localizationService: LocalizationService,
   ) {}
 
-  async directory(tenantId: UUIDType, page: number) {
+  async directory(tenantId: UUIDType, page: number, roles: string[]) {
+    // Restrict before pagination. A privileged secondary role always excludes the account.
+    const assignments = this.db
+      .select({
+        id: permissionUserRoles.userId,
+        role: sql<string>`min(${permissionRoles.slug})`.as("directory_role"),
+      })
+      .from(permissionUserRoles)
+      .innerJoin(
+        permissionRoles,
+        and(
+          eq(permissionRoles.id, permissionUserRoles.roleId),
+          eq(permissionRoles.tenantId, tenantId),
+        ),
+      )
+      .where(eq(permissionUserRoles.tenantId, tenantId))
+      .groupBy(permissionUserRoles.userId)
+      .having(sql`count(*)=1`)
+      .as("assignments");
     return this.db
-      .select({ id: users.id, firstName: users.firstName, lastName: users.lastName })
+      .select({
+        id: users.id,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        email: users.email,
+        role: assignments.role,
+        synced: sql<boolean>`exists(select 1 from ${userExternalIdentities} where ${userExternalIdentities.userId}=${users.id})`,
+      })
       .from(users)
-      .where(and(eq(users.tenantId, tenantId), eq(users.archived, false), isNull(users.deletedAt)))
+      .innerJoin(assignments, eq(users.id, assignments.id))
+      .where(
+        and(
+          eq(users.tenantId, tenantId),
+          eq(users.archived, false),
+          isNull(users.deletedAt),
+          inArray(assignments.role, roles),
+        ),
+      )
       .orderBy(users.firstName, users.lastName, users.id)
       .limit(51)
       .offset((page - 1) * 50);
+  }
+  async lockDirectoryTarget(id: UUIDType, tenantId: UUIDType, trx: DatabasePg) {
+    const [target] = await trx
+      .select({ id: users.id })
+      .from(users)
+      .where(
+        and(
+          eq(users.id, id),
+          eq(users.tenantId, tenantId),
+          eq(users.archived, false),
+          isNull(users.deletedAt),
+        ),
+      )
+      .for("update");
+    if (!target) return false;
+    await trx
+      .select({ id: permissionUserRoles.userId })
+      .from(permissionUserRoles)
+      .where(eq(permissionUserRoles.userId, id))
+      .for("update");
+    const [synced] = await trx
+      .select({ id: userExternalIdentities.userId })
+      .from(userExternalIdentities)
+      .where(eq(userExternalIdentities.userId, id))
+      .limit(1);
+    return !synced;
   }
 
   async findUsersPage({ filters, sort, page, perPage }: UserListQuery) {

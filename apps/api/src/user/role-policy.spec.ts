@@ -6,7 +6,13 @@ import {
   type SystemRoleSlug,
 } from "@repo/shared";
 
-import { authorizeCreation, roleGrants, editableGrants } from "./role-policy";
+import {
+  canEditDirectory,
+  directoryScope,
+  authorizeCreation,
+  roleGrants,
+  editableGrants,
+} from "./role-policy";
 import type { CurrentUserType } from "src/common/types/current-user.type";
 
 const actor = (role: SystemRoleSlug) =>
@@ -20,7 +26,7 @@ const student = {
   roleSlugs: [R.STUDENT],
 };
 describe("Tenant role boundaries", () => {
-  it("limits the creator to one student role and whitelists account fields", () => {
+  it("requires a single scoped role and whitelists account fields", () => {
     const user = authorizeCreation(operator, {
       ...student,
       ...{ archived: true, tenantId: "other" },
@@ -87,5 +93,58 @@ describe("Tenant role boundaries", () => {
     expect(roleGrants(admin, R.CONTENT_CREATOR, [], true).grants).toEqual(
       defaults[R.CONTENT_CREATOR],
     );
+  });
+});
+
+describe("Scoped accounts", () => {
+  it("grants creation independently from editing", () => {
+    const teacher = { ...student, roleSlugs: [R.TRAINER] };
+    expect(authorizeCreation(operator, teacher)).toEqual(teacher);
+    expect(() =>
+      authorizeCreation({ ...operator, permissions: [P.USER_CREATE_STUDENT] }, teacher),
+    ).toThrow();
+    expect(() =>
+      authorizeCreation(
+        { ...operator, permissions: [P.USER_MANAGE] },
+        { ...student, roleSlugs: [R.ADMIN] },
+      ),
+    ).toThrow();
+    expect(editableGrants(R.CONTENT_CREATOR)).toEqual(
+      expect.arrayContaining([
+        P.USER_CREATE_TRAINER,
+        P.USER_CREATE_STUDENT,
+        P.USER_UPDATE_TRAINER,
+        P.USER_UPDATE_STUDENT,
+        P.USER_DIRECTORY_READ,
+      ]),
+    );
+  });
+  it("fails closed for mixed roles, support sessions and revoked grants", () => {
+    expect(canEditDirectory(operator, [R.STUDENT])).toBe(true);
+    expect(canEditDirectory(operator, [R.TRAINER])).toBe(true);
+    for (const roles of [
+      [R.ADMIN],
+      [R.ADMIN, R.STUDENT],
+      [R.TRAINER, R.CONTENT_CREATOR],
+      [],
+      [R.REVIEWER],
+    ])
+      expect(canEditDirectory(operator, roles)).toBe(false);
+    expect(canEditDirectory({ ...operator, isSupportMode: true }, [R.STUDENT])).toBe(false);
+    expect(
+      canEditDirectory(
+        { ...operator, permissions: [P.USER_DIRECTORY_READ, P.USER_UPDATE_STUDENT] },
+        [R.TRAINER],
+      ),
+    ).toBe(false);
+    expect(
+      canEditDirectory({ ...operator, permissions: [P.USER_UPDATE_STUDENT] }, [R.STUDENT]),
+    ).toBe(false);
+  });
+  it("restricts the trainer to student names", () => {
+    expect(directoryScope(actor(R.TRAINER))).toEqual([R.STUDENT]);
+    expect(directoryScope(operator)).toEqual([R.STUDENT, R.TRAINER]);
+    expect(canEditDirectory(actor(R.TRAINER), [R.STUDENT])).toBe(false);
+    expect(() => directoryScope(actor(R.STUDENT))).toThrow();
   });
 });

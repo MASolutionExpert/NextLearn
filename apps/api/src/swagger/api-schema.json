@@ -2424,6 +2424,43 @@
         }
       }
     },
+    "/api/user/directory/{id}": {
+      "patch": {
+        "operationId": "UserController_editDirectory",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditDirectoryBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditDirectoryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/user/permission-matrix": {
       "get": {
         "operationId": "UserController_getPermissionMatrix",
@@ -31078,6 +31115,18 @@
                       "type": "string"
                     },
                     {
+                      "const": "user.create_trainer",
+                      "type": "string"
+                    },
+                    {
+                      "const": "user.update_student",
+                      "type": "string"
+                    },
+                    {
+                      "const": "user.update_trainer",
+                      "type": "string"
+                    },
+                    {
                       "const": "user.directory_read",
                       "type": "string"
                     },
@@ -39714,14 +39763,70 @@
                 },
                 "lastName": {
                   "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "canEdit": {
+                  "type": "boolean"
+                },
+                "email": {
+                  "type": "string"
                 }
               },
               "required": [
                 "id",
                 "firstName",
-                "lastName"
+                "lastName",
+                "role",
+                "canEdit"
               ]
             }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "EditDirectoryBody": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "minLength": 1,
+            "maxLength": 64,
+            "type": "string"
+          },
+          "lastName": {
+            "minLength": 1,
+            "maxLength": 64,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName",
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "EditDirectoryResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ]
           }
         },
         "required": [

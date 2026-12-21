@@ -200,9 +200,16 @@ export const routeAccessConfig = createRouteConfig({
       PERMISSIONS.USER_MANAGE,
       PERMISSIONS.USER_DIRECTORY_READ,
       PERMISSIONS.USER_CREATE_STUDENT,
+      PERMISSIONS.USER_CREATE_TRAINER,
     ],
   },
-  "admin/users/new": { anyOf: [PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_CREATE_STUDENT] },
+  "admin/users/new": {
+    anyOf: [
+      PERMISSIONS.USER_MANAGE,
+      PERMISSIONS.USER_CREATE_STUDENT,
+      PERMISSIONS.USER_CREATE_TRAINER,
+    ],
+  },
   "admin/users/*": USER_MANAGEMENT_ACCESS,
   "admin/automations": {
     anyOf: [

@@ -104,7 +104,9 @@ export function RoleEditor() {
       {save.isSuccess && <p role="status">{label("saved")}</p>}
       <PermissionsMatrix
         roles={role ? [role] : roles}
-        permissionsOrder={order}
+        permissionsOrder={
+          role?.editable.length ? order.filter((key) => role.editable.includes(key)) : order
+        }
         control={(key, description) =>
           role?.editable.includes(key) ? (
             <input

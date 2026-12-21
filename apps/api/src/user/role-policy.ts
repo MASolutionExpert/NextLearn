@@ -11,17 +11,27 @@ import type { CurrentUserType } from "src/common/types/current-user.type";
 import type { CreateUserBody } from "./schemas/createUser.schema";
 
 export function authorizeCreation(actor: CurrentUserType, input: CreateUserBody): CreateUserBody {
-  if (actor.permissions.includes(PERMISSIONS.USER_MANAGE)) return input;
   if (
-    !actor.permissions.includes(PERMISSIONS.USER_CREATE_STUDENT) ||
+    actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&
+    actor.permissions.includes(PERMISSIONS.USER_MANAGE)
+  )
+    return input;
+  const target = input.roleSlugs[0];
+  const grant =
+    target === SYSTEM_ROLE_SLUGS.TRAINER
+      ? PERMISSIONS.USER_CREATE_TRAINER
+      : PERMISSIONS.USER_CREATE_STUDENT;
+  if (
+    actor.isSupportMode ||
+    !actor.permissions.includes(grant) ||
     !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) ||
     input.roleSlugs.length !== 1 ||
-    input.roleSlugs[0] !== SYSTEM_ROLE_SLUGS.STUDENT ||
+    (target !== SYSTEM_ROLE_SLUGS.STUDENT && target !== SYSTEM_ROLE_SLUGS.TRAINER) ||
     input.managedGroupIds?.length
   )
     throw new ForbiddenException("auth.error.missingPermission");
   const { email, firstName, lastName, language } = input;
-  return { email, firstName, lastName, language, roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT] };
+  return { email, firstName, lastName, language, roleSlugs: [target] };
 }
 
 const protectedGrants = new Set<PermissionKey>([
@@ -80,4 +90,34 @@ export function roleGrants(
         ...editable.filter((key) => selected.includes(key)),
       ];
   return { role, grants };
+}
+
+export function directoryScope(actor: CurrentUserType) {
+  const operator = actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR);
+  if (
+    !actor.permissions.includes(PERMISSIONS.USER_DIRECTORY_READ) ||
+    actor.isSupportMode ||
+    (!operator &&
+      !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
+      !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN))
+  )
+    throw new ForbiddenException();
+  return operator || actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN)
+    ? [SYSTEM_ROLE_SLUGS.STUDENT, SYSTEM_ROLE_SLUGS.TRAINER]
+    : [SYSTEM_ROLE_SLUGS.STUDENT];
+}
+export function canEditDirectory(actor: CurrentUserType, roles: string[]) {
+  if (
+    actor.isSupportMode ||
+    !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) ||
+    roles.length !== 1 ||
+    !actor.permissions.includes(PERMISSIONS.USER_DIRECTORY_READ)
+  )
+    return false;
+  if (roles[0] === SYSTEM_ROLE_SLUGS.STUDENT)
+    return actor.permissions.includes(PERMISSIONS.USER_UPDATE_STUDENT);
+  return (
+    roles[0] === SYSTEM_ROLE_SLUGS.TRAINER &&
+    actor.permissions.includes(PERMISSIONS.USER_UPDATE_TRAINER)
+  );
 }

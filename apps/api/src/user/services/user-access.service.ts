@@ -8,7 +8,6 @@ import {
 } from "@repo/shared";
 import { match } from "ts-pattern";
 
-import { SettingsService } from "src/settings/settings.service";
 import { UserGroupAssignmentRepository } from "src/user/repositories/user-group-assignment.repository";
 import { UserRoleRepository } from "src/user/repositories/user-role.repository";
 import {
@@ -27,18 +26,11 @@ export class UserAccessService {
   constructor(
     private readonly userRoleRepository: UserRoleRepository,
     private readonly userGroupAssignmentRepository: UserGroupAssignmentRepository,
-    private readonly settingsService: SettingsService,
   ) {}
 
-  /** The trainer role is offered only while the tenant has live training enabled. */
+  // Teachers can be provisioned before live training is configured.
   async getAssignableRoles(tenantId: UUIDType) {
-    const isLiveTrainingEnabled =
-      await this.settingsService.isLiveTrainingEnabledForTenant(tenantId);
-
-    return this.userRoleRepository.findTenantRoles(
-      tenantId,
-      isLiveTrainingEnabled ? [] : [SYSTEM_ROLE_SLUGS.TRAINER],
-    );
+    return this.userRoleRepository.findTenantRoles(tenantId, []);
   }
 
   /** Creates or repairs every system role and its default permissions. Safe to run repeatedly. */
@@ -130,17 +122,6 @@ export class UserAccessService {
     return !haveSameDistinctValues(currentRoleSlugs, nextRoleSlugs);
   }
 
-  async assertTrainerRoleAvailable(tenantId: UUIDType, roleSlugs: string[]): Promise<void> {
-    if (!roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER)) return;
-
-    const isLiveTrainingEnabled =
-      await this.settingsService.isLiveTrainingEnabledForTenant(tenantId);
-
-    if (isLiveTrainingEnabled) return;
-
-    throw new BadRequestException("adminUsersView.toast.trainerRoleRequiresLiveTraining");
-  }
-
   /**
    * Gives the user exactly these roles. A new user has none yet, so their assignments are only
    * added; an existing user's assignments are replaced.
@@ -160,8 +141,6 @@ export class UserAccessService {
     if (!uniqueRoleSlugs.length) {
       throw new BadRequestException("adminUsersView.toast.userMustHaveAtLeastOneRole");
     }
-
-    await this.assertTrainerRoleAvailable(tenantId, uniqueRoleSlugs);
 
     const roles = await this.userRoleRepository.findTenantRolesBySlugs(
       tenantId,

@@ -77,7 +77,10 @@ const Users = () => {
   ) : (
     <LimitedUsers
       read={permissions.includes(PERMISSIONS.USER_DIRECTORY_READ)}
-      create={permissions.includes(PERMISSIONS.USER_CREATE_STUDENT)}
+      create={
+        permissions.includes(PERMISSIONS.USER_CREATE_STUDENT) ||
+        permissions.includes(PERMISSIONS.USER_CREATE_TRAINER)
+      }
     />
   );
 };

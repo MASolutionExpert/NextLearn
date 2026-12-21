@@ -119,6 +119,7 @@ describe("mapNavigationItems", () => {
         PERMISSIONS.USER_MANAGE,
         PERMISSIONS.USER_DIRECTORY_READ,
         PERMISSIONS.USER_CREATE_STUDENT,
+        PERMISSIONS.USER_CREATE_TRAINER,
       ],
     });
   });

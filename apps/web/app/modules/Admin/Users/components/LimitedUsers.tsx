@@ -1,3 +1,16 @@
+import { MAX_USER_NAME_LENGTH } from "@repo/shared";
+import { useDirectoryEdit } from "~/api/mutations/admin/useDirectoryEdit";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+} from "~/components/ui/dialog";
+import { Input } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
+import { Badge } from "~/components/ui/badge";
 import { Link } from "@remix-run/react";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -9,10 +22,18 @@ import { Button } from "~/components/ui/button";
 
 export function LimitedUsers({ read, create }: { read: boolean; create: boolean }) {
   const { t } = useTranslation();
+  const edit = useDirectoryEdit();
+  const [target, setTarget] = useState<{
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+  } | null>(null);
   const [page, setPage] = useState(1);
   const directory = useQuery({
     queryKey: ["users", "directory", page],
     enabled: read,
+    gcTime: 0,
     queryFn: async () => (await ApiClient.api.userControllerGetUserDirectory({ page })).data.data,
   });
   const rows = directory.data ?? [];
@@ -39,10 +60,37 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
             ) : (
               <ul className="divide-y">
                 {rows.slice(0, 50).map((user) => (
-                  <li className="py-3" key={user.id}>
-                    <bdi>
-                      {user.firstName} {user.lastName}
-                    </bdi>
+                  <li className="flex flex-wrap items-center gap-3 py-3" key={user.id}>
+                    <div className="min-w-0 flex-1 break-words">
+                      <bdi>
+                        {user.firstName} {user.lastName}
+                      </bdi>
+                      {user.email && (
+                        <p dir="ltr" className="body-sm text-left text-neutral-600">
+                          {user.email}
+                        </p>
+                      )}
+                    </div>
+                    <Badge variant="outline">
+                      {t(user.role === "trainer" ? "common.roles.trainer" : "common.roles.student")}
+                    </Badge>
+                    {user.canEdit && user.email && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          edit.reset();
+                          setTarget({
+                            id: user.id,
+                            firstName: user.firstName,
+                            lastName: user.lastName,
+                            email: user.email!,
+                          });
+                        }}
+                      >
+                        {t("directoryEdit.edit")}
+                      </Button>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -62,6 +110,54 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
           </>
         )}
       </section>
+      <Dialog
+        open={!!target}
+        onOpenChange={(open) => {
+          if (!open && !edit.isPending) setTarget(null);
+        }}
+      >
+        <DialogContent>
+          {target && (
+            <form
+              className="grid gap-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                edit.mutate(target, { onSuccess: () => setTarget(null) });
+              }}
+            >
+              <DialogHeader>
+                <DialogTitle>{t("directoryEdit.edit")}</DialogTitle>
+              </DialogHeader>
+              {(["firstName", "lastName", "email"] as const).map((field) => (
+                <div key={field} className="grid gap-2">
+                  <Label htmlFor={"edit-" + field}>{t(`adminUserView.field.${field}`)}</Label>
+                  <Input
+                    required
+                    disabled={edit.isPending}
+                    id={"edit-" + field}
+                    type={field === "email" ? "email" : "text"}
+                    dir={field === "email" ? "ltr" : "auto"}
+                    maxLength={field === "email" ? 254 : MAX_USER_NAME_LENGTH}
+                    value={target[field]}
+                    onChange={(event) => setTarget({ ...target, [field]: event.target.value })}
+                  />
+                </div>
+              ))}
+              {edit.isError && <p role="alert">{t("common.toast.somethingWentWrong")}</p>}
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button disabled={edit.isPending} variant="outline" type="button">
+                    {t("common.button.cancel")}
+                  </Button>
+                </DialogClose>
+                <Button type="submit" disabled={edit.isPending}>
+                  {t("adminEnvsView.overview.saveChanges")}
+                </Button>
+              </DialogFooter>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
     </PageWrapper>
   );
 }

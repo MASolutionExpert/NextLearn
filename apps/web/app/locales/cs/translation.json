@@ -1,4 +1,5 @@
 {
+  "directoryEdit": { "edit": "Edit user" },
   "sms": {
     "title": "Kavenegar SMS",
     "description": "Connect Kavenegar for text messages and configure a verification template.",
@@ -2820,14 +2821,17 @@
         "forum_post_delete": "Může mazat jakékoli příspěvky ve fóru.",
         "forum_post_react": "Může reagovat na příspěvky ve fóru.",
         "directory_sync_manage": "Konfigurace synchronizace adresáře Google Workspace.",
-        "user_create_student": "Create student accounts only",
-        "user_directory_read": "View active user names in this organization"
+        "user_create_student": "Create students",
+        "user_directory_read": "View users within role scope",
+        "user_create_trainer": "Create teachers",
+        "user_update_student": "Edit student names and emails",
+        "user_update_trainer": "Edit teacher names and emails"
       },
       "allRoles": "Compare all roles",
       "restore": "Restore defaults",
       "confirmReset": "Restore the default permissions for this role?",
       "saved": "Permissions saved.",
-      "policy": "Select a role to edit its checkboxes. Menu access follows permissions. Users with multiple roles receive their combined grants."
+      "policy": "Select a role to see editable permissions. All roles is a comparison view. Editing users also requires directory access. Administrator access is protected."
     },
     "dropdown": {
       "roles": "Role",

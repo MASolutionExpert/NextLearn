@@ -70,11 +70,15 @@ describe("checkRouteAccess", () => {
 });
 
 it("separates student creation and directory viewing from unrestricted user management", () => {
-  for (const key of [PERMISSIONS.USER_DIRECTORY_READ, PERMISSIONS.USER_CREATE_STUDENT]) {
+  for (const key of [
+    PERMISSIONS.USER_DIRECTORY_READ,
+    PERMISSIONS.USER_CREATE_STUDENT,
+    PERMISSIONS.USER_CREATE_TRAINER,
+  ]) {
     expect(checkRouteAccess("admin/users", [key])).toBe(true);
     expect(checkRouteAccess("admin/users/123", [key])).toBe(false);
     expect(checkRouteAccess("admin/users/new", [key])).toBe(
-      key === PERMISSIONS.USER_CREATE_STUDENT,
+      key === PERMISSIONS.USER_CREATE_STUDENT || key === PERMISSIONS.USER_CREATE_TRAINER,
     );
   }
 });

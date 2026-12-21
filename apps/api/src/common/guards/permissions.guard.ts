@@ -1,3 +1,4 @@
+import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import {
   ForbiddenException,
   Injectable,
@@ -36,7 +37,11 @@ export class PermissionsGuard implements CanActivate {
 
     if (!user) return false;
 
-    const isAllowed = hasAnyPermission(user.permissions, requiredPermissions);
+    // Full user administration is reserved for the admin role even with custom grants.
+    const grants = user.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN)
+      ? user.permissions
+      : user.permissions.filter((p) => p !== PERMISSIONS.USER_MANAGE);
+    const isAllowed = hasAnyPermission(grants, requiredPermissions);
 
     if (!isAllowed) throw new ForbiddenException("auth.error.missingPermission");
 

@@ -211,6 +211,9 @@ export interface CurrentUserResponse {
       | "account.update_self"
       | "user.read_self"
       | "user.create_student"
+      | "user.create_trainer"
+      | "user.update_student"
+      | "user.update_trainer"
       | "user.directory_read"
       | "user.manage"
       | "settings.read_self"
@@ -1878,7 +1881,32 @@ export interface GetUserDirectoryResponse {
     id: string;
     firstName: string;
     lastName: string;
+    role: string;
+    canEdit: boolean;
+    email?: string;
   }[];
+}
+
+export interface EditDirectoryBody {
+  /**
+   * @minLength 1
+   * @maxLength 64
+   */
+  firstName: string;
+  /**
+   * @minLength 1
+   * @maxLength 64
+   */
+  lastName: string;
+  /** @format email */
+  email: string;
+}
+
+export interface EditDirectoryResponse {
+  data: {
+    /** @format uuid */
+    id: string;
+  };
 }
 
 export interface GetPermissionMatrixResponse {
@@ -45664,6 +45692,26 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/api/user/directory`,
         method: "GET",
         query: query,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name UserControllerEditDirectory
+     * @request PATCH:/api/user/directory/{id}
+     */
+    userControllerEditDirectory: (
+      id: string,
+      data: EditDirectoryBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<EditDirectoryResponse, any>({
+        path: `/api/user/directory/${id}`,
+        method: "PATCH",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

@@ -62,7 +62,13 @@ import { buildAnonymizedUserIdentity } from "src/user/utils/deleted-user.utils";
 import { haveSameDistinctValues } from "src/user/utils/set-equality.utils";
 import { WsGateway } from "src/websocket/websocket.gateway";
 
-import { authorizeCreation, editableGrants, roleGrants } from "./role-policy";
+import {
+  canEditDirectory,
+  directoryScope,
+  authorizeCreation,
+  editableGrants,
+  roleGrants,
+} from "./role-policy";
 import { UserSortFields, type UsersQuery } from "./schemas/userQuery";
 import { USER_LONG_INACTIVITY_DAYS, USER_SHORT_INACTIVITY_DAYS } from "./user.constants";
 
@@ -135,8 +141,28 @@ export class UserService {
     };
   }
 
-  public directory(tenantId: UUIDType, page: number) {
-    return this.userRepository.directory(tenantId, page);
+  public async directory(actor: CurrentUserType, page: number) {
+    const rows = await this.userRepository.directory(actor.tenantId, page, directoryScope(actor));
+    return rows.map(({ email, synced, ...row }) => {
+      const canEdit = !synced && canEditDirectory(actor, [row.role]);
+      return { ...row, canEdit, ...(canEdit ? { email } : {}) };
+    });
+  }
+  public async editDirectory(
+    actor: CurrentUserType,
+    id: UUIDType,
+    data: Pick<Required<UpdateUserBody>, "firstName" | "lastName" | "email">,
+  ) {
+    if (actor.userId === id || !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR))
+      throw new ForbiddenException();
+    const { firstName, lastName, email } = data;
+    if (!firstName.trim() || !lastName.trim()) throw new BadRequestException();
+    await this.updateUser(
+      id,
+      { firstName: firstName.trim(), lastName: lastName.trim(), email },
+      actor,
+    );
+    return { id };
   }
 
   public async permissionMatrix(actor: CurrentUserType) {
@@ -234,6 +260,14 @@ export class UserService {
     }
 
     const currentAccess = await this.userAccessService.getUserAccess(id);
+    const delegated =
+      actor && actor.userId !== id && !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN);
+    if (
+      delegated &&
+      (!canEditDirectory(actor, currentAccess.roleSlugs) ||
+        Object.keys(data).some((key) => !["email", "firstName", "lastName"].includes(key)))
+    )
+      throw new ForbiddenException();
     const nextRoleSlugs = data.roleSlugs ?? currentAccess.roleSlugs;
     const currentManagedGroupIds = await this.userAccessService.getManagedGroupIds(id);
     const nextManagedGroupIds = nextRoleSlugs.includes(SYSTEM_ROLE_SLUGS.GROUP_MANAGER)
@@ -253,6 +287,15 @@ export class UserService {
       data.firstName !== undefined || data.lastName !== undefined;
 
     const updatedUser = await this.tenantDbRunnerService.transactionWithHandle(async (trx) => {
+      if (delegated) {
+        if (
+          !(await this.userRepository.lockDirectoryTarget(id, actor.tenantId, trx)) ||
+          !canEditDirectory(actor, (await this.userAccessService.getUserAccess(id, trx)).roleSlugs)
+        )
+          throw new ForbiddenException();
+        if (data.email && data.email !== existingUser.email)
+          await this.assertUserEmailAvailable(data.email, trx);
+      }
       const previousSnapshot = actor ? await this.buildUserActivitySnapshot(id, trx) : null;
 
       const { groups, managedGroupIds: _managedGroupIds, roleSlugs, ...userData } = data;
@@ -720,10 +763,6 @@ export class UserService {
     if (changedUserIds.length) await this.expireAccessTokensAndNotifyUsers(changedUserIds);
   }
 
-  public async assertTrainerRoleAvailable(tenantId: UUIDType, roleSlugs: string[]): Promise<void> {
-    return this.userAccessService.assertTrainerRoleAvailable(tenantId, roleSlugs);
-  }
-
   public async ensureSystemRolesForTenant(tenantId: UUIDType, dbInstance?: DatabasePg) {
     return this.userAccessService.ensureSystemRolesForTenant(tenantId, dbInstance);
   }
@@ -746,6 +785,8 @@ export class UserService {
     );
     const { roleSlugs: targetRoleSlugs } = await this.userAccessService.getUserAccess(userId);
     const targetIsAdmin = targetRoleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN);
+    if (targetIsAdmin && !canViewSelf && !currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN))
+      throw new ForbiddenException();
     const targetHasPublicProfile =
       targetIsAdmin || targetRoleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR);
 

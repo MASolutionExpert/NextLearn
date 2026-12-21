@@ -154,12 +154,41 @@ export class UserController {
     ],
     response: baseResponse(
       Type.Array(
-        Type.Object({ id: UUIDSchema, firstName: Type.String(), lastName: Type.String() }),
+        Type.Object({
+          id: UUIDSchema,
+          firstName: Type.String(),
+          lastName: Type.String(),
+          role: Type.String(),
+          canEdit: Type.Boolean(),
+          email: Type.Optional(Type.String()),
+        }),
       ),
     ),
   })
   async getUserDirectory(@Query("page") page: number, @CurrentUser() actor: CurrentUserType) {
-    return new BaseResponse(await this.usersService.directory(actor.tenantId, page ?? 1));
+    return new BaseResponse(await this.usersService.directory(actor, page ?? 1));
+  }
+
+  @Patch("directory/:id")
+  @RequirePermission(PERMISSIONS.USER_UPDATE_STUDENT, PERMISSIONS.USER_UPDATE_TRAINER)
+  @Validate({
+    request: [
+      { type: "param", name: "id", schema: UUIDSchema },
+      {
+        type: "body",
+        schema: Type.Pick(createUserSchema, ["firstName", "lastName", "email"], {
+          additionalProperties: false,
+        }),
+      },
+    ],
+    response: baseResponse(Type.Object({ id: UUIDSchema })),
+  })
+  async editDirectory(
+    @Param("id") id: UUIDType,
+    @Body() data: Pick<CreateUserBody, "firstName" | "lastName" | "email">,
+    @CurrentUser() actor: CurrentUserType,
+  ) {
+    return new BaseResponse(await this.usersService.editDirectory(actor, id, data));
   }
 
   @Get("permission-matrix")
@@ -553,7 +582,11 @@ export class UserController {
   }
 
   @Post()
-  @RequirePermission(PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_CREATE_STUDENT)
+  @RequirePermission(
+    PERMISSIONS.USER_MANAGE,
+    PERMISSIONS.USER_CREATE_STUDENT,
+    PERMISSIONS.USER_CREATE_TRAINER,
+  )
   @Validate({
     response: baseResponse(Type.Object({ id: UUIDSchema, message: Type.String() })),
     request: [{ type: "body", schema: createUserSchema }],

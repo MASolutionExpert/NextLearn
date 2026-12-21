@@ -74,6 +74,14 @@ export default function CreateNewUserPage() {
   const { data: adminsSettings } = useUserSettings();
   const { data: actor } = useCurrentUserSessionSuspense();
   const limited = !actor?.permissions.includes(PERMISSIONS.USER_MANAGE);
+  const choices = [
+    ...(actor?.permissions.includes(PERMISSIONS.USER_CREATE_STUDENT)
+      ? [SYSTEM_ROLE_SLUGS.STUDENT]
+      : []),
+    ...(actor?.permissions.includes(PERMISSIONS.USER_CREATE_TRAINER)
+      ? [SYSTEM_ROLE_SLUGS.TRAINER]
+      : []),
+  ];
   const { data: roles = [] } = useRoles({ enabled: !limited });
   const { data: groups = [] } = useGroupsQuery(
     { language: adminsSettings?.language },
@@ -87,7 +95,7 @@ export default function CreateNewUserPage() {
       firstName: "",
       lastName: "",
       email: "",
-      roleSlugs: limited ? [SYSTEM_ROLE_SLUGS.STUDENT] : [],
+      roleSlugs: limited ? choices.slice(0, 1) : [],
       managedGroupIds: [],
       language: adminsSettings?.language,
     },
@@ -96,7 +104,7 @@ export default function CreateNewUserPage() {
   const onSubmit = (values: FormValues) => {
     createUser({
       data: limited
-        ? { ...values, roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT], managedGroupIds: [] }
+        ? { ...values, roleSlugs: values.roleSlugs.slice(0, 1), managedGroupIds: [] }
         : values,
     }).then(() => {
       queryClient.invalidateQueries({ queryKey: ALL_COURSES_QUERY_KEY });
@@ -199,11 +207,26 @@ export default function CreateNewUserPage() {
                     <Label>{t("adminUsersView.dropdown.roles")}</Label>
                     <FormControl>
                       {limited ? (
-                        <Input
-                          disabled
-                          value={t("common.roles.student")}
-                          data-testid={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}
-                        />
+                        <Select
+                          value={field.value[0]}
+                          disabled={choices.length < 2}
+                          onValueChange={(value) => field.onChange([value])}
+                        >
+                          <SelectTrigger data-testid={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {choices.map((slug) => (
+                              <SelectItem
+                                key={slug}
+                                value={slug}
+                                data-testid={CREATE_USER_PAGE_HANDLES.roleOption(slug)}
+                              >
+                                {t(`common.roles.${slug}`)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       ) : (
                         <UserMultiSelect
                           testId={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}
