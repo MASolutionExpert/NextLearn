@@ -17,6 +17,7 @@ export class TenantRlsInterceptor implements NestInterceptor {
     "/api/certificates/share",
     "/api/certificates/share-image",
     "/api/live-training/livekit/webhook",
+    "/api/live-training/plugnmeet/webhook",
     "/api/calendar/microsoft/notifications",
     "/api/calendar/microsoft/lifecycle-notifications",
     "/api/calendar/google/notifications",

@@ -84,6 +84,10 @@ async function bootstrap() {
       limit: "1mb",
     }),
   );
+  app.use(
+    "/api/live-training/plugnmeet/webhook",
+    bodyParser.raw({ type: "application/webhook+json", limit: "1mb" }),
+  );
   app.setGlobalPrefix("api");
 
   const mcpOAuth = app.get(McpOAuthService);

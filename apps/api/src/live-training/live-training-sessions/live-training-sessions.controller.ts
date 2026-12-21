@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Post, Query, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, Param, Post, Query, UseGuards } from "@nestjs/common";
 import { FEATURES, PERMISSIONS, SUPPORTED_LANGUAGES, type SupportedLanguages } from "@repo/shared";
 import { Type } from "@sinclair/typebox";
 import { Validate } from "nestjs-typebox";
@@ -24,6 +24,15 @@ import {
   liveTrainingParticipantProfilePictureResponseSchema,
 } from "./live-training-sessions.types";
 
+const fileRequest = Type.Object({
+  kind: Type.Union([Type.Literal("recording"), Type.Literal("artifact")]),
+  offset: Type.Integer({ minimum: 0, maximum: 100000 }),
+  id: Type.Optional(Type.String({ maxLength: 256 })),
+});
+const fileResponse = Type.Object({
+  files: Type.Array(Type.Object({ id: Type.String(), kind: Type.String(), type: Type.String() })),
+  url: Type.Optional(Type.String()),
+});
 const languageQuerySchema = Type.Optional(Type.Enum(SUPPORTED_LANGUAGES));
 
 @UseGuards(FeaturesGuard, PermissionsGuard)
@@ -53,6 +62,27 @@ export class LiveTrainingSessionsController {
     );
 
     return new BaseResponse(sessions);
+  }
+
+  @Post(":sessionId/files")
+  @RequirePermission(PERMISSIONS.LIVE_TRAINING_STATISTICS, PERMISSIONS.LIVE_TRAINING_START)
+  @Validate({
+    request: [
+      { type: "param", name: "liveTrainingId", schema: UUIDSchema },
+      { type: "param", name: "sessionId", schema: UUIDSchema },
+      { type: "body", schema: fileRequest },
+    ],
+    response: Type.Object({ data: fileResponse }),
+  })
+  async conferenceFiles(
+    @Param("liveTrainingId") training: UUIDType,
+    @Param("sessionId") session: UUIDType,
+    @Body() input: { kind: "recording" | "artifact"; offset: number; id?: string },
+    @CurrentUser() actor: CurrentUserType,
+  ) {
+    return new BaseResponse(
+      await this.liveTrainingSessionsService.conferenceFiles(training, session, actor, input),
+    );
   }
 
   @Post("start")

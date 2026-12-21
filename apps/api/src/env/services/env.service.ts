@@ -1,3 +1,12 @@
+import {
+  CONFERENCE_KEY,
+  defaults,
+  prepare,
+  selectEngine,
+  call,
+  publicAddress,
+  type Conference,
+} from "../conference";
 import crypto from "crypto";
 
 import {
@@ -291,10 +300,46 @@ export class EnvService {
     };
   }
 
-  async getLiveKitConfigured() {
-    const { url, apiKey, apiSecret } = await this.getLiveKitConfig();
+  async conference(): Promise<Conference> {
+    try {
+      return { ...defaults, ...JSON.parse((await this.getEnv(CONFERENCE_KEY)).value) };
+    } catch (e) {
+      if (e instanceof NotFoundException) return { ...defaults };
+      throw e;
+    }
+  }
 
-    return { enabled: !!(url && apiKey && apiSecret) };
+  async conferenceView() {
+    const { secret, key, ...safe } = await this.conference();
+    const { url, apiKey, apiSecret } = await this.getLiveKitConfig();
+    return {
+      ...safe,
+      hasCredentials: !!(secret && key),
+      livekitReady: !!(url && apiKey && apiSecret),
+    };
+  }
+
+  async setConference(input: Conference, actor: CurrentUserType, test = false) {
+    const value = prepare(input, await this.conference());
+    if (test) await call(value, "room/getActiveRoomsInfo", {});
+    else {
+      if (value.plugnmeet) await publicAddress(value.origin);
+      await this.bulkUpsertInternalEnv(
+        [{ name: CONFERENCE_KEY, value: JSON.stringify(value) }],
+        actor,
+      );
+    }
+    return { ok: true };
+  }
+
+  async selectedConference() {
+    const config = await this.conference();
+    const { url, apiKey, apiSecret } = await this.getLiveKitConfig();
+    return { config, provider: selectEngine(config, !!(url && apiKey && apiSecret)) };
+  }
+
+  async getLiveKitConfigured() {
+    return { enabled: !!(await this.selectedConference()).provider };
   }
 
   async getPhishingConfigured() {

@@ -1,3 +1,4 @@
+import { ConferenceSettings } from "./ConferenceSettings";
 import { MailSettings } from "./MailSettings";
 import { useLocation } from "@remix-run/react";
 import { AlertTriangle, Check, ChevronDown, Eye, EyeOff, Plus, X } from "lucide-react";
@@ -355,6 +356,7 @@ const Envs = () => {
         </p>
       </header>
       <MailSettings />
+      <ConferenceSettings />
       <Tabs value={filter} onValueChange={(value) => setFilter(value as typeof filter)}>
         <div className="mb-6 overflow-x-auto border-b">
           <TabsList

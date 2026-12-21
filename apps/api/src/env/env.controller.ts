@@ -27,6 +27,7 @@ import {
 import { EnvService } from "src/env/services/env.service";
 import { LoginMethodsService } from "src/env/services/login-methods.service";
 
+import { CONFERENCE_KEY, conferenceInput, conferenceView, type Conference } from "./conference";
 import { MailSettingsService } from "./services/mail-settings.service";
 import { mailInput, mailView, mailResult, type MailInput } from "./mail.schema";
 @Controller("env")
@@ -146,6 +147,33 @@ export class EnvController {
     return new BaseResponse(setup);
   }
 
+  @Get("conference/settings")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ response: baseResponse(conferenceView) })
+  async conferenceSettings() {
+    return new BaseResponse(await this.envService.conferenceView());
+  }
+
+  @Post("conference/settings")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({
+    request: [{ type: "body", schema: conferenceInput }],
+    response: baseResponse(mailResult),
+  })
+  async saveConference(@Body() input: Conference, @CurrentUser() actor: CurrentUserType) {
+    return new BaseResponse(await this.envService.setConference(input, actor));
+  }
+
+  @Post("conference/test")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({
+    request: [{ type: "body", schema: conferenceInput }],
+    response: baseResponse(mailResult),
+  })
+  async testConference(@Body() input: Conference, @CurrentUser() actor: CurrentUserType) {
+    return new BaseResponse(await this.envService.setConference(input, actor, true));
+  }
+
   @Get("mail/settings")
   @RequirePermission(PERMISSIONS.ENV_MANAGE)
   @Validate({ response: baseResponse(mailView) })
@@ -174,7 +202,8 @@ export class EnvController {
     response: baseResponse(getEnvResponseSchema),
   })
   async getEnvKey(@Param("envName") envName: string) {
-    if (envName === "TENANT_MAIL_TRANSPORT") throw new NotFoundException();
+    if (envName === CONFERENCE_KEY || envName === "TENANT_MAIL_TRANSPORT")
+      throw new NotFoundException();
     return new BaseResponse(await this.envService.getEnv(envName));
   }
 }

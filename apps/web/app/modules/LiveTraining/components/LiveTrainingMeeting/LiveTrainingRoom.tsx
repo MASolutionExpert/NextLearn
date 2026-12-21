@@ -1,3 +1,4 @@
+import { LIVE_TRAINING_PARTICIPANT_ROLES as roles } from "@repo/shared";
 import { LiveKitRoom, RoomAudioRenderer } from "@livekit/components-react";
 import "@livekit/components-styles";
 import { LayoutGroup } from "motion/react";
@@ -124,6 +125,42 @@ export function LiveTrainingRoom({
   onLeave,
 }: LiveTrainingRoomProps) {
   const userInitiatedLeaveRef = useRef(false);
+  const { t } = useTranslation();
+  if (credentials.provider === "plugnmeet") {
+    const src = new URL("/", credentials.livekitUrl);
+    src.searchParams.set("access_token", credentials.token);
+    return (
+      <section className="fixed inset-0 z-[61] flex h-[100dvh] flex-col bg-primary-950 text-white">
+        <header className="flex items-center gap-4 p-3">
+          <strong className="min-w-0 flex-1 truncate">{liveTraining.title}</strong>
+          <button type="button" onClick={() => onLeave({ userInitiated: true })}>
+            {t("liveTrainingView.meeting.leave")}
+          </button>
+          {(credentials.role === roles.HOST || credentials.role === roles.ADMIN) && (
+            <button
+              type="button"
+              className="rounded bg-red-700 p-2"
+              disabled={isFinishingSession}
+              onClick={() => {
+                if (window.confirm(t("liveTrainingView.meeting.finishDialog.title")))
+                  void onFinishSession();
+              }}
+            >
+              {t("liveTrainingView.meeting.finish")}
+            </button>
+          )}
+        </header>
+        <iframe
+          title={liveTraining.title}
+          className="min-h-0 w-full flex-1"
+          src={src.href}
+          allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-write"
+          referrerPolicy="no-referrer"
+          allowFullScreen
+        />
+      </section>
+    );
+  }
 
   return (
     <LiveKitRoom

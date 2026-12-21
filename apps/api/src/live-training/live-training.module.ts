@@ -16,6 +16,7 @@ import { LiveTrainingSessionsService } from "./live-training-sessions/live-train
 import { LiveTrainingController } from "./live-training.controller";
 import { LiveTrainingRepository } from "./live-training.repository";
 import { LiveTrainingService } from "./live-training.service";
+import { ConferenceHookController } from "./plugnmeet-hook.controller";
 import { LiveKitWebhookController } from "./livekit/livekit-webhook.controller";
 import { LiveKitService } from "./livekit/livekit.service";
 
@@ -29,7 +30,12 @@ import { LiveKitService } from "./livekit/livekit.service";
     StudentLessonProgressModule,
     WebSocketModule,
   ],
-  controllers: [LiveTrainingController, LiveTrainingSessionsController, LiveKitWebhookController],
+  controllers: [
+    ConferenceHookController,
+    LiveTrainingController,
+    LiveTrainingSessionsController,
+    LiveKitWebhookController,
+  ],
   providers: [
     LiveTrainingService,
     LiveTrainingRepository,

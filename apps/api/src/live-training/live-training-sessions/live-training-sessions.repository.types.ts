@@ -24,6 +24,7 @@ export const liveTrainingSessionRowSchema = Type.Object({
   peakParticipantCount: Type.Number(),
   uniqueParticipantCount: Type.Number(),
   activeParticipantCount: Type.Number(),
+  provider: Type.Optional(nullableStringSchema),
   endReason: nullableStringSchema,
 });
 
@@ -64,6 +65,17 @@ export const liveTrainingSessionRoomRowSchema = Type.Object({
   liveTrainingId: UUIDSchema,
   status: Type.Enum(LIVE_TRAINING_SESSION_STATUSES),
   livekitRoomName: nullableStringSchema,
+  conference: Type.Optional(
+    Type.Union([
+      Type.Null(),
+      Type.Object({
+        room: Type.String(),
+        origin: Type.String(),
+        sid: Type.String(),
+        webinar: Type.Boolean(),
+      }),
+    ]),
+  ),
 });
 
 export const liveTrainingCreatedSessionRowSchema = Type.Object({

@@ -32,6 +32,7 @@ import {
   permissionUserRoles,
   studentCourses,
   courseLearningStates,
+  tenants,
   users,
 } from "src/storage/schema";
 
@@ -127,6 +128,9 @@ export class LiveTrainingSessionsRepository {
         peakParticipantCount: liveTrainingSessions.peakParticipantCount,
         uniqueParticipantCount: liveTrainingSessions.uniqueParticipantCount,
         activeParticipantCount: sql<number>`count(${liveTrainingAttendance.id})::int`,
+        provider: sql<
+          string | null
+        >`case when ${liveTrainingSessions.metadata}->'conference' is not null then 'plugnmeet' when ${liveTrainingSessions.livekitRoomName} is not null then 'livekit' end`,
         endReason: liveTrainingSessions.endReason,
       })
       .from(liveTrainingSessions)
@@ -342,6 +346,27 @@ export class LiveTrainingSessionsRepository {
     return row ?? null;
   }
 
+  async callback(tenantId: UUIDType) {
+    const [tenant] = await this.db
+      .select({ host: tenants.host })
+      .from(tenants)
+      .where(eq(tenants.id, tenantId));
+    return new URL("/api/live-training/plugnmeet/webhook", tenant.host).href;
+  }
+
+  // The callback has no browser origin. Only resolve a tenant here; verify the signed body before writing.
+  async externalTenant(id: UUIDType) {
+    const [row] = await this.adminDb
+      .select({
+        id: liveTrainingSessions.id,
+        liveTrainingId: liveTrainingSessions.liveTrainingId,
+        tenantId: liveTrainingSessions.tenantId,
+      })
+      .from(liveTrainingSessions)
+      .where(eq(liveTrainingSessions.id, id));
+    return row;
+  }
+
   async createWaitingSession(input: {
     liveTrainingId: UUIDType;
     startedByUserId: UUIDType;
@@ -365,6 +390,7 @@ export class LiveTrainingSessionsRepository {
     calendarEventId: UUIDType;
     roomName: string | null;
     roomSid: string | null;
+    conference?: { room: string; origin: string; sid: string; webinar: boolean };
   }) {
     await this.db.transaction(async (tx) => {
       await tx
@@ -372,6 +398,11 @@ export class LiveTrainingSessionsRepository {
         .set({
           livekitRoomName: input.roomName,
           livekitRoomSid: input.roomSid,
+          ...(input.conference
+            ? {
+                metadata: sql`jsonb_build_object('conference', ${JSON.stringify(input.conference)}::text::jsonb)`,
+              }
+            : {}),
         })
         .where(
           and(
@@ -405,6 +436,9 @@ export class LiveTrainingSessionsRepository {
         liveTrainingId: liveTrainingSessions.liveTrainingId,
         status: liveTrainingSessions.status,
         livekitRoomName: liveTrainingSessions.livekitRoomName,
+        conference: sql<NonNullable<
+          LiveTrainingSessionRoomRow["conference"]
+        > | null>`${liveTrainingSessions.metadata}->'conference'`,
       })
       .from(liveTrainingSessions)
       .where(

@@ -4111,6 +4111,7 @@ export interface GetLessonByIdResponse {
           }[];
           linkedLessonCount: number;
           currentSession: {
+            provider?: string;
             /** @format uuid */
             id: string;
             status: "waiting" | "active" | "ended" | "failed";
@@ -8851,6 +8852,7 @@ export interface GetLiveTrainingResponse {
     }[];
     linkedLessonCount: number;
     currentSession: {
+      provider?: string;
       /** @format uuid */
       id: string;
       status: "waiting" | "active" | "ended" | "failed";
@@ -9035,6 +9037,7 @@ export interface UpdateLiveTrainingResponse {
     }[];
     linkedLessonCount: number;
     currentSession: {
+      provider?: string;
       /** @format uuid */
       id: string;
       status: "waiting" | "active" | "ended" | "failed";
@@ -9108,6 +9111,7 @@ export interface DeleteLiveTrainingResourceResponse {
 
 export interface GetSessionsResponse {
   data: {
+    provider?: string;
     /** @format uuid */
     id: string;
     status: "waiting" | "active" | "ended" | "failed";
@@ -9134,8 +9138,31 @@ export interface GetSessionsResponse {
   }[];
 }
 
+export interface ConferenceFilesBody {
+  kind: "recording" | "artifact";
+  /**
+   * @min 0
+   * @max 100000
+   */
+  offset: number;
+  /** @maxLength 256 */
+  id?: string;
+}
+
+export interface ConferenceFilesResponse {
+  data: {
+    files: {
+      id: string;
+      kind: string;
+      type: string;
+    }[];
+    url?: string;
+  };
+}
+
 export interface StartSessionResponse {
   data: {
+    provider?: string;
     /** @format uuid */
     id: string;
     status: "waiting" | "active" | "ended" | "failed";
@@ -9166,6 +9193,7 @@ export interface JoinCurrentSessionResponse {
   data: {
     /** @format uuid */
     sessionId: string;
+    provider?: string;
     livekitUrl: string;
     token: string;
     identity: string;
@@ -9187,6 +9215,7 @@ export interface GetParticipantProfilePicturesResponse {
 
 export interface GetSessionResponse {
   data: {
+    provider?: string;
     /** @format uuid */
     id: string;
     status: "waiting" | "active" | "ended" | "failed";
@@ -9238,6 +9267,7 @@ export interface GetSessionResponse {
 
 export interface EndSessionResponse {
   data: {
+    provider?: string;
     /** @format uuid */
     id: string;
     status: "waiting" | "active" | "ended" | "failed";
@@ -9515,6 +9545,121 @@ export interface GetIsConfigSetupResponse {
     }[];
     hasIssues: boolean;
     isWarningDismissed: boolean;
+  };
+}
+
+export interface ConferenceSettingsResponse {
+  data: {
+    livekit: boolean;
+    plugnmeet: boolean;
+    preferred: "livekit" | "plugnmeet";
+    /** @maxLength 300 */
+    origin: string;
+    webinar: boolean;
+    recording: boolean;
+    polls: boolean;
+    chat: boolean;
+    files: boolean;
+    whiteboard: boolean;
+    notes: boolean;
+    breakouts: boolean;
+    waiting: boolean;
+    media: boolean;
+    broadcast: boolean;
+    ingress: boolean;
+    insights: boolean;
+    sip: boolean;
+    externalLink: boolean;
+    background: boolean;
+    raiseHand: boolean;
+    hasCredentials: boolean;
+    livekitReady: boolean;
+  };
+}
+
+export interface SaveConferenceBody {
+  livekit: boolean;
+  plugnmeet: boolean;
+  preferred: "livekit" | "plugnmeet";
+  /** @maxLength 300 */
+  origin: string;
+  webinar: boolean;
+  recording: boolean;
+  polls: boolean;
+  chat: boolean;
+  files: boolean;
+  whiteboard: boolean;
+  notes: boolean;
+  breakouts: boolean;
+  waiting: boolean;
+  media: boolean;
+  broadcast: boolean;
+  ingress: boolean;
+  insights: boolean;
+  sip: boolean;
+  externalLink: boolean;
+  background: boolean;
+  raiseHand: boolean;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   * @pattern ^[!-~]+$
+   */
+  key?: string;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   * @pattern ^[!-~]+$
+   */
+  secret?: string;
+}
+
+export interface SaveConferenceResponse {
+  data: {
+    ok: boolean;
+  };
+}
+
+export interface TestConferenceBody {
+  livekit: boolean;
+  plugnmeet: boolean;
+  preferred: "livekit" | "plugnmeet";
+  /** @maxLength 300 */
+  origin: string;
+  webinar: boolean;
+  recording: boolean;
+  polls: boolean;
+  chat: boolean;
+  files: boolean;
+  whiteboard: boolean;
+  notes: boolean;
+  breakouts: boolean;
+  waiting: boolean;
+  media: boolean;
+  broadcast: boolean;
+  ingress: boolean;
+  insights: boolean;
+  sip: boolean;
+  externalLink: boolean;
+  background: boolean;
+  raiseHand: boolean;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   * @pattern ^[!-~]+$
+   */
+  key?: string;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   * @pattern ^[!-~]+$
+   */
+  secret?: string;
+}
+
+export interface TestConferenceResponse {
+  data: {
+    ok: boolean;
   };
 }
 
@@ -49276,6 +49421,19 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @name ConferenceHookControllerWebhook
+     * @request POST:/api/live-training/plugnmeet/webhook
+     */
+    conferenceHookControllerWebhook: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/live-training/plugnmeet/webhook`,
+        method: "POST",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @name LiveTrainingControllerGetLiveTrainings
      * @request GET:/api/live-training
      */
@@ -49495,6 +49653,27 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/api/live-training/${liveTrainingId}/sessions`,
         method: "GET",
         query: query,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name LiveTrainingSessionsControllerConferenceFiles
+     * @request POST:/api/live-training/{liveTrainingId}/sessions/{sessionId}/files
+     */
+    liveTrainingSessionsControllerConferenceFiles: (
+      liveTrainingId: string,
+      sessionId: string,
+      data: ConferenceFilesBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<ConferenceFilesResponse, any>({
+        path: `/api/live-training/${liveTrainingId}/sessions/${sessionId}/files`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),
@@ -49901,6 +50080,52 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<GetIsConfigSetupResponse, any>({
         path: `/api/env/config/setup`,
         method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerConferenceSettings
+     * @request GET:/api/env/conference/settings
+     */
+    envControllerConferenceSettings: (params: RequestParams = {}) =>
+      this.request<ConferenceSettingsResponse, any>({
+        path: `/api/env/conference/settings`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerSaveConference
+     * @request POST:/api/env/conference/settings
+     */
+    envControllerSaveConference: (data: SaveConferenceBody, params: RequestParams = {}) =>
+      this.request<SaveConferenceResponse, any>({
+        path: `/api/env/conference/settings`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerTestConference
+     * @request POST:/api/env/conference/test
+     */
+    envControllerTestConference: (data: TestConferenceBody, params: RequestParams = {}) =>
+      this.request<TestConferenceResponse, any>({
+        path: `/api/env/conference/test`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

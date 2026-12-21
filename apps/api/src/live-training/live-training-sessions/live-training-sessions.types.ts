@@ -21,6 +21,7 @@ export const liveTrainingParticipantProfilePictureSchema = Type.Object({
 });
 
 export const liveTrainingSessionSummarySchema = Type.Object({
+  provider: Type.Optional(Type.String()),
   id: UUIDSchema,
   status: Type.Enum(LIVE_TRAINING_SESSION_STATUSES),
   startedAt: Type.Union([Type.String(), Type.Null()]),
@@ -78,6 +79,7 @@ export const liveTrainingParticipantProfilePictureResponseSchema = baseResponse(
 
 export const joinLiveTrainingSessionResponseSchema = Type.Object({
   sessionId: UUIDSchema,
+  provider: Type.Optional(Type.String()),
   livekitUrl: Type.String(),
   token: Type.String(),
   identity: Type.String(),

@@ -36,3 +36,15 @@ Saving replaces grants in one tenant-scoped transaction. The role stays a system
 ## Release planning
 
 Keep LiveKit. Add plugNmeet through a separate provider with independent enablement, credentials, capability discovery, class and webinar support, verified callbacks and reporting. Preserve the provider and external session ID for historical reports. Add other providers through the same contract later. Never move a running meeting automatically. The interactive installer is scheduled after the final component inventory, followed by clean-server installation and recovery tests.
+
+## Conferencing
+
+Use Admin → Environment settings → Conferencing engines. LiveKit retains its existing URL, key and secret. plugNmeet requires a separate deployment with a public HTTPS origin, IPv4 connectivity, API key and secret. Allow embedding its web client from the LMS origin and permit WebRTC traffic. Avoid logging query strings on the conference server. The join URL contains a temporary bearer token.
+
+Use Test plugNmeet to call the active rooms API without saving. Enable an engine and save. New sessions prefer the selected engine and can use the other configured, enabled engine when the preferred one is disabled or lacks credentials. Network failures do not silently create a second room. Disabling an engine blocks new joins and starts. End active sessions before changing credentials or origins. Previous remote files require the original server and valid credentials.
+
+The webinar switch applies to new plugNmeet rooms. Moderators can present while viewers start with locked microphone, camera and screen sharing. Configure recording, telephony, streaming and AI services on the conferencing server before enabling them here. The options authorize features and do not provision external services.
+
+Allow HTTPS POST requests to /api/live-training/plugnmeet/webhook on each tenant host. The server verifies signed events and matches both room and session IDs. Attendance depends on delivery of participant events. Missed events are not reconstructed automatically. Session reports list downloadable artifacts including analytics when the provider generates them. The recording and artifact lists are requested on demand.
+
+Before production, test with a moderator and a student in separate browsers. Check permissions, reconnection, polls, ending the room from both sides, attendance durations, analytics and recording downloads. Confirm the remote server allows framing and the browser grants camera, microphone and screen sharing permissions.

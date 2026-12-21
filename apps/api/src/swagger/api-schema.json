@@ -11426,6 +11426,34 @@
         }
       }
     },
+    "/api/live-training/plugnmeet/webhook": {
+      "post": {
+        "operationId": "ConferenceHookController_webhook",
+        "parameters": [
+          {
+            "name": "authorization",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hash-token",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
     "/api/live-training": {
       "get": {
         "operationId": "LiveTrainingController_getLiveTrainings",
@@ -12061,6 +12089,52 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetSessionsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/live-training/{liveTrainingId}/sessions/{sessionId}/files": {
+      "post": {
+        "operationId": "LiveTrainingSessionsController_conferenceFiles",
+        "parameters": [
+          {
+            "name": "liveTrainingId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sessionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConferenceFilesBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConferenceFilesResponse"
                 }
               }
             }
@@ -12964,6 +13038,75 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetIsConfigSetupResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/env/conference/settings": {
+      "get": {
+        "operationId": "EnvController_conferenceSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConferenceSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "EnvController_saveConference",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveConferenceBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveConferenceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/env/conference/test": {
+      "post": {
+        "operationId": "EnvController_testConference",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestConferenceBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestConferenceResponse"
                 }
               }
             }
@@ -50831,6 +50974,9 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "provider": {
+                                    "type": "string"
+                                  },
                                   "id": {
                                     "format": "uuid",
                                     "type": "string"
@@ -73491,6 +73637,9 @@
                       {
                         "type": "object",
                         "properties": {
+                          "provider": {
+                            "type": "string"
+                          },
                           "id": {
                             "format": "uuid",
                             "type": "string"
@@ -74516,6 +74665,9 @@
                       {
                         "type": "object",
                         "properties": {
+                          "provider": {
+                            "type": "string"
+                          },
                           "id": {
                             "format": "uuid",
                             "type": "string"
@@ -74957,6 +75109,9 @@
             "items": {
               "type": "object",
               "properties": {
+                "provider": {
+                  "type": "string"
+                },
                 "id": {
                   "format": "uuid",
                   "type": "string"
@@ -75146,12 +75301,86 @@
           "data"
         ]
       },
+      "ConferenceFilesBody": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "const": "recording",
+                "type": "string"
+              },
+              {
+                "const": "artifact",
+                "type": "string"
+              }
+            ]
+          },
+          "offset": {
+            "minimum": 0,
+            "maximum": 100000,
+            "type": "integer"
+          },
+          "id": {
+            "maxLength": 256,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "offset"
+        ]
+      },
+      "ConferenceFilesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "type"
+                  ]
+                }
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "files"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "StartSessionResponse": {
         "type": "object",
         "properties": {
           "data": {
             "type": "object",
             "properties": {
+              "provider": {
+                "type": "string"
+              },
               "id": {
                 "format": "uuid",
                 "type": "string"
@@ -75350,6 +75579,9 @@
                 "format": "uuid",
                 "type": "string"
               },
+              "provider": {
+                "type": "string"
+              },
               "livekitUrl": {
                 "type": "string"
               },
@@ -75456,6 +75688,9 @@
               {
                 "type": "object",
                 "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
                   "id": {
                     "format": "uuid",
                     "type": "string"
@@ -75807,6 +76042,9 @@
           "data": {
             "type": "object",
             "properties": {
+              "provider": {
+                "type": "string"
+              },
               "id": {
                 "format": "uuid",
                 "type": "string"
@@ -77517,6 +77755,389 @@
               "aiCapabilities",
               "hasIssues",
               "isWarningDismissed"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ConferenceSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "livekit": {
+                "type": "boolean"
+              },
+              "plugnmeet": {
+                "type": "boolean"
+              },
+              "preferred": {
+                "anyOf": [
+                  {
+                    "const": "livekit",
+                    "type": "string"
+                  },
+                  {
+                    "const": "plugnmeet",
+                    "type": "string"
+                  }
+                ]
+              },
+              "origin": {
+                "maxLength": 300,
+                "type": "string"
+              },
+              "webinar": {
+                "type": "boolean"
+              },
+              "recording": {
+                "type": "boolean"
+              },
+              "polls": {
+                "type": "boolean"
+              },
+              "chat": {
+                "type": "boolean"
+              },
+              "files": {
+                "type": "boolean"
+              },
+              "whiteboard": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "boolean"
+              },
+              "breakouts": {
+                "type": "boolean"
+              },
+              "waiting": {
+                "type": "boolean"
+              },
+              "media": {
+                "type": "boolean"
+              },
+              "broadcast": {
+                "type": "boolean"
+              },
+              "ingress": {
+                "type": "boolean"
+              },
+              "insights": {
+                "type": "boolean"
+              },
+              "sip": {
+                "type": "boolean"
+              },
+              "externalLink": {
+                "type": "boolean"
+              },
+              "background": {
+                "type": "boolean"
+              },
+              "raiseHand": {
+                "type": "boolean"
+              },
+              "hasCredentials": {
+                "type": "boolean"
+              },
+              "livekitReady": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "livekit",
+              "plugnmeet",
+              "preferred",
+              "origin",
+              "webinar",
+              "recording",
+              "polls",
+              "chat",
+              "files",
+              "whiteboard",
+              "notes",
+              "breakouts",
+              "waiting",
+              "media",
+              "broadcast",
+              "ingress",
+              "insights",
+              "sip",
+              "externalLink",
+              "background",
+              "raiseHand",
+              "hasCredentials",
+              "livekitReady"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SaveConferenceBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "livekit": {
+            "type": "boolean"
+          },
+          "plugnmeet": {
+            "type": "boolean"
+          },
+          "preferred": {
+            "anyOf": [
+              {
+                "const": "livekit",
+                "type": "string"
+              },
+              {
+                "const": "plugnmeet",
+                "type": "string"
+              }
+            ]
+          },
+          "origin": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "webinar": {
+            "type": "boolean"
+          },
+          "recording": {
+            "type": "boolean"
+          },
+          "polls": {
+            "type": "boolean"
+          },
+          "chat": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "boolean"
+          },
+          "whiteboard": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "boolean"
+          },
+          "breakouts": {
+            "type": "boolean"
+          },
+          "waiting": {
+            "type": "boolean"
+          },
+          "media": {
+            "type": "boolean"
+          },
+          "broadcast": {
+            "type": "boolean"
+          },
+          "ingress": {
+            "type": "boolean"
+          },
+          "insights": {
+            "type": "boolean"
+          },
+          "sip": {
+            "type": "boolean"
+          },
+          "externalLink": {
+            "type": "boolean"
+          },
+          "background": {
+            "type": "boolean"
+          },
+          "raiseHand": {
+            "type": "boolean"
+          },
+          "key": {
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[!-~]+$",
+            "type": "string"
+          },
+          "secret": {
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[!-~]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "livekit",
+          "plugnmeet",
+          "preferred",
+          "origin",
+          "webinar",
+          "recording",
+          "polls",
+          "chat",
+          "files",
+          "whiteboard",
+          "notes",
+          "breakouts",
+          "waiting",
+          "media",
+          "broadcast",
+          "ingress",
+          "insights",
+          "sip",
+          "externalLink",
+          "background",
+          "raiseHand"
+        ]
+      },
+      "SaveConferenceResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "TestConferenceBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "livekit": {
+            "type": "boolean"
+          },
+          "plugnmeet": {
+            "type": "boolean"
+          },
+          "preferred": {
+            "anyOf": [
+              {
+                "const": "livekit",
+                "type": "string"
+              },
+              {
+                "const": "plugnmeet",
+                "type": "string"
+              }
+            ]
+          },
+          "origin": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "webinar": {
+            "type": "boolean"
+          },
+          "recording": {
+            "type": "boolean"
+          },
+          "polls": {
+            "type": "boolean"
+          },
+          "chat": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "boolean"
+          },
+          "whiteboard": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "boolean"
+          },
+          "breakouts": {
+            "type": "boolean"
+          },
+          "waiting": {
+            "type": "boolean"
+          },
+          "media": {
+            "type": "boolean"
+          },
+          "broadcast": {
+            "type": "boolean"
+          },
+          "ingress": {
+            "type": "boolean"
+          },
+          "insights": {
+            "type": "boolean"
+          },
+          "sip": {
+            "type": "boolean"
+          },
+          "externalLink": {
+            "type": "boolean"
+          },
+          "background": {
+            "type": "boolean"
+          },
+          "raiseHand": {
+            "type": "boolean"
+          },
+          "key": {
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[!-~]+$",
+            "type": "string"
+          },
+          "secret": {
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[!-~]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "livekit",
+          "plugnmeet",
+          "preferred",
+          "origin",
+          "webinar",
+          "recording",
+          "polls",
+          "chat",
+          "files",
+          "whiteboard",
+          "notes",
+          "breakouts",
+          "waiting",
+          "media",
+          "broadcast",
+          "ingress",
+          "insights",
+          "sip",
+          "externalLink",
+          "background",
+          "raiseHand"
+        ]
+      },
+      "TestConferenceResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
             ]
           }
         },
