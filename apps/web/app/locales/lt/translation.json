@@ -951,6 +951,7 @@
       "lt": "Lietuvių",
       "cs": "Čekų",
       "es": "Ispanų",
+      "fa": "Persų",
       "fr": "Prancūzų"
     },
     "lessonTypes": {
@@ -1968,6 +1969,7 @@
       "czech": "Čekų",
       "lithuanian": "Lietuvių",
       "spanish": "Ispanų",
+      "persian": "Persų",
       "french": "Prancūzų"
     }
   },

@@ -7,6 +7,11 @@ export const getTenantUserCapacityEmailTranslations = (
   capacityMessage: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: capacityTitle,
+      paragraphs: [capacityMessage],
+      buttonText: "مدیریت کاربران",
+    },
     en: {
       heading: capacityTitle,
       paragraphs: [capacityMessage],

@@ -15,6 +15,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
   {
     key: "first_login",
     title: {
+      fa: "خوش آمدید",
       en: "Welcome aboard",
       pl: "Witaj na pokładzie",
       de: "Willkommen an Bord",
@@ -24,6 +25,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
       fr: "Bienvenue à bord",
     },
     description: {
+      fa: "برای اولین بار وارد شوید.",
       en: "Log in for the first time.",
       pl: "Zaloguj się po raz pierwszy.",
       de: "Melde dich zum ersten Mal an.",
@@ -42,6 +44,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
   {
     key: "login_streak",
     title: {
+      fa: "روی یک رول",
       en: "On a roll",
       pl: "Seria logowań",
       de: "Login-Serie",
@@ -51,6 +54,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
       fr: "Série de connexions",
     },
     description: {
+      fa: "در روزهای متوالی وارد شوید.",
       en: "Log in on consecutive days.",
       pl: "Loguj się przez kolejne dni.",
       de: "Melde dich an aufeinanderfolgenden Tagen an.",
@@ -73,6 +77,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
   {
     key: "first_lesson",
     title: {
+      fa: "گام های اول",
       en: "First steps",
       pl: "Pierwsze kroki",
       de: "Erste Schritte",
@@ -82,6 +87,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
       fr: "Premiers pas",
     },
     description: {
+      fa: "اولین درس خود را کامل کنید.",
       en: "Complete your first lesson.",
       pl: "Ukończ swoją pierwszą lekcję.",
       de: "Schließe deine erste Lektion ab.",
@@ -100,6 +106,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
   {
     key: "lessons_completed",
     title: {
+      fa: "درس جمع آوری",
       en: "Lesson collector",
       pl: "Kolekcjoner lekcji",
       de: "Lektionssammler",
@@ -109,6 +116,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
       fr: "Collectionneur de leçons",
     },
     description: {
+      fa: "درس های کامل",
       en: "Complete lessons.",
       pl: "Ukończ lekcje.",
       de: "Schließe Lektionen ab.",
@@ -131,6 +139,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
   {
     key: "first_course",
     title: {
+      fa: "دوره پایان دهنده",
       en: "Course finisher",
       pl: "Pierwszy ukończony kurs",
       de: "Erster abgeschlossener Kurs",
@@ -140,6 +149,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
       fr: "Premier cours terminé",
     },
     description: {
+      fa: "دوره اول خود را کامل کنید.",
       en: "Complete your first course.",
       pl: "Ukończ swój pierwszy kurs.",
       de: "Schließe deinen ersten Kurs ab.",
@@ -158,6 +168,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
   {
     key: "courses_completed",
     title: {
+      fa: "دانش آموزان",
       en: "Knowledge seeker",
       pl: "Poszukiwacz wiedzy",
       de: "Wissenssucher",
@@ -167,6 +178,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
       fr: "Chercheur de savoir",
     },
     description: {
+      fa: "دوره‌های کامل",
       en: "Complete courses.",
       pl: "Ukończ kursy.",
       de: "Schließe Kurse ab.",
@@ -188,6 +200,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
   {
     key: "perfect_quiz",
     title: {
+      fa: "بی قید و شرط",
       en: "Flawless",
       pl: "Bezbłędnie",
       de: "Fehlerfrei",
@@ -197,6 +210,7 @@ export const PREDEFINED_ACHIEVEMENTS: PredefinedAchievement[] = [
       fr: "Sans faute",
     },
     description: {
+      fa: "یک آزمون را با نمره 100٪ ارسال کنید.",
       en: "Pass a quiz with a score of 100%.",
       pl: "Zalicz quiz z wynikiem 100%.",
       de: "Bestehe ein Quiz mit 100 %.",

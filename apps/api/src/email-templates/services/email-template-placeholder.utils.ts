@@ -1,4 +1,4 @@
-import { Faker, en, pl, de, fr, es, cs_CZ, base } from "@faker-js/faker";
+import { Faker, fa, en, pl, de, fr, es, cs_CZ, base } from "@faker-js/faker";
 import {
   SUPPORTED_LANGUAGES,
   AUTOMATION_PLACEHOLDER_TYPES,
@@ -15,12 +15,14 @@ const PREVIEW_LOCALES: Record<SupportedLanguages, typeof en> = {
   pl,
   de,
   fr,
+  fa,
   es,
   cs: cs_CZ,
   lt: en,
 };
 
 const PREVIEW_TEXT: Record<SupportedLanguages, { course: string; example: string }> = {
+  fa: { course: "اصول رهبری", example: "مثال" },
   en: { course: "Leadership essentials", example: "Example" },
   pl: { course: "Podstawy przywództwa", example: "Przykład" },
   de: { course: "Grundlagen der Führung", example: "Beispiel" },

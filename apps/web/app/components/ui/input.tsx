@@ -30,9 +30,15 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, fieldSize = "default", ...props }, ref) => {
     const isTextInput = !type || !NON_TEXT_INPUT_TYPES.has(type);
+    const technical =
+      ["email", "tel", "url", "password", "number", "time", "date"].includes(type ?? "") ||
+      /username|password|secret|token|api[-_]?key|email|otp|one-time-code|smtp|mail-host|mail-user|url/i.test(
+        [props.name, props.id, props.autoComplete].join(" "),
+      );
 
     return (
       <input
+        dir={technical ? "ltr" : isTextInput ? "auto" : undefined}
         type={type}
         className={cn(
           isTextInput && designSystemFieldClassName,

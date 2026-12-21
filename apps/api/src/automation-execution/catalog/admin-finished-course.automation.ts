@@ -17,6 +17,7 @@ export const adminFinishedCourseAutomation: BuiltInAutomationDefinition = {
     audience: AUTOMATION_RECIPIENT_AUDIENCES.ADMINISTRATORS,
   },
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "اطلاع رسانی پایان دوره مدیریت",
     [SUPPORTED_LANGUAGES.EN]: "Admin course completion notification",
     [SUPPORTED_LANGUAGES.PL]: "Powiadomienie administratora o ukończeniu kursu",
     [SUPPORTED_LANGUAGES.DE]: "Benachrichtigung an Administratoren zum Kursabschluss",
@@ -26,6 +27,7 @@ export const adminFinishedCourseAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Pranešimas administratoriams apie kurso užbaigimą",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "سن به مدیران زمانی که یک یادگیرنده یک دوره را تکمیل می کند.",
     [SUPPORTED_LANGUAGES.EN]: "Sent to administrators when a learner completes a course.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane do administratorów, gdy uczestnik ukończy kurs.",
     [SUPPORTED_LANGUAGES.DE]:

@@ -1,9 +1,9 @@
+import { AUTHORING_LANGUAGES } from "../authoring-languages";
 /** TypeBox allowlist for the native course, lesson, quiz, Mentor, and settings operations. */
 import {
   ASSESSMENT_GRADING_MODES,
   ASSESSMENT_QUESTION_TYPES,
   ASSESSMENT_TEXT_COMPARISON_MODES,
-  SUPPORTED_LANGUAGES,
   MAX_COURSE_TITLE_LENGTH,
   MAX_COURSE_LEARNING_OUTCOMES,
   type AssessmentQuestionType,
@@ -178,7 +178,7 @@ const mentorPayload = Type.Union([
 const operationBase = {
   operationId: UUIDSchema,
   targetId: UUIDSchema,
-  language: Type.Enum(SUPPORTED_LANGUAGES),
+  language: Type.Enum(AUTHORING_LANGUAGES),
   baselineHash: Type.Union([Type.String({ pattern: "^[0-9a-f]{64}$" }), Type.Null()]),
   dependencies: Type.Array(UUIDSchema),
   fieldBaselines: Type.Optional(
@@ -315,7 +315,7 @@ export const authoringCourseCreateOperationSchema = Type.Object(
         learningOutcomes: Type.Array(Type.String({ minLength: 1, maxLength: 1_000 }), {
           maxItems: MAX_COURSE_LEARNING_OUTCOMES,
         }),
-        language: Type.Enum(SUPPORTED_LANGUAGES),
+        language: Type.Enum(AUTHORING_LANGUAGES),
         categoryId: Type.Optional(Type.Union([UUIDSchema, Type.Null()])),
         categoryTitle: Type.Optional(
           Type.Union([Type.String({ minLength: 1, maxLength: 120 }), Type.Null()]),

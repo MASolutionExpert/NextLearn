@@ -11,6 +11,15 @@ export interface ReportHeaders {
 }
 
 export const REPORT_HEADERS: Record<SupportedLanguages, ReportHeaders> = {
+  fa: {
+    studentName: "نام",
+    groupName: "گروه‌ها",
+    courseName: "نام دوره",
+    lessonCount: "تعداد درس‌ها",
+    completedLessons: "درس‌های تکمیل‌شده",
+    progressPercentage: "پیشرفت (٪)",
+    quizResults: "نتیجهٔ آخرین تلاش آزمون (٪)",
+  },
   en: {
     studentName: "Name",
     groupName: "Groups",

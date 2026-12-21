@@ -13,6 +13,7 @@ describe("CertificateContent", () => {
       [SUPPORTED_LANGUAGES.LT]: "ŠIUO PATVIRTINAMA, KAD",
       [SUPPORTED_LANGUAGES.CS]: "TÍMTO SE POTVRZUJE, ŽE",
       [SUPPORTED_LANGUAGES.ES]: "SE CERTIFICA QUE",
+      [SUPPORTED_LANGUAGES.FA]: "گواهی می‌شود که",
       [SUPPORTED_LANGUAGES.FR]: "CECI CERTIFIE QUE",
     };
 

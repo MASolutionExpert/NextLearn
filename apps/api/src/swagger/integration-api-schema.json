@@ -1703,6 +1703,10 @@
                 {
                   "const": "fr",
                   "type": "string"
+                },
+                {
+                  "const": "fa",
+                  "type": "string"
                 }
               ]
             }
@@ -2123,6 +2127,10 @@
                 {
                   "const": "fr",
                   "type": "string"
+                },
+                {
+                  "const": "fa",
+                  "type": "string"
                 }
               ]
             }
@@ -2235,6 +2243,10 @@
                 },
                 {
                   "const": "fr",
+                  "type": "string"
+                },
+                {
+                  "const": "fa",
                   "type": "string"
                 }
               ]
@@ -3325,6 +3337,10 @@
               },
               {
                 "const": "fr",
+                "type": "string"
+              },
+              {
+                "const": "fa",
                 "type": "string"
               }
             ]
@@ -5139,6 +5155,10 @@
               {
                 "const": "fr",
                 "type": "string"
+              },
+              {
+                "const": "fa",
+                "type": "string"
               }
             ]
           }
@@ -5360,6 +5380,10 @@
                       {
                         "const": "fr",
                         "type": "string"
+                      },
+                      {
+                        "const": "fa",
+                        "type": "string"
                       }
                     ]
                   }
@@ -5392,6 +5416,10 @@
                     },
                     {
                       "const": "fr",
+                      "type": "string"
+                    },
+                    {
+                      "const": "fa",
                       "type": "string"
                     }
                   ]
@@ -5745,6 +5773,10 @@
                     {
                       "const": "fr",
                       "type": "string"
+                    },
+                    {
+                      "const": "fa",
+                      "type": "string"
                     }
                   ]
                 },
@@ -5778,6 +5810,10 @@
                       },
                       {
                         "const": "fr",
+                        "type": "string"
+                      },
+                      {
+                        "const": "fa",
                         "type": "string"
                       }
                     ]

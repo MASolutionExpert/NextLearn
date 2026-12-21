@@ -6,6 +6,14 @@ export const getContentMarketplaceCourseUpdateEmailTranslations = (
   coursesWithNewVersion: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "به‌روزرسانی دوره‌های بازار محتوا",
+      paragraphs: [
+        `نسخه‌های جدید در دسترس‌اند – ${coursesWithNewVersion}.`,
+        "برای دریافت آخرین نسخه‌ها، بازار محتوا را باز و همگام‌سازی کنید.",
+      ],
+      buttonText: "باز کردن بازار محتوا",
+    },
     en: {
       heading: "Course updates in the content marketplace",
       paragraphs: [

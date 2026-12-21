@@ -3,6 +3,11 @@ import { EmailContent } from "types";
 
 export const getCreatePasswordReminderEmailTranslations = (language: SupportedLanguages) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "یادآوری",
+      paragraphs: ["حساب شما هنوز فعال نشده است.", "برای تکمیل حساب، رمز عبور خود را تعیین کنید."],
+      buttonText: "تعیین رمز عبور",
+    },
     en: {
       heading: "Reminder",
       paragraphs: [

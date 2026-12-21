@@ -8,6 +8,7 @@ import cs from "~/locales/cs/translation.json";
 import de from "~/locales/de/translation.json";
 import en from "~/locales/en/translation.json";
 import es from "~/locales/es/translation.json";
+import fa from "~/locales/fa/translation.json";
 import fr from "~/locales/fr/translation.json";
 import lt from "~/locales/lt/translation.json";
 import pl from "~/locales/pl/translation.json";
@@ -68,6 +69,7 @@ describe("useEnrollCourse", () => {
       [SUPPORTED_LANGUAGES.DE]: de,
       [SUPPORTED_LANGUAGES.EN]: en,
       [SUPPORTED_LANGUAGES.ES]: es,
+      [SUPPORTED_LANGUAGES.FA]: fa,
       [SUPPORTED_LANGUAGES.FR]: fr,
       [SUPPORTED_LANGUAGES.LT]: lt,
       [SUPPORTED_LANGUAGES.PL]: pl,

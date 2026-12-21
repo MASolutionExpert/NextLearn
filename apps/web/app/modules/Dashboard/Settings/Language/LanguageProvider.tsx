@@ -1,3 +1,4 @@
+import { Direction } from "radix-ui";
 import { useEffect, type ReactNode } from "react";
 
 import i18n from "i18n";
@@ -25,8 +26,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = currentLanguage === "fa" ? "rtl" : "ltr";
     i18n.changeLanguage(currentLanguage);
   }, [currentLanguage, isFromDatabase, isFromLocalStorage]);
 
-  return <>{children}</>;
+  return (
+    <Direction.Provider dir={currentLanguage === "fa" ? "rtl" : "ltr"}>
+      {children}
+    </Direction.Provider>
+  );
 }

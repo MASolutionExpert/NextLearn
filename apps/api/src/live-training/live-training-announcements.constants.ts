@@ -6,6 +6,7 @@ export const LIVE_TRAINING_REMINDER_OFFSET_MINUTES = 15;
 
 export const LIVE_TRAINING_ANNOUNCEMENT_TITLES = {
   [ANNOUNCEMENT_EMAIL_TEMPLATES.LIVE_TRAINING_REMINDER]: {
+    fa: "کلاس آنلاین به‌زودی شروع می‌شود",
     en: "Live Training starts soon",
     pl: "Szkolenie na żywo rozpocznie się wkrótce",
     de: "Live-Schulung beginnt bald",
@@ -15,6 +16,7 @@ export const LIVE_TRAINING_ANNOUNCEMENT_TITLES = {
     fr: "La formation en direct commence bientôt",
   },
   [ANNOUNCEMENT_EMAIL_TEMPLATES.LIVE_TRAINING_STARTED]: {
+    fa: "کلاس آنلاین شروع شد",
     en: "Live Training has started",
     pl: "Szkolenie na żywo rozpoczęło się",
     de: "Live-Schulung hat begonnen",
@@ -24,6 +26,7 @@ export const LIVE_TRAINING_ANNOUNCEMENT_TITLES = {
     fr: "La formation en direct a commencé",
   },
   [ANNOUNCEMENT_EMAIL_TEMPLATES.LIVE_TRAINING_ENDED]: {
+    fa: "کلاس آنلاین پایان یافت",
     en: "Live Training has ended",
     pl: "Szkolenie na żywo zakończyło się",
     de: "Live-Schulung wurde beendet",
@@ -33,6 +36,7 @@ export const LIVE_TRAINING_ANNOUNCEMENT_TITLES = {
     fr: "La formation en direct est terminée",
   },
   [ANNOUNCEMENT_EMAIL_TEMPLATES.DEFAULT]: {
+    fa: "اعلام",
     en: "Announcement",
     pl: "Ogłoszenie",
     de: "Ankündigung",

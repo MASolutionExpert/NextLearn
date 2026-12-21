@@ -4,6 +4,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&display=swap");
 
 @import "./styles/design-tokens.css";
+@import "./styles/persian.css";
 
 @import url("./styles/overrides.css");
 

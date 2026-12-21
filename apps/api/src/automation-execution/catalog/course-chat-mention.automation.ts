@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const courseChatMentionAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.COURSE_CHAT_MENTION,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "نام انگلیسی: Course chat",
     [SUPPORTED_LANGUAGES.EN]: "Course chat mention",
     [SUPPORTED_LANGUAGES.PL]: "Wzmianka na czacie kursu",
     [SUPPORTED_LANGUAGES.DE]: "Erwähnung im Kurschat",
@@ -19,6 +20,7 @@ export const courseChatMentionAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Paminėjimas kurso pokalbyje",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "زمانی که یک یادگیرنده در چت البته ذکر شده است.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner is mentioned in course chat.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik zostanie oznaczony na czacie kursu.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Lernender im Kurschat erwähnt wird.",

@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const userLongInactivityAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.USER_LONG_INACTIVITY,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "یادآوری طولانی مدت",
     [SUPPORTED_LANGUAGES.EN]: "Long inactivity reminder",
     [SUPPORTED_LANGUAGES.PL]: "Przypomnienie po długiej nieaktywności",
     [SUPPORTED_LANGUAGES.DE]: "Erinnerung bei längerer Inaktivität",
@@ -19,6 +20,7 @@ export const userLongInactivityAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Priminimas po ilgo neaktyvumo",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "زمانی که یک یادگیرنده برای مدت طولانی غیر فعال بوده است.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner has been inactive for a longer period.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik pozostaje nieaktywny przez dłuższy czas.",
     [SUPPORTED_LANGUAGES.DE]:

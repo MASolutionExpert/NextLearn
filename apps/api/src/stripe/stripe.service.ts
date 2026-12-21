@@ -114,7 +114,7 @@ export class StripeService {
       ui_mode: "embedded",
       allow_promotion_codes: allowPromotionCode,
       redirect_on_completion: "never",
-      locale,
+      locale: locale === "fa" ? "auto" : locale,
       payment_intent_data: {
         metadata: {
           courseId,

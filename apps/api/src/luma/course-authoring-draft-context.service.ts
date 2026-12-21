@@ -1,3 +1,4 @@
+import { AUTHORING_LANGUAGES } from "./authoring-languages";
 /** Resolves owner-only draft access and the tenant information the creation planner may use. */
 import {
   ForbiddenException,
@@ -6,7 +7,7 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { HEX_COLOR_REGEX, PERMISSIONS, SUPPORTED_LANGUAGES, hasPermission } from "@repo/shared";
+import { HEX_COLOR_REGEX, PERMISSIONS, hasPermission } from "@repo/shared";
 import { and, eq, isNull, sql } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
@@ -69,7 +70,7 @@ export class CourseAuthoringDraftContextService {
       .where(eq(categories.tenantId, tenantId))
       .orderBy(categories.id);
     return rows.flatMap((row) =>
-      Object.values(SUPPORTED_LANGUAGES).flatMap((language) => {
+      Object.values(AUTHORING_LANGUAGES).flatMap((language) => {
         const title = row.title[language]?.trim();
         return title ? [{ id: row.id, title, language }] : [];
       }),

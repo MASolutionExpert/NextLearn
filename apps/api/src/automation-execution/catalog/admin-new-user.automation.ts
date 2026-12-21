@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const adminNewUserAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.ADMIN_NEW_USER,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "اطلاع رسانی کاربر جدید",
     [SUPPORTED_LANGUAGES.EN]: "New user notification",
     [SUPPORTED_LANGUAGES.PL]: "Powiadomienie o nowym użytkowniku",
     [SUPPORTED_LANGUAGES.DE]: "Benachrichtigung über neue Benutzer",
@@ -19,6 +20,7 @@ export const adminNewUserAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Pranešimas apie naują naudotoją",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "وقتی یک کاربر جدید ثبت نام می کند به مدیران مراجعه کنید.",
     [SUPPORTED_LANGUAGES.EN]: "Sent to administrators when a new user registers.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane do administratorów, gdy zarejestruje się nowy użytkownik.",
     [SUPPORTED_LANGUAGES.DE]:

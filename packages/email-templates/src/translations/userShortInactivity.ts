@@ -6,6 +6,7 @@ export const getUserShortInactivityEmailTranslations = (
   courseName?: string,
 ) => {
   const activityContext: Record<SupportedLanguages, string> = {
+    fa: courseName ? `در دورهٔ ${courseName}` : "در سامانه",
     en: courseName ? `in ${courseName}` : "on platform",
     pl: courseName ? `w kursie ${courseName}` : "na platformie",
     de: courseName ? `im Kurs ${courseName}` : "auf der Plattform",
@@ -16,6 +17,14 @@ export const getUserShortInactivityEmailTranslations = (
   };
 
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "یادآوری",
+      paragraphs: [
+        "یادگیری را از سر بگیرید",
+        `۱۴ روز از آخرین فعالیت شما ${activityContext.fa} گذشته است. برای حفظ روند پیشرفت خود ادامه دهید.`,
+      ],
+      buttonText: courseName ? "ادامهٔ دوره" : "ورود به سامانه",
+    },
     en: {
       heading: "Reminder",
       paragraphs: [

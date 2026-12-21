@@ -1,3 +1,5 @@
+import { SUPPORTED_LANGUAGES, isSupportedLanguage } from "@repo/shared";
+import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useLocation, useSearchParams } from "@remix-run/react";
 import { useEffect, useRef, useState } from "react";
@@ -165,6 +167,7 @@ export default function LoginPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
+          <LoginLanguage />
           {isPasswordLoginVisible && (
             <form
               className="grid gap-4"
@@ -189,7 +192,7 @@ export default function LoginPage() {
                   <Link
                     to="/auth/password-recovery"
                     data-testid={LOGIN_PAGE_HANDLES.FORGOT_PASSWORD_LINK}
-                    className="ml-auto inline-block text-sm underline"
+                    className="ms-auto inline-block text-sm underline"
                   >
                     {t("loginView.other.forgotPassword")}
                   </Link>
@@ -278,5 +281,28 @@ export default function LoginPage() {
         onClose={handleClosePreviewDialog}
       />
     </>
+  );
+}
+
+function LoginLanguage() {
+  const { t } = useTranslation();
+  const { language, setLanguage } = useLanguageStore();
+  return (
+    <label className="mb-4 flex items-center justify-between gap-2 text-sm">
+      {t("changeUserLanguageView.field.language")}
+      <select
+        value={language}
+        className="rounded-md border bg-background px-2 py-1"
+        onChange={({ target }) => {
+          if (isSupportedLanguage(target.value)) setLanguage(target.value);
+        }}
+      >
+        {Object.values(SUPPORTED_LANGUAGES).map((code) => (
+          <option key={code} value={code} dir="auto">
+            {new Intl.DisplayNames([code], { type: "language" }).of(code)}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

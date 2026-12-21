@@ -73,7 +73,7 @@ export function AccountMenu({ hasConfigurationIssues }: AccountMenuProps) {
               />
             )}
           </span>
-          <span className="flex min-w-0 flex-col text-left">
+          <span className="flex min-w-0 flex-col text-start">
             <span className="truncate text-mds-body-sm font-semibold leading-tight text-mds-text">
               {userName}
             </span>

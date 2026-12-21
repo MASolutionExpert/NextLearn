@@ -18,6 +18,25 @@ type DueDateCoursesCopy = {
 };
 
 const DUE_DATE_COURSES_COPY: Record<SupportedLanguages, DueDateCoursesCopy> = {
+  fa: {
+    overdue: (courses) => ({
+      heading: "دوره‌های مهلت‌گذشته",
+      paragraphs: [
+        `برخی دانشجویان ${courses} را در مهلت مقرر تکمیل نکرده‌اند.`,
+        "برای مشاهدهٔ فهرست افراد، گزارش را باز کنید.",
+      ],
+      buttonText: "مشاهدهٔ گزارش",
+    }),
+    atRisk: (courses, dueWithinDays) => ({
+      heading: "مهلت دوره‌ها رو به پایان است",
+      paragraphs: [
+        `برخی دانشجویان هنوز ${courses} را تکمیل نکرده‌اند و ${dueWithinDays} روز فرصت دارند.`,
+        "برای مشاهدهٔ فهرست افراد، گزارش را باز کنید.",
+      ],
+      buttonText: "مشاهدهٔ گزارش",
+    }),
+    remainingCourses: (remainingCount) => `${remainingCount} بیشتر بیشتر`,
+  },
   en: {
     overdue: (courses) => ({
       heading: "Courses past their due date",

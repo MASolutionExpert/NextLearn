@@ -7,6 +7,7 @@ import { getBaseEmailStyles } from "../utils";
 import { Children, type ReactNode } from "react";
 
 export type EmailLayoutProps = {
+  language?: string;
   primaryColor: string;
   headerContent: ReactNode;
   lowerContent: ReactNode;
@@ -15,6 +16,7 @@ export type EmailLayoutProps = {
 };
 
 export const EmailLayout = ({
+  language,
   primaryColor,
   headerContent,
   lowerContent,
@@ -25,7 +27,11 @@ export const EmailLayout = ({
   const sideCellStyle = { fontSize: "1px", lineHeight: "1px", padding: 0 };
 
   return (
-    <Html style={{ colorScheme: "only light" }}>
+    <Html
+      lang={language ?? "en"}
+      dir={language === "fa" ? "rtl" : "ltr"}
+      style={{ colorScheme: "only light" }}
+    >
       <Head>
         {/* Respect the original branding in clients that support a light-only scheme.
             Some clients (notably Gmail and Outlook) can still force their own colors. */}

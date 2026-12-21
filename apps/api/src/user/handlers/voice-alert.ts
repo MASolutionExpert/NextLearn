@@ -2,6 +2,17 @@ import type { SupportedLanguages } from "@repo/shared";
 import type { Threshold } from "src/events/tenant/voice.event";
 
 const copy = {
+  fa: {
+    low: "شما از 80 درصد از هزینه های دستیار صوتی خود استفاده کرده اید",
+    full: "کمک هزینه های صوتی شما استفاده می شود",
+    used: "استفاده شده استفاده شده",
+    remaining: "باقی مانده",
+    renews: "کمک هزینه شما تجدید می شود",
+    trial: "این محاکمه شامل یک کمک هزینه برای کل محاکمه است.",
+    warning: "هنگامی که کمک هزینه اجرا می شود، زبان آموزان می توانند در چت متن ادامه دهند.",
+    blocked: "دانش آموزان هنوز هم می توانند با متن چت کنند. مکالمات صوتی جدید متوقف می شوند.",
+    contact: "با مدیر حساب خود برای زمان صدا بیشتر تماس بگیرید.",
+  },
   en: {
     low: "You've used 80% of your Voice Mentor allowance",
     full: "Your Voice Mentor allowance is used up",

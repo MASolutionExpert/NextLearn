@@ -9,6 +9,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, ...props }, ref) => {
     return (
       <textarea
+        dir="auto"
         className={cn(designSystemFieldClassName, "flex min-h-[80px] w-full", className)}
         ref={ref}
         {...props}

@@ -9,6 +9,12 @@ afterEach(() => {
 });
 
 describe("resolveVideoJsLanguage", () => {
+  it("registers Persian player controls", () => {
+    expect(resolveVideoJsLanguage("fa")).toBe("fa");
+    expect(videojs.options.languages.fa.Play).toBe("پخش");
+    expect(videojs.options.languages.fa.Pause).toBe("توقف");
+  });
+
   it("registers the shipped Video.js dictionary for a supported UI language", () => {
     expect(resolveVideoJsLanguage("pl")).toBe("pl");
     expect(videojs.options.languages.pl.Pause).toBe("Wstrzymaj");

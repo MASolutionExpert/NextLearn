@@ -957,6 +957,7 @@
       "lt": "Litevština",
       "cs": "Čeština",
       "es": "Španělština",
+      "fa": "Perština",
       "fr": "Francouzština"
     },
     "lessonTypes": {
@@ -1974,6 +1975,7 @@
       "czech": "Čeština",
       "lithuanian": "Litevština",
       "spanish": "Španělština",
+      "persian": "Perština",
       "french": "Francouzština"
     }
   },

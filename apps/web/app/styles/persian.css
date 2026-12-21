@@ -1,0 +1,55 @@
+@font-face {
+  font-family: Vazirmatn;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/vazirmatn/vazirmatn-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: Vazirmatn;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/vazirmatn/vazirmatn-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF;
+}
+html:lang(fa) {
+  --mtg-font-gothic: Vazirmatn, sans-serif;
+  --mtg-font-sans: Vazirmatn, sans-serif;
+  --mds-font-display: var(--mtg-font-gothic);
+  --mds-font-text: var(--mtg-font-sans);
+}
+html:lang(fa) :where(body, button, input, select, textarea, h1, h2, h3, h4, h5, h6) {
+  font-family: var(--mds-font-text);
+  letter-spacing: normal;
+}
+html[dir="rtl"]
+  :is(
+    pre,
+    code,
+    kbd,
+    a[href^="mailto:"],
+    a[href^="tel:"],
+    input:is(
+        [type="email"],
+        [type="password"],
+        [type="url"],
+        [type="tel"],
+        [type="number"],
+        [autocomplete="username"],
+        [autocomplete="one-time-code"],
+        [dir="ltr"]
+      ),
+    .video-js .vjs-control-bar
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+html[dir="rtl"] :is(td, .ProseMirror p, textarea[dir="auto"]) {
+  unicode-bidi: plaintext;
+}
+html[dir="rtl"]
+  :is(nav, [role="menu"], [aria-label="pagination"])
+  :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-arrow-left, .lucide-arrow-right) {
+  scale: -1 1;
+}

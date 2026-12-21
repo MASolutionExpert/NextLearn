@@ -385,6 +385,11 @@ export class LearningPathCertificateService {
         pageTitle: `Certyfikat ukończenia ścieżki rozwoju "${title}"`,
         pageDescription: `${context.certificate.fullName} ukończył/a ścieżkę rozwoju "${title}" i otrzymał/a certyfikat.`,
       },
+      fa: {
+        openLabel: "ورود به سامانه",
+        pageTitle: `گواهی پایان مسیر یادگیری «${title}»`,
+        pageDescription: `${context.certificate.fullName} مسیر «${title}» را به پایان رساند و گواهی دریافت کرد.`,
+      },
       en: {
         openLabel: "Open platform",
         pageTitle: `Learning path completion certificate for "${title}"`,

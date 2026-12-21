@@ -32,6 +32,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
     // suppressHydrationWarning: the pre-paint script adds accessibility attributes before React hydrates.
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { const lang = JSON.parse(localStorage.getItem("language-storage"))?.state?.language ?? navigator.language.split("-")[0]; if (lang === "fa") { document.documentElement.lang = "fa"; document.documentElement.dir = "rtl"; } } catch {}`,
+          }}
+        />
         <meta charSet="utf-8" />
         {/* Applies saved accessibility settings before first paint, so a reload does not flash defaults. */}
         <script dangerouslySetInnerHTML={{ __html: ACCESSIBILITY_SETTINGS_PRE_PAINT_SCRIPT }} />

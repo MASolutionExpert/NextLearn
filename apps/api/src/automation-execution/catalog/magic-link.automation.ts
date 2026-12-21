@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const magicLinkAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.MAGIC_LINK,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "لینک های جادویی",
     [SUPPORTED_LANGUAGES.EN]: "Magic link",
     [SUPPORTED_LANGUAGES.PL]: "Link do logowania bez hasła",
     [SUPPORTED_LANGUAGES.DE]: "Anmeldelink ohne Passwort",
@@ -19,6 +20,7 @@ export const magicLinkAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Prisijungimo be slaptažodžio nuoroda",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "زمانی که یک کاربر یک لینک بدون رمز عبور را درخواست می کند.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a user requests a passwordless login link.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy użytkownik poprosi o link do logowania bez hasła.",
     [SUPPORTED_LANGUAGES.DE]:

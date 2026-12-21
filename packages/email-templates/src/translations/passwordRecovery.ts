@@ -6,6 +6,14 @@ export const getPasswordRecoveryEmailTranslations = (
   name: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "بازیابی رمز عبور",
+      paragraphs: [
+        `سلام ${name}، درخواست بازنشانی رمز عبور شما دریافت شد.`,
+        "برای بازنشانی رمز عبور از دکمهٔ زیر استفاده کنید.",
+      ],
+      buttonText: "بازنشانی رمز عبور",
+    },
     en: {
       heading: "Password Recovery",
       paragraphs: [

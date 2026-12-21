@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const newPublicCourseAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.NEW_PUBLIC_COURSE,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "دوره عمومی جدید",
     [SUPPORTED_LANGUAGES.EN]: "New public course",
     [SUPPORTED_LANGUAGES.PL]: "Nowy publiczny kurs",
     [SUPPORTED_LANGUAGES.DE]: "Neuer öffentlicher Kurs",
@@ -19,6 +20,7 @@ export const newPublicCourseAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Naujas viešas kursas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "به زبان آموزان یک بار، اولین بار که یک دوره برای همه منتشر می شود.",
     [SUPPORTED_LANGUAGES.EN]:
       "Sent to learners once, the first time a course is published to everyone.",
     [SUPPORTED_LANGUAGES.PL]:

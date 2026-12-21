@@ -4,6 +4,7 @@ export function getLocalizedDiscussionReplyTitleAnnouncement(
   replyingUserFullName: string,
 ): Record<SupportedLanguages, string> {
   return {
+    fa: `${replyingUserFullName} در یک بحث که در آن شرکت می کنید`,
     en: `${replyingUserFullName} replied in a discussion you take part in`,
     pl: `${replyingUserFullName} odpowiedział(a) w dyskusji, w której bierzesz udział`,
     de: `${replyingUserFullName} hat in einer Diskussion geantwortet, an der du teilnimmst`,

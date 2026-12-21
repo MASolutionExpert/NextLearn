@@ -5,6 +5,11 @@ const UNSUBSCRIBE_LINK_TEXTS: Record<
   SupportedLanguages,
   { mentions: string; replies: string; thread: string }
 > = {
+  fa: {
+    mentions: "لغو ایمیل‌های اشاره به نام من",
+    replies: "لغو ایمیل‌های پاسخ‌ها",
+    thread: "توقف پیگیری این گفت‌وگو",
+  },
   en: {
     mentions: "Turn off emails about mentions",
     replies: "Turn off emails about replies",
@@ -63,6 +68,11 @@ export const getForumMentionEmailTranslations = (
   message: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "در انجمن از شما نام برده شد",
+      paragraphs: [`${authorFullName} در موضوع «${topicTitle}» از شما نام برد.`, message],
+      buttonText: "مشاهدهٔ موضوع",
+    },
     en: {
       heading: "You were mentioned on the forum",
       paragraphs: [`${authorFullName} mentioned you in the topic "${topicTitle}":`, message],
@@ -114,6 +124,15 @@ export const getDiscussionReplyEmailTranslations = (
   latestReply: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "پاسخ‌های جدید در گفت‌وگوی شما",
+      paragraphs: [
+        `گفت‌وگو – ${discussionName}`,
+        `تعداد پاسخ‌های جدید ${replyCount} از ${replyAuthors}`,
+        `آخرین پاسخ – ${latestReply}`,
+      ],
+      buttonText: "مشاهدهٔ گفت‌وگو",
+    },
     en: {
       heading: "New replies in a discussion you take part in",
       paragraphs: [

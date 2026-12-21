@@ -5,6 +5,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
   LocalizedEmailValue<string>
 > = {
   WELCOME: {
+    fa: "خوش آمدید",
     en: "Welcome",
     pl: "Powitanie",
     de: "Willkommen",
@@ -14,6 +15,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Bienvenue",
   },
   PASSWORD_RECOVERY: {
+    fa: "بازیابی رمز عبور",
     en: "Password recovery",
     pl: "Odzyskiwanie hasła",
     de: "Passwortwiederherstellung",
@@ -23,6 +25,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Récupération du mot de passe",
   },
   PASSWORD_REMINDER: {
+    fa: "یادآوری تعیین رمز عبور",
     en: "Password creation reminder",
     pl: "Przypomnienie o utworzeniu hasła",
     de: "Erinnerung zur Passworterstellung",
@@ -32,6 +35,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel de création du mot de passe",
   },
   USER_INVITE: {
+    fa: "دعوت کاربر",
     en: "User invitation",
     pl: "Zaproszenie użytkownika",
     de: "Benutzereinladung",
@@ -41,6 +45,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Invitation d’un utilisateur",
   },
   USER_FIRST_LOGIN: {
+    fa: "اولین ورود",
     en: "First login",
     pl: "Pierwsze logowanie",
     de: "Erste Anmeldung",
@@ -50,6 +55,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Première connexion",
   },
   USER_ASSIGNED_TO_COURSE: {
+    fa: "تخصیص دوره",
     en: "Course assignment",
     pl: "Przypisanie do kursu",
     de: "Kurszuweisung",
@@ -59,6 +65,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Affectation à un cours",
   },
   USER_SHORT_INACTIVITY: {
+    fa: "یادآوری پس از وقفهٔ کوتاه",
     en: "Short inactivity reminder",
     pl: "Przypomnienie o krótkiej nieaktywności",
     de: "Erinnerung bei kurzer Inaktivität",
@@ -68,6 +75,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel d’inactivité courte",
   },
   USER_LONG_INACTIVITY: {
+    fa: "یادآوری پس از وقفهٔ طولانی",
     en: "Long inactivity reminder",
     pl: "Przypomnienie o długiej nieaktywności",
     de: "Erinnerung bei längerer Inaktivität",
@@ -77,6 +85,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel d’inactivité prolongée",
   },
   USER_FINISHED_CHAPTER: {
+    fa: "تکمیل فصل",
     en: "Chapter completion",
     pl: "Ukończenie rozdziału",
     de: "Kapitelabschluss",
@@ -86,6 +95,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Achèvement du chapitre",
   },
   USER_FINISHED_COURSE: {
+    fa: "تکمیل دوره",
     en: "Course completion",
     pl: "Ukończenie kursu",
     de: "Kursabschluss",
@@ -95,6 +105,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Achèvement du cours",
   },
   CERTIFICATE_EXPIRATION_WARNING: {
+    fa: "هشدار انقضای گواهی",
     en: "Certificate expiration warning",
     pl: "Ostrzeżenie o wygaśnięciu certyfikatu",
     de: "Warnung vor Zertifikatsablauf",
@@ -104,6 +115,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Avertissement d’expiration du certificat",
   },
   CERTIFICATE_EXPIRED: {
+    fa: "انقضای گواهی",
     en: "Certificate expired",
     pl: "Certyfikat wygasł",
     de: "Zertifikat abgelaufen",
@@ -113,6 +125,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Certificat expiré",
   },
   ADMIN_NEW_USER: {
+    fa: "اعلان کاربر جدید",
     en: "New user notification",
     pl: "Powiadomienie o nowym użytkowniku",
     de: "Benachrichtigung über neuen Benutzer",
@@ -122,6 +135,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Notification de nouvel utilisateur",
   },
   ADMIN_FINISHED_COURSE: {
+    fa: "اعلان تکمیل دوره برای مدیر",
     en: "Admin course completion notification",
     pl: "Powiadomienie administratora o ukończeniu kursu",
     de: "Administratorbenachrichtigung zum Kursabschluss",
@@ -131,6 +145,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Notification à l’administrateur de l’achèvement du cours",
   },
   ADMIN_OVERDUE_COURSES: {
+    fa: "اعلان دوره‌های مهلت‌گذشته",
     en: "Overdue courses notification",
     pl: "Powiadomienie o zaległych kursach",
     de: "Benachrichtigung über überfällige Kurse",
@@ -140,6 +155,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Notification de cours en retard",
   },
   ADMIN_COURSE_DUE_DATES_AT_RISK: {
+    fa: "هشدار نزدیک شدن مهلت دوره‌ها",
     en: "Course due dates at risk",
     pl: "Zagrożone terminy kursów",
     de: "Gefährdete Kursfristen",
@@ -149,6 +165,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Dates limites de cours menacées",
   },
   COURSE_DUE_DATE_REMINDER: {
+    fa: "یادآوری مهلت دوره",
     en: "Course due-date reminder",
     pl: "Przypomnienie o terminie kursu",
     de: "Erinnerung an den Kurstermin",
@@ -158,6 +175,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel de l’échéance du cours",
   },
   MAGIC_LINK: {
+    fa: "پیوند ورود",
     en: "Magic link",
     pl: "Link do logowania",
     de: "Anmeldelink",
@@ -167,6 +185,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Lien de connexion",
   },
   COURSE_CHAT_MENTION: {
+    fa: "اشاره به کاربر در گفت‌وگوی دوره",
     en: "Course chat mention",
     pl: "Wzmianka na czacie kursu",
     de: "Erwähnung im Kurschat",
@@ -176,6 +195,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Mention dans le chat du cours",
   },
   ANNOUNCEMENT: {
+    fa: "اطلاعیه",
     en: "Announcement",
     pl: "Ogłoszenie",
     de: "Ankündigung",
@@ -185,6 +205,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Annonce",
   },
   LIVE_TRAINING_STARTED: {
+    fa: "شروع کلاس آنلاین",
     en: "Live training started",
     pl: "Szkolenie na żywo rozpoczęte",
     de: "Live-Schulung gestartet",
@@ -194,6 +215,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Formation en direct commencée",
   },
   LIVE_TRAINING_REMINDER: {
+    fa: "یادآوری کلاس آنلاین",
     en: "Live training reminder",
     pl: "Przypomnienie o szkoleniu na żywo",
     de: "Erinnerung an die Live-Schulung",
@@ -203,6 +225,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel de formation en direct",
   },
   LIVE_TRAINING_ENDED: {
+    fa: "پایان کلاس آنلاین",
     en: "Live training ended",
     pl: "Szkolenie na żywo zakończone",
     de: "Live-Schulung beendet",
@@ -212,6 +235,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Formation en direct terminée",
   },
   QUIZ_ATTEMPT_GRADED: {
+    fa: "تصحیح آزمون",
     en: "Quiz graded",
     pl: "Quiz oceniony",
     de: "Quiz bewertet",
@@ -221,6 +245,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Quiz évalué",
   },
   QUIZ_GRADING_DIGEST: {
+    fa: "پاسخ‌های در انتظار بررسی",
     en: "Answers waiting for review",
     pl: "Odpowiedzi czekające na ocenę",
     de: "Antworten warten auf Bewertung",
@@ -230,6 +255,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Réponses en attente d’évaluation",
   },
   FORUM_MENTION: {
+    fa: "اشاره به کاربر در انجمن",
     en: "Forum mention",
     pl: "Wzmianka na forum",
     de: "Erwähnung im Forum",
@@ -239,6 +265,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Mention sur le forum",
   },
   DISCUSSION_REPLY: {
+    fa: "پاسخ‌های جدید در گفت‌وگو",
     en: "New replies in a discussion",
     pl: "Nowe odpowiedzi w dyskusji",
     de: "Neue Antworten in einer Diskussion",
@@ -248,6 +275,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Nouvelles réponses dans une discussion",
   },
   TENANT_USER_CAPACITY: {
+    fa: "هشدار ظرفیت کاربران",
     en: "User capacity alert",
     pl: "Alert o limicie użytkowników",
     de: "Warnung zur Benutzerkapazität",
@@ -257,6 +285,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Alerte de capacité d'utilisateurs",
   },
   CONTENT_MARKETPLACE_COURSE_UPDATE: {
+    fa: "به‌روزرسانی دورهٔ بازار محتوا",
     en: "Marketplace course update",
     pl: "Aktualizacja kursu z katalogu kursów",
     de: "Kursaktualisierung im Marketplace",
@@ -266,6 +295,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Mise à jour de cours du marketplace",
   },
   NEW_PUBLIC_COURSE: {
+    fa: "دورهٔ عمومی جدید",
     en: "New public course",
     pl: "Nowy publiczny kurs",
     de: "Neuer öffentlicher Kurs",

@@ -954,6 +954,7 @@
       "lt": "Litewski",
       "cs": "Czeski",
       "es": "Hiszpański",
+      "fa": "Perski",
       "fr": "Francuski"
     },
     "lessonTypes": {
@@ -2237,6 +2238,7 @@
       "czech": "Czeski",
       "lithuanian": "Litewski",
       "spanish": "Hiszpański",
+      "persian": "Perski",
       "french": "Francuski"
     }
   },

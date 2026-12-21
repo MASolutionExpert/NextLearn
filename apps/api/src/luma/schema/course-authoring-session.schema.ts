@@ -1,3 +1,4 @@
+import { AUTHORING_LANGUAGES } from "../authoring-languages";
 /** TypeBox contracts for authoring sessions, commands, durable replay and export preparation. */
 import {
   ReasoningEffort,
@@ -6,7 +7,7 @@ import {
   TurnPartStatus,
   TurnStatus,
 } from "@mentingo/luma-sdk";
-import { COURSE_AUTHORING_EXECUTION_MODES, SUPPORTED_LANGUAGES } from "@repo/shared";
+import { COURSE_AUTHORING_EXECUTION_MODES } from "@repo/shared";
 import { Type, type Static } from "@sinclair/typebox";
 
 import { UUIDSchema, paginatedResponse } from "src/common";
@@ -60,7 +61,7 @@ const target = Type.Object(
       Type.Literal("block"),
       Type.Literal("question"),
     ]),
-    language: Type.Enum(SUPPORTED_LANGUAGES),
+    language: Type.Enum(AUTHORING_LANGUAGES),
     baselineHash: nullableString,
     blockIds: Type.Array(Type.String()),
     questionIds: Type.Optional(Type.Array(UUIDSchema)),
@@ -110,7 +111,7 @@ const request = Type.Object(
 export const createAuthoringSessionSchema = Type.Object(
   {
     commandId: UUIDSchema,
-    language: Type.Enum(SUPPORTED_LANGUAGES),
+    language: Type.Enum(AUTHORING_LANGUAGES),
     personScopeId: Type.Optional(UUIDSchema),
     threadId: Type.Optional(UUIDSchema),
     messageId: Type.Optional(UUIDSchema),
@@ -314,7 +315,7 @@ export const authoringSessionSchema = Type.Object(
     schemaVersion: Type.Literal(1),
     sessionId: UUIDSchema,
     courseId: UUIDSchema,
-    language: Type.Enum(SUPPORTED_LANGUAGES),
+    language: Type.Enum(AUTHORING_LANGUAGES),
     status: Type.Union([
       Type.Literal("active"),
       Type.Literal("paused"),
@@ -354,7 +355,7 @@ export const authoringSessionSummarySchema = Type.Object(
   {
     sessionId: UUIDSchema,
     courseId: UUIDSchema,
-    language: Type.Enum(SUPPORTED_LANGUAGES),
+    language: Type.Enum(AUTHORING_LANGUAGES),
     status: Type.Union([
       Type.Literal("active"),
       Type.Literal("paused"),

@@ -57,6 +57,7 @@ const renderInlineNodes = (
   );
 
 const EmailTemplateDocumentComponent = ({
+  language,
   document,
   variables,
   branding,
@@ -165,6 +166,7 @@ const EmailTemplateDocumentComponent = ({
 
   return (
     <EmailLayout
+      language={language}
       primaryColor={branding.primaryColor}
       borderCircleUrl={branding.borderCircleUrl}
       headerContent={cardBlocks.slice(0, headerEndIndex)}
@@ -189,6 +191,7 @@ export const renderEmailTemplate = ({
 
   const email = (
     <EmailTemplateDocumentComponent
+      language={language}
       document={document}
       variables={resolvedVariables}
       branding={branding}

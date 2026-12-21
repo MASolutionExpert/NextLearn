@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const userFinishedChapterAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.USER_FINISHED_CHAPTER,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "فصل تکمیل",
     [SUPPORTED_LANGUAGES.EN]: "Chapter completion",
     [SUPPORTED_LANGUAGES.PL]: "Ukończenie rozdziału",
     [SUPPORTED_LANGUAGES.DE]: "Kapitelabschluss",
@@ -19,6 +20,7 @@ export const userFinishedChapterAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Skyriaus užbaigimas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "زمانی که یک یادگیرنده یک فصل را تکمیل می کند.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner completes a chapter.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik ukończy rozdział.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Lernender ein Kapitel abschließt.",

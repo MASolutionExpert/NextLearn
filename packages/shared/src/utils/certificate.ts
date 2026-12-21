@@ -65,6 +65,22 @@ const certificateTranslations = {
     signature: "Podpis",
     certificateId: "ID certyfikatu",
   },
+  fa: {
+    documentTitle: "گواهی پایان دوره",
+    fileName: "گواهی",
+    certificate: "گواهی",
+    courseCompletion: "پایان دوره",
+    certifyThat: "گواهی می‌شود که",
+    successfulCompletion: {
+      [CERTIFICATE_KIND.COURSE]: "با موفقیت دورهٔ زیر را به پایان رسانده است",
+      [CERTIFICATE_KIND.LEARNING_PATH]: "با موفقیت مسیر یادگیری زیر را به پایان رسانده است",
+    },
+    confirmation: "این گواهی تأییدکنندهٔ شرکت در تمام برنامهٔ آموزشی است.",
+    date: "تاریخ",
+    expiryDate: "تاریخ انقضا",
+    signature: "امضا",
+    certificateId: "شناسهٔ گواهی",
+  },
   en: {
     documentTitle: "Certificate of completion",
     fileName: "Certificate",

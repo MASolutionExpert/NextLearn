@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const passwordRecoveryAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.PASSWORD_RECOVERY,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "بازیابی Password Recovery",
     [SUPPORTED_LANGUAGES.EN]: "Password recovery",
     [SUPPORTED_LANGUAGES.PL]: "Odzyskiwanie hasła",
     [SUPPORTED_LANGUAGES.DE]: "Passwortwiederherstellung",
@@ -19,6 +20,7 @@ export const passwordRecoveryAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Slaptažodžio atkūrimas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "هنگامی که یک یادگیرنده درخواست تنظیم مجدد رمز عبور می کند.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner requests a password reset.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik poprosi o zresetowanie hasła.",
     [SUPPORTED_LANGUAGES.DE]:

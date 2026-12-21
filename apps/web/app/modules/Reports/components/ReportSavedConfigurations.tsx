@@ -76,7 +76,7 @@ export function ReportSavedConfigurations({
                 >
                   <button
                     type="button"
-                    className="min-w-0 flex-1 px-2 py-2 text-left"
+                    className="min-w-0 flex-1 px-2 py-2 text-start"
                     data-testid={REPORTS_HANDLES.savedConfiguration(saved.id)}
                     onClick={() => {
                       onOpen(saved);

@@ -4,6 +4,7 @@ import type { EmailSubjectKey } from "./email-subjects.types";
 
 export const EMAIL_SUBJECTS_TRANSLATIONS = {
   welcomeEmail: {
+    fa: "به سامانه خوش آمدید!",
     en: "Welcome to our platform!",
     pl: "Witamy na naszej platformie!",
     de: "Willkommen auf unserer Plattform!",
@@ -13,6 +14,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Bienvenue sur notre plateforme !",
   },
   passwordRecoveryEmail: {
+    fa: "بازیابی رمز عبور",
     en: "Password recovery",
     pl: "Odzyskiwanie hasła",
     de: "Passwort-Wiederherstellung",
@@ -22,6 +24,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Récupération du mot de passe",
   },
   passwordReminderEmail: {
+    fa: "یادآوری تکمیل حساب کاربری",
     en: "Account creation reminder",
     pl: "Przypomnienie o utworzeniu konta",
     de: "Erinnerung zur Erstellung deines Kontos",
@@ -31,6 +34,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Rappel de création de compte",
   },
   userInviteEmail: {
+    fa: "دعوت به سامانه",
     en: "You're invited to the platform!",
     pl: "Zapraszamy na platformę!",
     de: "Du bist auf die Plattform eingeladen!",
@@ -40,6 +44,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Vous êtes invité(e) à rejoindre la plateforme !",
   },
   userFirstLoginEmail: {
+    fa: "اولین ورود",
     en: "First login!",
     pl: "Pierwsze logowanie!",
     de: "Erste Anmeldung!",
@@ -49,6 +54,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Première connexion !",
   },
   userCourseAssignmentEmail: {
+    fa: "دورهٔ جدید – {{courseName}}",
     en: "New course - {{courseName}}",
     pl: "Nowy kurs - {{courseName}}",
     de: "Neuer Kurs - {{courseName}}",
@@ -58,6 +64,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Nouveau cours - {{courseName}}",
   },
   userShortInactivityEmail: {
+    fa: "ادامهٔ دورهٔ {{courseName}}",
     en: "Continue your course - {{courseName}}",
     pl: "Kontynuuj kurs - {{courseName}}",
     de: "Setze deinen Kurs fort - {{courseName}}",
@@ -67,6 +74,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Continuez votre cours - {{courseName}}",
   },
   userShortInactivityPlatformEmail: {
+    fa: "یادگیری را ادامه دهید",
     en: "Continue your journey on the platform",
     pl: "Kontynuuj naukę na platformie",
     de: "Setze deine Lernreise auf der Plattform fort",
@@ -76,6 +84,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Poursuivez votre parcours sur la plateforme",
   },
   userLongInactivityEmail: {
+    fa: "بازگشت به دوره‌های شما",
     en: "Come back to your courses",
     pl: "Wróć do swoich kursów",
     de: "Kehre zu deinen Kursen zurück",
@@ -85,6 +94,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Reprenez vos cours",
   },
   userChapterFinishedEmail: {
+    fa: "پایان فصل – {{chapterName}}",
     en: "Module completed - {{chapterName}}",
     pl: "Ukończono moduł - {{chapterName}}",
     de: "Modul abgeschlossen - {{chapterName}}",
@@ -94,6 +104,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Module terminé - {{chapterName}}",
   },
   userCourseFinishedEmail: {
+    fa: "پایان دوره – {{courseName}}",
     en: "Course completed - {{courseName}}",
     pl: "Ukończono kurs - {{courseName}}",
     de: "Kurs abgeschlossen - {{courseName}}",
@@ -103,6 +114,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Cours terminé - {{courseName}}",
   },
   certificateExpirationWarningEmail: {
+    fa: "نزدیک شدن انقضای گواهی – {{courseName}}",
     en: "Certificate expires soon - {{courseName}}",
     pl: "Certyfikat wkrótce wygaśnie - {{courseName}}",
     de: "Zertifikat läuft bald ab - {{courseName}}",
@@ -112,6 +124,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Le certificat expire bientôt - {{courseName}}",
   },
   certificateExpiredEmail: {
+    fa: "بازنشانی گواهی – {{courseName}}",
     en: "Certificate reset - {{courseName}}",
     pl: "Certyfikat zresetowany - {{courseName}}",
     de: "Zertifikat zurückgesetzt - {{courseName}}",
@@ -121,6 +134,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Certificat réinitialisé - {{courseName}}",
   },
   adminNewUserEmail: {
+    fa: "کاربر جدیدی ثبت‌نام کرد",
     en: "A new user has registered on your platform",
     pl: "Nowy użytkownik zarejestrował się na Twojej platformie",
     de: "Ein Benutzer hat sich auf deiner Plattform registriert",
@@ -130,6 +144,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Un nouvel utilisateur s'est inscrit sur votre plateforme",
   },
   adminCourseFinishedEmail: {
+    fa: "یک کاربر دوره‌ای را به پایان رساند",
     en: "A user has completed a course on your platform",
     pl: "Użytkownik ukończył kurs na Twojej platformie",
     de: "Ein Benutzer hat einen Kurs auf deiner Plattform abgeschlossen",
@@ -139,6 +154,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Un utilisateur a terminé un cours sur votre plateforme",
   },
   adminOverdueCoursesEmail: {
+    fa: "اعلان دوره‌های مهلت‌گذشته",
     en: "Overdue courses notification",
     pl: "Powiadomienie o zaległych kursach",
     de: "Benachrichtigung über überfällige Kurse",
@@ -148,6 +164,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Notification de cours en retard",
   },
   adminCourseDueDatesAtRiskEmail: {
+    fa: "مهلت دوره‌ها رو به پایان است",
     en: "Course due dates are approaching",
     pl: "Zbliżają się terminy kursów",
     de: "Kursfristen rücken näher",
@@ -157,6 +174,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Les dates limites des cours approchent",
   },
   courseDueDateReminderEmail: {
+    fa: "پایان مهلت دوره نزدیک است – {{courseName}}",
     en: "Course deadline approaching - {{courseName}}",
     pl: "Zbliża się termin kursu - {{courseName}}",
     de: "Kursfrist naht - {{courseName}}",
@@ -166,6 +184,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "L'échéance du cours approche - {{courseName}}",
   },
   magicLinkEmail: {
+    fa: "پیوند ورود",
     en: "Login link",
     pl: "Link do logowania",
     de: "Anmeldelink",
@@ -175,6 +194,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Lien de connexion",
   },
   courseChatMentionEmail: {
+    fa: "در {{courseName}} از شما نام برده شد",
     en: "You were mentioned in {{courseName}}",
     pl: "Oznaczono Cię w kursie {{courseName}}",
     de: "Du wurdest in {{courseName}} erwähnt",
@@ -184,6 +204,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Vous avez été mentionné(e) dans {{courseName}}",
   },
   quizAttemptGradedEmail: {
+    fa: "آزمون شما تصحیح شد – {{lessonName}}",
     en: "Your quiz has been graded - {{lessonName}}",
     pl: "Twój quiz został oceniony - {{lessonName}}",
     de: "Dein Quiz wurde bewertet - {{lessonName}}",
@@ -193,6 +214,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Votre quiz a été évalué - {{lessonName}}",
   },
   quizGradingDigestEmail: {
+    fa: "پاسخ‌های جدید در انتظار بررسی هستند",
     en: "New answers are waiting for review",
     pl: "Nowe odpowiedzi czekają na ocenę",
     de: "Neue Antworten warten auf Bewertung",
@@ -202,6 +224,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "De nouvelles réponses attendent une évaluation",
   },
   forumMentionEmail: {
+    fa: "در {{topicTitle}} از شما نام برده شد",
     en: "You were mentioned in {{topicTitle}}",
     pl: "Oznaczono Cię w temacie {{topicTitle}}",
     de: "Du wurdest in {{topicTitle}} erwähnt",
@@ -211,6 +234,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Vous avez été mentionné(e) dans {{topicTitle}}",
   },
   discussionReplyEmail: {
+    fa: "پاسخ‌های جدید در {{discussionName}}",
     en: "New replies in {{discussionName}}",
     pl: "Nowe odpowiedzi w dyskusji {{discussionName}}",
     de: "Neue Antworten in {{discussionName}}",
@@ -220,6 +244,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Nouvelles réponses dans {{discussionName}}",
   },
   tenantUserCapacityEmail: {
+    fa: "{{capacityTitle}}",
     en: "{{capacityTitle}}",
     pl: "{{capacityTitle}}",
     de: "{{capacityTitle}}",
@@ -229,6 +254,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "{{capacityTitle}}",
   },
   contentMarketplaceCourseUpdateEmail: {
+    fa: "به‌روزرسانی دوره‌های بازار محتوا",
     en: "Course updates in the content marketplace",
     pl: "Aktualizacje kursów w katalogu kursów",
     de: "Kursaktualisierungen im Marketplace",
@@ -238,6 +264,7 @@ export const EMAIL_SUBJECTS_TRANSLATIONS = {
     fr: "Mises à jour de cours dans le marketplace",
   },
   newPublicCourseEmail: {
+    fa: "دورهٔ جدید – {{courseName}}",
     en: "New course available - {{courseName}}",
     pl: "Nowy kurs dostępny - {{courseName}}",
     de: "Neuer Kurs verfügbar - {{courseName}}",

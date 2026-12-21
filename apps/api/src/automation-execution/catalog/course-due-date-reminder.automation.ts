@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const courseDueDateReminderAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.COURSE_DUE_DATE_REMINDER,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "دوره یادآوری به روز",
     [SUPPORTED_LANGUAGES.EN]: "Course due-date reminder",
     [SUPPORTED_LANGUAGES.PL]: "Przypomnienie o terminie kursu",
     [SUPPORTED_LANGUAGES.DE]: "Erinnerung an die Kursfrist",
@@ -19,6 +20,7 @@ export const courseDueDateReminderAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Priminimas apie kurso terminą",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "زمانی که یک مهلت دوره نزدیک می شود.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a course deadline is approaching.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy zbliża się termin ukończenia kursu.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn die Frist für einen Kurs näher rückt.",

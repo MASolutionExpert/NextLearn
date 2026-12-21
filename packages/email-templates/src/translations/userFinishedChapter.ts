@@ -7,6 +7,14 @@ export const getUserFinishedChapterEmailTranslations = (
   courseName: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "فصل تکمیل شد",
+      paragraphs: [
+        "پیشرفت شما ثبت شد",
+        `فصل ${chapterName} از دورهٔ ${courseName} را تکمیل کردید. مطالب بعدی آماده است.`,
+      ],
+      buttonText: "فصل بعدی",
+    },
     en: {
       heading: "Chapter completed",
       paragraphs: [

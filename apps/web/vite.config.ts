@@ -125,6 +125,9 @@ export default defineConfig(({ mode }) => {
         external: ["fsevents"],
         output: {
           manualChunks: (id) => {
+            // Keep each dictionary below the existing Workbox precache limit.
+            const locale = id.match(/\/app\/locales\/([a-z]+)\/translation\.json$/);
+            if (locale) return "locale-" + locale[1];
             if (id.includes("@remix-run")) {
               return "remix";
             }

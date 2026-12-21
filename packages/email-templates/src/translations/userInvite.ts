@@ -6,6 +6,14 @@ export const getUserInviteEmailTranslations = (
   invitedByUserName: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "دعوت‌نامه",
+      paragraphs: [
+        "سلام!",
+        `${invitedByUserName} شما را به سامانهٔ آموزشی دعوت کرده است. برای شروع روی دکمهٔ زیر بزنید.`,
+      ],
+      buttonText: "پیوستن به سامانه",
+    },
     en: {
       heading: "You're invited",
       paragraphs: [

@@ -29,6 +29,15 @@ export const getUserAssignedToCourseEmailTranslations = (
     : undefined;
 
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "دورهٔ جدید",
+      paragraphs: [
+        "در دوره ثبت‌نام شدید",
+        `اکنون از حساب خود به ${courseName} دسترسی دارید.`,
+        enMandatoryCourseParagraph,
+      ].filter(Boolean) as string[],
+      buttonText: "دوره‌های من",
+    },
     en: {
       heading: "New course",
       paragraphs: [

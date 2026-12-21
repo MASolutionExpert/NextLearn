@@ -4,6 +4,7 @@ export function getLocalizedUserMentionContentAnnouncement(
   courseNames: Record<SupportedLanguages, string>,
 ) {
   const content: Record<SupportedLanguages, string> = {
+    fa: `در دورهٔ «${courseNames.fa}»`,
     en: `In the course "${courseNames.en}"`,
     pl: `W kursie "${courseNames.pl}"`,
     de: `Im Kurs "${courseNames.de}"`,

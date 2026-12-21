@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const certificateExpirationWarningAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.CERTIFICATE_EXPIRATION_WARNING,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "گواهی هشدار",
     [SUPPORTED_LANGUAGES.EN]: "Certificate expiration warning",
     [SUPPORTED_LANGUAGES.PL]: "Ostrzeżenie o wygaśnięciu certyfikatu",
     [SUPPORTED_LANGUAGES.DE]: "Warnung vor Zertifikatsablauf",
@@ -19,6 +20,7 @@ export const certificateExpirationWarningAutomation: BuiltInAutomationDefinition
     [SUPPORTED_LANGUAGES.LT]: "Įspėjimas apie sertifikato galiojimo pabaigą",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "قبل از اینکه گواهینامه یک یادگیرنده منقضی شود.",
     [SUPPORTED_LANGUAGES.EN]: "Sent before a learner's certificate expires.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane przed wygaśnięciem certyfikatu uczestnika.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, bevor das Zertifikat eines Lernenden abläuft.",

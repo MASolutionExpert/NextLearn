@@ -113,7 +113,7 @@ export function ReportScopeToolbar({
         <RotateCcw className="size-4" />
         {t("reports.filters.resetAll")}
       </Button>
-      <div className="flex w-full items-center justify-end gap-2 sm:ml-auto sm:w-auto">
+      <div className="flex w-full items-center justify-end gap-2 sm:ms-auto sm:w-auto">
         {isDirty && (
           <Button type="button" variant="ghost" className="text-neutral-700" onClick={onDiscard}>
             {t("reports.filters.discardChanges")}

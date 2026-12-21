@@ -1,5 +1,9 @@
 /** Projects append-only authoring records into reviewable proposals, tasks, sources, and usage. */
-import { CourseAuthoringOrderError, orderCourseAuthoringOperations } from "@repo/shared";
+import {
+  isSupportedLanguage,
+  CourseAuthoringOrderError,
+  orderCourseAuthoringOperations,
+} from "@repo/shared";
 import { isEqual } from "lodash-es";
 
 import { toPlainTextPreview } from "~/components/RichText/viewer.utils";
@@ -200,7 +204,7 @@ const parseOperations = (value: unknown): AuthoringOperation[] => {
         operationId,
         targetId,
         type,
-        ...(language && ["en", "pl", "de", "lt", "cs", "es", "fr"].includes(language)
+        ...(language && isSupportedLanguage(language)
           ? { language: language as AuthoringOperation["language"] }
           : {}),
         ...(chapterId ? { chapterId } : {}),

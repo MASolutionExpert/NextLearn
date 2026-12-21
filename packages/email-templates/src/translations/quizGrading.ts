@@ -8,6 +8,14 @@ export const getQuizAttemptGradedEmailTranslations = (
   score: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "آزمون شما تصحیح شد",
+      paragraphs: [
+        `بازبین پاسخ‌های شما را در ${lessonName} (${courseName}) تصحیح کرد.`,
+        `نمرهٔ شما ${score}٪ است.`,
+      ],
+      buttonText: "مشاهدهٔ نتایج",
+    },
     en: {
       heading: "Your quiz has been graded",
       paragraphs: [
@@ -75,6 +83,14 @@ export const getQuizGradingDigestEmailTranslations = (
   pendingAnswersCount: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "پاسخ‌های در انتظار بررسی",
+      paragraphs: [
+        `تعداد پاسخ‌های جدید در ۲۴ ساعت گذشته – ${newAnswersCount}`,
+        `کل پاسخ‌های در انتظار تصحیح – ${pendingAnswersCount}`,
+      ],
+      buttonText: "مشاهدهٔ صف تصحیح",
+    },
     en: {
       heading: "Answers waiting for review",
       paragraphs: [

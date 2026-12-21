@@ -8,6 +8,11 @@ export const getAnnouncementEmailTranslations = (
   content: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: title,
+      paragraphs: [content],
+      buttonText: "دیدن اعلان‌ها",
+    },
     en: {
       heading: title,
       paragraphs: [content],

@@ -17,6 +17,17 @@ type CourseUpdateCopy = {
 };
 
 const COURSE_UPDATE_COPY: Record<SupportedLanguages, CourseUpdateCopy> = {
+  fa: {
+    singleCourse: (courseTitle) => ({
+      title: "یک دوره بازار نسخه جدید دارد",
+      message: `بازار محتوا نسخه جدیدی از ${courseTitle}. بازار محتوا را باز کنید و دوره را برای به روز رسانی آن همگام کنید.`,
+    }),
+    severalCourses: (updatedCourses) => ({
+      title: "دوره‌های بازار نسخه های جدید دارند",
+      message: `بازار محتوا نسخه های جدیدی از ${updatedCourses}. بازار محتوا را باز کنید و این دوره ها را همگام سازی کنید تا آنها را به روز کنید.`,
+    }),
+    remainingCourses: (remainingCount) => `${remainingCount} بیشتر بیشتر`,
+  },
   en: {
     singleCourse: (courseTitle) => ({
       title: "A marketplace course has a new version",

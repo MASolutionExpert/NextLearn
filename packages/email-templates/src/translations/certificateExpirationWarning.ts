@@ -7,6 +7,14 @@ export const getCertificateExpirationWarningEmailTranslations = (
   expiresAt: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    fa: {
+      heading: "اعتبار گواهی به‌زودی پایان می‌یابد",
+      paragraphs: [
+        `اعتبار گواهی دورهٔ ${courseName} در ${expiresAt} پایان می‌یابد.`,
+        "پس از انقضا، پیشرفت شما در این دوره بازنشانی می‌شود.",
+      ],
+      buttonText: "ورود به دوره",
+    },
     en: {
       heading: "Certificate expires soon",
       paragraphs: [

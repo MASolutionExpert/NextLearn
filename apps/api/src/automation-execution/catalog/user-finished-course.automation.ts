@@ -16,6 +16,7 @@ export const userFinishedCourseAutomation: BuiltInAutomationDefinition = {
     audience: AUTOMATION_RECIPIENT_AUDIENCES.LEARNER,
   },
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "دوره اتمام دوره",
     [SUPPORTED_LANGUAGES.EN]: "Course completion",
     [SUPPORTED_LANGUAGES.PL]: "Ukończenie kursu",
     [SUPPORTED_LANGUAGES.DE]: "Kursabschluss",
@@ -25,6 +26,7 @@ export const userFinishedCourseAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Kurso užbaigimas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "زمانی که یک یادگیرنده یک دوره را تکمیل می کند.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner completes a course.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik ukończy kurs.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Lernender einen Kurs abschließt.",

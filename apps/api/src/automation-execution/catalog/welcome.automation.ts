@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const welcomeAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.WELCOME,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "خوش آمدید",
     [SUPPORTED_LANGUAGES.EN]: "Welcome",
     [SUPPORTED_LANGUAGES.PL]: "Powitanie",
     [SUPPORTED_LANGUAGES.DE]: "Willkommen",
@@ -19,6 +20,7 @@ export const welcomeAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Pasveikinimas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]: "زمانی که حساب یک یادگیرنده ایجاد می شود.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner's account is created.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy zostanie utworzone konto uczestnika.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn das Konto eines Lernenden erstellt wird.",

@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const contentMarketplaceCourseUpdateAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.CONTENT_MARKETPLACE_COURSE_UPDATE,
   name: {
+    [SUPPORTED_LANGUAGES.FA]: "دوره به روز رسانی",
     [SUPPORTED_LANGUAGES.EN]: "Marketplace course update",
     [SUPPORTED_LANGUAGES.PL]: "Aktualizacja kursu z katalogu kursów",
     [SUPPORTED_LANGUAGES.DE]: "Kursaktualisierung im Marketplace",
@@ -19,6 +20,8 @@ export const contentMarketplaceCourseUpdateAutomation: BuiltInAutomationDefiniti
     [SUPPORTED_LANGUAGES.LT]: "Kurso atnaujinimas marketplace",
   },
   description: {
+    [SUPPORTED_LANGUAGES.FA]:
+      "سن به مدیران یک بار در هر روز چک، لیست دوره‌های اضافه شده از بازار محتوا که یک نسخه جدید دارند.",
     [SUPPORTED_LANGUAGES.EN]:
       "Sent to administrators once per daily check, listing the courses added from the content marketplace that have a new version.",
     [SUPPORTED_LANGUAGES.PL]:

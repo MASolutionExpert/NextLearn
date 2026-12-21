@@ -3,6 +3,7 @@ import videojs from "video.js";
 import cs from "video.js/dist/lang/cs.json";
 import de from "video.js/dist/lang/de.json";
 import es from "video.js/dist/lang/es.json";
+import fa from "video.js/dist/lang/fa.json";
 import fr from "video.js/dist/lang/fr.json";
 import pl from "video.js/dist/lang/pl.json";
 
@@ -11,6 +12,7 @@ const VIDEO_JS_DICTIONARIES: Partial<Record<SupportedLanguages, Record<string, s
   [SUPPORTED_LANGUAGES.CS]: cs,
   [SUPPORTED_LANGUAGES.DE]: de,
   [SUPPORTED_LANGUAGES.ES]: es,
+  [SUPPORTED_LANGUAGES.FA]: fa,
   [SUPPORTED_LANGUAGES.FR]: fr,
   [SUPPORTED_LANGUAGES.PL]: pl,
 };
