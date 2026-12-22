@@ -223,6 +223,7 @@ export interface CurrentUserResponse {
       | "user.update_student"
       | "user.update_trainer"
       | "user.directory_read"
+      | "user.import"
       | "user.manage"
       | "settings.read_self"
       | "settings.update_self"
@@ -39656,16 +39657,14 @@ export interface FindAllTenantsResponse {
     isCurrentTenant: boolean;
     lastActivity: {
       occurredAt: string;
-      /** @format email */
-      actorEmail: string;
+      actorEmail: string | "";
     } | null;
     /** @maxItems 5 */
     recentActivities: {
       /** @format uuid */
       id: string;
       occurredAt: string;
-      /** @format email */
-      actorEmail: string;
+      actorEmail: string | "";
       actionType:
         | "create"
         | "update"
@@ -39799,8 +39798,7 @@ export interface FindSupportUsersResponse {
   data: {
     /** @format uuid */
     id: string;
-    /** @format email */
-    email: string;
+    email: string | "";
     firstName: string;
     lastName: string;
     label: string;

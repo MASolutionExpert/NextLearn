@@ -137,7 +137,17 @@ export class CourseEnrollmentRepository {
     const rows = await this.db
       .select({ id: users.id })
       .from(users)
-      .where(and(inArray(users.id, userIds), isNull(users.deletedAt)));
+      .where(
+        and(
+          not(
+            userHasAnyPermissionsCondition(this.db, users.id, users.tenantId, [
+              PERMISSIONS.USER_MANAGE,
+            ]),
+          ),
+          inArray(users.id, userIds),
+          isNull(users.deletedAt),
+        ),
+      );
 
     return rows.length;
   }
@@ -151,7 +161,18 @@ export class CourseEnrollmentRepository {
       })
       .from(studentCourses)
       .where(
-        and(eq(studentCourses.courseId, courseId), inArray(studentCourses.studentId, studentIds)),
+        and(
+          eq(studentCourses.courseId, courseId),
+          inArray(studentCourses.studentId, studentIds),
+          not(
+            userHasAnyPermissionsCondition(
+              this.db,
+              studentCourses.studentId,
+              studentCourses.tenantId,
+              [PERMISSIONS.USER_MANAGE],
+            ),
+          ),
+        ),
       );
   }
 
@@ -380,6 +401,11 @@ export class CourseEnrollmentRepository {
       .where(
         and(
           inArray(groupUsers.groupId, groupIds),
+          not(
+            userHasAnyPermissionsCondition(this.db, users.id, users.tenantId, [
+              PERMISSIONS.USER_MANAGE,
+            ]),
+          ),
           ne(users.id, courseAuthorId),
           isNull(studentCourses.enrolledByGroupId),
         ),
@@ -412,6 +438,11 @@ export class CourseEnrollmentRepository {
       .where(
         and(
           inArray(groupUsers.groupId, groupIds),
+          not(
+            userHasAnyPermissionsCondition(this.db, users.id, users.tenantId, [
+              PERMISSIONS.USER_MANAGE,
+            ]),
+          ),
           ne(users.id, courseAuthorId),
           isNull(studentCourses.id),
         ),
@@ -627,6 +658,11 @@ export class CourseEnrollmentRepository {
     const searchKeyword = keyword?.toLowerCase();
 
     return [
+      not(
+        userHasAnyPermissionsCondition(this.db, users.id, users.tenantId, [
+          PERMISSIONS.USER_MANAGE,
+        ]),
+      ),
       eq(users.archived, false),
       isNull(users.deletedAt),
       or(ne(users.id, courses.authorId), eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED)),

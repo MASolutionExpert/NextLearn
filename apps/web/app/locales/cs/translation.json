@@ -2759,6 +2759,7 @@
         "account_read_self": "Může zobrazit údaje vlastního účtu.",
         "account_update_self": "Může upravit údaje vlastního účtu.",
         "user_read_self": "Může zobrazit vlastní uživatelský profil.",
+        "user_import": "Import uživatelů s povolenými rolemi",
         "user_manage": "Může spravovat uživatele včetně rolí a stavu účtu.",
         "settings_read_self": "Může zobrazit vlastní nastavení profilu a předvoleb.",
         "settings_update_self": "Může aktualizovat vlastní nastavení profilu a předvoleb.",

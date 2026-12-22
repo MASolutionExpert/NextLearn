@@ -2754,6 +2754,7 @@
         "account_read_self": "View their own account details.",
         "account_update_self": "Edit their own account details.",
         "user_read_self": "View their own user profile.",
+        "user_import": "Import users with permitted roles",
         "user_manage": "Manage users, including roles and account status.",
         "settings_read_self": "View their own profile and preference settings.",
         "settings_update_self": "Update their own profile and preference settings.",

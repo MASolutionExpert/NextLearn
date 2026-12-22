@@ -1266,7 +1266,8 @@ export class LiveTrainingSessionsService {
   ) {
     if (
       this.canManageSession(liveTraining, currentUser) ||
-      currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_STATISTICS) ||
+      (currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_STATISTICS) &&
+        !currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER)) ||
       currentUser.permissions.includes(PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
     ) {
       return;
@@ -1292,9 +1293,7 @@ export class LiveTrainingSessionsService {
     return (
       liveTraining.authorId === currentUser.userId ||
       liveTraining.hostIds.includes(currentUser.userId) ||
-      currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE) ||
-      currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_START) ||
-      currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_END)
+      currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE)
     );
   }
 

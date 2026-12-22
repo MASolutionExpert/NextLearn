@@ -7,6 +7,7 @@ import {
 } from "@repo/shared";
 
 import {
+  mayImportRow,
   canEditDirectory,
   directoryScope,
   authorizeCreation,
@@ -84,6 +85,30 @@ describe("Tenant role boundaries", () => {
       P.USER_MANAGE,
     ])
       expect(grants).not.toContain(p);
+  });
+  it("limits delegated imports to individually granted roles and groups", () => {
+    expect(defaults[R.TRAINER]).not.toContain(P.LIVE_TRAINING_CREATE);
+    expect(defaults[R.CONTENT_CREATOR]).toEqual(
+      expect.arrayContaining([
+        P.COURSE_ENROLLMENT,
+        P.GROUP_MANAGE,
+        P.CATEGORY_MANAGE,
+        P.COURSE_CREATE,
+        P.USER_IMPORT,
+      ]),
+    );
+    for (const r of [R.STUDENT, R.TRAINER])
+      expect(mayImportRow(operator, [r], ["group"])).toBe(true);
+    for (const roles of [[R.ADMIN], [R.CONTENT_CREATOR], [R.TRAINER, R.STUDENT], []])
+      expect(mayImportRow(operator, roles, [])).toBe(false);
+    for (const grant of [P.USER_IMPORT, P.USER_CREATE_STUDENT, P.GROUP_MANAGE])
+      expect(
+        mayImportRow(
+          { ...operator, permissions: operator.permissions.filter((k) => k !== grant) },
+          [R.STUDENT],
+          ["group"],
+        ),
+      ).toBe(false);
   });
   it("supports revocation, protected self access, and reset", () => {
     const allowed = editableGrants(R.CONTENT_CREATOR).filter(

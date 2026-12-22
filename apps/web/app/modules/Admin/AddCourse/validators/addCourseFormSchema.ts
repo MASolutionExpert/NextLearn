@@ -9,16 +9,16 @@ export const addCourseFormSchema = (t: typeof i18next.t) =>
   z.object({
     title: z
       .string()
-      .min(2, "Title must be at least 2 characters.")
+      .min(2, t("adminCourseView.settings.validation.titleMinLength"))
       .max(
         MAX_COURSE_TITLE_LENGTH,
         t("adminCourseView.settings.validation.titleMaxLength", { max: MAX_COURSE_TITLE_LENGTH }),
       ),
     description: z
       .string()
-      .min(2, "Description must be at least 2 characters.")
+      .min(2, t("adminCourseView.settings.validation.descriptionMinLength"))
       .max(MAX_COURSE_DESCRIPTION_HTML_LENGTH),
-    categoryId: z.string().min(1, "Category is required"),
+    categoryId: z.string().min(1, t("adminCourseView.settings.validation.categoryRequired")),
     thumbnailUrl: z.union([z.string().url("Invalid image URL"), z.string().length(0)]).optional(),
     thumbnailS3Key: z.string().optional(),
     language: z.nativeEnum(SUPPORTED_LANGUAGES),

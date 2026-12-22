@@ -132,7 +132,7 @@ export type UserImportRowResolutionContext = {
   existingEmails: Set<string>;
   rolesByNormalizedSlug: Map<string, UserImportResolvedRole>;
   groupsByNormalizedName: Map<string, UserImportResolvedGroup[]>;
-  isTrainerRoleAvailable: boolean;
+  creator: import("src/common/types/current-user.type").CurrentUserType;
   acceptedImportEmails: Set<string>;
 };
 

@@ -62,7 +62,7 @@ export const tenantsListItemSchema = Type.Intersect([
     lastActivity: Type.Union([
       Type.Object({
         occurredAt: Type.String(),
-        actorEmail: Type.String({ format: "email" }),
+        actorEmail: Type.Union([Type.String({ format: "email" }), Type.Literal("")]),
       }),
       Type.Null(),
     ]),
@@ -70,7 +70,7 @@ export const tenantsListItemSchema = Type.Intersect([
       Type.Object({
         id: UUIDSchema,
         occurredAt: Type.String(),
-        actorEmail: Type.String({ format: "email" }),
+        actorEmail: Type.Union([Type.String({ format: "email" }), Type.Literal("")]),
         actionType: Type.Enum(ACTIVITY_LOG_ACTION_TYPES),
       }),
       { maxItems: 5 },
@@ -151,7 +151,7 @@ export const supportUserRoleSchema = Type.Object({
 
 export const supportUserSchema = Type.Object({
   id: UUIDSchema,
-  email: Type.String({ format: "email" }),
+  email: Type.Union([Type.String({ format: "email" }), Type.Literal("")]),
   firstName: Type.String(),
   lastName: Type.String(),
   label: Type.String(),

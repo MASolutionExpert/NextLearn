@@ -70,6 +70,7 @@ export class PermissionsBackfillService {
               eq(permissionRuleSetPermissions.tenantId, tenantId),
               eq(permissionRuleSetPermissions.ruleSetId, ruleSetId),
               inArray(permissionRuleSetPermissions.permission, [
+                PERMISSIONS.LIVE_TRAINING_CREATE,
                 PERMISSIONS.LIVE_TRAINING_UPDATE_OWN,
                 PERMISSIONS.LIVE_TRAINING_DELETE_OWN,
               ]),

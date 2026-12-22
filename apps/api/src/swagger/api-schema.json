@@ -31265,6 +31265,10 @@
                       "type": "string"
                     },
                     {
+                      "const": "user.import",
+                      "type": "string"
+                    },
+                    {
                       "const": "user.manage",
                       "type": "string"
                     },
@@ -204007,8 +204011,16 @@
                               "type": "string"
                             },
                             "actorEmail": {
-                              "format": "email",
-                              "type": "string"
+                              "anyOf": [
+                                {
+                                  "format": "email",
+                                  "type": "string"
+                                },
+                                {
+                                  "const": "",
+                                  "type": "string"
+                                }
+                              ]
                             }
                           },
                           "required": [
@@ -204035,8 +204047,16 @@
                             "type": "string"
                           },
                           "actorEmail": {
-                            "format": "email",
-                            "type": "string"
+                            "anyOf": [
+                              {
+                                "format": "email",
+                                "type": "string"
+                              },
+                              {
+                                "const": "",
+                                "type": "string"
+                              }
+                            ]
                           },
                           "actionType": {
                             "anyOf": [
@@ -204600,8 +204620,16 @@
                   "type": "string"
                 },
                 "email": {
-                  "format": "email",
-                  "type": "string"
+                  "anyOf": [
+                    {
+                      "format": "email",
+                      "type": "string"
+                    },
+                    {
+                      "const": "",
+                      "type": "string"
+                    }
+                  ]
                 },
                 "firstName": {
                   "type": "string"

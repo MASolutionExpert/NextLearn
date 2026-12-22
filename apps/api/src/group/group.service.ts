@@ -465,6 +465,14 @@ export class GroupService {
     const db = options.db ?? this.db;
 
     await db.transaction(async (trx) => {
+      if (actor && !actor.permissions.includes(PERMISSIONS.USER_MANAGE)) {
+        const target = await this.permissionsService.getUserAccess(userId, trx);
+        if (
+          !target.roleSlugs.length ||
+          target.roleSlugs.some((role) => role !== "student" && role !== "trainer")
+        )
+          throw new NotFoundException("adminUserView.error.userNotFound");
+      }
       const { groupIdsToAssign, groupIdsToRemove } = await this.replaceUserGroupAssignments(
         groupIds,
         userId,

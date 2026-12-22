@@ -1,3 +1,4 @@
+import { mayImportRow } from "../role-policy";
 import { TypeCompiler } from "@sinclair/typebox/compiler";
 import { passwordSchema } from "src/auth/schemas/password.schema";
 import hashPassword from "src/common/helpers/hashPassword";
@@ -14,12 +15,7 @@ import {
   Injectable,
   InternalServerErrorException,
 } from "@nestjs/common";
-import {
-  AUTOMATION_EVENT_KINDS,
-  PERMISSIONS,
-  SUPPORTED_LANGUAGES,
-  SYSTEM_ROLE_SLUGS,
-} from "@repo/shared";
+import { AUTOMATION_EVENT_KINDS, PERMISSIONS, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { eq } from "drizzle-orm";
 import { match } from "ts-pattern";
 
@@ -164,31 +160,15 @@ export class UserImportService {
     const existingEmails = new Set(usersWithExistingEmails.map(({ email }) => email));
     const rolesByNormalizedSlug = this.mapResolvedRolesByNormalizedSlug(resolvedImportData.roles);
 
-    const isTrainerRoleAvailable = await this.resolveImportTrainerRoleAvailability(
-      resolvedImportData.roles,
-      creator,
-    );
-
     return {
       phones: new Set(existingPhones.map((row) => row.phone ?? "")),
       nationalIds: new Set(existing.map((row) => row.code ?? "")),
       existingEmails,
       rolesByNormalizedSlug,
       groupsByNormalizedName: this.mapResolvedGroupsByNormalizedName(resolvedImportData.groups),
-      isTrainerRoleAvailable,
+      creator,
       acceptedImportEmails: new Set(),
     };
-  }
-
-  private async resolveImportTrainerRoleAvailability(
-    roles: UserImportValidationData["roles"],
-    creator: CurrentUserType,
-  ) {
-    const hasTrainerRole = roles.some(({ slug }) => slug === SYSTEM_ROLE_SLUGS.TRAINER);
-
-    return hasTrainerRole
-      ? this.settingsService.isLiveTrainingEnabledForTenant(creator.tenantId)
-      : true;
   }
 
   private resolveImportRows(
@@ -258,7 +238,7 @@ export class UserImportService {
     userData: UserImportParsedRow,
     context: UserImportRowResolutionContext,
   ): UserImportRowResolutionResult {
-    const { existingEmails, isTrainerRoleAvailable, acceptedImportEmails } = context;
+    const { existingEmails, acceptedImportEmails } = context;
 
     if (
       userData.password &&
@@ -283,12 +263,8 @@ export class UserImportService {
       return this.skipImportRow(userData.email, "files.import.userFailReason.invalidRole");
     }
 
-    if (resolvedRoles.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) && !isTrainerRoleAvailable) {
-      return this.skipImportRow(
-        userData.email,
-        "files.import.userFailReason.trainerRoleUnavailable",
-      );
-    }
+    if (!mayImportRow(context.creator, resolvedRoles.roleSlugs, userData.groups ?? []))
+      return this.skipImportRow(userData.email, "files.import.userFailReason.invalidRole");
 
     const groupIds = this.resolveImportRowGroupIds(userData.groups ?? [], context);
 

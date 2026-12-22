@@ -10,6 +10,26 @@ import {
 import type { CurrentUserType } from "src/common/types/current-user.type";
 import type { CreateUserBody } from "./schemas/createUser.schema";
 
+export function mayImportRow(actor: CurrentUserType, roles: string[], groups: string[]) {
+  if (actor.isSupportMode) return false;
+  if (
+    actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&
+    actor.permissions.includes(PERMISSIONS.USER_MANAGE)
+  )
+    return true;
+  if (
+    !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) ||
+    !actor.permissions.includes(PERMISSIONS.USER_IMPORT) ||
+    roles.length !== 1 ||
+    (groups.length && !actor.permissions.includes(PERMISSIONS.GROUP_MANAGE))
+  )
+    return false;
+  return roles[0] === SYSTEM_ROLE_SLUGS.TRAINER
+    ? actor.permissions.includes(PERMISSIONS.USER_CREATE_TRAINER)
+    : roles[0] === SYSTEM_ROLE_SLUGS.STUDENT &&
+        actor.permissions.includes(PERMISSIONS.USER_CREATE_STUDENT);
+}
+
 export function authorizeCreation(actor: CurrentUserType, input: CreateUserBody): CreateUserBody {
   if (
     actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&

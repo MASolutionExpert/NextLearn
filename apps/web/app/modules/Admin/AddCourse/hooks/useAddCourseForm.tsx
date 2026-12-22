@@ -21,6 +21,7 @@ export const useAddCourseForm = () => {
 
   const { mutateAsync: createCourse } = useCreateCourse();
   const form = useForm<AddCourseFormValues>({
+    mode: "onChange",
     resolver: zodResolver(addCourseFormSchema(t)),
     defaultValues: {
       title: "",
@@ -37,11 +38,13 @@ export const useAddCourseForm = () => {
 
     if (description.length > MAX_COURSE_DESCRIPTION_HTML_LENGTH) return;
 
-    createCourse({
+    return createCourse({
       data: { ...rest, description },
-    }).then(({ data }) => {
-      navigate(`/admin/beta-courses/${data.id}`);
-    });
+    })
+      .then(({ data }) => {
+        navigate(`/admin/beta-courses/${data.id}`);
+      })
+      .catch(() => undefined);
   };
 
   return { form, onSubmit };

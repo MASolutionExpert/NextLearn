@@ -2753,6 +2753,7 @@
         "account_read_self": "Gali peržiūrėti savo paskyros duomenis.",
         "account_update_self": "Gali redaguoti savo paskyros duomenis.",
         "user_read_self": "Gali peržiūrėti savo naudotojo profilį.",
+        "user_import": "Importuoti naudotojus su leidžiamais vaidmenimis",
         "user_manage": "Gali valdyti naudotojus, įskaitant vaidmenis ir paskyros būseną.",
         "settings_read_self": "Gali peržiūrėti savo profilio ir nuostatų nustatymus.",
         "settings_update_self": "Gali atnaujinti savo profilio ir nuostatų nustatymus.",

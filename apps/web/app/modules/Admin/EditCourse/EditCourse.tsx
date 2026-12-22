@@ -43,7 +43,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/dialog";
 import { Separator } from "~/components/ui/separator";
-import { Tabs, TabsContent } from "~/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "~/components/ui/tooltip";
 import { LeaveModalProvider } from "~/context/LeaveModalContext";
 import { useTrackDataUpdatedAt } from "~/hooks/useTrackDataUpdatedAt";
@@ -223,7 +223,7 @@ const EditCourse = () => {
   const defaultTab = isExportedCourse ? EDIT_COURSE_TABS.STATUS : EDIT_COURSE_TABS.CURRICULUM;
   const selectedTab = isEditCourseTab(rawSelectedTab) ? rawSelectedTab : defaultTab;
 
-  const { activeTab } = useMemo(() => {
+  const { activeTab, visibleCourseTabs } = useMemo(() => {
     const canShowPricingTab = Boolean(isStripeConfigured?.enabled);
 
     const visibleCourseTabs = (
@@ -302,7 +302,14 @@ const EditCourse = () => {
     <PageWrapper breadcrumbs={breadcrumbs} className="relative">
       <Tabs
         data-testid={EDIT_COURSE_PAGE_HANDLES.PAGE}
-        value={EDIT_COURSE_TABS.CURRICULUM}
+        value={activeTab}
+        onValueChange={(tab) =>
+          setSearchParams((previous) => {
+            const next = new URLSearchParams(previous);
+            next.set("tab", tab);
+            return next;
+          })
+        }
         className="flex h-full flex-col gap-y-4"
       >
         <div className="flex w-full flex-col gap-y-4 rounded-lg border border-gray-200 bg-white px-8 py-6 shadow-md">
@@ -461,6 +468,13 @@ const EditCourse = () => {
               </Button>
             </div>
           </div>
+          <TabsList className="h-auto w-full flex-wrap justify-start gap-1">
+            {visibleCourseTabs.map((tab) => (
+              <TabsTrigger key={tab.value} value={tab.value}>
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
           <CourseTranslationProgress
             {...translationJob}
             isStarting={isStartingTranslation}

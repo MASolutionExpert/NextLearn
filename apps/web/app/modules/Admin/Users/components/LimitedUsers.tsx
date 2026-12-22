@@ -1,3 +1,7 @@
+import { PERMISSIONS } from "@repo/shared";
+import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
+import { ImportUsersModal } from "./ImportUsersModal/ImportUsersModal";
+import { DirectoryGroups } from "./DirectoryGroups";
 import { MAX_USER_NAME_LENGTH } from "@repo/shared";
 import { useDirectoryEdit } from "~/api/mutations/admin/useDirectoryEdit";
 import {
@@ -22,6 +26,12 @@ import { Button } from "~/components/ui/button";
 
 export function LimitedUsers({ read, create }: { read: boolean; create: boolean }) {
   const { t } = useTranslation();
+  const { data: actor } = useCurrentUserSessionSuspense();
+  const groups =
+    actor?.permissions.includes(PERMISSIONS.GROUP_MANAGE) &&
+    actor.permissions.includes(PERMISSIONS.GROUP_READ);
+  const [groupUser, setGroupUser] = useState<string>();
+  const [importOpen, setImportOpen] = useState(false);
   const edit = useDirectoryEdit();
   const [target, setTarget] = useState<{
     id: string;
@@ -46,11 +56,41 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
       <section className="space-y-4 rounded-xl border bg-background p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="h4">{title}</h2>
-          {create && (
-            <Button asChild>
-              <Link to="/admin/users/new">{t("adminUsersView.button.createNew")}</Link>
-            </Button>
-          )}
+          <div className="flex flex-wrap gap-2">
+            {groups && (
+              <Button variant="outline" asChild>
+                <Link to="/admin/groups">{t("navigationSideBar.groups")}</Link>
+              </Button>
+            )}
+            {create && actor?.permissions.includes(PERMISSIONS.USER_IMPORT) && (
+              <>
+                <Button variant="outline" onClick={() => setImportOpen(true)}>
+                  {t("adminUsersView.button.import")}
+                </Button>
+                {importOpen && (
+                  <ImportUsersModal
+                    open
+                    onClose={() => {
+                      setImportOpen(false);
+                      void directory.refetch();
+                    }}
+                  />
+                )}
+              </>
+            )}
+            {groups && groupUser && (
+              <DirectoryGroups
+                key={groupUser}
+                userId={groupUser}
+                close={() => setGroupUser(undefined)}
+              />
+            )}
+            {create && (
+              <Button asChild>
+                <Link to="/admin/users/new">{t("adminUsersView.button.createNew")}</Link>
+              </Button>
+            )}
+          </div>
         </div>
         {read && (
           <>
@@ -101,6 +141,11 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
                     <Badge variant="outline">
                       {t(user.role === "trainer" ? "common.roles.trainer" : "common.roles.student")}
                     </Badge>
+                    {groups && (
+                      <Button variant="outline" size="sm" onClick={() => setGroupUser(user.id)}>
+                        {t("navigationSideBar.groups")}
+                      </Button>
+                    )}
                     {user.canEdit && (
                       <Button
                         size="sm"

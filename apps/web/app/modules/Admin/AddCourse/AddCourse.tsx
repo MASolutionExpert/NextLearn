@@ -1,5 +1,5 @@
 import { useNavigate, useOutlet, useSearchParams } from "@remix-run/react";
-import { useCallback, useRef, useState } from "react";
+import { useEffect, useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useUploadFile } from "~/api/mutations/admin/useUploadFile";
@@ -36,7 +36,10 @@ const AddCourse = () => {
   const { data: categories } = useCategoriesSuspense();
   const [isUploading, setIsUploading] = useState(false);
   const { mutateAsync: uploadFile } = useUploadFile();
-  const { isValid: isFormValid } = form.formState;
+  useEffect(() => {
+    if (categories.length === 1 && !form.getValues("categoryId"))
+      form.setValue("categoryId", categories[0].id, { shouldValidate: true });
+  }, [form, categories]);
   const { t } = useTranslation();
   const navigate = useNavigate();
   const aiAvailable = useAiCreatorAvailable("courses");
@@ -164,7 +167,7 @@ const AddCourse = () => {
                   data-testid={CREATE_COURSE_PAGE_HANDLES.SUBMIT_BUTTON}
                   type="submit"
                   variant={aiAvailable ? "outline" : "primary"}
-                  disabled={!isFormValid || isUploading}
+                  disabled={form.formState.isSubmitting || isUploading}
                 >
                   {t("common.button.proceed")}
                 </Button>

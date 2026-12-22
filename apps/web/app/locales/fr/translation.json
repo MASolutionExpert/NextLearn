@@ -2748,6 +2748,7 @@
         "account_read_self": "Afficher les détails de leur propre compte.",
         "account_update_self": "Modifiez les détails de leur propre compte.",
         "user_read_self": "Afficher leur propre profil utilisateur.",
+        "user_import": "Importer des utilisateurs avec les rôles autorisés",
         "user_manage": "Gérez les utilisateurs, y compris les rôles et l'état du compte.",
         "settings_read_self": "Afficher leurs propres paramètres de profil et de préférences.",
         "settings_update_self": "Mettez à jour leurs propres paramètres de profil et de préférences.",

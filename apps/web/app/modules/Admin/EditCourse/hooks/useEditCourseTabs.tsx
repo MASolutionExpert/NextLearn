@@ -25,7 +25,7 @@ export const useEditCourseTabs = ({
   const { t } = useTranslation();
   const { data: isStripeConfigured } = useStripeConfigured();
 
-  const { hasAccess: canManageUsers } = usePermissions({ required: PERMISSIONS.USER_MANAGE });
+  const { hasAccess: canManageUsers } = usePermissions({ required: PERMISSIONS.COURSE_ENROLLMENT });
   const { hasAccess: canManageCourses } = usePermissions({
     required: [PERMISSIONS.COURSE_UPDATE, PERMISSIONS.COURSE_UPDATE_OWN],
   });

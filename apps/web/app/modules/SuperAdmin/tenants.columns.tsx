@@ -235,7 +235,7 @@ const LastActivityPreview = ({
               {occurredAt}
             </span>
             <span className="block max-w-64 truncate text-xs text-muted-foreground">
-              {tenant.lastActivity.actorEmail}
+              {tenant.lastActivity.actorEmail || "—"}
             </span>
           </button>
         </TooltipTrigger>
@@ -262,7 +262,9 @@ const LastActivityPreview = ({
                     {dateTimeFormatter.format(new Date(activity.occurredAt))}
                   </time>
                 </div>
-                <p className="mt-0.5 truncate text-xs text-neutral-500">{activity.actorEmail}</p>
+                <p className="mt-0.5 truncate text-xs text-neutral-500">
+                  {activity.actorEmail || "—"}
+                </p>
               </li>
             ))}
           </ol>

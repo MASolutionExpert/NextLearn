@@ -2753,6 +2753,7 @@
         "account_read_self": "Eigene Kontodaten anzeigen.",
         "account_update_self": "Eigene Kontodaten bearbeiten.",
         "user_read_self": "Eigenes Benutzerprofil anzeigen.",
+        "user_import": "Benutzer mit erlaubten Rollen importieren",
         "user_manage": "Benutzer einschließlich Rollen und Kontostatus verwalten.",
         "settings_read_self": "Eigene Profil- und Präferenzeinstellungen anzeigen.",
         "settings_update_self": "Eigene Profil- und Präferenzeinstellungen aktualisieren.",

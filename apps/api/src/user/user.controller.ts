@@ -614,7 +614,7 @@ export class UserController {
   }
 
   @Post("import")
-  @RequirePermission(PERMISSIONS.USER_MANAGE)
+  @RequirePermission(PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_IMPORT)
   @UseInterceptors(FileInterceptor("usersFile"))
   @ApiConsumes("multipart/form-data")
   @ApiBody({
