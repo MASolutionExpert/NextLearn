@@ -26,7 +26,7 @@ import {
 
 import { createE2ETest } from "../../../test/create-e2e-test";
 import { createSettingsFactory } from "../../../test/factory/settings.factory";
-import { createUserFactory } from "../../../test/factory/user.factory";
+import { createUserFactory, fakeMobile, fakeNationalId } from "../../../test/factory/user.factory";
 import { DEFAULT_TEST_TENANT_HOST } from "../../../test/helpers/tenant-helpers";
 import { truncateTables } from "../../../test/helpers/test-helpers";
 import { AuthService } from "../auth.service";
@@ -187,6 +187,8 @@ describe("AuthController (e2e)", () => {
         firstName: "Tyler",
         lastName: "Durden",
         language: SUPPORTED_LANGUAGES.EN,
+        nationalId: fakeNationalId(),
+        phone: fakeMobile(),
       };
 
       await inTenant(() => authService.register(existingUser));
@@ -233,6 +235,8 @@ describe("AuthController (e2e)", () => {
           lastName: user.lastName,
           password,
           language: "pl",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -422,6 +426,8 @@ describe("AuthController (e2e)", () => {
           lastName: user.lastName,
           password,
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -451,6 +457,8 @@ describe("AuthController (e2e)", () => {
           lastName: user.lastName,
           password,
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -479,6 +487,8 @@ describe("AuthController (e2e)", () => {
           lastName: user.lastName,
           password,
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -525,6 +535,8 @@ describe("AuthController (e2e)", () => {
           lastName: user.lastName,
           password,
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 

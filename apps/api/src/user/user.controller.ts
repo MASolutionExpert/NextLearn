@@ -215,7 +215,7 @@ export class UserController {
   }
 
   @Get("all")
-  @RequirePermission(PERMISSIONS.USER_MANAGE)
+  @RequirePermission(PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_DIRECTORY_READ)
   @Validate({
     request: [
       { type: "query", name: "keyword", schema: Type.String() },
@@ -236,6 +236,7 @@ export class UserController {
     @Query("perPage") perPage: number,
     @Query("sort") sort: SortUserFieldsOptions,
     @Query("groups") groups: GroupsFilterSchema,
+    @CurrentUser() actor: CurrentUserType,
   ): Promise<PaginatedResponse<AllUsersResponse>> {
     const filters: UsersFilterSchema = {
       keyword,
@@ -246,25 +247,30 @@ export class UserController {
 
     const query = { filters, page, perPage, sort };
 
-    const users = await this.usersService.getUsers(query);
+    const users = await this.usersService.getUsers(query, actor);
 
     return new PaginatedResponse(users);
   }
 
   @Get("roles")
-  @RequirePermission(PERMISSIONS.USER_MANAGE)
+  @RequirePermission(
+    PERMISSIONS.USER_MANAGE,
+    PERMISSIONS.USER_DIRECTORY_READ,
+    PERMISSIONS.USER_CREATE_STUDENT,
+    PERMISSIONS.USER_CREATE_TRAINER,
+  )
   @Validate({
     response: baseResponse(allRolesSchema),
   })
   async getRoles(
     @CurrentUser() currentUser: CurrentUserType,
   ): Promise<BaseResponse<AllRolesResponse>> {
-    const roles = await this.usersService.getRoles(currentUser.tenantId);
+    const roles = await this.usersService.visibleRoles(currentUser);
     return new BaseResponse(roles);
   }
 
   @Get()
-  @RequirePermission(PERMISSIONS.USER_MANAGE)
+  @RequirePermission(PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_DIRECTORY_READ)
   @Validate({
     request: [
       { type: "query", name: "id", schema: UUIDSchema, required: true },
@@ -275,8 +281,9 @@ export class UserController {
   async getUserById(
     @Query("id") id: UUIDType,
     @Query("language") language: SupportedLanguages | undefined,
+    @CurrentUser() actor: CurrentUserType,
   ): Promise<BaseResponse<UserResponse>> {
-    const user = await this.usersService.getUserById(id, undefined, language);
+    const user = await this.usersService.visibleUser(id, actor, language);
 
     return new BaseResponse(user);
   }

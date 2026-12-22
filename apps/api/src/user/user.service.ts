@@ -72,11 +72,14 @@ import {
 } from "src/user/user.types";
 import { buildAnonymizedUserIdentity } from "src/user/utils/deleted-user.utils";
 import { haveSameDistinctValues } from "src/user/utils/set-equality.utils";
+import { GlobalSettingsService } from "src/settings/global/global-settings.service";
 import { WsGateway } from "src/websocket/websocket.gateway";
 
 import {
   canEditDirectory,
   directoryScope,
+  managesAllUsers,
+  canCreateRole,
   authorizeCreation,
   editableGrants,
   roleGrants,
@@ -125,9 +128,10 @@ export class UserService {
     @Inject(forwardRef(() => CourseService)) private readonly courseService: CourseService,
     private readonly notificationAccountActionService: NotificationAccountActionService,
     private readonly userLimitService: UserLimitService,
+    private readonly globalSettingsService: GlobalSettingsService,
   ) {}
 
-  public async getUsers(query: UsersQuery = {}) {
+  public async getUsers(query: UsersQuery = {}, actor?: CurrentUserType) {
     const {
       sort = UserSortFields.firstName,
       page = 1,
@@ -135,17 +139,39 @@ export class UserService {
       filters = {},
     } = query;
 
-    const usersPage = await this.userRepository.findUsersPage({ filters, sort, page, perPage });
+    const limited = actor && !managesAllUsers(actor) ? actor : undefined;
+    const scope = limited
+      ? { tenantId: limited.tenantId, roles: directoryScope(limited) }
+      : undefined;
+    if (
+      limited &&
+      !limited.permissions.includes(PERMISSIONS.GROUP_READ) &&
+      (filters.groups?.length || sort === "groupName" || sort === "-groupName")
+    )
+      throw new ForbiddenException();
+    const usersPage = await this.userRepository.findUsersPage(
+      { filters, sort, page, perPage },
+      scope,
+    );
 
     const usersWithProfilePictures = await Promise.all(
       usersPage.map(async ({ avatarReference, ...user }) => ({
         ...user,
+        ...(limited
+          ? {
+              email:
+                !user.isDirectoryManaged && canEditDirectory(limited, user.roleSlugs)
+                  ? user.email
+                  : "",
+              groups: limited.permissions.includes(PERMISSIONS.GROUP_READ) ? user.groups : [],
+            }
+          : {}),
         roleSlugs: this.userAccessService.sortRoleSlugs(user.roleSlugs),
         profilePictureUrl: await this.getUsersProfilePictureUrl(avatarReference),
       })),
     );
 
-    const totalItems = await this.userRepository.countUsers(filters);
+    const totalItems = await this.userRepository.countUsers(filters, scope);
 
     return {
       data: usersWithProfilePictures,
@@ -212,6 +238,48 @@ export class UserService {
     );
     await this.expireAccessTokensAndNotifyUsers(ids);
     return this.permissionMatrix(actor);
+  }
+
+  public async visibleRoles(actor: CurrentUserType) {
+    const roles = await this.getRoles(actor.tenantId);
+    const withoutHiddenTrainer = (await this.globalSettingsService.isLiveTrainingEnabledForTenant(
+      actor.tenantId,
+    ))
+      ? roles
+      : roles.filter((role) => role.slug !== SYSTEM_ROLE_SLUGS.TRAINER);
+    if (managesAllUsers(actor)) return withoutHiddenTrainer;
+    const visible: string[] = actor.permissions.includes(PERMISSIONS.USER_DIRECTORY_READ)
+      ? directoryScope(actor)
+      : [];
+    return withoutHiddenTrainer.filter(
+      (role) => visible.includes(role.slug) || canCreateRole(actor, [role.slug]),
+    );
+  }
+
+  public async visibleUser(id: UUIDType, actor: CurrentUserType, language?: SupportedLanguages) {
+    if (managesAllUsers(actor)) return this.getUserById(id, undefined, language);
+    const roles: string[] = directoryScope(actor);
+    const user = await this.getUserById(id, undefined, language);
+    if (
+      user.tenantId !== actor.tenantId ||
+      user.archived ||
+      user.roleSlugs.length !== 1 ||
+      !roles.includes(user.roleSlugs[0])
+    )
+      throw new NotFoundException("adminUserView.error.userNotFound");
+    const {
+      phone,
+      hasNationalId,
+      managedGroups,
+      requiresPasswordChange,
+      language: preference,
+      ...profile
+    } = user;
+    return {
+      ...profile,
+      email: !user.isDirectoryManaged && canEditDirectory(actor, user.roleSlugs) ? user.email : "",
+      groups: actor.permissions.includes(PERMISSIONS.GROUP_READ) ? user.groups : [],
+    };
   }
 
   public async getRoles(tenantId: UUIDType) {
@@ -650,8 +718,14 @@ export class UserService {
       phone: iranMobile(input.phone),
       nationalId: requireNationalId(input.nationalId),
     };
-    if (context.flowType === USER_CREATION_FLOW_TYPE.ADMIN)
+    if (context.flowType === USER_CREATION_FLOW_TYPE.ADMIN) {
       data = authorizeCreation(context.creator, data);
+      if (
+        data.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
+        !(await this.globalSettingsService.isLiveTrainingEnabledForTenant(context.creator.tenantId))
+      )
+        throw new BadRequestException("adminUsersView.toast.trainerRoleRequiresLiveTraining");
+    }
     const createUser = async (trx: DatabasePg) => {
       if (data.email) await this.assertUserEmailAvailable(data.email, trx);
 

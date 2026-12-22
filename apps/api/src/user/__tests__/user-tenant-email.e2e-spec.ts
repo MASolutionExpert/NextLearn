@@ -10,7 +10,7 @@ import { UserService } from "src/user/user.service";
 
 import { createE2ETest } from "../../../test/create-e2e-test";
 import { createSettingsFactory } from "../../../test/factory/settings.factory";
-import { createUserFactory } from "../../../test/factory/user.factory";
+import { createUserFactory, fakeMobile, fakeNationalId } from "../../../test/factory/user.factory";
 import { deliverPendingAutomationEmails } from "../../../test/helpers/automation-emails";
 
 import type { INestApplication } from "@nestjs/common";
@@ -87,6 +87,8 @@ describe("Tenant-scoped user emails (e2e)", () => {
       firstName: "Multi",
       lastName: "Tenant",
       language: SUPPORTED_LANGUAGES.EN,
+      nationalId: fakeNationalId(),
+      phone: fakeMobile(),
     };
 
     await tenantRunner.runWithTenant(defaultTenantId, () => authService.register(payload));

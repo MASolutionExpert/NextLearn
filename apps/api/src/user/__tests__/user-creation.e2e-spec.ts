@@ -1,6 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { AUTOMATION_EVENT_KINDS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { eq } from "drizzle-orm";
+import { omit } from "lodash";
 import request from "supertest";
 
 import { NotificationEvent } from "src/automation-execution/events/notification-event";
@@ -9,6 +10,7 @@ import { CreateUserEvent } from "src/events";
 import { settings, userDetails, userOnboarding, users } from "src/storage/schema";
 
 import { createGroupFactory } from "../../../test/factory/group.factory";
+import { fakeMobile, fakeNationalId } from "../../../test/factory/user.factory";
 import { deliverPendingAutomationEmails } from "../../../test/helpers/automation-emails";
 import {
   arrangeSignedInUserWithRole,
@@ -37,6 +39,8 @@ describe("User creation (e2e)", () => {
     email: faker.internet.email().toLowerCase(),
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
+    nationalId: fakeNationalId(),
+    phone: fakeMobile(),
   });
 
   const createUser = (body: Record<string, unknown>, cookie = admin.cookie) =>
@@ -95,7 +99,7 @@ describe("User creation (e2e)", () => {
           .where(eq(userDetails.userId, userId));
 
         expect(createdUser.body.data).toMatchObject({
-          ...details,
+          ...omit(details, "nationalId"),
           roleSlugs: [roleSlug],
           archived: false,
           groups: [],

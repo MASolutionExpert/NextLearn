@@ -1,9 +1,10 @@
 import { faker } from "@faker-js/faker";
-import { SYSTEM_ROLE_SLUGS, type SystemRoleSlug } from "@repo/shared";
+import { nationalIdOf, SYSTEM_ROLE_SLUGS, type SystemRoleSlug } from "@repo/shared";
 import { Factory } from "fishery";
 
+import { sql } from "drizzle-orm";
 import hashPassword from "../../src/common/helpers/hashPassword";
-import { credentials, userOnboarding, users } from "../../src/storage/schema";
+import { credentials, userNationalIds, userOnboarding, users } from "../../src/storage/schema";
 import { assignSystemRoleToUserInTests } from "../helpers/permission-role-helpers";
 import { ensureTenant } from "../helpers/tenant-helpers";
 
@@ -29,6 +30,21 @@ const mapRoleToRoleSlug = (role?: string): SystemRoleSlug => {
       return SYSTEM_ROLE_SLUGS.STUDENT;
   }
 };
+
+// A valid Iranian national ID for a test person, unique per call.
+let nationalIdCounter = 0;
+export const fakeNationalId = () => {
+  const base = String(100000000 + ++nationalIdCounter).padStart(9, "0");
+  const sum = base.split("").reduce((total, digit, index) => total + Number(digit) * (10 - index), 0);
+  const remainder = sum % 11;
+  const check = remainder < 2 ? remainder : 11 - remainder;
+  const code = nationalIdOf(base + check);
+  if (!code) throw new Error("fakeNationalId produced an invalid ID");
+  return code;
+};
+
+let mobileCounter = 0;
+export const fakeMobile = () => `09${String(100000000 + ++mobileCounter).padStart(9, "0")}`;
 
 export const credentialFactory = Factory.define<Credential>(() => ({
   id: faker.string.uuid(),
@@ -99,46 +115,54 @@ export const createUserFactory = (db: DatabasePg) => {
         (transientParams.roleSlug as SystemRoleSlug | undefined) ??
         SYSTEM_ROLE_SLUGS.STUDENT;
 
-      const [inserted] = await db
-        .insert(users)
-        .values({
-          id: user.id,
-          email: user.email,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          createdAt: user.createdAt,
-          updatedAt: user.updatedAt,
-          archived: user.archived,
-          avatarReference: user.avatarReference,
-          deletedAt: user.deletedAt,
-          tenantId,
-        })
-        .returning();
-
-      await db.insert(userOnboarding).values({ userId: inserted.id, tenantId });
-      await assignSystemRoleToUserInTests(db, inserted.id, tenantId, roleSlug);
-
-      if (associations.credentials) {
-        const [insertedCredential] = await db
-          .insert(credentials)
+      // Wrap creation in one transaction so the deferred require_user_identity
+      // trigger sees the national ID row at commit time.
+      return db.transaction(async (trx) => {
+        await trx.execute(sql`SELECT set_config('app.tenant_id', ${tenantId}, true)`);
+        const [inserted] = await trx
+          .insert(users)
           .values({
-            ...associations.credentials,
-            password: await hashPassword(associations.credentials.password),
-            userId: inserted.id,
+            id: user.id,
+            email: user.email,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            createdAt: user.createdAt,
+            updatedAt: user.updatedAt,
+            archived: user.archived,
+            avatarReference: user.avatarReference,
+            deletedAt: user.deletedAt,
             tenantId,
           })
           .returning();
 
-        return {
-          ...inserted,
-          credentials: {
-            ...insertedCredential,
-            password: associations.credentials.password,
-          },
-        };
-      }
+        await trx.insert(userOnboarding).values({ userId: inserted.id, tenantId });
+        await trx
+          .insert(userNationalIds)
+          .values({ userId: inserted.id, tenantId, nationalId: fakeNationalId(), phone: fakeMobile() });
+        await assignSystemRoleToUserInTests(trx, inserted.id, tenantId, roleSlug);
 
-      return inserted;
+        if (associations.credentials) {
+          const [insertedCredential] = await trx
+            .insert(credentials)
+            .values({
+              ...associations.credentials,
+              password: await hashPassword(associations.credentials.password),
+              userId: inserted.id,
+              tenantId,
+            })
+            .returning();
+
+          return {
+            ...inserted,
+            credentials: {
+              ...insertedCredential,
+              password: associations.credentials.password,
+            },
+          };
+        }
+
+        return inserted;
+      });
     });
 
     return {

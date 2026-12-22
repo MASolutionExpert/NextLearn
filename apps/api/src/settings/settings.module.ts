@@ -59,6 +59,6 @@ import { UserSettingsService } from "./user/user-settings.service";
     BunnyStreamService,
     DisallowInSupportModeGuard,
   ],
-  exports: [SettingsService],
+  exports: [SettingsService, GlobalSettingsService],
 })
 export class SettingsModule {}

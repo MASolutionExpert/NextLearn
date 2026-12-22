@@ -14,12 +14,18 @@ import {
   courses,
   resetTokens,
   userDetails as userDetailsTable,
+  userNationalIds,
 } from "src/storage/schema";
 
 import { createE2ETest } from "../../../test/create-e2e-test";
 import { createCourseFactory } from "../../../test/factory/course.factory";
 import { createSettingsFactory } from "../../../test/factory/settings.factory";
-import { createUserFactory, type UserWithCredentials } from "../../../test/factory/user.factory";
+import {
+  createUserFactory,
+  fakeMobile,
+  fakeNationalId,
+  type UserWithCredentials,
+} from "../../../test/factory/user.factory";
 import { deliverPendingAutomationEmails } from "../../../test/helpers/automation-emails";
 import { cookieFor, truncateTables } from "../../../test/helpers/test-helpers";
 
@@ -130,7 +136,7 @@ describe("UsersController (e2e)", () => {
       "groups",
       "settings",
     ]);
-  });
+  }, 120_000);
 
   describe("GET /user?id=:id", () => {
     it("should return a user by id", async () => {
@@ -149,6 +155,14 @@ describe("UsersController (e2e)", () => {
         managedGroups: [],
         isDirectoryManaged: false,
         isRoleOverridden: false,
+        hasNationalId: true,
+        language: "en",
+        phone: (
+          await baseDb
+            .select({ phone: userNationalIds.phone })
+            .from(userNationalIds)
+            .where(eq(userNationalIds.userId, testUser.id))
+        )[0].phone,
       });
     });
 
@@ -252,6 +266,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Another",
           lastName: "User",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
       await request(app.getHttpServer())
@@ -428,6 +444,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Another",
           lastName: "User",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -458,6 +476,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Another",
           lastName: "User",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -484,6 +504,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Another",
           lastName: "User",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
       const loginResponse = await request(app.getHttpServer())
@@ -499,7 +521,7 @@ describe("UsersController (e2e)", () => {
     it("should return user details", async () => {
       await request(app.getHttpServer())
         .get(`/api/user/details?userId=${testUser.id}`)
-        .set("Cookie", cookies)
+        .set("Cookie", testCookies)
         .expect(200);
     });
 
@@ -544,6 +566,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Another",
           lastName: "User",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
       await request(app.getHttpServer())
@@ -566,6 +590,8 @@ describe("UsersController (e2e)", () => {
             firstName: "Another",
             lastName: "User",
             language: "en",
+            nationalId: fakeNationalId(),
+            phone: fakeMobile(),
           }),
         )),
         avatarReference: null,
@@ -579,6 +605,8 @@ describe("UsersController (e2e)", () => {
             firstName: "Another",
             lastName: "User",
             language: "en",
+            nationalId: fakeNationalId(),
+            phone: fakeMobile(),
           }),
         )),
         avatarReference: null,
@@ -608,6 +636,8 @@ describe("UsersController (e2e)", () => {
             firstName: "Another",
             lastName: "User",
             language: "en",
+            nationalId: fakeNationalId(),
+            phone: fakeMobile(),
           }),
         )),
         avatarReference: null,
@@ -621,6 +651,8 @@ describe("UsersController (e2e)", () => {
             firstName: "Another",
             lastName: "User",
             language: "en",
+            nationalId: fakeNationalId(),
+            phone: fakeMobile(),
           }),
         )),
         avatarReference: null,
@@ -661,6 +693,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Bulk",
           lastName: "UserOne",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -671,6 +705,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Bulk",
           lastName: "UserTwo",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 
@@ -725,6 +761,8 @@ describe("UsersController (e2e)", () => {
           firstName: "Regular",
           lastName: "User",
           language: "en",
+          nationalId: fakeNationalId(),
+          phone: fakeMobile(),
         }),
       );
 

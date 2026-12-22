@@ -1,5 +1,7 @@
 # NextLearn project rules
 
+- Extend the original page, route, menu and components for every role. Keep one implementation of each workflow, including Users, Create and Import. Enforce data scope and actions on the server and reflect permissions in the shared UI. Never add a parallel role-specific screen, duplicate menu, placeholder or workaround. Explain major structural changes and agree on them with the owner before implementation.
+
 - Work on the SentinelX server in /srv/nextlearn/app. Keep all source edits there. Read this file and applicable nested AGENTS.md before each change.
 - Reuse the surrounding UI, navigation, shared components, interaction patterns and responsive RTL behavior. Put related features in their existing section. Avoid standalone controls above the main navigation.
 - The independent repository is MASolutionExpert/NextLearn. Only origin is permitted. Preserve MIT copyright and license. Never attach an upstream, import vendor deployment workflows or force-push.

@@ -43,6 +43,8 @@ describe("Tenant administrator invitation delivery (e2e)", () => {
             adminFirstName: "Invitation",
             adminLastName: "Test",
             adminLanguage: "en",
+            adminPhone: "09120000001",
+            adminNationalId: "0013542419",
           },
           actor,
         ),

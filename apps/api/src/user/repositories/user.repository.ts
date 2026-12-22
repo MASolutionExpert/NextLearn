@@ -116,7 +116,10 @@ export class UserRepository {
     return !synced;
   }
 
-  async findUsersPage({ filters, sort, page, perPage }: UserListQuery) {
+  async findUsersPage(
+    { filters, sort, page, perPage }: UserListQuery,
+    scope?: { tenantId: UUIDType; roles: string[] },
+  ) {
     const { sortOrder, sortedField } = getSortOptions(sort);
 
     return this.db
@@ -160,18 +163,18 @@ export class UserRepository {
       )
       .leftJoin(groupUsers, eq(users.id, groupUsers.userId))
       .leftJoin(groups, eq(groupUsers.groupId, groups.id))
-      .where(and(...this.buildUserListConditions(filters)))
+      .where(and(...this.buildUserListConditions(filters, scope)))
       .groupBy(users.id)
       .orderBy(sortOrder(this.getUserListSortColumn(sortedField)))
       .limit(perPage)
       .offset((page - 1) * perPage);
   }
 
-  async countUsers(filters: UsersFilterSchema) {
+  async countUsers(filters: UsersFilterSchema, scope?: { tenantId: UUIDType; roles: string[] }) {
     const [{ totalItems }] = await this.db
       .select({ totalItems: count() })
       .from(users)
-      .where(and(...this.buildUserListConditions(filters)));
+      .where(and(...this.buildUserListConditions(filters, scope)));
 
     return totalItems;
   }
@@ -393,9 +396,33 @@ export class UserRepository {
     return tenant?.host;
   }
 
-  private buildUserListConditions(filters: UsersFilterSchema) {
+  private buildUserListConditions(
+    filters: UsersFilterSchema,
+    scope?: { tenantId: UUIDType; roles: string[] },
+  ) {
     const conditions: (SQL | undefined)[] = [isNull(users.deletedAt)];
 
+    if (scope) {
+      // Apply the directory scope to the count and rows before pagination or search.
+      const allowed = this.db
+        .select({ id: permissionUserRoles.userId })
+        .from(permissionUserRoles)
+        .innerJoin(
+          permissionRoles,
+          and(
+            eq(permissionRoles.id, permissionUserRoles.roleId),
+            eq(permissionRoles.tenantId, scope.tenantId),
+          ),
+        )
+        .where(eq(permissionUserRoles.tenantId, scope.tenantId))
+        .groupBy(permissionUserRoles.userId)
+        .having(sql`count(*)=1 and bool_and(${inArray(permissionRoles.slug, scope.roles)})`);
+      conditions.push(
+        eq(users.tenantId, scope.tenantId),
+        eq(users.archived, false),
+        inArray(users.id, allowed),
+      );
+    }
     if (filters.keyword) {
       conditions.push(matchesUser(filters.keyword));
     }

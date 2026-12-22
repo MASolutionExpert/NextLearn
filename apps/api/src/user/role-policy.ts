@@ -10,7 +10,13 @@ import {
 import type { CurrentUserType } from "src/common/types/current-user.type";
 import type { CreateUserBody } from "./schemas/createUser.schema";
 
-function canCreateRole(actor: CurrentUserType, roles: string[]) {
+export function managesAllUsers(actor: CurrentUserType) {
+  return (
+    actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&
+    actor.permissions.includes(PERMISSIONS.USER_MANAGE)
+  );
+}
+export function canCreateRole(actor: CurrentUserType, roles: string[]) {
   if (actor.isSupportMode) return false;
   if (
     actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&
