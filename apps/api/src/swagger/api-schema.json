@@ -619,6 +619,104 @@
         }
       }
     },
+    "/api/auth/channels": {
+      "get": {
+        "operationId": "AuthController_channels",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/otp/request": {
+      "post": {
+        "operationId": "AuthController_requestOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestOtpBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestOtpResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/otp/verify": {
+      "post": {
+        "operationId": "AuthController_verifyOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyOtpResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/mobile-link": {
+      "post": {
+        "operationId": "AuthController_redeemMobileLink",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemMobileLinkBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedeemMobileLinkResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/magic-link/create": {
       "post": {
         "operationId": "AuthController_createMagicLink",
@@ -30658,7 +30756,20 @@
             "type": "string"
           },
           "email": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "phone": {
+            "minLength": 10,
+            "maxLength": 24,
             "type": "string"
           },
           "firstName": {
@@ -30752,7 +30863,7 @@
         },
         "required": [
           "nationalId",
-          "email",
+          "phone",
           "firstName",
           "lastName",
           "password",
@@ -32072,6 +32183,344 @@
             },
             "required": [
               "isValid"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ChannelsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "boolean"
+              },
+              "text": {
+                "type": "boolean"
+              },
+              "otp": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "email",
+              "text",
+              "otp"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "RequestOtpBody": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "maxLength": 24,
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      },
+      "RequestOtpResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "accepted": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "accepted"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "VerifyOtpBody": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "maxLength": 24,
+            "type": "string"
+          },
+          "code": {
+            "pattern": "^[0-9۰-۹٠-٩]{6}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone",
+          "code"
+        ]
+      },
+      "VerifyOtpResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "firstName": {
+                "type": "string"
+              },
+              "lastName": {
+                "type": "string"
+              },
+              "archived": {
+                "type": "boolean"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "profilePictureUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "shouldVerifyMFA": {
+                "type": "boolean"
+              },
+              "requiresPasswordChange": {
+                "type": "boolean"
+              },
+              "onboardingStatus": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string"
+                  },
+                  "userId": {
+                    "type": "string"
+                  },
+                  "dashboard": {
+                    "type": "boolean"
+                  },
+                  "courses": {
+                    "type": "boolean"
+                  },
+                  "announcements": {
+                    "type": "boolean"
+                  },
+                  "profile": {
+                    "type": "boolean"
+                  },
+                  "settings": {
+                    "type": "boolean"
+                  },
+                  "providerInformation": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "createdAt",
+                  "updatedAt",
+                  "userId",
+                  "dashboard",
+                  "courses",
+                  "announcements",
+                  "profile",
+                  "settings",
+                  "providerInformation"
+                ]
+              },
+              "isManagingTenantAdmin": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "createdAt",
+              "updatedAt",
+              "email",
+              "firstName",
+              "lastName",
+              "archived",
+              "deletedAt",
+              "profilePictureUrl",
+              "shouldVerifyMFA",
+              "requiresPasswordChange",
+              "onboardingStatus",
+              "isManagingTenantAdmin"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "RedeemMobileLinkBody": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "minLength": 64,
+            "maxLength": 64,
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "RedeemMobileLinkResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "firstName": {
+                "type": "string"
+              },
+              "lastName": {
+                "type": "string"
+              },
+              "archived": {
+                "type": "boolean"
+              },
+              "deletedAt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "profilePictureUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "shouldVerifyMFA": {
+                "type": "boolean"
+              },
+              "requiresPasswordChange": {
+                "type": "boolean"
+              },
+              "onboardingStatus": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string"
+                  },
+                  "userId": {
+                    "type": "string"
+                  },
+                  "dashboard": {
+                    "type": "boolean"
+                  },
+                  "courses": {
+                    "type": "boolean"
+                  },
+                  "announcements": {
+                    "type": "boolean"
+                  },
+                  "profile": {
+                    "type": "boolean"
+                  },
+                  "settings": {
+                    "type": "boolean"
+                  },
+                  "providerInformation": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "createdAt",
+                  "updatedAt",
+                  "userId",
+                  "dashboard",
+                  "courses",
+                  "announcements",
+                  "profile",
+                  "settings",
+                  "providerInformation"
+                ]
+              },
+              "isManagingTenantAdmin": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "createdAt",
+              "updatedAt",
+              "email",
+              "firstName",
+              "lastName",
+              "archived",
+              "deletedAt",
+              "profilePictureUrl",
+              "shouldVerifyMFA",
+              "requiresPasswordChange",
+              "onboardingStatus",
+              "isManagingTenantAdmin"
             ]
           }
         },
@@ -39825,14 +40274,21 @@
             "type": "string"
           },
           "email": {
-            "format": "email",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
           }
         },
         "required": [
           "firstName",
-          "lastName",
-          "email"
+          "lastName"
         ],
         "additionalProperties": false
       },
@@ -40135,6 +40591,16 @@
           "data": {
             "type": "object",
             "properties": {
+              "phone": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "hasNationalId": {
                 "type": "boolean"
               },
@@ -40385,7 +40851,19 @@
             }
           },
           "email": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "phone": {
+            "maxLength": 24,
             "type": "string"
           },
           "roleSlugs": {
@@ -40543,7 +41021,19 @@
             }
           },
           "email": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "phone": {
+            "maxLength": 24,
             "type": "string"
           },
           "roleSlugs": {
@@ -40926,8 +41416,55 @@
             "type": "string"
           },
           "email": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "phone": {
+            "minLength": 10,
+            "maxLength": 24,
             "type": "string"
+          },
+          "password": {
+            "allOf": [
+              {
+                "minLength": 8,
+                "errorMessage": "Password must be at least 8 characters long",
+                "type": "string"
+              },
+              {
+                "maxLength": 64,
+                "errorMessage": "Password cannot be longer than 64 characters",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[A-Z])",
+                "errorMessage": "Password must contain at least one uppercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[a-z])",
+                "errorMessage": "Password must contain at least one lowercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*\\d)",
+                "errorMessage": "Password must contain at least one digit",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[!@#$%^&*()_+\\-=[\\]{};:'\",.<>?])",
+                "errorMessage": "Password must contain at least one special character",
+                "type": "string"
+              }
+            ]
           },
           "firstName": {
             "minLength": 1,
@@ -40991,7 +41528,7 @@
         },
         "required": [
           "nationalId",
-          "email",
+          "phone",
           "firstName",
           "lastName",
           "roleSlugs"
@@ -41036,7 +41573,6 @@
               "importedUsersList": {
                 "type": "array",
                 "items": {
-                  "format": "email",
                   "type": "string"
                 }
               },
@@ -41046,7 +41582,6 @@
                   "type": "object",
                   "properties": {
                     "email": {
-                      "format": "email",
                       "type": "string"
                     },
                     "reason": {
@@ -200525,8 +201060,54 @@
             "type": "string"
           },
           "adminEmail": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "adminPhone": {
+            "maxLength": 24,
             "type": "string"
+          },
+          "adminPassword": {
+            "allOf": [
+              {
+                "minLength": 8,
+                "errorMessage": "Password must be at least 8 characters long",
+                "type": "string"
+              },
+              {
+                "maxLength": 64,
+                "errorMessage": "Password cannot be longer than 64 characters",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[A-Z])",
+                "errorMessage": "Password must contain at least one uppercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[a-z])",
+                "errorMessage": "Password must contain at least one lowercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*\\d)",
+                "errorMessage": "Password must contain at least one digit",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[!@#$%^&*()_+\\-=[\\]{};:'\",.<>?])",
+                "errorMessage": "Password must contain at least one special character",
+                "type": "string"
+              }
+            ]
           },
           "adminFirstName": {
             "minLength": 1,
@@ -200577,7 +201158,7 @@
           "name",
           "host",
           "adminNationalId",
-          "adminEmail",
+          "adminPhone",
           "adminFirstName",
           "adminLastName"
         ]

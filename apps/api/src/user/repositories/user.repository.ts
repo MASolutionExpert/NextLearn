@@ -190,6 +190,9 @@ export class UserRepository {
     const [user] = await dbInstance
       .select({
         ...getTableColumns(users),
+        phone: sql<
+          string | null
+        >`(select ${userNationalIds.phone} from ${userNationalIds} where ${userNationalIds.userId}=${users.id})`,
         hasNationalId: sql<boolean>`exists(select 1 from ${userNationalIds} where ${userNationalIds.userId}=${users.id} and ${userNationalIds.nationalId} is not null)`,
         groups: sql<LocalizedGroup[]>`COALESCE(json_agg(DISTINCT jsonb_build_object('id', ${
           groups.id

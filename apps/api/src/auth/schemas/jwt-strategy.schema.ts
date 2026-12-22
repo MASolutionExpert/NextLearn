@@ -23,7 +23,7 @@ export const jwtPayloadSchema = Type.Object({
   sessionId: Type.String({ minLength: 32 }),
   ...sessionProperties,
   userId: UUIDSchema,
-  email: Type.String({ format: "email" }),
+  email: Type.Union([Type.String({ format: "email" }), Type.Literal("")]),
   roleSlugs: Type.Array(Type.String()),
   permissions: Type.Array(
     Type.Union(Object.values(PERMISSIONS).map((permission) => Type.Literal(permission))),
@@ -34,7 +34,9 @@ export const jwtPayloadSchema = Type.Object({
   supportSessionId: Type.Optional(UUIDSchema),
   supportExpiresAt: Type.Optional(Type.String()),
   originalUserId: Type.Optional(UUIDSchema),
-  originalUserEmail: Type.Optional(Type.String({ format: "email" })),
+  originalUserEmail: Type.Optional(
+    Type.Union([Type.String({ format: "email" }), Type.Literal("")]),
+  ),
   originalTenantId: Type.Optional(UUIDSchema),
   targetUserId: Type.Optional(UUIDSchema),
   returnUrl: Type.Optional(Type.String()),
@@ -49,7 +51,7 @@ export const pendingMfaPayloadSchema = Type.Object(
     mfaVerified: Type.Literal(false),
     userId: UUIDSchema,
     tenantId: UUIDSchema,
-    email: Type.String({ format: "email" }),
+    email: Type.Union([Type.String({ format: "email" }), Type.Literal("")]),
     rememberMe: Type.Boolean(),
     loginMethod: Type.Optional(Type.Enum(USER_LOGIN_METHOD)),
   },

@@ -1,3 +1,5 @@
+import { mobileOf } from "@repo/shared";
+import { passwordSchema } from "~/modules/Dashboard/Settings/schema/password.schema";
 import { nationalIdOf } from "@repo/shared";
 import { z } from "zod";
 
@@ -33,20 +35,38 @@ const createUserCapacityFields = (t: typeof i18next.t) => ({
 });
 
 export const createTenantFormSchema = (t: typeof i18next.t) =>
-  z.object({
-    name: z.string().min(1, t("superAdminTenantsView.validation.nameRequired")),
-    host: z.string().url(t("superAdminTenantsView.validation.hostInvalid")),
-    status: z.enum(["active", "inactive"]).default("active"),
-    accessEndsAt: z.string().optional(),
-    ...createUserCapacityFields(t),
-    adminNationalId: z
-      .string()
-      .trim()
-      .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
-    adminEmail: z.string().email(t("superAdminTenantsView.validation.adminEmailRequired")),
-    adminFirstName: z.string().min(1, t("superAdminTenantsView.validation.adminFirstNameRequired")),
-    adminLastName: z.string().min(1, t("superAdminTenantsView.validation.adminLastNameRequired")),
-  });
+  z
+    .object({
+      name: z.string().min(1, t("superAdminTenantsView.validation.nameRequired")),
+      host: z.string().url(t("superAdminTenantsView.validation.hostInvalid")),
+      status: z.enum(["active", "inactive"]).default("active"),
+      accessEndsAt: z.string().optional(),
+      ...createUserCapacityFields(t),
+      adminNationalId: z
+        .string()
+        .trim()
+        .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
+      adminPhone: z.string().refine((v) => !!mobileOf(v), t("sms.recipient")),
+      adminPassword: z
+        .string()
+        .refine(
+          (v) =>
+            !v ||
+            (passwordSchema.safeParse(v).success &&
+              v.length <= 64 &&
+              new TextEncoder().encode(v).length <= 72),
+          t("accessPhone.passwordRule"),
+        ),
+      adminEmail: z.string().email(t("registerView.validation.email")).or(z.literal("")),
+      adminFirstName: z
+        .string()
+        .min(1, t("superAdminTenantsView.validation.adminFirstNameRequired")),
+      adminLastName: z.string().min(1, t("superAdminTenantsView.validation.adminLastNameRequired")),
+    })
+    .refine((v) => !!v.adminEmail || !!v.adminPassword, {
+      path: ["adminPassword"],
+      message: t("accessPhone.adminPassword"),
+    });
 
 export type CreateTenantFormValues = z.infer<ReturnType<typeof createTenantFormSchema>>;
 

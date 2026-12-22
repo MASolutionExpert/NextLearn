@@ -1,3 +1,4 @@
+import { MobileAccessService } from "./mobile-access.service";
 import { Module } from "@nestjs/common";
 import { PassportModule } from "@nestjs/passport";
 
@@ -47,6 +48,7 @@ import { TokenService } from "./token.service";
   ],
   controllers: [AuthController],
   providers: [
+    MobileAccessService,
     AuthService,
     StatisticsService,
     TokenService,

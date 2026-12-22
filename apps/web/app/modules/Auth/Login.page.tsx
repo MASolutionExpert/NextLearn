@@ -1,3 +1,8 @@
+import { ContactLogin } from "./components/ContactLogin";
+import { useQuery } from "@tanstack/react-query";
+import { ApiClient } from "~/api/api-client";
+import { handleAuthSuccess } from "~/api/mutations/helpers/handleAuthSuccess";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/tabs";
 import { nationalIdOf } from "@repo/shared";
 import { SUPPORTED_LANGUAGES, isSupportedLanguage } from "@repo/shared";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
@@ -111,6 +116,29 @@ export default function LoginPage() {
   } = useGlobalSettingsSuspense();
 
   const isPasswordLoginVisible = Boolean(loginMethods?.password);
+  const { data: channels } = useQuery({
+    queryKey: ["auth", "channels"],
+    queryFn: async () => (await ApiClient.api.authControllerChannels()).data.data,
+    retry: false,
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const [badLink, setBadLink] = useState(false);
+  const linkReady = isMagicLinkEnabled && !!(channels?.email || channels?.text);
+  const [tab, setTab] = useState<string>();
+  useEffect(() => {
+    const token = location.hash.match(/^#access=([a-f0-9]{64})$/)?.[1];
+    if (!token || hasTriggeredMagicLink.current) return;
+    hasTriggeredMagicLink.current = true;
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + window.location.search,
+    );
+    void ApiClient.api
+      .authControllerRedeemMobileLink({ token })
+      .then(() => handleAuthSuccess())
+      .catch(() => setBadLink(true));
+  }, [location.hash]);
 
   useEffect(() => {
     if (magicLinkToken && !isGlobalSettingsLoading && !hasTriggeredMagicLink.current) {
@@ -175,69 +203,118 @@ export default function LoginPage() {
         </CardHeader>
         <CardContent>
           <LoginLanguage />
-          {isPasswordLoginVisible && (
-            <form
-              className="grid gap-4"
-              onSubmit={handleSubmit(onSubmit)}
-              data-testid={LOGIN_PAGE_HANDLES.PASSWORD_LOGIN_FORM}
-            >
-              <div className="grid gap-2">
-                <Label htmlFor="email">{t("identity.login")}</Label>
-                <Input
-                  id="email"
-                  data-testid={LOGIN_PAGE_HANDLES.EMAIL}
-                  type="text"
-                  dir="ltr"
-                  autoComplete="username"
-                  placeholder={t("identity.login")}
-                  className={cn("text-left", { "border-red-500": errors.email })}
-                  {...register("email")}
-                />
-                {errors.email && <div className="text-sm text-red-500">{errors.email.message}</div>}
-              </div>
-              <div className="grid gap-2">
-                <div className="flex items-center">
-                  <Label htmlFor="password">{t("loginView.field.password")}</Label>
-                  <Link
-                    to="/auth/password-recovery"
-                    data-testid={LOGIN_PAGE_HANDLES.FORGOT_PASSWORD_LINK}
-                    className="ms-auto inline-block text-sm underline"
-                  >
-                    {t("loginView.other.forgotPassword")}
-                  </Link>
-                </div>
-                <Input
-                  id="password"
-                  data-testid={LOGIN_PAGE_HANDLES.PASSWORD}
-                  type="password"
-                  className={cn({ "border-red-500": errors.password })}
-                  {...register("password")}
-                />
-                {errors.password && (
-                  <div className="text-sm text-red-500">{errors.password.message}</div>
-                )}
-              </div>
-              <FormCheckbox
-                control={control}
-                name="rememberMe"
-                label={t("loginView.other.rememberMe")}
-              />
-              <Button type="submit" className="w-full" data-testid={LOGIN_PAGE_HANDLES.LOGIN}>
-                {t("loginView.button.login")}
-              </Button>
-            </form>
+          {badLink && (
+            <p role="alert" className="text-sm text-destructive">
+              {t("magicLink.error.invalidToken")}
+            </p>
           )}
-
+          {linkReady && !showPassword && (
+            <ContactLogin magic email={!!channels?.email} sms={!!channels?.text} />
+          )}
+          {(!linkReady || showPassword) && (
+            <Tabs
+              value={
+                isMagicLinkEnabled
+                  ? "password"
+                  : (tab ?? (channels?.otp || !isPasswordLoginVisible ? "sms" : "password"))
+              }
+              onValueChange={setTab}
+              className="grid gap-3"
+            >
+              {!isMagicLinkEnabled && (
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="sms">{t("accessPhone.smsTab")}</TabsTrigger>
+                  <TabsTrigger value="password" disabled={!isPasswordLoginVisible}>
+                    {t("accessPhone.passwordTab")}
+                  </TabsTrigger>
+                </TabsList>
+              )}
+              {!isMagicLinkEnabled && (
+                <TabsContent value="sms">
+                  <ContactLogin magic={false} email={false} sms={!!channels?.otp} />
+                </TabsContent>
+              )}
+              {isPasswordLoginVisible && (
+                <TabsContent value="password">
+                  <form
+                    className="grid gap-4"
+                    onSubmit={handleSubmit(onSubmit)}
+                    data-testid={LOGIN_PAGE_HANDLES.PASSWORD_LOGIN_FORM}
+                  >
+                    <div className="grid gap-2">
+                      <Label htmlFor="email">{t("identity.login")}</Label>
+                      <Input
+                        id="email"
+                        data-testid={LOGIN_PAGE_HANDLES.EMAIL}
+                        type="text"
+                        dir="ltr"
+                        autoComplete="username"
+                        placeholder={t("identity.login")}
+                        className={cn("text-left", { "border-red-500": errors.email })}
+                        {...register("email")}
+                      />
+                      {errors.email && (
+                        <div className="text-sm text-red-500">{errors.email.message}</div>
+                      )}
+                    </div>
+                    <div className="grid gap-2">
+                      <div className="flex items-center">
+                        <Label htmlFor="password">{t("loginView.field.password")}</Label>
+                        <Link
+                          to="/auth/password-recovery"
+                          data-testid={LOGIN_PAGE_HANDLES.FORGOT_PASSWORD_LINK}
+                          className="ms-auto inline-block text-sm underline"
+                        >
+                          {t("loginView.other.forgotPassword")}
+                        </Link>
+                      </div>
+                      <Input
+                        id="password"
+                        data-testid={LOGIN_PAGE_HANDLES.PASSWORD}
+                        type="password"
+                        className={cn({ "border-red-500": errors.password })}
+                        {...register("password")}
+                      />
+                      {errors.password && (
+                        <div className="text-sm text-red-500">{errors.password.message}</div>
+                      )}
+                    </div>
+                    <FormCheckbox
+                      control={control}
+                      name="rememberMe"
+                      label={t("loginView.other.rememberMe")}
+                    />
+                    <Button type="submit" className="w-full" data-testid={LOGIN_PAGE_HANDLES.LOGIN}>
+                      {t("loginView.button.login")}
+                    </Button>
+                  </form>
+                </TabsContent>
+              )}
+            </Tabs>
+          )}
+          {linkReady && isPasswordLoginVisible && (
+            <Button
+              type="button"
+              variant="outline"
+              className="mt-4 w-full"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {t(showPassword ? "loginView.other.useMagicLink" : "accessPhone.passwordTab")}
+            </Button>
+          )}
+          {isMagicLinkEnabled && channels && !linkReady && (
+            <p className="mt-3 text-xs text-muted-foreground">{t("accessPhone.noLink")}</p>
+          )}
           <SocialLogin
             isEmailFormVisible={isPasswordLoginVisible}
-            isMagicLinkEnabled={isMagicLinkEnabled}
+            isMagicLinkEnabled={false}
             isGoogleOAuthEnabled={isGoogleOAuthEnabled}
             isMicrosoftOAuthEnabled={isMicrosoftOAuthEnabled}
             isSlackOAuthEnabled={isSlackOAuthEnabled}
             isEntraIdOAuthEnabled={isEntraIdOAuthEnabled}
           />
 
-          {!inviteOnlyRegistration && isPasswordLoginVisible && (
+          {!inviteOnlyRegistration && isPasswordLoginVisible && !linkReady && (
             <div className="mt-4 text-center text-sm">
               {t("loginView.other.dontHaveAccount")}{" "}
               <Link

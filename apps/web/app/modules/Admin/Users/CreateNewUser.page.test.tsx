@@ -51,6 +51,7 @@ it("returns to the users list after successfully creating a user", async () => {
 
   await user.type(screen.getByTestId(CREATE_USER_PAGE_HANDLES.FIRST_NAME_INPUT), "Created");
   await user.type(screen.getByTestId(CREATE_USER_PAGE_HANDLES.LAST_NAME_INPUT), "User");
+  await user.type(document.querySelector<HTMLInputElement>("#phone")!, "9121234567");
   await user.type(document.querySelector<HTMLInputElement>("#nationalId")!, "۰۴۹۹۳۷۰۸۹۹");
   await user.type(screen.getByTestId(CREATE_USER_PAGE_HANDLES.EMAIL_INPUT), "created@example.com");
   await user.click(
@@ -70,6 +71,7 @@ it("returns to the users list after successfully creating a user", async () => {
         firstName: "Created",
         lastName: "User",
         nationalId: "۰۴۹۹۳۷۰۸۹۹",
+        phone: "9121234567",
         email: "created@example.com",
         roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT],
         language: SUPPORTED_LANGUAGES.EN,

@@ -103,10 +103,9 @@ export class AuthController {
       throw new UnauthorizedException("inviteOnlyRegistrationView.toast.registerRedirect");
 
     await this.authService.register(data);
-
     return this.authenticateAndRespond(
       {
-        email: data.email,
+        email: data.email || data.nationalId,
         password: data.password,
       },
       response,
@@ -523,6 +522,65 @@ export class AuthController {
     return new BaseResponse({ isValid });
   }
 
+  @Public()
+  @Get("channels")
+  @Validate({
+    response: baseResponse(
+      Type.Object({ email: Type.Boolean(), text: Type.Boolean(), otp: Type.Boolean() }),
+    ),
+  })
+  async channels() {
+    return new BaseResponse(await this.authService.mobile.channels());
+  }
+  @Public()
+  @Post("otp/request")
+  @Validate({
+    request: [{ type: "body", schema: Type.Object({ phone: Type.String({ maxLength: 24 }) }) }],
+    response: baseResponse(Type.Object({ accepted: Type.Boolean() })),
+  })
+  async requestOtp(@Body() body: { phone: string }) {
+    await this.authService.mobile.request(body.phone);
+    return new BaseResponse({ accepted: true });
+  }
+  @Public()
+  @Post("otp/verify")
+  @Validate({
+    request: [
+      {
+        type: "body",
+        schema: Type.Object({
+          phone: Type.String({ maxLength: 24 }),
+          code: Type.String({ pattern: "^[0-9۰-۹٠-٩]{6}$" }),
+        }),
+      },
+    ],
+    response: baseResponse(loginResponseSchema),
+  })
+  async verifyOtp(
+    @Body() body: { phone: string; code: string },
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    return new BaseResponse(
+      await this.authService.mobileLogin(response, { phone: body.phone, code: body.code }),
+    );
+  }
+  @Public()
+  @Post("mobile-link")
+  @Validate({
+    request: [
+      {
+        type: "body",
+        schema: Type.Object({ token: Type.String({ minLength: 64, maxLength: 64 }) }),
+      },
+    ],
+    response: baseResponse(loginResponseSchema),
+  })
+  async redeemMobileLink(
+    @Body() body: { token: string },
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    return new BaseResponse(await this.authService.mobileLogin(response, { token: body.token }));
+  }
   @Public()
   @Post("magic-link/create")
   @Validate({

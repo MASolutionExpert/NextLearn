@@ -49,13 +49,15 @@ export type CreateUserCoreResult = {
 export type CreatedUser = InferSelectModel<typeof users>;
 
 export type CreateUsersCoreBulkItem = CreateUserBody & {
+  email: string;
+  phone: string;
   groupIds?: UUIDType[];
   roleIds: UUIDType[];
 };
 
 export type CreateUsersCoreBulkUserData = Omit<
   CreateUsersCoreBulkItem,
-  "nationalId" | "groupIds" | "roleIds" | "roleSlugs"
+  "nationalId" | "phone" | "password" | "groupIds" | "roleIds" | "roleSlugs"
 >;
 
 export type CreateUsersCoreBulkRoleAssignment = {
@@ -90,6 +92,7 @@ export type CreateUsersCoreBulkCreatedRow = {
 };
 
 export type CreateUsersCoreBulkResult = {
+  hasPassword: boolean;
   createdUser: CreatedUser;
   newUsersLanguage: SupportedLanguages;
   groupIds: UUIDType[];
@@ -121,9 +124,10 @@ export type UserImportValidationLookupData = {
   groupNames: string[];
 };
 
-export type UserImportParsedRow = ImportUser;
+export type UserImportParsedRow = ImportUser & { email: string; phone: string };
 
 export type UserImportRowResolutionContext = {
+  phones: Set<string>;
   nationalIds: Set<string>;
   existingEmails: Set<string>;
   rolesByNormalizedSlug: Map<string, UserImportResolvedRole>;

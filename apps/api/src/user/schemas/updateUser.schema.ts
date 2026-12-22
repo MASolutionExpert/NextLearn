@@ -9,7 +9,8 @@ export const updateUserSchema = Type.Object({
   lastName: Type.Optional(Type.String({ maxLength: MAX_USER_NAME_LENGTH })),
   groups: Type.Optional(Type.Union([Type.Array(Type.String()), Type.Null()])),
   managedGroupIds: Type.Optional(Type.Array(UUIDSchema)),
-  email: Type.Optional(Type.String({ format: "email" })),
+  email: Type.Optional(Type.Union([Type.String({ format: "email" }), Type.Literal("")])),
+  phone: Type.Optional(Type.String({ maxLength: 24 })),
   roleSlugs: Type.Optional(Type.Array(Type.String())),
   archived: Type.Optional(Type.Boolean()),
 });

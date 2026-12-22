@@ -12,3 +12,18 @@ export function nationalIdOf(value: unknown): string | null {
   const remainder = sum % 11;
   return Number(digits[9]) === (remainder < 2 ? remainder : 11 - remainder) ? digits : null;
 }
+
+export function mobileOf(value: unknown) {
+  if (typeof value !== "string") return null;
+  const number = asciiDigits(value.trim())
+    .replace(/[ ()-]/g, "")
+    .replace(/^(?:\+98|0098|98|0)?(?=9\d{9}$)/, "0");
+  return /^09\d{9}$/.test(number) ? number : null;
+}
+
+/** Only spreadsheets may have discarded leading zeros. Always validate after recovery. */
+export function importedNationalId(value: unknown) {
+  if (typeof value !== "string") return null;
+  const digits = asciiDigits(value.trim());
+  return /^[0-9]{1,10}$/.test(digits) ? nationalIdOf(digits.padStart(10, "0")) : null;
+}

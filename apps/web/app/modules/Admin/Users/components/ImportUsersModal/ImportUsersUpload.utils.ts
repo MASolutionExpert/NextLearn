@@ -22,6 +22,8 @@ export const buildUsersImportSampleCsv = (t: TFunction, language: SupportedLangu
     USERS_IMPORT_SAMPLE_HEADERS,
     [
       "XXXXXXXXXX",
+      "09XXXXXXXXX",
+      "",
       t("adminUsersView.modal.sampleFile.row.firstName"),
       t("adminUsersView.modal.sampleFile.row.lastName"),
       t("adminUsersView.modal.sampleFile.row.email"),

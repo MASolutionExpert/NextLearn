@@ -6,6 +6,7 @@
 - Build real features end to end through existing UI, domain services, permissions, migrations, and reports. Never ship mocks, demo accounts, fake integrations or disconnected substitute screens.
 - Preserve the original stack and white-label behavior unless a change is agreed. Record evolving product choices in the roadmap. Enforce access in the API and UI.
 - National ID identifies a person globally. Preserve leading zeros, validate every account creation path and keep credentials, permissions and memberships tenant-scoped. Only the initial installation administrator can start without an ID. Never use the ID as a secret or proof of ownership.
+- Require a unique mobile per organization for new members. Email is optional. Only existing accounts can receive sign-in links or codes. Keep login numbers separate from editable profile contact data.
 - Persian must be selectable with true RTL layout. Keep email, Latin login IDs and password fields LTR and left aligned. Isolate mixed-direction content and verify desktop and mobile layouts.
 - Never run demo seeds, reset scripts or destructive migrations on preview or release data. Keep secrets outside Git and browser bundles. Use isolated databases for automated tests.
 - Run relevant tests and builds before syncing reviewed changes to main. Publish the tested preview, verify HTTPS, API and changed behavior, and compare the remote SHA. Report failures and untested areas explicitly.

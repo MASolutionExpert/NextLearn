@@ -14,6 +14,9 @@ export function matchesUser(keyword: string) {
     id
       ? sql`exists(select 1 from ${userNationalIds} where ${userNationalIds.userId}=${users.id} and ${userNationalIds.tenantId}=${users.tenantId} and ${userNationalIds.nationalId}=${id})`
       : undefined,
+    /^[0-9]{3,11}$/.test(phone)
+      ? sql`exists(select 1 from ${userNationalIds} where ${userNationalIds.userId}=${users.id} and ${userNationalIds.phone} like ${"%" + phone + "%"})`
+      : undefined,
     /^[0-9]{3,15}$/.test(phone)
       ? sql`exists(select 1 from ${userDetails} where ${userDetails.userId}=${users.id} and regexp_replace(translate(${userDetails.contactPhoneNumber},'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩','01234567890123456789'),'[^0-9]','','g') like ${"%" + phone + "%"})`
       : undefined,

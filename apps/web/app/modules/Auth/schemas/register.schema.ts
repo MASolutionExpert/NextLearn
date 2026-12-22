@@ -1,3 +1,4 @@
+import { mobileOf } from "@repo/shared";
 import { nationalIdOf } from "@repo/shared";
 import { MAX_USER_NAME_LENGTH, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { z } from "zod";
@@ -31,7 +32,13 @@ export const makeRegisterSchema = (
         .string()
         .trim()
         .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
-      email: z.string().email({ message: t("registerView.validation.email") }),
+      phone: z
+        .string()
+        .refine((v) => !!mobileOf(v), t("sms.recipient")),
+      email: z
+        .string()
+        .email({ message: t("registerView.validation.email") })
+        .or(z.literal("")),
       password: passwordSchema,
       language: z.nativeEnum(SUPPORTED_LANGUAGES),
       birthday: z.string().optional(),

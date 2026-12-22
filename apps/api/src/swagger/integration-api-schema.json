@@ -3303,8 +3303,54 @@
             "type": "string"
           },
           "adminEmail": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "adminPhone": {
+            "maxLength": 24,
             "type": "string"
+          },
+          "adminPassword": {
+            "allOf": [
+              {
+                "minLength": 8,
+                "errorMessage": "Password must be at least 8 characters long",
+                "type": "string"
+              },
+              {
+                "maxLength": 64,
+                "errorMessage": "Password cannot be longer than 64 characters",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[A-Z])",
+                "errorMessage": "Password must contain at least one uppercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[a-z])",
+                "errorMessage": "Password must contain at least one lowercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*\\d)",
+                "errorMessage": "Password must contain at least one digit",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[!@#$%^&*()_+\\-=[\\]{};:'\",.<>?])",
+                "errorMessage": "Password must contain at least one special character",
+                "type": "string"
+              }
+            ]
           },
           "adminFirstName": {
             "minLength": 1,
@@ -3355,7 +3401,7 @@
           "name",
           "host",
           "adminNationalId",
-          "adminEmail",
+          "adminPhone",
           "adminFirstName",
           "adminLastName"
         ]
@@ -4989,6 +5035,16 @@
           "data": {
             "type": "object",
             "properties": {
+              "phone": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "hasNationalId": {
                 "type": "boolean"
               },
@@ -5114,8 +5170,55 @@
             "type": "string"
           },
           "email": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "phone": {
+            "minLength": 10,
+            "maxLength": 24,
             "type": "string"
+          },
+          "password": {
+            "allOf": [
+              {
+                "minLength": 8,
+                "errorMessage": "Password must be at least 8 characters long",
+                "type": "string"
+              },
+              {
+                "maxLength": 64,
+                "errorMessage": "Password cannot be longer than 64 characters",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[A-Z])",
+                "errorMessage": "Password must contain at least one uppercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[a-z])",
+                "errorMessage": "Password must contain at least one lowercase letter",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*\\d)",
+                "errorMessage": "Password must contain at least one digit",
+                "type": "string"
+              },
+              {
+                "pattern": "(?=.*[!@#$%^&*()_+\\-=[\\]{};:'\",.<>?])",
+                "errorMessage": "Password must contain at least one special character",
+                "type": "string"
+              }
+            ]
           },
           "firstName": {
             "minLength": 1,
@@ -5179,7 +5282,7 @@
         },
         "required": [
           "nationalId",
-          "email",
+          "phone",
           "firstName",
           "lastName",
           "roleSlugs"
@@ -5246,7 +5349,19 @@
             }
           },
           "email": {
-            "format": "email",
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ]
+          },
+          "phone": {
+            "maxLength": 24,
             "type": "string"
           },
           "roleSlugs": {

@@ -11,6 +11,7 @@ export function requireNationalId(value: unknown) {
 
 type Membership = Pick<typeof userNationalIds.$inferInsert, "userId" | "tenantId"> & {
   nationalId: string;
+  phone?: string;
 };
 
 export async function saveIdentities(db: DatabasePg, rows: Membership[], edit = false) {
@@ -23,11 +24,11 @@ export async function saveIdentities(db: DatabasePg, rows: Membership[], edit = 
       });
     } else {
       const saved = await insert.onConflictDoNothing().returning({ id: userNationalIds.userId });
-      if (saved.length !== rows.length) throw new ConflictException("identity.duplicate");
+      if (saved.length !== rows.length) throw new ConflictException("accessPhone.conflict");
     }
   } catch (error) {
     if ((error as { code?: string }).code === "23505")
-      throw new ConflictException("identity.duplicate");
+      throw new ConflictException("accessPhone.conflict");
     throw error;
   }
 }

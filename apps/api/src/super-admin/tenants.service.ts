@@ -1,3 +1,5 @@
+import { iranMobile } from "src/env/services/kavenegar.service";
+import { requireNationalId } from "src/user/national-identity";
 import {
   BadRequestException,
   ConflictException,
@@ -85,6 +87,13 @@ export class TenantsService {
     actor: CurrentUserType,
     options: CreateTenantOptions = {},
   ) {
+    const phone = iranMobile(input.adminPhone);
+    requireNationalId(input.adminNationalId);
+    if (
+      (!input.adminEmail && !input.adminPassword) ||
+      (input.adminPassword && Buffer.byteLength(input.adminPassword) > 72)
+    )
+      throw new BadRequestException("accessPhone.adminPassword");
     const host = this.normalizeHost(input.host);
 
     const existing = await this.tenantsRepository.findIdByHost(host);
@@ -125,6 +134,8 @@ export class TenantsService {
 
       const adminUser = {
         nationalId: input.adminNationalId,
+        phone,
+        password: input.adminPassword,
         email: input.adminEmail,
         firstName: adminFirstName,
         lastName: adminLastName,
@@ -133,7 +144,7 @@ export class TenantsService {
         tenantId: createdTenant.id,
       };
 
-      await this.userService.createUser(adminUser, this.db, {
+      await this.userService.createUser(adminUser, undefined, {
         flowType: USER_CREATION_FLOW_TYPE.INVITE,
         invitedByUserName,
         origin: createdTenant.host,

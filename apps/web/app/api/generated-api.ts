@@ -104,8 +104,12 @@ export interface RegisterBody {
    * @maxLength 10
    */
   nationalId: string;
-  /** @format email */
-  email: string;
+  email?: string | "";
+  /**
+   * @minLength 10
+   * @maxLength 24
+   */
+  phone: string;
   /**
    * @minLength 1
    * @maxLength 64
@@ -439,6 +443,98 @@ export interface MFAVerifyBody {
 export interface MFAVerifyResponse {
   data: {
     isValid: boolean;
+  };
+}
+
+export interface ChannelsResponse {
+  data: {
+    email: boolean;
+    text: boolean;
+    otp: boolean;
+  };
+}
+
+export interface RequestOtpBody {
+  /** @maxLength 24 */
+  phone: string;
+}
+
+export interface RequestOtpResponse {
+  data: {
+    accepted: boolean;
+  };
+}
+
+export interface VerifyOtpBody {
+  /** @maxLength 24 */
+  phone: string;
+  /** @pattern ^[0-9۰-۹٠-٩]{6}$ */
+  code: string;
+}
+
+export interface VerifyOtpResponse {
+  data: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    archived: boolean;
+    deletedAt: string | null;
+    profilePictureUrl: string | null;
+    shouldVerifyMFA: boolean;
+    requiresPasswordChange: boolean;
+    onboardingStatus: {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+      userId: string;
+      dashboard: boolean;
+      courses: boolean;
+      announcements: boolean;
+      profile: boolean;
+      settings: boolean;
+      providerInformation: boolean;
+    };
+    isManagingTenantAdmin: boolean;
+  };
+}
+
+export interface RedeemMobileLinkBody {
+  /**
+   * @minLength 64
+   * @maxLength 64
+   */
+  token: string;
+}
+
+export interface RedeemMobileLinkResponse {
+  data: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    archived: boolean;
+    deletedAt: string | null;
+    profilePictureUrl: string | null;
+    shouldVerifyMFA: boolean;
+    requiresPasswordChange: boolean;
+    onboardingStatus: {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+      userId: string;
+      dashboard: boolean;
+      courses: boolean;
+      announcements: boolean;
+      profile: boolean;
+      settings: boolean;
+      providerInformation: boolean;
+    };
+    isManagingTenantAdmin: boolean;
   };
 }
 
@@ -1902,8 +1998,7 @@ export interface EditDirectoryBody {
    * @maxLength 64
    */
   lastName: string;
-  /** @format email */
-  email: string;
+  email?: string | "";
 }
 
 export interface EditDirectoryResponse {
@@ -1980,6 +2075,7 @@ export interface GetRolesResponse {
 
 export interface GetUserByIdResponse {
   data: {
+    phone?: string | null;
     hasNationalId?: boolean;
     id: string;
     createdAt: string;
@@ -2032,8 +2128,9 @@ export interface UpdateUserBody {
   lastName?: string;
   groups?: string[] | null;
   managedGroupIds?: string[];
-  /** @format email */
-  email?: string;
+  email?: string | "";
+  /** @maxLength 24 */
+  phone?: string;
   roleSlugs?: string[];
   archived?: boolean;
 }
@@ -2080,8 +2177,9 @@ export interface AdminUpdateUserBody {
   lastName?: string;
   groups?: string[] | null;
   managedGroupIds?: string[];
-  /** @format email */
-  email?: string;
+  email?: string | "";
+  /** @maxLength 24 */
+  phone?: string;
   roleSlugs?: string[];
   archived?: boolean;
 }
@@ -2188,8 +2286,13 @@ export interface CreateUserBody {
    * @maxLength 10
    */
   nationalId: string;
-  /** @format email */
-  email: string;
+  email?: string | "";
+  /**
+   * @minLength 10
+   * @maxLength 24
+   */
+  phone: string;
+  password?: string;
   /**
    * @minLength 1
    * @maxLength 64
@@ -2219,7 +2322,6 @@ export interface ImportUsersResponse {
     skippedUsersAmount: number;
     importedUsersList: string[];
     skippedUsersList: {
-      /** @format email */
       email: string;
       reason: string;
     }[];
@@ -38887,8 +38989,10 @@ export interface CreateTenantBody {
    * @maxLength 10
    */
   adminNationalId: string;
-  /** @format email */
-  adminEmail: string;
+  adminEmail?: string | "";
+  /** @maxLength 24 */
+  adminPhone: string;
+  adminPassword?: string;
   /** @minLength 1 */
   adminFirstName: string;
   /** @minLength 1 */
@@ -44599,6 +44703,68 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     authControllerMfaVerify: (data: MFAVerifyBody, params: RequestParams = {}) =>
       this.request<MFAVerifyResponse, any>({
         path: `/api/auth/mfa/verify`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name AuthControllerChannels
+     * @request GET:/api/auth/channels
+     */
+    authControllerChannels: (params: RequestParams = {}) =>
+      this.request<ChannelsResponse, any>({
+        path: `/api/auth/channels`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name AuthControllerRequestOtp
+     * @request POST:/api/auth/otp/request
+     */
+    authControllerRequestOtp: (data: RequestOtpBody, params: RequestParams = {}) =>
+      this.request<RequestOtpResponse, any>({
+        path: `/api/auth/otp/request`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name AuthControllerVerifyOtp
+     * @request POST:/api/auth/otp/verify
+     */
+    authControllerVerifyOtp: (data: VerifyOtpBody, params: RequestParams = {}) =>
+      this.request<VerifyOtpResponse, any>({
+        path: `/api/auth/otp/verify`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name AuthControllerRedeemMobileLink
+     * @request POST:/api/auth/mobile-link
+     */
+    authControllerRedeemMobileLink: (data: RedeemMobileLinkBody, params: RequestParams = {}) =>
+      this.request<RedeemMobileLinkResponse, any>({
+        path: `/api/auth/mobile-link`,
         method: "POST",
         body: data,
         type: ContentType.Json,

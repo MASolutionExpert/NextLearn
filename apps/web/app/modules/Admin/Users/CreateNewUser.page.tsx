@@ -1,3 +1,5 @@
+import { mobileOf } from "@repo/shared";
+import { passwordSchema } from "~/modules/Dashboard/Settings/schema/password.schema";
 import { nationalIdOf } from "@repo/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@remix-run/react";
@@ -63,7 +65,18 @@ const createUserFormSchema = (t: TFunction) =>
       .string()
       .trim()
       .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
-    email: z.string().email("Please enter a valid email address."),
+    phone: z.string().refine((v) => !!mobileOf(v), t("sms.recipient")),
+    password: z
+      .string()
+      .refine(
+        (v) =>
+          !v ||
+          (passwordSchema.safeParse(v).success &&
+            v.length <= 64 &&
+            new TextEncoder().encode(v).length <= 72),
+        t("accessPhone.passwordRule"),
+      ),
+    email: z.string().email(t("registerView.validation.email")).or(z.literal("")),
     roleSlugs: z.array(z.string()).min(1, "Please select at least one role."),
     language: z.nativeEnum(SUPPORTED_LANGUAGES),
     managedGroupIds: z.array(z.string()).optional(),
@@ -100,6 +113,8 @@ export default function CreateNewUserPage() {
       firstName: "",
       lastName: "",
       nationalId: "",
+      phone: "",
+      password: "",
       email: "",
       roleSlugs: limited ? choices.slice(0, 1) : [],
       managedGroupIds: [],
@@ -108,10 +123,11 @@ export default function CreateNewUserPage() {
   });
 
   const onSubmit = (values: FormValues) => {
+    const data = { ...values, password: values.password || undefined };
     createUser({
       data: limited
-        ? { ...values, roleSlugs: values.roleSlugs.slice(0, 1), managedGroupIds: [] }
-        : values,
+        ? { ...data, roleSlugs: values.roleSlugs.slice(0, 1), managedGroupIds: [] }
+        : data,
     }).then(() => {
       queryClient.invalidateQueries({ queryKey: ALL_COURSES_QUERY_KEY });
       navigate("/admin/users");
@@ -210,17 +226,45 @@ export default function CreateNewUserPage() {
                   </FormItem>
                 )}
               />
+              {(["phone", "password"] as const).map((name) => (
+                <FormField
+                  key={name}
+                  control={form.control}
+                  name={name}
+                  render={({ field }) => (
+                    <FormItem className="md:col-span-2">
+                      <Label htmlFor={name}>
+                        {t(name === "phone" ? "accessPhone.phone" : "accessPhone.password")}
+                      </Label>
+                      <FormControl>
+                        <Input
+                          id={name}
+                          dir="ltr"
+                          className="text-left"
+                          type={name === "phone" ? "tel" : "password"}
+                          autoComplete={name === "phone" ? "tel" : "new-password"}
+                          required={name === "phone"}
+                          maxLength={name === "phone" ? 24 : 64}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ))}
               <FormField
                 control={form.control}
                 name="email"
                 render={({ field }) => (
                   <FormItem className="md:col-span-2">
-                    <Label htmlFor="email">{t("adminUserView.field.email")}</Label>
+                    <Label htmlFor="email">{t("accessPhone.email")}</Label>
                     <FormControl>
                       <Input
                         id="email"
                         data-testid={CREATE_USER_PAGE_HANDLES.EMAIL_INPUT}
                         type="email"
+                        dir="ltr"
                         {...field}
                       />
                     </FormControl>

@@ -1,4 +1,26 @@
 {
+  "accessPhone": {
+    "adminPassword": "Set an initial password for an organization administrator without email.",
+    "phone": "Mobile number",
+    "password": "Initial password (optional)",
+    "email": "Email (optional)",
+    "passwordRule": "Use 8–64 characters including uppercase, lowercase, a digit and a symbol (up to 72 bytes).",
+    "smsTab": "SMS sign-in",
+    "passwordTab": "Password",
+    "contactLabel": "Mobile number or email",
+    "contact": "Enter a valid mobile number or email address.",
+    "send": "Send code",
+    "code": "One-time code",
+    "change": "Change contact",
+    "resend": "Resend",
+    "linkSent": "If eligible, you will receive a one-time sign-in link for an existing account.",
+    "codeSent": "If this number is registered, enter the six-digit code within two minutes.",
+    "invalid": "Invalid or expired code. Request another code.",
+    "unavailable": "This delivery method is currently unavailable.",
+    "noLink": "Link delivery is currently unavailable.",
+    "duplicate": "This mobile number is already in use.",
+    "conflict": "This national ID or mobile number already belongs to an account."
+  },
   "identity": {
     "label": "National ID",
     "invalid": "Enter a valid 10-digit Iranian national ID.",
@@ -10,7 +32,7 @@
     "find": "Search",
     "keep": "National ID on file. Leave blank to keep it unchanged.",
     "missing": "No national ID on file. Enter the ten digits including leading zeros.",
-    "file": "Replace XXXXXXXXXX in nationalId with ten digits. Format the column as text to preserve leading zeros."
+    "file": "Include nationalId and phone. Email and password are optional. Protect files containing passwords. Missing leading zeros are restored during import."
   },
   "directoryEdit": { "edit": "Edit user" },
   "sms": {

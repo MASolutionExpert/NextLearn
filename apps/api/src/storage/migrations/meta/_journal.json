@@ -2024,6 +2024,20 @@
       "when": 1797884778105,
       "tag": "0288_maintain_person_keys",
       "breakpoints": true
+    },
+    {
+      "idx": 289,
+      "version": "7",
+      "when": 1797887151164,
+      "tag": "0289_membership_mobile_optional_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 290,
+      "version": "7",
+      "when": 1797887873916,
+      "tag": "0290_guard_membership_phone",
+      "breakpoints": true
     }
   ]
 }

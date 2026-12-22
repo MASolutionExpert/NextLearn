@@ -42,7 +42,7 @@ export default function MagicLinkPage() {
   const onSubmit = (data: CreateMagicLinkBody) =>
     createMagicLink({ data }).then(() => {
       toast({
-        description: t("magicLinkView.toast.sent"),
+        description: t("accessPhone.linkSent"),
       });
       reset();
     });
@@ -66,18 +66,19 @@ export default function MagicLinkPage() {
               {t("magicLinkView.header")}
             </CardTitle>
             <CardDescription className="mt-2 text-center text-sm text-muted-foreground w-4/5 mx-auto pt-2">
-              {t("magicLinkView.subHeader")}
+              {t("accessPhone.contact")}
             </CardDescription>
           </CardHeader>
           <CardContent className="mt-1">
             <form className="space-y-6" action="#" onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-2">
-                <Label htmlFor="email">{t("magicLinkView.field.email")}</Label>
+                <Label htmlFor="email">{t("accessPhone.contactLabel")}</Label>
                 <Input
                   id="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="user@example.com"
+                  type="text"
+                  dir="ltr"
+                  autoComplete="username"
+                  placeholder={t("accessPhone.contactLabel")}
                   data-testid={MAGIC_LINK_PAGE_HANDLES.EMAIL}
                   className={cn({ "border-red-500": errors.email })}
                   {...register("email")}

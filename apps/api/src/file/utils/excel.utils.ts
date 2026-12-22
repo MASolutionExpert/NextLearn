@@ -15,6 +15,8 @@ export function normalizeHeader(h: unknown) {
     .replace(/\r/g, " ");
   if (raw === "کد ملی" || raw === "کدملی" || raw.toLowerCase() === "nationalid")
     return "nationalId";
+  if (["شماره تماس", "موبایل", "شماره همراه", "mobile", "phoneNumber"].includes(raw))
+    return "phone";
   let normalized = "";
 
   if (/[^a-zA-Z0-9]+/.test(raw)) {

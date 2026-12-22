@@ -24,7 +24,7 @@ The main workflow begins on the auth pages. A visitor signs in, registers, follo
 - Let invited users create a password from an email link.
 - Let users request password recovery emails and set a new password from a reset link.
 - Require users with a temporary password to replace it before they can use the platform.
-- Let users request and consume magic-link emails for passwordless login.
+- Let existing users request one-time links by mobile or email. When Magic Link is disabled, users with registered mobiles can request a six-digit SMS code if the organization has enabled Kavenegar and configured its verification template.
 - Require MFA verification when a user's settings or role policy require it.
 - Support Google, Microsoft, and Slack OAuth entry points when configured.
 - Support Entra ID sign-in restricted to one organization's own Entra directory, configured separately per tenant.

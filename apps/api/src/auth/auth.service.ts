@@ -1,3 +1,6 @@
+import { MobileAccessService } from "./mobile-access.service";
+import { mobileOf } from "@repo/shared";
+import { ServiceUnavailableException } from "@nestjs/common";
 import { userNationalIds } from "src/storage/schema";
 import { nationalIdOf } from "@repo/shared";
 import {
@@ -98,6 +101,7 @@ export class AuthService {
     private jwtService: JwtService,
     private configService: ConfigService,
     private emailService: EmailService,
+    readonly mobile: MobileAccessService,
     private createPasswordService: CreatePasswordService,
     private resetPasswordService: ResetPasswordService,
     private settingsService: SettingsService,
@@ -115,7 +119,8 @@ export class AuthService {
 
   public async register({
     nationalId,
-    email,
+    phone,
+    email = "",
     firstName,
     lastName,
     password,
@@ -128,7 +133,7 @@ export class AuthService {
       .from(users)
       .where(eq(users.email, email));
 
-    if (existingUser) throw new ConflictException("registerView.toast.userAlreadyExists");
+    if (email && existingUser) throw new ConflictException("registerView.toast.userAlreadyExists");
 
     const hashedPassword = await hashPassword(password);
 
@@ -139,6 +144,7 @@ export class AuthService {
       const user = await this.createRegisteredUser(
         {
           email,
+          phone,
           nationalId,
           firstName,
           lastName,
@@ -160,15 +166,16 @@ export class AuthService {
       }
 
       const origin = await this.resolveTenantOrigin(user.tenantId);
-      await this.outboxPublisher.publish(
-        createUserNotificationEvent({
-          kind: AUTOMATION_EVENT_KINDS.WELCOME,
-          user,
-          language,
-          eventFields: { courses_link: `${origin}/courses` },
-        }),
-        trx,
-      );
+      if (email)
+        await this.outboxPublisher.publish(
+          createUserNotificationEvent({
+            kind: AUTOMATION_EVENT_KINDS.WELCOME,
+            user,
+            language,
+            eventFields: { courses_link: `${origin}/courses` },
+          }),
+          trx,
+        );
 
       return user;
     });
@@ -180,6 +187,7 @@ export class AuthService {
 
   private async createRegisteredUser(
     {
+      phone,
       nationalId,
       email,
       firstName,
@@ -191,6 +199,7 @@ export class AuthService {
   ) {
     const createdUser = await this.userService.createUser(
       {
+        phone,
         email,
         nationalId,
         firstName,
@@ -448,6 +457,8 @@ export class AuthService {
 
   public async validateUser(email: string, password: string) {
     const code = nationalIdOf(email);
+    if (!code && !email?.includes("@"))
+      throw new UnauthorizedException("auth.error.invalidEmailOrPassword");
     await this.loginMethodsService.assertLoginMethodEnabled(LOGIN_METHODS.PASSWORD);
     const [userWithCredentials] = await this.db
       .select({
@@ -976,9 +987,24 @@ export class AuthService {
 
   async createMagicLink(email: string) {
     await this.loginMethodsService.assertLoginMethodEnabled(LOGIN_METHODS.MAGIC_LINK);
+    const phone = mobileOf(email);
+    email = email.trim();
+    if (!phone && (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) || email.length > 254))
+      throw new BadRequestException("accessPhone.contact");
+    const channels = await this.mobile.channels();
+    if (phone ? !channels.text : !channels.email)
+      throw new ServiceUnavailableException("accessPhone.unavailable");
+    if (!(await this.mobile.reserve(phone ?? email.toLowerCase()))) return;
+    const user = phone ? undefined : await this.userService.getUserByEmail(email);
+    if (phone) {
+      const member = await this.mobile.account(phone);
+      if (!member || member.archived) return;
+      const origin = (await this.resolveTenantOrigin(this.mobile.tenant())).replace(/\/$/, "");
+      const grant = await this.mobile.grant(phone, member.id);
+      await this.mobile.text(phone, origin + "/auth/login#access=" + grant);
+      return;
+    }
     try {
-      const user = await this.userService.getUserByEmail(email);
-
       if (!user || user.archived) return;
 
       const branding = await this.emailService.getDefaultEmailProperties(user.tenantId, user.id);
@@ -1070,16 +1096,50 @@ export class AuthService {
       },
     );
 
+    return this.finishLink(
+      response,
+      user,
+      { accessToken, refreshToken, shouldVerifyMFA },
+      USER_LOGIN_METHOD.MAGIC_LINK,
+    );
+  }
+
+  async mobileLogin(
+    response: Response,
+    input: { phone: string; code: string } | { token: string },
+  ) {
+    const viaCode = "code" in input;
+    let id: string;
+    if (viaCode) id = await this.mobile.verify(input.phone, input.code);
+    else {
+      await this.loginMethodsService.assertLoginMethodEnabled(LOGIN_METHODS.MAGIC_LINK);
+      const grant = await this.mobile.redeem(input.token);
+      const member = await this.mobile.account(grant.contact);
+      if (!member || member.archived || member.id !== grant.userId)
+        throw new UnauthorizedException("magicLink.error.invalidToken");
+      id = member.id;
+    }
+    const user = await this.userService.getUserById(id);
+    if (user.archived) throw new UnauthorizedException("user.error.archived");
+    const method = viaCode ? USER_LOGIN_METHOD.SMS : USER_LOGIN_METHOD.MAGIC_LINK;
+    const tokens = await this.getTokens(user, { rememberMe: false, loginMethod: method });
+    return this.finishLink(response, user, tokens, method);
+  }
+  private async finishLink(
+    response: Response,
+    user: Awaited<ReturnType<UserService["getUserById"]>>,
+    { accessToken, refreshToken, shouldVerifyMFA }: Awaited<ReturnType<AuthService["getTokens"]>>,
+    method: "sms" | "magic_link",
+  ) {
     const { id: userId, email } = user;
     const { roleSlugs, permissions } = await this.permissionsService.getUserAccess(userId);
-
     const onboardingStatus = await this.userService.getAllOnboardingStatus(userId);
 
     if (!shouldVerifyMFA)
       await this.outboxPublisher.publish(
         new UserLoginEvent({
           userId,
-          method: USER_LOGIN_METHOD.MAGIC_LINK,
+          method,
           actor: {
             userId,
             email,
@@ -1104,7 +1164,12 @@ export class AuthService {
       };
     }
 
-    this.tokenService.setTokenCookies(response, accessToken, refreshToken, true);
+    this.tokenService.setTokenCookies(
+      response,
+      accessToken,
+      refreshToken,
+      method === USER_LOGIN_METHOD.MAGIC_LINK,
+    );
 
     return {
       ...user,

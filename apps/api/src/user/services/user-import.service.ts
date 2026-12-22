@@ -1,4 +1,8 @@
-import { nationalIdOf } from "@repo/shared";
+import { TypeCompiler } from "@sinclair/typebox/compiler";
+import { passwordSchema } from "src/auth/schemas/password.schema";
+import hashPassword from "src/common/helpers/hashPassword";
+import { credentials } from "src/storage/schema";
+import { importedNationalId, mobileOf } from "@repo/shared";
 import { userNationalIds } from "src/storage/schema";
 import { saveIdentities } from "../national-identity";
 import { inArray } from "drizzle-orm";
@@ -74,10 +78,12 @@ export class UserImportService {
     usersDataFile: Express.Multer.File,
     creator: CurrentUserType,
   ): Promise<ImportUserResponse> {
-    const usersData = await this.fileService.parseExcelFile<typeof importUserSchema>(
-      usersDataFile,
-      importUserSchema,
-    );
+    const usersData = (
+      await this.fileService.parseExcelFile<typeof importUserSchema>(
+        usersDataFile,
+        importUserSchema,
+      )
+    ).map((row) => ({ ...row, phone: mobileOf(row.phone) ?? "", email: row.email ?? "" }));
 
     const { createdUsers, skippedUsers } = await this.db.transaction(async (trx) => {
       const { validUsers, skippedUsers } = await this.validateImportRows(usersData, creator, trx);
@@ -105,7 +111,10 @@ export class UserImportService {
     return {
       importedUsersAmount: createdUsers.length,
       skippedUsersAmount: skippedUsers.length,
-      importedUsersList: createdUsers.map(({ createdUser }) => createdUser.email),
+      importedUsersList: createdUsers.map(
+        ({ createdUser }) =>
+          createdUser.email || [createdUser.firstName, createdUser.lastName].join(" "),
+      ),
       skippedUsersList: skippedUsers,
     };
   }
@@ -137,13 +146,20 @@ export class UserImportService {
     ]);
 
     const codes = usersData
-      .map((row) => nationalIdOf(row.nationalId))
+      .map((row) => importedNationalId(row.nationalId))
       .filter((id): id is string => !!id);
     const existing = codes.length
       ? await trx
           .select({ code: userNationalIds.nationalId })
           .from(userNationalIds)
           .where(inArray(userNationalIds.nationalId, codes))
+      : [];
+    const phones = usersData.map((row) => row.phone).filter(Boolean);
+    const existingPhones = phones.length
+      ? await trx
+          .select({ phone: userNationalIds.phone })
+          .from(userNationalIds)
+          .where(inArray(userNationalIds.phone, phones))
       : [];
     const existingEmails = new Set(usersWithExistingEmails.map(({ email }) => email));
     const rolesByNormalizedSlug = this.mapResolvedRolesByNormalizedSlug(resolvedImportData.roles);
@@ -154,6 +170,7 @@ export class UserImportService {
     );
 
     return {
+      phones: new Set(existingPhones.map((row) => row.phone ?? "")),
       nationalIds: new Set(existing.map((row) => row.code ?? "")),
       existingEmails,
       rolesByNormalizedSlug,
@@ -192,7 +209,8 @@ export class UserImportService {
       }
 
       rowResolutionContext.nationalIds.add(importRowResolution.validUser.nationalId);
-      acceptedImportEmails.add(userData.email);
+      rowResolutionContext.phones.add(userData.phone);
+      if (userData.email) acceptedImportEmails.add(userData.email);
       validUsers.push(importRowResolution.validUser);
     }
 
@@ -235,17 +253,27 @@ export class UserImportService {
     return groupsByNormalizedName;
   }
 
+  private readonly passwordValidator = TypeCompiler.Compile(passwordSchema);
   private resolveImportRow(
     userData: UserImportParsedRow,
     context: UserImportRowResolutionContext,
   ): UserImportRowResolutionResult {
     const { existingEmails, isTrainerRoleAvailable, acceptedImportEmails } = context;
 
-    const nationalId = nationalIdOf(userData.nationalId);
+    if (
+      userData.password &&
+      (!this.passwordValidator.Check(userData.password) ||
+        Buffer.byteLength(userData.password) > 72)
+    )
+      return this.skipImportRow(userData.email, "accessPhone.passwordRule");
+    const nationalId = importedNationalId(userData.nationalId);
+    if (!userData.phone) return this.skipImportRow(userData.email, "sms.recipient");
+    if (context.phones.has(userData.phone))
+      return this.skipImportRow(userData.email, "accessPhone.duplicate");
     if (!nationalId) return this.skipImportRow(userData.email, "identity.invalid");
     if (context.nationalIds.has(nationalId))
       return this.skipImportRow(userData.email, "identity.duplicate");
-    if (existingEmails.has(userData.email)) {
+    if (userData.email && existingEmails.has(userData.email)) {
       return this.skipImportRow(userData.email, "files.import.userFailReason.alreadyExists");
     }
 
@@ -362,7 +390,8 @@ export class UserImportService {
       .where(eq(users.id, creator.userId));
     const invitingName = inviter ? `${inviter.firstName} ${inviter.lastName}`.trim() : "Admin";
     const recipients: NotificationRecipient[] = [];
-    for (const { createdUser, newUsersLanguage } of createdUsers) {
+    for (const { createdUser, newUsersLanguage, hasPassword } of createdUsers) {
+      if (hasPassword || !createdUser.email) continue;
       const accountActionIntentId =
         await this.notificationAccountActionService.createNotificationAccountActionIntent(
           {
@@ -390,14 +419,15 @@ export class UserImportService {
         accountActionIntentId,
       });
     }
-    await this.outboxPublisher.publish(
-      new NotificationEvent({
-        occurrenceId: randomUUID(),
-        kind: AUTOMATION_EVENT_KINDS.USER_INVITE,
-        recipients,
-      }),
-      trx,
-    );
+    if (recipients.length)
+      await this.outboxPublisher.publish(
+        new NotificationEvent({
+          occurrenceId: randomUUID(),
+          kind: AUTOMATION_EVENT_KINDS.USER_INVITE,
+          recipients,
+        }),
+        trx,
+      );
 
     await this.outboxPublisher.publish(
       new UsersImportEvent({
@@ -456,9 +486,10 @@ export class UserImportService {
     }
 
     return createdUserImportRows.map(({ importRow, createdUser }) => ({
+      hasPassword: !!importRow.password,
       createdUser,
       newUsersLanguage:
-        createUserSettings.settingsByEmail.get(importRow.email)?.newUsersLanguage ??
+        createUserSettings.settingsByIdentity.get(importRow.nationalId)?.newUsersLanguage ??
         SUPPORTED_LANGUAGES.EN,
       groupIds: importRow.groupIds ?? [],
     }));
@@ -468,19 +499,20 @@ export class UserImportService {
     userImportRows: CreateUsersCoreBulkItem[],
     trx: DatabasePg,
   ) {
-    const userInsertRows = this.prepareUserInsertRows(userImportRows);
+    const userInsertRows = this.prepareUserInsertRows(userImportRows).map((row) => ({
+      ...row,
+      id: randomUUID(),
+    }));
     const createdUsers = await this.userImportRepository.insertUsers(userInsertRows, trx);
 
     if (createdUsers.length !== userImportRows.length) {
       throw new InternalServerErrorException("common.toast.somethingWentWrong");
     }
 
-    const createdUserByEmail = new Map(
-      createdUsers.map((createdUser) => [createdUser.email, createdUser]),
-    );
+    const byId = new Map(createdUsers.map((user) => [user.id, user]));
 
-    const paired = userImportRows.map((importRow) => {
-      const createdUser = createdUserByEmail.get(importRow.email);
+    const paired = userImportRows.map((importRow, index) => {
+      const createdUser = byId.get(userInsertRows[index].id);
 
       if (!createdUser) {
         throw new InternalServerErrorException("common.toast.somethingWentWrong");
@@ -494,8 +526,17 @@ export class UserImportService {
         userId: createdUser.id,
         tenantId: createdUser.tenantId,
         nationalId: importRow.nationalId,
+        phone: importRow.phone,
       })),
     );
+    for (const { importRow, createdUser } of paired) {
+      if (importRow.password)
+        await trx.insert(credentials).values({
+          userId: createdUser.id,
+          tenantId: createdUser.tenantId,
+          password: await hashPassword(importRow.password),
+        });
+    }
     return paired;
   }
 
@@ -505,6 +546,8 @@ export class UserImportService {
     return userImportRows.map(
       ({
         nationalId: _nationalId,
+        phone: _phone,
+        password: _password,
         groupIds: _groupIds,
         roleIds: _roleIds,
         roleSlugs: _roleSlugs,
@@ -599,7 +642,7 @@ export class UserImportService {
           .otherwise(() => undefined);
 
         return [
-          importRow.email,
+          importRow.nationalId,
           {
             newUsersLanguage,
             settingsOverride,
@@ -615,14 +658,18 @@ export class UserImportService {
     context: Exclude<CreateUserContext, { flowType: typeof USER_CREATION_FLOW_TYPE.REGISTRATION }>,
     trx: DatabasePg,
   ) {
-    const settingsByEmail = await this.resolveCreateUsersSettingsBulk(userImportRows, context, trx);
+    const settingsByIdentity = await this.resolveCreateUsersSettingsBulk(
+      userImportRows,
+      context,
+      trx,
+    );
 
     return {
-      settingsByEmail,
+      settingsByIdentity,
       userSettings: createdUserImportRows.map(({ importRow, createdUser }) => ({
         userId: createdUser.id,
         roleSlugs: importRow.roleSlugs,
-        customSettings: settingsByEmail.get(importRow.email)?.settingsOverride,
+        customSettings: settingsByIdentity.get(importRow.nationalId)?.settingsOverride,
       })),
     };
   }

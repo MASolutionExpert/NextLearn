@@ -10,6 +10,7 @@ export type MagicLinkToken = InferSelectModel<typeof magicLinkTokens>;
 
 export type RegisterUserWithHashedPasswordInput = {
   nationalId: string;
+  phone: string;
   email: string;
   firstName: string;
   lastName: string;

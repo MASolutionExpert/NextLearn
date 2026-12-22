@@ -76,6 +76,7 @@ export default function RegisterPage() {
       firstName: "",
       lastName: "",
       nationalId: "",
+      phone: "",
       email: "",
       password: "",
       language: selectedLanguage,
@@ -133,7 +134,7 @@ export default function RegisterPage() {
      * We need to remove birthday from register data because we don't process personal data
      */
     const { birthday: _birthday, ...registerData } = data;
-    registerUser({ data: registerData });
+    registerUser({data:registerData});
   };
 
   const maxBirthdayDate = useMemo(() => {
@@ -296,10 +297,25 @@ export default function RegisterPage() {
                     )}
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="email">{t("registerView.field.email")}</Label>
+                    <Label htmlFor="phone">{t("accessPhone.phone")}</Label>
+                    <Input
+                      id="phone" required
+                      type="tel"
+                      dir="ltr"
+                      className="text-left"
+                      autoComplete="tel"
+                      {...register("phone")}
+                    />
+                    {errors.phone?.message && (
+                      <FormValidationError message={errors.phone.message} />
+                    )}
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="email">{t("accessPhone.email")}</Label>
                     <Input
                       id="email"
                       type="email"
+                      dir="ltr"
                       placeholder="user@example.com"
                       data-testid={REGISTER_PAGE_HANDLES.EMAIL}
                       {...register("email")}
@@ -314,6 +330,7 @@ export default function RegisterPage() {
                     <Input
                       id="password"
                       type="password"
+                      dir="ltr"
                       data-testid={REGISTER_PAGE_HANDLES.PASSWORD}
                       {...register("password")}
                     />

@@ -193,7 +193,9 @@ export const users = pgTable(
     tenantId,
   },
   withTenantIdIndex("users", (table) => ({
-    emailUniqueIdx: uniqueIndex("users_tenant_id_email_unique_idx").on(table.tenantId, table.email),
+    emailUniqueIdx: uniqueIndex("users_tenant_email_present")
+      .on(table.tenantId, table.email)
+      .where(sql`${table.email} <> ''`),
   })),
 );
 
@@ -212,9 +214,11 @@ export const userNationalIds = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     tenantId,
     nationalId: varchar("national_id", { length: 10 }).references(() => nationalPersons.nationalId),
+    phone: varchar("phone", { length: 11 }),
     bootstrap: boolean("bootstrap").notNull().default(false),
   },
   (t) => ({
+    phoneUnique: uniqueIndex("membership_phone_unique").on(t.tenantId, t.phone),
     membership: uniqueIndex("national_id_membership").on(t.tenantId, t.nationalId),
     initial: uniqueIndex("one_bootstrap_account")
       .on(t.bootstrap)

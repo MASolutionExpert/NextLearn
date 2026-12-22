@@ -1,3 +1,4 @@
+import { mobileOf } from "@repo/shared";
 import { nationalIdOf } from "@repo/shared";
 import { Input } from "~/components/ui/input";
 import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
@@ -124,6 +125,7 @@ const User = () => {
   if (!user) throw new Error(t("adminUserView.error.userNotFound"));
 
   const onSubmit = (data: UpdateUserBody) => {
+    if (!data.phone || data.phone === user.phone) delete data.phone;
     if (!data.nationalId) delete data.nationalId;
     updateUser({ data, userId: id }).then(() => {
       resetField("nationalId", { defaultValue: "" });
@@ -211,6 +213,22 @@ const User = () => {
               <div className="grid gap-4 md:grid-cols-2">
                 {actor?.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN) && (
                   <div className="md:col-span-2">
+                    <Label htmlFor="phone">{t("accessPhone.phone")}</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      dir="ltr"
+                      className="mb-3 text-left"
+                      defaultValue={user.phone ?? ""}
+                      {...register("phone", {
+                        validate: (v) => !v || !!mobileOf(v) || t("sms.recipient"),
+                      })}
+                    />
+                    {errors.phone && (
+                      <p role="alert" className="text-sm text-destructive">
+                        {errors.phone.message}
+                      </p>
+                    )}
                     <Label
                       htmlFor="nationalId"
                       className="mb-2 inline-block text-xs font-semibold uppercase tracking-wide text-neutral-500"

@@ -1,3 +1,6 @@
+import { userNationalIds } from "src/storage/schema";
+import { iranMobile } from "src/env/services/kavenegar.service";
+import { eq as equalTo } from "drizzle-orm";
 import { requireNationalId, saveIdentities } from "./national-identity";
 import {
   BadRequestException,
@@ -157,7 +160,7 @@ export class UserService {
   public async editDirectory(
     actor: CurrentUserType,
     id: UUIDType,
-    data: Pick<Required<UpdateUserBody>, "firstName" | "lastName" | "email">,
+    data: Pick<CreateUserBody, "firstName" | "lastName" | "email">,
   ) {
     if (actor.userId === id || !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR))
       throw new ForbiddenException();
@@ -165,7 +168,11 @@ export class UserService {
     if (!firstName.trim() || !lastName.trim()) throw new BadRequestException();
     await this.updateUser(
       id,
-      { firstName: firstName.trim(), lastName: lastName.trim(), email },
+      {
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        ...(email !== undefined ? { email } : {}),
+      },
       actor,
     );
     return { id };
@@ -306,11 +313,27 @@ export class UserService {
 
       const {
         nationalId,
+        phone,
         groups,
         managedGroupIds: _managedGroupIds,
         roleSlugs,
         ...userData
       } = data;
+      if (nationalId !== undefined || phone !== undefined) {
+        if (!actor?.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) || actor.isSupportMode)
+          throw new ForbiddenException();
+        const [membership] = await trx
+          .select({
+            phone: userNationalIds.phone,
+            code: userNationalIds.nationalId,
+            bootstrap: userNationalIds.bootstrap,
+          })
+          .from(userNationalIds)
+          .where(equalTo(userNationalIds.userId, id));
+        if (!phone && !membership?.phone && !membership?.bootstrap)
+          throw new BadRequestException("sms.recipient");
+        if (!nationalId && !membership?.code) throw new BadRequestException("identity.incomplete");
+      }
       if (nationalId !== undefined) {
         if (!actor?.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) || actor.isSupportMode)
           throw new ForbiddenException();
@@ -321,12 +344,29 @@ export class UserService {
               userId: id,
               tenantId: existingUser.tenantId,
               nationalId: requireNationalId(nationalId),
+              phone: phone ? iranMobile(phone) : undefined,
             },
           ],
           true,
         );
       }
 
+      if (phone !== undefined) {
+        if (!actor?.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) || actor.isSupportMode)
+          throw new ForbiddenException();
+        try {
+          const result = await trx
+            .update(userNationalIds)
+            .set({ phone: iranMobile(phone) })
+            .where(equalTo(userNationalIds.userId, id))
+            .returning({ id: userNationalIds.userId });
+          if (!result.length) throw new BadRequestException("identity.incomplete");
+        } catch (error) {
+          if ((error as { code?: string }).code === "23505")
+            throw new ConflictException("accessPhone.duplicate");
+          throw error;
+        }
+      }
       const hasUserDataToUpdate = Object.keys(userData).length > 0;
       const updatedUserRow = hasUserDataToUpdate
         ? await this.userRepository.updateUser(id, userData, trx)
@@ -552,15 +592,20 @@ export class UserService {
   }
 
   public async createUser(
-    input: Omit<CreateUserBody, "nationalId"> & { nationalId?: string },
+    input: Omit<CreateUserBody, "nationalId" | "phone"> & { nationalId?: string; phone?: string },
     dbInstance?: DatabasePg,
     context: CreateUserContext = { flowType: USER_CREATION_FLOW_TYPE.PASSWORD_REMINDER },
   ) {
-    let data: CreateUserBody = { ...input, nationalId: requireNationalId(input.nationalId) };
+    if (!input.phone) throw new BadRequestException("sms.recipient");
+    let data: CreateUserBody = {
+      ...input,
+      phone: iranMobile(input.phone),
+      nationalId: requireNationalId(input.nationalId),
+    };
     if (context.flowType === USER_CREATION_FLOW_TYPE.ADMIN)
       data = authorizeCreation(context.creator, data);
     const createUser = async (trx: DatabasePg) => {
-      await this.assertUserEmailAvailable(data.email, trx);
+      if (data.email) await this.assertUserEmailAvailable(data.email, trx);
 
       const { createdUser, newUsersLanguage } = await this.createUserCore(trx, data, context);
       if (context.flowType === USER_CREATION_FLOW_TYPE.REGISTRATION) return createdUser;
@@ -587,7 +632,8 @@ export class UserService {
           trx,
         );
       }
-      await this.publishAccountSetupNotification(createdUser, newUsersLanguage, context, trx);
+      if (createdUser.email && !data.password)
+        await this.publishAccountSetupNotification(createdUser, newUsersLanguage, context, trx);
 
       return createdUser;
     };
@@ -951,13 +997,25 @@ export class UserService {
     data: CreateUserBody,
     context: CreateUserContext,
   ): Promise<CreateUserCoreResult> {
-    const { nationalId, roleSlugs, managedGroupIds = [], ...userData } = data;
-    const createdUser = await this.userRepository.insertUser(userData, trx);
+    const { nationalId, phone, password, roleSlugs, managedGroupIds = [], ...userData } = data;
+    const createdUser = await this.userRepository.insertUser(
+      { ...userData, email: userData.email ?? "" },
+      trx,
+    );
 
     if (!createdUser) throw new InternalServerErrorException("common.toast.somethingWentWrong");
 
     const userScope = { userId: createdUser.id, tenantId: createdUser.tenantId };
-    await saveIdentities(trx, [{ ...userScope, nationalId }]);
+    await saveIdentities(trx, [{ ...userScope, nationalId, phone }]);
+    if (password && context.flowType !== USER_CREATION_FLOW_TYPE.REGISTRATION) {
+      if (Buffer.byteLength(password) > 72)
+        throw new BadRequestException("accessPhone.passwordRule");
+      await this.userAccountRepository.insertCredential(
+        createdUser.id,
+        await hashPassword(password),
+        trx,
+      );
+    }
 
     await this.userLimitService.enforceTenantUserLimit(createdUser.tenantId, trx);
 

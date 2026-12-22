@@ -1,3 +1,4 @@
+import { passwordSchema } from "src/auth/schemas/password.schema";
 import {
   ACTIVITY_LOG_ACTION_TYPES,
   SUPPORT_USER_SCOPES,
@@ -101,7 +102,9 @@ export const createTenantSchema = Type.Object(
     maxUsers: Type.Optional(tenantMaxUsersSchema),
     maxUsersOverflowPercentage: Type.Optional(tenantMaxUsersOverflowPercentageSchema),
     adminNationalId: Type.String({ minLength: 10, maxLength: 10 }),
-    adminEmail: Type.String({ format: "email" }),
+    adminEmail: Type.Optional(Type.Union([Type.String({ format: "email" }), Type.Literal("")])),
+    adminPhone: Type.String({ maxLength: 24 }),
+    adminPassword: Type.Optional(passwordSchema),
     adminFirstName: Type.String({ minLength: 1 }),
     adminLastName: Type.String({ minLength: 1 }),
     adminLanguage: Type.Optional(Type.Enum(SUPPORTED_LANGUAGES)),

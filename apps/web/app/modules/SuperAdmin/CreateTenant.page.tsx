@@ -47,6 +47,8 @@ export default function CreateTenantPage() {
       adminLastName: "",
       adminNationalId: "",
       adminEmail: "",
+      adminPhone: "",
+      adminPassword: "",
     },
   });
 
@@ -59,6 +61,7 @@ export default function CreateTenantPage() {
     await createTenant({
       data: {
         ...tenant,
+        adminPassword: tenant.adminPassword || undefined,
         accessEndsAt: toAccessEndsAt(accessEndsAt),
         maxUsers: toMaxUsers(maxUsers),
         maxUsersOverflowPercentage: toMaxUsersOverflowPercentage(maxUsersOverflowPercentage),
@@ -159,16 +162,36 @@ export default function CreateTenantPage() {
                     />
                   )}
                 />
+                {(["adminPhone", "adminPassword"] as const).map((name) => (
+                  <TenantFormField
+                    key={name}
+                    control={form.control}
+                    name={name}
+                    label={t(name === "adminPhone" ? "accessPhone.phone" : "accessPhone.password")}
+                    className="md:col-span-2"
+                    renderControl={(field) => (
+                      <Input
+                        id={name}
+                        type={name === "adminPhone" ? "tel" : "password"}
+                        autoComplete={name === "adminPhone" ? "tel" : "new-password"}
+                        dir="ltr"
+                        className="text-left"
+                        {...field}
+                      />
+                    )}
+                  />
+                ))}
                 <TenantFormField
                   control={form.control}
                   name="adminEmail"
-                  label={t("superAdminTenantsView.form.adminEmail")}
+                  label={t("accessPhone.email")}
                   className="md:col-span-2"
                   renderControl={(field) => (
                     <Input
                       data-testid={TENANT_FORM_HANDLES.ADMIN_EMAIL_INPUT}
                       id="adminEmail"
                       type="email"
+                      dir="ltr"
                       {...field}
                     />
                   )}

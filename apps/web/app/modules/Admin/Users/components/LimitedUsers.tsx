@@ -101,7 +101,7 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
                     <Badge variant="outline">
                       {t(user.role === "trainer" ? "common.roles.trainer" : "common.roles.student")}
                     </Badge>
-                    {user.canEdit && user.email && (
+                    {user.canEdit && (
                       <Button
                         size="sm"
                         variant="outline"
@@ -111,7 +111,7 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
                             id: user.id,
                             firstName: user.firstName,
                             lastName: user.lastName,
-                            email: user.email!,
+                            email: user.email ?? "",
                           });
                         }}
                       >
@@ -159,7 +159,7 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
                 <div key={field} className="grid gap-2">
                   <Label htmlFor={"edit-" + field}>{t(`adminUserView.field.${field}`)}</Label>
                   <Input
-                    required
+                    required={field !== "email"}
                     disabled={edit.isPending}
                     id={"edit-" + field}
                     type={field === "email" ? "email" : "text"}

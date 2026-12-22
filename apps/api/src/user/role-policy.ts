@@ -30,8 +30,8 @@ export function authorizeCreation(actor: CurrentUserType, input: CreateUserBody)
     input.managedGroupIds?.length
   )
     throw new ForbiddenException("auth.error.missingPermission");
-  const { nationalId, email, firstName, lastName, language } = input;
-  return { nationalId, email, firstName, lastName, language, roleSlugs: [target] };
+  const { nationalId, phone, password, email, firstName, lastName, language } = input;
+  return { nationalId, phone, password, email, firstName, lastName, language, roleSlugs: [target] };
 }
 
 const protectedGrants = new Set<PermissionKey>([

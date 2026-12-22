@@ -27,13 +27,19 @@ Test connection checks SMTP authentication or SES quota access. Send test email 
 
 ## National identity
 
-Use the ten-digit Iranian national ID as text in the `nationalId` field, including the leading zeros. CSV and XLSX imports accept the same header. The organization creation API takes `adminNationalId`. For password sign-in the existing `email` parameter accepts either identifier. Registration and invitations still require email. Pre-provision accounts for providers that cannot supply a national ID. Existing accounts without an ID need administrator completion before sign-in, except the installation administrator.
+New users need a ten-digit Iranian national ID and a mobile number. Keep both as text in spreadsheets. CSV and XLSX import accepts `nationalId`, `phone`, `firstName`, `lastName`, `role`, optional `email`, optional `password`, `groups` and `language`. Import restores omitted leading zeros before checksum validation. Use an Iranian mobile number with or without the initial zero. A number is unique within its organization. Protect any file containing passwords and delete it securely after import. Only administrators can change the login number. Editing a public contact number does not change it.
+
+The organization API takes `adminNationalId`, `adminPhone` and either `adminEmail` or `adminPassword`. Password sign-in accepts email or national ID in the existing `email` parameter. Existing accounts without an ID need administrator completion before sign-in, except the installation administrator.
 
 The [Persian Tools checksum reference](https://persian-tools.js.org/functions/verifyIranianNationalId.html) describes the control digit. NextLearn accepts Persian, Arabic and Latin digits, requires all ten positions and rejects uniform sequences. This check cannot establish identity or ownership. Access to database backups and logs containing user search terms should be restricted.
 
 ## Initial password
 
-Creating a user through Users schedules an email invitation with a password setup link. Configure delivery and verify the invitation workflow before onboarding. Password login requires an email address. SMS configuration alone does not enable sign-in.
+Users may receive an initial password during account creation. Without one, accounts with an email address receive a password setup invitation through the configured mail transport. Accounts without email can use SMS when enabled.
+
+## SMS and one-time links
+
+Configure Kavenegar in Settings → Environments before onboarding mobile-only users. With Magic Link off, SMS requires an enabled key and an approved verification template. Codes expire in two minutes, allow five attempts and can be consumed once. With Magic Link on, existing accounts can request a link by SMS or configured email. SMS links expire after ten minutes. Unknown contacts do not create accounts. Password login remains available when enabled. The installation administrator can still sign in without a mobile number.
 
 ## Role permissions
 

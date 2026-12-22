@@ -19,7 +19,7 @@ The main workflow starts on the admin users page. An administrator finds users t
 ## Feature Functions
 
 - Browse, search, filter, sort, paginate, and select users.
-- Create individual users with a ten-digit Iranian national ID, name, email, language, and one or more roles.
+- Create individual users with a ten-digit Iranian national ID, mobile number, name, language and one or more roles. Email and initial password are optional.
 - Import many users from an Excel/CSV-style file and show imported versus skipped results.
 - Update a user's identity fields, status, roles, and groups.
 - Bulk-update roles for selected users.

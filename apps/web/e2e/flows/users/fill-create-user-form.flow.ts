@@ -26,6 +26,7 @@ export const fillCreateUserFormFlow = async (
     await page.getByTestId(CREATE_USER_PAGE_HANDLES.LAST_NAME_INPUT).fill(lastName);
   }
 
+  if(nationalId!==undefined)await page.locator("#phone").fill("09121234567");
   if (nationalId !== undefined) await page.locator("#nationalId").fill(nationalId);
 
   if (email !== undefined) {

@@ -67,6 +67,7 @@ export class UserPasswordEmailRepository {
       .where(
         and(
           inArray(users.id, userIds),
+          sql`${users.email} <> ''`,
           eq(users.archived, false),
           isNull(users.deletedAt),
           this.getCredentialsFilter(options.hasCredentials),

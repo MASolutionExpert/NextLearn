@@ -3,6 +3,7 @@ import type { ActorUserType } from "src/common/types/actor-user.type";
 
 export const USER_LOGIN_METHOD = {
   PASSWORD: "password",
+  SMS: "sms",
   PROVIDER: "provider",
   REFRESH_TOKEN: "refresh_token",
   MAGIC_LINK: "magic_link",

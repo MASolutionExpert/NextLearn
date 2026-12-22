@@ -7,7 +7,8 @@ import { passwordSchema } from "./password.schema";
 
 export const createAccountSchema = Type.Object({
   nationalId: Type.String({ minLength: 10, maxLength: 10 }),
-  email: Type.String({ format: "email" }),
+  email: Type.Optional(Type.Union([Type.String({ format: "email" }), Type.Literal("")])),
+  phone: Type.String({ minLength: 10, maxLength: 24 }),
   firstName: Type.String({ minLength: 1, maxLength: 64 }),
   lastName: Type.String({ minLength: 1, maxLength: 64 }),
   password: passwordSchema,
