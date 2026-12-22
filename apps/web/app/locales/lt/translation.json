@@ -27,8 +27,8 @@
     "label": "National ID",
     "invalid": "Enter a valid 10-digit Iranian national ID.",
     "duplicate": "This national ID is already registered in this organization.",
-    "login": "Email or national ID",
-    "loginInvalid": "Enter a valid email address or national ID.",
+    "login": "Asmens kodas arba el. paštas",
+    "loginInvalid": "Įveskite galiojantį asmens kodą arba el. paštą.",
     "incomplete": "Ask an administrator to complete your national ID before signing in.",
     "search": "Search by name, national ID, phone or email",
     "find": "Search",
@@ -2908,7 +2908,7 @@
         "passwordReset": "Siųskite slaptažodžio atkūrimo el. laiškus pasirinktiems naudotojams su esamais slaptažodžiais. Naudotojai be slaptažodžių bus praleisti.",
         "passwordCreation": "Pakartotinai siųskite slaptažodžio sukūrimo el. laiškus pasirinktiems naudotojams be slaptažodžių. Naudotojai su esamais slaptažodžiais bus praleisti.",
         "archive": "Ar tikrai norite archyvuoti šias paskyras?",
-        "import": "Įkelkite .csv arba .xlsx failą su šiais stulpeliais: vardas, pavardė, el. pašto adresas, vaidmuo (admin, student arba content_creator), grupės (\"group1,group2\"), kalba (en arba pl).",
+        "import": "Įkelkite CSV arba XLSX failą pagal pavyzdį.",
         "noUsersImported": "Naudotojų nebuvo importuota.",
         "noUsersSkipped": "Nebuvo praleistas nė vienas vartotojas."
       },
@@ -2917,7 +2917,7 @@
         "role": "Pasirinkite vaidmenį"
       },
       "note": {
-        "import": "Pastaba: esami vartotojai bus praleisti. Jei grupė nurodyta ir jos nėra, nauja grupė nebus sukurta. Kalbos laukas yra neprivalomas; jei nepateikta arba ji neteisinga, numatytoji kalba bus nustatyta į administratoriaus kalbą."
+        "import": "Esamos paskyros ir nežinomos grupės praleidžiamos. Naudokite tik leidžiamus vaidmenis."
       },
       "sampleFile": {
         "filename": "vartotoju-importo-pavyzdys.csv",

@@ -1,7 +1,7 @@
 import { matchesUser } from "src/common/helpers/matchesUser";
 import { userNationalIds } from "src/storage/schema";
 import { Inject, Injectable } from "@nestjs/common";
-import { PERMISSIONS, type SupportedLanguages } from "@repo/shared";
+import { SYSTEM_ROLE_SLUGS, type SupportedLanguages } from "@repo/shared";
 import { and, count, eq, getTableColumns, inArray, isNull, sql, type SQL } from "drizzle-orm";
 import { alias, type AnyPgColumn } from "drizzle-orm/pg-core";
 
@@ -9,10 +9,6 @@ import { DatabasePg, type UUIDType } from "src/common";
 import { getGroupFilterConditions } from "src/common/helpers/getGroupFilterConditions";
 import { getSortOptions } from "src/common/helpers/getSortOptions";
 import { getGroupManagerCourseScopeCondition } from "src/common/permissions/group-manager-scope.utils";
-import {
-  userHasPermissionCondition,
-  userLacksAnyPermissionsCondition,
-} from "src/common/permissions/permission-sql.utils";
 import { LocalizationService } from "src/localization/localization.service";
 import { DB } from "src/storage/db/db.providers";
 import {
@@ -278,6 +274,7 @@ export class UserRepository {
   }
 
   async findActiveUserByEmail(email: string) {
+    if (!email?.trim()) return undefined;
     const [user] = await this.db
       .select()
       .from(users)
@@ -288,6 +285,7 @@ export class UserRepository {
 
   /** Deleted users count too: their anonymized email is unique, but the original row stays. */
   async findUserIdByEmail(email: string, dbInstance: DatabasePg = this.db) {
+    if (!email?.trim()) return undefined;
     const [user] = await dbInstance
       .select({ id: users.id })
       .from(users)
@@ -315,30 +313,35 @@ export class UserRepository {
       .where(and(inArray(users.id, userIds), eq(users.archived, false), isNull(users.deletedAt)));
   }
 
-  /** Students are users who learn but neither author courses nor use the learning mode. */
-  async findActiveStudentIds(userIds: UUIDType[]) {
-    if (!userIds.length) return [];
-
-    return this.db
+  async lockRemovalTargets(userIds: UUIDType[], tenantId: UUIDType, trx: DatabasePg) {
+    return trx
       .select({ id: users.id })
       .from(users)
+      .where(and(eq(users.tenantId, tenantId), inArray(users.id, userIds), isNull(users.deletedAt)))
+      .orderBy(users.id)
+      .for("update");
+  }
+
+  async hasAdministrator(userIds: UUIDType[], tenantId: UUIDType, trx: DatabasePg) {
+    const [row] = await trx
+      .select({ id: permissionUserRoles.userId })
+      .from(permissionUserRoles)
+      .innerJoin(
+        permissionRoles,
+        and(
+          eq(permissionRoles.id, permissionUserRoles.roleId),
+          eq(permissionRoles.tenantId, tenantId),
+        ),
+      )
       .where(
         and(
-          inArray(users.id, userIds),
-          isNull(users.deletedAt),
-          userHasPermissionCondition(
-            this.db,
-            users.id,
-            users.tenantId,
-            PERMISSIONS.LEARNING_PROGRESS_UPDATE,
-          ),
-          userLacksAnyPermissionsCondition(this.db, users.id, users.tenantId, [
-            PERMISSIONS.COURSE_UPDATE,
-            PERMISSIONS.COURSE_UPDATE_OWN,
-            PERMISSIONS.LEARNING_MODE_USE,
-          ]),
+          eq(permissionUserRoles.tenantId, tenantId),
+          inArray(permissionUserRoles.userId, userIds),
+          eq(permissionRoles.slug, SYSTEM_ROLE_SLUGS.ADMIN),
         ),
-      );
+      )
+      .limit(1);
+    return !!row;
   }
 
   async insertUser(user: UserInsert, dbInstance: DatabasePg = this.db) {

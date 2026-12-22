@@ -124,6 +124,21 @@ describe("Tenant role boundaries", () => {
 });
 
 describe("Scoped accounts", () => {
+  it.each([
+    [R.CONTENT_CREATOR, R.TRAINER],
+    [R.TRAINER, R.CONTENT_CREATOR],
+  ])("combines %s and %s", (a, b) => {
+    const dual = {
+      ...operator,
+      roleSlugs: [a, b],
+      permissions: [...new Set([...defaults[a], ...defaults[b]])],
+    };
+    expect(directoryScope(dual)).toEqual([R.STUDENT, R.TRAINER]);
+    expect(canEditDirectory(dual, [R.TRAINER])).toBe(true);
+    expect(authorizeCreation(dual, student)).toEqual(student);
+    expect(mayImportRow(dual, [R.TRAINER], ["group"])).toBe(true);
+    expect(mayImportRow(dual, [R.ADMIN], [])).toBe(false);
+  });
   it("grants creation independently from editing", () => {
     const teacher = { ...student, roleSlugs: [R.TRAINER] };
     expect(authorizeCreation(operator, teacher)).toEqual(teacher);

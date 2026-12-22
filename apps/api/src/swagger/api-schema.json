@@ -41300,8 +41300,11 @@
         "type": "object",
         "properties": {
           "userIds": {
+            "minItems": 1,
+            "uniqueItems": true,
             "type": "array",
             "items": {
+              "format": "uuid",
               "type": "string"
             }
           }

@@ -27,8 +27,8 @@
     "label": "National ID",
     "invalid": "Enter a valid 10-digit Iranian national ID.",
     "duplicate": "This national ID is already registered in this organization.",
-    "login": "Email or national ID",
-    "loginInvalid": "Enter a valid email address or national ID.",
+    "login": "Identificación nacional o correo",
+    "loginInvalid": "Introduce una identificación nacional o un correo válido.",
     "incomplete": "Ask an administrator to complete your national ID before signing in.",
     "search": "Search by name, national ID, phone or email",
     "find": "Search",
@@ -2901,7 +2901,7 @@
         "passwordReset": "Envíe correos electrónicos de restablecimiento de contraseña a usuarios seleccionados con contraseñas existentes. Se omitirán los usuarios sin contraseñas.",
         "passwordCreation": "Reenviar correos electrónicos de creación de contraseñas a usuarios seleccionados sin contraseñas. Se omitirán los usuarios con contraseñas existentes.",
         "archive": "¿Está seguro de que desea archivar estas cuentas?",
-        "import": "Cargue un archivo .csv o .xlsx con las siguientes columnas: nombre, apellido, correo electrónico, rol (administrador, estudiante o creador de contenido), grupos (\"grupo1, grupo2\"), idioma (en o pl).",
+        "import": "Sube un archivo CSV o XLSX según la plantilla.",
         "noUsersImported": "No se importaron usuarios.",
         "noUsersSkipped": "No se omitió ningún usuario."
       },
@@ -2910,7 +2910,7 @@
         "role": "Seleccionar rol"
       },
       "note": {
-        "import": "Nota: Se omitirán los usuarios existentes. Si se especifica un grupo y no existe, no se creará un grupo nuevo. El campo de idioma es opcional; Si no se proporciona o no es válido, el idioma predeterminado se establecerá en el idioma del administrador."
+        "import": "Se omiten cuentas existentes y grupos desconocidos. Usa solo roles permitidos."
       },
       "sampleFile": {
         "filename": "usuarios-importar-muestra.csv",

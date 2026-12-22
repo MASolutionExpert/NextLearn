@@ -27,8 +27,8 @@
     "label": "National ID",
     "invalid": "Enter a valid 10-digit Iranian national ID.",
     "duplicate": "This national ID is already registered in this organization.",
-    "login": "Email or national ID",
-    "loginInvalid": "Enter a valid email address or national ID.",
+    "login": "Národní ID nebo e-mail",
+    "loginInvalid": "Zadejte platné národní ID nebo e-mail.",
     "incomplete": "Ask an administrator to complete your national ID before signing in.",
     "search": "Search by name, national ID, phone or email",
     "find": "Search",
@@ -2914,7 +2914,7 @@
         "passwordReset": "Odešlete e-maily pro reset hesla vybraným uživatelům s existujícím heslem. Uživatelé bez hesla budou přeskočeni.",
         "passwordCreation": "Znovu odešlete e-maily pro vytvoření hesla vybraným uživatelům bez hesla. Uživatelé s existujícím heslem budou přeskočeni.",
         "archive": "Opravdu chcete tyto účty archivovat?",
-        "import": "Nahrajte soubor .csv nebo .xlsx s následujícími sloupci: jméno, příjmení, email, role (admin, student nebo content_creator), skupiny (\"skupina1,skupina2\"), jazyk (en nebo pl).",
+        "import": "Nahrajte soubor CSV nebo XLSX podle vzoru.",
         "noUsersImported": "Nebyli importováni žádní uživatelé.",
         "noUsersSkipped": "Nebyli přeskočeni žádní uživatelé."
       },
@@ -2923,7 +2923,7 @@
         "role": "Vyberte roli"
       },
       "note": {
-        "import": "Poznámka: Stávající uživatelé budou přeskočeni. Pokud je zadaná skupina a neexistuje, nová skupina se nevytvoří. Jazykové pole je nepovinné; pokud není zadán nebo je neplatný, výchozí jazyk bude nastaven na jazyk správce."
+        "import": "Existující účty a neznámé skupiny se přeskočí. Použijte povolené role."
       },
       "sampleFile": {
         "filename": "ukazka-importu-uzivatelu.csv",

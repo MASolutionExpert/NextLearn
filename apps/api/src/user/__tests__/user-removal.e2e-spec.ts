@@ -80,9 +80,6 @@ describe("User removal (e2e)", () => {
       .with(DELETION_REFUSED_TARGETS.ANOTHER_ADMIN, () =>
         arrangeUserWithRole(context, SYSTEM_ROLE_SLUGS.ADMIN),
       )
-      .with(DELETION_REFUSED_TARGETS.A_CONTENT_CREATOR, () =>
-        arrangeUserWithRole(context, SYSTEM_ROLE_SLUGS.CONTENT_CREATOR),
-      )
       .exhaustive();
 
   const enrollmentAttributes = (enrollment: EnrollmentKind) =>
@@ -258,6 +255,16 @@ describe("User removal (e2e)", () => {
         },
       ]);
     });
+
+    it.each([SYSTEM_ROLE_SLUGS.CONTENT_CREATOR, SYSTEM_ROLE_SLUGS.TRAINER])(
+      "lets an admin remove a %s",
+      async (role) => {
+        const target = await arrangeUserWithRole(context, role);
+        await deleteUsers([target.id]).expect(200);
+        const [removed] = await findUsers([target.id]);
+        expect(removed.deletedAt).not.toBeNull();
+      },
+    );
 
     it.each(DELETION_REFUSAL_CASES)(
       "deletes nobody when the selection includes $target",

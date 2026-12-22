@@ -2221,6 +2221,10 @@ export interface ChangePasswordBody {
 export type ChangePasswordResponse = null;
 
 export interface DeleteBulkUsersBody {
+  /**
+   * @minItems 1
+   * @uniqueItems true
+   */
   userIds: string[];
 }
 

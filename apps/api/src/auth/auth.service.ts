@@ -455,7 +455,8 @@ export class AuthService {
     return studentModeRecords.map(({ courseId }) => courseId);
   }
 
-  public async validateUser(email: string, password: string) {
+  public async validateUser(identifier: string, password: string) {
+    const email = identifier.trim();
     const code = nationalIdOf(email);
     if (!code && !email?.includes("@"))
       throw new UnauthorizedException("auth.error.invalidEmailOrPassword");
@@ -1256,6 +1257,10 @@ export class AuthService {
   }
 
   async handleAuthFailed(data: AuthFailedData) {
+    const identifier = data.email?.trim();
+    if (!identifier) return;
+    const code = nationalIdOf(identifier);
+    if (!code && !identifier.includes("@")) return;
     const [user] = await this.db
       .select({
         id: users.id,
@@ -1263,7 +1268,16 @@ export class AuthService {
         tenantId: users.tenantId,
       })
       .from(users)
-      .where(and(eq(users.email, data.email), isNull(users.deletedAt)))
+      .leftJoin(
+        userNationalIds,
+        and(eq(userNationalIds.userId, users.id), eq(userNationalIds.tenantId, users.tenantId)),
+      )
+      .where(
+        and(
+          code ? eq(userNationalIds.nationalId, code) : eq(users.email, identifier),
+          isNull(users.deletedAt),
+        ),
+      )
       .limit(1);
 
     if (!user) return;

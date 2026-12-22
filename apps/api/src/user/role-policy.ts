@@ -10,46 +10,47 @@ import {
 import type { CurrentUserType } from "src/common/types/current-user.type";
 import type { CreateUserBody } from "./schemas/createUser.schema";
 
-export function mayImportRow(actor: CurrentUserType, roles: string[], groups: string[]) {
+function canCreateRole(actor: CurrentUserType, roles: string[]) {
   if (actor.isSupportMode) return false;
   if (
     actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&
     actor.permissions.includes(PERMISSIONS.USER_MANAGE)
   )
     return true;
-  if (
-    !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) ||
-    !actor.permissions.includes(PERMISSIONS.USER_IMPORT) ||
-    roles.length !== 1 ||
-    (groups.length && !actor.permissions.includes(PERMISSIONS.GROUP_MANAGE))
-  )
+  if (!actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) || roles.length !== 1)
     return false;
-  return roles[0] === SYSTEM_ROLE_SLUGS.TRAINER
-    ? actor.permissions.includes(PERMISSIONS.USER_CREATE_TRAINER)
-    : roles[0] === SYSTEM_ROLE_SLUGS.STUDENT &&
-        actor.permissions.includes(PERMISSIONS.USER_CREATE_STUDENT);
+  const [target] = roles;
+  return (
+    (target === SYSTEM_ROLE_SLUGS.STUDENT &&
+      actor.permissions.includes(PERMISSIONS.USER_CREATE_STUDENT)) ||
+    (target === SYSTEM_ROLE_SLUGS.TRAINER &&
+      actor.permissions.includes(PERMISSIONS.USER_CREATE_TRAINER))
+  );
+}
+
+export function mayImportRow(actor: CurrentUserType, roles: string[], groups: string[]) {
+  if (!canCreateRole(actor, roles)) return false;
+  if (
+    actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&
+    actor.permissions.includes(PERMISSIONS.USER_MANAGE)
+  )
+    return true;
+  return (
+    actor.permissions.includes(PERMISSIONS.USER_IMPORT) &&
+    (!groups.length || actor.permissions.includes(PERMISSIONS.GROUP_MANAGE))
+  );
 }
 
 export function authorizeCreation(actor: CurrentUserType, input: CreateUserBody): CreateUserBody {
+  if (!canCreateRole(actor, input.roleSlugs))
+    throw new ForbiddenException("auth.error.missingPermission");
   if (
     actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) &&
     actor.permissions.includes(PERMISSIONS.USER_MANAGE)
   )
     return input;
-  const target = input.roleSlugs[0];
-  const grant =
-    target === SYSTEM_ROLE_SLUGS.TRAINER
-      ? PERMISSIONS.USER_CREATE_TRAINER
-      : PERMISSIONS.USER_CREATE_STUDENT;
-  if (
-    actor.isSupportMode ||
-    !actor.permissions.includes(grant) ||
-    !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) ||
-    input.roleSlugs.length !== 1 ||
-    (target !== SYSTEM_ROLE_SLUGS.STUDENT && target !== SYSTEM_ROLE_SLUGS.TRAINER) ||
-    input.managedGroupIds?.length
-  )
-    throw new ForbiddenException("auth.error.missingPermission");
+  if (input.managedGroupIds?.length) throw new ForbiddenException("auth.error.missingPermission");
+  const [target] = input.roleSlugs;
   const { nationalId, phone, password, email, firstName, lastName, language } = input;
   return { nationalId, phone, password, email, firstName, lastName, language, roleSlugs: [target] };
 }

@@ -10,12 +10,13 @@ import type { ImportUsersResponse } from "~/api/generated-api";
 import type { UsersParams } from "~/api/queries/useUsers";
 
 interface ImportUsersModalProps {
+  roles?: string[];
   open: boolean;
   onClose: () => void;
   searchParams?: UsersParams;
 }
 
-export const ImportUsersModal = ({ open, onClose, searchParams }: ImportUsersModalProps) => {
+export const ImportUsersModal = ({ open, onClose, searchParams, roles }: ImportUsersModalProps) => {
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | undefined>(undefined);
 
@@ -41,6 +42,7 @@ export const ImportUsersModal = ({ open, onClose, searchParams }: ImportUsersMod
         <ImportUsersResult onClose={onClose} importResult={importUsersResult} />
       ) : (
         <ImportUsersUpload
+          roles={roles}
           file={file}
           setFile={setFile}
           fileUrl={fileUrl}

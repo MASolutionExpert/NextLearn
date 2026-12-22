@@ -1267,7 +1267,7 @@ export class LiveTrainingSessionsService {
     if (
       this.canManageSession(liveTraining, currentUser) ||
       (currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_STATISTICS) &&
-        !currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER)) ||
+        currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN)) ||
       currentUser.permissions.includes(PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
     ) {
       return;

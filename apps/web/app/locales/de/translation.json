@@ -27,8 +27,8 @@
     "label": "National ID",
     "invalid": "Enter a valid 10-digit Iranian national ID.",
     "duplicate": "This national ID is already registered in this organization.",
-    "login": "Email or national ID",
-    "loginInvalid": "Enter a valid email address or national ID.",
+    "login": "Nationale ID oder E-Mail",
+    "loginInvalid": "Gültige nationale ID oder E-Mail eingeben.",
     "incomplete": "Ask an administrator to complete your national ID before signing in.",
     "search": "Search by name, national ID, phone or email",
     "find": "Search",
@@ -2908,7 +2908,7 @@
         "passwordReset": "Senden Sie Passwort-Zurücksetzen-E-Mails an ausgewählte Benutzer mit bestehendem Passwort. Benutzer ohne Passwort werden übersprungen.",
         "passwordCreation": "Senden Sie Passwort-Erstellungs-E-Mails erneut an ausgewählte Benutzer ohne Passwort. Benutzer mit bestehendem Passwort werden übersprungen.",
         "archive": "Sind Sie sicher, dass Sie diese Konten archivieren möchten?",
-        "import": "Laden Sie eine CSV- oder XLSX-Datei mit den folgenden Spalten hoch: Vorname, Nachname, E-Mail, Rolle (Administrator, Student oder Inhaltsersteller), Gruppen („Gruppe1, Gruppe2“), Sprache (EN oder Pl).",
+        "import": "CSV- oder XLSX-Datei gemäß Vorlage hochladen.",
         "noUsersImported": "Es wurden keine Benutzer importiert.",
         "noUsersSkipped": "Es wurden keine Benutzer übersprungen."
       },
@@ -2917,7 +2917,7 @@
         "role": "Rolle auswählen"
       },
       "note": {
-        "import": "Hinweis: Bestehende Benutzer werden übersprungen. Wenn eine Gruppe angegeben ist und nicht existiert, wird keine neue Gruppe erstellt. Das Sprachfeld ist optional; Falls nicht angegeben oder ungültig, wird die Standardsprache auf die Sprache des Administrators eingestellt."
+        "import": "Bestehende Konten und unbekannte Gruppen werden übersprungen. Nur erlaubte Rollen verwenden."
       },
       "sampleFile": {
         "filename": "beispiel-benutzerimport.csv",

@@ -1,12 +1,10 @@
-import { Link, useNavigate, type MetaFunction } from "@remix-run/react";
+import { useNavigate, type MetaFunction } from "@remix-run/react";
 import { DIRECTORY_SYNC_ERROR_KEYS, PERMISSIONS } from "@repo/shared";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import {
   Archive,
-  Import,
   KeyRound,
   Mail,
-  Plus,
   Shield,
   ShieldUser,
   Trash2,
@@ -51,7 +49,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { USERS_PAGE_HANDLES } from "../../../../e2e/data/users/handles";
 
-import { ImportUsersModal } from "./components/ImportUsersModal/ImportUsersModal";
+import { UserCreationActions } from "./components/UserCreationActions";
 import { getUsersTableColumns } from "./components/UsersTable.columns";
 import { UsersTableFilters } from "./components/UsersTableFilters";
 import { useUsersTableFilters } from "./hooks/useUsersTableFilters";
@@ -127,7 +125,7 @@ const ManagedUsers = () => {
 
     setShowEditModal("delete");
   };
-  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+
   const [isPermissionsMatrixOpen, setIsPermissionsMatrixOpen] = useState(false);
 
   useClampedPage({
@@ -280,14 +278,6 @@ const ManagedUsers = () => {
             </div>
           </DialogContent>
         </Dialog>
-        {isImportModalOpen && (
-          <ImportUsersModal
-            open={isImportModalOpen}
-            onClose={() => setIsImportModalOpen(false)}
-            searchParams={filters.usersParams}
-          />
-        )}
-
         <PageHeader
           title={t("navigationSideBar.users")}
           headingTestId={USERS_PAGE_HANDLES.HEADING}
@@ -302,25 +292,7 @@ const ManagedUsers = () => {
                 <Shield className="size-4" aria-hidden />
                 {t("adminUsersView.button.permissionsMatrix")}
               </Button>
-              <Button
-                data-testid={USERS_PAGE_HANDLES.IMPORT_BUTTON}
-                onClick={() => setIsImportModalOpen(true)}
-                className="gap-2"
-                variant="outline"
-              >
-                <Import className="size-4" aria-hidden />
-                {t("adminUsersView.button.import")}
-              </Button>
-              <Link to="new">
-                <Button
-                  data-testid={USERS_PAGE_HANDLES.CREATE_BUTTON}
-                  variant="primary"
-                  className="gap-2"
-                >
-                  <Plus className="size-4" aria-hidden />
-                  {t("adminUsersView.button.createNew")}
-                </Button>
-              </Link>
+              <UserCreationActions searchParams={filters.usersParams} />
             </>
           }
         />

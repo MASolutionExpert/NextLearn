@@ -626,7 +626,7 @@ export class UserService {
       throw new BadRequestException("You cannot delete your own account");
     }
 
-    const [deletedUser] = await this.softDeleteStudents(actor, [id]);
+    const [deletedUser] = await this.softDeleteUsers(actor, [id]);
 
     return deletedUser;
   }
@@ -636,7 +636,7 @@ export class UserService {
       throw new BadRequestException("You cannot delete yourself");
     }
 
-    await this.softDeleteStudents(actor, ids);
+    await this.softDeleteUsers(actor, ids);
   }
 
   public async createUser(
@@ -928,20 +928,25 @@ export class UserService {
   }
 
   /** Synced users cannot be deleted, and only students can: everyone else keeps their history. */
-  private async softDeleteStudents(actor: CurrentUserType, userIds: UUIDType[]) {
+  private async softDeleteUsers(actor: CurrentUserType, userIds: UUIDType[]) {
+    if (
+      actor.isSupportMode ||
+      !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) ||
+      !actor.permissions.includes(PERMISSIONS.USER_MANAGE)
+    )
+      throw new ForbiddenException("auth.error.missingPermission");
+    if (!userIds.length || userIds.includes(actor.userId))
+      throw new BadRequestException("adminUsersView.toast.noUserSelected");
     await this.assertUsersNotSyncedFromDirectory(userIds);
-
-    const students = await this.userRepository.findActiveStudentIds(userIds);
-
-    if (students.length !== userIds.length) {
-      throw new BadRequestException("You can only delete students");
-    }
-
-    const snapshots = await Promise.all(
-      userIds.map((userId) => this.buildUserActivitySnapshot(userId)),
-    );
-
-    return this.tenantDbRunnerService.transactionWithHandle(async (trx) => {
+    const removed = await this.tenantDbRunnerService.transactionWithHandle(async (trx) => {
+      const targets = await this.userRepository.lockRemovalTargets(userIds, actor.tenantId, trx);
+      if (targets.length !== userIds.length)
+        throw new BadRequestException("adminUserView.error.userNotFound");
+      if (await this.userRepository.hasAdministrator(userIds, actor.tenantId, trx))
+        throw new BadRequestException("common.toast.noAccess");
+      const snapshots = await Promise.all(
+        userIds.map((id) => this.buildUserActivitySnapshot(id, trx)),
+      );
       const deletedUsers = [];
 
       for (const userId of userIds) {
@@ -968,6 +973,13 @@ export class UserService {
 
       return deletedUsers;
     });
+    await Promise.all(
+      userIds.map(async (id) => {
+        await this.sessionRevocationService.revokeUserSessions(id);
+        this.wsGateway.disconnectUser(id);
+      }),
+    );
+    return removed;
   }
 
   private async removeStudentFromCourseStatistics(studentId: UUIDType, trx: DatabasePg) {

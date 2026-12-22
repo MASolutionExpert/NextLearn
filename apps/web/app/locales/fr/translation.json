@@ -27,8 +27,8 @@
     "label": "National ID",
     "invalid": "Enter a valid 10-digit Iranian national ID.",
     "duplicate": "This national ID is already registered in this organization.",
-    "login": "Email or national ID",
-    "loginInvalid": "Enter a valid email address or national ID.",
+    "login": "Identifiant national ou e-mail",
+    "loginInvalid": "Saisissez un identifiant national ou un e-mail valide.",
     "incomplete": "Ask an administrator to complete your national ID before signing in.",
     "search": "Search by name, national ID, phone or email",
     "find": "Search",
@@ -2903,7 +2903,7 @@
         "passwordReset": "Envoyez des e-mails de réinitialisation de mot de passe aux utilisateurs sélectionnés avec des mots de passe existants. Les utilisateurs sans mot de passe seront ignorés.",
         "passwordCreation": "Renvoyez les e-mails de création de mot de passe aux utilisateurs sélectionnés sans mot de passe. Les utilisateurs avec des mots de passe existants seront ignorés.",
         "archive": "Êtes-vous sûr de vouloir archiver ces comptes ?",
-        "import": "Importez un fichier .csv ou .xlsx contenant les colonnes suivantes : prénom, nom, e-mail, rôle (admin, student ou content_creator), groupes (\"group1,group2\") et langue.",
+        "import": "Importez un fichier CSV ou XLSX selon le modèle.",
         "noUsersImported": "Aucun utilisateur n'a été importé.",
         "noUsersSkipped": "Aucun utilisateur n'a été ignoré."
       },
@@ -2912,7 +2912,7 @@
         "role": "Sélectionnez un rôle"
       },
       "note": {
-        "import": "Remarque : Les utilisateurs existants seront ignorés. Si un groupe est spécifié et n'existe pas, aucun nouveau groupe ne sera créé. Le champ de langue est facultatif ; si elle n'est pas fournie ou n'est pas valide, la langue par défaut sera définie sur la langue de l'administrateur."
+        "import": "Les comptes existants et les groupes inconnus sont ignorés. Utilisez les rôles autorisés."
       },
       "sampleFile": {
         "filename": "utilisateurs-import-sample.csv",

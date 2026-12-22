@@ -27,8 +27,8 @@
     "label": "National ID",
     "invalid": "Enter a valid 10-digit Iranian national ID.",
     "duplicate": "This national ID is already registered in this organization.",
-    "login": "Email or national ID",
-    "loginInvalid": "Enter a valid email address or national ID.",
+    "login": "National ID or email",
+    "loginInvalid": "Enter a valid national ID or email address.",
     "incomplete": "Ask an administrator to complete your national ID before signing in.",
     "search": "Search by name, national ID, phone or email",
     "find": "Search",
@@ -2909,7 +2909,7 @@
         "passwordReset": "Send password reset emails to selected users with existing passwords. Users without passwords will be skipped.",
         "passwordCreation": "Resend password creation emails to selected users without passwords. Users with existing passwords will be skipped.",
         "archive": "Are you sure you want to archive these accounts?",
-        "import": "Upload a .csv or .xlsx file with the following columns: firstName, lastName, email, role (admin, student or content_creator), groups (\"group1,group2\"), language (en or pl).",
+        "import": "Upload a CSV or XLSX file using the sample columns.",
         "noUsersImported": "No users were imported.",
         "noUsersSkipped": "No users were skipped."
       },
@@ -2918,7 +2918,7 @@
         "role": "Select role"
       },
       "note": {
-        "import": "Note: Existing users will be skipped. If a group is specified and does not exist, a new group will not be created. The language field is optional; if not provided or invalid, the default language will be set to admin's language."
+        "import": "Existing accounts and rows with unknown groups are skipped. Use only permitted roles."
       },
       "sampleFile": {
         "filename": "users-import-sample.csv",

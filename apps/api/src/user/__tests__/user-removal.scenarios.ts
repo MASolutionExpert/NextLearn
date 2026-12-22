@@ -7,7 +7,6 @@ export const DELETED_USER_PROFILE = {
 export const DELETION_REFUSED_TARGETS = {
   THE_ACTING_ADMIN: "the acting admin",
   ANOTHER_ADMIN: "another admin",
-  A_CONTENT_CREATOR: "a content creator",
 } as const;
 
 export const DELETION_REFUSAL_CASES = Object.values(DELETION_REFUSED_TARGETS).map((target) => ({

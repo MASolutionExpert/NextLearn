@@ -17,7 +17,11 @@ export const escapeCsvCell = (value: string) => {
 export const buildCsv = (rows: string[][]) =>
   rows.map((row) => row.map(escapeCsvCell).join(",")).join("\n");
 
-export const buildUsersImportSampleCsv = (t: TFunction, language: SupportedLanguages) =>
+export const buildUsersImportSampleCsv = (
+  t: TFunction,
+  language: SupportedLanguages,
+  role: string = USERS_IMPORT_SAMPLE_ROLE,
+) =>
   buildCsv([
     USERS_IMPORT_SAMPLE_HEADERS,
     [
@@ -27,7 +31,7 @@ export const buildUsersImportSampleCsv = (t: TFunction, language: SupportedLangu
       t("adminUsersView.modal.sampleFile.row.firstName"),
       t("adminUsersView.modal.sampleFile.row.lastName"),
       t("adminUsersView.modal.sampleFile.row.email"),
-      USERS_IMPORT_SAMPLE_ROLE,
+      role,
       [
         t("adminUsersView.modal.sampleFile.row.groupOne"),
         t("adminUsersView.modal.sampleFile.row.groupTwo"),

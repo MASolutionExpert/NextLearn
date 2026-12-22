@@ -18,6 +18,7 @@ import { USERS_IMPORT_MODAL_HANDLES } from "../../../../../../e2e/data/users/han
 import { buildUsersImportSampleCsv } from "./ImportUsersUpload.utils";
 
 interface ImportUsersUploadProps {
+  roles?: string[];
   file: File | null;
   setFile: (file: File | null) => void;
   fileUrl: string | undefined;
@@ -27,6 +28,7 @@ interface ImportUsersUploadProps {
 }
 
 export const ImportUsersUpload = ({
+  roles,
   file,
   setFile,
   fileUrl,
@@ -40,9 +42,12 @@ export const ImportUsersUpload = ({
 
   const handleSampleDownload = () => {
     triggerBrowserDownload(
-      new Blob([buildUsersImportSampleCsv(t, language)], {
-        type: "text/csv;charset=utf-8",
-      }),
+      new Blob(
+        [buildUsersImportSampleCsv(t, language, roles?.length === 1 ? roles[0] : undefined)],
+        {
+          type: "text/csv;charset=utf-8",
+        },
+      ),
       t("adminUsersView.modal.sampleFile.filename"),
     );
   };
@@ -55,7 +60,12 @@ export const ImportUsersUpload = ({
       <DialogHeader className="border-b border-neutral-200 bg-primary-50/50 px-6 py-5 pr-12">
         <DialogTitle>{t("adminUsersView.modal.title.import")}</DialogTitle>
         <DialogDescription className="body-sm pt-1 leading-6 text-muted-foreground">
-          {t("adminUsersView.modal.description.import")} {t("identity.file")}
+          {t("adminUsersView.modal.description.import")} {t("identity.file")}{" "}
+          {roles?.length ? (
+            <span className="block">
+              {t("adminUsersView.dropdown.roles")} <bdi dir="ltr">{roles.join(", ")}</bdi>
+            </span>
+          ) : null}
         </DialogDescription>
       </DialogHeader>
 

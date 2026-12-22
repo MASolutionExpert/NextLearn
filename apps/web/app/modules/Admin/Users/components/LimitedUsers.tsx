@@ -1,6 +1,6 @@
 import { PERMISSIONS } from "@repo/shared";
 import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
-import { ImportUsersModal } from "./ImportUsersModal/ImportUsersModal";
+import { UserCreationActions } from "./UserCreationActions";
 import { DirectoryGroups } from "./DirectoryGroups";
 import { MAX_USER_NAME_LENGTH } from "@repo/shared";
 import { useDirectoryEdit } from "~/api/mutations/admin/useDirectoryEdit";
@@ -31,7 +31,7 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
     actor?.permissions.includes(PERMISSIONS.GROUP_MANAGE) &&
     actor.permissions.includes(PERMISSIONS.GROUP_READ);
   const [groupUser, setGroupUser] = useState<string>();
-  const [importOpen, setImportOpen] = useState(false);
+
   const edit = useDirectoryEdit();
   const [target, setTarget] = useState<{
     id: string;
@@ -62,22 +62,6 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
                 <Link to="/admin/groups">{t("navigationSideBar.groups")}</Link>
               </Button>
             )}
-            {create && actor?.permissions.includes(PERMISSIONS.USER_IMPORT) && (
-              <>
-                <Button variant="outline" onClick={() => setImportOpen(true)}>
-                  {t("adminUsersView.button.import")}
-                </Button>
-                {importOpen && (
-                  <ImportUsersModal
-                    open
-                    onClose={() => {
-                      setImportOpen(false);
-                      void directory.refetch();
-                    }}
-                  />
-                )}
-              </>
-            )}
             {groups && groupUser && (
               <DirectoryGroups
                 key={groupUser}
@@ -86,9 +70,11 @@ export function LimitedUsers({ read, create }: { read: boolean; create: boolean 
               />
             )}
             {create && (
-              <Button asChild>
-                <Link to="/admin/users/new">{t("adminUsersView.button.createNew")}</Link>
-              </Button>
+              <UserCreationActions
+                onClose={() => {
+                  if (read) void directory.refetch();
+                }}
+              />
             )}
           </div>
         </div>
