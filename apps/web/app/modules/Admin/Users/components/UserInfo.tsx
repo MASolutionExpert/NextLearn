@@ -18,7 +18,10 @@ import { USER_PAGE_HANDLES } from "../../../../../e2e/data/users/handles";
 
 import { UserMultiSelect } from "./UserMultiSelect";
 
-import type { GetUserByIdResponse, UpdateUserBody } from "~/api/generated-api";
+import type {
+  GetUserByIdResponse,
+  AdminUpdateUserBody as UpdateUserBody,
+} from "~/api/generated-api";
 
 interface UserInfoType {
   name: keyof UpdateUserBody;
@@ -202,6 +205,8 @@ export const UserInfo = ({ name, control, isEditing, user }: UserInfoType) => {
         return (
           <Input
             {...field}
+            id={name}
+            dir={name === "email" ? "ltr" : undefined}
             maxLength={getUserFieldMaxLength(name)}
             data-testid={getInputTestId()}
             value={field.value as string}

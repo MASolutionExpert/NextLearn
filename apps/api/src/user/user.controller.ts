@@ -1,3 +1,4 @@
+import { adminUpdateSchema, type AdminUpdateBody } from "./schemas/updateUser.schema";
 import {
   Body,
   Controller,
@@ -425,16 +426,17 @@ export class UserController {
     response: baseResponse(baseUserResponseSchema),
     request: [
       { type: "query", name: "id", schema: UUIDSchema, required: true },
-      { type: "body", schema: updateUserSchema },
+      { type: "body", schema: adminUpdateSchema },
     ],
   })
   async adminUpdateUser(
     @Query("id") id: UUIDType,
-    @Body() data: UpdateUserBody,
+    @Body() data: AdminUpdateBody,
     @CurrentUser() currentUser: CurrentUserType,
   ): Promise<BaseResponse<Static<typeof baseUserResponseSchema>>> {
     {
-      await this.usersService.updateUser(id, data, currentUser);
+      const { password, language, ...fields } = data;
+      await this.usersService.updateUser(id, fields, currentUser, {}, { password, language });
       const updatedUser = await this.usersService.getUserById(id);
 
       return new BaseResponse(updatedUser);

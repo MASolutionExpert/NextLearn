@@ -1,3 +1,11 @@
+import {
+  credentials,
+  createTokens,
+  resetTokens,
+  settings,
+  users as accountUsers,
+} from "src/storage/schema";
+import { sql } from "drizzle-orm";
 import { userNationalIds } from "src/storage/schema";
 import { iranMobile } from "src/env/services/kavenegar.service";
 import { eq as equalTo } from "drizzle-orm";
@@ -219,9 +227,11 @@ export class UserService {
 
     const { avatarReference, ...userWithoutAvatar } = user;
     const { roleSlugs } = await this.userAccessService.getUserAccess(user.id, db);
+    const preferences = await this.settingsService.getUserSettings(id, db);
 
     return {
       ...userWithoutAvatar,
+      language: preferences.language,
       profilePictureUrl: await this.getUsersProfilePictureUrl(avatarReference),
       roleSlugs,
     };
@@ -263,7 +273,15 @@ export class UserService {
     data: UpdateUserBody,
     actor?: CurrentUserType,
     options: UpdateUserOptions = {},
+    admin: { password?: string; language?: SupportedLanguages } = {},
   ) {
+    if (
+      (admin.password || admin.language) &&
+      (!actor?.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) || actor.isSupportMode)
+    )
+      throw new ForbiddenException();
+    if (admin.password && Buffer.byteLength(admin.password) > 72)
+      throw new BadRequestException("accessPhone.passwordRule");
     const isDirectorySyncChange = options.source === DIRECTORY_SYNC_CHANGE_SOURCE;
 
     const existingUser = await this.userRepository.findActiveUserById(id);
@@ -367,6 +385,33 @@ export class UserService {
           throw error;
         }
       }
+      if (admin.password) {
+        const password = await hashPassword(admin.password);
+        await trx
+          .select({ id: accountUsers.id })
+          .from(accountUsers)
+          .where(equalTo(accountUsers.id, id))
+          .for("update");
+        const changed = await trx
+          .update(credentials)
+          .set({ password, requiresPasswordChange: false })
+          .where(equalTo(credentials.userId, id))
+          .returning({ id: credentials.id });
+        if (!changed.length)
+          await trx
+            .insert(credentials)
+            .values({ userId: id, tenantId: existingUser.tenantId, password });
+        await trx.delete(createTokens).where(equalTo(createTokens.userId, id));
+        await trx.delete(resetTokens).where(equalTo(resetTokens.userId, id));
+      }
+      if (admin.language) {
+        await trx
+          .update(settings)
+          .set({
+            settings: sql`jsonb_set(${settings.settings},'{language}',to_jsonb(${admin.language}::text),true)`,
+          })
+          .where(equalTo(settings.userId, id));
+      }
       const hasUserDataToUpdate = Object.keys(userData).length > 0;
       const updatedUserRow = hasUserDataToUpdate
         ? await this.userRepository.updateUser(id, userData, trx)
@@ -444,7 +489,10 @@ export class UserService {
       };
     });
 
-    if (accessChanged) await this.expireAccessTokensAndNotifyUsers([id]);
+    if (admin.password) {
+      await this.sessionRevocationService.revokeUserSessions(id);
+      this.wsGateway.disconnectUser(id);
+    } else if (accessChanged) await this.expireAccessTokensAndNotifyUsers([id]);
     if (shouldRefreshCourseAuthorMetadata) await this.courseService.refreshAuthorMetadata(id);
 
     return updatedUser;

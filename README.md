@@ -39,7 +39,7 @@ Users may receive an initial password during account creation. Without one, acco
 
 ## SMS and one-time links
 
-Configure Kavenegar in Settings → Environments before onboarding mobile-only users. With Magic Link off, SMS requires an enabled key and an approved verification template. Codes expire in two minutes, allow five attempts and can be consumed once. With Magic Link on, existing accounts can request a link by SMS or configured email. SMS links expire after ten minutes. Unknown contacts do not create accounts. Password login remains available when enabled. The installation administrator can still sign in without a mobile number.
+Configure Kavenegar in Settings → Environments before onboarding mobile-only users. Both sign-in tabs remain visible regardless of Magic Link. SMS codes require an enabled key and an approved verification template. Codes expire in two minutes, allow five attempts and can be consumed once. With Magic Link on, existing accounts can request a link by SMS or configured email. SMS links expire after ten minutes. Unknown contacts do not create accounts. Administrators can set a password on creation or replace it in Users. Leaving it blank preserves the existing password. Replacing it revokes existing sessions. The installation administrator can still sign in without a mobile number.
 
 ## Role permissions
 

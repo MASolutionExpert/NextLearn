@@ -1,4 +1,4 @@
-import { PERMISSIONS } from "@repo/shared";
+import { PERMISSIONS, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { type Static, Type } from "@sinclair/typebox";
 import { createSelectSchema } from "drizzle-typebox";
 
@@ -71,6 +71,7 @@ export const allRolesSchema = Type.Array(roleSchema);
 export const userSchema = Type.Composite([
   Type.Object({
     phone: Type.Optional(Type.Union([Type.String(), Type.Null()])),
+    language: Type.Optional(Type.Enum(SUPPORTED_LANGUAGES)),
     hasNationalId: Type.Optional(Type.Boolean()),
   }),
   Type.Omit(commonUserSchema, ["avatarReference"]),

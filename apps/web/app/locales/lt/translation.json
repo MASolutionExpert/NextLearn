@@ -2,11 +2,11 @@
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",
-    "password": "Initial password (optional)",
+    "password": "Slaptažodis",
     "email": "Email (optional)",
     "passwordRule": "Use 8–64 characters including uppercase, lowercase, a digit and a symbol (up to 72 bytes).",
-    "smsTab": "SMS sign-in",
-    "passwordTab": "Password",
+    "smsTab": "SMS kodas",
+    "passwordTab": "Su slaptažodžiu",
     "contactLabel": "Mobile number or email",
     "contact": "Enter a valid mobile number or email address.",
     "send": "Send code",
@@ -19,7 +19,9 @@
     "unavailable": "This delivery method is currently unavailable.",
     "noLink": "Link delivery is currently unavailable.",
     "duplicate": "This mobile number is already in use.",
-    "conflict": "This national ID or mobile number already belongs to an account."
+    "conflict": "This national ID or mobile number already belongs to an account.",
+    "keepPassword": "Palikite tuščią, jei nenorite keisti slaptažodžio.",
+    "roleRequired": "Pasirinkite vaidmenį."
   },
   "identity": {
     "label": "National ID",

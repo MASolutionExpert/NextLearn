@@ -11,7 +11,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { REDIS_CLIENT, type RedisClient } from "src/redis";
 import { KavenegarService, iranMobile } from "src/env/services/kavenegar.service";
 import { MailSettingsService } from "src/env/services/mail-settings.service";
-import { LoginMethodsService } from "src/env/services/login-methods.service";
+
 import { dbAls } from "src/storage/db/db-als.store";
 import { DB } from "src/storage/db/db.providers";
 import { userNationalIds, users } from "src/storage/schema";
@@ -36,7 +36,6 @@ export class MobileAccessService {
     @Inject(DB) private db: DatabasePg,
     private sms: KavenegarService,
     private mail: MailSettingsService,
-    private methods: LoginMethodsService,
   ) {}
   tenant() {
     const id = dbAls.getStore()?.tenantId;
@@ -44,15 +43,11 @@ export class MobileAccessService {
     return id;
   }
   async channels() {
-    const [sms, mail, methods] = await Promise.all([
-      this.sms.view(),
-      this.mail.view(),
-      this.methods.getLoginMethods(),
-    ]);
+    const [sms, mail] = await Promise.all([this.sms.view(), this.mail.view()]);
     const text = sms.enabled && sms.hasKey;
     return {
       text,
-      otp: !methods.magicLink && text && !!sms.template,
+      otp: text && !!sms.template,
       email:
         mail.mode === "inherit"
           ? ["ses", "smtp", "aws_ses"].includes(mail.defaultAdapter.toLowerCase())

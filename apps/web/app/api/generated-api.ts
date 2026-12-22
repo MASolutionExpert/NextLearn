@@ -2076,6 +2076,7 @@ export interface GetRolesResponse {
 export interface GetUserByIdResponse {
   data: {
     phone?: string | null;
+    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
     hasNationalId?: boolean;
     id: string;
     createdAt: string;
@@ -2182,6 +2183,8 @@ export interface AdminUpdateUserBody {
   phone?: string;
   roleSlugs?: string[];
   archived?: boolean;
+  password?: string;
+  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
 }
 
 export interface AdminUpdateUserResponse {

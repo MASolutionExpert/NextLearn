@@ -1,4 +1,5 @@
-import { MAX_USER_NAME_LENGTH } from "@repo/shared";
+import { passwordSchema } from "src/auth/schemas/password.schema";
+import { MAX_USER_NAME_LENGTH, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { type Static, Type } from "@sinclair/typebox";
 
 import { UUIDSchema } from "src/common";
@@ -14,6 +15,15 @@ export const updateUserSchema = Type.Object({
   roleSlugs: Type.Optional(Type.Array(Type.String())),
   archived: Type.Optional(Type.Boolean()),
 });
+export const adminUpdateSchema = Type.Object(
+  {
+    ...updateUserSchema.properties,
+    password: Type.Optional(passwordSchema),
+    language: Type.Optional(Type.Enum(SUPPORTED_LANGUAGES)),
+  },
+  { additionalProperties: false },
+);
+export type AdminUpdateBody = Static<typeof adminUpdateSchema>;
 export const upsertUserDetailsSchema = Type.Object({
   description: Type.Optional(Type.String()),
   contactEmail: Type.Optional(Type.String({ format: "email" })),

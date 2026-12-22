@@ -1,3 +1,12 @@
+import { validOptionalPassword } from "./utils/userPassword";
+import { SUPPORTED_LANGUAGES } from "@repo/shared";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "~/components/ui/select";
 import { mobileOf } from "@repo/shared";
 import { nationalIdOf } from "@repo/shared";
 import { Input } from "~/components/ui/input";
@@ -8,7 +17,7 @@ import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { startCase } from "lodash-es";
 import { Info, KeyRound, UserCircle2 } from "lucide-react";
 import { useMemo } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { useAdminUpdateUser } from "~/api/mutations/admin/useAdminUpdateUser";
@@ -34,18 +43,22 @@ import { UserInfo } from "./components/UserInfo";
 
 import type { MetaFunction } from "@remix-run/react";
 import type { PermissionKey } from "@repo/shared";
-import type { UpdateUserBody } from "~/api/generated-api";
+import type { AdminUpdateUserBody as UpdateUserBody } from "~/api/generated-api";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.userDetails");
 
-const displayedFields: Array<keyof UpdateUserBody> = [
+const displayedFields = [
   "firstName",
   "lastName",
+  "nationalId",
+  "phone",
+  "password",
   "email",
   "roleSlugs",
+  "language",
   "groups",
   "archived",
-];
+] as const;
 
 const User = () => {
   const { id } = useParams<{ id: string }>();
@@ -56,7 +69,7 @@ const User = () => {
   if (!id) throw new Error(t("adminUserView.error.userNotFound"));
 
   const { data: user, isLoading } = useUserById(id, language);
-  const { mutateAsync: updateUser } = useAdminUpdateUser();
+  const { mutate: updateUser, isPending } = useAdminUpdateUser();
   const { mutateAsync: sendPasswordEmail, isPending: isSendingPasswordEmail } =
     useBulkSendPasswordEmails();
 
@@ -64,9 +77,9 @@ const User = () => {
     control,
     handleSubmit,
     register,
-    resetField,
-    formState: { isDirty, errors },
-  } = useForm<UpdateUserBody>();
+    reset,
+    formState: { isDirty, errors, dirtyFields },
+  } = useForm<UpdateUserBody>({ mode: "onChange" });
 
   const permissionsOrder = useMemo(() => Object.values(PERMISSIONS) as PermissionKey[], []);
 
@@ -125,13 +138,23 @@ const User = () => {
   if (!user) throw new Error(t("adminUserView.error.userNotFound"));
 
   const onSubmit = (data: UpdateUserBody) => {
-    if (!data.phone || data.phone === user.phone) delete data.phone;
-    if (!data.nationalId) delete data.nationalId;
-    updateUser({ data, userId: id }).then(() => {
-      resetField("nationalId", { defaultValue: "" });
-      queryClient.invalidateQueries(userQueryOptions(id, language));
-      queryClient.invalidateQueries({ queryKey: [ENROLLED_USERS_QUERY_KEY], exact: false });
-    });
+    const patch = Object.fromEntries(
+      Object.entries(data).filter(
+        ([key, value]) =>
+          key in dirtyFields && (value || !["password", "nationalId", "phone"].includes(key)),
+      ),
+    );
+    if (!Object.keys(patch).length) return;
+    updateUser(
+      { data: patch, userId: id },
+      {
+        onSuccess: () => {
+          reset({ ...data, password: "", nationalId: "", phone: data.phone || user.phone || "" });
+          queryClient.invalidateQueries(userQueryOptions(id, language));
+          queryClient.invalidateQueries({ queryKey: [ENROLLED_USERS_QUERY_KEY], exact: false });
+        },
+      },
+    );
   };
 
   const handleSendPasswordEmail = () => {
@@ -204,67 +227,103 @@ const User = () => {
                 <Button
                   data-testid={USER_PAGE_HANDLES.SAVE_BUTTON}
                   type="submit"
-                  disabled={!isDirty}
+                  disabled={!isDirty || isPending}
                   className="min-w-28"
                 >
                   {t("common.button.save")}
                 </Button>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
-                {actor?.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN) && (
-                  <div className="md:col-span-2">
-                    <Label htmlFor="phone">{t("accessPhone.phone")}</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      dir="ltr"
-                      className="mb-3 text-left"
-                      defaultValue={user.phone ?? ""}
-                      {...register("phone", {
-                        validate: (v) => !v || !!mobileOf(v) || t("sms.recipient"),
-                      })}
-                    />
-                    {errors.phone && (
-                      <p role="alert" className="text-sm text-destructive">
-                        {errors.phone.message}
-                      </p>
-                    )}
-                    <Label
-                      htmlFor="nationalId"
-                      className="mb-2 inline-block text-xs font-semibold uppercase tracking-wide text-neutral-500"
-                    >
-                      {t("identity.label")}
-                    </Label>
-                    <Input
-                      id="nationalId"
-                      dir="ltr"
-                      type="text"
-                      className="text-left"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      maxLength={10}
-                      {...register("nationalId", {
-                        validate: (v) => !v || !!nationalIdOf(v) || t("identity.invalid"),
-                      })}
-                    />
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {t(user.hasNationalId ? "identity.keep" : "identity.missing")}
-                    </p>
-                    {errors.nationalId && (
-                      <p role="alert" className="text-sm text-red-500">
-                        {errors.nationalId.message}
-                      </p>
-                    )}
-                  </div>
-                )}
-                {displayedFields.map((field) => (
-                  <div key={field} className={field === "email" ? "md:col-span-2" : ""}>
-                    <Label className="mb-2 inline-block text-xs font-semibold uppercase tracking-wide text-neutral-500">
-                      {getFieldLabel(field)}
-                    </Label>
-                    <UserInfo name={field} control={control} isEditing user={user} />
-                  </div>
-                ))}
+                {displayedFields.map((field) => {
+                  const admin = actor?.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN);
+                  if (field === "language")
+                    return (
+                      admin && (
+                        <div key={field}>
+                          <Label htmlFor="language">{t("adminUserView.field.language")}</Label>
+                          <Controller
+                            control={control}
+                            name="language"
+                            defaultValue={user.language ?? SUPPORTED_LANGUAGES.EN}
+                            render={({ field: input }) => (
+                              <Select value={input.value} onValueChange={input.onChange}>
+                                <SelectTrigger id="language">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {Object.values(SUPPORTED_LANGUAGES).map((lang) => (
+                                    <SelectItem key={lang} value={lang}>
+                                      {t(`common.languages.${lang}`)}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            )}
+                          />
+                        </div>
+                      )
+                    );
+                  if (field === "password" || field === "nationalId" || field === "phone")
+                    return (
+                      admin && (
+                        <div key={field} className="md:col-span-2">
+                          <Label htmlFor={field}>
+                            {t(
+                              field === "nationalId"
+                                ? "identity.label"
+                                : field === "phone"
+                                  ? "accessPhone.phone"
+                                  : "accessPhone.password",
+                            )}
+                          </Label>
+                          <Input
+                            id={field}
+                            dir="ltr"
+                            className="text-left"
+                            type={
+                              field === "password" ? "password" : field === "phone" ? "tel" : "text"
+                            }
+                            autoComplete={field === "password" ? "new-password" : "off"}
+                            inputMode={field === "nationalId" ? "numeric" : undefined}
+                            maxLength={field === "nationalId" ? 10 : undefined}
+                            defaultValue={field === "phone" ? (user.phone ?? "") : ""}
+                            {...register(field, {
+                              validate: (v) =>
+                                field === "password"
+                                  ? validOptionalPassword(v) || t("accessPhone.passwordRule")
+                                  : field === "phone"
+                                    ? (!v && !user.phone) ||
+                                      !!mobileOf(v ?? "") ||
+                                      t("sms.recipient")
+                                    : !v || !!nationalIdOf(v) || t("identity.invalid"),
+                            })}
+                          />
+                          {field !== "phone" && (
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              {t(
+                                field === "password"
+                                  ? "accessPhone.keepPassword"
+                                  : user.hasNationalId
+                                    ? "identity.keep"
+                                    : "identity.missing",
+                              )}
+                            </p>
+                          )}
+                          {errors[field] && (
+                            <p role="alert" className="text-sm text-destructive">
+                              {errors[field]?.message}
+                            </p>
+                          )}
+                        </div>
+                      )
+                    );
+                  return (
+                    <div key={field} className={field === "email" ? "md:col-span-2" : ""}>
+                      <Label htmlFor={field}>{getFieldLabel(field)}</Label>
+                      <UserInfo name={field} control={control} isEditing user={user} />
+                    </div>
+                  );
+                })}
               </div>
               {showManagedGroups && (
                 <section className="mt-6 border-t border-neutral-200 pt-5">

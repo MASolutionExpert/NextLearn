@@ -63,7 +63,15 @@ it("returns to the users list after successfully creating a user", async () => {
   await user.click(
     await screen.findByTestId(CREATE_USER_PAGE_HANDLES.roleOption(SYSTEM_ROLE_SLUGS.STUDENT)),
   );
-  await user.click(screen.getByTestId(CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON));
+  const password = document.querySelector<HTMLInputElement>("#password")!;
+  await user.type(password, "weak");
+  const submit = screen.getByTestId(CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON);
+  expect(submit).toBeEnabled();
+  await user.click(submit);
+  expect(createUser).not.toHaveBeenCalled();
+  expect(password.getAttribute("aria-invalid")).toBe("true");
+  await user.clear(password);
+  await user.click(submit);
 
   await waitFor(() =>
     expect(createUser).toHaveBeenCalledWith({

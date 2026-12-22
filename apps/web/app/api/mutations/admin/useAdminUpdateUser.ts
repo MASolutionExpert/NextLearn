@@ -13,7 +13,7 @@ import { useToast } from "~/components/ui/use-toast";
 import { ApiClient } from "../../api-client";
 import { queryClient } from "../../queryClient";
 
-import type { UpdateUserBody } from "../../generated-api";
+import type { AdminUpdateUserBody as UpdateUserBody } from "../../generated-api";
 import type { AxiosError } from "axios";
 import type { ApiErrorResponse } from "~/api/types";
 

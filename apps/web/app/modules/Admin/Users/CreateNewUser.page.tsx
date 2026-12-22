@@ -1,5 +1,5 @@
 import { mobileOf } from "@repo/shared";
-import { passwordSchema } from "~/modules/Dashboard/Settings/schema/password.schema";
+import { validOptionalPassword } from "./utils/userPassword";
 import { nationalIdOf } from "@repo/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@remix-run/react";
@@ -66,18 +66,9 @@ const createUserFormSchema = (t: TFunction) =>
       .trim()
       .refine((value) => !!nationalIdOf(value), t("identity.invalid")),
     phone: z.string().refine((v) => !!mobileOf(v), t("sms.recipient")),
-    password: z
-      .string()
-      .refine(
-        (v) =>
-          !v ||
-          (passwordSchema.safeParse(v).success &&
-            v.length <= 64 &&
-            new TextEncoder().encode(v).length <= 72),
-        t("accessPhone.passwordRule"),
-      ),
+    password: z.string().refine(validOptionalPassword, t("accessPhone.passwordRule")),
     email: z.string().email(t("registerView.validation.email")).or(z.literal("")),
-    roleSlugs: z.array(z.string()).min(1, "Please select at least one role."),
+    roleSlugs: z.array(z.string()).min(1, t("accessPhone.roleRequired")),
     language: z.nativeEnum(SUPPORTED_LANGUAGES),
     managedGroupIds: z.array(z.string()).optional(),
   });
@@ -105,9 +96,10 @@ export default function CreateNewUserPage() {
     { language: adminsSettings?.language },
     { enabled: !limited },
   );
-  const { mutateAsync: createUser } = useCreateUser();
+  const { mutateAsync: createUser, isPending } = useCreateUser();
 
   const form = useForm<FormValues>({
+    mode: "onChange",
     resolver: zodResolver(createUserFormSchema(t)),
     defaultValues: {
       firstName: "",
@@ -118,23 +110,24 @@ export default function CreateNewUserPage() {
       email: "",
       roleSlugs: limited ? choices.slice(0, 1) : [],
       managedGroupIds: [],
-      language: adminsSettings?.language,
+      language: adminsSettings?.language ?? SUPPORTED_LANGUAGES.EN,
     },
   });
 
   const onSubmit = (values: FormValues) => {
     const data = { ...values, password: values.password || undefined };
-    createUser({
+    return createUser({
       data: limited
         ? { ...data, roleSlugs: values.roleSlugs.slice(0, 1), managedGroupIds: [] }
         : data,
-    }).then(() => {
-      queryClient.invalidateQueries({ queryKey: ALL_COURSES_QUERY_KEY });
-      navigate("/admin/users");
-    });
+    })
+      .then(() => {
+        queryClient.invalidateQueries({ queryKey: ALL_COURSES_QUERY_KEY });
+        navigate("/admin/users");
+      })
+      .catch(() => undefined);
   };
 
-  const isFormValid = form.formState.isValid;
   const selectedRoleSlugs = form.watch("roleSlugs");
   const isGroupManager = selectedRoleSlugs.includes(SYSTEM_ROLE_SLUGS.GROUP_MANAGER);
 
@@ -154,6 +147,7 @@ export default function CreateNewUserPage() {
         </div>
         <Form {...form}>
           <form
+            noValidate
             onSubmit={form.handleSubmit(onSubmit)}
             className="rounded-xl border bg-background p-5 shadow-sm"
           >
@@ -162,7 +156,7 @@ export default function CreateNewUserPage() {
               <Button
                 data-testid={CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON}
                 type="submit"
-                disabled={!isFormValid}
+                disabled={isPending || form.formState.isSubmitting}
                 className="min-w-28"
               >
                 {t("adminUserView.button.createUser")}

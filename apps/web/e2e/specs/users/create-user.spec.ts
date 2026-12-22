@@ -52,7 +52,11 @@ test("admin cannot submit invalid user data", async ({ withWorkerPage }) => {
   await withWorkerPage(USER_ROLE.admin, async ({ page }) => {
     await openCreateUserPageFlow(page);
 
-    await expect(page.getByTestId(CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON)).toBeDisabled();
+    await page.getByTestId(CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON).click();
+    await expect(page.getByTestId(CREATE_USER_PAGE_HANDLES.FIRST_NAME_INPUT)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
 
     await fillCreateUserFormFlow(page, {
       firstName: "A",
@@ -60,7 +64,11 @@ test("admin cannot submit invalid user data", async ({ withWorkerPage }) => {
       email: "not-an-email",
     });
 
-    await expect(page.getByTestId(CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON)).toBeDisabled();
+    await page.getByTestId(CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON).click();
+    await expect(page.getByTestId(CREATE_USER_PAGE_HANDLES.FIRST_NAME_INPUT)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
   });
 });
 
