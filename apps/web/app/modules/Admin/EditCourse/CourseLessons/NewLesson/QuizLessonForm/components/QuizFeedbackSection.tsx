@@ -105,7 +105,7 @@ const FeedbackRangeRow = ({
             data-testid={QUIZ_LESSON_FORM_HANDLES.feedbackRangeRemoveButton(rangeIndex)}
             onClick={onRemove}
             variant="outline"
-            className="ml-auto text-error-700"
+            className="ms-auto text-error-700"
           >
             <Icon name="TrashIcon" className="size-4" />
           </Button>

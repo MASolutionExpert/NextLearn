@@ -67,7 +67,7 @@ const QuestionWrapper = ({
             baseLanguageQuestion={baseLanguageQuestion}
           />
           {errors?.questions?.[questionIndex]?.title?.message && (
-            <p className="ml-14 text-sm text-red-500">
+            <p className="sm:ms-14 text-sm text-red-500">
               {errors.questions[questionIndex]?.title?.message}
             </p>
           )}

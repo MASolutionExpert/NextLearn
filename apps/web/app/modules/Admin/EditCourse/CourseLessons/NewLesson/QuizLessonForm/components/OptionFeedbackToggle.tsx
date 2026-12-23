@@ -35,13 +35,13 @@ const OptionFeedbackToggle = ({
             aria-expanded={isOpen}
             onClick={onToggle}
             className={cn(
-              "relative ml-3 flex size-7 items-center justify-center rounded-lg text-neutral-500 hover:bg-primary-50 hover:text-primary-700",
+              "relative ms-3 flex size-7 items-center justify-center rounded-lg text-neutral-500 hover:bg-primary-50 hover:text-primary-700",
               { "bg-primary-50 text-primary-700": isOpen },
             )}
           >
             <MessageSquareText className="size-4" />
             {hasFeedback && !isOpen && (
-              <span className="absolute right-1 top-1 size-1.5 rounded-full bg-primary-700" />
+              <span className="absolute end-1 top-1 size-1.5 rounded-full bg-primary-700" />
             )}
           </button>
         </TooltipTrigger>

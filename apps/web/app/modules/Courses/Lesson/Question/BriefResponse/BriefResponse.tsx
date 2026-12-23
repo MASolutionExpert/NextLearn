@@ -32,6 +32,7 @@ export const BriefResponse = ({ question, isCompleted = false }: BriefResponsePr
       reviewerFeedback={question.reviewerFeedback}
     >
       <Textarea
+        dir="auto"
         data-testid={LEARNING_HANDLES.BRIEF_RESPONSE_INPUT}
         {...register(`briefResponses.${question.id}`)}
         placeholder={t("studentLessonView.placeholder.openQuestion")}

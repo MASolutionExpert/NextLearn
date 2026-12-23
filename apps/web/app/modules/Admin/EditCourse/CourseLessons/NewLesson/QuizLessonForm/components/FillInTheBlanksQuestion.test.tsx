@@ -65,7 +65,7 @@ describe("read-only fill-in-the-blanks question", () => {
     expect(screen.queryByTestId(QUIZ_LESSON_FORM_HANDLES.addWordButton(0))).not.toBeInTheDocument();
     const words = screen.getByText("customer", { selector: "span.py-1" });
     const chip = words.parentElement?.parentElement;
-    expect(chip).toHaveClass("pl-3", "pr-3", "border-primary-500", "bg-success-100");
+    expect(chip).toHaveClass("ps-3", "pe-3", "border-primary-500", "bg-success-100");
     expect(words).toHaveClass("text-primary-500");
     expect(within(chip as HTMLElement).queryByRole("button")).not.toBeInTheDocument();
   });

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/Icon";
 import { Input } from "~/components/ui/input";
-import { Label } from "~/components/ui/label";
+
 import { cn } from "~/lib/utils";
 import { useQuizContext } from "~/modules/Courses/components/QuizContextProvider";
 import { QUIZ_ANSWER_FOCUS_RING, SELECT_OPTION_VARIANTS } from "~/modules/Courses/Lesson/constants";
@@ -72,14 +72,14 @@ export const SingleSelect = ({
     <label
       htmlFor={answerId}
       className={cn(
-        "flex items-center space-x-3 rounded-lg border border-primary-200 px-4 py-3 cursor-pointer *:cursor-pointer",
+        "flex items-center gap-x-3 rounded-lg border border-primary-200 px-4 py-3 cursor-pointer *:cursor-pointer",
         QUIZ_ANSWER_FOCUS_RING,
         { "pointer-events-none cursor-not-allowed": isFieldDisabled },
         classes,
       )}
     >
       <Input
-        className={cn("size-4", {
+        className={cn("size-4 shrink-0", {
           "not-sr-only": !isCompleted,
           "sr-only": isInputToggleHidden,
         })}
@@ -127,17 +127,13 @@ export const SingleSelect = ({
             ? "InputRoundedMarkerSuccess"
             : "InputRoundedMarkerError"
         }
-        className={cn("!ml-0", {
+        className={cn("shrink-0", {
           grayscale: isQuizFeedbackRedacted && isQuizSubmitted,
           "sr-only": !isCompleted || (!isCorrectAnswerNotSelected && !isStudentAnswer),
         })}
       />
-      <Label
-        className="body-base flex w-full justify-between text-start font-normal text-neutral-950"
-        htmlFor={answerId}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <span>{answer}</span>
+      <span className="body-base flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 text-start font-normal text-neutral-950">
+        <bdi className="min-w-0 [overflow-wrap:anywhere]">{answer}</bdi>
         <span className={classes}>
           {isStudentAnswer &&
             isCompleted &&
@@ -145,7 +141,7 @@ export const SingleSelect = ({
               ? t("studentCourseView.lesson.studentsAnswer")
               : t("studentCourseView.lesson.yourAnswer"))}
         </span>
-      </Label>
+      </span>
     </label>
   );
 };

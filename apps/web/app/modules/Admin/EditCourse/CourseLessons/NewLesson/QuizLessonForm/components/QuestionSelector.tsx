@@ -99,11 +99,11 @@ const QuestionSelector = ({ addQuestion, disabled = false }: QuestionSelectorPro
           disabled={disabled}
         >
           {t("adminCourseView.curriculum.lesson.button.addQuestion")}{" "}
-          <Icon name={showOptions ? "ArrowUp" : "ArrowDown"} className="ml-2" />
+          <Icon name={showOptions ? "ArrowUp" : "ArrowDown"} className="ms-2" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-64 rounded bg-white p-2 text-black shadow-lg transition-all duration-200">
-        <DropdownMenuLabel className="body-base-md w-full p-2 text-left text-black">
+        <DropdownMenuLabel className="body-base-md w-full p-2 text-start text-black">
           {t("adminCourseView.curriculum.lesson.other.selectQuestionType")}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -114,11 +114,11 @@ const QuestionSelector = ({ addQuestion, disabled = false }: QuestionSelectorPro
                 <Button
                   data-testid={QUIZ_LESSON_FORM_HANDLES.questionTypeOption(type)}
                   key={type}
-                  className="body-base-md w-full justify-start bg-white text-left text-black hover:bg-gray-100"
+                  className="body-base-md w-full justify-start bg-white text-start text-black hover:bg-gray-100"
                   type="button"
                   onClick={() => onTypeChoose(type)}
                 >
-                  <Icon name={icon as QuestionIcons} className="mr-2 size-4 text-primary-700" />
+                  <Icon name={icon as QuestionIcons} className="me-2 size-4 text-primary-700" />
                   {label}
                 </Button>
               </DropdownMenuItem>

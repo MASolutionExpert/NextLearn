@@ -55,7 +55,7 @@ const QuestionAnswerFeedbackFields = ({ form, questionIndex, baseLanguageQuestio
   const [isOpen, setIsOpen] = useState(hasFeedback);
 
   return (
-    <div className="my-6 ml-16 mr-2">
+    <div className="my-6 sm:ms-16 me-2">
       <button
         type="button"
         data-testid={QUIZ_LESSON_FORM_HANDLES.questionAnswerFeedbackToggle(questionIndex)}

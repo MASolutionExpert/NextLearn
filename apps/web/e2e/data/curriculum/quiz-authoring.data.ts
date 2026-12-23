@@ -22,7 +22,7 @@ export const QUIZ_AUTHORING_CASES: QuizAuthoringCase[] = [
         kind: "choice",
         type: QuestionType.SINGLE_CHOICE,
         title: "Single choice?",
-        options: ["A", "B"],
+        options: ["A", "B", "C", "D"],
         correctIndexes: [0],
       },
       {
@@ -47,6 +47,8 @@ export const QUIZ_AUTHORING_CASES: QuizAuthoringCase[] = [
         options: [
           { optionText: "A", isCorrect: true },
           { optionText: "B", isCorrect: false },
+          { optionText: "C", isCorrect: false },
+          { optionText: "D", isCorrect: false },
         ],
       },
       {

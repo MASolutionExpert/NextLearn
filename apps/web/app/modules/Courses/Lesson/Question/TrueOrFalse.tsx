@@ -69,7 +69,7 @@ export const TrueOrFalse = ({ question, isCompleted }: TrueOrFalseProps) => {
             )}
           >
             <div id={`true-or-false-statement-${id}`} className="w-full">
-              {optionText}
+              <bdi>{optionText}</bdi>
             </div>
             <div
               role="radiogroup"

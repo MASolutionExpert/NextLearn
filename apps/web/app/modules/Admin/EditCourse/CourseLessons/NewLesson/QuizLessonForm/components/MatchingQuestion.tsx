@@ -120,7 +120,7 @@ const MatchingQuestion = ({
     <Accordion.Root key={questionIndex} type="single" collapsible>
       <Accordion.Item value={`item-${questionIndex}`}>
         <div className="mt-3 rounded-xl border-0 p-2 transition-all duration-300">
-          <div className="sm:ml-14 mb-4 flex max-w-sm flex-col gap-2">
+          <div className="sm:sm:ms-14 mb-4 flex max-w-sm flex-col gap-2">
             <Label className="body-sm-md">
               {t("adminCourseView.curriculum.lesson.field.matchingScoring")}
             </Label>
@@ -162,10 +162,10 @@ const MatchingQuestion = ({
               </SelectContent>
             </Select>
           </div>
-          <div className="sm:ml-14">
+          <div className="sm:sm:ms-14">
             {!isOptionEmpty && (
               <>
-                <span className="mr-1 text-red-500">*</span>
+                <span className="me-1 text-red-500">*</span>
                 <Label className="body-sm-md">
                   {t("adminCourseView.curriculum.lesson.field.options")}
                 </Label>
@@ -195,12 +195,12 @@ const MatchingQuestion = ({
                   return (
                     <SortableList.Item id={item.sortableId}>
                       <div className="mt-2">
-                        <div className="flex items-center space-x-2 rounded-xl border border-neutral-200 p-2 pr-3">
+                        <div className="flex items-center gap-x-2 rounded-xl border border-neutral-200 p-2 pe-3">
                           {!isStructureLocked && (
                             <SortableList.DragHandle>
                               <Icon
                                 name="DragAndDropIcon"
-                                className="cursor-move sm:ml-4 sm:mr-3"
+                                className="cursor-move sm:ms-4 sm:me-3"
                               />
                             </SortableList.DragHandle>
                           )}
@@ -260,7 +260,7 @@ const MatchingQuestion = ({
                                     <div className="group">
                                       <Icon
                                         name="TrashIcon"
-                                        className="size-7 cursor-pointer sm:ml-3 rounded-lg bg-error-50 p-1 text-error-600 group-hover:bg-error-600 group-hover:text-white"
+                                        className="size-7 cursor-pointer sm:ms-3 rounded-lg bg-error-50 p-1 text-error-600 group-hover:bg-error-600 group-hover:text-white"
                                         onClick={() => handleRemoveOption(index)}
                                       />
                                     </div>
@@ -269,7 +269,7 @@ const MatchingQuestion = ({
                                 <TooltipContent
                                   side="top"
                                   align="center"
-                                  className="ml-4 rounded bg-black text-sm text-white shadow-md"
+                                  className="ms-4 rounded bg-black text-sm text-white shadow-md"
                                 >
                                   {t("common.button.delete")}
                                 </TooltipContent>
@@ -279,7 +279,7 @@ const MatchingQuestion = ({
                         </div>
                       </div>
                       {(promptError || matchError) && (
-                        <p className="ml-16 mt-1 text-sm text-red-500">
+                        <p className="sm:ms-16 mt-1 text-sm text-red-500">
                           {[promptError, matchError].filter(Boolean).join(" ")}
                         </p>
                       )}
@@ -290,12 +290,12 @@ const MatchingQuestion = ({
             )}
           </div>
           {errors?.questions?.[questionIndex] && (
-            <p className="sm:ml-14 text-sm text-red-500">
+            <p className="sm:sm:ms-14 text-sm text-red-500">
               {errors?.questions?.[questionIndex]?.options?.message}
             </p>
           )}
           {!isStructureLocked && (
-            <div className="sm:ml-14 mt-4 flex gap-2">
+            <div className="sm:sm:ms-14 mt-4 flex gap-2">
               <Button
                 type="button"
                 data-testid={QUIZ_LESSON_FORM_HANDLES.addOptionButton(questionIndex)}

@@ -108,7 +108,6 @@ const QuizLessonForm = ({
 
       const getOptionsForQuestionType = (type: QuestionType): QuestionOption[] => {
         const singleChoiceTypes = [
-          QuestionType.SINGLE_CHOICE,
           QuestionType.MULTIPLE_CHOICE,
           QuestionType.PHOTO_QUESTION_SINGLE_CHOICE,
           QuestionType.PHOTO_QUESTION_MULTIPLE_CHOICE,
@@ -141,6 +140,14 @@ const QuizLessonForm = ({
           ];
         }
 
+        if (type === QuestionType.SINGLE_CHOICE) {
+          return Array.from({ length: 4 }, (_, index) => ({
+            sortableId: crypto.randomUUID(),
+            optionText: "",
+            isCorrect: false,
+            displayOrder: index + 1,
+          }));
+        }
         if (singleChoiceTypes.includes(type)) {
           return [
             { sortableId: crypto.randomUUID(), optionText: "", isCorrect: false, displayOrder: 1 },
@@ -345,7 +352,7 @@ const QuizLessonForm = ({
               render={({ field }) => (
                 <FormItem>
                   <Label htmlFor="title" className="body-base-md">
-                    <span className="mr-1 text-red-500">*</span>
+                    <span className="me-1 text-red-500">*</span>
                     {t("adminCourseView.curriculum.lesson.field.title")}
                   </Label>
                   <FormControl>
@@ -374,7 +381,7 @@ const QuizLessonForm = ({
 
             <div className="mt-5">
               <Label className="body-base-md">
-                <span className="body-base-md mr-1 text-red-500">*</span>{" "}
+                <span className="body-base-md me-1 text-red-500">*</span>{" "}
                 {t("adminCourseView.curriculum.lesson.field.questions")}
                 <span className="text-neutral-600"> ({questions?.length || 0})</span>
               </Label>

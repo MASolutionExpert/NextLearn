@@ -91,7 +91,7 @@ const QuestionTitle = ({
           <TooltipContent
             side="top"
             align="center"
-            className="ml-4 rounded bg-black text-sm text-white shadow-md"
+            className="ms-4 rounded bg-black text-sm text-white shadow-md"
           >
             {t(mapQuestionTypeToLabel(questionType))}
           </TooltipContent>
@@ -106,7 +106,8 @@ const QuestionTitle = ({
         onChange={(event) => handleOptionChange(event.target.value)}
         // Matching questions rely on the form schema alone, without the browser's own tooltip.
         required={questionType !== QuestionType.MATCHING}
-        className="flex-1"
+        dir="auto"
+        className="min-w-0 flex-1 text-start"
       />
       {isOpenQuestion && (
         <label className="flex shrink-0 items-center gap-2 text-sm text-neutral-800">
@@ -131,7 +132,7 @@ const QuestionTitle = ({
                 <Icon
                   data-testid={QUIZ_LESSON_FORM_HANDLES.questionDeleteButton(questionIndex)}
                   name="TrashIcon"
-                  className="ml-3 size-7 cursor-pointer rounded-lg bg-error-50 p-1 text-error-600 group-hover:bg-error-600 group-hover:text-white"
+                  className="ms-3 size-7 cursor-pointer rounded-lg bg-error-50 p-1 text-error-600 group-hover:bg-error-600 group-hover:text-white"
                   onClick={handleRemoveQuestion}
                 />
               </div>
@@ -139,7 +140,7 @@ const QuestionTitle = ({
             <TooltipContent
               side="top"
               align="center"
-              className="ml-4 rounded bg-black text-sm text-white shadow-md"
+              className="ms-4 rounded bg-black text-sm text-white shadow-md"
             >
               {t("common.button.delete")}
             </TooltipContent>
@@ -150,7 +151,7 @@ const QuestionTitle = ({
       {handleToggle && !isOpenQuestion && (
         <AccordionTrigger
           data-testid={QUIZ_LESSON_FORM_HANDLES.questionToggle(questionIndex)}
-          className="ml-2 mr-2 text-primary-800"
+          className="ms-2 me-2 text-primary-800"
           onClick={handleToggle}
         >
           <Icon name={!isOpen ? "ArrowDown" : "ArrowUp"} />

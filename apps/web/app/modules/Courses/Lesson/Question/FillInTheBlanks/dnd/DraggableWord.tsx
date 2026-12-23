@@ -68,7 +68,7 @@ export const DraggableWord = ({
         stretchToContainer ? "h-full w-full justify-center rounded-none" : "w-max",
         // w-max would let a long word widen the whole lesson column.
         wrapText && "max-w-full whitespace-normal [overflow-wrap:anywhere]",
-        wrapText && (stretchToContainer ? "text-center" : "w-auto text-left"),
+        wrapText && (stretchToContainer ? "text-center" : "w-auto text-start"),
         !isDragging
           ? quizWordStyle
           : "rounded-md bg-gray-100 px-2 py-1 text-neutral-800 blur-[0.3px]",

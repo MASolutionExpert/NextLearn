@@ -32,6 +32,7 @@ export const DetailedResponse = ({ question, isCompleted = false }: DetailedResp
       reviewerFeedback={question.reviewerFeedback}
     >
       <Textarea
+        dir="auto"
         data-testid={LEARNING_HANDLES.DETAILED_RESPONSE_INPUT}
         {...register(`detailedResponses.${question.id}`)}
         placeholder={t("studentLessonView.placeholder.openQuestion")}

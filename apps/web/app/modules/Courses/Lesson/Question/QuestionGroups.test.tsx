@@ -431,3 +431,24 @@ describe("quiz answers grouped per question", () => {
     });
   });
 });
+
+it("selects one mixed-direction answer through its text without nested labels", async () => {
+  const options = makeOptions("rtl", 4).map((option, i) => ({
+    ...option,
+    optionText: "گزینهٔ فارسی API " + (i + 1),
+  }));
+  const user = userEvent.setup();
+  renderQuiz({
+    quizQuestions: [makeQuizQuestion({ id: "rtl", title: "پاسخ صحیح چیست؟", options })],
+  });
+  const radios = screen.getAllByRole("radio");
+  expect(radios).toHaveLength(4);
+  expect(document.querySelector("label label")).toBeNull();
+  for (const index of [0, 3]) {
+    const text = screen.getByText(options[index].optionText);
+    expect(text.tagName).toBe("BDI");
+    await user.click(text);
+    expect(radios[index]).toBeChecked();
+  }
+  expect(radios[0]).not.toBeChecked();
+});

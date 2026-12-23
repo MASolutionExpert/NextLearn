@@ -294,7 +294,7 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
           })}
         >
           {!isPreviewMode && (
-            <div className="flex w-full justify-between">
+            <div className="flex w-full flex-wrap gap-2 justify-between">
               <span className="group relative">
                 {isAwaitingReview ? (
                   <span className="flex items-center gap-x-2">
@@ -468,7 +468,7 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
                 }
               >
                 <span>{t("studentLessonView.button.submit")}</span>
-                <Icon name="ArrowRight" className="h-auto w-4" />
+                <Icon name="ArrowRight" className="h-auto w-4 rtl:rotate-180" />
               </Button>
             </div>
           )}

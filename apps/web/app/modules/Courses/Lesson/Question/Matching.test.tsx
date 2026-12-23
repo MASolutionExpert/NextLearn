@@ -117,7 +117,7 @@ describe("Matching", () => {
 
     const bankMatch = within(screen.getByTestId("blank_preset")).getByText("Meow");
 
-    expect(bankMatch).toHaveClass("w-auto", "text-left");
+    expect(bankMatch).toHaveClass("w-auto", "text-start");
   });
 
   it("keeps a placed match draggable and opens its list only on click", async () => {

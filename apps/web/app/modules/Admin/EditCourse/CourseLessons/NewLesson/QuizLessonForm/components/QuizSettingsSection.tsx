@@ -60,7 +60,7 @@ const QuizSettingsSection = ({
     <>
       <div className="mt-5">
         <Label className="body-base-md">
-          <span className="body-base-md mr-1 text-red-500">*</span>{" "}
+          <span className="body-base-md me-1 text-red-500">*</span>{" "}
           {t("adminCourseView.curriculum.lesson.settings.title")}
         </Label>
       </div>
@@ -114,7 +114,7 @@ const QuizSettingsSection = ({
                     className="w-full"
                   />
                 </FormControl>
-                <FormDescription className="ml-1 text-xs text-muted-foreground">
+                <FormDescription className="ms-1 text-xs text-muted-foreground">
                   {questionsCount > 0
                     ? t("adminCourseView.curriculum.lesson.settings.numberOfQuestions", {
                         count1: requiredCorrect,
@@ -173,8 +173,10 @@ const QuizSettingsSection = ({
               >
                 <Switch.Thumb
                   className={cn(
-                    "block size-4 translate-x-1 transform rounded-full bg-white transition-transform",
-                    { "translate-x-6": isAttemptsLimitEnabled },
+                    "block size-4 transform rounded-full bg-white transition-transform",
+                    isAttemptsLimitEnabled
+                      ? "translate-x-6 rtl:-translate-x-6"
+                      : "translate-x-1 rtl:-translate-x-1",
                   )}
                 />
               </Switch.Root>

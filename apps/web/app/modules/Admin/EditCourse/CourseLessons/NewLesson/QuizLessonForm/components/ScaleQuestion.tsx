@@ -68,10 +68,10 @@ const ScaleQuestion = ({
     <Accordion key={questionIndex} type="single" collapsible>
       <AccordionItem value={`item-${questionIndex}`}>
         <div className="mt-3 rounded-xl border-0 p-2 transition-all duration-300">
-          <div className="ml-14">
+          <div className="sm:ms-14">
             {!isOptionEmpty && (
               <>
-                <span className="mr-1 text-red-500">*</span>
+                <span className="me-1 text-red-500">*</span>
                 <Label className="body-sm-md">
                   {t("adminCourseView.curriculum.lesson.field.options")}
                 </Label>
@@ -97,7 +97,7 @@ const ScaleQuestion = ({
 
                   return (
                     <SortableList.Item id={item.sortableId}>
-                      <div className="mt-2 flex items-center space-x-2 rounded-xl border border-neutral-200 p-2 pr-3">
+                      <div className="mt-2 flex items-center gap-x-2 rounded-xl border border-neutral-200 p-2 pe-3">
                         <div className="flex w-full items-center gap-2">
                           <Input
                             type="text"
@@ -119,12 +119,12 @@ const ScaleQuestion = ({
             )}
           </div>
           {errors?.questions?.[questionIndex] && (
-            <p className="ml-14 text-sm text-red-500">
+            <p className="sm:ms-14 text-sm text-red-500">
               {errors?.questions?.[questionIndex]?.options?.message}
             </p>
           )}
           {!isStructureLocked && (
-            <div className="ml-14 mt-4 flex gap-2">
+            <div className="sm:ms-14 mt-4 flex gap-2">
               <Button
                 type="button"
                 className="bg-color-white border border-neutral-300 text-error-700"

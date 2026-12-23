@@ -93,7 +93,7 @@ const AnswerSelectQuestion = ({
 
       const currentOptions: QuestionOption[] =
         form.getValues(`questions.${questionIndex}.options`) || [];
-      const updatedOptions = [...currentOptions];
+      const updatedOptions = currentOptions.map((option) => ({ ...option }));
 
       if (field === "isCorrect" && !isStructureLocked) {
         if (questionType === QuestionType.SINGLE_CHOICE) {
@@ -125,10 +125,10 @@ const AnswerSelectQuestion = ({
     <Accordion.Root key={questionIndex} type="single" collapsible>
       <Accordion.Item value={`item-${questionIndex}`}>
         <div className="mt-3 rounded-xl border-0 p-2 transition-all duration-300">
-          <div className="ml-14">
+          <div className="sm:ms-14">
             {!isOptionEmpty && (
               <>
-                <span className="mr-1 text-red-500">*</span>
+                <span className="me-1 text-red-500">*</span>
                 <Label className="body-sm-md">
                   {t("adminCourseView.curriculum.lesson.field.options")}
                 </Label>
@@ -155,11 +155,14 @@ const AnswerSelectQuestion = ({
 
                   return (
                     <SortableList.Item id={item.sortableId}>
-                      <div className="mt-2 rounded-xl border border-neutral-200 p-2 pr-3">
-                        <div className="flex items-center space-x-2">
+                      <div className="mt-2 rounded-xl border border-neutral-200 p-2 pe-3">
+                        <div className="flex flex-wrap items-center gap-2">
                           {!isStructureLocked && (
                             <SortableList.DragHandle>
-                              <Icon name="DragAndDropIcon" className="ml-4 mr-3 cursor-move" />
+                              <Icon
+                                name="DragAndDropIcon"
+                                className="sm:ms-4 sm:me-3 cursor-move"
+                              />
                             </SortableList.DragHandle>
                           )}
                           <Input
@@ -175,7 +178,8 @@ const AnswerSelectQuestion = ({
                               `${t("adminCourseView.curriculum.lesson.placeholder.option")} ${index + 1}`
                             }
                             required
-                            className="flex-1"
+                            dir="auto"
+                            className="min-w-0 flex-1 basis-36 text-start"
                           />
                           <div className="flex items-center">
                             {questionType === QuestionType.SINGLE_CHOICE ? (
@@ -185,7 +189,8 @@ const AnswerSelectQuestion = ({
                                   index,
                                 )}
                                 type="radio"
-                                name={`questions.${questionIndex}.options.${index}.isCorrect`}
+                                aria-label={`${t("adminCourseView.curriculum.lesson.other.correct")} ${index + 1}`}
+                                name={`questions.${questionIndex}.correctOption`}
                                 checked={item.isCorrect === true}
                                 onChange={() => handleOptionChange(index, "isCorrect", true)}
                                 className="size-4 cursor-pointer"
@@ -213,7 +218,7 @@ const AnswerSelectQuestion = ({
                               onClick={() =>
                                 handleOptionChange(index, "isCorrect", !item.isCorrect)
                               }
-                              className="body-sm ml-2 cursor-pointer align-middle text-neutral-950"
+                              className="body-sm ms-2 cursor-pointer align-middle text-neutral-950"
                             >
                               {t("adminCourseView.curriculum.lesson.other.correct")}
                             </Label>
@@ -231,7 +236,7 @@ const AnswerSelectQuestion = ({
                                     <div className="group">
                                       <Icon
                                         name="TrashIcon"
-                                        className="ml-3 size-7 cursor-pointer rounded-lg bg-error-50 p-1 text-error-600 group-hover:bg-error-600 group-hover:text-white"
+                                        className="ms-3 size-7 cursor-pointer rounded-lg bg-error-50 p-1 text-error-600 group-hover:bg-error-600 group-hover:text-white"
                                         onClick={() => handleRemoveOption(index)}
                                       />
                                     </div>
@@ -240,7 +245,7 @@ const AnswerSelectQuestion = ({
                                 <TooltipContent
                                   side="top"
                                   align="center"
-                                  className="ml-4 rounded bg-black text-sm text-white shadow-md"
+                                  className="ms-4 rounded bg-black text-sm text-white shadow-md"
                                 >
                                   {t("common.button.delete")}
                                 </TooltipContent>
@@ -259,7 +264,7 @@ const AnswerSelectQuestion = ({
                         )}
                       </div>
                       {optionError && (
-                        <p className="ml-16 mt-1 text-sm text-red-500">{optionError}</p>
+                        <p className="sm:ms-16 mt-1 text-sm text-red-500">{optionError}</p>
                       )}
                     </SortableList.Item>
                   );
@@ -268,11 +273,11 @@ const AnswerSelectQuestion = ({
             )}
           </div>
           {errors?.questions?.[questionIndex] && (
-            <p className="ml-14 text-sm text-red-500">
+            <p className="sm:ms-14 text-sm text-red-500">
               {errors?.questions?.[questionIndex]?.options?.message}
             </p>
           )}
-          <div className="ml-14 mt-4 flex gap-2">
+          <div className="sm:ms-14 mt-4 flex gap-2">
             {!isStructureLocked && (
               <>
                 <Button

@@ -370,7 +370,7 @@ const FillInTheBlanksQuestion = ({
     <Accordion.Root key={questionIndex} type="single" collapsible>
       <Accordion.Item value={`item-${questionIndex}`}>
         <div className="rounded-xl border-0 px-3 pb-3 transition-all duration-300">
-          <div className="ml-14">
+          <div className="sm:ms-14">
             <p className="body-sm-md pb-4 text-neutral-700">{t(descriptionKey)}</p>
             <FormField
               control={form.control}
@@ -378,7 +378,7 @@ const FillInTheBlanksQuestion = ({
               render={() => (
                 <FormItem>
                   <Label htmlFor="description" className="body-sm-md">
-                    <span className="mr-1 text-red-500">*</span>
+                    <span className="me-1 text-red-500">*</span>
                     {t("adminCourseView.curriculum.lesson.field.sentence")}
                     <p className="body-sm-md pb-1 text-neutral-700">
                       {t("adminCourseView.curriculum.lesson.other.fillInTheBlanksSentenceTip")}
@@ -402,7 +402,7 @@ const FillInTheBlanksQuestion = ({
               )}
             />
             <div className="mb-1.5 mt-5">
-              <span className="mr-1 text-red-500">*</span>
+              <span className="me-1 text-red-500">*</span>
               <Label className="body-sm-md">
                 {t("adminCourseView.curriculum.lesson.field.words")}
                 <p className="body-sm-md pb-1 text-neutral-700">
@@ -425,8 +425,8 @@ const FillInTheBlanksQuestion = ({
                   <div
                     key={optionId}
                     className={cn(
-                      "flex items-center justify-between gap-x-1 rounded-lg border border-primary-500 pr-3",
-                      readOnly && "pl-3",
+                      "flex items-center justify-between gap-x-1 rounded-lg border border-primary-500 pe-3",
+                      readOnly && "ps-3",
                       option.isCorrect ? "bg-success-100" : "bg-primary-100",
                     )}
                   >
@@ -439,7 +439,7 @@ const FillInTheBlanksQuestion = ({
                             option.optionText,
                           )}
                           data-option-id={optionId}
-                          className="pl-1.5 pr-1"
+                          className="ps-1.5 pe-1"
                           draggable={isDraggable}
                           onDragStart={(event) => handleDragStart(option, event)}
                           aria-label={t("adminCourseView.curriculum.lesson.other.dragWord")}
@@ -457,7 +457,7 @@ const FillInTheBlanksQuestion = ({
                           draggable={isDraggable}
                           onDragStart={(event) => handleDragStart(option, event)}
                           onChange={(event) => handleUpdateWord(index, event.target.value)}
-                          className="mr-1.5 w-auto min-w-[80px] border-none bg-transparent px-0 text-primary-500 focus-visible:ring-0 focus-visible:outline-none"
+                          className="me-1.5 w-auto min-w-[80px] border-none bg-transparent px-0 text-primary-500 focus-visible:ring-0 focus-visible:outline-none"
                           onDrop={(event) => event.preventDefault()}
                         />
                       )}

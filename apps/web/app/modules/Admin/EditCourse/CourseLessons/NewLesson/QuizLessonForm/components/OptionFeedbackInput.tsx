@@ -38,7 +38,7 @@ const OptionFeedbackInput = ({
     form.formState.errors.questions?.[questionIndex]?.options?.[optionIndex]?.feedback?.message;
 
   return (
-    <div className="mt-2 pl-12">
+    <div className="mt-2 ps-12">
       <div className="flex items-center gap-2">
         <CornerDownRight className="size-4 shrink-0 text-neutral-400" aria-hidden />
         <Input
@@ -63,7 +63,7 @@ const OptionFeedbackInput = ({
           className="h-8 border-neutral-200 bg-neutral-50 text-sm"
         />
       </div>
-      {feedbackError && <p className="ml-6 mt-1 text-sm text-red-500">{feedbackError}</p>}
+      {feedbackError && <p className="ms-6 mt-1 text-sm text-red-500">{feedbackError}</p>}
     </div>
   );
 };
