@@ -23,6 +23,7 @@ export const USERS_TABLE_SORT_FIELDS = {
   firstName: "firstName",
   lastName: "lastName",
   email: "email",
+  groups: "groupName",
   createdAt: "createdAt",
 } as const;
 

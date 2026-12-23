@@ -15,6 +15,7 @@ import {
   resetTokens,
   userDetails as userDetailsTable,
   userNationalIds,
+  groupUsers,
 } from "src/storage/schema";
 
 import { createE2ETest } from "../../../test/create-e2e-test";
@@ -110,6 +111,42 @@ describe("UsersController (e2e)", () => {
   };
 
   describe("GET /user/all", () => {
+    it("sorts by the first group and breaks equal keys by user ID across pages", async () => {
+      const ids: string[] = [];
+      for (const names of [["Zulu"], ["Zulu", "Alpha"], ["Alpha"]]) {
+        const user = await userFactory.withCredentials({ password: testPassword }).create({
+          tenantId: testUser.tenantId,
+          firstName: "SortFixture",
+          lastName: "Identical",
+        });
+        ids.push(user.id);
+        const groups = [];
+        for (const name of names) {
+          const group = await groupService.createGroup({
+            language: SUPPORTED_LANGUAGES.EN,
+            name: name + ids.length,
+          });
+          groups.push(group.id);
+        }
+        await baseDb.insert(groupUsers).values(
+          groups.map((groupId) => ({ groupId, userId: user.id, tenantId: testUser.tenantId })),
+        );
+      }
+      const pageId = async (sort: string, page: number) => {
+        const response = await request(app.getHttpServer())
+          .get("/api/user/all")
+          .set("Cookie", testCookies)
+          .query({ keyword: "SortFixture", sort, page, perPage: 1 })
+          .expect(200);
+        return response.body.data[0].id;
+      };
+      expect(await pageId("groupName", 1)).toBe(ids[1]);
+      expect(await pageId("-groupName", 1)).toBe(ids[0]);
+      for (const [index, id] of [...ids].sort().entries()) {
+        expect(await pageId("firstName", index + 1)).toBe(id);
+      }
+    });
+
     it("should return all users", async () => {
       const response = await request(app.getHttpServer())
         .get("/api/user/all")

@@ -3,7 +3,7 @@ import { type Control, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { useRestoreDirectoryRoles } from "~/api/mutations/admin/useRestoreDirectoryRoles";
-import { useGroupsQuerySuspense } from "~/api/queries/admin/useGroups";
+import { useGroupsQuery } from "~/api/queries/admin/useGroups";
 import { useRoles } from "~/api/queries/admin/useRoles";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -35,7 +35,10 @@ export const UserInfo = ({ name, control, isEditing, user }: UserInfoType) => {
 
   const language = useLanguageStore((state) => state.language);
 
-  const { data: groups } = useGroupsQuerySuspense({ language });
+  const { data: groups = [] } = useGroupsQuery(
+    { language },
+    { enabled: isEditing && (name === "groups" || name === "managedGroupIds") },
+  );
   const { data: roles = [] } = useRoles();
 
   const { selectedGroups, setSelectedGroups, filterGroups, options } = useGroupsOptions(groups);

@@ -18,9 +18,9 @@ import { useBulkDeleteUsers } from "~/api/mutations/admin/useBulkDeleteUsers";
 import { useBulkSendPasswordEmails } from "~/api/mutations/admin/useBulkSendPasswordEmails";
 import { useBulkUpdateUsersGroups } from "~/api/mutations/admin/useBulkUpdateUsersGroups";
 import { useBulkUpdateUsersRoles } from "~/api/mutations/admin/useBulkUpdateUsersRoles";
-import { useGroupsQuerySuspense } from "~/api/queries/admin/useGroups";
+import { useGroupsQuery } from "~/api/queries/admin/useGroups";
 import { useRoles } from "~/api/queries/admin/useRoles";
-import { useAllUsersSuspense } from "~/api/queries/useUsers";
+import { useAllUsers } from "~/api/queries/useUsers";
 import { queryClient } from "~/api/queryClient";
 import {
   DataTable,
@@ -41,7 +41,7 @@ import { cn } from "~/lib/utils";
 import { type DropdownItems, EditDropdown } from "~/modules/Admin/Users/components/EditDropdown";
 import { EditModal } from "~/modules/Admin/Users/components/EditModal";
 import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
-import { LimitedUsers } from "./components/LimitedUsers";
+
 import { RoleEditor } from "./components/RoleEditor";
 import { getRoleLabel } from "~/modules/Admin/Users/utils/getRoleLabel";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
@@ -70,19 +70,9 @@ export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.
 const Users = () => {
   const { data: actor } = useCurrentUserSessionSuspense();
   const permissions = actor?.permissions ?? [];
-  return permissions.includes(PERMISSIONS.USER_MANAGE) ? (
-    <ManagedUsers />
-  ) : (
-    <LimitedUsers
-      read={permissions.includes(PERMISSIONS.USER_DIRECTORY_READ)}
-      create={
-        permissions.includes(PERMISSIONS.USER_CREATE_STUDENT) ||
-        permissions.includes(PERMISSIONS.USER_CREATE_TRAINER)
-      }
-    />
-  );
-};
-const ManagedUsers = () => {
+  const manage = permissions.includes(PERMISSIONS.USER_MANAGE);
+  const read = manage || permissions.includes(PERMISSIONS.USER_DIRECTORY_READ);
+  const readGroups = read && permissions.includes(PERMISSIONS.GROUP_READ);
   const navigate = useNavigate();
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
@@ -93,8 +83,22 @@ const ManagedUsers = () => {
   const deferredUsersParams = useDeferredValue(filters.usersParams);
   const isRefreshingUsers = deferredUsersParams !== filters.usersParams;
 
-  const { data: userData } = useAllUsersSuspense(deferredUsersParams);
-  const { data: groupData } = useGroupsQuerySuspense({ language });
+  const { data, isLoading } = useAllUsers(
+    readGroups
+      ? deferredUsersParams
+      : {
+          ...deferredUsersParams,
+          groups: undefined,
+          sort: deferredUsersParams.sort?.endsWith("groupName")
+            ? undefined
+            : deferredUsersParams.sort,
+        },
+    { enabled: read },
+  );
+  const userData =
+    read && data ? data : { data: [], pagination: { perPage: filters.perPage, totalItems: 0 } };
+  const { data: groups } = useGroupsQuery({ language }, { enabled: readGroups });
+  const groupData = readGroups ? (groups ?? []) : [];
   const { data: roles = [] } = useRoles();
 
   const [rowSelection, setRowSelection] = useListedRowSelection(userData.data.map(({ id }) => id));
@@ -183,11 +187,13 @@ const ManagedUsers = () => {
     data: userData.data,
     columns,
     getCoreRowModel: getCoreRowModel(),
+    enableRowSelection: manage,
     manualSorting: true,
     enableMultiSort: false,
     onSortingChange: filters.setSorting,
     onRowSelectionChange: setRowSelection,
     state: {
+      columnVisibility: { select: manage, groups: readGroups },
       sorting: filters.sorting,
       rowSelection,
     },
@@ -283,68 +289,75 @@ const ManagedUsers = () => {
           headingTestId={USERS_PAGE_HANDLES.HEADING}
           actions={
             <>
-              <Button
-                data-testid={USERS_PAGE_HANDLES.PERMISSIONS_MATRIX_BUTTON}
-                onClick={() => setIsPermissionsMatrixOpen(true)}
-                className="gap-2"
-                variant="outline"
-              >
-                <Shield className="size-4" aria-hidden />
-                {t("adminUsersView.button.permissionsMatrix")}
-              </Button>
+              {manage && (
+                <Button
+                  data-testid={USERS_PAGE_HANDLES.PERMISSIONS_MATRIX_BUTTON}
+                  onClick={() => setIsPermissionsMatrixOpen(true)}
+                  className="gap-2"
+                  variant="outline"
+                >
+                  <Shield className="size-4" aria-hidden />
+                  {t("adminUsersView.button.permissionsMatrix")}
+                </Button>
+              )}
               <UserCreationActions searchParams={filters.usersParams} />
             </>
           }
         />
 
-        <DataTableCard>
-          <UsersTableFilters
-            filters={filters}
-            roleOptions={roleOptions}
-            groupOptions={groupOptions}
-          />
-
-          <DataTableSelectionBar
-            selectedCount={selectedUserIds.length}
-            countTestId={USERS_PAGE_HANDLES.SELECTED_COUNT}
-          >
-            <EditDropdown
-              dropdownItems={dropdownItems}
-              disabled={!selectedUserIds.length}
-              triggerTestId={USERS_PAGE_HANDLES.BULK_EDIT_TRIGGER}
+        {read && (
+          <DataTableCard>
+            <UsersTableFilters
+              filters={filters}
+              roleOptions={roleOptions}
+              groupOptions={groupOptions}
+              showGroups={readGroups}
             />
-          </DataTableSelectionBar>
 
-          <DataTable
-            table={table}
-            isRefreshing={isRefreshingUsers}
-            onRowClick={(row) => navigate(row.original.id)}
-            rowRangeSelection={rowRangeSelection}
-            testId={USERS_PAGE_HANDLES.TABLE}
-            bodyTestId={USERS_PAGE_HANDLES.TABLE_BODY}
-            getRowTestId={(user) => USERS_PAGE_HANDLES.row(user.id)}
-            emptyState={
-              <DataTableEmptyState
-                testId={USERS_PAGE_HANDLES.EMPTY_STATE}
-                onResetFilters={filters.activeFilterCount > 0 ? filters.resetFilters : undefined}
-              />
-            }
-          />
+            {manage && (
+              <DataTableSelectionBar
+                selectedCount={selectedUserIds.length}
+                countTestId={USERS_PAGE_HANDLES.SELECTED_COUNT}
+              >
+                <EditDropdown
+                  dropdownItems={dropdownItems}
+                  disabled={!selectedUserIds.length}
+                  triggerTestId={USERS_PAGE_HANDLES.BULK_EDIT_TRIGGER}
+                />
+              </DataTableSelectionBar>
+            )}
 
-          <DataTablePagination
-            totalItems={userData.pagination.totalItems}
-            itemsPerPage={filters.perPage}
-            currentPage={filters.page}
-            onPageChange={filters.setPage}
-            onItemsPerPageChange={filters.setPerPage}
-            testIds={{
-              previous: USERS_PAGE_HANDLES.PAGINATION_PREVIOUS,
-              next: USERS_PAGE_HANDLES.PAGINATION_NEXT,
-              page: USERS_PAGE_HANDLES.paginationPage,
-              itemsPerPage: USERS_PAGE_HANDLES.PAGINATION_ITEMS_PER_PAGE,
-            }}
-          />
-        </DataTableCard>
+            <DataTable
+              table={table}
+              isRefreshing={isRefreshingUsers || isLoading}
+              onRowClick={(row) => navigate(row.original.id)}
+              rowRangeSelection={rowRangeSelection}
+              testId={USERS_PAGE_HANDLES.TABLE}
+              bodyTestId={USERS_PAGE_HANDLES.TABLE_BODY}
+              getRowTestId={(user) => USERS_PAGE_HANDLES.row(user.id)}
+              emptyState={
+                <DataTableEmptyState
+                  testId={USERS_PAGE_HANDLES.EMPTY_STATE}
+                  onResetFilters={filters.activeFilterCount > 0 ? filters.resetFilters : undefined}
+                />
+              }
+            />
+
+            <DataTablePagination
+              totalItems={userData.pagination.totalItems}
+              itemsPerPage={filters.perPage}
+              currentPage={filters.page}
+              onPageChange={filters.setPage}
+              onItemsPerPageChange={filters.setPerPage}
+              testIds={{
+                previous: USERS_PAGE_HANDLES.PAGINATION_PREVIOUS,
+                next: USERS_PAGE_HANDLES.PAGINATION_NEXT,
+                page: USERS_PAGE_HANDLES.paginationPage,
+                itemsPerPage: USERS_PAGE_HANDLES.PAGINATION_ITEMS_PER_PAGE,
+              }}
+            />
+          </DataTableCard>
+        )}
       </div>
     </PageWrapper>
   );

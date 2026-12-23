@@ -210,6 +210,7 @@ export const routeAccessConfig = createRouteConfig({
       PERMISSIONS.USER_CREATE_TRAINER,
     ],
   },
+  "admin/users/:id": { anyOf: [PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_DIRECTORY_READ] },
   "admin/users/*": USER_MANAGEMENT_ACCESS,
   "admin/automations": {
     anyOf: [

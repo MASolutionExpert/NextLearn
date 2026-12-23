@@ -73,8 +73,8 @@ export const infiniteUsersQueryOptions = (
   ...options,
 });
 
-export function useAllUsers(searchParams?: UsersParams) {
-  return useQuery(usersQueryOptions(searchParams));
+export function useAllUsers(searchParams?: UsersParams, options?: QueryOptions) {
+  return useQuery(usersQueryOptions(searchParams, options));
 }
 
 export function useAllUsersSuspense(searchParams?: UsersParams) {

@@ -76,7 +76,9 @@ it("separates student creation and directory viewing from unrestricted user mana
     PERMISSIONS.USER_CREATE_TRAINER,
   ]) {
     expect(checkRouteAccess("admin/users", [key])).toBe(true);
-    expect(checkRouteAccess("admin/users/123", [key])).toBe(false);
+    expect(checkRouteAccess("admin/users/123", [key])).toBe(
+      key === PERMISSIONS.USER_DIRECTORY_READ,
+    );
     expect(checkRouteAccess("admin/users/new", [key])).toBe(
       key === PERMISSIONS.USER_CREATE_STUDENT || key === PERMISSIONS.USER_CREATE_TRAINER,
     );

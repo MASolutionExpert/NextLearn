@@ -34,6 +34,7 @@ export const USERS_PAGE_HANDLES = {
   rowCheckbox: (userId: string) => `users-page-table-checkbox-${userId}`,
   SORT_FIRST_NAME: "users-page-sort-first-name",
   SORT_LAST_NAME: "users-page-sort-last-name",
+  SORT_GROUP: "users-page-sort-group",
   SORT_EMAIL: "users-page-sort-email",
   SORT_CREATED_AT: "users-page-sort-created-at",
   PAGINATION_PREVIOUS: "users-page-pagination-previous",

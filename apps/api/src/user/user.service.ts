@@ -72,7 +72,6 @@ import {
 } from "src/user/user.types";
 import { buildAnonymizedUserIdentity } from "src/user/utils/deleted-user.utils";
 import { haveSameDistinctValues } from "src/user/utils/set-equality.utils";
-import { GlobalSettingsService } from "src/settings/global/global-settings.service";
 import { WsGateway } from "src/websocket/websocket.gateway";
 
 import {
@@ -128,7 +127,6 @@ export class UserService {
     @Inject(forwardRef(() => CourseService)) private readonly courseService: CourseService,
     private readonly notificationAccountActionService: NotificationAccountActionService,
     private readonly userLimitService: UserLimitService,
-    private readonly globalSettingsService: GlobalSettingsService,
   ) {}
 
   public async getUsers(query: UsersQuery = {}, actor?: CurrentUserType) {
@@ -242,18 +240,11 @@ export class UserService {
 
   public async visibleRoles(actor: CurrentUserType) {
     const roles = await this.getRoles(actor.tenantId);
-    const withoutHiddenTrainer = (await this.globalSettingsService.isLiveTrainingEnabledForTenant(
-      actor.tenantId,
-    ))
-      ? roles
-      : roles.filter((role) => role.slug !== SYSTEM_ROLE_SLUGS.TRAINER);
-    if (managesAllUsers(actor)) return withoutHiddenTrainer;
+    if (managesAllUsers(actor)) return roles;
     const visible: string[] = actor.permissions.includes(PERMISSIONS.USER_DIRECTORY_READ)
       ? directoryScope(actor)
       : [];
-    return withoutHiddenTrainer.filter(
-      (role) => visible.includes(role.slug) || canCreateRole(actor, [role.slug]),
-    );
+    return roles.filter((role) => visible.includes(role.slug) || canCreateRole(actor, [role.slug]));
   }
 
   public async visibleUser(id: UUIDType, actor: CurrentUserType, language?: SupportedLanguages) {
@@ -720,11 +711,6 @@ export class UserService {
     };
     if (context.flowType === USER_CREATION_FLOW_TYPE.ADMIN) {
       data = authorizeCreation(context.creator, data);
-      if (
-        data.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
-        !(await this.globalSettingsService.isLiveTrainingEnabledForTenant(context.creator.tenantId))
-      )
-        throw new BadRequestException("adminUsersView.toast.trainerRoleRequiresLiveTraining");
     }
     const createUser = async (trx: DatabasePg) => {
       if (data.email) await this.assertUserEmailAvailable(data.email, trx);

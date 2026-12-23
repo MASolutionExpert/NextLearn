@@ -31,6 +31,7 @@ export function UserCreationActions({
           ? [SYSTEM_ROLE_SLUGS.TRAINER]
           : []),
       ];
+  if (!roles.length || actor?.isSupportMode) return null;
   return (
     <>
       {(admin || permissions.includes(PERMISSIONS.USER_IMPORT)) && (

@@ -115,8 +115,7 @@ export const getUsersTableColumns = ({
   },
   {
     accessorKey: "groups",
-    header: t("adminUsersView.field.group"),
-    enableSorting: false,
+    header: sortableHeader(t("adminUsersView.field.group"), USERS_PAGE_HANDLES.SORT_GROUP),
     cell: ({ row }) => (
       <BadgeList
         labels={row.original.groups.map(({ id, name }) => ({ id, label: name }))}

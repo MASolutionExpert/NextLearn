@@ -15,11 +15,17 @@ type UsersTableFiltersProps = {
   filters: UsersTableFiltersModel;
   roleOptions: FilterOption[];
   groupOptions: FilterOption[];
+  showGroups?: boolean;
 };
 
 const ANY_OPTION_TEST_ID_VALUE = "all";
 
-export function UsersTableFilters({ filters, roleOptions, groupOptions }: UsersTableFiltersProps) {
+export function UsersTableFilters({
+  filters,
+  roleOptions,
+  groupOptions,
+  showGroups = true,
+}: UsersTableFiltersProps) {
   const { t } = useTranslation();
 
   const rolePickerOptions = [
@@ -114,18 +120,20 @@ export function UsersTableFilters({ filters, roleOptions, groupOptions }: UsersT
         }}
       />
 
-      <OptionPicker
-        label={t("adminUsersView.field.group")}
-        placeholder={t("adminUsersView.filters.placeholder.groups")}
-        selectedLabel={selectedGroupsLabel || undefined}
-        className="w-full sm:w-52"
-        options={groupOptions}
-        selectedIds={filters.groupIds}
-        multiple
-        testId={USERS_PAGE_HANDLES.GROUPS_FILTER}
-        optionTestId={({ id }) => USERS_PAGE_HANDLES.groupFilterOption(id)}
-        onToggle={({ id }) => filters.toggleGroup(id)}
-      />
+      {showGroups && (
+        <OptionPicker
+          label={t("adminUsersView.field.group")}
+          placeholder={t("adminUsersView.filters.placeholder.groups")}
+          selectedLabel={selectedGroupsLabel || undefined}
+          className="w-full sm:w-52"
+          options={groupOptions}
+          selectedIds={filters.groupIds}
+          multiple
+          testId={USERS_PAGE_HANDLES.GROUPS_FILTER}
+          optionTestId={({ id }) => USERS_PAGE_HANDLES.groupFilterOption(id)}
+          onToggle={({ id }) => filters.toggleGroup(id)}
+        />
+      )}
     </DataTableToolbar>
   );
 }

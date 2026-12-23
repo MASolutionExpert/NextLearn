@@ -1,0 +1,10 @@
+[Unit]
+Description=Trim unused Docker build cache on the NextLearn preview host
+After=docker.service
+ConditionPathExists=/run/docker.sock
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker buildx prune --builder default --force --max-used-space 2GB --min-free-space 5GB
+Nice=15
+IOSchedulingClass=idle

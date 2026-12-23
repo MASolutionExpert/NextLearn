@@ -49,6 +49,14 @@ Only administrators with user management access outside support mode may edit th
 
 Saving replaces grants in one tenant-scoped transaction. The role stays a system role while its default rule set becomes tenant-owned. Both startup backfill and system role repair preserve tenant-owned grants. A reset opts back into future defaults. Existing access tokens for assigned users are invalidated after changes. Keep a database backup before rollout. Rolling back to a build without this policy can reintroduce revoked grants during startup.
 
+## Users workflow
+
+Use the same Users list, detail, Create and Import pages for every role. The API scopes rows, edits and role assignments per organization. Content creators (operators) can provision a single Student or Trainer role according to their grants, independently of live training. Group administration belongs in Groups. The Users table sorts multi-group accounts by their first alphabetical group name and breaks ties by user ID.
+
+## Preview disk maintenance
+
+The preview host runs the systemd timer in `ops/nextlearn-build-cache.timer` hourly. Its service prunes unused default-builder cache with a 2 GB cache target and a 5 GB free-space target. Check `systemctl list-timers nextlearn-build-cache.timer` and `df -h /` before large builds. Keep the current and previous working API/web pairs for rollback. Review older tagged images manually after checking backups. The timer never prunes tagged images or volumes.
+
 ## Release planning
 
 Keep LiveKit. Add plugNmeet through a separate provider with independent enablement, credentials, capability discovery, class and webinar support, verified callbacks and reporting. Preserve the provider and external session ID for historical reports. Add other providers through the same contract later. Never move a running meeting automatically. The interactive installer is scheduled after the final component inventory, followed by clean-server installation and recovery tests.

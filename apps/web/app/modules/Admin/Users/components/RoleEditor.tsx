@@ -12,8 +12,9 @@ const matrixKey = ["users", "permission-matrix"] as const;
 const order = Object.values(PERMISSIONS);
 const known = (values: string[]) => order.filter((key) => values.includes(key));
 
-export function useMatrix() {
+export function useMatrix(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: matrixKey,
     queryFn: async () => (await ApiClient.api.userControllerGetPermissionMatrix()).data.data,
   });

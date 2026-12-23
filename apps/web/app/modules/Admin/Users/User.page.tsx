@@ -20,6 +20,7 @@ import { useMemo } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { useDirectoryEdit } from "~/api/mutations/admin/useDirectoryEdit";
 import { useAdminUpdateUser } from "~/api/mutations/admin/useAdminUpdateUser";
 import { useBulkSendPasswordEmails } from "~/api/mutations/admin/useBulkSendPasswordEmails";
 import { userQueryOptions, useUserById } from "~/api/queries/admin/useUserById";
@@ -100,7 +101,19 @@ const User = () => {
     SYSTEM_ROLE_SLUGS.GROUP_MANAGER,
   );
 
-  const { data: matrix } = useMatrix();
+  const manage = !!actor?.permissions.includes(PERMISSIONS.USER_MANAGE);
+  const edit = useDirectoryEdit();
+  const canEdit =
+    manage ||
+    (!!actor &&
+      !actor.isSupportMode &&
+      !user?.isDirectoryManaged &&
+      actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) &&
+      ((userRoleSlugs[0] === SYSTEM_ROLE_SLUGS.STUDENT &&
+        actor.permissions.includes(PERMISSIONS.USER_UPDATE_STUDENT)) ||
+        (userRoleSlugs[0] === SYSTEM_ROLE_SLUGS.TRAINER &&
+          actor.permissions.includes(PERMISSIONS.USER_UPDATE_TRAINER))));
+  const { data: matrix } = useMatrix(manage);
   const userPermissionsUnion = useMemo(
     () =>
       buildPermissionsUnionForRoleSlugs({
@@ -138,6 +151,19 @@ const User = () => {
   if (!user) throw new Error(t("adminUserView.error.userNotFound"));
 
   const onSubmit = (data: UpdateUserBody) => {
+    if (!canEdit) return;
+    if (!manage) {
+      edit.mutate(
+        {
+          id,
+          firstName: data.firstName ?? user.firstName,
+          lastName: data.lastName ?? user.lastName,
+          email: data.email ?? user.email ?? "",
+        },
+        { onSuccess: () => reset(data) },
+      );
+      return;
+    }
     const patch = Object.fromEntries(
       Object.entries(data).filter(
         ([key, value]) =>
@@ -197,22 +223,26 @@ const User = () => {
               <TabsTrigger data-testid={USER_PAGE_HANDLES.INFORMATION_TAB} value="information">
                 {t("adminUserView.tabs.information")}
               </TabsTrigger>
-              <TabsTrigger data-testid={USER_PAGE_HANDLES.PERMISSIONS_TAB} value="permissions">
-                {t("adminUserView.tabs.permissions")}
-              </TabsTrigger>
+              {manage && (
+                <TabsTrigger data-testid={USER_PAGE_HANDLES.PERMISSIONS_TAB} value="permissions">
+                  {t("adminUserView.tabs.permissions")}
+                </TabsTrigger>
+              )}
             </TabsList>
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <Button
-                data-testid={USER_PAGE_HANDLES.PASSWORD_EMAIL_BUTTON}
-                type="button"
-                variant="outline"
-                className="h-10 gap-2"
-                onClick={handleSendPasswordEmail}
-                disabled={isSendingPasswordEmail}
-              >
-                <KeyRound className="size-4 shrink-0" />
-                {t("adminUserView.button.passwordEmail")}
-              </Button>
+              {manage && (
+                <Button
+                  data-testid={USER_PAGE_HANDLES.PASSWORD_EMAIL_BUTTON}
+                  type="button"
+                  variant="outline"
+                  className="h-10 gap-2"
+                  onClick={handleSendPasswordEmail}
+                  disabled={isSendingPasswordEmail}
+                >
+                  <KeyRound className="size-4 shrink-0" />
+                  {t("adminUserView.button.passwordEmail")}
+                </Button>
+              )}
             </div>
           </div>
           <TabsContent value="information" className="pt-4">
@@ -224,17 +254,26 @@ const User = () => {
                 <div className="flex items-center gap-2">
                   <h3 className="h5 text-neutral-950">{t("adminUserView.editUserHeader")}</h3>
                 </div>
-                <Button
-                  data-testid={USER_PAGE_HANDLES.SAVE_BUTTON}
-                  type="submit"
-                  disabled={!isDirty || isPending}
-                  className="min-w-28"
-                >
-                  {t("common.button.save")}
-                </Button>
+                {canEdit && (
+                  <Button
+                    data-testid={USER_PAGE_HANDLES.SAVE_BUTTON}
+                    type="submit"
+                    disabled={!isDirty || isPending || edit.isPending}
+                    className="min-w-28"
+                  >
+                    {t("common.button.save")}
+                  </Button>
+                )}
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 {displayedFields.map((field) => {
+                  if (
+                    !manage &&
+                    !["firstName", "lastName", "roleSlugs", ...(canEdit ? ["email"] : [])].includes(
+                      field,
+                    )
+                  )
+                    return null;
                   const admin = actor?.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN);
                   if (field === "language")
                     return (
@@ -320,12 +359,17 @@ const User = () => {
                   return (
                     <div key={field} className={field === "email" ? "md:col-span-2" : ""}>
                       <Label htmlFor={field}>{getFieldLabel(field)}</Label>
-                      <UserInfo name={field} control={control} isEditing user={user} />
+                      <UserInfo
+                        name={field}
+                        control={control}
+                        isEditing={manage || (canEdit && field !== "roleSlugs")}
+                        user={user}
+                      />
                     </div>
                   );
                 })}
               </div>
-              {showManagedGroups && (
+              {manage && showManagedGroups && (
                 <section className="mt-6 border-t border-neutral-200 pt-5">
                   <div className="mb-4 flex items-center gap-2">
                     <h4 className="h6 text-neutral-950">

@@ -226,16 +226,10 @@ describe("User creation (e2e)", () => {
       expect(await findUsersByEmail(details.email)).toEqual([]);
     });
 
-    it("creates nobody with the trainer role while live training is disabled", async () => {
+    it("creates a trainer independently of live training", async () => {
       const details = newUserDetails();
-
-      const response = await createUser({ ...details, roleSlugs: [SYSTEM_ROLE_SLUGS.TRAINER] });
-
-      expect(response).toMatchObject({
-        status: 400,
-        body: { message: "adminUsersView.toast.trainerRoleRequiresLiveTraining" },
-      });
-      expect(await findUsersByEmail(details.email)).toEqual([]);
+      await createUser({ ...details, roleSlugs: [SYSTEM_ROLE_SLUGS.TRAINER] }).expect(201);
+      expect(await findUsersByEmail(details.email)).toHaveLength(1);
     });
 
     it("refuses an email that already belongs to a user", async () => {

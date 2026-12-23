@@ -165,7 +165,7 @@ export class UserRepository {
       .leftJoin(groups, eq(groupUsers.groupId, groups.id))
       .where(and(...this.buildUserListConditions(filters, scope)))
       .groupBy(users.id)
-      .orderBy(sortOrder(this.getUserListSortColumn(sortedField)))
+      .orderBy(sortOrder(this.getUserListSortColumn(sortedField)), users.id)
       .limit(perPage)
       .offset((page - 1) * perPage);
   }
@@ -454,6 +454,11 @@ export class UserRepository {
 
   /** Sorting by group name is accepted by the schema but falls back to the first name. */
   private getUserListSortColumn(sortedField: UserSortField) {
+    // Sort multi-group users by their alphabetically first localized group.
+    if (sortedField === UserSortFields.groupName) {
+      const name = this.localizationService.getLocalizedSqlField(groups.name, undefined, groups);
+      return sql<string>`min(${name})`;
+    }
     const sortColumns: Partial<Record<UserSortField, AnyPgColumn>> = {
       [UserSortFields.firstName]: users.firstName,
       [UserSortFields.lastName]: users.lastName,
