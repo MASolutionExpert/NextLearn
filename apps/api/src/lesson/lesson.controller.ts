@@ -138,6 +138,44 @@ export class LessonController {
     @Inject(forwardRef(() => CourseService)) private readonly courseService: CourseService,
   ) {}
 
+  @Get("quizzes/drafts")
+  @RequirePermission(PERMISSIONS.COURSE_UPDATE, PERMISSIONS.COURSE_UPDATE_OWN)
+  async quizDraftList(@CurrentUser() user: CurrentUserType) {
+    return new BaseResponse(await this.adminLessonsService.quizDraftList(user));
+  }
+  @Post("quizzes/:id/copy")
+  @RequirePermission(PERMISSIONS.COURSE_UPDATE, PERMISSIONS.COURSE_UPDATE_OWN)
+  @Validate({
+    request: [
+      { type: "param", name: "id", schema: UUIDSchema },
+      { type: "body", schema: Type.Object({ chapterId: UUIDSchema }) },
+    ],
+  })
+  async copyQuiz(
+    @Param("id") id: UUIDType,
+    @Body() body: { chapterId: UUIDType },
+    @CurrentUser() user: CurrentUserType,
+  ) {
+    return new BaseResponse(await this.adminLessonsService.copyQuiz(user, id, body.chapterId));
+  }
+  @Post("quizzes/drafts/:id/publish")
+  @RequirePermission(PERMISSIONS.COURSE_UPDATE, PERMISSIONS.COURSE_UPDATE_OWN)
+  @Validate({ request: [{ type: "param", name: "id", schema: UUIDSchema }] })
+  async publishQuizDraft(@Param("id") id: UUIDType, @CurrentUser() user: CurrentUserType) {
+    return new BaseResponse(await this.adminLessonsService.finishQuizDraft(user, id, true));
+  }
+  @Delete("quizzes/drafts/:id")
+  @RequirePermission(PERMISSIONS.COURSE_UPDATE, PERMISSIONS.COURSE_UPDATE_OWN)
+  @Validate({ request: [{ type: "param", name: "id", schema: UUIDSchema }] })
+  async deleteQuizDraft(@Param("id") id: UUIDType, @CurrentUser() user: CurrentUserType) {
+    return new BaseResponse(await this.adminLessonsService.finishQuizDraft(user, id, false));
+  }
+  @Get("quizzes/catalog")
+  @RequirePermission(PERMISSIONS.COURSE_UPDATE, PERMISSIONS.COURSE_UPDATE_OWN)
+  async quizCatalog(@CurrentUser() user: CurrentUserType) {
+    return new BaseResponse(await this.adminLessonsService.quizCatalog(user));
+  }
+
   @Get("all")
   @RequirePermission(PERMISSIONS.COURSE_READ)
   @Validate({

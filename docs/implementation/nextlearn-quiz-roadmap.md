@@ -18,7 +18,7 @@ Before migrating, snapshot Postgres, cache, objects and deployment settings. Mig
 
 ## 3. Quiz management
 
-Place Quizzes below Courses. List permitted assessments with their course, chapter and lesson. Use the existing editor for both entry points. Duplicate into a draft with independent questions, options, feedback, media references and settings. Do not copy attempts, marks or participants. Attach the draft to a course and chapter before publication. Agree on the draft storage model before implementation.
+Place Quizzes below Courses. List permitted assessments with their course, chapter and lesson. Use the existing editor for both entry points. Duplicate into a draft with independent questions, options, feedback, media references and settings. Do not copy attempts, marks or participants. Attach the draft to a course and chapter before publication. Select the destination course and chapter at copy time. Store a private snapshot for that owner and tenant in quiz_drafts, linked to the destination chapter. Publish once through the curriculum authoring service after checking current access. Only published lessons enter learner progress and reports. Migration 0293 is additive. On application rollback keep the table and unpublished drafts intact.
 
 ## 4. Gradebook
 

@@ -12,6 +12,8 @@ import {
   AI_MENTOR_TTS_PRESET,
   AI_MENTOR_VOICE_MODE,
   COURSE_FEATURE,
+  COURSE_ORIGIN_TYPES,
+  isCourseFeatureEnabledForCourseType,
   ENTITY_TYPES,
   PERMISSIONS,
   RESOURCE_VISIBILITY,
@@ -19,6 +21,9 @@ import {
   type SupportedLanguages,
   isHttpsUrl,
 } from "@repo/shared";
+import { sql, and, eq, ne, asc } from "drizzle-orm";
+import { duplicateQuiz } from "src/quiz/utils/duplicate-quiz";
+import { chapters, courses, lessons, quizDrafts } from "src/storage/schema";
 import { CacheManagerStore } from "cache-manager";
 
 import { AiRepository } from "src/ai/repositories/ai.repository";
@@ -516,6 +521,125 @@ export class AdminLessonService {
     );
 
     return lesson.id;
+  }
+
+  private editableCourses(user: CurrentUserType) {
+    const all = hasPermission(user.permissions, PERMISSIONS.COURSE_UPDATE);
+    if (!all && !hasPermission(user.permissions, PERMISSIONS.COURSE_UPDATE_OWN))
+      throw new ForbiddenException("common.toast.noAccess");
+    return and(
+      eq(courses.tenantId, user.tenantId),
+      eq(courses.isArchived, false),
+      ne(courses.originType, COURSE_ORIGIN_TYPES.EXPORTED),
+      all ? undefined : eq(courses.authorId, user.userId),
+    );
+  }
+
+  async quizCatalog(user: CurrentUserType) {
+    const rows = await this.db
+      .select({
+        courseId: courses.id,
+        course: courses.title,
+        courseType: courses.courseType,
+        language: courses.baseLanguage,
+        chapterId: chapters.id,
+        chapter: chapters.title,
+        lessonId: lessons.id,
+        lesson: lessons.title,
+      })
+      .from(courses)
+      .innerJoin(
+        chapters,
+        and(eq(chapters.courseId, courses.id), eq(chapters.tenantId, user.tenantId)),
+      )
+      .leftJoin(
+        lessons,
+        and(
+          eq(lessons.chapterId, chapters.id),
+          eq(lessons.type, LESSON_TYPES.QUIZ),
+          eq(lessons.tenantId, user.tenantId),
+        ),
+      )
+      .where(this.editableCourses(user))
+      .orderBy(asc(courses.id), asc(chapters.displayOrder), asc(lessons.displayOrder));
+    return rows.filter((r) =>
+      isCourseFeatureEnabledForCourseType(r.courseType, COURSE_FEATURE.CURRICULUM_EDITING),
+    );
+  }
+
+  private draftScope(user: CurrentUserType, id?: UUIDType) {
+    return and(
+      eq(quizDrafts.tenantId, user.tenantId),
+      eq(quizDrafts.ownerId, user.userId),
+      id ? eq(quizDrafts.id, id) : undefined,
+    );
+  }
+
+  async quizDraftList(user: CurrentUserType) {
+    return this.db
+      .select({
+        id: quizDrafts.id,
+        title: sql<string>`${quizDrafts.content}->>'title'`,
+        chapterId: chapters.id,
+        courseId: courses.id,
+        language: courses.baseLanguage,
+        chapter: chapters.title,
+        course: courses.title,
+      })
+      .from(quizDrafts)
+      .innerJoin(
+        chapters,
+        and(eq(chapters.id, quizDrafts.chapterId), eq(chapters.tenantId, user.tenantId)),
+      )
+      .innerJoin(courses, eq(courses.id, chapters.courseId))
+      .where(and(this.draftScope(user), this.editableCourses(user)))
+      .orderBy(asc(quizDrafts.createdAt));
+  }
+
+  async copyQuiz(user: CurrentUserType, id: UUIDType, chapterId: UUIDType) {
+    const catalog = await this.quizCatalog(user);
+    const source = catalog.find((row) => row.lessonId === id);
+    const target = catalog.find((row) => row.chapterId === chapterId);
+    if (!source || !target) throw new ForbiddenException("common.toast.noAccess");
+    await this.validateAccess(ENTITY_TYPES.LESSON, user, id);
+    await this.validateAccess(ENTITY_TYPES.CHAPTER, user, chapterId);
+    await this.masterCourseService.assertCourseContentEditableByChapterId(chapterId);
+    const model = await this.quizAuthoringService.getQuizLessonForAuthoring(id);
+    if (!model) throw new NotFoundException("adminCourseView.errors.notFound.lesson");
+    if (model.assessment.baseLanguage !== target.language)
+      throw new BadRequestException("adminCourseView.toast.languageNotSupported");
+    const [draft] = await this.db
+      .insert(quizDrafts)
+      .values({
+        ownerId: user.userId,
+        tenantId: user.tenantId,
+        chapterId,
+        // Bind as text first so the Postgres driver does not JSON-encode the serialized value again.
+        content: sql`${JSON.stringify(duplicateQuiz(model))}::text::jsonb`,
+      })
+      .returning({ id: quizDrafts.id });
+    return draft;
+  }
+
+  async finishQuizDraft(user: CurrentUserType, id: UUIDType, publish: boolean) {
+    return this.db.transaction(async (trx) => {
+      const [draft] = await trx
+        .select({ chapterId: chapters.id, content: quizDrafts.content })
+        .from(quizDrafts)
+        .innerJoin(
+          chapters,
+          and(eq(chapters.id, quizDrafts.chapterId), eq(chapters.tenantId, user.tenantId)),
+        )
+        .innerJoin(courses, eq(courses.id, chapters.courseId))
+        .where(and(this.draftScope(user, id), this.editableCourses(user)))
+        .for("update");
+      if (!draft) throw new NotFoundException("adminCourseView.errors.notFound.lesson");
+      const lessonId = publish
+        ? await this.saveQuizFromAuthoring({ ...draft.content, chapterId: draft.chapterId }, user)
+        : null;
+      await trx.delete(quizDrafts).where(this.draftScope(user, id));
+      return { lessonId };
+    });
   }
 
   async createQuizLesson(data: CreateQuizLessonBody, currentUser: CurrentUserType) {

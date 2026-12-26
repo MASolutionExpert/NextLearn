@@ -105,7 +105,10 @@ describe("Timed quiz attempts (e2e)", () => {
 
   const setupQuiz = async (timeLimitMinutes: number | null) => {
     const category = await categoryFactory.create();
-    const author = await userFactory.create({ role: SYSTEM_ROLE_SLUGS.CONTENT_CREATOR });
+    const author = await userFactory
+      .withCredentials({ password })
+      .withContentCreatorSettings(db)
+      .create({ role: SYSTEM_ROLE_SLUGS.CONTENT_CREATOR });
     const student = await userFactory
       .withCredentials({ password })
       .withUserSettings(db)
@@ -188,7 +191,7 @@ describe("Timed quiz attempts (e2e)", () => {
       answers: [{ answerId: correctId }],
     }));
 
-    return { student, cookies, lesson, assessment, questions, allCorrect };
+    return { author, chapter, course, student, cookies, lesson, assessment, questions, allCorrect };
   };
 
   const startAttempt = (cookies: string, lessonId: UUIDType) =>
@@ -271,6 +274,108 @@ describe("Timed quiz attempts (e2e)", () => {
   const draftWithFirstCorrect = (
     questions: Array<{ questionId: UUIDType; correctId: UUIDType }>,
   ) => [{ questionId: questions[0].questionId, answers: [{ answerId: questions[0].correctId }] }];
+
+  it("restricts the quiz catalog to course editors without returning answers", async () => {
+    const first = await setupQuiz(null);
+    const second = await setupQuiz(null);
+    const list = (cookies: string) =>
+      request(app.getHttpServer()).get("/api/lesson/quizzes/catalog").set("Cookie", cookies);
+    await list(first.cookies).expect(403);
+    const owner = await cookieFor(first.author, app);
+    const own = await list(owner).expect(200);
+    expect(own.body.data).toHaveLength(1);
+    expect(own.body.data[0]).toMatchObject({
+      courseId: first.course.id,
+      chapterId: first.chapter.id,
+      lessonId: first.lesson.id,
+    });
+    expect(JSON.stringify(own.body.data)).not.toContain(first.questions[0].correctId);
+    const admin = await userFactory
+      .withCredentials({ password })
+      .withAdminSettings(db)
+      .create({ role: SYSTEM_ROLE_SLUGS.ADMIN });
+    const all = await list(await cookieFor(admin, app)).expect(200);
+    expect(all.body.data.map((r: { lessonId: string }) => r.lessonId)).toEqual(
+      expect.arrayContaining([first.lesson.id, second.lesson.id]),
+    );
+  });
+
+  it("copies into a private chapter draft and publishes once without duplicating learner data", async () => {
+    const first = await setupQuiz(10);
+    const second = await setupQuiz(null);
+    const owner = await cookieFor(first.author, app);
+    const other = await cookieFor(second.author, app);
+    const url = "/api/lesson/quizzes";
+    const server = app.getHttpServer();
+    const copy = (chapterId: string) =>
+      request(server)
+        .post(url + "/" + first.lesson.id + "/copy")
+        .set("Cookie", owner)
+        .send({ chapterId });
+    await copy(second.chapter.id).expect(403);
+    const chapter = await chapterFactory.create({
+      courseId: first.course.id,
+      authorId: first.author.id,
+    });
+    const catalog = await request(server)
+      .get(url + "/catalog")
+      .set("Cookie", owner)
+      .expect(200);
+    expect(catalog.body.data.map((r: { chapterId: string }) => r.chapterId)).toEqual(
+      expect.arrayContaining([first.chapter.id, chapter.id]),
+    );
+    const {
+      body: {
+        data: { id },
+      },
+    } = await copy(chapter.id).expect(201);
+    expect(await db.select().from(lessons).where(eq(lessons.chapterId, chapter.id))).toHaveLength(
+      0,
+    );
+    const drafts = await request(server)
+      .get(url + "/drafts")
+      .set("Cookie", owner)
+      .expect(200);
+    expect(drafts.body.data).toMatchObject([{ id, chapterId: chapter.id, title: "Timed quiz" }]);
+    expect(JSON.stringify(drafts.body.data)).not.toContain("questions");
+    const publish = (cookie: string) =>
+      request(server)
+        .post(url + "/drafts/" + id + "/publish")
+        .set("Cookie", cookie);
+    await publish(other).expect(404);
+    const {
+      body: {
+        data: { lessonId },
+      },
+    } = await publish(owner).expect(201);
+    await publish(owner).expect(404);
+    const another = await copy(chapter.id).expect(201);
+    const remove = (cookie: string) =>
+      request(server)
+        .delete(url + "/drafts/" + another.body.data.id)
+        .set("Cookie", cookie);
+    await remove(other).expect(404);
+    await remove(owner).expect(200);
+    expect(
+      (
+        await request(server)
+          .get(url + "/drafts")
+          .set("Cookie", owner)
+          .expect(200)
+      ).body.data,
+    ).toEqual([]);
+    const [newQuiz] = await db.select().from(assessments).where(eq(assessments.lessonId, lessonId));
+    expect(newQuiz.timeLimitMinutes).toBe(10);
+    const copied = await db
+      .select()
+      .from(assessmentQuestions)
+      .where(eq(assessmentQuestions.assessmentId, newQuiz.id));
+    expect(copied).toHaveLength(first.questions.length);
+    expect(copied.some((q) => first.questions.some((old) => old.questionId === q.id))).toBe(false);
+    expect(await db.select().from(lessons).where(eq(lessons.chapterId, chapter.id))).toHaveLength(
+      1,
+    );
+  });
 
   it("lets authors set, keep, validate and clear the quiz time limit", async () => {
     const { lesson, assessment, questions } = await setupQuiz(null);

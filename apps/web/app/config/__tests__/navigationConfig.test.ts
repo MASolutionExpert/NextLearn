@@ -256,10 +256,10 @@ describe("getNavigationConfig", () => {
     }
   });
 
-  it("lists organizations only for admins of the managing tenant", () => {
-    const paths = getManageSection(false)?.items.map((item) => item.path);
-
-    expect(paths).not.toContain("super-admin/tenants");
+  it("disables organizations outside managing tenant administration", () => {
+    expect(
+      getManageSection(false)?.items.find((item) => item.path === "super-admin/tenants")?.disabled,
+    ).toBe(true);
   });
 
   it("gates every Manage item by the requirement of its own route", () => {
@@ -275,6 +275,18 @@ describe("getNavigationConfig", () => {
   const forRoles = (roleSlugs: string[]) =>
     getNavigationConfig(t, false, false, false, false, false, false, false, roleSlugs);
 
+  it("keeps all menu paths and their order identical for every role", () => {
+    const paths = (slug: string) =>
+      forRoles([slug]).map((group) => group.items.map((item) => item.path));
+    const defaults = paths(SYSTEM_ROLE_SLUGS.ADMIN);
+    for (const role of [
+      SYSTEM_ROLE_SLUGS.CONTENT_CREATOR,
+      SYSTEM_ROLE_SLUGS.TRAINER,
+      SYSTEM_ROLE_SLUGS.STUDENT,
+    ])
+      expect(paths(role)).toEqual(defaults);
+    expect(defaults[0][defaults[0].indexOf("courses") + 1]).toBe("admin/quizzes");
+  });
   it("groups both AI destinations under one expandable section for admins", () => {
     const groups = forRoles([SYSTEM_ROLE_SLUGS.ADMIN]);
     const aiGroups = groups.filter((group) =>
@@ -326,16 +338,8 @@ describe("getNavigationConfig", () => {
     [SYSTEM_ROLE_SLUGS.GROUP_MANAGER],
     ["custom-role"],
     [],
-  ])("uses a standalone Assistant for non-admin roles %j", (...roleSlugs) => {
-    const groups = forRoles(roleSlugs);
-    expect(groups.some((group) => group.title === "navigationSideBar.ai")).toBe(false);
-    const assistant = groups.find((group) => group.items.some((item) => item.path === "assistant"));
-    expect(assistant).toMatchObject({
-      isExpandable: false,
-      items: [{ path: "assistant", accessRequirement: {} }],
-    });
-    expect(matchesRequirement([], assistant?.restrictedAccessRequirement)).toBe(true);
-    expect(matchesRequirement([], assistant?.items[0].accessRequirement)).toBe(true);
+  ])("uses the same navigation structure for role set %j", (...roles) => {
+    expect(forRoles(roles)).toEqual(forRoles([SYSTEM_ROLE_SLUGS.ADMIN]));
   });
 
   it("groups multi-role admins while keeping Conversations independently permission-gated", () => {
@@ -351,23 +355,6 @@ describe("getNavigationConfig", () => {
     expect(matchesRequirement([PERMISSIONS.AI_THREAD_READ], group.items[1].accessRequirement)).toBe(
       true,
     );
-  });
-
-  it("retains a permission-authorized standalone Conversations destination for custom non-admin roles", () => {
-    const groups = forRoles(["custom-reviewer"]);
-    const conversations = requireDefined(
-      groups.find((group) => group.items.some((item) => item.path === "admin/ai-conversations")),
-      "Conversations navigation group not found",
-    );
-    expect(conversations.isExpandable).toBe(false);
-    expect(conversations.items).toHaveLength(1);
-    expect(matchesRequirement([], conversations.restrictedAccessRequirement)).toBe(false);
-    expect(
-      matchesRequirement([PERMISSIONS.AI_THREAD_READ], conversations.restrictedAccessRequirement),
-    ).toBe(true);
-    expect(
-      matchesRequirement([PERMISSIONS.AI_THREAD_READ], conversations.items[0].accessRequirement),
-    ).toBe(true);
   });
 
   it("gates activity logs in the navigation by the activity log permission", () => {
@@ -472,10 +459,9 @@ describe("getNavigationConfig", () => {
     expect(items.some((item) => item.path === "development-paths")).toBe(false);
   });
 
-  it("should hide learning paths when students have no available paths", () => {
+  it("should disable learning paths when students have no available paths", () => {
     const items = getCourseItems(true, false);
-
-    expect(items.some((item) => item.path === "development-paths")).toBe(false);
+    expect(items.find((item) => item.path === "development-paths")?.disabled).toBe(true);
   });
 
   it("should show learning paths when enabled and available", () => {

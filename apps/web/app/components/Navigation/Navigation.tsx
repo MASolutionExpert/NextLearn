@@ -206,25 +206,26 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
 
         <nav className="scrollbar-hide flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain 2xl:justify-between 2xl:overflow-hidden">
           <div className="scrollbar-hide flex shrink-0 flex-col gap-y-mds-4 2xl:min-h-0 2xl:flex-1 2xl:shrink 2xl:overflow-y-auto 2xl:overscroll-contain">
-            {menuItems
-              .filter(({ restrictedAccessRequirement }) =>
-                matchesRequirement(permissions, restrictedAccessRequirement),
-              )
-              .map((group) => (
-                <NavigationMenu
-                  key={group.title}
-                  menuItems={group.items as unknown as LeafMenuItem[]}
-                  permissions={permissions}
-                  setIsMobileNavOpen={setIsMobileNavOpen}
-                  isExpandable={group.isExpandable}
-                  expandableLabel={group.title}
-                  expandableIcon={group.icon}
-                  testId={group.testId}
-                  showNavigationLabels={showNavigationLabels}
-                  shouldShowTooltips={shouldShowTooltips}
-                  isSidebarCollapsed={isSidebarCollapsed}
-                />
-              ))}
+            {menuItems.map((group) => (
+              <NavigationMenu
+                key={group.title}
+                menuItems={(group.items as unknown as LeafMenuItem[]).map((item) => ({
+                  ...item,
+                  disabled:
+                    item.disabled ||
+                    !matchesRequirement(permissions, group.restrictedAccessRequirement),
+                }))}
+                permissions={permissions}
+                setIsMobileNavOpen={setIsMobileNavOpen}
+                isExpandable={group.isExpandable}
+                expandableLabel={group.title}
+                expandableIcon={group.icon}
+                testId={group.testId}
+                showNavigationLabels={showNavigationLabels}
+                shouldShowTooltips={shouldShowTooltips}
+                isSidebarCollapsed={isSidebarCollapsed}
+              />
+            ))}
           </div>
 
           <div className="mt-mds-4 shrink-0 2xl:mt-0">

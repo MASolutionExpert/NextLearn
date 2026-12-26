@@ -140,9 +140,17 @@ const mapTargetQuestionToLegacy = (question: QuizAuthoringLocalizedQuestion): Ad
   };
 };
 
-function parseAttemptCooldown(cooldown: string | null) {
+export function parseAttemptCooldown(cooldown: string | null) {
   if (!cooldown) return null;
 
+  const interval = cooldown.match(/^(?:(\d+) days? )?(\d+):(\d+):(\d+(?:\.\d+)?)$/);
+  if (interval)
+    return (
+      Number(interval[1] ?? 0) * 24 +
+      Number(interval[2]) +
+      Number(interval[3]) / 60 +
+      Number(interval[4]) / 3600
+    );
   const hours = cooldown.match(/([\d.]+)\s+hours?/i);
   if (hours) return Number(hours[1]);
 

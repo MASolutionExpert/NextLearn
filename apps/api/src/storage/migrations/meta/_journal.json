@@ -2052,6 +2052,13 @@
       "when": 1798254883070,
       "tag": "0292_quiz_grade_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 293,
+      "version": "7",
+      "when": 1798258006956,
+      "tag": "0293_quiz_drafts",
+      "breakpoints": true
     }
   ]
 }

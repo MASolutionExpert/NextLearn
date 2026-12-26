@@ -1,4 +1,25 @@
 {
+  "quizLibrary": {
+    "title": "Quizzes",
+    "course": "Course",
+    "chapter": "Chapter",
+    "lesson": "Quiz lesson",
+    "edit": "Edit",
+    "copy": "Copy to drafts",
+    "drafts": "My drafts",
+    "publish": "Publish to course",
+    "delete": "Delete draft",
+    "confirm": "Delete this draft?",
+    "search": "Search courses, chapters or quizzes",
+    "empty": "No quizzes found.",
+    "saved": "Copy saved to drafts.",
+    "open": "Publish and edit",
+    "destination": "Destination",
+    "noTargets": "No editable chapters in this language.",
+    "retry": "Retry",
+    "loading": "Loading quizzes…",
+    "error": "Operation failed. Please try again."
+  },
   "quizFlow": {
     "forwardOnly": "Confirm answers in order (no going back)",
     "showGrade": "Show grade",

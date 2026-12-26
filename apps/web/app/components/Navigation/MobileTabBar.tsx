@@ -90,9 +90,10 @@ export function MobileTabBar() {
     },
   ];
 
-  const visibleItems = items.filter(
-    (item) => !item.isHidden && matchesRequirement(permissions, item.accessRequirement),
-  );
+  const visibleItems = items.map((item) => ({
+    ...item,
+    disabled: item.isHidden || !matchesRequirement(permissions, item.accessRequirement),
+  }));
 
   if (!visibleItems.length) return null;
 
@@ -109,51 +110,69 @@ export function MobileTabBar() {
       )}
     >
       <ul className="flex h-full">
-        {visibleItems.map(({ label, link, icon: TabIcon, testId, badgeCount, isAccent }) => (
-          <li key={link} className="min-w-0 flex-1">
-            <NavLink
-              to={link}
-              data-testid={testId}
-              className={({ isActive }) =>
-                cn(
-                  "group flex h-full min-w-0 flex-col items-center justify-center gap-y-mds-4 rounded-mds-highlight",
-                  "font-mds-text text-mds-button-sm font-semibold leading-tight text-mds-text-muted",
-                  "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-mds-focus-outline",
-                  { "text-mds-text": isActive },
-                )
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <span
-                    className={cn(
-                      "relative grid h-mds-24 w-mds-48 place-items-center rounded-mds-control transition-colors duration-mds-control ease-mds-out",
-                      {
-                        "bg-primary-100 text-primary-700": isActive,
-                        "text-primary-500": isAccent && !isActive,
-                      },
-                    )}
-                  >
-                    <TabIcon
-                      aria-hidden="true"
-                      strokeWidth={NAVIGATION_ICON_STROKE_WIDTH}
-                      className="size-mds-icon-md"
-                    />
-                    {Boolean(badgeCount) && (
-                      <span
-                        data-testid={NAVIGATION_HANDLES.TAB_BAR_ALERTS_BADGE}
-                        className="absolute -top-mds-4 right-mds-4 min-w-mds-16 rounded-full bg-error-500 px-mds-4 text-center text-mds-button-sm font-semibold leading-4 text-white"
-                      >
-                        {Math.min(badgeCount ?? 0, MAX_BADGE_COUNT)}
-                      </span>
-                    )}
-                  </span>
+        {visibleItems.map(
+          ({ label, link, icon: TabIcon, testId, badgeCount, isAccent, disabled }) => (
+            <li key={link} className="min-w-0 flex-1">
+              {disabled ? (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="flex h-full w-full flex-col items-center justify-center gap-mds-4 text-mds-button-sm text-mds-text-muted opacity-50"
+                >
+                  <TabIcon
+                    aria-hidden="true"
+                    strokeWidth={NAVIGATION_ICON_STROKE_WIDTH}
+                    className="size-mds-icon-md"
+                  />
                   <span className="max-w-full truncate">{label}</span>
-                </>
+                </button>
+              ) : (
+                <NavLink
+                  to={link}
+                  data-testid={testId}
+                  className={({ isActive }) =>
+                    cn(
+                      "group flex h-full min-w-0 flex-col items-center justify-center gap-y-mds-4 rounded-mds-highlight",
+                      "font-mds-text text-mds-button-sm font-semibold leading-tight text-mds-text-muted",
+                      "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-mds-focus-outline",
+                      { "text-mds-text": isActive },
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span
+                        className={cn(
+                          "relative grid h-mds-24 w-mds-48 place-items-center rounded-mds-control transition-colors duration-mds-control ease-mds-out",
+                          {
+                            "bg-primary-100 text-primary-700": isActive,
+                            "text-primary-500": isAccent && !isActive,
+                          },
+                        )}
+                      >
+                        <TabIcon
+                          aria-hidden="true"
+                          strokeWidth={NAVIGATION_ICON_STROKE_WIDTH}
+                          className="size-mds-icon-md"
+                        />
+                        {Boolean(badgeCount) && (
+                          <span
+                            data-testid={NAVIGATION_HANDLES.TAB_BAR_ALERTS_BADGE}
+                            className="absolute -top-mds-4 right-mds-4 min-w-mds-16 rounded-full bg-error-500 px-mds-4 text-center text-mds-button-sm font-semibold leading-4 text-white"
+                          >
+                            {Math.min(badgeCount ?? 0, MAX_BADGE_COUNT)}
+                          </span>
+                        )}
+                      </span>
+                      <span className="max-w-full truncate">{label}</span>
+                    </>
+                  )}
+                </NavLink>
               )}
-            </NavLink>
-          </li>
-        ))}
+            </li>
+          ),
+        )}
       </ul>
     </nav>
   );

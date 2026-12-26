@@ -32,34 +32,55 @@ export function NavigationMenuItem({
         <TooltipTrigger asChild>
           {/* A wrapper, not asChild on NavLink: Slot can't merge NavLink's function className. */}
           <div className="w-full">
-            <NavLink
-              data-testid={item.testId}
-              to={item.link}
-              onClick={() => setIsMobileNavOpen(false)}
-              className={({ isActive }) =>
-                navigationItemClassName({ isActive, isCompact: !showLabel })
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <NavigationIcon
-                    name={item.iconName}
-                    className={navigationItemIconClassName(isActive)}
-                    showBadge={showBadge}
-                  />
-                  <span
-                    className={cn(
-                      "line-clamp-1 overflow-hidden truncate whitespace-nowrap capitalize",
-                      {
-                        "sr-only": !showLabel,
-                      },
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                </>
-              )}
-            </NavLink>
+            {item.disabled ? (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                aria-label={item.label}
+                className={cn(
+                  navigationItemClassName({ isActive: false, isCompact: !showLabel }),
+                  "w-full cursor-not-allowed opacity-50",
+                )}
+              >
+                <NavigationIcon
+                  name={item.iconName}
+                  className={navigationItemIconClassName(false)}
+                />
+                <span className={cn("truncate capitalize", !showLabel && "sr-only")}>
+                  {item.label}
+                </span>
+              </button>
+            ) : (
+              <NavLink
+                data-testid={item.testId}
+                to={item.link}
+                onClick={() => setIsMobileNavOpen(false)}
+                className={({ isActive }) =>
+                  navigationItemClassName({ isActive, isCompact: !showLabel })
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <NavigationIcon
+                      name={item.iconName}
+                      className={navigationItemIconClassName(isActive)}
+                      showBadge={showBadge}
+                    />
+                    <span
+                      className={cn(
+                        "line-clamp-1 overflow-hidden truncate whitespace-nowrap capitalize",
+                        {
+                          "sr-only": !showLabel,
+                        },
+                      )}
+                    >
+                      {item.label}
+                    </span>
+                  </>
+                )}
+              </NavLink>
+            )}
           </div>
         </TooltipTrigger>
         <TooltipContent

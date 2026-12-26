@@ -163,6 +163,7 @@ export const routeAccessConfig = createRouteConfig({
   "news/:newsId": PUBLIC,
 
   // Admin part
+  "admin/quizzes": COURSE_EDIT_ACCESS,
   "admin/courses": COURSE_EDIT_ACCESS,
   "admin/courses/new": COURSE_EDIT_ACCESS,
   "admin/course/:courseId/lesson/:lessonId/preview": COURSE_EDIT_ACCESS,

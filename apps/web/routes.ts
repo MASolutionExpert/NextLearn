@@ -106,6 +106,7 @@ export const routes: (
           route("courses/import-package", "modules/Admin/AddCourse/NativeArchiveImport.page.tsx");
           route("beta-courses/:id", "modules/Admin/EditCourse/EditCourse.tsx");
           route("beta-courses/:id/authoring", "modules/CourseAuthoring/CourseAuthoring.page.tsx");
+          route("quizzes", "modules/Admin/Quizzes.page.tsx");
           route("users", "modules/Admin/Users/Users.page.tsx");
           route("automations", "modules/Admin/Automations/AutomationsWorkspace.page.tsx");
           route("automations/new", "modules/Admin/Automations/AutomationEditor.page.tsx", {

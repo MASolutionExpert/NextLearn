@@ -155,7 +155,7 @@ describe("Phishing navigation availability", () => {
   });
 });
 
-describe("role-specific Assistant navigation presentation", () => {
+describe("shared Assistant navigation presentation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(usePhishingConfiguration).mockReturnValue({
@@ -169,14 +169,14 @@ describe("role-specific Assistant navigation presentation", () => {
       name: "student",
       roles: [SYSTEM_ROLE_SLUGS.STUDENT],
       permissions: [PERMISSIONS.COURSE_READ],
-      grouped: false,
+      grouped: true,
       conversations: false,
     },
     {
       name: "content creator",
       roles: [SYSTEM_ROLE_SLUGS.CONTENT_CREATOR],
       permissions: [PERMISSIONS.COURSE_CREATE],
-      grouped: false,
+      grouped: true,
       conversations: false,
     },
     {
@@ -197,7 +197,7 @@ describe("role-specific Assistant navigation presentation", () => {
       name: "custom authorized reviewer",
       roles: ["custom-reviewer"],
       permissions: [PERMISSIONS.AI_THREAD_READ],
-      grouped: false,
+      grouped: true,
       conversations: true,
     },
     {

@@ -49,10 +49,14 @@ vi.mock("./NavigationHeader", () => ({ NavigationHeader: () => null }));
 vi.mock("./NavigationFooter", () => ({ NavigationFooter: () => null }));
 vi.mock("./NavigationGlobalSearchWrapper", () => ({ NavigationGlobalSearchWrapper: () => null }));
 vi.mock("./NavigationMenu", () => ({
-  NavigationMenu: ({ menuItems }: { menuItems: { label: string; link: string }[] }) => (
+  NavigationMenu: ({
+    menuItems,
+  }: {
+    menuItems: { label: string; link: string; disabled?: boolean }[];
+  }) => (
     <>
       {menuItems.map((item) => (
-        <a key={item.link} href={item.link}>
+        <a key={item.link} href={item.disabled ? undefined : item.link}>
           {item.label}
         </a>
       ))}
@@ -71,9 +75,10 @@ beforeEach(() => {
 });
 
 describe("learning paths navigation", () => {
-  it("hides the learner entry when the accessible list is empty", () => {
+  it("disables the learner entry when the accessible list is empty", () => {
     render(<Navigation />);
     expect(pathLink()).not.toBeInTheDocument();
+    expect(screen.getByText("navigationSideBar.learningPaths")).toBeInTheDocument();
     expect(state.query).toHaveBeenCalledWith(
       { page: 1, perPage: 1, language: "pl" },
       { enabled: true },

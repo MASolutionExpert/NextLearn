@@ -87,6 +87,9 @@ describe("MobileTabBar", () => {
 
     await screen.findByTestId(NAVIGATION_HANDLES.TAB_BAR);
 
+    expect(
+      screen.getAllByRole("button").filter((item) => item.hasAttribute("disabled")).length,
+    ).toBeGreaterThanOrEqual(3);
     expect(screen.queryByTestId(NAVIGATION_HANDLES.TAB_BAR_DASHBOARD_LINK)).not.toBeInTheDocument();
     expect(screen.queryByTestId(NAVIGATION_HANDLES.TAB_BAR_ALERTS_LINK)).not.toBeInTheDocument();
     expect(screen.queryByTestId(NAVIGATION_HANDLES.TAB_BAR_PROFILE_LINK)).not.toBeInTheDocument();

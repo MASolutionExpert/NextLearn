@@ -32,14 +32,15 @@ export function NavigationMenu({
   shouldShowTooltips,
   isSidebarCollapsed,
 }: NavigationMenuProps) {
-  const filteredMenuItems = menuItems.filter((item) =>
-    matchesRequirement(permissions, item.accessRequirement),
-  );
+  const sharedItems = menuItems.map((item) => ({
+    ...item,
+    disabled: item.disabled || !matchesRequirement(permissions, item.accessRequirement),
+  }));
 
   if (isExpandable) {
     return (
       <ExpandableNavigationMenu
-        items={filteredMenuItems}
+        items={sharedItems}
         setIsMobileNavOpen={setIsMobileNavOpen}
         expandableLabel={expandableLabel}
         expandableIcon={expandableIcon as IconName}
@@ -52,13 +53,13 @@ export function NavigationMenu({
     );
   }
 
-  if (!filteredMenuItems.length) return null;
+  if (!sharedItems.length) return null;
 
   return (
     // An unnamed group right after a named section sits a little apart from it; consecutive
     // unnamed groups stay together like one list.
     <menu className="flex flex-col gap-y-mds-4 2xl:h-min [[data-navigation-section]+&]:mt-mds-12">
-      {filteredMenuItems.map((item) => {
+      {sharedItems.map((item) => {
         return (
           <NavigationMenuItem
             key={item.label}

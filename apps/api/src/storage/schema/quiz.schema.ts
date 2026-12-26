@@ -51,7 +51,27 @@ import {
   withTenantIdIndex,
 } from "./utils";
 
-import { courseLearningStates, lessons, users } from ".";
+import { chapters, courseLearningStates, lessons, users } from ".";
+import type { QuizAuthoringInput } from "src/quiz/types/quiz-authoring.types";
+
+export const quizDrafts = pgTable(
+  "quiz_drafts",
+  {
+    ...id,
+    ...timestamps,
+    tenantId,
+    chapterId: uuid("chapter_id")
+      .notNull()
+      .references(() => chapters.id, { onDelete: "cascade" }),
+    ownerId: uuid("owner_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    content: jsonb("content").$type<QuizAuthoringInput>().notNull(),
+  },
+  withTenantIdIndex("quiz_drafts", (table) => ({
+    owner: index("quiz_drafts_owner_idx").on(table.ownerId, table.chapterId),
+  })),
+);
 
 export type AssessmentAttemptDraftAnswers = Array<{
   questionId: string;

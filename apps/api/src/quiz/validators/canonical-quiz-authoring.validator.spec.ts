@@ -8,6 +8,7 @@ import { validate } from "uuid";
 
 import { authoringOperationSchema } from "src/luma/schema/course-authoring-operations.schema";
 
+import { duplicateQuestion } from "../utils/duplicate-quiz";
 import { validateCanonicalQuizQuestions } from "./canonical-quiz-authoring.validator";
 
 describe("canonical generated assessment validation", () => {
@@ -45,6 +46,27 @@ describe("canonical generated assessment validation", () => {
     ],
   };
 
+  it("duplicates question graphs with independent IDs and valid blank references", () => {
+    const originals = [...questions, matchingQuestion];
+    const copies = originals.map(duplicateQuestion);
+    expect(validateCanonicalQuizQuestions(copies)).toEqual([]);
+    for (const [i, question] of originals.entries()) {
+      const copy = copies[i];
+      expect(copy.id).not.toEqual(question.id);
+      expect(copy.options).not.toBe(question.options);
+      expect(copy.maximumPoints).toEqual(question.maximumPoints);
+      expect(copy.photoS3Key).toEqual(question.photoS3Key);
+      for (const child of [
+        ...question.options,
+        ...question.blanks,
+        ...question.matchingPairs,
+        ...question.dragAndDropOptions,
+        ...question.trueFalseStatements,
+        ...question.scaleOptions,
+      ])
+        expect(JSON.stringify(copy)).not.toContain(child.id);
+    }
+  });
   const questionOfType = (questionType: string) =>
     requireDefined(
       questions.find((item) => item.questionType === questionType),

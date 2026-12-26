@@ -1,4 +1,4 @@
-import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
+import { PERMISSIONS } from "@repo/shared";
 
 import { NAVIGATION_HANDLES } from "../../e2e/data/navigation/handles";
 
@@ -9,6 +9,7 @@ import type { PermissionRequirement } from "~/common/permissions/permission.util
 import type { IconName } from "~/types/shared";
 
 export interface BaseMenuItem {
+  disabled?: boolean;
   label: string;
   accessRequirement?: PermissionRequirement;
   testId?: string;
@@ -22,6 +23,7 @@ export interface LeafMenuItem extends BaseMenuItem {
 export type MenuItemType = LeafMenuItem;
 
 export type NavigationItem = {
+  disabled?: boolean;
   label: string;
   path: string;
   iconName: IconName;
@@ -47,7 +49,7 @@ export const getNavigationConfig = (
   isLearningPathsEnabled = false,
   shouldShowLearningPaths = false,
   isPhishingEnabled = false,
-  roleSlugs: readonly string[] = [],
+  _roleSlugs: readonly string[] = [],
   isCompetenciesEnabled = false,
   isLeaderboardsEnabled = false,
   isGamificationEnabled = false,
@@ -70,27 +72,14 @@ export const getNavigationConfig = (
     testId: NAVIGATION_HANDLES.AI_CONVERSATIONS_LINK,
     accessRequirement: { allOf: [PERMISSIONS.AI_THREAD_READ] },
   };
-  // Role selects presentation only; route and item permissions still authorize access.
-  const aiGroups: NavigationGroups[] = roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN)
-    ? [
-        {
-          title: t("navigationSideBar.ai"),
-          icon: "AiMentor",
-          isExpandable: true,
-          items: [assistantItem, conversationsItem],
-        },
-      ]
-    : [
-        { title: assistantItem.label, icon: "Bot", isExpandable: false, items: [assistantItem] },
-        {
-          title: conversationsItem.label,
-          icon: "MessagesSquare",
-          isExpandable: false,
-          restrictedAccessRequirement: conversationsItem.accessRequirement,
-          items: [conversationsItem],
-        },
-      ];
-
+  const aiGroups: NavigationGroups[] = [
+    {
+      title: t("navigationSideBar.ai"),
+      icon: "AiMentor",
+      isExpandable: true,
+      items: [assistantItem, conversationsItem],
+    },
+  ];
   return [
     {
       title: t("navigationSideBar.courses"),
@@ -115,11 +104,18 @@ export const getNavigationConfig = (
           },
           testId: NAVIGATION_HANDLES.COURSES_LINK,
         },
-        ...(isLearningPathsEnabled && shouldShowLearningPaths
+        {
+          label: t("quizLibrary.title"),
+          path: "admin/quizzes",
+          iconName: "ClipboardCheck",
+          accessRequirement: routeAccessConfig["admin/quizzes"],
+        },
+        ...(isLearningPathsEnabled
           ? ([
               {
                 label: t("navigationSideBar.learningPaths"),
                 path: "development-paths",
+                disabled: !shouldShowLearningPaths,
                 iconName: "Route",
                 testId: NAVIGATION_HANDLES.LEARNING_PATHS_LINK,
               },
@@ -265,17 +261,14 @@ export const getNavigationConfig = (
               } as NavigationItem,
             ]
           : []),
-        ...(canManageTenants
-          ? ([
-              {
-                label: t("navigationSideBar.tenants", "Tenants"),
-                path: "super-admin/tenants",
-                iconName: "Building",
-                testId: NAVIGATION_HANDLES.TENANTS_LINK,
-                accessRequirement: routeAccessConfig["super-admin/*"],
-              },
-            ] satisfies NavigationItem[])
-          : []),
+        {
+          label: t("navigationSideBar.tenants", "Tenants"),
+          path: "super-admin/tenants",
+          iconName: "Building",
+          testId: NAVIGATION_HANDLES.TENANTS_LINK,
+          accessRequirement: routeAccessConfig["super-admin/*"],
+          disabled: !canManageTenants,
+        },
       ],
     },
     {
