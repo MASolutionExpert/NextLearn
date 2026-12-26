@@ -41,7 +41,8 @@ import {
   TableRow,
 } from "~/components/ui/table";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "~/components/ui/tooltip";
-import { useToast } from "~/components/ui/use-toast";
+import { useQuery } from "@tanstack/react-query";
+import { useUsersEnrolledQuery } from "~/api/queries/admin/useUsersEnrolled";
 import { formatHtmlString } from "~/lib/formatters/formatHtmlString";
 import { cn } from "~/lib/utils";
 import { SearchFilter } from "~/modules/common/SearchFilter/SearchFilter";
@@ -80,8 +81,8 @@ export const CourseEnrolled = ({
   const { t } = useTranslation();
   const { id: routeCourseId } = useParams();
   const courseId = explicitCourseId ?? routeCourseId;
-  const { toast } = useToast();
-  const { mutate: bulkEnroll } = useBulkCourseEnroll(courseId);
+
+  const { mutate: bulkEnroll, isPending: adding } = useBulkCourseEnroll(courseId);
   const { mutateAsync: unenrollCourse } = useUnenrollCourse();
 
   const { data: groupData } = useGroupsQuerySuspense({ language });
@@ -157,7 +158,7 @@ export const CourseEnrolled = ({
         </SortButton>
       ),
       cell: ({ row }) => (
-        <div className="max-w-md truncate">{formatHtmlString(row.original.firstName)}</div>
+        <div className="max-w-40 truncate">{formatHtmlString(row.original.firstName)}</div>
       ),
     },
     {
@@ -171,7 +172,7 @@ export const CourseEnrolled = ({
         </SortButton>
       ),
       cell: ({ row }) => (
-        <div className="max-w-md truncate">{formatHtmlString(row.original.lastName)}</div>
+        <div className="max-w-40 truncate">{formatHtmlString(row.original.lastName)}</div>
       ),
     },
     {
@@ -182,7 +183,7 @@ export const CourseEnrolled = ({
         </SortButton>
       ),
       cell: ({ row }) => (
-        <div className="max-w-md truncate">{formatHtmlString(row.original.email)}</div>
+        <div className="max-w-40 truncate">{formatHtmlString(row.original.email)}</div>
       ),
     },
     {
@@ -359,32 +360,33 @@ export const CourseEnrolled = ({
     row.toggleSelected(!row.getIsSelected());
   };
 
-  const handleFormSubmit = (event: FormEvent) => {
-    event.preventDefault();
-
-    const mutationData = {
-      studentIds: Object.keys(rowSelection).filter((id) =>
-        usersData.some((user) => user.id === id && !user.enrolledAt),
-      ),
-      studentsEnrolledByGroup: Object.keys(rowSelection).filter((id) =>
-        usersData.some((user) => user.id === id && user.enrolledAt && user.isEnrolledByGroup),
-      ),
-    };
-
-    if (mutationData.studentsEnrolledByGroup.length)
-      toast({
-        title: t("adminCourseView.enrolled.toast.alreadyEnrolledByGroup.title"),
-        variant: "destructive",
-      });
-
-    if (mutationData.studentIds.length > 0) {
-      bulkEnroll(mutationData);
-    }
-
-    setRowSelection({});
+  const [term, setTerm] = useState("");
+  const [keyword, setKeyword] = useState("");
+  const [candidatePage, setCandidatePage] = useState(1);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setKeyword(term.trim());
+      setCandidatePage(1);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [term]);
+  const ready = !!courseId && isDialogOpen && keyword.length >= 2 && keyword === term.trim();
+  const candidates = useQuery({
+    ...useUsersEnrolledQuery(courseId ?? "", {
+      keyword,
+      scope: "candidates",
+      page: candidatePage,
+      perPage: 10,
+      sort: "lastName",
+    }),
+    enabled: ready,
+  });
+  const closePicker = () => {
     setIsDialogOpen(false);
+    setTerm("");
+    setKeyword("");
+    setCandidatePage(1);
   };
-
   const handleUnenrollFormSubmit = async (event: FormEvent) => {
     event.preventDefault();
 
@@ -430,7 +432,7 @@ export const CourseEnrolled = ({
   }, [page, perPage, searchParams.keyword, searchParams.groups]);
 
   return (
-    <div data-testid={COURSE_ENROLLED_HANDLES.ROOT} className="flex flex-col">
+    <div data-testid={COURSE_ENROLLED_HANDLES.ROOT} className="flex min-w-0 max-w-full flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-mds-8 pt-mds-24">
         <SearchFilter
           filters={keywordFilterConfig}
@@ -464,7 +466,6 @@ export const CourseEnrolled = ({
               data-testid={COURSE_ENROLLED_HANDLES.USER_ACTIONS_TRIGGER}
               variant="outline"
               className="flex gap-2"
-              disabled={!hasSelectedUsers}
             >
               <User className="size-4" />
               {t("adminCourseView.enrolled.enroll")}
@@ -488,6 +489,7 @@ export const CourseEnrolled = ({
             <DropdownMenuItem>
               <Button
                 data-testid={COURSE_ENROLLED_HANDLES.USER_UNENROLL_SELECTED_ACTION}
+                disabled={!hasSelectedUsers}
                 onClick={handleOpenUnenroll}
                 variant="ghost"
                 className="body-sm w-full justify-start gap-2 text-error-700 hover:text-error-700"
@@ -563,24 +565,73 @@ export const CourseEnrolled = ({
           </DialogPortal>
         </Dialog>
 
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog
+          open={isDialogOpen}
+          onOpenChange={(open) => (open ? setIsDialogOpen(true) : closePicker())}
+        >
           <DialogPortal>
             <DialogOverlay />
             <DialogContent data-testid={COURSE_ENROLLED_HANDLES.USER_ENROLL_DIALOG}>
-              <DialogTitle>{t("adminCourseView.enrolled.confirmation.title")}</DialogTitle>
-              <DialogDescription>
-                {t("adminCourseView.enrolled.confirmation.description")}
-              </DialogDescription>
-              <form onSubmit={handleFormSubmit}>
-                <div className="flex justify-end">
-                  <Button
-                    data-testid={COURSE_ENROLLED_HANDLES.USER_ENROLL_CONFIRM_BUTTON}
-                    type="submit"
-                  >
-                    {t("common.button.save")}
-                  </Button>
-                </div>
-              </form>
+              <DialogTitle>{t("adminCourseView.enrolled.enrollSelected")}</DialogTitle>
+              <DialogDescription>{t("adminGroupsView.groupSearch")}</DialogDescription>
+              <input
+                type="search"
+                dir="auto"
+                autoFocus
+                aria-label={t("adminGroupsView.groupSearch")}
+                className="w-full min-w-0 rounded-lg border p-3"
+                value={term}
+                maxLength={100}
+                onChange={(event) => setTerm(event.target.value)}
+              />
+              <div className="max-h-[50dvh] min-w-0 overflow-y-auto" aria-live="polite">
+                {ready &&
+                  (candidates.isFetching ? (
+                    t("common.button.loading")
+                  ) : candidates.isError ? (
+                    t("common.toast.somethingWentWrong")
+                  ) : !candidates.data?.data.length ? (
+                    t("adminGroupsView.groupEmpty")
+                  ) : (
+                    <>
+                      {candidates.data.data.map((user) => (
+                        <div
+                          key={user.id}
+                          className="flex items-center justify-between gap-2 border-b py-3"
+                        >
+                          <div className="min-w-0 [overflow-wrap:anywhere]">
+                            {user.firstName} {user.lastName}
+                            <bdi dir="ltr" className="block truncate text-xs text-muted-foreground">
+                              {user.email}
+                            </bdi>
+                          </div>
+                          <Button
+                            type="button"
+                            disabled={adding}
+                            data-testid={COURSE_ENROLLED_HANDLES.USER_ENROLL_CONFIRM_BUTTON}
+                            onClick={() =>
+                              bulkEnroll({ studentIds: [user.id] }, { onSuccess: closePicker })
+                            }
+                          >
+                            {t("adminCourseView.enrolled.enroll")}
+                          </Button>
+                        </div>
+                      ))}
+                      <div className="flex gap-2">
+                        {candidatePage > 1 && (
+                          <Button onClick={() => setCandidatePage(candidatePage - 1)}>
+                            {candidatePage - 1}
+                          </Button>
+                        )}
+                        {candidatePage * 10 < (candidates.data.pagination?.totalItems ?? 0) && (
+                          <Button onClick={() => setCandidatePage(candidatePage + 1)}>
+                            {candidatePage + 1}
+                          </Button>
+                        )}
+                      </div>
+                    </>
+                  ))}
+              </div>
             </DialogContent>
           </DialogPortal>
         </Dialog>
@@ -593,7 +644,7 @@ export const CourseEnrolled = ({
         isLoading={false}
         className="pb-mds-16 pt-0"
       />
-      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white">
+      <div className="min-w-0 max-w-full overflow-x-auto rounded-lg border border-neutral-200 bg-white">
         <Table data-testid={COURSE_ENROLLED_HANDLES.TABLE} className="w-max min-w-full">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

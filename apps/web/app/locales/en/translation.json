@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "Assistant and help",
+    "description": "Choose which tools are available to your organization.",
+    "assistantWidgetEnabled": "AI chat widget",
+    "assistantWidgetEnabledHint": "Show the floating chat button without changing access to the assistant page.",
+    "mentorAuthoringEnabled": "AI Mentor (beta)",
+    "mentorAuthoringEnabledHint": "Allow authors to add AI Mentor to chapters. Existing content is preserved.",
+    "helpTutorialsEnabled": "Help and tutorials",
+    "helpTutorialsEnabledHint": "Show tutorials in the top bar and mobile menu.",
+    "editChapter": "Edit chapter"
+  },
   "quizReport": {
     "title": "Detailed quiz report",
     "print": "Print",
@@ -3678,7 +3689,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "Add lesson",
+          "addLesson": "Add content",
           "addQuestion": "Add question",
           "addOption": "Add option",
           "deleteQuestion": "Delete question",
@@ -4343,7 +4354,7 @@
         },
         "other": {
           "lessonNumber": "Number of lessons",
-          "chooseType": "Choose type",
+          "chooseType": "Choose a content type",
           "chooseLessonTypeAriaLabel": "Choose {{type}} lesson type",
           "content": "Content",
           "quiz": "Quiz",
@@ -4508,8 +4519,8 @@
         }
       },
       "enroll": "Enroll",
-      "enrollSelected": "Enroll selected",
-      "unenrollSelected": "Unenroll selected",
+      "enrollSelected": "Enroll user",
+      "unenrollSelected": "Unenroll selected users",
       "unenrollGroups": "Unenroll groups",
       "table": {
         "name": "Name",

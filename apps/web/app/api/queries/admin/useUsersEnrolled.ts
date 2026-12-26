@@ -7,6 +7,7 @@ import type { Option } from "~/components/ui/multiselect";
 
 export type UsersEnrolledSearchParams = {
   keyword?: string;
+  scope?: "candidates";
   sort?:
     | "enrolledAt"
     | "-enrolledAt"
@@ -32,6 +33,7 @@ export const useUsersEnrolledQuery = (
   queryKey: [ENROLLED_USERS_QUERY_KEY, courseId, searchParams],
   queryFn: async () => {
     const { data } = await ApiClient.api.courseControllerGetStudentsWithEnrollmentDate(courseId, {
+      ...(searchParams?.scope && { scope: searchParams.scope }),
       ...(searchParams?.keyword && { keyword: searchParams.keyword }),
       ...(searchParams?.sort && { sort: searchParams.sort }),
       ...(searchParams?.groups && { groups: searchParams.groups.map(({ value }) => value) }),

@@ -45,7 +45,7 @@ export const CourseTypeCard = ({
       to={href}
       data-testid={testId}
       className={cn(
-        "group flex items-center gap-4 rounded-lg border border-neutral-200 bg-white p-5 transition-colors duration-200 hover:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 focus-visible:ring-offset-2",
+        "group flex w-full min-w-0 items-center gap-2 rounded-lg border border-neutral-200 bg-white p-3 text-start [overflow-wrap:anywhere] sm:gap-4 sm:p-5 transition-colors duration-200 hover:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 focus-visible:ring-offset-2",
         classes.row,
       )}
     >
@@ -59,7 +59,7 @@ export const CourseTypeCard = ({
         <p className="body-sm mt-1 text-neutral-700">{description}</p>
       </div>
       <ChevronRight
-        className="size-5 shrink-0 text-neutral-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-neutral-950"
+        className="size-5 shrink-0 text-neutral-500 rtl:rotate-180 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-neutral-950"
         aria-hidden="true"
       />
     </Link>

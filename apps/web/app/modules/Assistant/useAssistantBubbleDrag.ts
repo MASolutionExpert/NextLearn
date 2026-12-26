@@ -61,9 +61,13 @@ export function useAssistantBubbleDrag(
     let previous: BubbleViewport | null = null;
     const resize = () => {
       const visual = window.visualViewport;
+      const tabBar = document.querySelector("[data-mobile-tab-bar]")?.getBoundingClientRect();
+      const available = visual?.height ?? window.innerHeight;
       const next = {
         width: visual?.width ?? window.innerWidth,
-        height: visual?.height ?? window.innerHeight,
+        height: tabBar?.height
+          ? Math.min(available, Math.max(BUBBLE_SIZE, tabBar.top - (visual?.offsetTop ?? 0)))
+          : available,
         left: visual?.offsetLeft ?? 0,
         top: visual?.offsetTop ?? 0,
       };

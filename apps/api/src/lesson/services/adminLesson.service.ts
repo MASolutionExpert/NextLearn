@@ -1,3 +1,4 @@
+import { SettingsService } from "src/settings/settings.service";
 import { randomUUID } from "crypto";
 import { Readable } from "stream";
 
@@ -89,6 +90,7 @@ type LiveTrainingLessonAssignmentInput = Pick<
 @Injectable()
 export class AdminLessonService {
   constructor(
+    private readonly globalFeatureSettings: SettingsService,
     @Inject("DB") private readonly db: DatabasePg,
     private adminLessonRepository: AdminLessonRepository,
     private lessonRepository: LessonRepository,
@@ -461,6 +463,8 @@ export class AdminLessonService {
     currentUser: CurrentUserType,
     requestedLanguage?: SupportedLanguages,
   ) {
+    if (!(await this.globalFeatureSettings.getGlobalSettings()).mentorAuthoringEnabled)
+      throw new ForbiddenException("common.toast.noAccess");
     await this.masterCourseService.assertCourseContentEditableByChapterId(data.chapterId);
     await this.courseFeaturePolicyService.assertCourseFeatureEnabledByChapterId(
       data.chapterId,

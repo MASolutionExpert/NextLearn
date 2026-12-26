@@ -146,7 +146,7 @@ export const GroupEnrollModal = ({
         <DialogOverlay />
         <DialogContent
           data-testid={COURSE_ENROLLED_HANDLES.GROUP_ENROLL_DIALOG}
-          className="max-w-2xl gap-2"
+          className="w-[calc(100vw-2rem)] max-w-2xl gap-2"
         >
           <DialogTitle>{t("adminCourseView.enrolled.enrollGroupsModal.title")}</DialogTitle>
           <DialogDescription className="leading-5">

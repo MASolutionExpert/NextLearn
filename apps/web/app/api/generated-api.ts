@@ -664,6 +664,9 @@ export interface GetPublicGlobalSettingsResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -994,6 +997,9 @@ export interface UpdateUnregisteredUserCoursesAccessibilityResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1042,6 +1048,9 @@ export interface UpdateModernCourseListEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1090,6 +1099,9 @@ export interface UpdatePublicCoursePreviewEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1142,6 +1154,9 @@ export interface UpdateFeaturedCourseResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1190,6 +1205,9 @@ export interface UpdateCourseDiscussionsEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1238,6 +1256,9 @@ export interface UpdateForumEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1291,6 +1312,9 @@ export interface UpdateLeaderboardSettingsResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1339,6 +1363,9 @@ export interface UpdateCalendarEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1387,6 +1414,9 @@ export interface UpdateLiveTrainingEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1440,6 +1470,9 @@ export interface UpdateLiveTrainingMaxParallelSessionsResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1488,6 +1521,9 @@ export interface UpdateLearningPathsEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1536,6 +1572,9 @@ export interface UpdateGamificationEnabledResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -1621,6 +1660,9 @@ export interface UpdateColorSchemaResponse {
     newsEnabled: boolean;
     unregisteredUserArticlesAccessibility: boolean;
     articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
     learningPathsEnabled: boolean;
     ageLimit: 13 | 16 | null;
     loginPageFiles: string[];
@@ -45232,6 +45274,16 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         ...params,
       }),
 
+    settingsControllerSetInterfaceFeature: (data: {feature: "assistantWidgetEnabled"|"mentorAuthoringEnabled"|"helpTutorialsEnabled"; enabled: boolean}, params: RequestParams = {}) =>
+      this.request<GetPublicGlobalSettingsResponse, any>({
+        path: "/api/settings/admin/interface-feature",
+        method: "PATCH",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
     /**
      * No description
      *
@@ -47306,6 +47358,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     courseControllerGetStudentsWithEnrollmentDate: (
       courseId: string,
       query?: {
+        scope?: "candidates";
         keyword?: string;
         sort?:
           | "enrolledAt"

@@ -434,6 +434,39 @@ export class SettingsController {
     return new BaseResponse(result);
   }
 
+  @Patch("admin/interface-feature")
+  @RequirePermission(PERMISSIONS.SETTINGS_MANAGE)
+  @Validate({
+    request: [
+      {
+        type: "body",
+        schema: Type.Object(
+          {
+            feature: Type.Union([
+              Type.Literal("assistantWidgetEnabled"),
+              Type.Literal("mentorAuthoringEnabled"),
+              Type.Literal("helpTutorialsEnabled"),
+            ]),
+            enabled: Type.Boolean(),
+          },
+          { additionalProperties: false },
+        ),
+      },
+    ],
+    response: baseResponse(globalSettingsJSONSchema),
+  })
+  async setInterfaceFeature(
+    @Body()
+    body: {
+      feature: "assistantWidgetEnabled" | "mentorAuthoringEnabled" | "helpTutorialsEnabled";
+      enabled: boolean;
+    },
+    @CurrentUser() actor: CurrentUserType,
+  ) {
+    return new BaseResponse(
+      await this.settingsService.setInterfaceFeature(body.feature, body.enabled, actor),
+    );
+  }
   @Patch("admin/learning-paths-enabled")
   @RequirePermission(PERMISSIONS.SETTINGS_MANAGE)
   @Validate({

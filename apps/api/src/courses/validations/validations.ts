@@ -162,5 +162,11 @@ export const studentsWithEnrolmentValidation = {
     { type: "query" as const, name: "language", schema: supportedLanguagesSchema },
     { type: "query" as const, name: "page", schema: Type.Number({ minimum: 1 }) },
     { type: "query" as const, name: "perPage", schema: Type.Number() },
+    {
+      type: "query" as const,
+      name: "scope",
+      schema: Type.Literal("candidates"),
+      required: false as const,
+    },
   ],
 };

@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { Link, useSearchParams } from "@remix-run/react";
 import { FileText, FolderUp, Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -52,12 +52,12 @@ const CourseTypeSelectorPage = () => {
   return (
     <main
       data-testid={COURSE_TYPE_SELECTOR_HANDLES.PAGE}
-      className="flex h-screen overflow-auto bg-white px-20 py-8"
+      className="flex h-dvh min-w-0 justify-center overflow-y-auto bg-white px-4 py-5 sm:px-8 lg:px-16 lg:py-8"
     >
-      <div className="flex w-full items-center justify-center">
+      <div className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
         <img src={SplashScreenImage} alt="" className="rounded" />
       </div>
-      <div className="flex w-full max-w-[820px] flex-col justify-center gap-y-6 px-8">
+      <div className="my-auto flex w-full min-w-0 max-w-[720px] flex-col gap-5 lg:w-3/5 lg:px-6">
         <Breadcrumb backTo={exitPath} backButtonTestId={COURSE_TYPE_SELECTOR_HANDLES.BACK_BUTTON} />
         <hgroup className="flex flex-col gap-1">
           <h1 className="h3 text-neutral-950">{t("adminCourseTypeSelector.title")}</h1>
@@ -81,6 +81,12 @@ const CourseTypeSelectorPage = () => {
             </li>
           ))}
         </ul>
+        <Link
+          className="self-start rounded-lg border px-5 py-3 text-sm font-medium hover:bg-neutral-50"
+          to={exitPath}
+        >
+          {t("common.button.cancel")}
+        </Link>
       </div>
     </main>
   );

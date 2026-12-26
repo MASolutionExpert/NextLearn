@@ -1,3 +1,4 @@
+import { Pencil } from "lucide-react";
 import * as Switch from "@radix-ui/react-switch";
 import { useParams } from "@remix-run/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -317,7 +318,7 @@ const ChapterCard = ({
       <Card
         data-testid={CURRICULUM_HANDLES.chapterCard(chapter.id)}
         className={cn(
-          "mb-4 flex h-full border p-4",
+          "mb-4 flex min-w-0 cursor-pointer border p-3 hover:border-primary-400",
           {
             "border-primary-500": isOpen || selectedChapter?.id === chapter.id,
           },
@@ -326,10 +327,10 @@ const ChapterCard = ({
         onClick={onClickChapterCard}
       >
         <div className="flex w-full">
-          <div className="ml-2 flex flex-1 flex-col justify-between">
+          <div className="ms-2 flex min-w-0 flex-1 flex-col justify-between">
             <div className="flex items-center gap-x-3">
               {dragTrigger}
-              <hgroup className="flex w-full flex-col-reverse">
+              <hgroup className="flex min-w-0 flex-1 flex-col-reverse">
                 <h3
                   className={cn("body-base-md break-all", {
                     "text-neutral-500": isUsingBaseLanguageTitle || isRemovedInReview,
@@ -349,6 +350,21 @@ const ChapterCard = ({
                   {t("adminCourseView.curriculum.other.lessonNumber")} {chapter.lessons.length}
                 </div>
               </hgroup>
+              {!isReadOnlyPreview && !isCourseGenerationLocked && (
+                <Button
+                  type="button"
+                  className="h-auto shrink-0 gap-1 px-2 py-2 text-primary-800"
+                  variant="outline"
+                  aria-label={t("interfaceFeatures.editChapter") + " " + chapter.title}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onClickChapterCard();
+                  }}
+                >
+                  <Pencil size={15} aria-hidden />
+                  {t("common.button.edit")}
+                </Button>
+              )}
               <ReviewCardMarker marker={reviewMarker} />
               <AccordionTrigger
                 className="cursor-pointer p-2"

@@ -101,7 +101,7 @@ export const GroupEnrollItem = ({ index, id, name, usersCount, isGroupEnrolled }
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 w-full">
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-color-black text-sm font-semibold whitespace-normal leading-snug">

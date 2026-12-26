@@ -310,13 +310,13 @@ const EditCourse = () => {
             return next;
           })
         }
-        className="flex h-full flex-col gap-y-4"
+        className="flex h-full min-w-0 max-w-full flex-col gap-y-4"
       >
-        <div className="flex w-full flex-col gap-y-4 rounded-lg border border-gray-200 bg-white px-8 py-6 shadow-md">
-          <div className="flex items-center justify-between">
+        <div className="flex w-full min-w-0 flex-col gap-4 rounded-lg border border-gray-200 bg-white p-3 shadow-md sm:p-5 xl:px-8">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
             <h4
               data-testid={EDIT_COURSE_PAGE_HANDLES.HEADING}
-              className="h4 flex items-center text-neutral-950 mr-2"
+              className="h4 flex min-w-0 max-w-full flex-wrap items-center gap-2 text-neutral-950 [overflow-wrap:anywhere] [&_span]:max-w-full [&_span]:whitespace-normal"
             >
               {course?.title || ""}
 
@@ -386,10 +386,10 @@ const EditCourse = () => {
               )}
             </h4>
 
-            <div className="flex gap-4 items-center">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:h-auto [&_button]:min-h-10">
               {!isExportedCourse && (
                 <>
-                  <div className="flex gap-2 items-center">
+                  <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
                     <CourseLanguageSelector
                       courseLanguage={courseLanguage}
                       course={
@@ -468,7 +468,7 @@ const EditCourse = () => {
               </Button>
             </div>
           </div>
-          <TabsList className="h-auto w-full flex-wrap justify-start gap-1">
+          <TabsList className="h-auto w-full min-w-0 flex-wrap justify-start gap-1 [&_button]:max-w-full [&_button]:whitespace-normal">
             {visibleCourseTabs.map((tab) => (
               <TabsTrigger key={tab.value} value={tab.value}>
                 {tab.label}

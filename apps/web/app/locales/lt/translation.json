@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "Asistentas ir pagalba",
+    "description": "Pasirinkite organizacijos įrankius.",
+    "assistantWidgetEnabled": "DI pokalbių valdiklis",
+    "assistantWidgetEnabledHint": "Rodyti slankųjį pokalbio mygtuką.",
+    "mentorAuthoringEnabled": "DI mentorius (beta)",
+    "mentorAuthoringEnabledHint": "Leisti pridėti mentorių nekeičiant esamo turinio.",
+    "helpTutorialsEnabled": "Pagalba ir mokymai",
+    "helpTutorialsEnabledHint": "Rodyti mokymus meniu.",
+    "editChapter": "Redaguoti skyrių"
+  },
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",
@@ -3616,7 +3627,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "Pridėti pamoką",
+          "addLesson": "Pridėti turinį",
           "addQuestion": "Pridėti klausimą",
           "addOption": "Pridėti parinktį",
           "deleteQuestion": "Ištrinti klausimą",
@@ -4283,7 +4294,7 @@
         },
         "other": {
           "lessonNumber": "Pamokų skaičius",
-          "chooseType": "Pasirinkite tipą",
+          "chooseType": "Pasirinkite turinio tipą",
           "chooseLessonTypeAriaLabel": "Pasirinkti {{type}} pamokos tipą",
           "content": "Turinys",
           "quiz": "Viktorina",
@@ -4448,8 +4459,8 @@
         }
       },
       "enroll": "Užsiregistruoti",
-      "enrollSelected": "Užsiregistruoti pasirinkta",
-      "unenrollSelected": "Pasirinkta atšaukti registraciją",
+      "enrollSelected": "Registruoti naudotoją",
+      "unenrollSelected": "Išregistruoti pasirinktus",
       "unenrollGroups": "Išregistruoti grupes",
       "table": {
         "name": "Vardas",

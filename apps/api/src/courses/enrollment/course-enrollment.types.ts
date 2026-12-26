@@ -35,6 +35,7 @@ export type StudentLessonProgressValues = {
 
 export type EnrolledStudentsFilters = {
   courseId: UUIDType;
+  candidates?: boolean;
   keyword?: string;
   groupIds?: UUIDType[];
   language?: SupportedLanguages;

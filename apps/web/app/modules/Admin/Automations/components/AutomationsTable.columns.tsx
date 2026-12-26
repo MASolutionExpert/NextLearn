@@ -20,14 +20,18 @@ export const getAutomationsTableColumns = ({
     accessorKey: "name",
     header: t("automationView.table.name"),
     cell: ({ row }) => (
-      <div className="flex items-center gap-2 text-sm">
-        <span className="shrink-0 font-medium text-neutral-950">{row.original.name}</span>
+      <div className="flex min-w-0 max-w-sm flex-col items-start gap-1 text-start text-sm">
+        <span className="max-w-full whitespace-normal font-medium text-neutral-950 [overflow-wrap:anywhere]">
+          {row.original.name}
+        </span>
         {row.original.description?.trim() && (
           <>
-            <span className="text-muted-foreground" aria-hidden="true">
+            <span className="hidden" aria-hidden="true">
               ·
             </span>
-            <span className="line-clamp-1 text-muted-foreground">{row.original.description}</span>
+            <span className="line-clamp-2 max-w-full whitespace-normal text-muted-foreground">
+              {row.original.description}
+            </span>
           </>
         )}
       </div>

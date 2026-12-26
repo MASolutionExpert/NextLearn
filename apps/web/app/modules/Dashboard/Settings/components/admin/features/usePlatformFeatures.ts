@@ -4,6 +4,10 @@ import {
   ALLOWED_QA_SETTINGS,
   type LeaderboardVisibility,
 } from "@repo/shared";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ApiClient } from "~/api/api-client";
+import { useToast } from "~/components/ui/use-toast";
+import { globalSettingsQueryOptions } from "~/api/queries/useGlobalSettings";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
 
@@ -38,6 +42,15 @@ type FeatureState = Omit<PlatformFeature, "definition" | "status">;
  */
 export function usePlatformFeatures(globalSettings: GlobalSettings, canManageEnvs: boolean) {
   const { t } = useTranslation();
+  const cache = useQueryClient();
+  const { toast } = useToast();
+  const updateFeature = useMutation({
+    mutationFn: (data: Parameters<typeof ApiClient.api.settingsControllerSetInterfaceFeature>[0]) =>
+      ApiClient.api.settingsControllerSetInterfaceFeature(data),
+    onSuccess: () => cache.invalidateQueries({ queryKey: globalSettingsQueryOptions.queryKey }),
+    onError: () =>
+      toast({ variant: "destructive", description: t("common.toast.somethingWentWrong") }),
+  });
   const { data: configuration } = useConfigurationState({ enabled: canManageEnvs });
 
   const { mutate: changeQASetting, isPending: isQAPending } = useChangeQASetting();
@@ -64,6 +77,20 @@ export function usePlatformFeatures(globalSettings: GlobalSettings, canManageEnv
 
   const getFeatureState = (definition: PlatformFeatureDefinition): FeatureState =>
     match(definition.id)
+      .with(
+        PLATFORM_FEATURE_IDS.assistantWidgetEnabled,
+        PLATFORM_FEATURE_IDS.mentorAuthoringEnabled,
+        PLATFORM_FEATURE_IDS.helpTutorialsEnabled,
+        (feature) => {
+          const isEnabled = globalSettings[feature] ?? feature === "assistantWidgetEnabled";
+          return {
+            isEnabled,
+            isPublic: false,
+            isPending: updateFeature.isPending,
+            toggle: () => updateFeature.mutate({ feature, enabled: !isEnabled }),
+          };
+        },
+      )
       .with(PLATFORM_FEATURE_IDS.LEARNING_PATHS, () => ({
         isEnabled: globalSettings.learningPathsEnabled,
         isPublic: false,

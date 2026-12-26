@@ -246,7 +246,7 @@ export function WidgetEventCalendar() {
         />
         {/* Phones: the calendar on top and the events under it, scrolling together in the card.
             From md up: side by side, with only the event list scrolling. */}
-        <DashboardWidgetContent className="flex flex-col md:grid md:grid-cols-[minmax(0,3fr)_1px_minmax(0,2fr)] md:items-stretch md:!overflow-y-hidden">
+        <DashboardWidgetContent className="flex min-h-0 flex-col items-stretch overflow-y-auto">
           {isAllEventsLoading || isAllEventsError ? (
             <div>
               <DashboardWidgetQueryState
@@ -284,7 +284,7 @@ export function WidgetEventCalendar() {
                   labelMonthDropdown: () => t("dashboardHome.widgets.event_calendar.selectMonth"),
                   labelYearDropdown: () => t("dashboardHome.widgets.event_calendar.selectYear"),
                 }}
-                className="h-72 min-w-0 shrink-0 !w-full max-w-none overflow-hidden p-2 md:h-full"
+                className="mx-auto h-64 min-w-0 shrink-0 !w-full max-w-md overflow-hidden p-2"
                 classNames={{
                   months: "h-full w-full",
                   month:
@@ -306,14 +306,10 @@ export function WidgetEventCalendar() {
                   day: "relative aspect-square h-full max-h-9 w-auto rounded-full p-0 text-xs text-mds-text hover:bg-mds-bg-subtle aria-selected:hover:bg-primary-600 after:absolute after:bottom-[6%] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:content-['']",
                 }}
               />
-              <Separator className="my-2 md:hidden" />
-              <Separator orientation="vertical" className="hidden h-full md:block" />
+              <Separator className="my-2 shrink-0" />
               <div
                 ref={eventListScrollFade.ref}
-                className={cn(
-                  "min-w-0 px-2 pb-2 md:min-h-0 md:self-stretch md:overflow-y-auto",
-                  eventListScrollFade.className,
-                )}
+                className={cn("min-w-0 shrink-0 px-2 pb-3", eventListScrollFade.className)}
               >
                 {selectedEvents.length > 0 && (
                   <section className="mb-4">

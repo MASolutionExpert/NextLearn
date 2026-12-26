@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "Assistent und Hilfe",
+    "description": "Werkzeuge für die Organisation auswählen.",
+    "assistantWidgetEnabled": "KI-Chat-Widget",
+    "assistantWidgetEnabledHint": "Schwebende Chat-Schaltfläche anzeigen.",
+    "mentorAuthoringEnabled": "KI-Mentor (Beta)",
+    "mentorAuthoringEnabledHint": "KI-Mentor zu Kapiteln hinzufügen. Bestehende Inhalte bleiben erhalten.",
+    "helpTutorialsEnabled": "Hilfe und Anleitungen",
+    "helpTutorialsEnabledHint": "Anleitungen im Menü anzeigen.",
+    "editChapter": "Kapitel bearbeiten"
+  },
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",
@@ -3616,7 +3627,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "Lektion hinzufügen",
+          "addLesson": "Inhalt hinzufügen",
           "addQuestion": "Frage hinzufügen",
           "addOption": "Option hinzufügen",
           "deleteQuestion": "Frage löschen",
@@ -4281,7 +4292,7 @@
         },
         "other": {
           "lessonNumber": "Anzahl der Unterrichtsstunden",
-          "chooseType": "Wählen Sie Typ",
+          "chooseType": "Inhaltstyp auswählen",
           "chooseLessonTypeAriaLabel": "Lektionstyp {{type}} auswählen",
           "content": "Inhalt",
           "quiz": "Quiz",
@@ -4446,8 +4457,8 @@
         }
       },
       "enroll": "Einschreiben",
-      "enrollSelected": "Einschreiben ausgewählt",
-      "unenrollSelected": "Abmelden ausgewählt",
+      "enrollSelected": "Benutzer einschreiben",
+      "unenrollSelected": "Ausgewählte abmelden",
       "unenrollGroups": "Gruppen abmelden",
       "table": {
         "name": "Name",

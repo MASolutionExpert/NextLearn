@@ -103,6 +103,13 @@ export class SettingsService {
     return this.featureSettingsService.updateGlobalForumEnabled(actor);
   }
 
+  async setInterfaceFeature(
+    key: "assistantWidgetEnabled" | "mentorAuthoringEnabled" | "helpTutorialsEnabled",
+    enabled: boolean,
+    actor: CurrentUserType,
+  ) {
+    return this.featureSettingsService.setInterfaceFeature(key, enabled, actor);
+  }
   async updateGlobalLearningPathsEnabled(actor?: CurrentUserType) {
     return this.featureSettingsService.updateGlobalLearningPathsEnabled(actor);
   }

@@ -464,7 +464,13 @@ export class CourseEnrollmentService {
     const { courseId, filters = {}, language, page = 1, perPage = DEFAULT_PAGE_SIZE } = query;
     const { keyword, sort = EnrolledStudentSortFields.enrolledAt } = filters;
 
-    const enrolledStudentsFilters = { courseId, keyword, groupIds: filters.groups, language };
+    const enrolledStudentsFilters = {
+      courseId,
+      candidates: filters.candidates,
+      keyword,
+      groupIds: filters.groups,
+      language,
+    };
 
     const data = await this.courseEnrollmentRepository.findEnrolledStudents(
       enrolledStudentsFilters,

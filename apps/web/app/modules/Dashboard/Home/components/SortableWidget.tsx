@@ -63,7 +63,7 @@ export function SortableWidget({ widget, isEditing, onSizeChange }: SortableWidg
         ["--widget-mobile-rows" as string]: mobileRows,
       }}
       className={cn(
-        "min-w-0 [grid-row:span_var(--widget-mobile-rows)/span_var(--widget-mobile-rows)] md:[grid-row:span_var(--widget-rows)/span_var(--widget-rows)]",
+        "h-full min-h-0 min-w-0 [grid-row:span_var(--widget-mobile-rows)/span_var(--widget-mobile-rows)] md:[grid-row:span_var(--widget-rows)/span_var(--widget-rows)]",
         WIDGET_COLUMN_CLASSES[span.columns],
         isDragging && "z-10",
       )}

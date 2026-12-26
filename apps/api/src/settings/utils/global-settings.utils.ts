@@ -27,6 +27,12 @@ export function parseGlobalSettings(
       globalSettings.leaderboardsEnabled ?? DEFAULT_GLOBAL_SETTINGS.leaderboardsEnabled,
     leaderboardVisibility:
       globalSettings.leaderboardVisibility ?? DEFAULT_GLOBAL_SETTINGS.leaderboardVisibility,
+    assistantWidgetEnabled:
+      globalSettings.assistantWidgetEnabled ?? DEFAULT_GLOBAL_SETTINGS.assistantWidgetEnabled,
+    mentorAuthoringEnabled:
+      globalSettings.mentorAuthoringEnabled ?? DEFAULT_GLOBAL_SETTINGS.mentorAuthoringEnabled,
+    helpTutorialsEnabled:
+      globalSettings.helpTutorialsEnabled ?? DEFAULT_GLOBAL_SETTINGS.helpTutorialsEnabled,
     learningPathsEnabled:
       globalSettings.learningPathsEnabled ?? DEFAULT_GLOBAL_SETTINGS.learningPathsEnabled,
     calendarEnabled: true,

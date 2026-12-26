@@ -1,3 +1,4 @@
+import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
 import { ChevronDown, CircleHelp } from "lucide-react";
 import { startTransition, useId } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,6 +35,7 @@ export const MobileNavigationFooterItems = ({
   onOpenHelp,
 }: MobileNavigationFooterItemsProps) => {
   const { t } = useTranslation();
+  const { data: features } = useGlobalSettings();
   const sectionId = useId();
 
   const { mutate: logout } = useLogoutUser();
@@ -72,16 +74,18 @@ export const MobileNavigationFooterItems = ({
         </button>
       </li>
 
-      <li id={sectionId} className={itemClassName}>
-        <button
-          type="button"
-          onClick={(event) => onOpenHelp(event.currentTarget)}
-          className={navigationItemClassName({})}
-        >
-          <CircleHelp className={navigationItemIconClassName()} aria-hidden />
-          <span>{t("helpdesk.title")}</span>
-        </button>
-      </li>
+      {features?.helpTutorialsEnabled !== false && (
+        <li id={sectionId} className={itemClassName}>
+          <button
+            type="button"
+            onClick={(event) => onOpenHelp(event.currentTarget)}
+            className={navigationItemClassName({})}
+          >
+            <CircleHelp className={navigationItemIconClassName()} aria-hidden />
+            <span>{t("helpdesk.title")}</span>
+          </button>
+        </li>
+      )}
 
       <AccessibilitySettingsSheetItem className={itemClassName} />
 

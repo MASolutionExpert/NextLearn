@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "Asystent i pomoc",
+    "description": "Wybierz narzędzia dla organizacji.",
+    "assistantWidgetEnabled": "Widżet czatu AI",
+    "assistantWidgetEnabledHint": "Pokaż pływający przycisk czatu.",
+    "mentorAuthoringEnabled": "Mentor AI (beta)",
+    "mentorAuthoringEnabledHint": "Pozwól dodawać mentora bez zmian istniejących treści.",
+    "helpTutorialsEnabled": "Pomoc i samouczki",
+    "helpTutorialsEnabledHint": "Pokaż samouczki w menu.",
+    "editChapter": "Edytuj rozdział"
+  },
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",
@@ -2012,8 +2023,8 @@
           "searchByKeyword": "Szukaj po słowie kluczowym..."
         }
       },
-      "enrollSelected": "Zapisz zaznaczonych",
-      "unenrollSelected": "Wypisz zaznaczonych ze ścieżki",
+      "enrollSelected": "Zapisz użytkownika",
+      "unenrollSelected": "Wypisz zaznaczonych",
       "enrollGroups": "Zapisz grupy do ścieżki",
       "unenrollGroups": "Wypisz grupy ze ścieżki",
       "enrolled": "Zapisany",
@@ -3869,7 +3880,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "Dodaj lekcję",
+          "addLesson": "Dodaj treść",
           "addQuestion": "Dodaj pytanie",
           "addOption": "Dodaj opcję",
           "deleteQuestion": "Usuń pytanie",
@@ -4540,7 +4551,7 @@
         },
         "other": {
           "lessonNumber": "Liczba lekcji",
-          "chooseType": "Wybierz typ",
+          "chooseType": "Wybierz typ treści",
           "chooseLessonTypeAriaLabel": "Wybierz typ lekcji {{type}}",
           "content": "Treść",
           "quiz": "Quiz",

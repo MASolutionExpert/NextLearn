@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "Asistent a pomoc",
+    "description": "Vyberte nástroje organizace.",
+    "assistantWidgetEnabled": "Widget chatu AI",
+    "assistantWidgetEnabledHint": "Zobrazit plovoucí tlačítko chatu.",
+    "mentorAuthoringEnabled": "AI mentor (beta)",
+    "mentorAuthoringEnabledHint": "Povolit přidávání mentora bez změny existujícího obsahu.",
+    "helpTutorialsEnabled": "Nápověda a návody",
+    "helpTutorialsEnabledHint": "Zobrazit návody v nabídce.",
+    "editChapter": "Upravit kapitolu"
+  },
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",
@@ -3622,7 +3633,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "Přidat lekci",
+          "addLesson": "Přidat obsah",
           "addQuestion": "Přidat otázku",
           "addOption": "Přidat možnost",
           "deleteQuestion": "Smazat otázku",
@@ -4288,7 +4299,7 @@
         },
         "other": {
           "lessonNumber": "Počet lekcí",
-          "chooseType": "Vyberte typ",
+          "chooseType": "Vyberte typ obsahu",
           "chooseLessonTypeAriaLabel": "Vybrat typ lekce {{type}}",
           "content": "Obsah",
           "quiz": "Kvíz",
@@ -4453,8 +4464,8 @@
         }
       },
       "enroll": "Zapsat",
-      "enrollSelected": "Vybráno přihlášení",
-      "unenrollSelected": "Vybráno zrušit registraci",
+      "enrollSelected": "Zapsat uživatele",
+      "unenrollSelected": "Odhlásit vybrané",
       "unenrollGroups": "Zrušte registraci skupin",
       "table": {
         "name": "Jméno",

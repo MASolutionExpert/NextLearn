@@ -80,13 +80,15 @@ const SelectLessonType = ({ setContentTypeToDisplay }: SelectLessonTypeProps) =>
   const { data: globalSettings } = useGlobalSettings();
   const availableLessonTypes = lessonTypes.filter(
     (lessonType) =>
-      lessonType.contentType !== ContentTypes.LIVE_TRAINING_LESSON_FORM ||
-      globalSettings?.liveTrainingEnabled,
+      (lessonType.contentType !== ContentTypes.AI_MENTOR_FORM ||
+        globalSettings?.mentorAuthoringEnabled) &&
+      (lessonType.contentType !== ContentTypes.LIVE_TRAINING_LESSON_FORM ||
+        globalSettings?.liveTrainingEnabled),
   );
 
   return (
     <TooltipProvider>
-      <div className="flex flex-col gap-y-6 bg-white p-8">
+      <div className="flex flex-col gap-y-6 bg-white p-3 sm:p-8">
         <h3 className="h5 text-neutral-950">
           {t("adminCourseView.curriculum.lesson.other.chooseType")}:
         </h3>

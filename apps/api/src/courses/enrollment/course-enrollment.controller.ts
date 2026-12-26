@@ -61,8 +61,10 @@ export class CourseEnrollmentController {
     @Query("language") language: SupportedLanguages,
     @Query("page") page: number,
     @Query("perPage") perPage: number,
+    @Query("scope") scope?: "candidates",
   ): Promise<PaginatedResponse<EnrolledStudent[]>> {
     const filters: EnrolledStudentFilterSchema = {
+      candidates: scope === "candidates",
       keyword,
       sort,
       groups,

@@ -254,6 +254,56 @@ describe("Course enrollment (e2e)", () => {
       return { requester: admin, courseId: course.id };
     };
 
+    it("separates course rosters and searchable candidates across direct and group enrollment", async () => {
+      const { requester, courseId } = await arrangeAdminCourse();
+      const student = await helpers.arrangeUser(SYSTEM_ROLE_SLUGS.STUDENT);
+      const other = await helpers.arrangeUser(SYSTEM_ROLE_SLUGS.STUDENT);
+      const api = request(app.getHttpServer());
+      const list = async (query: Record<string, string> = {}) =>
+        (
+          await api
+            .get("/api/course/" + courseId + "/students")
+            .query(query)
+            .set("Cookie", requester.cookies)
+            .expect(200)
+        ).body;
+      expect((await list()).pagination.totalItems).toBe(0);
+      expect((await list({ scope: "candidates" })).data).toEqual([]);
+      const lookup = { scope: "candidates", keyword: student.email! };
+      expect((await list(lookup)).data).toEqual([expect.objectContaining({ id: student.id })]);
+      await enrollStudents(requester, courseId, [student.id]);
+      expect((await list(lookup)).data).toEqual([]);
+      expect((await list()).data).toEqual([expect.objectContaining({ id: student.id })]);
+      const group = await helpers.arrangeGroupWithMembers([other.id]);
+      await enrollGroup(requester, courseId, group.id);
+      expect((await list()).pagination.totalItems).toBe(2);
+      await unenrollStudents(requester, courseId, [student.id]);
+      expect((await list()).data).toEqual([
+        expect.objectContaining({ id: other.id, isEnrolledByGroup: true }),
+      ]);
+      expect((await list(lookup)).pagination.totalItems).toBe(1);
+    });
+    it("restricts interface switches to settings managers and keeps values independent", async () => {
+      const { requester } = await arrangeAdminCourse();
+      const student = await helpers.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.STUDENT);
+      const api = request(app.getHttpServer());
+      const change = (actor: SignedInUser, feature: string, enabled: boolean) =>
+        api
+          .patch("/api/settings/admin/interface-feature")
+          .set("Cookie", actor.cookies)
+          .send({ feature, enabled });
+      await change(student, "mentorAuthoringEnabled", true).expect(403);
+      await change(requester, "unknown", true).expect(400);
+      await change(requester, "assistantWidgetEnabled", false).expect(200);
+      await change(requester, "helpTutorialsEnabled", true).expect(200);
+      await change(requester, "mentorAuthoringEnabled", true).expect(200);
+      const res = await api.get("/api/settings/global").set("Cookie", student.cookies).expect(200);
+      expect(res.body.data).toMatchObject({
+        assistantWidgetEnabled: false,
+        mentorAuthoringEnabled: true,
+        helpTutorialsEnabled: true,
+      });
+    });
     const arrangeBulkEnrollmentRejection = async (
       rejection: BulkEnrollmentRejection,
     ): Promise<{ requester: SignedInUser | null; courseId: UUIDType; studentIds: UUIDType[] }> =>

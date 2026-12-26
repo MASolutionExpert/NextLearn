@@ -126,6 +126,7 @@ export const sortEnrolledStudentsOptions = Type.Union([
 export type SortEnrolledStudentsOptions = Static<typeof sortEnrolledStudentsOptions>;
 
 export const enrolledStudentFilterSchema = Type.Object({
+  candidates: Type.Optional(Type.Boolean()),
   keyword: Type.Optional(Type.String()),
   sort: Type.Optional(sortEnrolledStudentsOptions),
   groups: Type.Optional(groupsFilterSchema),

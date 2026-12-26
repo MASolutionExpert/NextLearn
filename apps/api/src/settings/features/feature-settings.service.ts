@@ -85,6 +85,13 @@ export class FeatureSettingsService {
     return parseGlobalSettings((await this.toggleGlobalSetting("forumEnabled", actor)).settings);
   }
 
+  async setInterfaceFeature(
+    key: "assistantWidgetEnabled" | "mentorAuthoringEnabled" | "helpTutorialsEnabled",
+    enabled: boolean,
+    actor: CurrentUserType,
+  ) {
+    return parseGlobalSettings(await this.updateGlobalSettingValue(key, enabled, actor));
+  }
   async updateGlobalLearningPathsEnabled(actor?: CurrentUserType) {
     return parseGlobalSettings(
       (await this.toggleGlobalSetting("learningPathsEnabled", actor)).settings,

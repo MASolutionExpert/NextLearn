@@ -5,6 +5,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import { HelpMenu } from "./HelpMenu";
 
+const help = vi.hoisted(() => ({ enabled: true }));
+vi.mock("~/api/queries/useGlobalSettings", () => ({
+  useGlobalSettings: () => ({ data: { helpTutorialsEnabled: help.enabled } }),
+}));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
 const renderHelpMenu = (onOpenHelpdesk = vi.fn()) => {
@@ -18,6 +22,17 @@ const renderHelpMenu = (onOpenHelpdesk = vi.fn()) => {
 };
 
 describe("HelpMenu", () => {
+  it("hides disabled tutorials while keeping the assistant", async () => {
+    help.enabled = false;
+    try {
+      renderHelpMenu();
+      await userEvent.setup().click(screen.getByRole("button", { name: "topBar.helpMenu" }));
+      expect(screen.queryByText("helpdesk.title")).not.toBeInTheDocument();
+      expect(screen.getByText("helpdesk.askAssistant")).toBeInTheDocument();
+    } finally {
+      help.enabled = true;
+    }
+  });
   it("lists help and tutorials, and the assistant", async () => {
     renderHelpMenu();
 

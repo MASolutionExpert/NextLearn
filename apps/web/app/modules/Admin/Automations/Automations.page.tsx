@@ -107,7 +107,7 @@ export default function AutomationsContent() {
     );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-6 [overflow-wrap:anywhere] [&>div]:min-w-0 [&_table]:min-w-[42rem] [&_th]:whitespace-nowrap">
       <PageHeader
         title={t("automationView.title")}
         actions={
@@ -115,7 +115,7 @@ export default function AutomationsContent() {
             {aiAvailable && <LiveCreatorEntry domain="automations" />}
             <Button
               variant={aiAvailable ? "outline" : "primary"}
-              className="gap-2"
+              className="h-auto min-h-10 max-w-full gap-2 whitespace-normal"
               onClick={() => navigate("/admin/automations/new")}
               data-testid={AUTOMATIONS_PAGE_HANDLES.CREATE_BUTTON}
             >

@@ -65,7 +65,7 @@ export default function AutomationsWorkspacePage() {
       <Tabs
         value={selectedTab}
         onValueChange={(tab) => setSearchParams({ tab })}
-        className="space-y-6"
+        className="w-full min-w-0 max-w-full space-y-6 [overflow-wrap:anywhere]"
       >
         <div className="overflow-x-auto border-b">
           <TabsList className="h-auto min-w-max justify-start gap-2 rounded-none bg-transparent p-0">
@@ -83,7 +83,7 @@ export default function AutomationsWorkspacePage() {
           </TabsList>
         </div>
         {tabs.map(({ value, Content }) => (
-          <TabsContent key={value} value={value} className="m-0">
+          <TabsContent key={value} value={value} className="m-0 min-w-0 max-w-full">
             <Content />
           </TabsContent>
         ))}

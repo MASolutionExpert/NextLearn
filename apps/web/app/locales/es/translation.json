@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "Asistente y ayuda",
+    "description": "Elige las herramientas de tu organización.",
+    "assistantWidgetEnabled": "Chat de IA",
+    "assistantWidgetEnabledHint": "Mostrar el botón flotante de chat.",
+    "mentorAuthoringEnabled": "Mentor de IA (beta)",
+    "mentorAuthoringEnabledHint": "Permitir añadir el mentor sin modificar el contenido existente.",
+    "helpTutorialsEnabled": "Ayuda y tutoriales",
+    "helpTutorialsEnabledHint": "Mostrar tutoriales en el menú.",
+    "editChapter": "Editar capítulo"
+  },
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",
@@ -3609,7 +3620,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "Agregar lección",
+          "addLesson": "Añadir contenido",
           "addQuestion": "Agregar pregunta",
           "addOption": "Agregar opción",
           "deleteQuestion": "Eliminar pregunta",
@@ -4226,7 +4237,7 @@
         },
         "other": {
           "lessonNumber": "Número de lecciones",
-          "chooseType": "Elige tipo",
+          "chooseType": "Elegir un tipo de contenido",
           "chooseLessonTypeAriaLabel": "Elija el tipo de lección {{type}}",
           "content": "Contenido",
           "quiz": "Cuestionario",
@@ -4391,8 +4402,8 @@
         }
       },
       "enroll": "Inscribirse",
-      "enrollSelected": "Inscribir seleccionado",
-      "unenrollSelected": "Darse de baja seleccionado",
+      "enrollSelected": "Inscribir usuario",
+      "unenrollSelected": "Dar de baja la selección",
       "unenrollGroups": "Dar de baja grupos",
       "table": {
         "name": "Nombre",

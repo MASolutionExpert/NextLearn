@@ -12,6 +12,10 @@ import { TopBar } from "./TopBar";
 
 const media = vi.hoisted(() => ({ isDesktop: true, isTabletOrWider: true }));
 
+const help = vi.hoisted(() => ({ enabled: true }));
+vi.mock("~/api/queries/useGlobalSettings", () => ({
+  useGlobalSettings: () => ({ data: { helpTutorialsEnabled: help.enabled } }),
+}));
 vi.mock("~/hooks/useMediaQuery", () => ({
   useMediaQuery: (query: string) =>
     query.includes("1440px") ? media.isDesktop : media.isTabletOrWider,

@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "Assistant et aide",
+    "description": "Choisissez les outils de votre organisation.",
+    "assistantWidgetEnabled": "Widget de discussion IA",
+    "assistantWidgetEnabledHint": "Afficher le bouton flottant de discussion.",
+    "mentorAuthoringEnabled": "Mentor IA (bêta)",
+    "mentorAuthoringEnabledHint": "Autoriser l’ajout du mentor IA sans modifier le contenu existant.",
+    "helpTutorialsEnabled": "Aide et tutoriels",
+    "helpTutorialsEnabledHint": "Afficher les tutoriels dans le menu.",
+    "editChapter": "Modifier le chapitre"
+  },
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",
@@ -3610,7 +3621,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "Ajouter une leçon",
+          "addLesson": "Ajouter du contenu",
           "addQuestion": "Ajouter une question",
           "addOption": "Ajouter une option",
           "deleteQuestion": "Supprimer la question",
@@ -4043,7 +4054,7 @@
         },
         "other": {
           "lessonNumber": "Nombre de leçons",
-          "chooseType": "Choisissez le type",
+          "chooseType": "Choisir le type de contenu",
           "chooseLessonTypeAriaLabel": "Choisissez {{type}} type de cours",
           "content": "Contenu",
           "quiz": "Quiz",
@@ -4208,7 +4219,7 @@
         }
       },
       "enroll": "S'inscrire",
-      "enrollSelected": "Inscription sélectionnée",
+      "enrollSelected": "Inscrire un utilisateur",
       "unenrollSelected": "Désinscrire la sélection",
       "unenrollGroups": "Désinscrire des groupes",
       "table": {

@@ -14,7 +14,11 @@ export function PageHeader({ title, actions, testId, headingTestId }: PageHeader
       <h4 data-testid={headingTestId} className="h4 min-w-0 text-neutral-950">
         {title}
       </h4>
-      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+      {actions && (
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3 [&_button]:max-w-full [&_button]:whitespace-normal">
+          {actions}
+        </div>
+      )}
     </header>
   );
 }

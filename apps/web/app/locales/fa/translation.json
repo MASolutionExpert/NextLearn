@@ -1,4 +1,15 @@
 {
+  "interfaceFeatures": {
+    "title": "دستیار و راهنما",
+    "description": "نمایش ابزارهای کمکی را برای همه کاربران این سازمان تنظیم کنید.",
+    "assistantWidgetEnabled": "ویجت گفت‌وگو با هوش مصنوعی",
+    "assistantWidgetEnabledHint": "دکمه شناور گفتگو را نمایش می‌دهد. دسترسی به صفحه دستیار تغییر نمی‌کند.",
+    "mentorAuthoringEnabled": "مربی هوش مصنوعی (آزمایشی)",
+    "mentorAuthoringEnabledHint": "افزودن مربی هوش مصنوعی به فصل را فعال می‌کند. محتوای موجود حفظ می‌شود.",
+    "helpTutorialsEnabled": "راهنما و آموزش‌ها",
+    "helpTutorialsEnabledHint": "گزینه راهنما را در منوی موبایل و نوار بالای صفحه نشان می‌دهد.",
+    "editChapter": "ویرایش فصل"
+  },
   "quizReport": {
     "title": "گزارش تفصیلی آزمون",
     "print": "چاپ",
@@ -3680,7 +3691,7 @@
       },
       "lesson": {
         "button": {
-          "addLesson": "اضافه کردن درس",
+          "addLesson": "افزودن محتوا",
           "addQuestion": "افزودن سؤال",
           "addOption": "افزودن گزینه",
           "deleteQuestion": "حذف سؤال",
@@ -4345,7 +4356,7 @@
         },
         "other": {
           "lessonNumber": "تعداد درس ها",
-          "chooseType": "نوع درس را انتخاب کنید",
+          "chooseType": "نوع محتوا را انتخاب کنید",
           "chooseLessonTypeAriaLabel": "انتخاب درس {{type}}",
           "content": "محتوا",
           "quiz": "آزمون",
@@ -4510,12 +4521,12 @@
         }
       },
       "enroll": "ثبت نام",
-      "enrollSelected": "انتخاب انتخاب شده",
-      "unenrollSelected": "Unenroll انتخاب شد",
-      "unenrollGroups": "گروه های Unenroll",
+      "enrollSelected": "ثبت‌نام کاربر",
+      "unenrollSelected": "لغو ثبت‌نام انتخاب‌شده‌ها",
+      "unenrollGroups": "لغو ثبت‌نام گروه‌ها",
       "table": {
         "name": "نام",
-        "surname": "نام فیلم : Surname",
+        "surname": "نام خانوادگی",
         "email": "ایمیل",
         "status": "وضعیت ثبت نام",
         "enrollmentDate": "تاریخ ثبت نام"
@@ -4530,7 +4541,7 @@
         "title": "تایید ثبت نام",
         "description": "آیا مطمئن هستید که می خواهید دانشجویان منتخب را در این دوره ثبت کنید؟"
       },
-      "enrollGroups": "گروه های ثبت نام",
+      "enrollGroups": "ثبت‌نام گروه‌ها",
       "enrollGroupsModal": {
         "title": "گروه های ثبت نام برای دوره",
         "description": "گروه ها را برای ثبت نام انتخاب کنید. تمام اعضای گروه های انتخاب شده به طور خودکار در این دوره ثبت نام خواهند کرد. شما می توانید این دوره را به عنوان اجباری علامت گذاری کنید و یک تاریخ قانونی را تنظیم کنید."

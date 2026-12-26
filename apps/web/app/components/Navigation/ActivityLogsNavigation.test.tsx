@@ -12,6 +12,10 @@ import { AccountMenu } from "./AccountMenu";
 import { NavigationFooter } from "./NavigationFooter";
 
 const state = vi.hoisted(() => ({ canReadActivityLogs: true }));
+const help = vi.hoisted(() => ({ enabled: true }));
+vi.mock("~/api/queries/useGlobalSettings", () => ({
+  useGlobalSettings: () => ({ data: { helpTutorialsEnabled: help.enabled } }),
+}));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("~/api/mutations", () => ({ useLogoutUser: () => ({ mutate: vi.fn() }) }));
 vi.mock("~/api/queries", () => ({
@@ -39,9 +43,15 @@ const renderFooter = () => renderWithRouter(<NavigationFooter setIsMobileNavOpen
 
 describe("Account menu and mobile account items", () => {
   beforeEach(() => {
+    help.enabled = true;
     state.canReadActivityLogs = true;
   });
 
+  it("omits tutorials from the mobile drawer when disabled", () => {
+    help.enabled = false;
+    renderFooter();
+    expect(screen.queryByText("helpdesk.title")).not.toBeInTheDocument();
+  });
   it("shows the user's name and highest system role on the account menu trigger", () => {
     renderAccountMenu();
 

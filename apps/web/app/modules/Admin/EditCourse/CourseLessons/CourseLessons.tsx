@@ -376,8 +376,8 @@ const CourseLessons = ({
     <div
       data-testid={CURRICULUM_HANDLES.ROOT}
       className={cn(
-        "flex basis-full flex-col gap-8 rounded-lg md:flex-row md:items-start",
-        authoringCurriculumPreview && "md:flex-col md:items-stretch",
+        "flex w-full min-w-0 basis-full flex-col gap-4 rounded-lg lg:flex-row lg:items-start",
+        authoringCurriculumPreview && "lg:flex-col lg:items-stretch",
       )}
     >
       <UnsavedChangesExitGuard
@@ -402,7 +402,7 @@ const CourseLessons = ({
         />
       ) : (
         <>
-          <div className="flex w-full flex-col justify-between overflow-y-auto md:w-[480px] md:shrink-0 md:basis-[480px]">
+          <div className="flex w-full flex-col justify-between overflow-y-auto min-w-0 lg:w-2/5 lg:shrink-0 lg:basis-2/5">
             <div className="flex flex-col">
               <ChaptersList
                 canRefetchChapterList={canRefetchChapterList}
@@ -478,7 +478,7 @@ const CourseLessons = ({
               )}
             </div>
           </div>
-          <div className="min-w-0 flex-1 self-start md:sticky md:top-8">{renderContent}</div>
+          <div className="w-full min-w-0 flex-1 self-start lg:sticky lg:top-8">{renderContent}</div>
         </>
       )}
       {shouldShowAuthoringButton && courseId && (

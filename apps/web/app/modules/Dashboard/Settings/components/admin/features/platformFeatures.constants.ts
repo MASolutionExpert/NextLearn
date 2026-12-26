@@ -8,6 +8,9 @@ import { SETTINGS_PAGE_HANDLES } from "../../../../../../../e2e/data/settings/ha
 import type { IconName } from "~/types/shared";
 
 export const PLATFORM_FEATURE_IDS = {
+  assistantWidgetEnabled: "assistantWidgetEnabled",
+  mentorAuthoringEnabled: "mentorAuthoringEnabled",
+  helpTutorialsEnabled: "helpTutorialsEnabled",
   LEARNING_PATHS: "learningPaths",
   GAMIFICATION: "gamification",
   LEADERBOARDS: "leaderboards",
@@ -58,6 +61,25 @@ export type PlatformFeatureDefinition = {
 
 /** Every platform feature an admin can switch on or off, in display order. */
 export const PLATFORM_FEATURES: PlatformFeatureDefinition[] = [
+  {
+    id: PLATFORM_FEATURE_IDS.assistantWidgetEnabled,
+    labelKey: "interfaceFeatures.assistantWidgetEnabled",
+    descriptionKey: "interfaceFeatures.assistantWidgetEnabledHint",
+    iconName: "AiMentor",
+  },
+  {
+    id: PLATFORM_FEATURE_IDS.mentorAuthoringEnabled,
+    labelKey: "interfaceFeatures.mentorAuthoringEnabled",
+    descriptionKey: "interfaceFeatures.mentorAuthoringEnabledHint",
+    iconName: "AiMentor",
+  },
+  {
+    id: PLATFORM_FEATURE_IDS.helpTutorialsEnabled,
+    labelKey: "interfaceFeatures.helpTutorialsEnabled",
+    descriptionKey: "interfaceFeatures.helpTutorialsEnabledHint",
+    iconName: "MessageSquareText",
+  },
+
   {
     id: PLATFORM_FEATURE_IDS.LEARNING_PATHS,
     labelKey: "learningPathsPreferences.settings.learningPathsEnabled.label",
@@ -156,6 +178,16 @@ export type PlatformFeatureSection = {
 
 /** The cards the Features tab shows, in the order Platform customization used to list them. */
 export const PLATFORM_FEATURE_SECTIONS: PlatformFeatureSection[] = [
+  {
+    id: "interface",
+    titleKey: "interfaceFeatures.title",
+    descriptionKey: "interfaceFeatures.description",
+    featureIds: [
+      PLATFORM_FEATURE_IDS.assistantWidgetEnabled,
+      PLATFORM_FEATURE_IDS.mentorAuthoringEnabled,
+      PLATFORM_FEATURE_IDS.helpTutorialsEnabled,
+    ],
+  },
   {
     id: "courses",
     titleKey: "adminPreferences.courseSettings",

@@ -278,11 +278,12 @@ describe("Course group enrollment (e2e)", () => {
       });
     });
 
-    it("enrolls course managers in the group except the course author", async () => {
+    it("enrolls content creators but excludes the author and protected administrators", async () => {
       const author = await helpers.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.ADMIN);
-      const courseManager = await helpers.arrangeUser(SYSTEM_ROLE_SLUGS.ADMIN);
+      const protectedAdmin = await helpers.arrangeUser(SYSTEM_ROLE_SLUGS.ADMIN);
+      const courseManager = await helpers.arrangeUser(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR);
       const course = await arrangeCourse(author.user.id);
-      const group = await helpers.arrangeGroupWithMembers([author.user.id, courseManager.id]);
+      const group = await helpers.arrangeGroupWithMembers([author.user.id,protectedAdmin.id, courseManager.id]);
 
       await enrollGroups(author.cookies, course.id, [mandatoryAssignment(group.id, null)]);
 

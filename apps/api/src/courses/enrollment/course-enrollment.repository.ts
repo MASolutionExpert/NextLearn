@@ -572,7 +572,7 @@ export class CourseEnrollmentRepository {
   }
 
   async findEnrolledStudents(
-    { courseId, keyword, groupIds, language }: EnrolledStudentsFilters,
+    { courseId, keyword, groupIds, language, candidates }: EnrolledStudentsFilters,
     { page, perPage, sort }: { page: number; perPage: number; sort: string },
   ) {
     const { sortOrder, sortedField } = getSortOptions(sort);
@@ -603,7 +603,7 @@ export class CourseEnrollmentRepository {
       )
       .leftJoin(groupUsers, eq(users.id, groupUsers.userId))
       .leftJoin(groups, eq(groupUsers.groupId, groups.id))
-      .where(and(...this.buildEnrolledStudentsConditions(keyword, groupIds)))
+      .where(and(...this.buildEnrolledStudentsConditions(keyword, groupIds, candidates)))
       .groupBy(
         users.id,
         studentCourses.enrolledAt,
@@ -612,12 +612,18 @@ export class CourseEnrollmentRepository {
       )
       .orderBy(
         sortOrder(this.buildEnrolledStudentsSortColumn(sortedField as EnrolledStudentSortField)),
+        users.id,
       )
       .limit(perPage)
       .offset((page - 1) * perPage);
   }
 
-  async countEnrolledStudents({ courseId, keyword, groupIds }: EnrolledStudentsFilters) {
+  async countEnrolledStudents({
+    courseId,
+    keyword,
+    groupIds,
+    candidates,
+  }: EnrolledStudentsFilters) {
     const [{ totalItems }] = await this.db
       .select({ totalItems: countDistinct(users.id) })
       .from(users)
@@ -628,7 +634,7 @@ export class CourseEnrollmentRepository {
       )
       .leftJoin(groupUsers, eq(users.id, groupUsers.userId))
       .leftJoin(groups, eq(groupUsers.groupId, groups.id))
-      .where(and(...this.buildEnrolledStudentsConditions(keyword, groupIds)));
+      .where(and(...this.buildEnrolledStudentsConditions(keyword, groupIds, candidates)));
 
     return totalItems;
   }
@@ -654,7 +660,11 @@ export class CourseEnrollmentRepository {
       );
   }
 
-  private buildEnrolledStudentsConditions(keyword?: string, groupIds?: UUIDType[]) {
+  private buildEnrolledStudentsConditions(
+    keyword?: string,
+    groupIds?: UUIDType[],
+    candidates = false,
+  ) {
     const searchKeyword = keyword?.toLowerCase();
 
     return [
@@ -665,7 +675,16 @@ export class CourseEnrollmentRepository {
       ),
       eq(users.archived, false),
       isNull(users.deletedAt),
-      or(ne(users.id, courses.authorId), eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED)),
+      candidates
+        ? and(
+            ne(users.id, courses.authorId),
+            or(
+              isNull(studentCourses.status),
+              ne(studentCourses.status, COURSE_ENROLLMENT.ENROLLED),
+            ),
+            (keyword?.trim().length ?? 0) >= 2 ? undefined : sql`false`,
+          )
+        : eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED),
       searchKeyword ? matchesUser(searchKeyword) : undefined,
       groupIds?.length ? getGroupFilterConditions(groupIds) : undefined,
     ];
