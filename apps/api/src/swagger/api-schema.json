@@ -30401,6 +30401,43 @@
           }
         }
       }
+    },
+    "/api/quiz-grading/attempts/{id}/revise": {
+      "post": {
+        "operationId": "QuizGradingController_reviseGrade",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviseGradeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviseGradeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "info": {
@@ -48657,6 +48694,75 @@
                 },
                 "lastAttempt": {
                   "type": "string"
+                },
+                "totalGrade": {
+                  "type": "number"
+                },
+                "attemptId": {
+                  "anyOf": [
+                    {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "percentage": {
+                  "type": "number"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "history": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "revision": {
+                        "type": "number"
+                      },
+                      "editor": {
+                        "type": "string"
+                      },
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "grade": {
+                        "type": "number"
+                      },
+                      "totalGrade": {
+                        "type": "number"
+                      },
+                      "originalPercentage": {
+                        "type": "number"
+                      },
+                      "previousPercentage": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "revision",
+                      "editor",
+                      "createdAt",
+                      "reason",
+                      "grade",
+                      "totalGrade",
+                      "originalPercentage",
+                      "previousPercentage"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -48668,7 +48774,12 @@
                 "quizName",
                 "quizScore",
                 "attempts",
-                "lastAttempt"
+                "lastAttempt",
+                "totalGrade",
+                "attemptId",
+                "percentage",
+                "passed",
+                "history"
               ]
             }
           },
@@ -225421,6 +225532,58 @@
             },
             "required": [
               "id"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ReviseGradeBody": {
+        "type": "object",
+        "properties": {
+          "grade": {
+            "type": "number",
+            "minimum": 0
+          },
+          "expectedPercentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "expectedTotal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "grade",
+          "expectedPercentage",
+          "expectedTotal",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "ReviseGradeResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "revision"
             ]
           }
         },

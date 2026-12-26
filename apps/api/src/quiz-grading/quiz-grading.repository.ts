@@ -5,6 +5,7 @@ import {
   ASSESSMENT_ATTEMPT_SUBMISSION_STATUSES,
   ASSESSMENT_GRADING_MODES,
   COURSE_STATUSES,
+  COURSE_ENROLLMENT,
 } from "@repo/shared";
 import { and, asc, count, desc, eq, gte, isNull, max, ne, sql } from "drizzle-orm";
 
@@ -21,6 +22,8 @@ import {
   assessmentQuestionOpenTextSettings,
   assessmentQuestions,
   assessments,
+  studentCourses,
+  quizGradeRevisions,
   chapters,
   courses,
   lessons,
@@ -229,6 +232,75 @@ export class QuizGradingRepository {
     await db.update(assessmentAttempts).set(values).where(eq(assessmentAttempts.id, attemptId));
   }
 
+  async gradeTarget(id: UUIDType, tenantId: UUIDType, db: DatabasePg) {
+    const [target] = await db
+      .select({
+        id: assessmentAttempts.id,
+        courseId: courses.id,
+        authorId: courses.authorId,
+        lessonId: lessons.id,
+        assessmentId: assessments.id,
+        studentId: assessmentAttempts.learnerId,
+        language: assessmentAttempts.language,
+        learningStateId: assessmentAttempts.learningStateId,
+        total: assessments.totalGrade,
+        threshold: assessments.passingScorePercentage,
+        percentage: assessmentAttempts.scorePercentage,
+        gradedAt: assessmentAttempts.gradedAt,
+        status: assessmentAttempts.gradingStatus,
+        submission: assessmentAttempts.submissionStatus,
+        available: assessmentAttempts.availablePoints,
+      })
+      .from(assessmentAttempts)
+      .innerJoin(assessments, eq(assessments.id, assessmentAttempts.assessmentId))
+      .innerJoin(lessons, eq(lessons.id, assessments.lessonId))
+      .innerJoin(chapters, eq(chapters.id, lessons.chapterId))
+      .innerJoin(courses, eq(courses.id, chapters.courseId))
+      .innerJoin(
+        studentCourses,
+        and(
+          eq(studentCourses.courseId, courses.id),
+          eq(studentCourses.studentId, assessmentAttempts.learnerId),
+        ),
+      )
+      .where(
+        and(
+          eq(assessmentAttempts.id, id),
+          eq(assessmentAttempts.tenantId, tenantId),
+          eq(courses.tenantId, tenantId),
+          eq(studentCourses.tenantId, tenantId),
+          eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED),
+          eq(courses.isArchived, false),
+          ne(courses.status, COURSE_STATUSES.DRAFT),
+          activeLearningState(assessmentAttempts.learningStateId),
+        ),
+      );
+    return target;
+  }
+
+  async latestRevision(id: UUIDType, db: DatabasePg) {
+    const [revision] = await db
+      .select()
+      .from(quizGradeRevisions)
+      .where(eq(quizGradeRevisions.attemptId, id))
+      .orderBy(desc(quizGradeRevisions.revision))
+      .limit(1);
+    return revision;
+  }
+
+  async appendRevision(
+    values: Omit<typeof quizGradeRevisions.$inferInsert, "editorName">,
+    db: DatabasePg,
+  ) {
+    const [editor] = await db
+      .select({ first: users.firstName, last: users.lastName })
+      .from(users)
+      .where(eq(users.id, values.editorId));
+    await db.insert(quizGradeRevisions).values({
+      ...values,
+      editorName: [editor.first, editor.last].filter(Boolean).join(" ") || values.editorId,
+    });
+  }
   async findLessonProgress(lessonId: UUIDType, studentId: UUIDType, db: DatabasePg) {
     const [progress] = await db
       .select({

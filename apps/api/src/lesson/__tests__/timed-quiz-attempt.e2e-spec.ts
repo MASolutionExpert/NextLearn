@@ -823,6 +823,106 @@ describe("Timed quiz attempts (e2e)", () => {
     expect(attempts[0].submissionStatus).toBe(ASSESSMENT_ATTEMPT_SUBMISSION_STATUSES.SUBMITTED);
   });
 
+  it("guards gradebook corrections, preserves the original and detects concurrent writes", async () => {
+    const { author, course, lesson, cookies, allCorrect, student } = await setupQuiz(10);
+    const owner = await cookieFor(author, app);
+    const other = await cookieFor((await setupQuiz(10)).author, app);
+    const { attemptId } = await startAttemptState(cookies, lesson.id);
+    await submit(cookies, lesson.id, allCorrect.slice(0, 1)).expect(201);
+    const revise = (cookie: string, grade: number, revision = 0, expectedPercentage = 50) =>
+      request(app.getHttpServer())
+        .post("/api/quiz-grading/attempts/" + attemptId + "/revise")
+        .set("Cookie", cookie)
+        .send({ grade, expectedPercentage, expectedTotal: 20, revision, reason: "review" });
+    await revise(cookies, 18).expect(403);
+    await revise(other, 18).expect(403);
+    await revise(owner, 21).expect(400);
+    const responses = await Promise.all([revise(owner, 8), revise(owner, 8)]);
+    expect(responses.map((r) => r.status).sort()).toEqual([201, 409]);
+    expect(await getProgress(student.id, lesson.id)).toMatchObject({
+      isQuizPassed: false,
+      quizScore: 40,
+    });
+    await revise(owner, 16.25, 1, 40).expect(201);
+    const list = await request(app.getHttpServer())
+      .get("/api/course/" + course.id + "/statistics/students-quiz-results")
+      .set("Cookie", owner)
+      .query({ quizId: lesson.id, language: "en" })
+      .expect(200);
+    expect((await getLessonView(cookies, lesson.id).expect(200)).body.data.earnedGrade).toBe(16.25);
+    expect(list.body.data[0]).toMatchObject({
+      passed: true,
+      percentage: 81.25,
+      history: [
+        {
+          revision: 2,
+          grade: 16.25,
+          originalPercentage: 50,
+          previousPercentage: 40,
+          reason: "review",
+        },
+        { revision: 1, grade: 8, originalPercentage: 50 },
+      ],
+    });
+  });
+  it("paginates the gradebook across 205 learners without duplicates and scopes it to the course", async () => {
+    const { author, course, chapter, lesson, student, cookies, allCorrect } = await setupQuiz(10);
+    const owner = await cookieFor(author, app);
+    const { attemptId } = await startAttemptState(cookies, lesson.id);
+    await submit(cookies, lesson.id, allCorrect.slice(0, 1)).expect(201);
+    const list = (cookie: string, page = 1, search = "") =>
+      request(app.getHttpServer())
+        .get("/api/course/" + course.id + "/statistics/students-quiz-results")
+        .set("Cookie", cookie)
+        .query({ page, perPage: 50, quizId: lesson.id, language: "en", search });
+    await list(cookies).expect(403);
+    const initial = await list(owner).expect(200);
+    expect(initial.body.data[0]).toMatchObject({
+      attemptId,
+      totalGrade: 20,
+      percentage: 50,
+      passed: true,
+      history: [],
+    });
+    const learners = [];
+    for (let i = 0; i < 204; i++)
+      learners.push(
+        await userFactory.create({
+          firstName: "Gradebook",
+          lastName: "Learner",
+          role: SYSTEM_ROLE_SLUGS.STUDENT,
+        }),
+      );
+    await db.insert(studentCourses).values(
+      learners.map((u) => ({
+        studentId: u.id,
+        courseId: course.id,
+        status: COURSE_ENROLLMENT.ENROLLED,
+        enrolledAt: new Date().toISOString(),
+      })),
+    );
+    await db.insert(studentLessonProgress).values(
+      learners.map((u) => ({
+        studentId: u.id,
+        chapterId: chapter.id,
+        lessonId: lesson.id,
+        attempts: 1,
+        quizScore: 75,
+        isQuizPassed: true,
+        completedAt: new Date().toISOString(),
+      })),
+    );
+    const ids = new Set<string>();
+    for (let page = 1; page <= 5; page++) {
+      const { body } = await list(owner, page).expect(200);
+      expect(body.pagination.totalItems).toBe(205);
+      expect(body.data).toHaveLength(page === 5 ? 5 : 50);
+      for (const row of body.data) ids.add(row.studentId);
+    }
+    expect(ids.size).toBe(205);
+    expect(ids.has(student.id)).toBe(true);
+    expect((await list(owner, 1, "Gradebook").expect(200)).body.pagination.totalItems).toBe(204);
+  });
   it("keeps an open attempt out of statistics and feedback", async () => {
     const { student, cookies, lesson, assessment } = await setupQuiz(10);
     await startAttemptState(cookies, lesson.id);

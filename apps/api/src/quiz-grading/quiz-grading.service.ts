@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Inject,
@@ -6,6 +7,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import {
+  ASSESSMENT_ATTEMPT_SUBMISSION_STATUSES,
   ASSESSMENT_ANSWER_GRADING_STATUSES,
   ASSESSMENT_ATTEMPT_GRADING_STATUSES,
   ASSESSMENT_ATTEMPT_RESULTS,
@@ -19,6 +21,7 @@ import {
 import { match } from "ts-pattern";
 
 import { DatabasePg, type Pagination, type UUIDType } from "src/common";
+import { canUpdateCourseByAuthor } from "src/common/permissions/course-permission.utils";
 import { parsePagination } from "src/common/pagination";
 import { courseLearningContext } from "src/course-repetition/course-learning-context";
 import { CourseRepetitionService } from "src/course-repetition/course-repetition.service";
@@ -32,6 +35,7 @@ import { StudentLessonProgressService } from "src/studentLessonProgress/studentL
 import { QuizGradingRepository } from "./quiz-grading.repository";
 
 import type {
+  ReviseGradeBody,
   GradeQuizAnswerBody,
   GradeQuizAnswerResponse,
   QuizGradingAnswerDetailsResponse,
@@ -93,6 +97,116 @@ export class QuizGradingService {
     return { ...answer, reviews, nextAnswerId };
   }
 
+  async reviseGrade(id: UUIDType, body: ReviseGradeBody, user: CurrentUserType) {
+    return this.tenantDbRunnerService.transaction(async () => {
+      const getTarget = async () => {
+        const target = await this.quizGradingRepository.gradeTarget(id, user.tenantId, this.db);
+        if (!target) throw new NotFoundException("quizGrading.errors.answerNotFound");
+        if (
+          !canUpdateCourseByAuthor(user, target.authorId) ||
+          user.isSupportMode ||
+          target.studentId === user.userId ||
+          !user.roleSlugs.some(
+            (r) => r === SYSTEM_ROLE_SLUGS.ADMIN || r === SYSTEM_ROLE_SLUGS.CONTENT_CREATOR,
+          )
+        )
+          throw new ForbiddenException("common.toast.noAccess");
+        return target;
+      };
+      const lock = await getTarget();
+      await this.courseRepetitionService.lock(lock.courseId, lock.studentId, this.db);
+      const target = await getTarget();
+      const stale = () => new ConflictException("quizGrading.errors.attemptSuperseded");
+      if (
+        !target.gradedAt ||
+        target.status !== ASSESSMENT_ATTEMPT_GRADING_STATUSES.GRADED ||
+        target.submission !== ASSESSMENT_ATTEMPT_SUBMISSION_STATUSES.SUBMITTED ||
+        target.percentage === null ||
+        Number(target.percentage) !== body.expectedPercentage ||
+        body.expectedTotal !== target.total
+      )
+        throw stale();
+      const { grade } = body;
+      if (
+        !Number.isFinite(grade) ||
+        grade < 0 ||
+        grade > target.total ||
+        Number(grade.toFixed(2)) !== grade
+      )
+        throw new BadRequestException("gradebook.invalid");
+      const state = await this.courseRepetitionService.resolveWritableState(
+        target.courseId,
+        target.studentId,
+        target.learningStateId,
+        this.db,
+      );
+      return courseLearningContext.run({ learningStateId: state }, async () => {
+        const latest = await this.quizRuntimeRepository.findLatestAttempt(
+          target.assessmentId,
+          target.studentId,
+          this.db,
+        );
+        const progress = await this.quizGradingRepository.findLessonProgress(
+          target.lessonId,
+          target.studentId,
+          this.db,
+        );
+        const previous = await this.quizGradingRepository.latestRevision(id, this.db);
+        if (
+          !progress?.completedAt ||
+          latest?.id !== id ||
+          (previous?.revision ?? 0) !== body.revision
+        )
+          throw stale();
+        const revision = body.revision + 1;
+        const percent = Number(((grade * 100) / target.total).toFixed(2));
+        const passed =
+          Math.round(grade * 100) * 100 >=
+          Math.round(Number(target.threshold) * 100) * target.total;
+        await this.quizGradingRepository.appendRevision(
+          {
+            attemptId: id,
+            revision,
+            editorId: user.userId,
+            tenantId: user.tenantId,
+            originalPercentage: previous?.originalPercentage ?? String(body.expectedPercentage),
+            previousPercentage: String(body.expectedPercentage),
+            grade: grade.toFixed(2),
+            totalGrade: target.total,
+            reason: body.reason?.trim() || null,
+          },
+          this.db,
+        );
+        await this.quizGradingRepository.updateGradedAttempt(
+          id,
+          {
+            gradingStatus: ASSESSMENT_ATTEMPT_GRADING_STATUSES.GRADED,
+            result: passed ? ASSESSMENT_ATTEMPT_RESULTS.PASSED : ASSESSMENT_ATTEMPT_RESULTS.FAILED,
+            awardedPoints: ((Number(target.available) * grade) / target.total).toFixed(2),
+            scorePercentage: percent.toFixed(2),
+          },
+          this.db,
+        );
+        await this.quizGradingRepository.updateLessonProgressScore(
+          progress.id,
+          { quizScore: Math.floor(percent), isQuizPassed: passed },
+          this.db,
+        );
+        if (passed && !progress.isQuizPassed)
+          await this.studentLessonProgressService.markLessonAsCompleted({
+            id: target.lessonId,
+            studentId: target.studentId,
+            userPermissions: LEARNER_PROGRESS_PERMISSIONS,
+            quizCompleted: true,
+            completedQuestionCount: progress.completedQuestionCount ?? 0,
+            dbInstance: this.db,
+            isQuizPassed: true,
+            language: target.language,
+          });
+        return { revision };
+      });
+    });
+  }
   async gradeAnswer(
     answerId: UUIDType,
     { comment, ...grade }: GradeQuizAnswerBody,
@@ -180,6 +294,12 @@ export class QuizGradingService {
     )
       return false;
 
+    // A final grade correction takes precedence over later feedback on individual answers.
+    if (
+      answer.attemptGradingStatus === ASSESSMENT_ATTEMPT_GRADING_STATUSES.GRADED &&
+      (await this.quizGradingRepository.latestRevision(answer.attemptId, this.db))
+    )
+      return true;
     const totalPoints = attemptAnswers.reduce(
       (total, { awardedPoints }) => total + awardedPoints,
       0,

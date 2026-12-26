@@ -1,3 +1,4 @@
+import { useSearchParams } from "@remix-run/react";
 import { TabsList, TabsTrigger } from "@radix-ui/react-tabs";
 import { COURSE_PROGRESS_STATUSES, PERMISSIONS } from "@repo/shared";
 import { Download } from "lucide-react";
@@ -102,15 +103,24 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
 
   const { ref: statisticsTabsScrollRef, fadeStyle: statisticsTabsFadeStyle } =
     useHorizontalScrollFade<HTMLDivElement>('[data-state="active"]');
+  const [urlParams] = useSearchParams();
+  const linkedQuiz = urlParams.get("quizId");
+  useEffect(() => {
+    if (!linkedQuiz) return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById("course-results")?.scrollIntoView({ block: "start" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [linkedQuiz]);
   const [activeTab, setActiveTab] = useState<CourseAdminStatisticsTab>(
-    CourseAdminStatisticsTabs.progress,
+    linkedQuiz ? CourseAdminStatisticsTabs.quizResults : CourseAdminStatisticsTabs.progress,
   );
 
   const [progressSearchParams, setProgressSearchParams] =
     useState<CourseStudentsProgressQueryParams>({});
 
   const [quizSearchParams, setQuizSearchParams] = useState<CourseStudentsQuizResultsQueryParams>(
-    {},
+    linkedQuiz ? { quizId: linkedQuiz } : {},
   );
 
   const [learningTimeParams, setLearningTimeParams] = useState<CourseLearningTimeFilterQuery>({});
@@ -236,6 +246,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
   };
 
   const handleQuizFilterChange = (name: string, value: FilterValue) => {
+    if (name !== "page") setQuizSearchParams((prev) => ({ ...prev, page: 1 }));
     handleFilterChange(setQuizSearchParams, name, value);
   };
 
@@ -269,6 +280,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
 
       updateGroupId(setCourseStatisticsParams);
       updateGroupId(setProgressSearchParams);
+      setQuizSearchParams((prev) => ({ ...prev, page: 1 }));
       updateGroupId(setQuizSearchParams);
       updateGroupId(setLearningTimeParams);
       updateGroupId(setAiMentorSearchParams);
@@ -396,7 +408,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
             <AverageScorePerQuizChart averageQuizScores={averageQuizScores} />
           </div>
         </div>
-        <Tabs value={activeTab} className="h-full">
+        <Tabs id="course-results" value={activeTab} className="h-full scroll-mt-24">
           <div className="flex items-start gap-2 flex-col pb-6">
             <h2 className="h4 text-neutral-950">{t("adminCourseView.statistics.details")}</h2>
             <div className="flex w-full flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">

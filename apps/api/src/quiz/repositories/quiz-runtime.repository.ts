@@ -17,6 +17,7 @@ import {
   assessmentAttemptScaleSelections,
   assessmentAttemptStatementAnswers,
   assessments,
+  quizGradeRevisions,
   users,
 } from "src/storage/schema";
 
@@ -273,6 +274,9 @@ export class QuizRuntimeRepository {
     const [attempt] = await db
       .select({
         id: assessmentAttempts.id,
+        correctedGrade: sql<
+          number | null
+        >`(select r.grade::float from ${quizGradeRevisions} r inner join ${assessments} a on a.id=assessment_attempts.assessment_id where r.attempt_id=assessment_attempts.id and r.total_grade=a.total_grade order by r.revision desc limit 1)`,
         scorePercentage: assessmentAttempts.scorePercentage,
         gradingStatus: assessmentAttempts.gradingStatus,
         attemptNumber: assessmentAttempts.attemptNumber,

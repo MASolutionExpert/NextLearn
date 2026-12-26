@@ -16,6 +16,8 @@ import { CurrentUser } from "src/common/decorators/user.decorator";
 import { CurrentUserType } from "src/common/types/current-user.type";
 
 import {
+  reviseGradeSchema,
+  type ReviseGradeBody,
   gradeQuizAnswerResponseSchema,
   gradeQuizAnswerSchema,
   quizGradingAnswerDetailsSchema,
@@ -89,6 +91,22 @@ export class QuizGradingController {
     return new BaseResponse(await this.quizGradingService.getAnswerDetails(id, currentUser));
   }
 
+  @Post("attempts/:id/revise")
+  @RequirePermission(PERMISSIONS.COURSE_STATISTICS)
+  @Validate({
+    request: [
+      { type: "param", name: "id", schema: UUIDSchema },
+      { type: "body", schema: reviseGradeSchema },
+    ],
+    response: baseResponse(Type.Object({ revision: Type.Number() })),
+  })
+  async reviseGrade(
+    @Param("id") id: UUIDType,
+    @Body() body: ReviseGradeBody,
+    @CurrentUser() user: CurrentUserType,
+  ) {
+    return new BaseResponse(await this.quizGradingService.reviseGrade(id, body, user));
+  }
   @Post("answers/:id/grade")
   @RequirePermission(PERMISSIONS.QUIZ_GRADING_GRADE)
   @Validate({

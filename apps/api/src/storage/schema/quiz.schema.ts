@@ -642,3 +642,33 @@ export const assessmentAttemptQuestionAnswerReviews = pgTable(
     ).on(table.tenantId, table.reviewerId, table.reviewedAt),
   })),
 );
+
+// Append-only revisions keep the original mark even across multiple corrections.
+export const quizGradeRevisions = pgTable(
+  "quiz_grade_revisions",
+  {
+    ...id,
+    tenantId,
+    attemptId: uuid("attempt_id")
+      .notNull()
+      .references(() => assessmentAttempts.id, { onDelete: "cascade" }),
+    revision: integer("revision").notNull(),
+    editorId: uuid("editor_id").notNull(),
+    editorName: text("editor_name").notNull(),
+    originalPercentage: numeric("original_percentage", { precision: 5, scale: 2 }).notNull(),
+    previousPercentage: numeric("previous_percentage", { precision: 5, scale: 2 }).notNull(),
+    grade: numeric("grade", { precision: 12, scale: 2 }).notNull(),
+    totalGrade: integer("total_grade").notNull(),
+    reason: text("reason"),
+    createdAt: timestampWithTimezone({ name: "created_at" })
+      .default(sql`CURRENT_TIMESTAMP`)
+      .notNull(),
+  },
+  withTenantIdIndex("quiz_grade_revisions", (table) => ({
+    sequence: uniqueIndex("quiz_grade_revision_sequence").on(table.attemptId, table.revision),
+    gradeBounds: check(
+      "quiz_grade_revision_bounds",
+      sql`${table.grade} >= 0 AND ${table.grade} <= ${table.totalGrade} AND ${table.totalGrade}>0`,
+    ),
+  })),
+);

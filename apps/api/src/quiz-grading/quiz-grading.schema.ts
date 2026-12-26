@@ -57,6 +57,17 @@ export const quizGradingAnswerDetailsSchema = Type.Intersect([
 ]);
 
 // A new grading method becomes another variant of a union discriminated by `method`.
+export const reviseGradeSchema = Type.Object(
+  {
+    grade: Type.Number({ minimum: 0 }),
+    expectedPercentage: Type.Number({ minimum: 0, maximum: 100 }),
+    expectedTotal: Type.Integer({ minimum: 1 }),
+    revision: Type.Integer({ minimum: 0 }),
+    reason: Type.Optional(Type.String({ maxLength: 500 })),
+  },
+  { additionalProperties: false },
+);
+export type ReviseGradeBody = Static<typeof reviseGradeSchema>;
 export const gradeQuizAnswerSchema = Type.Object({
   method: Type.Literal(QUIZ_REVIEW_GRADING_METHODS.PASS_FAIL),
   passed: Type.Boolean(),

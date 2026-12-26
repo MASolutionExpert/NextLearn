@@ -6,6 +6,7 @@ import { afterEach, it, expect, vi } from "vitest";
 import Quizzes from "./Quizzes.page";
 import type { ReactNode } from "react";
 
+vi.mock("~/hooks/usePermissions", () => ({ usePermissions: () => ({ hasAccess: true }) }));
 const get = vi.hoisted(() => vi.fn());
 vi.mock("~/api/api-client", () => ({ ApiClient: { instance: { get } } }));
 vi.mock("~/api/queries/useCurrentUserSessionSuspense", () => ({
@@ -48,13 +49,17 @@ it("filters localized quizzes and opens the original curriculum editor", async (
   );
   expect(await screen.findByText("آزمون")).toBeInTheDocument();
   expect(screen.getByText("Chapter A")).toBeInTheDocument();
-  expect(screen.getByRole("link")).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "quizLibrary.edit" })).toHaveAttribute(
     "href",
     "/admin/beta-courses/c?tab=Curriculum&language=en&lessonId=q",
+  );
+  expect(screen.getByRole("link", { name: "gradebook.results" })).toHaveAttribute(
+    "href",
+    "/course/c?tab=statistics&quizId=q&language=en",
   );
   const search = screen.getByRole("searchbox");
   fireEvent.change(search, { target: { value: "دوم" } });
   expect(screen.queryByRole("link")).toBeNull();
   fireEvent.change(search, { target: { value: "ریاضی" } });
-  expect(screen.getByRole("link")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "quizLibrary.edit" })).toBeInTheDocument();
 });

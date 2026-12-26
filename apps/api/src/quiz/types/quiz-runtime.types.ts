@@ -43,6 +43,7 @@ export type QuizTimedSubmissionOptions = {
 export type QuizAttemptFeedback = {
   attempt: {
     id: UUIDType;
+    correctedGrade?: number | null;
     attemptNumber: number;
     scorePercentage: string | null;
     gradingStatus: AssessmentAttemptGradingStatus;

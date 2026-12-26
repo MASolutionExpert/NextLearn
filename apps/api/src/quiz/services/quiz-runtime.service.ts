@@ -104,13 +104,14 @@ export class QuizRuntimeService {
       earnedGrade:
         quizDefinition.assessment.showGrade !== false &&
         attemptFeedback?.attempt.scorePercentage != null
-          ? Number(
+          ? (attemptFeedback.attempt.correctedGrade ??
+            Number(
               (
                 (Number(attemptFeedback.attempt.scorePercentage) *
                   (quizDefinition.assessment.totalGrade ?? 20)) /
                 100
               ).toFixed(2),
-            )
+            ))
           : undefined,
       assessmentId: quizDefinition.assessment.id,
       forwardOnly: quizDefinition.assessment.forwardOnly,

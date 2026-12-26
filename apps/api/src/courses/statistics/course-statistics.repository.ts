@@ -9,6 +9,8 @@ import {
   and,
   count,
   countDistinct,
+  desc,
+  inArray,
   eq,
   exists,
   isNotNull,
@@ -36,6 +38,9 @@ import { LocalizationService } from "src/localization/localization.service";
 import { DB } from "src/storage/db/db.providers";
 import {
   aiMentorStudentLessonProgress,
+  assessments,
+  assessmentAttempts,
+  quizGradeRevisions,
   chapters,
   courseLearningStates,
   courses,
@@ -362,10 +367,30 @@ export class CourseStatisticsRepository {
     filters: CourseStudentQuizResultsFilters,
     { page, perPage, sort }: CourseStatisticsPageOptions,
   ) {
-    const { lastAttemptExpression, studentNameExpression, quizNameExpression } =
+    const { studentNameExpression, quizNameExpression } =
       this.buildStudentCourseStatisticsExpressions(filters);
     const { sortOrder, sortColumn } = this.buildStatisticsSort(sort, filters);
 
+    const field = getSortOptions(sort).sortedField;
+    const preciseSort =
+      field === "quizScore"
+        ? sql`coalesce(${assessmentAttempts.scorePercentage},${studentLessonProgress.quizScore})`
+        : field === "lastAttempt"
+          ? sql`coalesce(${assessmentAttempts.submittedAt},${studentLessonProgress.completedAt})`
+          : sortColumn;
+    const latest = this.db
+      .select({ id: assessmentAttempts.id })
+      .from(assessmentAttempts)
+      .where(
+        and(
+          eq(assessmentAttempts.assessmentId, assessments.id),
+          eq(assessmentAttempts.learnerId, studentLessonProgress.studentId),
+          eq(assessmentAttempts.tenantId, filters.currentUser.tenantId),
+          sql`${assessmentAttempts.learningStateId} IS NOT DISTINCT FROM ${studentLessonProgress.learningStateId}`,
+        ),
+      )
+      .orderBy(desc(assessmentAttempts.attemptNumber))
+      .limit(1);
     const quizResults = this.db
       .selectDistinct({
         studentId: sql<UUIDType>`${users.id}`.as("student_id"),
@@ -375,9 +400,26 @@ export class CourseStatisticsRepository {
         lessonId: sql<UUIDType>`${lessons.id}`.as("lesson_id"),
         quizName: quizNameExpression.as("quiz_name"),
         attempts: sql<number>`${studentLessonProgress.attempts}`.as("attempts"),
+        totalGrade: sql<number>`coalesce(${assessments.totalGrade},20)`.as("grade_scale"),
+        attemptId: sql<
+          string | null
+        >`case when ${assessmentAttempts.gradedAt} is not null and ${assessmentAttempts.scorePercentage} is not null then ${assessmentAttempts.id} end`.as(
+          "grade_attempt",
+        ),
+        percentage:
+          sql<number>`coalesce(${assessmentAttempts.scorePercentage},${studentLessonProgress.quizScore})::float`.as(
+            "grade_percentage",
+          ),
+        passed:
+          sql<boolean>`coalesce(${assessmentAttempts.result}='passed',${studentLessonProgress.isQuizPassed},false)`.as(
+            "grade_passed",
+          ),
         quizScore: sql<number>`${studentLessonProgress.quizScore}`.as("quiz_score"),
-        lastAttempt: lastAttemptExpression.as("last_attempt"),
-        sortValue: sql`${sortColumn}`.as("sort_value"),
+        lastAttempt:
+          sql<string>`coalesce(${assessmentAttempts.submittedAt},${studentLessonProgress.completedAt})::text`.as(
+            "last_attempt",
+          ),
+        sortValue: sql`${preciseSort}`.as("sort_value"),
       })
       .from(studentCourses)
       .leftJoin(users, eq(studentCourses.studentId, users.id))
@@ -392,11 +434,17 @@ export class CourseStatisticsRepository {
       .leftJoin(chapters, eq(lessons.chapterId, chapters.id))
       .leftJoin(groupUsers, eq(groupUsers.userId, studentLessonProgress.studentId))
       .leftJoin(groups, eq(groupUsers.groupId, groups.id))
+      .leftJoin(assessments, eq(assessments.lessonId, lessons.id))
+      .leftJoin(assessmentAttempts, eq(assessmentAttempts.id, latest))
       .where(and(...this.buildStudentsQuizResultsConditions(filters)))
       .as("quiz_results");
 
-    return this.db
+    const pageRows = await this.db
       .select({
+        totalGrade: quizResults.totalGrade,
+        attemptId: quizResults.attemptId,
+        percentage: quizResults.percentage,
+        passed: quizResults.passed,
         studentId: quizResults.studentId,
         studentName: quizResults.studentName,
         studentEmail: quizResults.studentEmail,
@@ -408,9 +456,37 @@ export class CourseStatisticsRepository {
         lastAttempt: quizResults.lastAttempt,
       })
       .from(quizResults)
-      .orderBy(sortOrder(quizResults.sortValue))
+      .orderBy(sortOrder(quizResults.sortValue), quizResults.studentId, quizResults.lessonId)
       .limit(perPage)
       .offset((page - 1) * perPage);
+    const ids = pageRows.flatMap((row) => (row.attemptId ? [row.attemptId] : []));
+    const revisions = ids.length
+      ? await this.db
+          .select()
+          .from(quizGradeRevisions)
+          .where(
+            and(
+              eq(quizGradeRevisions.tenantId, filters.currentUser.tenantId),
+              inArray(quizGradeRevisions.attemptId, ids),
+            ),
+          )
+          .orderBy(desc(quizGradeRevisions.revision))
+      : [];
+    return pageRows.map((row) => ({
+      ...row,
+      history: revisions
+        .filter((r) => r.attemptId === row.attemptId)
+        .map((r) => ({
+          revision: r.revision,
+          editor: r.editorName,
+          createdAt: r.createdAt,
+          reason: r.reason,
+          grade: Number(r.grade),
+          totalGrade: r.totalGrade,
+          originalPercentage: Number(r.originalPercentage),
+          previousPercentage: Number(r.previousPercentage),
+        })),
+    }));
   }
 
   async countStudentsQuizResults(filters: CourseStudentQuizResultsFilters) {
@@ -548,6 +624,8 @@ export class CourseStatisticsRepository {
       eq(studentCourses.courseId, courseId),
       isNotNull(studentLessonProgress.completedAt),
       isNotNull(studentLessonProgress.attempts),
+      eq(lessons.type, LESSON_TYPES.QUIZ),
+      isNotNull(studentLessonProgress.quizScore),
       eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED),
       eq(chapters.courseId, courseId),
       isNull(users.deletedAt),

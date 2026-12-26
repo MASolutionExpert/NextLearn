@@ -3685,6 +3685,20 @@ export interface GetCourseStudentsQuizResultsResponse {
     quizScore: number;
     attempts: number;
     lastAttempt: string;
+    totalGrade: number;
+    attemptId: string | null;
+    percentage: number;
+    passed: boolean;
+    history: {
+      revision: number;
+      editor: string;
+      createdAt: string;
+      reason: string | null;
+      grade: number;
+      totalGrade: number;
+      originalPercentage: number;
+      previousPercentage: number;
+    }[];
   }[];
   pagination: {
     totalItems: number;
@@ -44095,6 +44109,28 @@ export interface RemoveCreatorSourceResponse {
   };
 }
 
+export interface ReviseGradeBody {
+  /** @min 0 */
+  grade: number;
+  /**
+   * @min 0
+   * @max 100
+   */
+  expectedPercentage: number;
+  /** @min 1 */
+  expectedTotal: number;
+  /** @min 0 */
+  revision: number;
+  /** @maxLength 500 */
+  reason?: string;
+}
+
+export interface ReviseGradeResponse {
+  data: {
+    revision: number;
+  };
+}
+
 import type {
   AxiosInstance,
   AxiosRequestConfig,
@@ -57898,6 +57934,26 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<RemoveCreatorSourceResponse, any>({
         path: `/api/live-creators/${domain}/sessions/${sessionId}/sources/${sourceId}`,
         method: "DELETE",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name QuizGradingControllerReviseGrade
+     * @request POST:/api/quiz-grading/attempts/{id}/revise
+     */
+    quizGradingControllerReviseGrade: (
+      id: string,
+      data: ReviseGradeBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<ReviseGradeResponse, any>({
+        path: `/api/quiz-grading/attempts/${id}/revise`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

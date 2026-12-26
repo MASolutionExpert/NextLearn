@@ -1,4 +1,6 @@
 import { OptionPicker } from "~/components/OptionPicker/OptionPicker";
+import { PERMISSIONS } from "@repo/shared";
+import { usePermissions } from "~/hooks/usePermissions";
 import { Link, useNavigate } from "@remix-run/react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -30,6 +32,9 @@ export default function Quizzes() {
   const { t, i18n } = useTranslation();
   const { data: actor } = useCurrentUserSessionSuspense();
   const [search, setSearch] = useState("");
+  const { hasAccess: canViewResults } = usePermissions({
+    required: [PERMISSIONS.COURSE_STATISTICS],
+  });
   const title = t("quizLibrary.title");
   const catalog = useQuery({
     queryKey: ["quizCatalog", actor?.id],
@@ -200,6 +205,22 @@ export default function Quizzes() {
                   >
                     {t("quizLibrary.copy")}
                   </Button>
+                  {canViewResults && (
+                    <Button asChild>
+                      <Link
+                        to={
+                          "/course/" +
+                          row.courseId +
+                          "?tab=statistics&quizId=" +
+                          row.lessonId +
+                          "&language=" +
+                          row.language
+                        }
+                      >
+                        {t("gradebook.results")}
+                      </Link>
+                    </Button>
+                  )}
                   <Button asChild variant="outline">
                     <Link to={editor(row)}>{t("quizLibrary.edit")}</Link>
                   </Button>

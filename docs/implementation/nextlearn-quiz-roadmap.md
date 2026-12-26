@@ -22,7 +22,7 @@ Place Quizzes below Courses. List permitted assessments with their course, chapt
 
 ## 4. Gradebook
 
-Share the course results view with quiz management. Support filtering and paginated inline edits for 200 or more learners. Preserve the automatic score. Record the original and revised grades, editor, time and optional reason. Define the effective attempt, pass status and certificate consequences before enabling overrides.
+Share the course results view with quiz management. Support filtering and paginated inline edits for 200 or more learners. Preserve the automatic score. Record the original and revised grades, editor, time and optional reason. Use the latest submitted and graded attempt for the current course enrollment. Open attempts, pending reviews and legacy results without an attempt are read-only. Administrators and operators need course statistics and permission to edit this course. Self-grading and support sessions are excluded. Compare the observed revision, percentage and scale under the course learning lock. Keep original answers and record each correction separately in migration 0294. A correction recalculates quiz pass status against the threshold. A new pass uses normal completion logic. A downgrade does not revoke an issued certificate or reopen a completed course. The gradebook shows the precise attempt percentage while the existing integer progress summaries keep whole percentages. On rollback retain the revision table and reconcile corrections before resuming writes.
 
 ## 5. Reporting
 

@@ -1,5 +1,4 @@
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { format } from "date-fns";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -27,6 +26,7 @@ import { tanstackSortingToParam } from "~/utils/tanstackSortingToParam";
 import { COURSE_STATISTICS_HANDLES } from "../../../../../../e2e/data/statistics/handles";
 import { COURSE_STATISTICS_VIEW_PERMISSIONS } from "../utils/courseStatisticsAccess";
 
+import { QuizGradeCell } from "./QuizGradeCell";
 import LessonPreviewDialog from "./LessonPreviewDialog";
 
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
@@ -53,7 +53,7 @@ export function CourseStudentsQuizResultsTable({
   searchParams,
   onFilterChange,
 }: CourseStudentsQuizResultsTableProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const language = useLanguageStore((state) => state.language);
 
   const { hasAccess: canViewStatistics } = usePermissions({
@@ -77,7 +77,10 @@ export function CourseStudentsQuizResultsTable({
 
   const {
     data: courseStudentsQuizResults,
+    isError,
+    refetch,
     isLoading,
+    isPlaceholderData,
     isFetching,
   } = useCourseStudentsQuizResults({
     id: courseId,
@@ -121,6 +124,22 @@ export function CourseStudentsQuizResultsTable({
         ),
       },
       {
+        id: "grade",
+        header: t("gradebook.grade"),
+        cell: ({ row }) => (
+          <QuizGradeCell
+            key={[
+              row.original.attemptId,
+              row.original.history[0]?.revision,
+              row.original.percentage,
+              row.original.totalGrade,
+            ].join("-")}
+            row={row.original}
+            disabled={isFetching}
+          />
+        ),
+      },
+      {
         accessorKey: "quizScore",
         header: ({ column }) => (
           <SortButton<CourseStudentsQuizResultsColumn> column={column}>
@@ -129,8 +148,16 @@ export function CourseStudentsQuizResultsTable({
         ),
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
-            <CircularProgress value={row.original.quizScore} size={32} strokeWidth={2} />
-            {row.original.quizScore}%
+            <CircularProgress value={row.original.percentage} size={32} strokeWidth={2} />
+            <bdi dir="ltr">{row.original.percentage}%</bdi>
+            <span
+              className={cn(
+                "rounded-md px-2 py-1 text-xs",
+                row.original.passed ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800",
+              )}
+            >
+              {t(row.original.passed ? "gradebook.passed" : "gradebook.failed")}
+            </span>
           </div>
         ),
       },
@@ -150,9 +177,14 @@ export function CourseStudentsQuizResultsTable({
           </SortButton>
         ),
         cell: ({ row }) =>
-          row.original.lastAttempt
-            ? format(new Date(row.original.lastAttempt), "MMM dd, yyyy")
-            : null,
+          row.original.lastAttempt ? (
+            <time dateTime={row.original.lastAttempt}>
+              {new Date(row.original.lastAttempt).toLocaleString(i18n.language, {
+                dateStyle: "medium",
+                timeStyle: "short",
+              })}
+            </time>
+          ) : null,
       },
       {
         id: "actions",
@@ -163,6 +195,7 @@ export function CourseStudentsQuizResultsTable({
                 row.original.studentId,
                 row.original.lessonId,
               )}
+              aria-label={t("gradebook.preview") + " — " + row.original.studentName}
               variant="outline"
               size="icon"
               onClick={() => {
@@ -181,14 +214,15 @@ export function CourseStudentsQuizResultsTable({
         ),
       },
     ],
-    [t],
+    [t, i18n.language, isFetching],
   );
 
   const handleSortingChange = useCallback(
     (updaterOrValue: SortingState | ((old: SortingState) => SortingState)) => {
+      onFilterChange("page", "1");
       setSorting(updaterOrValue);
     },
-    [],
+    [onFilterChange],
   );
 
   const table = useReactTable({
@@ -209,7 +243,16 @@ export function CourseStudentsQuizResultsTable({
 
   const { totalItems, perPage, page } = courseStudentsQuizResults?.pagination || {};
 
-  if (isLoading && tableData.length === 0) {
+  if (isError)
+    return (
+      <div role="alert">
+        {t("gradebook.load")}{" "}
+        <Button variant="outline" onClick={() => refetch()}>
+          {t("gradebook.retry")}
+        </Button>
+      </div>
+    );
+  if (isPlaceholderData || (isLoading && tableData.length === 0)) {
     return (
       <div className="min-h-80 grid place-items-center">
         <Loader />
@@ -238,6 +281,13 @@ export function CourseStudentsQuizResultsTable({
           ))}
         </TableHeader>
         <TableBody>
+          {!tableData.length && (
+            <TableRow>
+              <TableCell className="text-center py-8" colSpan={columns.length}>
+                {t("gradebook.empty")}
+              </TableCell>
+            </TableRow>
+          )}
           {table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
@@ -246,7 +296,7 @@ export function CourseStudentsQuizResultsTable({
                 row.original.lessonId,
               )}
               data-state={row.getIsSelected() && "selected"}
-              className="cursor-pointer hover:bg-neutral-50"
+              className="hover:bg-neutral-50"
             >
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>

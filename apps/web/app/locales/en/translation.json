@@ -1,4 +1,26 @@
 {
+  "gradebook": {
+    "results": "Results and grades",
+    "grade": "Final grade",
+    "original": "Original grade",
+    "passed": "Passed",
+    "failed": "Failed",
+    "edit": "Edit grade",
+    "reason": "Reason (optional)",
+    "save": "Save grade",
+    "cancel": "Cancel",
+    "history": "History",
+    "invalid": "Enter a grade between zero and the maximum.",
+    "conflict": "This result changed. Reload the table.",
+    "error": "Could not save this grade.",
+    "empty": "No results match these filters.",
+    "load": "Could not load results.",
+    "retry": "Retry",
+    "preview": "View answers",
+    "before": "Before",
+    "after": "After",
+    "note": "Changing the grade updates the quiz result. Issued certificates are not automatically revoked."
+  },
   "quizLibrary": {
     "title": "Quizzes",
     "course": "Course",

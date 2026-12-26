@@ -124,6 +124,22 @@ export const studentQuizResultSchema = Type.Object({
   lessonId: UUIDSchema,
   quizName: Type.String(),
   quizScore: Type.Number(),
+  totalGrade: Type.Number(),
+  attemptId: Type.Union([UUIDSchema, Type.Null()]),
+  percentage: Type.Number(),
+  passed: Type.Boolean(),
+  history: Type.Array(
+    Type.Object({
+      revision: Type.Number(),
+      editor: Type.String(),
+      createdAt: Type.String(),
+      reason: Type.Union([Type.String(), Type.Null()]),
+      grade: Type.Number(),
+      totalGrade: Type.Number(),
+      originalPercentage: Type.Number(),
+      previousPercentage: Type.Number(),
+    }),
+  ),
   attempts: Type.Number(),
   lastAttempt: Type.String(),
 });
