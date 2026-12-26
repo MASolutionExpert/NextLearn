@@ -1,12 +1,18 @@
 import { faker } from "@faker-js/faker";
-import { COURSE_TYPE, DEFAULT_CERTIFICATE_FONT_COLOR, SUPPORTED_LANGUAGES } from "@repo/shared";
+import {
+  COURSE_TYPE,
+  DEFAULT_CERTIFICATE_FONT_COLOR,
+  SUPPORTED_LANGUAGES,
+  SYSTEM_ROLE_SLUGS,
+} from "@repo/shared";
 import { getTableColumns, sql } from "drizzle-orm";
 import { Factory } from "fishery";
 
 import { buildJsonbField, buildJsonbStringArrayField } from "src/common/helpers/sqlHelpers";
 import { LESSON_SEQUENCE_ENABLED, QUIZ_FEEDBACK_ENABLED } from "src/courses/constants";
 
-import { categories, courses, users } from "../../src/storage/schema";
+import { categories, courses } from "../../src/storage/schema";
+import { createUserFactory } from "./user.factory";
 
 import type { InferSelectModel } from "drizzle-orm";
 import type { DatabasePg, UUIDType } from "src/common";
@@ -43,19 +49,7 @@ const ensureCategory = async (db: DatabasePg, categoryId?: UUIDType): Promise<UU
 const ensureAuthor = async (db: DatabasePg, authorId?: UUIDType): Promise<UUIDType> => {
   if (authorId) return authorId;
 
-  const [author] = await db
-    .insert(users)
-    .values({
-      id: faker.string.uuid(),
-      email: faker.internet.email(),
-      firstName: faker.person.firstName(),
-      lastName: faker.person.lastName(),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    })
-    .returning();
-
-  return author.id;
+  return (await createUserFactory(db).create({ roleSlug: SYSTEM_ROLE_SLUGS.CONTENT_CREATOR })).id;
 };
 
 export const createCourseFactory = (db: DatabasePg) => {

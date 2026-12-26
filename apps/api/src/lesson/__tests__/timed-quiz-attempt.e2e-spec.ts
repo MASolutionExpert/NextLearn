@@ -457,6 +457,34 @@ describe("Timed quiz attempts (e2e)", () => {
     },
   );
 
+  it.each([null, 10])(
+    "recovers final confirmation after reconnect and records one concurrent submission (limit %s)",
+    async (limit) => {
+      const { cookies, student, lesson, assessment, allCorrect } = await setupQuiz(limit);
+      await db
+        .update(assessments)
+        .set({ forwardOnly: true })
+        .where(eq(assessments.id, assessment.id));
+      const { attemptId } = await startAttemptState(cookies, lesson.id);
+      await saveDraft(cookies, lesson.id, attemptId, allCorrect.slice(0, 1)).expect(200);
+      const fresh = await cookieFor(student, app);
+      const resumed = await startAttemptState(fresh, lesson.id);
+      expect(resumed.attemptId).toBe(attemptId);
+      expect(resumed.draftAnswers).toEqual(allCorrect.slice(0, 1));
+      await saveDraft(fresh, lesson.id, attemptId, allCorrect).expect(200);
+      const restored = await startAttemptState(fresh, lesson.id);
+      expect(restored.draftAnswers).toEqual(allCorrect);
+      const send = () => submit(fresh, lesson.id, restored.draftAnswers).send({ attemptId });
+      const race = await Promise.all([send(), send()]);
+      expect(race.map((r) => r.status).sort()).toEqual([201, 409]);
+      await send().expect(409);
+      const attempts = await getAttempts(assessment.id);
+      expect(attempts).toHaveLength(1);
+      expect(attempts[0].id).toBe(attemptId);
+      expect(Number(attempts[0].scorePercentage)).toBe(100);
+      expect((await getProgress(student.id, lesson.id)).attempts).toBe(1);
+    },
+  );
   it("keeps untimed quizzes on the existing submit flow", async () => {
     const { cookies, lesson, assessment, allCorrect } = await setupQuiz(null);
 

@@ -35,3 +35,11 @@ Run verification on the development server with isolated fixtures and sequential
 ## 6. Release checks
 
 Exercise concurrent submissions, expiry, disconnects, role scope, retained attempts and grade corrections. Test mobile and desktop RTL, review server resources, back up populated data and verify rollback. Validate Preview over HTTPS and compare the GitHub main SHA after every phase.
+
+### Server rehearsal, 2026-12-26
+
+- Use the shared identity-aware user factory for implicit course and chapter authors. Keep identity triggers and tenant checks enabled during tests.
+- Resume a forward-only quiz in a fresh session with and without a timer. Race two final submissions and retry once. Expect one success, two conflicts, one stored attempt and one progress increment.
+- Checked the built Persian client in Chromium at 390 and 1536 CSS pixels against isolated API fixtures for four roles. Followed the course editor's results link at both widths. Verified the preview course and API client bundles over HTTPS.
+- Restored the preview dump in isolated PostgreSQL and compared counts for users, courses, lessons, assessments, attempts, drafts and grade revisions. Checked Redis dump integrity and object archive readability. Tested a database read from the phase 4 API image and checked its companion nginx configuration. This was a compatibility check only. Preview had no quiz attempts, drafts or revisions. Use populated fixtures for grading checks.
+- For a release incident, pause writes, preserve current data and switch back to the last tested image pair only if compatible with the schema. Verify sign-in, submission and results before reopening writes. If restoration is needed, restore matching data and configuration separately and reconcile subsequent writes before cutover. Full traffic cutover and off-host recovery remain production acceptance tasks.

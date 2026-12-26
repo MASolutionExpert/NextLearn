@@ -1,11 +1,13 @@
+import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { faker } from "@faker-js/faker";
 import { getTableColumns, sql } from "drizzle-orm";
 import { Factory } from "fishery";
 
 import { buildJsonbField } from "src/common/helpers/sqlHelpers";
-import { chapters, users } from "src/storage/schema";
+import { chapters } from "src/storage/schema";
 
 import { createCourseFactory } from "./course.factory";
+import { createUserFactory } from "./user.factory";
 
 import type { CourseTest } from "./course.factory";
 import type { InferSelectModel } from "drizzle-orm";
@@ -24,19 +26,7 @@ const ensureCourse = async (db: DatabasePg, courseId?: UUIDType): Promise<UUIDTy
 const ensureAuthor = async (db: DatabasePg, authorId?: UUIDType): Promise<UUIDType> => {
   if (authorId) return authorId;
 
-  const [author] = await db
-    .insert(users)
-    .values({
-      id: faker.string.uuid(),
-      email: faker.internet.email(),
-      firstName: faker.person.firstName(),
-      lastName: faker.person.lastName(),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    })
-    .returning();
-
-  return author.id;
+  return (await createUserFactory(db).create({ roleSlug: SYSTEM_ROLE_SLUGS.CONTENT_CREATOR })).id;
 };
 
 export const createChapterFactory = (db: DatabasePg) => {
