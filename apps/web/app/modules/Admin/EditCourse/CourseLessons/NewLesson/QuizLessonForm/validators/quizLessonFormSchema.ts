@@ -28,6 +28,9 @@ export const quizLessonFormSchema = (
     thresholdScore: z.union([z.number().min(0).max(100), z.null()]).optional(),
     attemptsLimit: z.union([z.number().min(1).max(100), z.null()]).optional(),
     quizCooldownInHours: z.union([z.number().min(1).max(720), z.null()]).optional(),
+    forwardOnly: z.boolean().optional(),
+    showGrade: z.boolean().optional(),
+    totalGrade: z.number().int().min(1).max(10000).optional(),
     timeLimitMinutes: z
       .union([
         z
@@ -74,6 +77,7 @@ export const quizLessonFormSchema = (
               key: z.string(),
             }),
           ),
+          maximumPoints: z.number().int().min(1).max(1000).optional(),
           title: z
             .string()
             .min(2, t("adminCourseView.curriculum.lesson.validation.titleMinLength"))

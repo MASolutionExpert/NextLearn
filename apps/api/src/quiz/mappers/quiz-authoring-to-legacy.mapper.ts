@@ -125,6 +125,7 @@ const mapTargetQuestionToLegacy = (question: QuizAuthoringLocalizedQuestion): Ad
 
   return {
     id: question.id,
+    maximumPoints: Number(question.maximumPoints),
     type: question.questionType as AdminQuestionBody["type"],
     scoringMode: question.scoringMode,
     title: question.title,
@@ -159,6 +160,9 @@ export const mapLocalizedQuizAuthoringReadModelToLegacy = (
   thresholdScore: Number(model.assessment.passingScorePercentage),
   attemptsLimit: model.assessment.maximumAttempts,
   quizCooldownInHours: parseAttemptCooldown(model.assessment.attemptCooldown),
+  forwardOnly: model.assessment.forwardOnly,
+  totalGrade: model.assessment.totalGrade,
+  showGrade: model.assessment.showGrade,
   timeLimitMinutes: model.assessment.timeLimitMinutes,
   feedbackMode: model.assessment.feedbackMode,
   questionOrderMode: model.assessment.questionOrderMode,

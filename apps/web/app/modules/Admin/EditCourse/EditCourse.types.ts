@@ -52,6 +52,9 @@ export interface Lesson {
   thresholdScore?: number;
   attemptsLimit?: number;
   quizCooldownInHours?: number;
+  forwardOnly?: boolean;
+  totalGrade?: number;
+  showGrade?: boolean;
   timeLimitMinutes?: number | null;
   feedbackMode?: AssessmentFeedbackMode;
   questionOrderMode?: AssessmentOrderMode;

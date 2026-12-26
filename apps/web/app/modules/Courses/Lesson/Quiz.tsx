@@ -80,11 +80,15 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
   const isAwaitingReview = Boolean(lesson.isQuizAwaitingReview);
   const isUserSubmittedAnswer =
     (Boolean(lesson.lessonCompleted) || isAwaitingReview) && !isRetakingQuiz;
-  const isTimedQuiz = Boolean(lesson.timeLimitMinutes) && !isPreviewMode;
+  const isTimedQuiz =
+    Boolean(lesson.timeLimitMinutes || lesson.forwardOnly || lesson.quizAttempt) && !isPreviewMode;
   const quizAttempt = isTimedQuiz && !isUserSubmittedAnswer ? lesson.quizAttempt : null;
   // Author's score-band message, already localized and interpolated server-side; empty when hidden.
   const feedbackMessage =
     isUserSubmittedAnswer && !isPreviewMode ? (lesson.quizDetails?.feedbackMessage ?? null) : null;
+  const forward = Boolean(quizAttempt?.forwardOnly);
+  const confirmed = quizAttempt?.draftAnswers ?? [];
+  const active = forward && confirmed.length < questions.length;
   const quizAttemptId = quizAttempt?.attemptId;
 
   const getInitialAnswers = () => {
@@ -103,7 +107,7 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
   });
 
   const { mutate: startQuizAttempt, isPending: isStartingQuizAttempt } = useStartQuizAttempt();
-  const { mutate: saveQuizAttemptDraft } = useSaveQuizAttemptDraft();
+  const { mutate: saveQuizAttemptDraft, isPending: saving } = useSaveQuizAttemptDraft();
   const scheduledDraftSaveRef = useRef<ReturnType<typeof debounce> | null>(null);
 
   const { mutate: submitQuiz, isPending: isSubmittingQuiz } = useSubmitQuiz({
@@ -166,7 +170,7 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
   }, [quizAttempt, methods, questions]);
 
   const saveDraftNow = useCallback(() => {
-    if (!quizAttemptId) return;
+    if (!quizAttemptId || forward) return;
 
     saveQuizAttemptDraft({
       lessonId: lesson.id,
@@ -174,10 +178,10 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
       questionsAnswers: parseQuizFormData(methods.getValues()),
       learningStateId: lesson.learningStateId,
     });
-  }, [quizAttemptId, lesson.id, lesson.learningStateId, methods, saveQuizAttemptDraft]);
+  }, [forward, quizAttemptId, lesson.id, lesson.learningStateId, methods, saveQuizAttemptDraft]);
 
   useEffect(() => {
-    if (!quizAttemptId) return;
+    if (!quizAttemptId || forward) return;
 
     const scheduleDraftSave = debounce(saveDraftNow, DRAFT_AUTOSAVE_DELAY_MS);
     scheduledDraftSaveRef.current = scheduleDraftSave;
@@ -196,7 +200,7 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
       scheduleDraftSave.flush();
       scheduledDraftSaveRef.current = null;
     };
-  }, [quizAttemptId, methods, saveDraftNow]);
+  }, [forward, quizAttemptId, methods, saveDraftNow]);
 
   const isSubmitPendingRef = useRef(false);
 
@@ -211,7 +215,8 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
       submitQuiz(
         {
           lessonId: lesson.id,
-          questionsAnswers: parseQuizFormData(data),
+          ...(forward ? { attemptId: quizAttemptId } : {}),
+          questionsAnswers: forward ? [] : parseQuizFormData(data),
           learningStateId: lesson.learningStateId,
           language,
         },
@@ -228,6 +233,7 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
     },
     [
       isPreviewMode,
+      forward,
       submitQuiz,
       lesson.id,
       lesson.learningStateId,
@@ -243,7 +249,7 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
   );
 
   const { secondsLeft, isWarning, isGraceOver } = useQuizCountdown({
-    expiresAt: quizAttempt?.expiresAt,
+    expiresAt: quizAttempt?.expiresAt ?? undefined,
     serverNow: quizAttempt?.serverNow,
     receivedAt: lessonReceivedAt,
     graceSeconds: quizAttempt?.submitGraceSeconds,
@@ -286,12 +292,42 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
         <form
           data-testid={LEARNING_HANDLES.QUIZ_FORM}
           className="flex w-full flex-col gap-y-4"
-          onSubmit={methods.handleSubmit(handleOnSubmit, () => {
-            toast({
-              variant: "destructive",
-              description: t("studentLessonView.validation.unansweredQuestions"),
-            });
-          })}
+          onSubmit={methods.handleSubmit(
+            (data) => {
+              if (!active) return handleOnSubmit(data);
+              if (!quizAttemptId || saving) return;
+              const next = parseQuizFormData(data).find(
+                (x) => x.questionId === questions[confirmed.length]?.id,
+              );
+              if (!next?.answers.length)
+                return toast({
+                  variant: "destructive",
+                  description: t("studentLessonView.validation.unansweredQuestions"),
+                });
+              saveQuizAttemptDraft(
+                {
+                  lessonId: lesson.id,
+                  attemptId: quizAttemptId,
+                  learningStateId: lesson.learningStateId,
+                  questionsAnswers: [...confirmed, next],
+                },
+                {
+                  onSuccess: () => {
+                    if (confirmed.length + 1 === questions.length) handleOnSubmit(data);
+                  },
+                  onError: () => {
+                    void queryClient.invalidateQueries({ queryKey: lessonQueryKey });
+                  },
+                },
+              );
+            },
+            () => {
+              toast({
+                variant: "destructive",
+                description: t("studentLessonView.validation.unansweredQuestions"),
+              });
+            },
+          )}
         >
           {!isPreviewMode && (
             <div className="flex w-full flex-wrap gap-2 justify-between">
@@ -313,22 +349,40 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
                       </span>
                     )}
                   </span>
-                ) : (
+                ) : lesson.showGrade === false ? null : (
                   <span data-testid={LEARNING_HANDLES.QUIZ_SCORE}>
-                    {t("studentLessonView.other.score", {
-                      score: lesson.quizDetails?.score ?? 0,
-                      correct: lesson.quizDetails?.correctAnswerCount ?? 0,
-                      questionsNumber: questions.length,
-                    })}
+                    {lesson.totalGrade && lesson.quizDetails?.score != null ? (
+                      <bdi>
+                        {lesson.earnedGrade ??
+                          Number(
+                            ((lesson.quizDetails.score * lesson.totalGrade) / 100).toFixed(2),
+                          )}{" "}
+                        / {lesson.totalGrade}
+                      </bdi>
+                    ) : (
+                      <>
+                        {t("studentLessonView.other.score", {
+                          score: lesson.quizDetails?.score ?? 0,
+                          correct: lesson.quizDetails?.correctAnswerCount ?? 0,
+                          questionsNumber: questions.length,
+                        })}
+                      </>
+                    )}
                   </span>
                 )}
               </span>
               <span data-testid={LEARNING_HANDLES.QUIZ_PASSING_THRESHOLD}>
-                {t("studentLessonView.other.passingThreshold", {
-                  threshold: lesson.thresholdScore,
-                  correct: requiredCorrect,
-                  questionsNumber: questions.length,
-                })}
+                {lesson.totalGrade ? (
+                  <>
+                    {t("quizFlow.pass")} <bdi>{lesson.thresholdScore ?? 0}%</bdi>
+                  </>
+                ) : (
+                  t("studentLessonView.other.passingThreshold", {
+                    threshold: lesson.thresholdScore,
+                    correct: requiredCorrect,
+                    questionsNumber: questions.length,
+                  })
+                )}
               </span>
             </div>
           )}
@@ -354,7 +408,9 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
                       {t("studentLessonView.timedQuiz.timeLimit")}
                     </dt>
                     <dd className="font-medium text-neutral-900">
-                      {formatDuration((lesson.timeLimitMinutes ?? 0) * 60, t)}
+                      {lesson.timeLimitMinutes
+                        ? formatDuration(lesson.timeLimitMinutes * 60, t)
+                        : t("quizFlow.unlimited")}
                     </dd>
                   </div>
                   <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
@@ -364,7 +420,10 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
                     <dd className="font-medium text-neutral-900">{questions.length}</dd>
                   </div>
                 </dl>
-                <p className="text-neutral-800">{t("studentLessonView.timedQuiz.info")}</p>
+                <p className="text-neutral-800">
+                  {lesson.timeLimitMinutes && t("studentLessonView.timedQuiz.info")}{" "}
+                  {lesson.forwardOnly && t("quizFlow.warning")}
+                </p>
               </div>
               <Button
                 data-testid={LEARNING_HANDLES.QUIZ_START_BUTTON}
@@ -408,7 +467,19 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
               disabled={isPreviewMode || isTimeUp || isSubmittingQuiz}
               className="flex flex-col gap-y-4"
             >
+              {forward && (
+                <p aria-live="polite">
+                  {active ? (
+                    <bdi>
+                      {confirmed.length + 1} / {questions.length}
+                    </bdi>
+                  ) : (
+                    t("quizFlow.ready")
+                  )}
+                </p>
+              )}
               <Questions
+                activeIndex={forward ? confirmed.length : undefined}
                 questions={questions}
                 isQuizCompleted={isUserSubmittedAnswer}
                 lessonId={lesson.id}
@@ -464,10 +535,18 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
                 type="submit"
                 className="flex items-center gap-x-2"
                 disabled={
-                  isUserSubmittedAnswer || isAwaitingQuizStart || isSubmittingQuiz || isGraceOver
+                  saving ||
+                  isUserSubmittedAnswer ||
+                  isAwaitingQuizStart ||
+                  isSubmittingQuiz ||
+                  isGraceOver
                 }
               >
-                <span>{t("studentLessonView.button.submit")}</span>
+                <span>
+                  {active && confirmed.length + 1 < questions.length
+                    ? t("quizFlow.next")
+                    : t("studentLessonView.button.submit")}
+                </span>
                 <Icon name="ArrowRight" className="h-auto w-4 rtl:rotate-180" />
               </Button>
             </div>

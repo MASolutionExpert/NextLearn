@@ -117,7 +117,7 @@ describe("Timed quiz attempts (e2e)", () => {
       status: "published",
       settings: { lessonSequenceEnabled: false, quizFeedbackEnabled: true },
     });
-    const chapter = await chapterFactory.create({ courseId: course.id });
+    const chapter = await chapterFactory.create({ courseId: course.id, authorId: author.id });
     await db.update(chapters).set({ lessonCount: 1 }).where(eq(chapters.id, chapter.id));
     await db.insert(studentCourses).values({
       studentId: student.id,
@@ -315,6 +315,42 @@ describe("Timed quiz attempts (e2e)", () => {
     await updateQuiz({ timeLimitMinutes: null }).expect(200);
     expect(await storedLimit()).toBeNull();
   });
+
+  it.each([null, 10])(
+    "confirms answers once, resumes and grades stored answers (limit %s)",
+    async (limit) => {
+      const { cookies, lesson, assessment, allCorrect, questions } = await setupQuiz(limit);
+      await db
+        .update(assessments)
+        .set({ forwardOnly: true, totalGrade: 30, showGrade: false })
+        .where(eq(assessments.id, assessment.id));
+      await db
+        .update(assessmentQuestions)
+        .set({ maximumPoints: "3" })
+        .where(eq(assessmentQuestions.id, questions[0].questionId));
+      const { attemptId, expiresAt } = await startAttemptState(cookies, lesson.id);
+      expect(Boolean(expiresAt)).toBe(Boolean(limit));
+      const save = (answers: unknown[]) => saveDraft(cookies, lesson.id, attemptId, answers);
+      await save([allCorrect[1]]).expect(400);
+      const race = await Promise.all([save([allCorrect[0]]), save([allCorrect[0]])]);
+      expect(race.filter((r) => r.status === 200)).toHaveLength(1);
+      expect((await startAttemptState(cookies, lesson.id)).draftAnswers).toEqual([allCorrect[0]]);
+      const wrong = questions.map((x) => ({
+        questionId: x.questionId,
+        answers: [{ answerId: x.wrongId }],
+      }));
+      await save(wrong).expect(400);
+      await submit(cookies, lesson.id, allCorrect).expect(400);
+      await save([allCorrect[0], wrong[1]]).expect(200);
+      const response = await submit(cookies, lesson.id, allCorrect).send({ attemptId }).expect(201);
+      expect(response.body.data.data.score).toBeNull();
+      const [attempt] = await getAttempts(assessment.id);
+      expect(Number(attempt.scorePercentage)).toBe(75);
+      const view = await getLessonView(cookies, lesson.id).expect(200);
+      expect(view.body.data.quizDetails.score).toBeNull();
+      expect(view.body.data.totalGrade).toBe(30);
+    },
+  );
 
   it("keeps untimed quizzes on the existing submit flow", async () => {
     const { cookies, lesson, assessment, allCorrect } = await setupQuiz(null);

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { ASSESSMENT_ATTEMPT_SUBMISSION_STATUSES } from "@repo/shared";
-import { and, desc, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 
 import { DatabasePg, type UUIDType } from "src/common";
 import { courseLearningContext } from "src/course-repetition/course-learning-context";
@@ -94,7 +94,8 @@ export class QuizRuntimeRepository {
             assessmentAttempts.submissionStatus,
             ASSESSMENT_ATTEMPT_SUBMISSION_STATUSES.IN_PROGRESS,
           ),
-          gte(assessmentAttempts.expiresAt, sql`now()`),
+          sql`(${assessmentAttempts.expiresAt} IS NULL OR ${assessmentAttempts.expiresAt} >= clock_timestamp())`,
+          sql`(NOT ${assessmentAttempts.forwardOnly} OR coalesce(${assessmentAttempts.draftAnswers}, '[]'::jsonb) = ${JSON.stringify(draftAnswers.slice(0, -1))}::text::jsonb)`,
         ),
       )
       .returning({ draftSavedAt: assessmentAttempts.draftSavedAt });
@@ -122,6 +123,15 @@ export class QuizRuntimeRepository {
       .limit(1);
 
     return attempt ?? null;
+  }
+
+  async lockAttempt(id: UUIDType, db: DatabasePg) {
+    await db
+      .select({ id: assessmentAttempts.id })
+      .from(assessmentAttempts)
+      .where(eq(assessmentAttempts.id, id))
+      .for("update");
+    return this.findOpenAttemptById(id, db);
   }
 
   async findOpenAttemptById(attemptId: UUIDType, db: DatabasePg = this.db) {
@@ -189,7 +199,12 @@ export class QuizRuntimeRepository {
 
   async findAssessmentTimeLimit(lessonId: UUIDType, db: DatabasePg = this.db) {
     const [assessment] = await db
-      .select({ id: assessments.id, timeLimitMinutes: assessments.timeLimitMinutes })
+      .select({
+        id: assessments.id,
+        forwardOnly: assessments.forwardOnly,
+        showGrade: assessments.showGrade,
+        timeLimitMinutes: assessments.timeLimitMinutes,
+      })
       .from(assessments)
       .where(eq(assessments.lessonId, lessonId))
       .limit(1);
@@ -206,8 +221,8 @@ export class QuizRuntimeRepository {
       language: assessmentAttempts.language,
       attemptNumber: assessmentAttempts.attemptNumber,
       startedAt: assessmentAttempts.startedAt,
-      // assessment_attempts_in_progress_expires_check guarantees a value for open attempts.
-      expiresAt: sql<string>`${assessmentAttempts.expiresAt}`,
+      forwardOnly: assessmentAttempts.forwardOnly,
+      expiresAt: sql<string | null>`${assessmentAttempts.expiresAt}`,
       draftAnswers: assessmentAttempts.draftAnswers,
       draftSavedAt: assessmentAttempts.draftSavedAt,
       serverNow: sql<string>`now()`,

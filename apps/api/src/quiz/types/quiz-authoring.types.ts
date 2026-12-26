@@ -32,6 +32,9 @@ export type QuizAuthoringInput = {
   attemptsLimit: number | null;
   quizCooldownInHours: number | null;
   /** Undefined keeps the stored value on update; null removes the limit. */
+  forwardOnly?: boolean;
+  totalGrade?: number;
+  showGrade?: boolean;
   timeLimitMinutes?: number | null;
   displayOrder?: number;
   language: SupportedLanguages;
@@ -144,6 +147,9 @@ export type QuizLessonCreateData = {
     attemptLimitMode: AssessmentAttemptLimitMode;
     maximumAttempts: number | null;
     attemptCooldown: string | null;
+    forwardOnly?: boolean;
+    totalGrade?: number;
+    showGrade?: boolean;
     timeLimitMinutes: number | null;
     feedbackMode: AssessmentFeedbackMode;
     questionOrderMode: AssessmentOrderMode;
@@ -170,6 +176,9 @@ export type QuizLessonUpdateData = {
     attemptLimitMode?: AssessmentAttemptLimitMode;
     maximumAttempts?: number | null;
     attemptCooldown?: string | null;
+    forwardOnly?: boolean;
+    totalGrade?: number;
+    showGrade?: boolean;
     timeLimitMinutes?: number | null;
     feedbackMode?: AssessmentFeedbackMode;
     questionOrderMode?: AssessmentOrderMode;
@@ -185,6 +194,9 @@ export type QuizAuthoringAssessment = {
   attemptLimitMode: AssessmentAttemptLimitMode;
   maximumAttempts: number | null;
   attemptCooldown: string | null;
+  forwardOnly?: boolean;
+  totalGrade?: number;
+  showGrade?: boolean;
   timeLimitMinutes: number | null;
   feedbackMode: AssessmentFeedbackMode;
   questionOrderMode: AssessmentOrderMode;

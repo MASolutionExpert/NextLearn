@@ -10,7 +10,11 @@ import type { UUIDType } from "src/common";
 import type { AnswerQuestionBody, QuestionBody } from "src/lesson/lesson.schema";
 
 export type QuizDelivery = {
+  earnedGrade?: number;
   assessmentId: UUIDType;
+  forwardOnly?: boolean;
+  totalGrade?: number;
+  showGrade?: boolean;
   timeLimitMinutes: number | null;
   feedbackMode: AssessmentFeedbackMode;
   /** Author's score-band message for the attempt, localized and interpolated; null when not shown. */
@@ -23,7 +27,8 @@ export type QuizTimedAttemptStart = {
   learnerId: UUIDType;
   language: SupportedLanguages;
   availablePoints: string;
-  timeLimitMinutes: number;
+  forwardOnly?: boolean;
+  timeLimitMinutes: number | null;
 };
 
 export type QuizOpenAttempt = NonNullable<

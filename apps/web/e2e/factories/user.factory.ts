@@ -1,3 +1,4 @@
+import { testIdentity } from "../factories/testIdentity";
 import { randomUUID } from "node:crypto";
 
 import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
@@ -26,6 +27,7 @@ const createUserDefaults = (): CreateUserBody => {
   const suffix = randomUUID().slice(0, 8);
 
   return {
+    ...testIdentity(),
     firstName: `${TEST_DATA.user.firstNamePrefix} ${suffix}`,
     lastName: TEST_DATA.user.lastNamePrefix,
     email: `${TEST_DATA.user.emailPrefix}-${suffix}@example.com`,
@@ -43,7 +45,9 @@ export class UserFactory {
     const language: RegisterBody["language"] = input.language ?? "en";
 
     const response = await this.apiClient.api.authControllerRegister({
-      email: input.email ?? defaults.email,
+      nationalId: defaults.nationalId,
+      phone: defaults.phone,
+      email: input.email ?? defaults.email!,
       firstName: input.firstName ?? defaults.firstName,
       lastName: input.lastName ?? defaults.lastName,
       language,

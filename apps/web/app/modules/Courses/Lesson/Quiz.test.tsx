@@ -127,6 +127,32 @@ describe("timed quiz", () => {
     vi.useRealTimers();
   });
 
+  it("waits for confirmation and persistence before submitting a forward-only answer", async () => {
+    renderQuiz(
+      buildLesson({
+        forwardOnly: true,
+        timeLimitMinutes: null,
+        quizAttempt: buildAttempt({ forwardOnly: true, expiresAt: null }),
+      }),
+    );
+    answer();
+    act(() => vi.advanceTimersByTime(5000));
+    expect(mocks.saveQuizAttemptDraft).not.toHaveBeenCalled();
+    await clickSubmit();
+    expect(mocks.saveQuizAttemptDraft).toHaveBeenCalledWith(
+      expect.objectContaining({ questionsAnswers: SELECTED_ANSWER }),
+      expect.any(Object),
+    );
+    expect(mocks.submitQuiz).not.toHaveBeenCalled();
+    act(() => {
+      mocks.saveQuizAttemptDraft.mock.calls[0][1].onSuccess();
+    });
+    expect(mocks.submitQuiz).toHaveBeenCalledWith(
+      expect.objectContaining({ attemptId: "attempt-1", questionsAnswers: [] }),
+      expect.any(Object),
+    );
+  });
+
   it("asks the learner to start before showing the questions", () => {
     renderQuiz(buildLesson());
 

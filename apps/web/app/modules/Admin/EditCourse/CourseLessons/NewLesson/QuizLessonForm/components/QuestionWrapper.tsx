@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { Input } from "~/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem } from "~/components/ui/accordion";
 import { cn } from "~/lib/utils";
 
@@ -35,6 +37,7 @@ const QuestionWrapper = ({
   isStructureLocked?: boolean;
   baseLanguageQuestion?: Question;
 }) => {
+  const { t } = useTranslation();
   const isOpenQuestion =
     questionType === QuestionType.BRIEF_RESPONSE || questionType === QuestionType.DETAILED_RESPONSE;
   const hasAnswerFeedback = !isOpenQuestion && questionType !== QuestionType.SCALE_1_5;
@@ -73,6 +76,20 @@ const QuestionWrapper = ({
           )}
           {isOpen && (
             <AccordionContent>
+              <label className="flex items-center gap-2 text-sm">
+                {t("quizFlow.points")}
+                <Input
+                  className="w-24"
+                  type="number"
+                  min={1}
+                  max={1000}
+                  defaultValue={item.maximumPoints ?? 1}
+                  readOnly={isStructureLocked}
+                  {...form.register(`questions.${questionIndex}.maximumPoints`, {
+                    valueAsNumber: true,
+                  })}
+                />
+              </label>
               {children}
               {hasAnswerFeedback && (
                 <QuestionAnswerFeedbackFields

@@ -111,6 +111,9 @@ export class QuizAuthoringService {
           attemptLimitMode: assessment.attemptLimitMode,
           maximumAttempts: assessment.maximumAttempts,
           attemptCooldown: assessment.attemptCooldown,
+          ...(input.forwardOnly === undefined ? {} : { forwardOnly: input.forwardOnly }),
+          ...(input.totalGrade === undefined ? {} : { totalGrade: input.totalGrade }),
+          ...(input.showGrade === undefined ? {} : { showGrade: input.showGrade }),
           ...(input.timeLimitMinutes === undefined
             ? {}
             : { timeLimitMinutes: input.timeLimitMinutes }),
@@ -247,6 +250,9 @@ export class QuizAuthoringService {
           ? {}
           : { passingScorePercentage: String(input.thresholdScore) }),
         ...attemptLimitUpdate,
+        ...(input.forwardOnly === undefined ? {} : { forwardOnly: input.forwardOnly }),
+        ...(input.totalGrade === undefined ? {} : { totalGrade: input.totalGrade }),
+        ...(input.showGrade === undefined ? {} : { showGrade: input.showGrade }),
         ...(input.timeLimitMinutes === undefined
           ? {}
           : { timeLimitMinutes: input.timeLimitMinutes }),
@@ -387,6 +393,9 @@ export class QuizAuthoringService {
         attemptLimitMode: assessment.attemptLimitMode,
         maximumAttempts: assessment.maximumAttempts,
         attemptCooldown: assessment.attemptCooldown,
+        forwardOnly: assessment.forwardOnly,
+        totalGrade: assessment.totalGrade,
+        showGrade: assessment.showGrade,
         timeLimitMinutes: assessment.timeLimitMinutes,
         feedbackMode: assessment.feedbackMode,
         questionOrderMode: assessment.questionOrderMode,
@@ -597,6 +606,9 @@ export class QuizAuthoringService {
         input.attemptsLimit === null || input.quizCooldownInHours === null
           ? null
           : `${input.quizCooldownInHours} hours`,
+      forwardOnly: input.forwardOnly ?? false,
+      totalGrade: input.totalGrade ?? 20,
+      showGrade: input.showGrade ?? true,
       timeLimitMinutes: input.timeLimitMinutes ?? null,
       feedbackMode: input.feedbackMode ?? ASSESSMENT_FEEDBACK_MODES.FULL,
       questionOrderMode: input.questionOrderMode ?? ASSESSMENT_ORDER_MODES.AUTHOR_ORDER,

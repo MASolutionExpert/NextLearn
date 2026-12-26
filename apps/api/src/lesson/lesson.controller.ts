@@ -499,10 +499,10 @@ export class LessonController {
       Type.Object({
         message: Type.String(),
         data: Type.Object({
-          correctAnswerCount: Type.Number(),
-          wrongAnswerCount: Type.Number(),
+          correctAnswerCount: Type.Union([Type.Number(), Type.Null()]),
+          wrongAnswerCount: Type.Union([Type.Number(), Type.Null()]),
           questionCount: Type.Number(),
-          score: Type.Number(),
+          score: Type.Union([Type.Number(), Type.Null()]),
           awaitingReview: Type.Boolean(),
         }),
       }),
@@ -515,10 +515,10 @@ export class LessonController {
     BaseResponse<{
       message: string;
       data: {
-        correctAnswerCount: number;
-        wrongAnswerCount: number;
+        correctAnswerCount: number | null;
+        wrongAnswerCount: number | null;
         questionCount: number;
-        score: number;
+        score: number | null;
         awaitingReview: boolean;
       };
     }>

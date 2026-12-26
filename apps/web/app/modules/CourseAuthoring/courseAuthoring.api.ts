@@ -91,7 +91,8 @@ export const openAuthoringSession = async (
 ): Promise<AuthoringSession> => {
   const response = await ApiClient.api.courseAuthoringControllerOpenAuthoringSession(courseId, {
     commandId,
-    language,
+    // The Luma SDK does not accept fa for authoring sessions.
+    language: language === "fa" ? "en" : language,
   });
   return normalizeSession(response.data.data);
 };
@@ -103,7 +104,7 @@ export const openAuthoringDraft = async (
   handoff?: { threadId: string; messageId: string },
 ): Promise<AuthoringSession> => {
   const response = await ApiClient.api.courseAuthoringDraftControllerOpenAuthoringDraft(
-    { commandId, language, ...handoff },
+    { commandId, language: language === "fa" ? "en" : language, ...handoff },
     { timeout: 10_000 },
   );
   return normalizeSession(response.data.data);

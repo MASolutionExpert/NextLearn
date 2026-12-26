@@ -68,7 +68,10 @@ export class QuizAttemptService {
           gradingStatus: ASSESSMENT_ATTEMPT_GRADING_STATUSES.NOT_STARTED,
           result: ASSESSMENT_ATTEMPT_RESULTS.PENDING,
           availablePoints: start.availablePoints,
-          expiresAt: sql`now() + make_interval(mins => ${start.timeLimitMinutes}::int)`,
+          forwardOnly: start.forwardOnly ?? false,
+          expiresAt: start.timeLimitMinutes
+            ? sql`now() + make_interval(mins => ${start.timeLimitMinutes}::int)`
+            : null,
         },
         trx,
       );

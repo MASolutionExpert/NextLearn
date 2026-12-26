@@ -44,6 +44,7 @@ export const adminOptionSchema = Type.Object({
 });
 
 export const adminQuestionSchema = Type.Object({
+  maximumPoints: Type.Optional(Type.Integer({ minimum: 1, maximum: 1000 })),
   id: Type.Optional(UUIDSchema),
   type: Type.Enum(QUESTION_TYPE),
   description: Type.Optional(Type.Union([Type.String(), Type.Null()])),
@@ -126,6 +127,9 @@ const lessonQuizSchema = Type.Object({
   thresholdScore: Type.Number(),
   attemptsLimit: Type.Union([Type.Number(), Type.Null()]),
   quizCooldownInHours: Type.Union([Type.Number(), Type.Null()]),
+  forwardOnly: Type.Optional(Type.Boolean()),
+  totalGrade: Type.Optional(Type.Integer({ minimum: 1, maximum: 10000 })),
+  showGrade: Type.Optional(Type.Boolean()),
   timeLimitMinutes: Type.Optional(
     Type.Union([
       Type.Integer({
@@ -172,6 +176,9 @@ export const adminLessonSchema = Type.Object({
   thresholdScore: Type.Number(),
   attemptsLimit: Type.Union([Type.Number(), Type.Null()]),
   quizCooldownInHours: Type.Union([Type.Number(), Type.Null()]),
+  forwardOnly: Type.Optional(Type.Boolean()),
+  totalGrade: Type.Optional(Type.Integer({ minimum: 1, maximum: 10000 })),
+  showGrade: Type.Optional(Type.Boolean()),
   timeLimitMinutes: Type.Optional(Type.Union([Type.Number(), Type.Null()])),
   feedbackMode: Type.Optional(Type.Enum(ASSESSMENT_FEEDBACK_MODES)),
   questionOrderMode: Type.Optional(Type.Enum(ASSESSMENT_ORDER_MODES)),
@@ -310,7 +317,8 @@ export const studentQuestionAnswersSchema = Type.Object({
 export const quizAttemptStateSchema = Type.Object({
   attemptId: UUIDSchema,
   startedAt: Type.String(),
-  expiresAt: Type.String(),
+  expiresAt: Type.Union([Type.String(), Type.Null()]),
+  forwardOnly: Type.Optional(Type.Boolean()),
   serverNow: Type.String(),
   submitGraceSeconds: Type.Number(),
   draftAnswers: Type.Array(studentQuestionAnswersSchema),
@@ -330,7 +338,11 @@ export const lessonShowSchema = Type.Object({
   thresholdScore: Type.Union([Type.Number(), Type.Null()]),
   attemptsLimit: Type.Union([Type.Number(), Type.Null()]),
   quizCooldownInHours: Type.Union([Type.Number(), Type.Null()]),
+  forwardOnly: Type.Optional(Type.Boolean()),
+  totalGrade: Type.Optional(Type.Integer({ minimum: 1, maximum: 10000 })),
+  showGrade: Type.Optional(Type.Boolean()),
   timeLimitMinutes: Type.Optional(Type.Union([Type.Number(), Type.Null()])),
+  earnedGrade: Type.Optional(Type.Number()),
   quizAttempt: Type.Optional(Type.Union([quizAttemptStateSchema, Type.Null()])),
   isQuizPassed: Type.Union([Type.Boolean(), Type.Null()]),
   isQuizAwaitingReview: Type.Optional(Type.Boolean()),
@@ -433,6 +445,7 @@ export const lessonForChapterSchema = Type.Array(
 export const createLessonResourcesBody = Type.Object({});
 
 export const answerQuestionsForLessonBody = Type.Object({
+  attemptId: Type.Optional(UUIDSchema),
   lessonId: UUIDSchema,
   questionsAnswers: Type.Array(studentQuestionAnswersSchema),
   language: Type.Enum(SUPPORTED_LANGUAGES),

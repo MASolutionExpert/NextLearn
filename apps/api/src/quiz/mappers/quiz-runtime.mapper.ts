@@ -52,7 +52,8 @@ const toIsoString = (value: string) => new Date(value).toISOString();
 export const mapQuizOpenAttemptToState = (attempt: QuizOpenAttempt): QuizAttemptState => ({
   attemptId: attempt.id,
   startedAt: toIsoString(attempt.startedAt),
-  expiresAt: toIsoString(attempt.expiresAt),
+  forwardOnly: attempt.forwardOnly,
+  expiresAt: attempt.expiresAt ? toIsoString(attempt.expiresAt) : null,
   serverNow: toIsoString(attempt.serverNow),
   submitGraceSeconds: ASSESSMENT_TIMED_ATTEMPT_SUBMIT_GRACE_SECONDS,
   draftAnswers: attempt.draftAnswers ?? [],
@@ -61,6 +62,7 @@ export const mapQuizOpenAttemptToState = (attempt: QuizOpenAttempt): QuizAttempt
 
 /** Compares on the database clock, which also produced `expiresAt`. */
 export const getQuizOpenAttemptTiming = (attempt: QuizOpenAttempt) => {
+  if (!attempt.expiresAt) return { isExpired: false, isPastGrace: false, msUntilGraceEnds: 0 };
   const now = new Date(attempt.serverNow).getTime();
   const expiresAt = new Date(attempt.expiresAt).getTime();
 

@@ -75,6 +75,9 @@ export const assessments = pgTable(
       .default(ASSESSMENT_ATTEMPT_LIMIT_MODES.NONE),
     maximumAttempts: integer("maximum_attempts"),
     attemptCooldown: interval("attempt_cooldown"),
+    forwardOnly: boolean("forward_only").notNull().default(false),
+    totalGrade: integer("total_grade").notNull().default(20),
+    showGrade: boolean("show_grade").notNull().default(true),
     timeLimitMinutes: integer("time_limit_minutes"),
     feedbackMode: text("feedback_mode")
       .$type<AssessmentFeedbackMode>()
@@ -383,6 +386,7 @@ export const assessmentAttempts = pgTable(
       .notNull(),
     submittedAt: timestampWithTimezone({ name: "submitted_at" }),
     gradedAt: timestampWithTimezone({ name: "graded_at" }),
+    forwardOnly: boolean("forward_only").notNull().default(false),
     expiresAt: timestampWithTimezone({ name: "expires_at" }),
     draftAnswers: jsonb("draft_answers").$type<AssessmentAttemptDraftAnswers>(),
     draftSavedAt: timestampWithTimezone({ name: "draft_saved_at" }),
@@ -420,8 +424,8 @@ export const assessmentAttempts = pgTable(
       sql`${table.submissionStatus} <> 'submitted' OR ${table.submittedAt} IS NOT NULL`,
     ),
     inProgressExpiresCheck: check(
-      "assessment_attempts_in_progress_expires_check",
-      sql`${table.submissionStatus} <> 'in_progress' OR ${table.expiresAt} IS NOT NULL`,
+      "assessment_attempts_open_deadline_check",
+      sql`${table.submissionStatus} <> 'in_progress' OR ${table.expiresAt} IS NOT NULL OR ${table.forwardOnly}`,
     ),
   }),
 );

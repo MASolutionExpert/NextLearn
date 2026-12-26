@@ -402,6 +402,10 @@ export class LessonService {
         : null;
     const questionList = quizDelivery?.questions ?? [];
     const timedQuizState = {
+      earnedGrade: quizDelivery?.earnedGrade,
+      forwardOnly: openQuizAttempt?.forwardOnly ?? quizDelivery?.forwardOnly,
+      totalGrade: quizDelivery?.totalGrade,
+      showGrade: quizDelivery?.showGrade,
       timeLimitMinutes: quizDelivery?.timeLimitMinutes ?? null,
       quizAttempt: openQuizAttempt ? mapQuizOpenAttemptToState(openQuizAttempt) : null,
     };
@@ -409,7 +413,8 @@ export class LessonService {
     const feedbackMode = quizDelivery?.feedbackMode ?? ASSESSMENT_FEEDBACK_MODES.FULL;
     // Master gate (preview / course toggle) hides everything; only the full mode keeps per-question
     // correctness, so score_only and none reuse the same redaction as a disabled master gate.
-    const isFeedbackMasterGateOff = isPublicCoursePreview || !lesson.quizFeedbackEnabled;
+    const isFeedbackMasterGateOff =
+      quizDelivery?.showGrade === false || isPublicCoursePreview || !lesson.quizFeedbackEnabled;
     const isQuizFeedbackRedacted =
       isFeedbackMasterGateOff || feedbackMode !== ASSESSMENT_FEEDBACK_MODES.FULL;
     // The score-band message is withheld only by the master gate and the none mode (and, server-side
@@ -461,13 +466,19 @@ export class LessonService {
       const quizDetails: QuestionDetails = {
         questions: redactedQuestionList,
         questionCount: redactedQuestionList.length,
-        score: lesson.quizScore,
-        correctAnswerCount,
-        wrongAnswerCount,
+        score: quizDelivery?.showGrade === false ? null : lesson.quizScore,
+        correctAnswerCount: quizDelivery?.showGrade === false ? null : correctAnswerCount,
+        wrongAnswerCount: quizDelivery?.showGrade === false ? null : wrongAnswerCount,
         feedbackMessage,
       };
 
-      return { ...lesson, ...timedQuizState, quizDetails, isQuizFeedbackRedacted };
+      return {
+        ...lesson,
+        ...timedQuizState,
+        quizDetails,
+        isQuizFeedbackRedacted,
+        ...(quizDelivery?.showGrade === false ? { quizScore: null } : {}),
+      };
     }
 
     // Partial result: counts only already graded questions, the rest waits for a reviewer.
@@ -496,7 +507,13 @@ export class LessonService {
       feedbackMessage,
     };
 
-    return { ...lesson, ...timedQuizState, quizDetails, isQuizFeedbackRedacted };
+    return {
+      ...lesson,
+      ...timedQuizState,
+      quizDetails,
+      isQuizFeedbackRedacted,
+      ...(quizDelivery?.showGrade === false ? { quizScore: null } : {}),
+    };
   }
 
   private async getPublicLessonById(
@@ -596,7 +613,7 @@ export class LessonService {
       (await this.quizRuntimeService.startTimedAttempt(lessonId, currentUser.userId, language));
 
     // Also on resume: jobId dedupes, and a lost or failed earlier enqueue gets another chance.
-    await this.scheduleQuizAttemptExpiration(attempt, currentUser);
+    if (attempt.expiresAt) await this.scheduleQuizAttemptExpiration(attempt, currentUser);
 
     return {
       status: QUIZ_ATTEMPT_START_STATUSES.IN_PROGRESS,
@@ -834,6 +851,9 @@ export class LessonService {
         if (!evaluationResult) return null;
 
         const { awaitingReview } = evaluationResult;
+        const hide =
+          (await this.quizRuntimeService.settings(studentQuizAnswers.lessonId))?.showGrade ===
+          false;
 
         // A pending attempt keeps the lesson incomplete; grading completes it and emits the events.
         if (awaitingReview) {
@@ -876,6 +896,14 @@ export class LessonService {
           dbInstance: trx,
         });
 
+        if (hide)
+          return {
+            correctAnswerCount: null,
+            wrongAnswerCount: null,
+            score: null,
+            questionCount: evaluationResult.questionCount,
+            awaitingReview,
+          };
         return {
           correctAnswerCount: evaluationResult.correctAnswerCount,
           wrongAnswerCount: evaluationResult.wrongAnswerCount,

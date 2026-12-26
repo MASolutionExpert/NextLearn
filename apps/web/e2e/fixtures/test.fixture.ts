@@ -1,3 +1,4 @@
+import { testIdentity } from "../factories/testIdentity";
 import { randomUUID } from "node:crypto";
 
 import {
@@ -240,6 +241,7 @@ const ensureWorkerUserAccount = async (
     const { firstName, lastName } = getSeedName(role, workerIndex);
 
     await apiClient.api.authControllerRegister({
+      ...testIdentity(),
       email,
       firstName,
       lastName,
@@ -302,6 +304,7 @@ const createTenantRoleUserAuthState = async (options: {
   registrationClient.syncTenantOrigin(options.origin);
 
   const userRegisterResponse = await registrationClient.api.authControllerRegister({
+    ...testIdentity(),
     email,
     firstName: getSeedName(options.role, options.workerIndex).firstName,
     lastName: getSeedName(options.role, options.workerIndex).lastName,
@@ -673,6 +676,7 @@ export const test = mergedFixture.extend<
         );
 
         const userRegisterResponse = await registrationClient.api.authControllerRegister({
+          ...testIdentity(),
           email,
           firstName: input.firstName ?? "Isolated",
           lastName: input.lastName ?? "User",

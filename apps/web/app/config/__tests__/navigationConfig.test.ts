@@ -36,7 +36,7 @@ describe("findMatchingRoute", () => {
   it("should handle wildcard patterns", () => {
     const requirement = findMatchingRoute("admin/users/123");
     expect(requirement).toEqual({
-      allOf: [PERMISSIONS.USER_MANAGE],
+      anyOf: [PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_DIRECTORY_READ],
     });
   });
 

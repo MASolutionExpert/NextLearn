@@ -66,6 +66,38 @@ const QuizSettingsSection = ({
       </div>
 
       <div className="mx-l grid max-w-md grid-cols-1 gap-4 px-4 pt-2">
+        <label className="flex items-center justify-between gap-2">
+          {t("quizFlow.totalGrade")}
+          <Input
+            type="number"
+            className="w-24"
+            min={1}
+            max={10000}
+            readOnly={readOnly || isStructureLocked}
+            {...form.register("totalGrade", { valueAsNumber: true })}
+          />
+        </label>
+        {(["forwardOnly", "showGrade"] as const).map((name) => (
+          <FormField
+            key={name}
+            control={form.control}
+            name={name}
+            render={({ field }) => (
+              <FormItem className="flex items-center justify-between">
+                <Label htmlFor={name}>{t(`quizFlow.${name}`)}</Label>
+                <Switch.Root
+                  id={name}
+                  disabled={readOnly || isStructureLocked}
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  className="relative h-6 w-11 rounded-full bg-neutral-400 data-[state=checked]:bg-primary-500"
+                >
+                  <Switch.Thumb className="block size-5 rounded-full bg-white translate-x-0.5 data-[state=checked]:translate-x-[22px] rtl:-translate-x-0.5 rtl:data-[state=checked]:-translate-x-[22px]" />
+                </Switch.Root>
+              </FormItem>
+            )}
+          />
+        ))}
         <FormField
           control={form.control}
           name="thresholdScore"

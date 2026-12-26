@@ -1,4 +1,15 @@
 {
+  "quizFlow": {
+    "forwardOnly": "Confirm answers in order (no going back)",
+    "showGrade": "Show grade",
+    "totalGrade": "Total grade",
+    "points": "Points",
+    "next": "Confirm and continue",
+    "warning": "Confirmed answers cannot be changed.",
+    "unlimited": "No time limit",
+    "pass": "Passing grade",
+    "ready": "All answers saved. Submit to finish."
+  },
   "accessPhone": {
     "adminPassword": "Set an initial password for an organization administrator without email.",
     "phone": "Mobile number",

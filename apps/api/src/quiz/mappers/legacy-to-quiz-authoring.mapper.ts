@@ -228,7 +228,7 @@ const mapQuestion = (question: AdminQuestionBody, index: number): QuizAuthoringQ
     id: question.id ?? randomUUID(),
     questionType,
     displayOrder: question.displayOrder ?? index + 1,
-    maximumPoints: "1",
+    maximumPoints: String(question.maximumPoints ?? 1),
     gradingMode: getGradingMode(question),
     scoringMode:
       isMatchingQuestion && question.scoringMode
@@ -261,6 +261,9 @@ export const mapLegacyQuizAuthoringInput = (
     thresholdScore = 0,
     attemptsLimit = null,
     quizCooldownInHours = null,
+    forwardOnly,
+    totalGrade,
+    showGrade,
     timeLimitMinutes,
     feedbackMode,
     questionOrderMode,
@@ -282,6 +285,9 @@ export const mapLegacyQuizAuthoringInput = (
     thresholdScore,
     attemptsLimit,
     quizCooldownInHours,
+    forwardOnly,
+    totalGrade,
+    showGrade,
     timeLimitMinutes,
     feedbackMode,
     questionOrderMode,

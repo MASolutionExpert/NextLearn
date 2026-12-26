@@ -12,7 +12,7 @@ import {
   ASSESSMENT_TEXT_COMPARISON_MODES,
   type SupportedLanguages,
 } from "@repo/shared";
-import { escape, sortBy } from "lodash";
+import { escape, isEqual, sortBy } from "lodash";
 import { match } from "ts-pattern";
 
 import { courseLearningContext } from "src/course-repetition/course-learning-context";
@@ -20,6 +20,7 @@ import { BLANK_ANSWER_MARKER_REGEX } from "src/questions/fill-in-the-blanks.util
 
 import { normalizeBlankPromptMarkers } from "../mappers/quiz-authoring-mapper.utils";
 import {
+  getQuizOpenAttemptTiming,
   mapQuizAttemptToRuntimeSubmissionResult,
   mapQuizQuestionDescriptionForDelivery,
 } from "../mappers/quiz-runtime.mapper";
@@ -100,7 +101,21 @@ export class QuizRuntimeService {
       : quizDefinition.questions;
 
     return {
+      earnedGrade:
+        quizDefinition.assessment.showGrade !== false &&
+        attemptFeedback?.attempt.scorePercentage != null
+          ? Number(
+              (
+                (Number(attemptFeedback.attempt.scorePercentage) *
+                  (quizDefinition.assessment.totalGrade ?? 20)) /
+                100
+              ).toFixed(2),
+            )
+          : undefined,
       assessmentId: quizDefinition.assessment.id,
+      forwardOnly: quizDefinition.assessment.forwardOnly,
+      totalGrade: quizDefinition.assessment.totalGrade,
+      showGrade: quizDefinition.assessment.showGrade,
       timeLimitMinutes: quizDefinition.assessment.timeLimitMinutes,
       feedbackMode,
       feedbackMessage,
@@ -163,6 +178,7 @@ export class QuizRuntimeService {
     db?: DatabasePg,
   ): Promise<QuizRuntimeSubmissionResult> {
     const quizDefinition = await this.getQuizDefinitionForSubmission(submission);
+    if (quizDefinition.assessment.forwardOnly) throw this.invalidSubmission();
     const attemptData = this.prepareAttempt(quizDefinition, submission, learnerId);
     const persistedAttempt = await this.quizAttemptService.createSubmittedAttempt(attemptData, db);
 
@@ -178,6 +194,21 @@ export class QuizRuntimeService {
     { dropInvalidAnswers = false }: QuizTimedSubmissionOptions = {},
   ): Promise<QuizRuntimeSubmissionResult | null> {
     const quizDefinition = await this.getQuizDefinitionForSubmission(submission);
+    if (db) {
+      const current = await this.quizRuntimeRepository.lockAttempt(attemptId, db);
+      if (!current) return null;
+      if (current.learnerId !== learnerId || current.lessonId !== submission.lessonId)
+        throw this.invalidSubmission();
+      if (current.forwardOnly) {
+        const saved = current.draftAnswers ?? [];
+        if (
+          !getQuizOpenAttemptTiming(current).isExpired &&
+          (saved.length !== quizDefinition.questions.length || submission.attemptId !== current.id)
+        )
+          throw this.invalidSubmission();
+        submission = { ...submission, language: current.language, questionsAnswers: saved };
+      }
+    }
     const attemptData = this.prepareAttempt(
       quizDefinition,
       dropInvalidAnswers
@@ -197,6 +228,9 @@ export class QuizRuntimeService {
       : null;
   }
 
+  settings(lessonId: UUIDType) {
+    return this.quizRuntimeRepository.findAssessmentTimeLimit(lessonId);
+  }
   async getTimeLimitMinutes(lessonId: UUIDType) {
     const assessment = await this.quizRuntimeRepository.findAssessmentTimeLimit(lessonId);
     return assessment?.timeLimitMinutes ?? null;
@@ -218,7 +252,7 @@ export class QuizRuntimeService {
     const quizDefinition = await this.getQuizDefinitionForSubmission({ lessonId, language });
     const { timeLimitMinutes } = quizDefinition.assessment;
 
-    if (!timeLimitMinutes)
+    if (!timeLimitMinutes && !quizDefinition.assessment.forwardOnly)
       throw new BadRequestException("studentLessonView.validation.quizNotTimed");
 
     const attempt = await this.quizAttemptService
@@ -227,6 +261,7 @@ export class QuizRuntimeService {
         learnerId,
         language,
         availablePoints: this.sumAvailablePoints(quizDefinition).toString(),
+        forwardOnly: quizDefinition.assessment.forwardOnly,
         timeLimitMinutes,
       })
       .catch(async (error: unknown) => {
@@ -258,6 +293,22 @@ export class QuizRuntimeService {
     const quizDefinition = await this.getQuizDefinitionForSubmission(submission);
 
     try {
+      if (attempt.forwardOnly) {
+        const previous = attempt.draftAnswers ?? [];
+        const ordered = await this.orderQuestionsForLearner(
+          quizDefinition,
+          attempt.learnerId,
+          null,
+        );
+        const next = draftAnswers[previous.length];
+        if (
+          draftAnswers.length !== previous.length + 1 ||
+          !next?.answers.length ||
+          next.questionId !== ordered[previous.length]?.id ||
+          !isEqual(previous, draftAnswers.slice(0, -1))
+        )
+          throw this.invalidSubmission();
+      }
       this.prepareAttempt(quizDefinition, submission, attempt.learnerId, true);
     } catch {
       throw new BadRequestException("studentLessonView.validation.quizDraftInvalid");

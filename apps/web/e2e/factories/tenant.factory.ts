@@ -1,3 +1,4 @@
+import { testIdentity } from "../factories/testIdentity";
 import { randomUUID } from "node:crypto";
 
 import { TEST_DATA } from "../data/test-data/entity-name.data";
@@ -19,6 +20,7 @@ const createTenantSlug = () => randomUUID().slice(0, 8);
 
 const createTenantInput = (input?: TenantFactoryCreateInput): CreateTenantBody => {
   const slug = createTenantSlug();
+  const identity = testIdentity();
 
   return {
     name: input?.name ?? `${TEST_DATA.tenant.namePrefix} ${slug}`,
@@ -27,6 +29,8 @@ const createTenantInput = (input?: TenantFactoryCreateInput): CreateTenantBody =
     adminEmail: input?.adminEmail ?? `${TEST_DATA.tenant.adminEmailPrefix}-${slug}@example.com`,
     adminFirstName: input?.adminFirstName ?? "Tenant",
     adminLastName: input?.adminLastName ?? "Admin",
+    adminPhone: input?.adminPhone ?? identity.phone,
+    adminNationalId: input?.adminNationalId ?? identity.nationalId,
     adminLanguage: input?.adminLanguage ?? "en",
   };
 };

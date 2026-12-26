@@ -32,6 +32,7 @@ export type QuestionOption = {
 };
 
 export type Question = {
+  maximumPoints?: number;
   id?: string;
   sortableId: string;
   type: QuestionType;

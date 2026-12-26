@@ -8,12 +8,18 @@ type QuestionsProps = {
   questions: Questions;
   isQuizCompleted?: boolean;
   lessonId: string;
+  activeIndex?: number;
 };
 
 /** Number the rendered sequence independently of legacy persisted ordering offsets. */
-export const Questions = ({ questions, isQuizCompleted = false, lessonId }: QuestionsProps) => {
+export const Questions = ({
+  questions,
+  isQuizCompleted = false,
+  lessonId,
+  activeIndex,
+}: QuestionsProps) => {
   return questions.map((question: Questions[number], index) => {
-    if (!question) return null;
+    if (!question || (activeIndex !== undefined && index !== activeIndex)) return null;
 
     return (
       <Question

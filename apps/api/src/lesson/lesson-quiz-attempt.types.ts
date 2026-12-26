@@ -8,10 +8,10 @@ export type QuizSubmissionAccess = Awaited<
 >[number];
 
 export type QuizEvaluationResult = {
-  correctAnswerCount: number;
-  wrongAnswerCount: number;
+  correctAnswerCount: number | null;
+  wrongAnswerCount: number | null;
   questionCount: number;
-  score: number;
+  score: number | null;
   awaitingReview: boolean;
 };
 

@@ -4138,12 +4138,17 @@ export interface GetLessonByIdResponse {
     thresholdScore: number | null;
     attemptsLimit: number | null;
     quizCooldownInHours: number | null;
-    timeLimitMinutes?: number | null;
+    forwardOnly?: boolean;
+  totalGrade?: number;
+  showGrade?: boolean;
+  timeLimitMinutes?: number | null;
+    earnedGrade?: number;
     quizAttempt?: {
       /** @format uuid */
       attemptId: string;
       startedAt: string;
-      expiresAt: string;
+      forwardOnly?: boolean;
+      expiresAt: string | null;
       serverNow: string;
       submitGraceSeconds: number;
       draftAnswers: {
@@ -4728,6 +4733,9 @@ export type BetaCreateQuizLessonBody = {
   thresholdScore: number;
   attemptsLimit: number | null;
   quizCooldownInHours: number | null;
+  forwardOnly?: boolean;
+  totalGrade?: number;
+  showGrade?: boolean;
   timeLimitMinutes?: number | null;
   feedbackMode?: "full" | "score_only" | "none";
   questionOrderMode?: "author_order" | "random";
@@ -4748,6 +4756,7 @@ export type BetaCreateQuizLessonBody = {
     message: string;
   }[];
   questions?: {
+    maximumPoints?: number;
     /** @format uuid */
     id?: string;
     type:
@@ -4814,6 +4823,9 @@ export type BetaUpdateQuizLessonBody = ({
   thresholdScore?: number;
   attemptsLimit?: number | null;
   quizCooldownInHours?: number | null;
+  forwardOnly?: boolean;
+  totalGrade?: number;
+  showGrade?: boolean;
   timeLimitMinutes?: number | null;
   feedbackMode?: "full" | "score_only" | "none";
   questionOrderMode?: "author_order" | "random";
@@ -4834,6 +4846,7 @@ export type BetaUpdateQuizLessonBody = ({
     message: string;
   }[];
   questions?: {
+    maximumPoints?: number;
     /** @format uuid */
     id?: string;
     type:
@@ -4979,6 +4992,7 @@ export interface RemoveLessonResponse {
 export interface EvaluationQuizBody {
   /** @format uuid */
   lessonId: string;
+  attemptId?: string;
   questionsAnswers: {
     /** @format uuid */
     questionId: string;
@@ -5004,10 +5018,10 @@ export interface EvaluationQuizResponse {
   data: {
     message: string;
     data: {
-      correctAnswerCount: number;
-      wrongAnswerCount: number;
+      correctAnswerCount: number | null;
+      wrongAnswerCount: number | null;
       questionCount: number;
-      score: number;
+      score: number | null;
       awaitingReview: boolean;
     };
   };
@@ -5026,7 +5040,8 @@ export interface StartQuizAttemptResponse {
       /** @format uuid */
       attemptId: string;
       startedAt: string;
-      expiresAt: string;
+      forwardOnly?: boolean;
+      expiresAt: string | null;
       serverNow: string;
       submitGraceSeconds: number;
       draftAnswers: {
