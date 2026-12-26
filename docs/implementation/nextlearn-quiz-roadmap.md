@@ -28,6 +28,10 @@ Share the course results view with quiz management. Support filtering and pagina
 
 Include participation, absences, grade distribution, question analysis, individual answers, attempt history and grade revisions. Apply the same tenant and course permissions to UI, API, Excel, PDF and print.
 
+Open the detailed report from the existing quiz results tab after selecting one quiz. The report uses current enrollments and their current learning state. Ignore cancelled attempts for attendance. A learner with no active or submitted attempt and no legacy result counts as absent. The distribution counts each learner once using the latest graded attempt, with legacy progress as fallback. Question statistics use all submitted attempts. The learner name search and selected group apply to the eight sections and exports. Print includes all rows across pages. Times are displayed in Tehran time.
+
+Run verification on the development server with isolated fixtures and sequential builds. Use a CI skip marker on tested sync commits. Reserve GitHub Actions for checks beyond server capacity.
+
 ## 6. Release checks
 
 Exercise concurrent submissions, expiry, disconnects, role scope, retained attempts and grade corrections. Test mobile and desktop RTL, review server resources, back up populated data and verify rollback. Validate Preview over HTTPS and compare the GitHub main SHA after every phase.

@@ -44131,6 +44131,18 @@ export interface ReviseGradeResponse {
   };
 }
 
+export interface QuizReportResponse {
+  data: {
+    title: string;
+    fa: boolean;
+    sections: {
+      title: string;
+      columns: string[];
+      rows: (string | number)[][];
+    }[];
+  };
+}
+
 import type {
   AxiosInstance,
   AxiosRequestConfig,
@@ -57954,6 +57966,33 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "POST",
         body: data,
         type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name CourseStatisticsControllerQuizReport
+     * @request GET:/api/course/{courseId}/statistics/quiz-report/{lessonId}
+     */
+    courseStatisticsControllerQuizReport: (
+      courseId: string,
+      lessonId: string,
+      query: {
+        language: string;
+        /** @format uuid */
+        groupId?: string;
+        /** @maxLength 256 */
+        search?: string;
+        format?: "pdf" | "xlsx";
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<QuizReportResponse, any>({
+        path: `/api/course/${courseId}/statistics/quiz-report/${lessonId}`,
+        method: "GET",
+        query: query,
         format: "json",
         ...params,
       }),

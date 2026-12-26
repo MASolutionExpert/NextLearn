@@ -448,6 +448,12 @@ export class CourseService {
     return this.courseStatisticsService.getStudentsProgress(query, currentUser);
   }
 
+  async quizReport(
+    opts: import("src/courses/statistics/quiz-report").ReportOptions,
+    user: CurrentUserType,
+  ) {
+    return this.courseStatisticsService.quizReport(opts, user);
+  }
   async getStudentsQuizResults(query: CourseStudentQuizResultsQuery, currentUser: CurrentUserType) {
     return this.courseStatisticsService.getStudentsQuizResults(query, currentUser);
   }

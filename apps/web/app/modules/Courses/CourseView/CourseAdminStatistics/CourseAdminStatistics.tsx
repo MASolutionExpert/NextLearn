@@ -1,3 +1,4 @@
+import { QuizReport } from "./components/QuizReport";
 import { useSearchParams } from "@remix-run/react";
 import { TabsList, TabsTrigger } from "@radix-ui/react-tabs";
 import { COURSE_PROGRESS_STATUSES, PERMISSIONS } from "@repo/shared";
@@ -540,6 +541,26 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
             />
           </TabsContent>
           <TabsContent value={CourseAdminStatisticsTabs.quizResults}>
+            {quizSearchParams.quizId ? (
+              <QuizReport
+                key={JSON.stringify([
+                  courseId,
+                  quizSearchParams.quizId,
+                  language,
+                  groupId,
+                  quizSearchParams.search,
+                ])}
+                filters={{
+                  courseId,
+                  lessonId: quizSearchParams.quizId,
+                  groupId,
+                  language,
+                  search: quizSearchParams.search,
+                }}
+              />
+            ) : (
+              <p className="mb-3 text-sm text-neutral-600">{t("quizReport.choose")}</p>
+            )}
             <CourseStudentsQuizResultsTable
               courseId={courseId}
               course={course}

@@ -1,4 +1,11 @@
 {
+  "quizReport": {
+    "title": "Detailed quiz report",
+    "print": "Print",
+    "choose": "Choose a quiz to view its report and exports.",
+    "failed": "Could not download the file. Try again.",
+    "scope": "The report and exports use the current group and search. Distribution uses the latest graded result per learner. Question analysis covers all submitted attempts. Times are in Tehran time."
+  },
   "gradebook": {
     "results": "Results and grades",
     "grade": "Final grade",

@@ -1,4 +1,5 @@
-import { Controller, Get, Param, Query, UsePipes } from "@nestjs/common";
+import { exportQuizReport } from "./quiz-report-export";
+import { Header, Controller, Get, Param, Query, UsePipes } from "@nestjs/common";
 import { ApiOperation } from "@nestjs/swagger";
 import { PERMISSIONS, SupportedLanguages } from "@repo/shared";
 import { Type } from "@sinclair/typebox";
@@ -212,6 +213,39 @@ export class CourseStatisticsController {
     return new PaginatedResponse(studentsProgression);
   }
 
+  @Get(":courseId/statistics/quiz-report/:lessonId")
+  @Header("Cache-Control", "private, no-store")
+  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @Validate({
+    request: [
+      { type: "param", name: "courseId", schema: UUIDSchema },
+      { type: "param", name: "lessonId", schema: UUIDSchema },
+      { type: "query", name: "language", schema: supportedLanguagesSchema },
+      { type: "query", name: "groupId", schema: Type.Optional(UUIDSchema) },
+      { type: "query", name: "search", schema: Type.Optional(Type.String({ maxLength: 256 })) },
+      {
+        type: "query",
+        name: "format",
+        schema: Type.Optional(Type.Union([Type.Literal("pdf"), Type.Literal("xlsx")])),
+      },
+    ],
+  })
+  async quizReport(
+    @Param("courseId") courseId: UUIDType,
+    @Param("lessonId") lessonId: UUIDType,
+    @Query("language") language: SupportedLanguages,
+    @Query("groupId") groupId: UUIDType | undefined,
+    @Query("search") search: string | undefined,
+    @Query("format") format: "pdf" | "xlsx" | undefined,
+    @CurrentUser() user: CurrentUserType,
+  ) {
+    const report = await this.courseService.quizReport(
+      { courseId, lessonId, language, groupId, search },
+      user,
+    );
+    if (format) return exportQuizReport(report, format);
+    return new BaseResponse(report);
+  }
   @Get(":courseId/statistics/students-quiz-results")
   @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
   @Validate({

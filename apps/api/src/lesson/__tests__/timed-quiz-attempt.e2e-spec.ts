@@ -823,6 +823,42 @@ describe("Timed quiz attempts (e2e)", () => {
     expect(attempts[0].submissionStatus).toBe(ASSESSMENT_ATTEMPT_SUBMISSION_STATUSES.SUBMITTED);
   });
 
+  it("scopes quiz reporting and Excel to enrolled learners and excludes drafts", async () => {
+    const { author, course, lesson, cookies, allCorrect, questions } = await setupQuiz(10);
+    const owner = await cookieFor(author, app);
+    const other = await setupQuiz(null);
+    const url = "/api/course/" + course.id + "/statistics/quiz-report/";
+    const view = (cookie: string, id = lesson.id, format?: string) =>
+      request(app.getHttpServer())
+        .get(url + id)
+        .set("Cookie", cookie)
+        .query({ language: "en", format });
+    await view(cookies).expect(403);
+    await view(await cookieFor(other.author, app)).expect(403);
+    await view(owner, other.lesson.id).expect(404);
+    expect((await view(owner).expect(200)).body.data.sections[0].rows[0]).toEqual([1, 0, 0, 1]);
+    const { attemptId } = await startAttemptState(cookies, lesson.id);
+    await saveDraft(cookies, lesson.id, attemptId, draftWithFirstCorrect(questions)).expect(200);
+    const open = (await view(owner).expect(200)).body.data.sections;
+    expect(open[0].rows[0]).toEqual([1, 1, 0, 0]);
+    expect(open[5].rows).toEqual([]);
+    await submit(cookies, lesson.id, allCorrect).expect(201);
+    const report = (await view(owner).expect(200)).body.data.sections;
+    expect(report[0].rows[0]).toEqual([1, 1, 1, 0]);
+    expect(report[3].rows[4][1]).toBe(1);
+    expect(report[4].rows[0][3]).toBe(1);
+    expect(report[5].rows[0][3]).toBe("correct");
+    for (const filter of [{ search: "unmatched-name-01999282" }, { groupId: other.course.id }]) {
+      const filtered = (await view(owner).query(filter).expect(200)).body.data.sections;
+      expect(filtered[0].rows[0]).toEqual([0, 0, 0, 0]);
+      expect(filtered[5].rows).toEqual([]);
+      expect(filtered[6].rows).toEqual([]);
+    }
+    await view(cookies, lesson.id, "pdf").expect(403);
+    await view(owner, lesson.id, "xlsx")
+      .expect(200)
+      .expect("Content-Type", /spreadsheetml/);
+  });
   it("guards gradebook corrections, preserves the original and detects concurrent writes", async () => {
     const { author, course, lesson, cookies, allCorrect, student } = await setupQuiz(10);
     const owner = await cookieFor(author, app);
@@ -850,6 +886,13 @@ describe("Timed quiz attempts (e2e)", () => {
       .query({ quizId: lesson.id, language: "en" })
       .expect(200);
     expect((await getLessonView(cookies, lesson.id).expect(200)).body.data.earnedGrade).toBe(16.25);
+    const audit = await request(app.getHttpServer())
+      .get("/api/course/" + course.id + "/statistics/quiz-report/" + lesson.id)
+      .query({ language: "fa" })
+      .set("Cookie", owner)
+      .expect(200);
+    expect(audit.body.data.sections[7].rows).toHaveLength(2);
+    expect(audit.body.data.sections[7].rows[0][5]).toBe(16.25);
     expect(list.body.data[0]).toMatchObject({
       passed: true,
       percentage: 81.25,

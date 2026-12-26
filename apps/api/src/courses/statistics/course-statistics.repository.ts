@@ -1,3 +1,4 @@
+import { readQuizReport, type ReportOptions } from "./quiz-report";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   COURSE_ENROLLMENT,
@@ -363,6 +364,9 @@ export class CourseStatisticsRepository {
     return totalCount;
   }
 
+  quizReport(opts: ReportOptions, tenant: string, scope: CourseStatisticsLearnerScope) {
+    return readQuizReport(this.db, tenant, scope, opts);
+  }
   async findStudentsQuizResults(
     filters: CourseStudentQuizResultsFilters,
     { page, perPage, sort }: CourseStatisticsPageOptions,

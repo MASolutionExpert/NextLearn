@@ -55,7 +55,9 @@ export function QuizGradeCell({ row, disabled }: { row: Row; disabled: boolean }
         COURSE_STUDENTS_QUIZ_RESULTS_QUERY_KEY,
         COURSE_AVERAGE_SCORE_PER_QUIZ_QUERY_KEY,
         COURSE_STATISTICS_QUERY_KEY,
-      ].map((key) => client.invalidateQueries({ queryKey: [key] })),
+      ]
+        .map((key) => client.invalidateQueries({ queryKey: [key] }))
+        .concat(client.invalidateQueries({ queryKey: ["quiz-report"] })),
     );
   const save = useMutation({
     mutationFn: async (grade: number) =>
