@@ -10,14 +10,24 @@ import { ImportUsersModal } from "./ImportUsersModal/ImportUsersModal";
 import type { UsersParams } from "~/api/queries/useUsers";
 
 export function UserCreationActions({
+  groupId,
+  onAdd,
+  beforeSave,
+  initialAction,
+  busy,
   searchParams,
   onClose,
 }: {
+  groupId?: string;
+  onAdd?: () => void;
+  beforeSave?: (action: "add" | "import") => void;
+  initialAction?: string;
+  busy?: boolean;
   searchParams?: UsersParams;
   onClose?: () => void;
 }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialAction === "import");
   const { data: actor } = useCurrentUserSessionSuspense();
   const permissions = actor?.permissions ?? [];
   const admin = permissions.includes(PERMISSIONS.USER_MANAGE);
@@ -31,14 +41,16 @@ export function UserCreationActions({
           ? [SYSTEM_ROLE_SLUGS.TRAINER]
           : []),
       ];
-  if (!roles.length || actor?.isSupportMode) return null;
+  if ((!roles.length && !onAdd) || actor?.isSupportMode) return null;
   return (
     <>
-      {(admin || permissions.includes(PERMISSIONS.USER_IMPORT)) && (
+      {!!roles.length && (admin || permissions.includes(PERMISSIONS.USER_IMPORT)) && (
         <>
           <Button
             data-testid={USERS_PAGE_HANDLES.IMPORT_BUTTON}
-            onClick={() => setOpen(true)}
+            type="button"
+            disabled={busy}
+            onClick={() => (beforeSave ? beforeSave("import") : setOpen(true))}
             className="gap-2"
             variant="outline"
           >
@@ -49,6 +61,7 @@ export function UserCreationActions({
             <ImportUsersModal
               open
               roles={roles}
+              groupId={groupId}
               searchParams={searchParams}
               onClose={() => {
                 setOpen(false);
@@ -58,17 +71,28 @@ export function UserCreationActions({
           )}
         </>
       )}
-      <Button
-        asChild
-        data-testid={USERS_PAGE_HANDLES.CREATE_BUTTON}
-        variant="primary"
-        className="gap-2"
-      >
-        <Link to="/admin/users/new">
-          <Plus className="size-4" aria-hidden />
-          {t("adminUsersView.button.createNew")}
-        </Link>
-      </Button>
+      {onAdd ? (
+        <Button
+          type="button"
+          disabled={busy}
+          onClick={() => (beforeSave ? beforeSave("add") : onAdd())}
+        >
+          <Plus className="size-4" />
+          {t("adminGroupsView.groupAdd")}
+        </Button>
+      ) : (
+        <Button
+          asChild
+          data-testid={USERS_PAGE_HANDLES.CREATE_BUTTON}
+          variant="primary"
+          className="gap-2"
+        >
+          <Link to="/admin/users/new">
+            <Plus className="size-4" aria-hidden />
+            {t("adminUsersView.button.createNew")}
+          </Link>
+        </Button>
+      )}
     </>
   );
 }

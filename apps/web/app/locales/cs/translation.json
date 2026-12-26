@@ -3192,6 +3192,13 @@
     }
   },
   "adminGroupsView": {
+    "groupAdd": "Přidat uživatele",
+    "groupEmpty": "Žádní uživatelé.",
+    "groupJoined": "Člen",
+    "groupAdded": "Uživatel byl přidán do skupiny.",
+    "groupSearch": "Hledat podle jména, identifikačního čísla, telefonu nebo e-mailu",
+    "groupSave": "Před přidáním členů se skupina uloží.",
+    "memberSearch": "Hledat uživatele",
     "name": "Název skupiny",
     "characteristic": "Charakteristický",
     "buttons": {
@@ -3517,6 +3524,8 @@
         "certificatePreviewCourseName": "Název kurzu",
         "enforceLessonSequence": "Vynutit pořadí lekcí",
         "requireSequentialLessons": "Požadovat, aby studenti dokončili lekce v pořadí",
+        "quizRetake": "Povolit opakování kvízu",
+        "quizRetakeHint": "Po vypnutí je povolen jediný pokus. Jinak platí limity a čekací doby kvízu.",
         "enableQuizFeedback": "Zpětná vazba kvízu",
         "enableQuizFeedbackDescription": "Po odeslání kvízu student uvidí, které odpovědi byly správné, nesprávné nebo nezodpovězené.",
         "enableVideoCompletionTracking": "Sledování dokončení videa",

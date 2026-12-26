@@ -106,7 +106,9 @@ export function DataTable<TData>({
                 return (
                   <TableCell
                     key={cell.id}
-                    className={cn("py-2", { "size-12": isSelectCell })}
+                    className={cn("py-2 [overflow-wrap:anywhere] [&_img]:max-w-full", {
+                      "size-12": isSelectCell,
+                    })}
                     onClick={(event) => {
                       if (!isSelectCell || !rowRangeSelection) return;
 

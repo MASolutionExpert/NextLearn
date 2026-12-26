@@ -1,3 +1,4 @@
+import { PERMISSIONS } from "@repo/shared";
 export const COURSES_VIEW_PARAM = "view";
 
 export const COURSES_VIEWS = {
@@ -13,7 +14,17 @@ export const COURSES_TABLE_PATH = `${COURSES_CATALOGUE_PATH}?${new URLSearchPara
   [COURSES_VIEW_PARAM]: COURSES_VIEWS.TABLE,
 })}`;
 
-export const getRequestedCoursesView = (searchParams: URLSearchParams): CoursesView =>
-  searchParams.get(COURSES_VIEW_PARAM) === COURSES_VIEWS.TABLE
-    ? COURSES_VIEWS.TABLE
-    : COURSES_VIEWS.CATALOGUE;
+export const getRequestedCoursesView = (
+  searchParams: URLSearchParams,
+  permissions: readonly string[] = [],
+): CoursesView => {
+  const requested = searchParams.get(COURSES_VIEW_PARAM);
+  if (requested === COURSES_VIEWS.TABLE) return COURSES_VIEWS.TABLE;
+  if (
+    !requested &&
+    (permissions.includes(PERMISSIONS.COURSE_UPDATE) ||
+      permissions.includes(PERMISSIONS.COURSE_UPDATE_OWN))
+  )
+    return COURSES_VIEWS.TABLE;
+  return COURSES_VIEWS.CATALOGUE;
+};

@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { GroupMembers } from "./components/GroupMembers";
 import { useNavigate } from "@remix-run/react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -27,7 +28,7 @@ const CreateGroup = (): ReactElement => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const language = useLanguageStore((state) => state.language);
-  const { mutateAsync: createGroupMutation } = useCreateGroup();
+  const { mutateAsync: createGroupMutation, isPending } = useCreateGroup();
 
   const form = useForm<GroupFormValues>({
     resolver: zodResolver(groupFormSchema),
@@ -88,6 +89,22 @@ const CreateGroup = (): ReactElement => {
               isCreateMode
               selectTestId={GROUP_FORM_HANDLES.LANGUAGE_SELECT}
             />
+          }
+        />
+        <GroupMembers
+          busy={isPending || form.formState.isSubmitting}
+          beforeSave={(action) =>
+            void form.handleSubmit(async (values) => {
+              try {
+                const { data } = await createGroupMutation(values);
+                navigate("/admin/groups/" + data.id, {
+                  replace: true,
+                  state: { memberAction: action },
+                });
+              } catch {
+                /* mutation displays errors */
+              }
+            })()
           }
         />
       </div>

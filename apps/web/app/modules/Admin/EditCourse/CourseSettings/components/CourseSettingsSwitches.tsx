@@ -61,6 +61,7 @@ export const CourseSettingsSwitches = ({
   const testIdBySettingKey: Record<string, string> = {
     repetitionEnabled: COURSE_SETTINGS_HANDLES.REPETITION_SWITCH,
     lessonSequenceEnabled: COURSE_SETTINGS_HANDLES.LESSON_SEQUENCE_SWITCH,
+    quizRetakeEnabled: "quiz-retake-switch",
     quizFeedbackEnabled: COURSE_SETTINGS_HANDLES.QUIZ_FEEDBACK_SWITCH,
     videoCompletionTrackingEnabled: COURSE_SETTINGS_HANDLES.VIDEO_COMPLETION_TRACKING_SWITCH,
     audioCompletionTrackingEnabled: COURSE_SETTINGS_HANDLES.AUDIO_COMPLETION_TRACKING_SWITCH,
@@ -84,6 +85,16 @@ export const CourseSettingsSwitches = ({
       isEnabled: data?.quizFeedbackEnabled,
       onToggle: handleQuizFeedbackToggle,
       ariaLabel: t("adminCourseView.settings.other.enableQuizFeedback"),
+    },
+    {
+      key: "quizRetakeEnabled",
+      feature: COURSE_FEATURE.QUIZ_FEEDBACK_SETTING,
+      label: t("adminCourseView.settings.other.quizRetake"),
+      description: t("adminCourseView.settings.other.quizRetakeHint"),
+      isEnabled: data?.quizRetakeEnabled ?? true,
+      onToggle: (value: boolean) =>
+        updateCourseSettings({ courseId, data: { quizRetakeEnabled: value } }),
+      ariaLabel: t("adminCourseView.settings.other.quizRetake"),
     },
     {
       key: "videoCompletionTrackingEnabled",

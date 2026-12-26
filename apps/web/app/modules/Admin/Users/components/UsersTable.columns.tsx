@@ -32,10 +32,12 @@ const BadgeList = ({ labels, visibleCount }: BadgeListProps) => {
   const hiddenLabels = labels.slice(visibleCount);
 
   return (
-    <div className="flex gap-1">
+    <div className="flex min-w-0 max-w-44 gap-1">
       {visibleLabels.map(({ id, label }) => (
-        <Badge key={id} variant="secondary">
-          {label}
+        <Badge key={id} className="min-w-0 max-w-full" variant="secondary">
+          <bdi className="truncate" title={label}>
+            {label}
+          </bdi>
         </Badge>
       ))}
       {hiddenLabels.length > 0 && (
@@ -46,7 +48,7 @@ const BadgeList = ({ labels, visibleCount }: BadgeListProps) => {
                 +{hiddenLabels.length}
               </Badge>
             </TooltipTrigger>
-            <TooltipContent className="rounded-lg p-2">
+            <TooltipContent className="max-w-[min(85vw,24rem)] rounded-lg p-2 [&_div]:whitespace-normal [&_span]:break-all">
               <div className="flex flex-col gap-1 !px-0">
                 {hiddenLabels.map(({ id, label }) => (
                   <Badge key={id} variant="secondary">
@@ -84,14 +86,37 @@ export const getUsersTableColumns = ({
   }),
   {
     accessorKey: "firstName",
+    cell: ({ row }) => (
+      <bdi
+        dir="auto"
+        className="block truncate max-w-full w-28"
+        title={row.original.firstName ?? ""}
+      >
+        {row.original.firstName || "—"}
+      </bdi>
+    ),
     header: sortableHeader(t("adminUsersView.field.firstName"), USERS_PAGE_HANDLES.SORT_FIRST_NAME),
   },
   {
     accessorKey: "lastName",
+    cell: ({ row }) => (
+      <bdi
+        dir="auto"
+        className="block truncate max-w-full w-32"
+        title={row.original.lastName ?? ""}
+      >
+        {row.original.lastName || "—"}
+      </bdi>
+    ),
     header: sortableHeader(t("adminUsersView.field.lastName"), USERS_PAGE_HANDLES.SORT_LAST_NAME),
   },
   {
     accessorKey: "email",
+    cell: ({ row }) => (
+      <bdi dir="ltr" className="block truncate max-w-full w-44" title={row.original.email ?? ""}>
+        {row.original.email || "—"}
+      </bdi>
+    ),
     header: sortableHeader(t("adminUsersView.field.email"), USERS_PAGE_HANDLES.SORT_EMAIL),
   },
   {

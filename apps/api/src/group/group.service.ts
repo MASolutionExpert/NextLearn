@@ -459,7 +459,7 @@ export class GroupService {
   async setUserGroups(
     groupIds: UUIDType[],
     userId: UUIDType,
-    options: { actor?: CurrentUserType; db?: DatabasePg } = {},
+    options: { actor?: CurrentUserType; db?: DatabasePg; append?: boolean } = {},
   ) {
     const actor = options.actor;
     const db = options.db ?? this.db;
@@ -477,7 +477,7 @@ export class GroupService {
         groupIds,
         userId,
         trx,
-        { isManualChange: Boolean(actor) },
+        { isManualChange: Boolean(actor), append: options.append },
       );
 
       await this.syncUserGroupEnrollment(userId, groupIdsToAssign, groupIdsToRemove, trx);
@@ -543,7 +543,7 @@ export class GroupService {
     groupIds: UUIDType[],
     userId: UUIDType,
     trx: DatabasePg,
-    options: { isManualChange: boolean },
+    options: { isManualChange: boolean; append?: boolean },
   ): Promise<UserGroupAssignmentResult> {
     const requestedGroupIds = [...new Set(groupIds)];
     const userMemberships =
@@ -571,9 +571,9 @@ export class GroupService {
     );
     const requestedGroupIdSet = new Set(requestedGroupIds);
     const groupIdsToInsert = requestedGroupIds.filter((groupId) => !currentGroupIds.has(groupId));
-    const groupIdsToRemove = [...currentGroupIds].filter(
-      (groupId) => !requestedGroupIdSet.has(groupId),
-    );
+    const groupIdsToRemove = options.append
+      ? []
+      : [...currentGroupIds].filter((groupId) => !requestedGroupIdSet.has(groupId));
 
     if (options.isManualChange) {
       await this.assertGroupMembershipNotManagedByDirectory(

@@ -14,6 +14,7 @@ import type { CreateUserBody } from "~/api/generated-api";
 
 type CreateUserOptions = {
   data: CreateUserBody;
+  groupId?: string;
 };
 
 export function useCreateUser() {
@@ -22,7 +23,10 @@ export function useCreateUser() {
 
   return useMutation({
     mutationFn: async (options: CreateUserOptions) => {
-      const response = await ApiClient.api.userControllerCreateUser(options.data);
+      const response = await ApiClient.api.userControllerCreateUser(
+        options.data,
+        options.groupId ? { groupId: options.groupId } : undefined,
+      );
 
       await queryClient.invalidateQueries({ queryKey: ["users"] });
       await queryClient.invalidateQueries({

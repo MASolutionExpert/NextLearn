@@ -596,7 +596,7 @@ export class CourseEditingService {
       );
     }
 
-    if (settings.quizFeedbackEnabled !== undefined) {
+    if (settings.quizFeedbackEnabled !== undefined || settings.quizRetakeEnabled !== undefined) {
       this.courseFeaturePolicyService.assertFeatureEnabled(
         course.courseType,
         COURSE_FEATURE.QUIZ_FEEDBACK_SETTING,

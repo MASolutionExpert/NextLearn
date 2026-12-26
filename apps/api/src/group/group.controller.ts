@@ -245,16 +245,21 @@ export class GroupController {
   @Validate({
     request: [
       { type: "query", name: "userId", schema: UUIDSchema },
+      { type: "query", name: "mode", required: false, schema: Type.Literal("append") },
       { type: "body", name: "groupIds", schema: Type.Array(UUIDSchema) },
     ],
     response: baseResponse(Type.Object({ message: Type.String() })),
   })
   async setUserGroups(
     @Query("userId") userId: UUIDType,
+    @Query("mode") mode: "append" | undefined,
     @Body() groupIds: UUIDType[],
     @CurrentUser() currentUser: CurrentUserType,
   ): Promise<BaseResponse<{ message: string }>> {
-    await this.groupService.setUserGroups(groupIds, userId, { actor: currentUser });
+    await this.groupService.setUserGroups(groupIds, userId, {
+      actor: currentUser,
+      append: mode === "append",
+    });
 
     return new BaseResponse({ message: "User assigned successfully" });
   }

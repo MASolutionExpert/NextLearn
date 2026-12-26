@@ -23,13 +23,13 @@ const renderInRouter = (element: JSX.Element) => {
 };
 
 describe("navigation items keyboard order", () => {
-  it("retains a disabled destination without a navigable link", async () => {
+  it("hides disabled destinations", async () => {
     renderInRouter(
       <menu>
         <NavigationMenuItem item={{ ...item, disabled: true }} setIsMobileNavOpen={vi.fn()} />
       </menu>,
     );
-    expect(await screen.findByRole("button", { name: "Courses" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Courses" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link")).toBeNull();
   });
   it("gives a menu item a single Tab stop", async () => {

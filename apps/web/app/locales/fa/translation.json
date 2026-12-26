@@ -2731,7 +2731,7 @@
       "createNew": "ایجاد جدید",
       "deleteSelected": "انتخاب انتخاب شده",
       "edit": "ویرایش",
-      "import": "کاربران واردات",
+      "import": "وارد کردن کاربران",
       "bulkEdit": "ویرایش گروهی",
       "permissionsMatrix": "مدیریت مجوزها"
     },
@@ -2948,8 +2948,8 @@
         "passwordCreation": "ایجاد ایمیل رمز عبور",
         "archive": "حساب کاربری Archive User account",
         "confirmation": "آیا مطمئن هستید که می خواهید ادامه دهید؟",
-        "import": "کاربران واردات",
-        "importResult": "نتیجه واردات"
+        "import": "وارد کردن کاربران",
+        "importResult": "نتیجه ورود کاربران"
       },
       "button": {
         "delete": "حذف",
@@ -2974,7 +2974,7 @@
         "archive": "آیا مطمئن هستید که می خواهید این حساب ها را بایگانی کنید؟",
         "import": "فایل CSV یا XLSX را مطابق نمونه بارگذاری کنید.",
         "noUsersImported": "هیچ کاربری وارد نشد.",
-        "noUsersSkipped": "هیچ کاربرانی از دست نرفته اند."
+        "noUsersSkipped": "هیچ ردیفی رد نشد."
       },
       "placeholder": {
         "group": "انتخاب گروه",
@@ -3250,11 +3250,18 @@
     }
   },
   "adminGroupsView": {
+    "groupAdd": "افزودن کاربر",
+    "groupEmpty": "کاربری پیدا نشد.",
+    "groupJoined": "عضو گروه",
+    "groupAdded": "کاربر به گروه اضافه شد.",
+    "groupSearch": "جستجو با نام، کد ملی، موبایل یا ایمیل",
+    "groupSave": "ابتدا گروه ذخیره می‌شود، سپس می‌توانید اعضا را اضافه کنید.",
+    "memberSearch": "جستجوی کاربران",
     "name": "نام گروه",
-    "characteristic": "ویژگی های شخصیتی",
+    "characteristic": "ویژگی‌های گروه",
     "buttons": {
       "create": "ایجاد جدید",
-      "deleteSelected": "انتخاب انتخاب شده"
+      "deleteSelected": "حذف گروه‌های انتخاب‌شده"
     },
     "groupSelect": {
       "label": "انتخاب گروه ها",
@@ -3263,25 +3270,25 @@
     "newGroup": {
       "header": "ایجاد گروه جدید",
       "card": {
-        "header": "جزئیات اطلاعات",
-        "subheader": "نام گروه خود و ویژگی های آنها را تعریف کنید",
-        "footer": "به یاد داشته باشید، آیزن در مکالمات از آن استفاده خواهد کرد."
+        "header": "اطلاعات گروه",
+        "subheader": "نام و ویژگی‌های گروه را وارد کنید.",
+        "footer": "دستیار هوش مصنوعی می‌تواند از ویژگی‌های گروه در مکالمات استفاده کند."
       },
       "fields": {
         "name": "نام",
-        "characteristic": "ویژگی های شخصیتی"
+        "characteristic": "ویژگی‌های گروه"
       },
       "cancel": "انصراف",
-      "submit": "انتشار"
+      "submit": "ذخیره گروه"
     },
     "updateGroup": {
-      "header": "به روز رسانی گروه",
+      "header": "ویرایش گروه",
       "fields": {
         "name": "نام",
         "description": "توضیحات"
       },
-      "submit": "گروه Edit Group",
-      "groupUpdatedSuccessfully": "گروه به روز رسانی با موفقیت",
+      "submit": "ذخیره تغییرات گروه",
+      "groupUpdatedSuccessfully": "تغییرات گروه ذخیره شد.",
       "groupNotFound": "گروه پیدا نشد"
     },
     "language": {
@@ -3301,7 +3308,7 @@
     "breadcrumbs": {
       "groups": "گروه‌ها",
       "createNew": "ایجاد جدید",
-      "editGroup": "گروه Edit Group",
+      "editGroup": "ذخیره تغییرات گروه",
       "back": "بازگشت"
     }
   },
@@ -3392,7 +3399,7 @@
       "featureUnavailable": {
         "curriculum": "ویرایش برنامه درسی برای دوره‌های SCORM در دسترس نیست.",
         "lessonSequence": "اجرای توالی درس برای دوره‌های SCORM در دسترس نیست.",
-        "quizFeedback": "تنظیمات بازخورد Quiz برای دوره‌های SCORM در دسترس نیست.",
+        "quizFeedback": "تنظیمات بازخورد آزمون برای دوره‌های SCORM در دسترس نیست.",
         "videoCompletionTracking": "ردیابی تکمیل ویدئو برای دوره‌های SCORM در دسترس نیست.",
         "audioCompletionTracking": "پیگیری اتمام صدا برای دوره‌های SCORM در دسترس نیست."
       },
@@ -3575,8 +3582,10 @@
         "certificatePreviewCourseName": "نام دوره",
         "enforceLessonSequence": "آموزش مقدماتی",
         "requireSequentialLessons": "نیاز به دانش آموزان برای تکمیل درس به منظور",
-        "enableQuizFeedback": "بازخورد Quiz",
-        "enableQuizFeedbackDescription": "پس از ارسال آزمون، دانش آموز خواهد دید که چه پاسخ درست، نادرست و یا بدون پاسخ است.",
+        "quizRetake": "اجازه شرکت مجدد در آزمون",
+        "quizRetakeHint": "با خاموش کردن این گزینه هر آزمون فقط یک بار قابل انجام است. در حالت روشن محدودیت تعداد و فاصله تلاش‌های هر آزمون اعمال می‌شود.",
+        "enableQuizFeedback": "بازخورد آزمون",
+        "enableQuizFeedbackDescription": "پس از ثبت آزمون، دانشجو پاسخ‌های درست، نادرست و سؤال‌های بی‌پاسخ را می‌بیند.",
         "enableVideoCompletionTracking": "پیگیری تکمیل ویدئو",
         "enableVideoCompletionTrackingDescription": "نیاز به دانش آموزان برای تماشای حداقل 90٪ از هر ویدیو در یک درس قبل از آن که به عنوان تکمیل شده است.",
         "archiveCourseDescription": "بایگانی ها دوره را از کاتالوگ پنهان می کنند و خود ثبت های جدید را مسدود می کنند. دانش آموزان ثبت شده دسترسی دارند.",
@@ -6152,7 +6161,7 @@
     "promotionCodeDetails": "ویژگی های Code",
     "createPromotionCode": "ایجاد کد ارتقاء",
     "groups": "گروه‌ها",
-    "editGroup": "گروه Edit Group",
+    "editGroup": "ذخیره تغییرات گروه",
     "createGroup": "گروه Create Group",
     "editCourse": "دوره Edit Course",
     "createNewCategory": "ایجاد گروه جدید",
@@ -10563,8 +10572,8 @@
     "loadError": "فهرست پاسخ‌ها بارگیری نشد. صفحه را دوباره بارگیری کنید."
   },
   "coursesViewToggle": {
-    "label": "دوره‌های آموزشی View",
-    "catalogue": "کاتالوگ کاتالوگ",
+    "label": "نمای دوره‌ها",
+    "catalogue": "کاتالوگ دوره‌ها",
     "table": "مدیریت دوره",
     "list": "فهرست دوره"
   },

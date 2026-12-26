@@ -971,6 +971,7 @@ export class LessonService {
     let attempts = accessCourseLessonWithDetails.attempts ?? 1;
 
     if (
+      quizSettings?.quizRetakeEnabled === false ||
       !isQuizAccessAllowed(
         attempts,
         quizSettings?.attemptsLimit,

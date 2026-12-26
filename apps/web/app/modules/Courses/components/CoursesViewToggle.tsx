@@ -83,7 +83,7 @@ export function CoursesViewToggle({ active, className }: CoursesViewToggleProps)
   const viewOptions: CoursesViewOption[] = [
     {
       view: COURSES_VIEWS.CATALOGUE,
-      path: COURSES_CATALOGUE_PATH,
+      path: COURSES_CATALOGUE_PATH + "?view=catalogue",
       label: t("coursesViewToggle.catalogue"),
       Icon: BookOpen,
     },

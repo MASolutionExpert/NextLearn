@@ -3186,6 +3186,13 @@
     }
   },
   "adminGroupsView": {
+    "groupAdd": "Benutzer hinzufügen",
+    "groupEmpty": "Keine Benutzer gefunden.",
+    "groupJoined": "Mitglied",
+    "groupAdded": "Benutzer zur Gruppe hinzugefügt.",
+    "groupSearch": "Nach Name, nationaler ID, Mobilnummer oder E-Mail suchen",
+    "groupSave": "Die Gruppe wird vor dem Hinzufügen von Mitgliedern gespeichert.",
+    "memberSearch": "Benutzer suchen",
     "name": "Gruppenname",
     "characteristic": "Merkmal",
     "buttons": {
@@ -3511,6 +3518,8 @@
         "certificatePreviewCourseName": "Kursname",
         "enforceLessonSequence": "Unterrichtsreihenfolge erzwingen",
         "requireSequentialLessons": "Fordern Sie die Schüler auf, die Lektionen der Reihe nach abzuschließen",
+        "quizRetake": "Weitere Quizversuche erlauben",
+        "quizRetakeHint": "Wenn deaktiviert, ist nur ein Versuch möglich. Sonst gelten die Limits und Wartezeiten des Quiz.",
         "enableQuizFeedback": "Quiz-Feedback",
         "enableQuizFeedbackDescription": "Nach dem Absenden des Quiz sieht der Schüler, welche Antworten richtig, falsch oder unbeantwortet waren.",
         "enableVideoCompletionTracking": "Video-Abschlussverfolgung",

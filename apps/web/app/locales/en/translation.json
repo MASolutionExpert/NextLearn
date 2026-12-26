@@ -3248,6 +3248,13 @@
     }
   },
   "adminGroupsView": {
+    "groupAdd": "Add user",
+    "groupEmpty": "No matching users.",
+    "groupJoined": "Member",
+    "groupAdded": "User added to group.",
+    "groupSearch": "Search by name, national ID, mobile or email",
+    "groupSave": "The group will be saved before adding members.",
+    "memberSearch": "Find users",
     "name": "Group name",
     "characteristic": "Characteristic",
     "buttons": {
@@ -3573,6 +3580,8 @@
         "certificatePreviewCourseName": "Course Name",
         "enforceLessonSequence": "Enforce lesson sequence",
         "requireSequentialLessons": "Require students to complete lessons in order",
+        "quizRetake": "Allow quiz retakes",
+        "quizRetakeHint": "Off allows one attempt per quiz. When on, each quiz’s attempt and cooldown limits still apply.",
         "enableQuizFeedback": "Quiz feedback",
         "enableQuizFeedbackDescription": "After submitting the quiz, the student will see which answers were correct, incorrect, or unanswered.",
         "enableVideoCompletionTracking": "Video completion tracking",

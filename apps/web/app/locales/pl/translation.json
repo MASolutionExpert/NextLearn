@@ -3436,6 +3436,13 @@
     }
   },
   "adminGroupsView": {
+    "groupAdd": "Dodaj użytkownika",
+    "groupEmpty": "Brak użytkowników.",
+    "groupJoined": "Członek",
+    "groupAdded": "Dodano użytkownika do grupy.",
+    "groupSearch": "Szukaj po nazwisku, numerze identyfikacyjnym, telefonie lub e-mailu",
+    "groupSave": "Grupa zostanie zapisana przed dodaniem członków.",
+    "memberSearch": "Szukaj użytkowników",
     "name": "Nazwa grupy",
     "characteristic": "Charakterystyka",
     "groupSelect": {
@@ -3764,6 +3771,8 @@
         "certificatePreviewCourseName": "Nazwa kursu",
         "enforceLessonSequence": "Wymuś sekwencję lekcji",
         "requireSequentialLessons": "Wymagaj ukończenia lekcji w kolejności",
+        "quizRetake": "Zezwalaj na powtarzanie quizu",
+        "quizRetakeHint": "Po wyłączeniu dozwolona jest jedna próba. Po włączeniu obowiązują limity i przerwy danego quizu.",
         "enableQuizFeedback": "Feedback po quizie",
         "enableQuizFeedbackDescription": "Po przesłaniu quizu student zobaczy, które odpowiedzi były poprawne, niepoprawne lub pominięte.",
         "enableVideoCompletionTracking": "Śledzenie ukończenia wideo",

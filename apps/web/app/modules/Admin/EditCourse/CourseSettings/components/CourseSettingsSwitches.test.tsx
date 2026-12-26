@@ -92,6 +92,22 @@ describe("CourseSettingsSwitches", () => {
     expect(quizFeedbackSwitch).not.toBeChecked();
   });
 
+  it("calls updateCourseSettings when quiz retakes switch is toggled", async () => {
+    const user = userEvent.setup();
+
+    renderWith({ withQuery: true }).render(<CourseSettingsSwitches courseId="test-course-id" />);
+
+    const quizRetakeSwitch = screen.getByLabelText(/quiz retakes/i);
+    await user.click(quizRetakeSwitch);
+
+    await waitFor(() => {
+      expect(mockMutate).toHaveBeenCalledWith({
+        courseId: "test-course-id",
+        data: { quizRetakeEnabled: false },
+      });
+    });
+  });
+
   it("calls updateCourseSettings when quiz feedback switch is toggled", async () => {
     const user = userEvent.setup();
 

@@ -16,6 +16,7 @@ import type { CertificateValiditySetting } from "@repo/shared";
 type UpdateCourseSettingsBody = {
   repetitionEnabled?: boolean;
   lessonSequenceEnabled?: boolean;
+  quizRetakeEnabled?: boolean;
   quizFeedbackEnabled?: boolean;
   videoCompletionTrackingEnabled?: boolean;
   audioCompletionTrackingEnabled?: boolean;

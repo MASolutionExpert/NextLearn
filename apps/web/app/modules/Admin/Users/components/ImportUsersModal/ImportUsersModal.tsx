@@ -11,18 +11,28 @@ import type { UsersParams } from "~/api/queries/useUsers";
 
 interface ImportUsersModalProps {
   roles?: string[];
+  groupId?: string;
   open: boolean;
   onClose: () => void;
   searchParams?: UsersParams;
 }
 
-export const ImportUsersModal = ({ open, onClose, searchParams, roles }: ImportUsersModalProps) => {
+export const ImportUsersModal = ({
+  open,
+  onClose,
+  searchParams,
+  roles,
+  groupId,
+}: ImportUsersModalProps) => {
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | undefined>(undefined);
 
   const [importUsersResult, setImportUsersResult] = useState<ImportUsersResponse | null>(null);
 
-  const { mutate: importUsers, isPending: isImportingUsers } = useImportUsers(searchParams);
+  const { mutate: importUsers, isPending: isImportingUsers } = useImportUsers(
+    searchParams,
+    groupId,
+  );
 
   const handleUsersImport = () => {
     if (!file || isImportingUsers) return;

@@ -76,6 +76,15 @@ const createUserFormSchema = (t: TFunction) =>
 type FormValues = z.infer<ReturnType<typeof createUserFormSchema>>;
 
 export default function CreateNewUserPage() {
+  return <UserCreationForm />;
+}
+export function UserCreationForm({
+  groupId,
+  onCreated,
+}: {
+  groupId?: string;
+  onCreated?: () => void;
+}) {
   const navigate = useNavigate();
 
   const { t } = useTranslation();
@@ -117,13 +126,15 @@ export default function CreateNewUserPage() {
   const onSubmit = (values: FormValues) => {
     const data = { ...values, password: values.password || undefined };
     return createUser({
+      ...(groupId ? { groupId } : {}),
       data: limited
         ? { ...data, roleSlugs: values.roleSlugs.slice(0, 1), managedGroupIds: [] }
         : data,
     })
       .then(() => {
         queryClient.invalidateQueries({ queryKey: ALL_COURSES_QUERY_KEY });
-        navigate("/admin/users");
+        if (onCreated) onCreated();
+        else navigate("/admin/users");
       })
       .catch(() => undefined);
   };
@@ -136,267 +147,266 @@ export default function CreateNewUserPage() {
     { title: t("adminUsersView.breadcrumbs.createNew"), href: "/admin/users/new" },
   ];
 
-  return (
-    <PageWrapper breadcrumbs={breadcrumbs}>
-      <div className="flex flex-col gap-y-6" data-testid={CREATE_USER_PAGE_HANDLES.PAGE}>
-        <div className="rounded-xl border bg-gradient-to-r from-neutral-50 to-background p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-neutral-900">
-            <UserPlus className="size-7 text-primary-700" />
-            <h2 className="h4 text-neutral-950">{t("adminUserView.header")}</h2>
-          </div>
+  const content = (
+    <div className="flex flex-col gap-y-6" data-testid={CREATE_USER_PAGE_HANDLES.PAGE}>
+      <div className="rounded-xl border bg-gradient-to-r from-neutral-50 to-background p-5 shadow-sm">
+        <div className="flex items-center gap-2 text-neutral-900">
+          <UserPlus className="size-7 text-primary-700" />
+          <h2 className="h4 text-neutral-950">{t("adminUserView.header")}</h2>
         </div>
-        <Form {...form}>
-          <form
-            noValidate
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="rounded-xl border bg-background p-5 shadow-sm"
-          >
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <h3 className="h5 text-neutral-950">{t("adminUserView.editUserHeader")}</h3>
-              <Button
-                data-testid={CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON}
-                type="submit"
-                disabled={isPending || form.formState.isSubmitting}
-                className="min-w-28"
-              >
-                {t("adminUserView.button.createUser")}
-              </Button>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <FormField
-                control={form.control}
-                name="firstName"
-                render={({ field }) => (
-                  <FormItem>
-                    <Label htmlFor="firstName">{t("adminUserView.field.firstName")}</Label>
-                    <FormControl>
-                      <Input
-                        id="firstName"
-                        data-testid={CREATE_USER_PAGE_HANDLES.FIRST_NAME_INPUT}
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="lastName"
-                render={({ field }) => (
-                  <FormItem>
-                    <Label htmlFor="lastName">{t("adminUserView.field.lastName")}</Label>
-                    <FormControl>
-                      <Input
-                        id="lastName"
-                        data-testid={CREATE_USER_PAGE_HANDLES.LAST_NAME_INPUT}
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="nationalId"
-                render={({ field }) => (
-                  <FormItem className="md:col-span-2">
-                    <Label htmlFor="nationalId">{t("identity.label")}</Label>
-                    <FormControl>
-                      <Input
-                        id="nationalId"
-                        type="text"
-                        inputMode="numeric"
-                        dir="ltr"
-                        autoComplete="off"
-                        maxLength={10}
-                        required
-                        className="text-left"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              {(["phone", "password"] as const).map((name) => (
-                <FormField
-                  key={name}
-                  control={form.control}
-                  name={name}
-                  render={({ field }) => (
-                    <FormItem className="md:col-span-2">
-                      <Label htmlFor={name}>
-                        {t(name === "phone" ? "accessPhone.phone" : "accessPhone.password")}
-                      </Label>
-                      <FormControl>
-                        <Input
-                          id={name}
-                          dir="ltr"
-                          className="text-left"
-                          type={name === "phone" ? "tel" : "password"}
-                          autoComplete={name === "phone" ? "tel" : "new-password"}
-                          required={name === "phone"}
-                          maxLength={name === "phone" ? 24 : 64}
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              ))}
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem className="md:col-span-2">
-                    <Label htmlFor="email">{t("accessPhone.email")}</Label>
-                    <FormControl>
-                      <Input
-                        id="email"
-                        data-testid={CREATE_USER_PAGE_HANDLES.EMAIL_INPUT}
-                        type="email"
-                        dir="ltr"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="roleSlugs"
-                render={({ field }) => (
-                  <FormItem>
-                    <Label>{t("adminUsersView.dropdown.roles")}</Label>
-                    <FormControl>
-                      {limited ? (
-                        <Select
-                          value={field.value[0]}
-                          disabled={choices.length < 2}
-                          onValueChange={(value) => field.onChange([value])}
-                        >
-                          <SelectTrigger data-testid={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {choices.map((slug) => (
-                              <SelectItem
-                                key={slug}
-                                value={slug}
-                                data-testid={CREATE_USER_PAGE_HANDLES.roleOption(slug)}
-                              >
-                                {t(`common.roles.${slug}`)}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      ) : (
-                        <UserMultiSelect
-                          testId={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}
-                          getOptionTestId={(option) =>
-                            CREATE_USER_PAGE_HANDLES.roleOption(option.value)
-                          }
-                          value={field.value ?? []}
-                          options={roles.map((role) => ({
-                            value: role.slug,
-                            label: getRoleLabel(role.slug, t, roles),
-                          }))}
-                          onChange={field.onChange}
-                          placeholder={t("adminUsersView.filters.placeholder.roles")}
-                        />
-                      )}
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="language"
-                render={({ field }) => (
-                  <FormItem>
-                    <Label htmlFor="language">{t("adminUserView.field.language")}</Label>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger
-                          id="language"
-                          data-testid={CREATE_USER_PAGE_HANDLES.LANGUAGE_SELECT}
-                        >
-                          <SelectValue placeholder={t("adminUserView.placeholder.language")} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {Object.values(SUPPORTED_LANGUAGES).map((lang) => (
-                          <SelectItem
-                            key={lang}
-                            value={lang}
-                            data-testid={CREATE_USER_PAGE_HANDLES.languageOption(lang)}
-                          >
-                            {t(`common.languages.${lang}`)}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            {isGroupManager && (
-              <section className="mt-6 border-t border-neutral-200 pt-5">
-                <div className="mb-4 flex items-center gap-2">
-                  <h4 className="h6 text-neutral-950">{t("adminUserView.field.managedGroups")}</h4>
-                  <TooltipProvider delayDuration={0}>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button
-                          type="button"
-                          className="rounded-full text-neutral-500 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                          aria-label={t("adminUserView.managedGroupsTooltip")}
-                        >
-                          <Info className="size-4" />
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent className="max-w-xs">
-                        {t("adminUserView.managedGroupsTooltip")}
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </div>
-                <FormField
-                  control={form.control}
-                  name="managedGroupIds"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <UserMultiSelect
-                          testId={CREATE_USER_PAGE_HANDLES.MANAGED_GROUPS_SELECT}
-                          getOptionTestId={(option) =>
-                            CREATE_USER_PAGE_HANDLES.managedGroupOption(option.value)
-                          }
-                          value={field.value ?? []}
-                          options={groups.map((group) => ({
-                            value: group.id,
-                            label: group.name,
-                          }))}
-                          onChange={field.onChange}
-                          placeholder={t("adminUserView.placeholder.managedGroups")}
-                          emptyIndicator={<p>{t("adminGroupsView.groupSelect.noGroups")}</p>}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </section>
-            )}
-          </form>
-        </Form>
       </div>
-    </PageWrapper>
+      <Form {...form}>
+        <form
+          noValidate
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="rounded-xl border bg-background p-5 shadow-sm"
+        >
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h3 className="h5 text-neutral-950">{t("adminUserView.editUserHeader")}</h3>
+            <Button
+              data-testid={CREATE_USER_PAGE_HANDLES.SUBMIT_BUTTON}
+              type="submit"
+              disabled={isPending || form.formState.isSubmitting}
+              className="min-w-28"
+            >
+              {t("adminUserView.button.createUser")}
+            </Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="firstName"
+              render={({ field }) => (
+                <FormItem>
+                  <Label htmlFor="firstName">{t("adminUserView.field.firstName")}</Label>
+                  <FormControl>
+                    <Input
+                      id="firstName"
+                      data-testid={CREATE_USER_PAGE_HANDLES.FIRST_NAME_INPUT}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="lastName"
+              render={({ field }) => (
+                <FormItem>
+                  <Label htmlFor="lastName">{t("adminUserView.field.lastName")}</Label>
+                  <FormControl>
+                    <Input
+                      id="lastName"
+                      data-testid={CREATE_USER_PAGE_HANDLES.LAST_NAME_INPUT}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="nationalId"
+              render={({ field }) => (
+                <FormItem className="md:col-span-2">
+                  <Label htmlFor="nationalId">{t("identity.label")}</Label>
+                  <FormControl>
+                    <Input
+                      id="nationalId"
+                      type="text"
+                      inputMode="numeric"
+                      dir="ltr"
+                      autoComplete="off"
+                      maxLength={10}
+                      required
+                      className="text-left"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            {(["phone", "password"] as const).map((name) => (
+              <FormField
+                key={name}
+                control={form.control}
+                name={name}
+                render={({ field }) => (
+                  <FormItem className="md:col-span-2">
+                    <Label htmlFor={name}>
+                      {t(name === "phone" ? "accessPhone.phone" : "accessPhone.password")}
+                    </Label>
+                    <FormControl>
+                      <Input
+                        id={name}
+                        dir="ltr"
+                        className="text-left"
+                        type={name === "phone" ? "tel" : "password"}
+                        autoComplete={name === "phone" ? "tel" : "new-password"}
+                        required={name === "phone"}
+                        maxLength={name === "phone" ? 24 : 64}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            ))}
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem className="md:col-span-2">
+                  <Label htmlFor="email">{t("accessPhone.email")}</Label>
+                  <FormControl>
+                    <Input
+                      id="email"
+                      data-testid={CREATE_USER_PAGE_HANDLES.EMAIL_INPUT}
+                      type="email"
+                      dir="ltr"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="roleSlugs"
+              render={({ field }) => (
+                <FormItem>
+                  <Label>{t("adminUsersView.dropdown.roles")}</Label>
+                  <FormControl>
+                    {limited ? (
+                      <Select
+                        value={field.value[0]}
+                        disabled={choices.length < 2}
+                        onValueChange={(value) => field.onChange([value])}
+                      >
+                        <SelectTrigger data-testid={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {choices.map((slug) => (
+                            <SelectItem
+                              key={slug}
+                              value={slug}
+                              data-testid={CREATE_USER_PAGE_HANDLES.roleOption(slug)}
+                            >
+                              {t(`common.roles.${slug}`)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <UserMultiSelect
+                        testId={CREATE_USER_PAGE_HANDLES.ROLE_SELECT}
+                        getOptionTestId={(option) =>
+                          CREATE_USER_PAGE_HANDLES.roleOption(option.value)
+                        }
+                        value={field.value ?? []}
+                        options={roles.map((role) => ({
+                          value: role.slug,
+                          label: getRoleLabel(role.slug, t, roles),
+                        }))}
+                        onChange={field.onChange}
+                        placeholder={t("adminUsersView.filters.placeholder.roles")}
+                      />
+                    )}
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="language"
+              render={({ field }) => (
+                <FormItem>
+                  <Label htmlFor="language">{t("adminUserView.field.language")}</Label>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger
+                        id="language"
+                        data-testid={CREATE_USER_PAGE_HANDLES.LANGUAGE_SELECT}
+                      >
+                        <SelectValue placeholder={t("adminUserView.placeholder.language")} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {Object.values(SUPPORTED_LANGUAGES).map((lang) => (
+                        <SelectItem
+                          key={lang}
+                          value={lang}
+                          data-testid={CREATE_USER_PAGE_HANDLES.languageOption(lang)}
+                        >
+                          {t(`common.languages.${lang}`)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          {isGroupManager && (
+            <section className="mt-6 border-t border-neutral-200 pt-5">
+              <div className="mb-4 flex items-center gap-2">
+                <h4 className="h6 text-neutral-950">{t("adminUserView.field.managedGroups")}</h4>
+                <TooltipProvider delayDuration={0}>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        className="rounded-full text-neutral-500 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                        aria-label={t("adminUserView.managedGroupsTooltip")}
+                      >
+                        <Info className="size-4" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      {t("adminUserView.managedGroupsTooltip")}
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              </div>
+              <FormField
+                control={form.control}
+                name="managedGroupIds"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <UserMultiSelect
+                        testId={CREATE_USER_PAGE_HANDLES.MANAGED_GROUPS_SELECT}
+                        getOptionTestId={(option) =>
+                          CREATE_USER_PAGE_HANDLES.managedGroupOption(option.value)
+                        }
+                        value={field.value ?? []}
+                        options={groups.map((group) => ({
+                          value: group.id,
+                          label: group.name,
+                        }))}
+                        onChange={field.onChange}
+                        placeholder={t("adminUserView.placeholder.managedGroups")}
+                        emptyIndicator={<p>{t("adminGroupsView.groupSelect.noGroups")}</p>}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </section>
+          )}
+        </form>
+      </Form>
+    </div>
   );
+  return groupId ? content : <PageWrapper breadcrumbs={breadcrumbs}>{content}</PageWrapper>;
 }

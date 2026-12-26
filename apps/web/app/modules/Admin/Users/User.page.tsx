@@ -175,7 +175,12 @@ const User = () => {
       { data: patch, userId: id },
       {
         onSuccess: () => {
-          reset({ ...data, password: "", nationalId: "", phone: data.phone || user.phone || "" });
+          reset({
+            ...data,
+            password: "",
+            nationalId: data.nationalId || user.nationalId || "",
+            phone: data.phone || user.phone || "",
+          });
           queryClient.invalidateQueries(userQueryOptions(id, language));
           queryClient.invalidateQueries({ queryKey: [ENROLLED_USERS_QUERY_KEY], exact: false });
         },
@@ -269,12 +274,23 @@ const User = () => {
                 {displayedFields.map((field) => {
                   if (
                     !manage &&
-                    !["firstName", "lastName", "roleSlugs", ...(canEdit ? ["email"] : [])].includes(
-                      field,
-                    )
+                    ![
+                      "firstName",
+                      "lastName",
+                      "roleSlugs",
+                      ...(canEdit ? ["email", "nationalId", "phone", "language"] : []),
+                      ...(actor?.permissions.includes(PERMISSIONS.GROUP_READ) ? ["groups"] : []),
+                    ].includes(field)
                   )
                     return null;
                   const admin = actor?.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN);
+                  if (field === "language" && !admin)
+                    return (
+                      <div key={field}>
+                        <Label>{t("adminUserView.field.language")}</Label>
+                        <p>{user.language ? t(`common.languages.${user.language}`) : "—"}</p>
+                      </div>
+                    );
                   if (field === "language")
                     return (
                       admin && (
@@ -304,7 +320,7 @@ const User = () => {
                     );
                   if (field === "password" || field === "nationalId" || field === "phone")
                     return (
-                      admin && (
+                      (admin || (canEdit && field !== "password")) && (
                         <div key={field} className="md:col-span-2">
                           <Label htmlFor={field}>
                             {t(
@@ -325,7 +341,15 @@ const User = () => {
                             autoComplete={field === "password" ? "new-password" : "off"}
                             inputMode={field === "nationalId" ? "numeric" : undefined}
                             maxLength={field === "nationalId" ? 10 : undefined}
-                            defaultValue={field === "phone" ? (user.phone ?? "") : ""}
+                            dir="ltr"
+                            readOnly={!manage}
+                            defaultValue={
+                              field === "phone"
+                                ? (user.phone ?? "")
+                                : field === "nationalId"
+                                  ? (user.nationalId ?? "")
+                                  : ""
+                            }
                             {...register(field, {
                               validate: (v) =>
                                 field === "password"
@@ -337,7 +361,7 @@ const User = () => {
                                     : !v || !!nationalIdOf(v) || t("identity.invalid"),
                             })}
                           />
-                          {field !== "phone" && (
+                          {manage && field !== "phone" && (
                             <p className="mt-1 text-xs text-muted-foreground">
                               {t(
                                 field === "password"
@@ -357,12 +381,21 @@ const User = () => {
                       )
                     );
                   return (
-                    <div key={field} className={field === "email" ? "md:col-span-2" : ""}>
+                    <div
+                      key={field}
+                      className={
+                        field === "email"
+                          ? "min-w-0 md:col-span-2"
+                          : "min-w-0 [overflow-wrap:anywhere]"
+                      }
+                    >
                       <Label htmlFor={field}>{getFieldLabel(field)}</Label>
                       <UserInfo
                         name={field}
                         control={control}
-                        isEditing={manage || (canEdit && field !== "roleSlugs")}
+                        isEditing={
+                          manage || (canEdit && ["email", "firstName", "lastName"].includes(field))
+                        }
                         user={user}
                       />
                     </div>

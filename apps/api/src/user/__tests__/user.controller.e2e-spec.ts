@@ -128,9 +128,11 @@ describe("UsersController (e2e)", () => {
           });
           groups.push(group.id);
         }
-        await baseDb.insert(groupUsers).values(
-          groups.map((groupId) => ({ groupId, userId: user.id, tenantId: testUser.tenantId })),
-        );
+        await baseDb
+          .insert(groupUsers)
+          .values(
+            groups.map((groupId) => ({ groupId, userId: user.id, tenantId: testUser.tenantId })),
+          );
       }
       const pageId = async (sort: string, page: number) => {
         const response = await request(app.getHttpServer())
@@ -193,6 +195,12 @@ describe("UsersController (e2e)", () => {
         isDirectoryManaged: false,
         isRoleOverridden: false,
         hasNationalId: true,
+        nationalId: (
+          await baseDb
+            .select({ id: userNationalIds.nationalId })
+            .from(userNationalIds)
+            .where(eq(userNationalIds.userId, testUser.id))
+        )[0].id,
         language: "en",
         phone: (
           await baseDb

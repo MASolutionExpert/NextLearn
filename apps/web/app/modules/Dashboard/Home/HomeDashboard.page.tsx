@@ -123,8 +123,9 @@ export default function HomeDashboardPage() {
     PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
   ]);
 
+  const availableWidgets = new Set(dashboardSettings?.catalog.map((widget) => widget.type) ?? []);
   const visibleLayout = (isEditing ? draftWidgets : savedWidgets).filter(
-    (widget) => widget.visible !== false,
+    (widget) => widget.visible !== false && availableWidgets.has(widget.id),
   );
   useEffect(() => {
     if (!dashboardSettings || !userId) return;

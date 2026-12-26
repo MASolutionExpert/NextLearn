@@ -179,6 +179,13 @@ export class UserRepository {
     return totalItems;
   }
 
+  async getMemberNationalId(id: UUIDType, tenantId: UUIDType) {
+    const [identity] = await this.db
+      .select({ nationalId: userNationalIds.nationalId })
+      .from(userNationalIds)
+      .where(and(eq(userNationalIds.userId, id), eq(userNationalIds.tenantId, tenantId)));
+    return identity?.nationalId ?? undefined;
+  }
   async findUserWithGroupsById(
     userId: UUIDType,
     language: SupportedLanguages | undefined,

@@ -40,7 +40,7 @@ import { createCategoryFactory } from "../../../test/factory/category.factory";
 import { createChapterFactory } from "../../../test/factory/chapter.factory";
 import { createCourseFactory } from "../../../test/factory/course.factory";
 import { createSettingsFactory } from "../../../test/factory/settings.factory";
-import { createUserFactory } from "../../../test/factory/user.factory";
+import { createUserFactory, fakeMobile, fakeNationalId } from "../../../test/factory/user.factory";
 import { cookieFor, truncateTables } from "../../../test/helpers/test-helpers";
 
 import type { INestApplication } from "@nestjs/common";
@@ -758,6 +758,91 @@ describe("Timed quiz attempts (e2e)", () => {
     expect(attempts[1]).toMatchObject({ id: retake.attemptId, attemptNumber: 2 });
   });
 
+  it("enforces the course retake switch without overwriting quiz limits", async () => {
+    const { student, author, course, cookies, lesson } = await setupQuiz(10);
+    const owner = await cookieFor(author, app);
+    const api = request(app.getHttpServer());
+    const toggle = (v: boolean) =>
+      api
+        .patch("/api/course/settings/" + course.id)
+        .set("Cookie", owner)
+        .field("quizRetakeEnabled", String(v))
+        .expect(200);
+    await toggle(false);
+    const { attemptId } = await startAttemptState(cookies, lesson.id);
+    await expireAttempt(attemptId, pastGrace);
+    await finalizeExpiredAttempt(attemptId, actorFor(student));
+    const retake = () =>
+      api
+        .delete("/api/lesson/delete-student-quiz-answers")
+        .query({ lessonId: lesson.id })
+        .set("Cookie", cookies);
+    await retake().expect(409);
+    await toggle(true);
+    await retake().expect(200);
+  });
+  it("creates a member, returns the identity to the editor and appends groups without replacing them", async () => {
+    const { author, cookies } = await setupQuiz(null);
+    const owner = await cookieFor(author, app);
+    const api = request(app.getHttpServer());
+    const group = async (name: string) =>
+      (
+        await api
+          .post("/api/group")
+          .set("Cookie", owner)
+          .send({ name, language: SUPPORTED_LANGUAGES.EN })
+          .expect(201)
+      ).body.data.id;
+    const first = await group("First group");
+    const second = await group("Second group");
+    const nationalId = fakeNationalId(),
+      phone = fakeMobile();
+    const member = await api
+      .post("/api/user")
+      .query({ groupId: first })
+      .set("Cookie", owner)
+      .send({
+        nationalId,
+        phone,
+        firstName: "Test",
+        lastName: "Member",
+        roleSlugs: [SYSTEM_ROLE_SLUGS.STUDENT],
+      })
+      .expect(201);
+    const id = member.body.data.id;
+    const add = (session: typeof cookies) =>
+      api
+        .post("/api/group/set")
+        .query({ userId: id, mode: "append" })
+        .set("Cookie", session)
+        .send([second]);
+    await add(cookies).expect(403);
+    await add(owner).expect(201);
+    await add(owner).expect(201);
+    const detail = (await api.get("/api/user").query({ id }).set("Cookie", owner).expect(200)).body
+      .data;
+    expect(detail.groups.map((g: { id: string }) => g.id).sort()).toEqual([first, second].sort());
+    expect(detail).toMatchObject({ nationalId, phone });
+    expect(detail).not.toHaveProperty("password");
+    const code = fakeNationalId();
+    const csv = [
+      "nationalId,phone,password,firstName,lastName,email,role,groups,language",
+      [code, fakeMobile(), "", "Imported", "Student", "", "student", "", "en"].join(","),
+    ].join("\n");
+    await api
+      .post("/api/user/import")
+      .query({ groupId: second })
+      .set("Cookie", owner)
+      .attach("usersFile", Buffer.from(csv), { filename: "members.csv", contentType: "text/csv" })
+      .expect(201);
+    const found = await api
+      .get("/api/user/all")
+      .query({ keyword: code, page: 1, perPage: 10 })
+      .set("Cookie", owner)
+      .expect(200);
+    expect(found.body.data).toHaveLength(1);
+    expect(found.body.data[0].groups).toEqual([expect.objectContaining({ id: second })]);
+  });
   it("blocks the retake of an abandoned attempt under the attempt limit and cooldown", async () => {
     const { student, cookies, lesson } = await setupQuiz(10);
     await db

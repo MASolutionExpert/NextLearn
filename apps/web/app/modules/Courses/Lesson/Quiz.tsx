@@ -488,48 +488,53 @@ export const Quiz = ({ lesson, userId }: QuizProps) => {
           )}
           {!isPreviewMode && (
             <div className="flex gap-x-2 self-end">
-              <div className="group relative">
-                <TooltipProvider delayDuration={0}>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div className="inline-block">
-                        <Button
-                          data-testid={LEARNING_HANDLES.QUIZ_RETAKE_BUTTON}
-                          variant="outline"
-                          type="button"
-                          onClick={handleRetake}
-                          className="gap-x-1"
-                          disabled={!isUserSubmittedAnswer || !canRetake || isAwaitingReview}
+              {lesson.quizRetakeEnabled !== false &&
+                isUserSubmittedAnswer &&
+                canRetake &&
+                !isAwaitingReview && (
+                  <div className="group relative">
+                    <TooltipProvider delayDuration={0}>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <div className="inline-block">
+                            <Button
+                              data-testid={LEARNING_HANDLES.QUIZ_RETAKE_BUTTON}
+                              variant="outline"
+                              type="button"
+                              onClick={handleRetake}
+                              className="gap-x-1"
+                              disabled={!isUserSubmittedAnswer || !canRetake || isAwaitingReview}
+                            >
+                              <span>
+                                {`${t("studentLessonView.button.retake")} ${leftAttemptsToDisplay(
+                                  lesson.attempts,
+                                  lesson.attemptsLimit,
+                                  canRetake,
+                                  hoursLeft,
+                                )}`}
+                              </span>
+                            </Button>
+                          </div>
+                        </TooltipTrigger>
+                        <TooltipContent
+                          side="top"
+                          align="center"
+                          className="rounded bg-black px-2 py-1 text-sm text-white shadow-md"
                         >
-                          <span>
-                            {`${t("studentLessonView.button.retake")} ${leftAttemptsToDisplay(
-                              lesson.attempts,
-                              lesson.attemptsLimit,
-                              canRetake,
-                              hoursLeft,
-                            )}`}
-                          </span>
-                        </Button>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent
-                      side="top"
-                      align="center"
-                      className="rounded bg-black px-2 py-1 text-sm text-white shadow-md"
-                    >
-                      {isAwaitingReview
-                        ? t("studentLessonView.tooltip.awaitingReview")
-                        : getQuizTooltipText(
-                            isUserSubmittedAnswer,
-                            canRetake,
-                            hoursLeft,
-                            lesson.quizCooldownInHours,
-                          )}
-                      <TooltipArrow className="fill-black" />
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              </div>
+                          {isAwaitingReview
+                            ? t("studentLessonView.tooltip.awaitingReview")
+                            : getQuizTooltipText(
+                                isUserSubmittedAnswer,
+                                canRetake,
+                                hoursLeft,
+                                lesson.quizCooldownInHours,
+                              )}
+                          <TooltipArrow className="fill-black" />
+                        </TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
+                  </div>
+                )}
               <Button
                 data-testid={LEARNING_HANDLES.QUIZ_SUBMIT_BUTTON}
                 type="submit"

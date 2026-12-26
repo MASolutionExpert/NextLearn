@@ -230,18 +230,18 @@ export const getNavigationConfig = (
           accessRequirement: routeAccessConfig["admin/users"],
         },
         {
-          label: t("automations.title"),
-          path: "admin/automations",
-          iconName: "Workflow",
-          testId: "navigation-automations",
-          accessRequirement: routeAccessConfig["admin/automations"],
-        },
-        {
           label: t("navigationSideBar.groups"),
           path: "admin/groups",
           iconName: "Users",
           testId: NAVIGATION_HANDLES.GROUPS_LINK,
           accessRequirement: routeAccessConfig["admin/groups/*"],
+        },
+        {
+          label: t("automations.title"),
+          path: "admin/automations",
+          iconName: "Workflow",
+          testId: "navigation-automations",
+          accessRequirement: routeAccessConfig["admin/automations"],
         },
         {
           label: t("navigationSideBar.categories"),

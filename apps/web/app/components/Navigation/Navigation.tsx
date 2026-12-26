@@ -209,12 +209,11 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
             {menuItems.map((group) => (
               <NavigationMenu
                 key={group.title}
-                menuItems={(group.items as unknown as LeafMenuItem[]).map((item) => ({
-                  ...item,
-                  disabled:
-                    item.disabled ||
-                    !matchesRequirement(permissions, group.restrictedAccessRequirement),
-                }))}
+                menuItems={(group.items as unknown as LeafMenuItem[]).filter(
+                  (item) =>
+                    !item.disabled &&
+                    matchesRequirement(permissions, group.restrictedAccessRequirement),
+                )}
                 permissions={permissions}
                 setIsMobileNavOpen={setIsMobileNavOpen}
                 isExpandable={group.isExpandable}

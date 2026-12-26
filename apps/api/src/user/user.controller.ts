@@ -603,16 +603,25 @@ export class UserController {
   )
   @Validate({
     response: baseResponse(Type.Object({ id: UUIDSchema, message: Type.String() })),
-    request: [{ type: "body", schema: createUserSchema }],
+    request: [
+      { type: "body", schema: createUserSchema },
+      { type: "query", name: "groupId", schema: UUIDSchema, required: false },
+    ],
   })
   async createUser(
     @Body() data: CreateUserBody,
+    @Query("groupId") groupId: UUIDType | undefined,
     @CurrentUser() creator: CurrentUserType,
   ): Promise<BaseResponse<{ id: UUIDType; message: string }>> {
-    const { id } = await this.usersService.createUser(data, undefined, {
-      flowType: USER_CREATION_FLOW_TYPE.ADMIN,
-      creator,
-    });
+    const { id } = await this.usersService.createUser(
+      data,
+      undefined,
+      {
+        flowType: USER_CREATION_FLOW_TYPE.ADMIN,
+        creator,
+      },
+      groupId,
+    );
 
     return new BaseResponse({
       id,
@@ -636,9 +645,11 @@ export class UserController {
     },
   })
   @Validate({
+    request: [{ type: "query", name: "groupId", schema: UUIDSchema, required: false }],
     response: baseResponse(importUserResponseSchema),
   })
   async importUsers(
+    @Query("groupId") groupId: UUIDType | undefined,
     @UploadedFile(
       getBaseFileTypePipe(buildFileTypeRegex(ALLOWED_EXCEL_FILE_TYPES), MAX_FILE_SIZE_BYTES).build({
         errorHttpStatusCode: HttpStatus.BAD_REQUEST,
@@ -647,7 +658,7 @@ export class UserController {
     usersFile: Express.Multer.File,
     @CurrentUser() creator: CurrentUserType,
   ) {
-    const importStats = await this.userImportService.importUsers(usersFile, creator);
+    const importStats = await this.userImportService.importUsers(usersFile, creator, groupId);
 
     return new BaseResponse(importStats);
   }

@@ -156,6 +156,7 @@ export class LessonRepository {
         fileType: lessons.fileType,
         thresholdScore: sql<number | null>`${lessons.thresholdScore}`,
         attemptsLimit: sql<number | null>`${lessons.attemptsLimit}`,
+        quizRetakeEnabled: sql<boolean>`coalesce((${courses.settings}->>'quizRetakeEnabled')::boolean,true)`,
         quizCooldownInHours: sql<number | null>`${lessons.quizCooldownInHours}`,
         displayOrder: sql<number>`${lessons.displayOrder}`,
         lessonCompleted: sql<boolean>`${studentLessonProgress.completedAt} IS NOT NULL`,
@@ -319,6 +320,7 @@ export class LessonRepository {
         fileType: lessons.fileType,
         thresholdScore: sql<number | null>`${lessons.thresholdScore}`,
         attemptsLimit: sql<number | null>`${lessons.attemptsLimit}`,
+        quizRetakeEnabled: sql<boolean>`coalesce((${courses.settings}->>'quizRetakeEnabled')::boolean,true)`,
         quizCooldownInHours: sql<number | null>`${lessons.quizCooldownInHours}`,
         displayOrder: sql<number>`${lessons.displayOrder}`,
         lessonCompleted: sql<boolean>`FALSE`,
@@ -427,6 +429,7 @@ export class LessonRepository {
         type: sql<LessonTypes>`${lessons.type}`,
         thresholdScore: sql<number | null>`${lessons.thresholdScore}`,
         attemptsLimit: sql<number | null>`${lessons.attemptsLimit}`,
+        quizRetakeEnabled: sql<boolean>`coalesce((${courses.settings}->>'quizRetakeEnabled')::boolean,true)`,
         quizCooldownInHours: sql<number | null>`${lessons.quizCooldownInHours}`,
       })
       .from(lessons)

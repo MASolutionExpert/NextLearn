@@ -248,7 +248,13 @@ export class UserService {
   }
 
   public async visibleUser(id: UUIDType, actor: CurrentUserType, language?: SupportedLanguages) {
-    if (managesAllUsers(actor)) return this.getUserById(id, undefined, language);
+    if (managesAllUsers(actor))
+      return {
+        ...(await this.getUserById(id, undefined, language)),
+        nationalId: actor.isSupportMode
+          ? undefined
+          : await this.userRepository.getMemberNationalId(id, actor.tenantId),
+      };
     const roles: string[] = directoryScope(actor);
     const user = await this.getUserById(id, undefined, language);
     if (
@@ -268,6 +274,16 @@ export class UserService {
     } = user;
     return {
       ...profile,
+      ...(!actor.isSupportMode &&
+      !user.isDirectoryManaged &&
+      canEditDirectory(actor, user.roleSlugs)
+        ? {
+            nationalId: await this.userRepository.getMemberNationalId(id, actor.tenantId),
+            phone,
+            hasNationalId,
+            language: preference,
+          }
+        : {}),
       email: !user.isDirectoryManaged && canEditDirectory(actor, user.roleSlugs) ? user.email : "",
       groups: actor.permissions.includes(PERMISSIONS.GROUP_READ) ? user.groups : [],
     };
@@ -702,6 +718,7 @@ export class UserService {
     input: Omit<CreateUserBody, "nationalId" | "phone"> & { nationalId?: string; phone?: string },
     dbInstance?: DatabasePg,
     context: CreateUserContext = { flowType: USER_CREATION_FLOW_TYPE.PASSWORD_REMINDER },
+    groupId?: UUIDType,
   ) {
     if (!input.phone) throw new BadRequestException("sms.recipient");
     let data: CreateUserBody = {
@@ -716,6 +733,19 @@ export class UserService {
       if (data.email) await this.assertUserEmailAvailable(data.email, trx);
 
       const { createdUser, newUsersLanguage } = await this.createUserCore(trx, data, context);
+      if (groupId !== undefined) {
+        if (
+          context.flowType !== USER_CREATION_FLOW_TYPE.ADMIN ||
+          context.creator.isSupportMode ||
+          !context.creator.permissions.includes(PERMISSIONS.GROUP_MANAGE)
+        )
+          throw new ForbiddenException();
+        await this.groupService.setUserGroups([groupId], createdUser.id, {
+          actor: context.creator,
+          db: trx,
+          append: true,
+        });
+      }
       if (context.flowType === USER_CREATION_FLOW_TYPE.REGISTRATION) return createdUser;
       if (context.flowType === USER_CREATION_FLOW_TYPE.DIRECTORY_SYNC) {
         await this.outboxPublisher.publish(

@@ -1,4 +1,5 @@
-import { useParams } from "@remix-run/react";
+import { GroupMembers } from "./components/GroupMembers";
+import { useLocation, useParams } from "@remix-run/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -20,6 +21,7 @@ import type { ReactElement } from "react";
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.editGroup");
 
 const EditGroup = (): ReactElement => {
+  const location = useLocation();
   const { id: groupId } = useParams();
 
   const { t } = useTranslation();
@@ -74,6 +76,13 @@ const EditGroup = (): ReactElement => {
           language={effectiveLanguage}
           languageSelector={<GroupLanguageSelector group={data} {...selectorProps} />}
         />
+        {!data.isDirectoryManaged && groupId && (
+          <GroupMembers
+            key={groupId}
+            groupId={groupId}
+            initialAction={location.state?.memberAction}
+          />
+        )}
       </div>
     </PageWrapper>
   );

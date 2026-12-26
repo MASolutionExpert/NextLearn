@@ -43,3 +43,11 @@ Exercise concurrent submissions, expiry, disconnects, role scope, retained attem
 - Checked the built Persian client in Chromium at 390 and 1536 CSS pixels against isolated API fixtures for four roles. Followed the course editor's results link at both widths. Verified the preview course and API client bundles over HTTPS.
 - Restored the preview dump in isolated PostgreSQL and compared counts for users, courses, lessons, assessments, attempts, drafts and grade revisions. Checked Redis dump integrity and object archive readability. Tested a database read from the phase 4 API image and checked its companion nginx configuration. This was a compatibility check only. Preview had no quiz attempts, drafts or revisions. Use populated fixtures for grading checks.
 - For a release incident, pause writes, preserve current data and switch back to the last tested image pair only if compatible with the schema. Verify sign-in, submission and results before reopening writes. If restoration is needed, restore matching data and configuration separately and reconcile subsequent writes before cutover. Full traffic cutover and off-host recovery remain production acceptance tasks.
+
+### Course retake policy
+
+The course settings switch below quiz feedback defaults to enabled for existing and new courses. Switching it off blocks the retake operation for a completed quiz, including after a cooldown. It does not erase any answers, reset progress, interrupt a first attempt, or modify individual quiz settings. Switching it on restores the existing quiz rules.
+
+### Shared navigation and membership
+
+Omit unavailable destinations, empty sections and unavailable dashboard widgets from the shared layout. Course editors land in the folder view and can still select the catalogue. Group management reuses the Users creation form and importer. Save a new group before opening member actions. Existing accounts are appended without dropping unrelated memberships. New accounts and imported rows join the selected group in the same transaction as creation. Identity values belong only in the authorized member detail response, never in the general list or the password field.

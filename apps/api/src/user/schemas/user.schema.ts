@@ -72,6 +72,7 @@ export const userSchema = Type.Composite([
   Type.Object({
     phone: Type.Optional(Type.Union([Type.String(), Type.Null()])),
     language: Type.Optional(Type.Enum(SUPPORTED_LANGUAGES)),
+    nationalId: Type.Optional(Type.String()),
     hasNationalId: Type.Optional(Type.Boolean()),
   }),
   Type.Omit(commonUserSchema, ["avatarReference"]),

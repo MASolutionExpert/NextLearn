@@ -32,11 +32,13 @@ export function NavigationMenu({
   shouldShowTooltips,
   isSidebarCollapsed,
 }: NavigationMenuProps) {
-  const sharedItems = menuItems.map((item) => ({
-    ...item,
-    disabled: item.disabled || !matchesRequirement(permissions, item.accessRequirement),
-  }));
-
+  const sharedItems = menuItems
+    .map((item) => ({
+      ...item,
+      disabled: item.disabled || !matchesRequirement(permissions, item.accessRequirement),
+    }))
+    .filter((item) => !item.disabled);
+  if (!sharedItems.length) return null;
   if (isExpandable) {
     return (
       <ExpandableNavigationMenu
@@ -52,8 +54,6 @@ export function NavigationMenu({
       />
     );
   }
-
-  if (!sharedItems.length) return null;
 
   return (
     // An unnamed group right after a named section sits a little apart from it; consecutive

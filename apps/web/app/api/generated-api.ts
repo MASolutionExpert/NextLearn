@@ -2078,6 +2078,7 @@ export interface GetUserByIdResponse {
   data: {
     phone?: string | null;
     language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    nationalId?: string;
     hasNationalId?: boolean;
     id: string;
     createdAt: string;
@@ -2913,6 +2914,7 @@ export interface UpdateHasCertificateResponse {
 export interface UpdateCourseSettingsBody {
   repetitionEnabled?: boolean;
   lessonSequenceEnabled?: boolean;
+  quizRetakeEnabled?: boolean;
   quizFeedbackEnabled?: boolean;
   videoCompletionTrackingEnabled?: boolean;
   audioCompletionTrackingEnabled?: boolean;
@@ -2951,6 +2953,7 @@ export interface GetCourseSettingsResponse {
     /** @default false */
     lessonSequenceEnabled: boolean;
     /** @default true */
+    quizRetakeEnabled?: boolean;
     quizFeedbackEnabled: boolean;
     /** @default true */
     videoCompletionTrackingEnabled?: boolean;
@@ -4150,6 +4153,7 @@ export interface GetLessonByIdResponse {
     };
     lessonCompleted?: boolean;
     thresholdScore: number | null;
+    quizRetakeEnabled?: boolean;
     attemptsLimit: number | null;
     quizCooldownInHours: number | null;
     forwardOnly?: boolean;
@@ -46130,10 +46134,11 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name UserControllerCreateUser
      * @request POST:/api/user
      */
-    userControllerCreateUser: (data: CreateUserBody, params: RequestParams = {}) =>
+    userControllerCreateUser: (data: CreateUserBody, query?: { groupId?: string }, params: RequestParams = {}) =>
       this.request<CreateUserResponse, any>({
         path: `/api/user`,
         method: "POST",
+        query: query,
         body: data,
         type: ContentType.Json,
         format: "json",
@@ -46382,11 +46387,12 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format binary */
         usersFile?: File;
       },
-      params: RequestParams = {},
+      query?: { groupId?: string }, params: RequestParams = {},
     ) =>
       this.request<ImportUsersResponse, any>({
         path: `/api/user/import`,
         method: "POST",
+        query: query,
         body: data,
         type: ContentType.FormData,
         format: "json",
@@ -46630,6 +46636,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     groupControllerSetUserGroups: (
       data: GroupIds,
       query?: {
+        mode?: "append";
         /** @format uuid */
         userId?: string;
       },

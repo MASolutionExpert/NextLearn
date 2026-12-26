@@ -12,7 +12,7 @@ import { useToast } from "~/components/ui/use-toast";
 import type { AxiosError } from "axios";
 import type { UsersParams } from "~/api/queries/useUsers";
 
-export const useImportUsers = (searchParams?: UsersParams) => {
+export const useImportUsers = (searchParams?: UsersParams, groupId?: string) => {
   const { t } = useTranslation();
   const { toast } = useToast();
 
@@ -24,7 +24,10 @@ export const useImportUsers = (searchParams?: UsersParams) => {
         usersFile: File;
       } = { usersFile: file };
 
-      const response = await ApiClient.api.userControllerImportUsers(formData);
+      const response = await ApiClient.api.userControllerImportUsers(
+        formData,
+        groupId ? { groupId } : undefined,
+      );
 
       return response.data;
     },

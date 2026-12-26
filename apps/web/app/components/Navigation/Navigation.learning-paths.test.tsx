@@ -75,10 +75,10 @@ beforeEach(() => {
 });
 
 describe("learning paths navigation", () => {
-  it("disables the learner entry when the accessible list is empty", () => {
+  it("hides the learner entry when the accessible list is empty", () => {
     render(<Navigation />);
     expect(pathLink()).not.toBeInTheDocument();
-    expect(screen.getByText("navigationSideBar.learningPaths")).toBeInTheDocument();
+    expect(screen.queryByText("navigationSideBar.learningPaths")).not.toBeInTheDocument();
     expect(state.query).toHaveBeenCalledWith(
       { page: 1, perPage: 1, language: "pl" },
       { enabled: true },

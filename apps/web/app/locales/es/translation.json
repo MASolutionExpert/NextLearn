@@ -3179,6 +3179,13 @@
     }
   },
   "adminGroupsView": {
+    "groupAdd": "Añadir usuario",
+    "groupEmpty": "No se encontraron usuarios.",
+    "groupJoined": "Miembro",
+    "groupAdded": "Usuario añadido al grupo.",
+    "groupSearch": "Buscar por nombre, identificación nacional, móvil o correo",
+    "groupSave": "El grupo se guardará antes de añadir miembros.",
+    "memberSearch": "Buscar usuarios",
     "name": "Nombre del grupo",
     "characteristic": "Característica",
     "buttons": {
@@ -3504,6 +3511,8 @@
         "certificatePreviewCourseName": "Nombre del curso",
         "enforceLessonSequence": "Hacer cumplir la secuencia de las lecciones",
         "requireSequentialLessons": "Requerir que los estudiantes completen las lecciones en orden",
+        "quizRetake": "Permitir nuevos intentos",
+        "quizRetakeHint": "Si se desactiva, solo se permite un intento. Si se activa, se aplican los límites y tiempos de espera del cuestionario.",
         "enableQuizFeedback": "Comentarios del cuestionario",
         "enableQuizFeedbackDescription": "Después de enviar el cuestionario, el estudiante verá qué respuestas fueron correctas, incorrectas o no respondidas.",
         "enableVideoCompletionTracking": "Seguimiento de finalización de vídeo",

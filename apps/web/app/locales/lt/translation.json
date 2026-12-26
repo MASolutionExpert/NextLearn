@@ -3186,6 +3186,13 @@
     }
   },
   "adminGroupsView": {
+    "groupAdd": "Pridėti naudotoją",
+    "groupEmpty": "Naudotojų nerasta.",
+    "groupJoined": "Narys",
+    "groupAdded": "Naudotojas pridėtas prie grupės.",
+    "groupSearch": "Ieškoti pagal vardą, asmens kodą, telefoną arba el. paštą",
+    "groupSave": "Grupė bus išsaugota prieš pridedant narius.",
+    "memberSearch": "Ieškoti naudotojų",
     "name": "Grupės pavadinimas",
     "characteristic": "Būdingas",
     "buttons": {
@@ -3511,6 +3518,8 @@
         "certificatePreviewCourseName": "Kurso pavadinimas",
         "enforceLessonSequence": "Vykdykite pamokų seką",
         "requireSequentialLessons": "Reikalauti, kad mokiniai baigtų pamokas eilės tvarka",
+        "quizRetake": "Leisti kartoti testą",
+        "quizRetakeHint": "Išjungus leidžiamas vienas bandymas. Įjungus taikomi testo bandymų ir laukimo apribojimai.",
         "enableQuizFeedback": "Atsiliepimai apie viktoriną",
         "enableQuizFeedbackDescription": "Pateikęs viktoriną, mokinys matys, kurie atsakymai buvo teisingi, neteisingi ar neatsakyti.",
         "enableVideoCompletionTracking": "Vaizdo įrašo užbaigimo sekimas",

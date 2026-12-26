@@ -36,6 +36,7 @@ export const coursesSettingsSchema = Type.Object(
     lessonSequenceEnabled: Type.Boolean({
       default: LESSON_SEQUENCE_ENABLED,
     }),
+    quizRetakeEnabled: Type.Optional(Type.Boolean({ default: true })),
     quizFeedbackEnabled: Type.Boolean({
       default: QUIZ_FEEDBACK_ENABLED,
     }),

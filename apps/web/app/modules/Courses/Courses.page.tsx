@@ -87,7 +87,7 @@ function CoursesView() {
   const { data: currentUser } = useCurrentUserSessionSuspense();
   const [searchParams] = useSearchParams();
 
-  const requestedView = getRequestedCoursesView(searchParams);
+  const requestedView = getRequestedCoursesView(searchParams, currentUser?.permissions);
   const canOpenCoursesTable = matchesRequirement(
     currentUser?.permissions ?? [],
     COURSES_TABLE_ACCESS,

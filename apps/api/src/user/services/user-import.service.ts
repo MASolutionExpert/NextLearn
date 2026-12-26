@@ -11,10 +11,12 @@ import { randomUUID } from "node:crypto";
 
 import {
   BadRequestException,
+  ForbiddenException,
   Inject,
   Injectable,
   InternalServerErrorException,
 } from "@nestjs/common";
+
 import { AUTOMATION_EVENT_KINDS, PERMISSIONS, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { eq } from "drizzle-orm";
 import { match } from "ts-pattern";
@@ -73,6 +75,7 @@ export class UserImportService {
   async importUsers(
     usersDataFile: Express.Multer.File,
     creator: CurrentUserType,
+    groupId?: CurrentUserType["userId"],
   ): Promise<ImportUserResponse> {
     const usersData = (
       await this.fileService.parseExcelFile<typeof importUserSchema>(
@@ -94,6 +97,12 @@ export class UserImportService {
         });
       }
 
+      if (groupId !== undefined) {
+        if (creator.isSupportMode || !creator.permissions.includes(PERMISSIONS.GROUP_MANAGE))
+          throw new ForbiddenException();
+        for (const row of validUsers)
+          row.groupIds = [...new Set([...(row.groupIds ?? []), groupId])];
+      }
       const createdUsers = await this.createUsersCoreBulk(trx, validUsers, {
         flowType: USER_CREATION_FLOW_TYPE.ADMIN,
         creator,
