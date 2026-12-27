@@ -20,6 +20,7 @@ vi.mock("~/hooks/useMediaQuery", () => ({
   useMediaQuery: (query: string) =>
     query.includes("1440px") ? media.isDesktop : media.isTabletOrWider,
 }));
+vi.mock("~/hooks/useAiAccess", () => ({ useAiAccess: () => false }));
 vi.mock("~/hooks/usePermissions", () => ({ usePermissions: () => ({ hasAccess: false }) }));
 vi.mock("~/components/Navigation/useHasConfigurationIssues", () => ({
   useHasConfigurationIssues: () => false,

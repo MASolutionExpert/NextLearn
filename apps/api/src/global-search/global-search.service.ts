@@ -1,3 +1,4 @@
+import { hideAi } from "src/common/permissions/ai-access";
 import { Injectable } from "@nestjs/common";
 import { PERMISSIONS, GLOBAL_SEARCH_MODES, GLOBAL_SEARCH_SEMANTIC_STATUSES } from "@repo/shared";
 
@@ -69,6 +70,7 @@ export class GlobalSearchService {
     mode: GlobalSearchMode = GLOBAL_SEARCH_MODES.KEYWORD,
     options: GlobalSearchReadOptions = {},
   ): Promise<GlobalSearchResult> {
+    if (hideAi(currentUser)) mode = GLOBAL_SEARCH_MODES.KEYWORD;
     const trimmedQuery = searchQuery.trim();
 
     if (trimmedQuery.length < GLOBAL_SEARCH_MIN_QUERY_LENGTH) {

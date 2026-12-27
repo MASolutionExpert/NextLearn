@@ -1,3 +1,4 @@
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
@@ -17,6 +18,7 @@ export function useCourseTranslationJob(
   language: SupportedLanguages,
   enabled: boolean,
 ) {
+  const canUseAi = useAiAccess();
   const { data: job } = useQuery({
     queryKey: courseTranslationJobKey(courseId, language),
     queryFn: async () => {
@@ -25,7 +27,7 @@ export function useCourseTranslationJob(
       });
       return data.data;
     },
-    enabled,
+    enabled: enabled && canUseAi,
     refetchInterval: (query) => (isTranslationJobActive(query.state.data?.status) ? 2000 : false),
   });
 
@@ -34,5 +36,5 @@ export function useCourseTranslationJob(
     if (completedDispatchId) void invalidateGeneratedTranslationQueries({ courseId, language });
   }, [completedDispatchId, courseId, language]);
 
-  return enabled ? job : undefined;
+  return enabled && canUseAi ? job : undefined;
 }

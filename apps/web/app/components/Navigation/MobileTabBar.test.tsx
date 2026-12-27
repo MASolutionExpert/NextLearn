@@ -28,6 +28,7 @@ vi.mock("~/hooks/usePermissions", () => ({
 vi.mock("~/modules/Admin/Admin.layout", () => ({ shouldHideTopbarAndSidebar: () => false }));
 
 const ALL_TAB_PERMISSIONS: PermissionKey[] = [
+  PERMISSIONS.AI_USE,
   PERMISSIONS.DASHBOARD_READ,
   PERMISSIONS.COURSE_READ,
   PERMISSIONS.ANNOUNCEMENT_READ,

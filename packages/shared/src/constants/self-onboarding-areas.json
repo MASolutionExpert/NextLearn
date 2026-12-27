@@ -37,6 +37,10 @@
           "pageKey": "admin.course.curriculum"
         },
         {
+          "prefix": "/admin/quizzes",
+          "pageKey": "admin.course.curriculum"
+        },
+        {
           "prefix": "/admin/beta-courses",
           "pageKey": "admin.course.curriculum"
         }

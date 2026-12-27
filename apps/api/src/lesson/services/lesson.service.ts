@@ -1,3 +1,4 @@
+import { hideAi } from "src/common/permissions/ai-access";
 import {
   ConflictException,
   ForbiddenException,
@@ -246,6 +247,8 @@ export class LessonService {
         }
       : lessonDetails;
 
+    if (lesson.type === LESSON_TYPES.AI_MENTOR && hideAi(currentUser))
+      throw new ForbiddenException("auth.error.missingPermission");
     if (!isManagerPreview && isStudent && !lesson.isFreemium && !lesson.isEnrolled)
       throw new UnauthorizedException("common.toast.lessonAccessDenied");
 

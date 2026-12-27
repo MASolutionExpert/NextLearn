@@ -341,7 +341,6 @@ const User = () => {
                             autoComplete={field === "password" ? "new-password" : "off"}
                             inputMode={field === "nationalId" ? "numeric" : undefined}
                             maxLength={field === "nationalId" ? 10 : undefined}
-                            dir="ltr"
                             readOnly={!manage}
                             defaultValue={
                               field === "phone"

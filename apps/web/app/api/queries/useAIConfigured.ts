@@ -1,3 +1,4 @@
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { ApiClient } from "~/api/api-client";
@@ -14,5 +15,7 @@ export const aiConfiguredQueryOptions = () =>
   });
 
 export function useAIConfigured() {
-  return useQuery(aiConfiguredQueryOptions());
+  const canUseAi = useAiAccess();
+  const result = useQuery({ ...aiConfiguredQueryOptions(), enabled: canUseAi });
+  return { ...result, data: canUseAi ? result.data : undefined };
 }

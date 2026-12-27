@@ -1,3 +1,4 @@
+import { hideAi } from "src/common/permissions/ai-access";
 import {
   ForbiddenException,
   forwardRef,
@@ -156,10 +157,12 @@ export class CourseDetailService {
     const chaptersWithDuration = courseChapterList.map((chapter) => ({
       ...chapter,
       estimatedDurationSeconds: durationHierarchy.byChapterId[chapter.id] ?? 0,
-      lessons: chapter.lessons.map((lesson) => ({
-        ...lesson,
-        estimatedDurationSeconds: durationHierarchy.byLessonId[lesson.id] ?? 0,
-      })),
+      lessons: chapter.lessons
+        .filter((l) => !hideAi(currentUser) || l.type !== "ai_mentor")
+        .map((lesson) => ({
+          ...lesson,
+          estimatedDurationSeconds: durationHierarchy.byLessonId[lesson.id] ?? 0,
+        })),
     }));
 
     const thumbnailUrl = await this.courseMediaUrlService.getSignedCourseThumbnailUrl(

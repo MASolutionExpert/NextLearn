@@ -1,3 +1,4 @@
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { Link, useLocation } from "@remix-run/react";
 import { GLOBAL_SEARCH_MODES } from "@repo/shared";
 import { ArrowRight, Sparkles, X } from "lucide-react";
@@ -26,12 +27,13 @@ export default function HelpdeskContent({
   onAskAssistant: () => void;
 }) {
   const { t } = useTranslation();
+  const canUseAi = useAiAccess();
   const { pathname } = useLocation();
   const language = useLanguageStore((state) => state.language);
   const [query, setQuery] = useState("");
   const [aiQuery, setAiQuery] = useState<string | null>(null);
   const debouncedQuery = useDebounce(query.trim(), HELPDESK_SEARCH_DEBOUNCE_MS);
-  const isAiSearch = aiQuery !== null;
+  const isAiSearch = canUseAi && aiQuery !== null;
   const searchQuery = aiQuery ?? debouncedQuery;
   const mode = isAiSearch ? GLOBAL_SEARCH_MODES.HYBRID : GLOBAL_SEARCH_MODES.KEYWORD;
   const { data, isPending, isError, error, refetch } = useHelpdeskSearch({
@@ -50,20 +52,24 @@ export default function HelpdeskContent({
           {t("helpdesk.heading")}
         </h2>
         <p className="body-sm text-neutral-600">{t("helpdesk.subtitle")}</p>
-        <Link
-          to="/assistant"
-          onClick={onAskAssistant}
-          className="mt-4 flex w-full items-center gap-3 rounded-lg border border-primary-100 bg-primary-50 px-3 py-3 text-start transition-colors hover:border-primary-300 focus-visible:outline focus-visible:outline-primary-500"
-        >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary-600">
-            <Sparkles className="size-5" aria-hidden />
-          </span>
-          <span className="flex-1">
-            <span className="block body-sm-md text-neutral-950">{t("helpdesk.askAssistant")}</span>
-            <span className="block details text-neutral-600">{t("helpdesk.assistantHint")}</span>
-          </span>
-          <ArrowRight className="size-4 text-primary-600" aria-hidden />
-        </Link>
+        {canUseAi && (
+          <Link
+            to="/assistant"
+            onClick={onAskAssistant}
+            className="mt-4 flex w-full items-center gap-3 rounded-lg border border-primary-100 bg-primary-50 px-3 py-3 text-start transition-colors hover:border-primary-300 focus-visible:outline focus-visible:outline-primary-500"
+          >
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary-600">
+              <Sparkles className="size-5" aria-hidden />
+            </span>
+            <span className="flex-1">
+              <span className="block body-sm-md text-neutral-950">
+                {t("helpdesk.askAssistant")}
+              </span>
+              <span className="block details text-neutral-600">{t("helpdesk.assistantHint")}</span>
+            </span>
+            <ArrowRight className="size-4 text-primary-600" aria-hidden />
+          </Link>
+        )}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="px-4 pt-4">
@@ -79,7 +85,12 @@ export default function HelpdeskContent({
               setAiQuery(null);
             }}
             onKeyDown={(event) => {
-              if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && query.trim()) {
+              if (
+                canUseAi &&
+                (event.metaKey || event.ctrlKey) &&
+                event.key === "Enter" &&
+                query.trim()
+              ) {
                 event.preventDefault();
                 setAiQuery(query.trim());
               }
@@ -100,7 +111,7 @@ export default function HelpdeskContent({
               )
             }
           />
-          {query.trim() && !isAiSearch && (
+          {canUseAi && query.trim() && !isAiSearch && (
             <GlobalSearchAskAiRow
               title={t("globalSearch.aiSearch")}
               query={query.trim()}

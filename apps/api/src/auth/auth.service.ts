@@ -1,3 +1,4 @@
+import { restrictedAi, withoutAi } from "src/common/permissions/ai-access";
 import { MobileAccessService } from "./mobile-access.service";
 import { mobileOf } from "@repo/shared";
 import { ServiceUnavailableException } from "@nestjs/common";
@@ -389,7 +390,7 @@ export class AuthService {
       isSupportMode: true,
       studentModeCourseIds,
       roleSlugs,
-      permissions,
+      permissions: restrictedAi() ? withoutAi(permissions) : permissions,
       supportContext: {
         originalUserId: session.originalUserId,
         originalTenantId: session.originalTenantId,

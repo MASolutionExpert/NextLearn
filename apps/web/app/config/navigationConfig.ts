@@ -56,6 +56,7 @@ export const getNavigationConfig = (
   isForumEnabled = false,
   // Tenants are managed only by the managing tenant's admins, and never in support mode.
   canManageTenants = false,
+  canUseAi = false,
 ): NavigationGroups[] => {
   const isAnyContentFeatureEnabled = isQAEnabled || isNewsEnabled || isArticlesEnabled;
 
@@ -159,7 +160,7 @@ export const getNavigationConfig = (
         },
       ],
     },
-    ...aiGroups,
+    ...(canUseAi ? aiGroups : []),
     ...(isAnyContentFeatureEnabled
       ? ([
           {

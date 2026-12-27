@@ -1,3 +1,4 @@
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { AttendanceReport } from "./components/AttendanceReport";
 import { QuizReport } from "./components/QuizReport";
 import { useSearchParams } from "@remix-run/react";
@@ -88,6 +89,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
   const language = useLanguageStore((state) => state.language);
   const courseId = course?.id || "";
   const { downloadReport, isDownloading } = useDownloadSummaryReport();
+  const canUseAi = useAiAccess();
   const { hasAccess: canViewStatistics } = usePermissions({
     required: [
       PERMISSIONS.COURSE_UPDATE,
@@ -177,11 +179,11 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
   });
   const { data: aiConfigured } = useAIConfigured();
 
-  const isAIConfigured = aiConfigured?.enabled === true;
+  const isAIConfigured = canUseAi && aiConfigured?.enabled === true;
 
   const { data: aiMentorResultsPreview } = useCourseStudentsAiMentorResults({
     id: courseId,
-    enabled: canViewStatistics && Boolean(courseId),
+    enabled: canUseAi && canViewStatistics && Boolean(courseId),
     query: {
       page: 1,
       perPage: 1,
@@ -189,7 +191,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
     },
   });
 
-  const hasAiMentorResults = (aiMentorResultsPreview?.pagination.totalItems ?? 0) > 0;
+  const hasAiMentorResults = canUseAi && (aiMentorResultsPreview?.pagination.totalItems ?? 0) > 0;
 
   const visibleStatisticsTabs = useMemo(
     () => getVisibleCourseStatisticsTabs({ hasAiMentorResults, isAIConfigured }),

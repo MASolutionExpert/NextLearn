@@ -1,3 +1,4 @@
+import { AiAccessGuard } from "src/common/guards/ai-access.guard";
 import { UseGuards } from "@nestjs/common";
 import {
   ConnectedSocket,
@@ -24,7 +25,7 @@ const threadSubscription = Type.Object(
 );
 
 @WebSocketGateway({ namespace: "/ws", path: "/api/ws", transports: ["websocket", "polling"] })
-@UseGuards(WsJwtGuard)
+@UseGuards(WsJwtGuard, AiAccessGuard)
 export class AssistantGateway {
   constructor(
     private readonly assistantRepository: AssistantRepository,

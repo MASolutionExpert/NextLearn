@@ -1,3 +1,4 @@
+import { aiAdmin, restrictedAi, withoutAi } from "src/common/permissions/ai-access";
 import { Injectable, Inject } from "@nestjs/common";
 import { PERMISSIONS } from "@repo/shared";
 import { and, eq, notExists } from "drizzle-orm";
@@ -9,6 +10,7 @@ import {
   permissionRuleSetPermissions,
   permissionUserRoles,
   users,
+  tenants,
 } from "src/storage/schema";
 
 import type { PermissionKey } from "@repo/shared";
@@ -57,8 +59,10 @@ export class PermissionsService {
     const roleRows = await dbInstance
       .select({
         roleSlug: permissionRoles.slug,
+        managing: tenants.isManaging,
       })
       .from(permissionUserRoles)
+      .innerJoin(tenants, eq(tenants.id, permissionUserRoles.tenantId))
       .innerJoin(
         permissionRoles,
         and(
@@ -106,6 +110,13 @@ export class PermissionsService {
       ),
     );
 
-    return { roleSlugs, permissions };
+    return {
+      roleSlugs,
+      permissions:
+        !restrictedAi() ||
+        (roleRows.some((row) => row.managing) && aiAdmin({ permissions, roleSlugs }))
+          ? permissions
+          : withoutAi(permissions),
+    };
   }
 }

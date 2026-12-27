@@ -1,3 +1,4 @@
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
 import { Link } from "@remix-run/react";
 import { CircleHelp, LifeBuoy, Sparkles } from "lucide-react";
@@ -34,10 +35,12 @@ const MENU_ICON_CLASS_NAME = navigationItemIconClassName();
 
 /** Top bar "?" menu: help and tutorials, and the assistant. */
 export function HelpMenu({ isHelpdeskOpen, onOpenHelpdesk }: HelpMenuProps) {
+  const canUseAi = useAiAccess();
   const { data: features } = useGlobalSettings();
   const { t } = useTranslation();
   const triggerRef = useRef<HTMLButtonElement>(null);
 
+  if (!canUseAi && features?.helpTutorialsEnabled === false) return null;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -68,12 +71,14 @@ export function HelpMenu({ isHelpdeskOpen, onOpenHelpdesk }: HelpMenuProps) {
           </DropdownMenuItem>
         )}
 
-        <DropdownMenuItem asChild className={MENU_ITEM_CLASS_NAME}>
-          <Link to="/assistant">
-            <Sparkles className={MENU_ICON_CLASS_NAME} strokeWidth={2} aria-hidden />
-            <span>{t("helpdesk.askAssistant")}</span>
-          </Link>
-        </DropdownMenuItem>
+        {canUseAi && (
+          <DropdownMenuItem asChild className={MENU_ITEM_CLASS_NAME}>
+            <Link to="/assistant">
+              <Sparkles className={MENU_ICON_CLASS_NAME} strokeWidth={2} aria-hidden />
+              <span>{t("helpdesk.askAssistant")}</span>
+            </Link>
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

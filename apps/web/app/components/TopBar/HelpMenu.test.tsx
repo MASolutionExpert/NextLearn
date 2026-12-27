@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import { HelpMenu } from "./HelpMenu";
 
-const help = vi.hoisted(() => ({ enabled: true }));
+const help = vi.hoisted(() => ({ enabled: true, ai: true }));
+vi.mock("~/hooks/useAiAccess", () => ({ useAiAccess: () => help.ai }));
 vi.mock("~/api/queries/useGlobalSettings", () => ({
   useGlobalSettings: () => ({ data: { helpTutorialsEnabled: help.enabled } }),
 }));
@@ -22,6 +23,17 @@ const renderHelpMenu = (onOpenHelpdesk = vi.fn()) => {
 };
 
 describe("HelpMenu", () => {
+  it("keeps tutorials but hides AI without access", async () => {
+    help.ai = false;
+    try {
+      renderHelpMenu();
+      await userEvent.setup().click(screen.getByRole("button", { name: "topBar.helpMenu" }));
+      expect(screen.getByText("helpdesk.title")).toBeInTheDocument();
+      expect(screen.queryByText("helpdesk.askAssistant")).not.toBeInTheDocument();
+    } finally {
+      help.ai = true;
+    }
+  });
   it("hides disabled tutorials while keeping the assistant", async () => {
     help.enabled = false;
     try {

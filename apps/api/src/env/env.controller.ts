@@ -1,3 +1,4 @@
+import { hideAi } from "src/common/permissions/ai-access";
 import { KavenegarService } from "./services/kavenegar.service";
 import {
   SMS_KEY,
@@ -130,7 +131,8 @@ export class EnvController {
   @Validate({
     response: baseResponse(isConfiguredResponseSchema),
   })
-  async getAIConfigured() {
+  async getAIConfigured(@CurrentUser() user?: CurrentUserType) {
+    if (hideAi(user)) return new BaseResponse({ enabled: false });
     return new BaseResponse(await this.envService.getAIConfigured());
   }
 
@@ -139,7 +141,14 @@ export class EnvController {
   @Validate({
     response: baseResponse(lumaConfiguredResponseSchema),
   })
-  async getLumaConfigured() {
+  async getLumaConfigured(@CurrentUser() user?: CurrentUserType) {
+    if (hideAi(user))
+      return new BaseResponse({
+        enabled: false,
+        courseGenerationEnabled: false,
+        voiceMentorEnabled: false,
+        voiceTtsProvider: "cartesia" as const,
+      });
     return new BaseResponse(await this.envService.getLumaConfigured());
   }
 

@@ -1,3 +1,4 @@
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { PackageOpen, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -77,11 +78,12 @@ const lessonTypes: readonly LessonTypeConfig[] = [
 
 const SelectLessonType = ({ setContentTypeToDisplay }: SelectLessonTypeProps) => {
   const { t } = useTranslation();
+  const canUseAi = useAiAccess();
   const { data: globalSettings } = useGlobalSettings();
   const availableLessonTypes = lessonTypes.filter(
     (lessonType) =>
       (lessonType.contentType !== ContentTypes.AI_MENTOR_FORM ||
-        globalSettings?.mentorAuthoringEnabled) &&
+        (canUseAi && globalSettings?.mentorAuthoringEnabled)) &&
       (lessonType.contentType !== ContentTypes.LIVE_TRAINING_LESSON_FORM ||
         globalSettings?.liveTrainingEnabled),
   );

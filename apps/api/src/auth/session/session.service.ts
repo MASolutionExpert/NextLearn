@@ -1,3 +1,4 @@
+import { applyAiPolicy } from "src/common/permissions/ai-access";
 import {
   BadRequestException,
   ForbiddenException,
@@ -107,7 +108,7 @@ export class SessionService {
     if (policy.required && !claims.mfaVerified && !allowMfa)
       throw new ForbiddenException(AUTH_ERROR_KEYS.MFA_REQUIRED);
 
-    return claims;
+    return applyAiPolicy(claims);
   }
 
   /**
@@ -363,7 +364,7 @@ export class SessionService {
         redirectUrl: claims.returnUrl,
       });
 
-    return claims;
+    return applyAiPolicy(claims);
   }
 
   private parseSupportAssurance(storedAssurance: string): SupportMfaAssurance {

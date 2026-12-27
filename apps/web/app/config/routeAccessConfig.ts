@@ -129,8 +129,8 @@ export const routeAccessConfig = createRouteConfig({
   "forum/courses/:courseId": {
     allOf: [PERMISSIONS.FORUM_READ, PERMISSIONS.COURSE_DISCUSSION_READ],
   },
-  assistant: AUTHENTICATED_USER_ACCESS,
-  "assistant/:threadId": AUTHENTICATED_USER_ACCESS,
+  assistant: { allOf: [PERMISSIONS.AI_USE] },
+  "assistant/:threadId": { allOf: [PERMISSIONS.AI_USE] },
 
   // Client part
   "": PUBLIC,

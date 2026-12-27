@@ -1,3 +1,4 @@
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
 import { Outlet, useLocation } from "@remix-run/react";
 import { Suspense } from "react";
@@ -16,6 +17,7 @@ import { SupportModeBanner } from "~/modules/SupportMode/SupportModeBanner";
 
 export default function NavigationWrapper() {
   const { data: features } = useGlobalSettings();
+  const canUseAi = useAiAccess();
   const { data: currentUser } = useCurrentUser();
   const { pathname } = useLocation();
   // Pages leave room at the bottom for the floating phone tab bar (see index.css).
@@ -48,7 +50,7 @@ export default function NavigationWrapper() {
               >
                 <Outlet />
               </Suspense>
-              {currentUser && features?.assistantWidgetEnabled && (
+              {currentUser && canUseAi && features?.assistantWidgetEnabled && (
                 <AssistantDock actor={currentUser} />
               )}
               {/* Mounted here, not per layout: rewards are mostly earned in lessons, and a remount marks pending rewards as already seen. */}

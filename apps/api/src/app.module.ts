@@ -1,3 +1,4 @@
+import { AiAccessGuard } from "src/common/guards/ai-access.guard";
 import { Module } from "@nestjs/common";
 import { ConditionalModule, ConfigModule } from "@nestjs/config";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
@@ -218,6 +219,7 @@ import type { RedisClient } from "src/redis";
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },
+    { provide: APP_GUARD, useClass: AiAccessGuard },
     {
       provide: APP_GUARD,
       useClass: PasswordChangeRequiredGuard,

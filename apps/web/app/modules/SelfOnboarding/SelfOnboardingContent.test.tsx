@@ -215,3 +215,5 @@ describe("Helpdesk public tutorial search", () => {
     expect(onAskAssistant).toHaveBeenCalledOnce();
   });
 });
+
+vi.mock("~/hooks/useAiAccess", () => ({ useAiAccess: () => true }));

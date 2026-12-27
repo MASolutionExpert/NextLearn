@@ -163,6 +163,7 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
         globalSettings?.gamificationEnabled === true,
         globalSettings?.forumEnabled === true,
         Boolean(user?.isManagingTenantAdmin && !user?.isSupportMode),
+        permissions.includes(PERMISSIONS.AI_USE),
       ),
     );
   }

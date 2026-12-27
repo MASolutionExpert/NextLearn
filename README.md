@@ -8,9 +8,15 @@ The current development deployment uses ops/compose.yml. The original docker-com
 
 Use the existing host in /srv/nextlearn/app. Keep the compose interpolation file, db.env, api.env, rustfs.env and Caddy state outside the repository. NL_PRIVATE points to that private directory. NL_TAG identifies the tested API and web images. Use mode 0700 on the private directory and 0600 for credential files. Never export Docker inspection output or rendered configuration with secrets. Configure the registry mirror at the Docker daemon level if required by the network.
 
+## AI access
+
+By default only administrators of the managing tenant with tenant management and AI permissions can use AI. Support sessions are excluded. The policy filters effective access without editing saved role grants or provider settings. To restore role-based AI access, set NEXTLEARN_AI_ACCESS=roles in the private API environment, recreate the API and sign in again. Remove this override to restrict access again.
+
 ## Updating an existing deployment
 
 Use the pinned Node and pnpm versions on Linux x86_64. Run tests before publishing. The build script accepts an image tag and needs Docker access. It builds from the workspace with the locked dependency tree, then packages production dependencies, compiled API and browser assets into separate images. Set only public VITE_API_URL and VITE_APP_URL to the HTTPS origin in apps/web/.env. Clear text secrets must never enter web builds.
+
+The runtime image contains Node and system packages only. Never use a previous API release as the base. On an offline host with a verified matching nextlearn-runtime:24, set NL_USE_LOCAL_RUNTIME=1 to reuse just this base. ops/pack-images.sh packages fresh build outputs and production dependencies without sending the repository to Docker.
 
     ops/build-images.sh <tag>
     docker compose --env-file /srv/nextlearn/private/docker/compose.env -f ops/compose.yml config --quiet

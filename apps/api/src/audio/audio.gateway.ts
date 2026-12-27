@@ -1,3 +1,4 @@
+import { AiAccessGuard } from "src/common/guards/ai-access.guard";
 import { Injectable, Logger, UseGuards } from "@nestjs/common";
 import {
   ConnectedSocket,
@@ -65,7 +66,7 @@ export class AudioGateway implements OnGatewayInit, OnGatewayDisconnect, Realtim
     private readonly tenantDbRunner: TenantDbRunnerService,
   ) {}
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.START_AUDIO)
   async startAudio(
     @ConnectedSocket() client: AuthenticatedSocket,
@@ -76,7 +77,7 @@ export class AudioGateway implements OnGatewayInit, OnGatewayDisconnect, Realtim
     });
   }
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.AUDIO_CHUNK)
   async audioChunk(
     @ConnectedSocket() client: AuthenticatedSocket,
@@ -86,7 +87,7 @@ export class AudioGateway implements OnGatewayInit, OnGatewayDisconnect, Realtim
     await this.audioService.audioChunk(client.id, meta, bytes);
   }
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.CLIENT_SPEECH_START)
   async clientSpeechStart(
     @ConnectedSocket() client: AuthenticatedSocket,
@@ -95,7 +96,7 @@ export class AudioGateway implements OnGatewayInit, OnGatewayDisconnect, Realtim
     await this.audioService.clientSpeechStart(client.id, payload);
   }
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.CLIENT_SPEECH_END)
   async clientSpeechEnd(
     @ConnectedSocket() client: AuthenticatedSocket,
@@ -104,7 +105,7 @@ export class AudioGateway implements OnGatewayInit, OnGatewayDisconnect, Realtim
     await this.audioService.clientSpeechEnd(client.id, payload);
   }
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.AUDIO_RECONNECT)
   async reconnectAudio(
     @ConnectedSocket() client: AuthenticatedSocket,
@@ -113,19 +114,19 @@ export class AudioGateway implements OnGatewayInit, OnGatewayDisconnect, Realtim
     return await this.audioService.reconnectAudio(client.id, client.data.user, payload);
   }
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.STOP_AUDIO)
   async stopAudio(@ConnectedSocket() client: AuthenticatedSocket) {
     return await this.audioService.stopAudio(client.id, client.data.user.tenantId);
   }
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.CANCEL_AUDIO)
   async cancelAudio(@ConnectedSocket() client: AuthenticatedSocket) {
     return await this.audioService.cancelAudio(client.id);
   }
 
-  @UseGuards(WsJwtGuard)
+  @UseGuards(WsJwtGuard, AiAccessGuard)
   @SubscribeMessage(VOICE_SOCKET_EVENT.TRIGGER_TTS)
   async triggerTTS(
     @ConnectedSocket() client: AuthenticatedSocket,

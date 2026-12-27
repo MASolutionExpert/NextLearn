@@ -169,41 +169,41 @@ describe("shared Assistant navigation presentation", () => {
       name: "student",
       roles: [SYSTEM_ROLE_SLUGS.STUDENT],
       permissions: [PERMISSIONS.COURSE_READ],
-      grouped: true,
+      grouped: false,
       conversations: false,
     },
     {
       name: "content creator",
       roles: [SYSTEM_ROLE_SLUGS.CONTENT_CREATOR],
       permissions: [PERMISSIONS.COURSE_CREATE],
-      grouped: true,
+      grouped: false,
       conversations: false,
     },
     {
       name: "admin",
       roles: [SYSTEM_ROLE_SLUGS.ADMIN],
-      permissions: [PERMISSIONS.AI_THREAD_READ],
+      permissions: [PERMISSIONS.AI_USE, PERMISSIONS.AI_THREAD_READ],
       grouped: true,
       conversations: true,
     },
     {
       name: "admin without conversation oversight",
       roles: [SYSTEM_ROLE_SLUGS.ADMIN],
-      permissions: [],
+      permissions: [PERMISSIONS.AI_USE],
       grouped: true,
       conversations: false,
     },
     {
-      name: "custom authorized reviewer",
+      name: "custom reviewer with restored role access",
       roles: ["custom-reviewer"],
-      permissions: [PERMISSIONS.AI_THREAD_READ],
+      permissions: [PERMISSIONS.AI_USE, PERMISSIONS.AI_THREAD_READ],
       grouped: true,
       conversations: true,
     },
     {
       name: "multi-role admin and student",
       roles: [SYSTEM_ROLE_SLUGS.ADMIN, SYSTEM_ROLE_SLUGS.STUDENT],
-      permissions: [PERMISSIONS.AI_THREAD_READ],
+      permissions: [PERMISSIONS.AI_USE, PERMISSIONS.AI_THREAD_READ],
       grouped: true,
       conversations: true,
     },
@@ -228,21 +228,16 @@ describe("shared Assistant navigation presentation", () => {
       });
       useNavigationStore.setState({ isSidebarCollapsed: collapsed });
       render(<Navigation />);
-      expect(screen.getByRole("link", { name: "navigationSideBar.aiAssistant" })).toHaveAttribute(
-        "href",
-        "/assistant",
-      );
+      const assistant = screen.queryByRole("link", { name: "navigationSideBar.aiAssistant" });
       const group = screen.queryByTestId("navigation-menu-navigationSideBar.ai");
       if (grouped) {
+        expect(assistant).toHaveAttribute("href", "/assistant");
         expect(group).toHaveAttribute("data-expandable", "true");
         expect(group).toHaveAttribute("data-labels", String(labels));
         expect(group).toHaveAttribute("data-collapsed", String(collapsed));
       } else {
+        expect(assistant).not.toBeInTheDocument();
         expect(group).not.toBeInTheDocument();
-        const standalone = screen.getByTestId("navigation-menu-navigationSideBar.aiAssistant");
-        expect(standalone).toHaveAttribute("data-expandable", "false");
-        expect(standalone).toHaveAttribute("data-labels", String(labels));
-        expect(standalone).toHaveAttribute("data-collapsed", String(collapsed));
       }
       const history = screen.queryByRole("link", { name: "aiConversations.title" });
       if (conversations) expect(history).toHaveAttribute("href", "/admin/ai-conversations");
@@ -349,7 +344,7 @@ const getDrawer = () => screen.getByRole("navigation", { hidden: true }).closest
 describe("mobile menu below the 2xl breakpoint", () => {
   beforeEach(() => {
     vi.spyOn(window, "innerWidth", "get").mockReturnValue(1366);
-    state.permissions = [];
+    state.permissions = [PERMISSIONS.COURSE_READ];
     state.roleSlugs = [SYSTEM_ROLE_SLUGS.STUDENT];
     useNavigationStore.setState({ isMobileNavOpen: false });
   });
