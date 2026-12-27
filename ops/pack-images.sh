@@ -11,13 +11,28 @@ mkdir "$work/base" "$work/api"
 if [[ ${NL_USE_LOCAL_RUNTIME:-0} != 1 ]]; then
   docker build -t nextlearn-runtime:24 -f ops/api-runtime.Dockerfile "$work/base"
 fi
-pnpm --filter=api deploy --legacy --prod --prefer-offline "$work/deps"
+pnpm --filter=api deploy --legacy --prod "${NL_DEPLOY_MODE:---prefer-offline}" "$work/deps"
 mv "$work/deps/node_modules" "$work/api/"
 cp -a apps/api/{package.json,version.json,dist} "$work/api/"
-rm -rf "$work/api/dist/test"
+# Only ship runtime code and the guarded first-admin entry point.
+test -s "$work/api/dist/scripts/bootstrap-nextlearn.js"
+test -s apps/web/build/client/index.html
+rm -rf "$work/api/dist/test" "$work/api/node_modules/pdf-parse/test"
+find "$work/api/dist/scripts" -type f ! -name bootstrap-nextlearn.js -delete
+rm -f "$work/api/dist/"{jest.config,drizzle.config,drizzle.migrator.config}.js
+find "$work/api/node_modules" -type f \( -name '*.js.map' -o -name '*.mjs.map' -o -name '*.cjs.map' \) -delete
 find "$work/api/dist" -type f \( -name '*.map' -o -name '*.d.ts' -o -name '*.tsbuildinfo' \) -delete
 for dir in migrations workflow-migrations; do
-  cp -a "apps/api/src/storage/$dir/." "$work/api/dist/src/storage/$dir/"
+  # Drizzle reads SQL and the journal. Schema snapshots are for development.
+  target="$work/api/dist/src/storage/$dir"
+  rm -rf "$target"
+  mkdir -p "$target/meta"
+  cp "apps/api/src/storage/$dir/"*.sql "$target/"
+  cp "apps/api/src/storage/$dir/meta/_journal.json" "$target/meta/"
+  if [[ "$dir" == workflow-migrations ]]; then
+    cp "apps/api/src/storage/$dir/meta/0000_snapshot.json" "$target/meta/"
+  fi
+  node -e 'const fs=require("node:fs"),root=process.argv[1]; for(const {tag} of JSON.parse(fs.readFileSync(root+"/meta/_journal.json")).entries) fs.accessSync(root+"/"+tag+".sql")' "$target"
   test -s "$work/api/dist/src/storage/$dir/meta/_journal.json"
 done
 test -s "$work/api/dist/src/main.js"

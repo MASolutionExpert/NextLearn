@@ -23,7 +23,30 @@ The runtime image contains Node and system packages only. Never use a previous A
     docker compose --env-file /srv/nextlearn/private/docker/compose.env -f ops/compose.yml up -d --wait --pull never
     ops/check-preview.sh
 
-Before changing NL_TAG take coordinated database, Redis, storage and key backups. Keep the previous image pair. API startup applies migrations. Roll back to the prior tag only after verifying schema compatibility, otherwise restore the corresponding backups in isolation first. Do not start the legacy systemd stack beside the Compose deployment. New installations require separate database role provisioning and a guarded first-admin bootstrap. This is an update procedure, not a production installer.
+Before changing NL_TAG take coordinated database, Redis, storage and key backups. Keep the previous image pair. API startup applies migrations. Roll back to the prior tag only after verifying schema compatibility, otherwise restore the corresponding backups in isolation first. Do not start the legacy systemd stack beside the Compose deployment. For a new host use the fresh installation procedure below.
+
+## Fresh installation on Linux x86_64
+
+Build on a trusted host. Set VITE_API_URL and VITE_APP_URL to the same target HTTPS origin before building. Run the tests and use a unique tag. Do not copy preview databases or secrets. The release includes the web and API images. PostgreSQL with pgvector, Redis, RustFS and Caddy must be available locally or from a registry. A rehearsal uses only local images.
+
+    ops/build-images.sh release1
+    python3 ops/install.py --rehearse --domain learn.example.org --tag release1
+    ops/export-release.sh release1 /mnt/releases/release1
+
+Transfer the complete directory over a trusted channel. Verify its checksums against the trusted source. The target needs Python 3, Bash, curl, Docker Engine and Compose v2 with --wait support. Use a fresh machine, DNS pointing to that machine, available ports 80 and 443 and free loopback ports 23120, 25173 and 29100. Run from the transferred directory.
+
+    sha256sum -c SHA256SUMS
+    sudo docker load -i images.tar.gz
+    sudo python3 install.py --tag "$(cat TAG)"
+    sudo bash verify-release.sh /opt/nextlearn/private/compose.env https://learn.example.org /opt/nextlearn/private/compose.yml
+
+The installer prompts for the exact hostname, admin email, initial password and confirmation. It creates private configuration, database roles, pgvector, the media bucket, migrations and one managing admin. It verifies storage and first login before starting the HTTPS gateway. No sample data is imported. Sign in, change the temporary password and complete identity settings. Configure mail, SMS and conferencing separately. Back up the entire private directory, encryption keys, database, cache and object volumes together. Test recovery away from production.
+
+A rehearsal creates a random Compose project on an isolated network with temporary volumes and removes only that project on exit. It tests a duplicate bootstrap rejection. Certificate issuance and public ingress are checked only during a live installation. Existing projects and destination directories are refused. If installation is interrupted, keep the generated directory and inspect the named Compose project before recovery. Never use the fresh installer for an upgrade. For later upgrades use compose.yml and compose.env in the installed private directory.
+
+## Rename preparation
+
+Run python3 ops/brand-audit.py --details for tracked paths and line numbers. See [the compatibility plan](ops/rename-plan.md) before changing any identifiers.
 
 ## Email settings
 
