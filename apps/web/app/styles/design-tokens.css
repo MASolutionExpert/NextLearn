@@ -1,5 +1,5 @@
-/* Mentingo design tokens, owned by the web app.
-   Values come from the Mentingo brand palette (Figma). Tailwind names for them live in
+/* NextLearn design tokens, owned by the web app.
+   Values come from the NextLearn brand palette (Figma). Tailwind names for them live in
    app/styles/design-tokens.ts; the reference page is /design-system (dev and test builds).
    Layer 1 (--mtg-*) holds brand primitives; components use layer 2 (--mds-color-*, --mds-space-*,
    --mds-radius-*, --mds-text-* …). Values change at breakpoints (768, 1280, 1920 px).

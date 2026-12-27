@@ -6,7 +6,7 @@ import type { VariantProps } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react";
 import type { ComponentPropsWithoutRef } from "react";
 
-// Mentingo design system status badge: a small pill with an icon and a short uppercase All Round
+// NextLearn design system status badge: a small pill with an icon and a short uppercase All Round
 // Gothic label, e.g. "Assigned" or "Completed" on a course card and "Free" on a course chapter.
 // Brand-coloured variants follow the tenant's primary palette.
 export const statusBadgeVariants = cva(

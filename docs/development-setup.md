@@ -1,6 +1,6 @@
 # Development Setup
 
-This guide covers local prerequisites, installation, seeded development accounts, and service URLs for running Mentingo locally.
+This guide covers local prerequisites, installation, seeded development accounts, and service URLs for running NextLearn locally.
 
 ## Prerequisites
 
@@ -208,7 +208,7 @@ Email templates are automatically built when starting the development server. To
 ## Project Structure
 
 ```text
-mentingo
+nextlearn
 ├── apps
 │   ├── api
 │   │   ├── src

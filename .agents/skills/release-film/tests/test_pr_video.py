@@ -17,7 +17,7 @@ import gaps
 import pr_video
 import pr_video_report
 
-REPO = "Selleo/mentingo"
+REPO = "MASolutionExpert/NextLearn"
 HEAD = "a" * 40
 BASE = "b" * 40
 
@@ -73,7 +73,7 @@ class Inputs(unittest.TestCase):
             git("config", "user.name", "Test")
             registry = (
                 repo
-                / ".agents/skills/release-film/projects/mentingo-self-onboarding.json"
+                / ".agents/skills/release-film/projects/nextlearn-self-onboarding.json"
             )
             registry.parent.mkdir(parents=True)
             registry.write_text('{"domains": []}')
@@ -121,7 +121,7 @@ class Inputs(unittest.TestCase):
             repo = Path(temp)
             registry = (
                 repo
-                / ".agents/skills/release-film/projects/mentingo-self-onboarding.json"
+                / ".agents/skills/release-film/projects/nextlearn-self-onboarding.json"
             )
             registry.parent.mkdir(parents=True)
             existing = "docs/specs/course-authoring-business-spec.md"

@@ -4,9 +4,9 @@
 
 Support Mode lets a managing platform administrator enter another active tenant for temporary operational support. It is designed for tenant troubleshooting and customer assistance without asking tenant admins to share credentials.
 
-For HR and L&D customers, the value is safer support. Platform staff can inspect tenant-facing workflows as the specific administrator, learner, trainer, content creator, or custom-role user affected by an issue while Mentingo clearly marks the session as temporary support access, hides normal super-admin navigation inside the target tenant, suppresses personal account settings, and provides a visible exit path.
+For HR and L&D customers, the value is safer support. Platform staff can inspect tenant-facing workflows as the specific administrator, learner, trainer, content creator, or custom-role user affected by an issue while NextLearn clearly marks the session as temporary support access, hides normal super-admin navigation inside the target tenant, suppresses personal account settings, and provides a visible exit path.
 
-The workflow starts in Tenant Administration. A managing admin selects a tenant, Mentingo grants short-lived support access, redirects the admin into the target tenant, shows a support banner with time remaining, and lets the admin exit back to the managing tenant.
+The workflow starts in Tenant Administration. A managing admin selects a tenant, NextLearn grants short-lived support access, redirects the admin into the target tenant, shows a support banner with time remaining, and lets the admin exit back to the managing tenant.
 
 ## Who Uses It
 
@@ -34,11 +34,11 @@ Support Mode gives platform teams enough access to diagnose tenant issues while 
 
 ## How It Works
 
-A managing admin opens the tenant list and clicks **Impersonate user** for a target tenant. The selector opens on an administrator list with name/email search. If the search does not find an administrator, the operator can switch to **All users** without retyping the search and optionally filter by a target-tenant role. Mentingo creates a short-lived grant and redirects the browser to the target tenant's support callback. The callback exchanges the grant for support-mode cookies that carry support context rather than a normal tenant-user login.
+A managing admin opens the tenant list and clicks **Impersonate user** for a target tenant. The selector opens on an administrator list with name/email search. If the search does not find an administrator, the operator can switch to **All users** without retyping the search and optionally filter by a target-tenant role. NextLearn creates a short-lived grant and redirects the browser to the target tenant's support callback. The callback exchanges the grant for support-mode cookies that carry support context rather than a normal tenant-user login.
 
-Inside the target tenant, Mentingo shows a warning banner with a countdown and exit button. The impersonated user receives that user's effective roles and permissions, so the operator sees the same permitted experience as the selected person. The app hides super-admin navigation, suppresses the profile link and account settings, and redirects support-mode users away from super-admin routes.
+Inside the target tenant, NextLearn shows a warning banner with a countdown and exit button. The impersonated user receives that user's effective roles and permissions, so the operator sees the same permitted experience as the selected person. The app hides super-admin navigation, suppresses the profile link and account settings, and redirects support-mode users away from super-admin routes.
 
-When the support session expires or the operator exits, Mentingo revokes the support session, clears the cookies, and redirects the operator back to the original tenant. Creating a new support session also revokes other active sessions from the same source user into the same target tenant.
+When the support session expires or the operator exits, NextLearn revokes the support session, clears the cookies, and redirects the operator back to the original tenant. Creating a new support session also revokes other active sessions from the same source user into the same target tenant.
 
 ## Key Technical Context
 

@@ -22,7 +22,7 @@ const scan = (overrides: Partial<ViewScan>): ViewScan => ({
   viewName: "Login",
   role: AUDIT_ROLE.ANONYMOUS,
   path: "/auth/login",
-  title: "Login – Mentingo",
+  title: "Login – NextLearn",
   axeVersion: "4.14.1",
   rules: [],
   ...overrides,
@@ -94,10 +94,10 @@ describe("WCAG audit report", () => {
 
   it("flags the same title on different pages but not on states of one page", () => {
     const summary = buildWcagAuditSummary([
-      scan({ viewId: "login", title: "Mentingo" }),
-      scan({ viewId: "login-errors", title: "Mentingo" }),
-      scan({ viewId: "courses", path: "/courses", title: "Mentingo" }),
-      scan({ viewId: "register", path: "/auth/register", title: "Register – Mentingo" }),
+      scan({ viewId: "login", title: "NextLearn" }),
+      scan({ viewId: "login-errors", title: "NextLearn" }),
+      scan({ viewId: "courses", path: "/courses", title: "NextLearn" }),
+      scan({ viewId: "register", path: "/auth/register", title: "Register – NextLearn" }),
     ]);
 
     const duplicateTitleViews = summary.violations.findings
@@ -108,12 +108,12 @@ describe("WCAG audit report", () => {
 
   it("does not compare titles across roles", () => {
     const summary = buildWcagAuditSummary([
-      scan({ viewId: "student-courses", path: "/courses", title: "Courses – Mentingo" }),
+      scan({ viewId: "student-courses", path: "/courses", title: "Courses – NextLearn" }),
       scan({
         viewId: "admin-courses",
         role: AUDIT_ROLE.ADMIN,
         path: "/admin/courses",
-        title: "Courses – Mentingo",
+        title: "Courses – NextLearn",
       }),
     ]);
 

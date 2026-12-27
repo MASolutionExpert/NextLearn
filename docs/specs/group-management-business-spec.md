@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Group management lets HR and L&D administrators model teams, departments, cohorts, or learner segments inside Mentingo. Groups become reusable building blocks for user organization, course enrollment, filtering, localization, and reporting.
+Group management lets HR and L&D administrators model teams, departments, cohorts, or learner segments inside NextLearn. Groups become reusable building blocks for user organization, course enrollment, filtering, localization, and reporting.
 
 For business users, groups reduce repetitive learner administration. Instead of assigning every course or filtering every report person by person, teams can maintain stable groups and reuse them across learning operations.
 
@@ -37,7 +37,7 @@ Admins manage groups from `/admin/groups`. The list supports search, sorting, ro
 
 Groups are reused outside the group section. User management can set a user's group membership, course enrollment can assign whole groups to courses, and enrolled-user views can show whether a learner is enrolled directly or through a group.
 
-When group membership changes, Mentingo can apply the impact to group-enrolled courses. This keeps group-driven learning assignments aligned with current membership instead of requiring administrators to manually revisit each course.
+When group membership changes, NextLearn can apply the impact to group-enrolled courses. This keeps group-driven learning assignments aligned with current membership instead of requiring administrators to manually revisit each course.
 
 ## Key Technical Context
 

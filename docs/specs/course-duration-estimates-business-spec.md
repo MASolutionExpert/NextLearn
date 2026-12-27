@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Course duration estimates help learners decide whether a course fits their available time and help course creators and L&D managers plan learning workloads. Mentingo builds the estimate from the course's readable content, interactive activities, and embedded resources, including authoritative lengths for supported internal videos and audio recordings when that metadata is available.
+Course duration estimates help learners decide whether a course fits their available time and help course creators and L&D managers plan learning workloads. NextLearn builds the estimate from the course's readable content, interactive activities, and embedded resources, including authoritative lengths for supported internal videos and audio recordings when that metadata is available.
 
 Learners see the same rounded course and chapter totals wherever they encounter a course: overview, course lists, cards, the table of contents, and the progress card. As learners complete lessons, the progress card shows the remaining estimate without counting completed lessons. A completed course shows a finished message instead of a zero-minute duration.
 
@@ -29,9 +29,9 @@ Learners get a more trustworthy expectation of the work involved, especially whe
 
 ## How It Works
 
-When a learner or course manager opens a course, Mentingo calculates exact seconds for each lesson and sums those exact values into exact chapter and course totals. For presentation, each positive chapter total is rounded up to the next 15-minute display bucket; the course display is the sum of those rounded chapter displays. Course-list responses already contain the compatible rounded minute total, so cards and hero surfaces display that value directly.
+When a learner or course manager opens a course, NextLearn calculates exact seconds for each lesson and sums those exact values into exact chapter and course totals. For presentation, each positive chapter total is rounded up to the next 15-minute display bucket; the course display is the sum of those rounded chapter displays. Course-list responses already contain the compatible rounded minute total, so cards and hero surfaces display that value directly.
 
-For remaining time, Mentingo looks at the learner's current lesson statuses, removes completed lessons, sums the unfinished lesson seconds within each chapter, rounds each non-empty chapter remainder to a 15-minute bucket, and adds the chapter results. Partial progress inside an unfinished lesson is not subtracted in this feature. When every chapter is complete, the progress card shows the localized course-finished message.
+For remaining time, NextLearn looks at the learner's current lesson statuses, removes completed lessons, sums the unfinished lesson seconds within each chapter, rounds each non-empty chapter remainder to a 15-minute bucket, and adds the chapter results. Partial progress inside an unfinished lesson is not subtracted in this feature. When every chapter is complete, the progress card shows the localized course-finished message.
 
 The estimate uses localized lesson text independently for each course language, falling back to the base-language text when a translation is unavailable. Internal videos and embedded audio recordings use their positive server-owned duration metadata when present; missing or invalid metadata uses the established 180-second estimate fallback. New audio uploads retain the validated recording length immediately. Previously uploaded audio is processed in bounded background batches and affected course estimates are refreshed automatically; files that cannot be read retain the fallback until processing succeeds. Video uploads and copied Bunny videos discover metadata in a retryable background flow, so video processing does not hold up course editing or sharing. Resource attachments that are not embedded in lesson content do not add time, and repeated embedded occurrences are counted separately. Persisted lesson, chapter, and course projections contain exactly the base language plus the course's available locales.
 

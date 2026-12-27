@@ -37,10 +37,10 @@ class ExperimentTests(unittest.TestCase):
             "datasetName": "core/synthetic-teacher/v1",
             "items": [self.item],
         }
-        self.manifest = {"project": "mentingo", "features": [self.feature]}
-        project_id, manifest_path, setup_path, _ = experiment.PROJECTS["mentingo"]
+        self.manifest = {"project": "nextlearn", "features": [self.feature]}
+        project_id, manifest_path, setup_path, _ = experiment.PROJECTS["nextlearn"]
         self.setup = {
-            "project": {"id": project_id, "name": "mentingo"},
+            "project": {"id": project_id, "name": "nextlearn"},
             "datasets": [
                 {
                     "id": "synthetic-dataset",
@@ -56,7 +56,7 @@ class ExperimentTests(unittest.TestCase):
         self._json(
             self.config_path,
             {
-                "project": "mentingo",
+                "project": "nextlearn",
                 "repo": str(self.repo),
                 "python": sys.executable,
                 "features": [self.feature["featureId"]],
@@ -179,7 +179,7 @@ class ExperimentTests(unittest.TestCase):
         second = copy.deepcopy(self.item)
         second["id"] = "synthetic-case-b"
         self.feature["items"].append(second)
-        project = experiment.PROJECTS["mentingo"]
+        project = experiment.PROJECTS["nextlearn"]
         self.setup["datasets"][0]["manifestSha256"] = digest(self.feature)
         self._json(self.repo / project[1], self.manifest)
         self._json(self.repo / project[2], self.setup)
@@ -317,7 +317,7 @@ class ExperimentTests(unittest.TestCase):
         client = Mock()
         client.request.return_value = self._published()
         experiment.published_preflight(client, config, manifest, setup, selected)
-        identity = item_identity("mentingo", self.feature["featureId"], self.item["id"])
+        identity = item_identity("nextlearn", self.feature["featureId"], self.item["id"])
         client.request.assert_called_once_with(
             "GET", "/api/public/dataset-items/" + quote(identity, safe="")
         )
@@ -462,7 +462,7 @@ class ExperimentTests(unittest.TestCase):
                     return {
                         "data": [
                             {
-                                "name": "regression/mentingo/experiment-synthetic-teacher/v1",
+                                "name": "regression/nextlearn/experiment-synthetic-teacher/v1",
                                 "value": "pass",
                                 "subject": {
                                     "kind": "observation",
@@ -481,7 +481,7 @@ class ExperimentTests(unittest.TestCase):
                         receipt,
                         "2026-11-06T00:00:00Z",
                         attempts=2,
-                        profile="mentingo",
+                        profile="nextlearn",
                     )
                 self.assertFalse(rows[0]["verified"])
                 self.assertEqual(rows[0]["judgeStatus"], "pass")
@@ -509,7 +509,7 @@ class ExperimentTests(unittest.TestCase):
             {
                 "data": [
                     {
-                        "name": "regression/mentingo/experiment-synthetic-teacher/v1",
+                        "name": "regression/nextlearn/experiment-synthetic-teacher/v1",
                         "value": "fail",
                         "comment": "The reply invents a fee absent from the policy.",
                         "subject": subject,
@@ -518,7 +518,7 @@ class ExperimentTests(unittest.TestCase):
             },
         ]
         result = experiment.verify_recording(
-            client, receipt, "2026-11-06T00:00:00Z", attempts=1, profile="mentingo"
+            client, receipt, "2026-11-06T00:00:00Z", attempts=1, profile="nextlearn"
         )[0]
         self.assertEqual(result["judgeStatus"], "fail")
         self.assertEqual(
@@ -577,7 +577,7 @@ class ExperimentTests(unittest.TestCase):
             {
                 "data": [
                     {
-                        "name": "regression/mentingo/output-evidence/v1",
+                        "name": "regression/nextlearn/output-evidence/v1",
                         "value": 1,
                         "subject": {
                             "kind": "observation",
@@ -586,7 +586,7 @@ class ExperimentTests(unittest.TestCase):
                         },
                     },
                     {
-                        "name": "regression/mentingo/experiment-another-feature/v1",
+                        "name": "regression/nextlearn/experiment-another-feature/v1",
                         "value": "pass",
                         "subject": {
                             "kind": "observation",
@@ -598,7 +598,7 @@ class ExperimentTests(unittest.TestCase):
             },
         ]
         rows = experiment.verify_recording(
-            client, receipt, "2026-11-06T00:00:00Z", attempts=1, profile="mentingo"
+            client, receipt, "2026-11-06T00:00:00Z", attempts=1, profile="nextlearn"
         )
         self.assertTrue(rows[0]["verified"])
         self.assertEqual(rows[0]["judgeStatus"], "pending_or_not_configured")
@@ -610,7 +610,7 @@ class ExperimentTests(unittest.TestCase):
         self._json(self.config_path, config)
         receipt_path = self.root / "receipt.json"
         receipt = BatchVerificationTests.receipt(1)
-        receipt["project"] = {"id": experiment.PROJECTS["mentingo"][0]}
+        receipt["project"] = {"id": experiment.PROJECTS["nextlearn"][0]}
         receipt["runName"] = "synthetic-20261106T120000Z-recording"
         self._json(receipt_path, receipt)
         env = {
@@ -655,7 +655,7 @@ class ExperimentTests(unittest.TestCase):
     def test_readback_rejects_different_credential_project(self):
         path = self.root / "receipt.json"
         receipt = BatchVerificationTests.receipt(1)
-        receipt["project"] = {"id": experiment.PROJECTS["mentingo"][0]}
+        receipt["project"] = {"id": experiment.PROJECTS["nextlearn"][0]}
         self._json(path, receipt)
         client = Mock()
         client.verify_project.return_value = {"id": "other-project"}
@@ -690,7 +690,7 @@ class BatchVerificationTests(unittest.TestCase):
     def score(row, name=None):
         return {
             "id": "score-" + row["caseId"] + (name or "quality"),
-            "name": name or "regression/mentingo/experiment-teacher/v1",
+            "name": name or "regression/nextlearn/experiment-teacher/v1",
             "value": "pass",
             "comment": "Exact-root evidence.",
             "subject": {
@@ -739,7 +739,7 @@ class BatchVerificationTests(unittest.TestCase):
         client = Mock()
         client.request.side_effect = request
         result = experiment.verify_recording(
-            client, receipt, "2026-11-06T00:00:00Z", profile="mentingo"
+            client, receipt, "2026-11-06T00:00:00Z", profile="nextlearn"
         )
         self.assertEqual(client.request.call_count, 4)
         self.assertTrue(
@@ -786,7 +786,7 @@ class BatchVerificationTests(unittest.TestCase):
                     receipt,
                     "2026-11-06T00:00:00Z",
                     attempts=1,
-                    profile="mentingo",
+                    profile="nextlearn",
                 )[0]
                 if defect == "observation-trace":
                     self.assertFalse(result["verified"])
@@ -823,7 +823,7 @@ class BatchVerificationTests(unittest.TestCase):
         client.request.side_effect = request
         with patch("experiment.time.sleep") as sleep:
             result = experiment.verify_recording(
-                client, receipt, "2026-11-06T00:00:00Z", profile="mentingo"
+                client, receipt, "2026-11-06T00:00:00Z", profile="nextlearn"
             )
         self.assertTrue(
             all(row["verified"] and row["judgeRootVerified"] for row in result)
@@ -850,7 +850,7 @@ class BatchVerificationTests(unittest.TestCase):
 
         client.request.side_effect = request
         result = experiment.verify_recording(
-            client, receipt, "2026-11-06T00:00:00Z", profile="mentingo"
+            client, receipt, "2026-11-06T00:00:00Z", profile="nextlearn"
         )
         self.assertTrue(all(row["verified"] for row in result))
         self.assertEqual(client.request.call_count, 5)

@@ -52,7 +52,7 @@ import {
 } from "./utils/templateRegistry";
 
 export const EMAIL_TEMPLATE_SYSTEM_VARIABLES: readonly EmailTemplateVariableDefinition[] = [
-  defineEmailTemplateVariable("company_name", "Company name", "text", "Mentingo", {
+  defineEmailTemplateVariable("company_name", "Company name", "text", "NextLearn", {
     required: true,
   }),
 ];

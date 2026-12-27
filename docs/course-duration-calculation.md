@@ -1,6 +1,6 @@
 # Course Duration Calculation
 
-This is the canonical technical reference for Mentingo's course duration estimates. Exact values are stored and exchanged internally as integer seconds. Display rounding is a presentation concern and is intentionally not persisted.
+This is the canonical technical reference for NextLearn's course duration estimates. Exact values are stored and exchanged internally as integer seconds. Display rounding is a presentation concern and is intentionally not persisted.
 
 ## Constants
 

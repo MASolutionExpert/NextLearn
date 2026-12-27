@@ -5,7 +5,7 @@ import {
   type OutlookEventSensitivity,
 } from "@repo/shared";
 
-import { MICROSOFT_MENTINGO_MARKER_PROPERTY } from "../clients/microsoft-graph-api.client";
+import { MICROSOFT_NEXTLEARN_MARKER_PROPERTY } from "../clients/microsoft-graph-api.client";
 
 import type {
   MappedMicrosoftCalendarEvent,
@@ -35,7 +35,7 @@ export const mapMicrosoftGraphEvent = (
   if (event["@removed"] || !event.start?.dateTime || !event.end?.dateTime) return null;
   if (
     event.singleValueExtendedProperties?.some(
-      (property) => property.id === MICROSOFT_MENTINGO_MARKER_PROPERTY && property.value === "true",
+      (property) => property.id === MICROSOFT_NEXTLEARN_MARKER_PROPERTY && property.value === "true",
     )
   ) {
     return null;

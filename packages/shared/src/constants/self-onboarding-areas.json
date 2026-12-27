@@ -100,7 +100,7 @@
       "title": "Account access",
       "specPaths": [
         "docs/specs/authentication-account-access-business-spec.md",
-        "docs/specs/mentingo-mcp-business-spec.md"
+        "docs/specs/nextlearn-mcp-business-spec.md"
       ],
       "routes": [
         {

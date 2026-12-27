@@ -3,7 +3,7 @@ import { cn } from "~/lib/utils";
 
 import type { ComponentPropsWithoutRef, MouseEvent } from "react";
 
-// Mentingo design system tab navigation: a row of uppercase All Round Gothic labels over a thin
+// NextLearn design system tab navigation: a row of uppercase All Round Gothic labels over a thin
 // grey line, e.g. switching a course page between its contents, statistics and discussion. The
 // labels are 14px and sit closer together on laptops; from the large desktop breakpoint (1536px)
 // up they are 16px with wider spacing. The selected tab has the

@@ -110,19 +110,19 @@ def film_font(addon, text=''):
 
 
 def tutorial_font(addon, text, repo_slug):
-    """Use the clips reference's display face for Mentingo captions; never silently fall back."""
+    """Use the clips reference's display face for NextLearn captions; never silently fall back."""
     # Branded overlays substitute individual missing glyphs during layout.
-    font, family, warning = film_font(addon, '' if repo_slug == 'Selleo/mentingo' else text)
-    if repo_slug == 'Selleo/mentingo' and (family != 'all-round-gothic' or warning):
-        raise ValueError('Mentingo tutorials require All Round Gothic 600 from the configured Adobe kit; ' +
+    font, family, warning = film_font(addon, '' if repo_slug == 'MASolutionExpert/NextLearn' else text)
+    if repo_slug == 'MASolutionExpert/NextLearn' and (family != 'all-round-gothic' or warning):
+        raise ValueError('NextLearn tutorials require All Round Gothic 600 from the configured Adobe kit; ' +
                          (warning or 'incorrect configured font family'))
     return font
 
 
-def mentingo_presentation(repo_slug, font):
-    """The shared frame and caption face for Mentingo flow videos."""
-    if repo_slug == 'Selleo/mentingo':
-        return {'frameTheme': 'mentingo', 'captionFont': font}
+def nextlearn_presentation(repo_slug, font):
+    """The shared frame and caption face for NextLearn flow videos."""
+    if repo_slug == 'MASolutionExpert/NextLearn':
+        return {'frameTheme': 'nextlearn', 'captionFont': font}
     return {}
 
 
@@ -682,12 +682,12 @@ def make(run, story, sources, addon, jobs=8, out=None):
     text = drawn_text(chapters).translate(render_demo.LOOKALIKES)
     pr_video = sources.get('mode') == 'pull-request'
     repo_slug = sources.get('repo')
-    if repo_slug == 'Selleo/mentingo':
+    if repo_slug == 'MASolutionExpert/NextLearn':
         font = tutorial_font(addon, text, repo_slug)
         family, warning = 'all-round-gothic', None
     else:
         font, family, warning = film_font(addon, text)
-    presentation = mentingo_presentation(repo_slug, font)
+    presentation = nextlearn_presentation(repo_slug, font)
     if pr_video:
         presentation['mode'] = 'pull-request'
     elif presentation:

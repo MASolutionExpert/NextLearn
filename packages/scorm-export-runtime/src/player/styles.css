@@ -422,7 +422,7 @@ input[type="checkbox"] {
   cursor: not-allowed;
 }
 
-.mentingo-video-js {
+.nextlearn-video-js {
   --vjs-theme-primary: var(--primary);
   --vjs-theme-contrast: var(--contrast, #fff);
   --vjs-surface: color-mix(in srgb, var(--text) 52%, #000 70%);
@@ -436,15 +436,15 @@ input[type="checkbox"] {
   background: #000;
 }
 
-.mentingo-video-js .vjs-poster {
+.nextlearn-video-js .vjs-poster {
   background-size: cover;
 }
 
-.mentingo-video-js .vjs-tech {
+.nextlearn-video-js .vjs-tech {
   border-radius: inherit;
 }
 
-.mentingo-video-js .vjs-control-bar {
+.nextlearn-video-js .vjs-control-bar {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -459,13 +459,13 @@ input[type="checkbox"] {
   backdrop-filter: blur(12px);
 }
 
-.mentingo-video-js .vjs-control-bar,
-.mentingo-video-js .vjs-big-play-button,
-.mentingo-video-js .vjs-loading-spinner {
+.nextlearn-video-js .vjs-control-bar,
+.nextlearn-video-js .vjs-big-play-button,
+.nextlearn-video-js .vjs-loading-spinner {
   z-index: 2;
 }
 
-.mentingo-video-js .vjs-big-play-button {
+.nextlearn-video-js .vjs-big-play-button {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -480,11 +480,11 @@ input[type="checkbox"] {
   transform: translate(-50%, -50%);
 }
 
-.mentingo-video-js .vjs-big-play-button:hover {
+.nextlearn-video-js .vjs-big-play-button:hover {
   opacity: 0.9;
 }
 
-.mentingo-video-js .vjs-big-play-button .vjs-icon-placeholder::before {
+.nextlearn-video-js .vjs-big-play-button .vjs-icon-placeholder::before {
   position: static;
   display: flex;
   width: 100%;
@@ -496,7 +496,7 @@ input[type="checkbox"] {
   line-height: 1;
 }
 
-.mentingo-video-js .vjs-button {
+.nextlearn-video-js .vjs-button {
   display: flex;
   width: 2.25rem;
   min-width: 2.25rem;
@@ -509,26 +509,26 @@ input[type="checkbox"] {
   text-shadow: none;
 }
 
-.mentingo-video-js .vjs-button:hover,
-.mentingo-video-js .vjs-button:active {
+.nextlearn-video-js .vjs-button:hover,
+.nextlearn-video-js .vjs-button:active {
   background: color-mix(in srgb, var(--vjs-theme-contrast) 10%, transparent);
 }
 
-.mentingo-video-js .vjs-button:focus,
-.mentingo-video-js .vjs-button:focus-visible {
+.nextlearn-video-js .vjs-button:focus,
+.nextlearn-video-js .vjs-button:focus-visible {
   outline: none;
   box-shadow: none;
   text-shadow: none;
 }
 
-.mentingo-video-js *,
-.mentingo-video-js *::before,
-.mentingo-video-js *::after {
+.nextlearn-video-js *,
+.nextlearn-video-js *::before,
+.nextlearn-video-js *::after {
   text-shadow: none !important;
 }
 
-.mentingo-video-js .vjs-play-progress::before,
-.mentingo-video-js .vjs-volume-level::before {
+.nextlearn-video-js .vjs-play-progress::before,
+.nextlearn-video-js .vjs-volume-level::before {
   top: 50%;
   color: var(--vjs-theme-primary);
   font-size: 0.75rem;
@@ -536,13 +536,13 @@ input[type="checkbox"] {
   transform: translateY(-50%);
 }
 
-.mentingo-video-js .vjs-button > .vjs-icon-placeholder::before,
-.mentingo-video-js .vjs-icon-fullscreen-enter::before,
-.mentingo-video-js .vjs-icon-fullscreen-exit::before,
-.mentingo-video-js .vjs-icon-volume-high::before,
-.mentingo-video-js .vjs-icon-volume-mid::before,
-.mentingo-video-js .vjs-icon-volume-low::before,
-.mentingo-video-js .vjs-icon-volume-mute::before {
+.nextlearn-video-js .vjs-button > .vjs-icon-placeholder::before,
+.nextlearn-video-js .vjs-icon-fullscreen-enter::before,
+.nextlearn-video-js .vjs-icon-fullscreen-exit::before,
+.nextlearn-video-js .vjs-icon-volume-high::before,
+.nextlearn-video-js .vjs-icon-volume-mid::before,
+.nextlearn-video-js .vjs-icon-volume-low::before,
+.nextlearn-video-js .vjs-icon-volume-mute::before {
   position: static;
   display: flex;
   width: 100%;
@@ -554,7 +554,7 @@ input[type="checkbox"] {
   line-height: 1;
 }
 
-.mentingo-video-js .vjs-time-control {
+.nextlearn-video-js .vjs-time-control {
   display: flex;
   min-width: auto;
   align-items: center;
@@ -565,66 +565,66 @@ input[type="checkbox"] {
   line-height: 1;
 }
 
-.mentingo-video-js .vjs-current-time,
-.mentingo-video-js .vjs-duration,
-.mentingo-video-js .vjs-remaining-time {
+.nextlearn-video-js .vjs-current-time,
+.nextlearn-video-js .vjs-duration,
+.nextlearn-video-js .vjs-remaining-time {
   display: flex;
   align-items: center;
 }
 
-.mentingo-video-js .vjs-time-divider {
+.nextlearn-video-js .vjs-time-divider {
   min-width: auto;
   padding: 0;
 }
 
-.mentingo-video-js .vjs-progress-control {
+.nextlearn-video-js .vjs-progress-control {
   display: flex;
   height: 100%;
   flex: 1;
   align-items: center;
 }
 
-.mentingo-video-js .vjs-progress-control .vjs-progress-holder,
-.mentingo-video-js .vjs-slider {
+.nextlearn-video-js .vjs-progress-control .vjs-progress-holder,
+.nextlearn-video-js .vjs-slider {
   height: 0.25rem;
   border-radius: 9999px;
   background: var(--vjs-track);
 }
 
-.mentingo-video-js .vjs-progress-control .vjs-progress-holder {
+.nextlearn-video-js .vjs-progress-control .vjs-progress-holder {
   margin: 0;
 }
 
-.mentingo-video-js .vjs-play-progress,
-.mentingo-video-js .vjs-volume-level {
+.nextlearn-video-js .vjs-play-progress,
+.nextlearn-video-js .vjs-volume-level {
   border-radius: 9999px;
   background: var(--vjs-theme-primary);
 }
 
-.mentingo-video-js .vjs-load-progress,
-.mentingo-video-js .vjs-load-progress div {
+.nextlearn-video-js .vjs-load-progress,
+.nextlearn-video-js .vjs-load-progress div {
   border-radius: 9999px;
   background: color-mix(in srgb, var(--vjs-theme-contrast) 25%, transparent);
 }
 
-.mentingo-video-js .vjs-volume-panel,
-.mentingo-video-js .vjs-volume-panel.vjs-volume-panel-horizontal,
-.mentingo-video-js .vjs-volume-panel:hover,
-.mentingo-video-js .vjs-volume-panel.vjs-hover {
+.nextlearn-video-js .vjs-volume-panel,
+.nextlearn-video-js .vjs-volume-panel.vjs-volume-panel-horizontal,
+.nextlearn-video-js .vjs-volume-panel:hover,
+.nextlearn-video-js .vjs-volume-panel.vjs-hover {
   display: flex;
   width: 6.5rem !important;
   align-items: center;
   transition: none !important;
 }
 
-.mentingo-video-js .vjs-volume-panel .vjs-mute-control {
+.nextlearn-video-js .vjs-volume-panel .vjs-mute-control {
   width: 2.25rem;
   min-width: 2.25rem;
   height: 2.25rem;
 }
 
-.mentingo-video-js .vjs-volume-panel .vjs-volume-control,
-.mentingo-video-js .vjs-volume-panel .vjs-volume-control.vjs-volume-horizontal {
+.nextlearn-video-js .vjs-volume-panel .vjs-volume-control,
+.nextlearn-video-js .vjs-volume-panel .vjs-volume-control.vjs-volume-horizontal {
   display: flex;
   width: 4rem !important;
   height: 100%;
@@ -635,38 +635,38 @@ input[type="checkbox"] {
   transition: none !important;
 }
 
-.mentingo-video-js .vjs-volume-bar.vjs-slider-horizontal,
-.mentingo-video-js .vjs-volume-level {
+.nextlearn-video-js .vjs-volume-bar.vjs-slider-horizontal,
+.nextlearn-video-js .vjs-volume-level {
   height: 0.25rem;
 }
 
-.mentingo-video-js .vjs-volume-bar.vjs-slider-horizontal {
+.nextlearn-video-js .vjs-volume-bar.vjs-slider-horizontal {
   width: 100%;
   margin: 0;
 }
 
-.mentingo-video-js .vjs-fullscreen-control {
+.nextlearn-video-js .vjs-fullscreen-control {
   margin-left: auto;
 }
 
-.mentingo-video-js .vjs-menu .vjs-menu-content {
+.nextlearn-video-js .vjs-menu .vjs-menu-content {
   border: 1px solid var(--vjs-border);
   border-radius: 0.5rem;
   background: var(--vjs-surface);
 }
 
-.mentingo-video-js .vjs-menu-item {
+.nextlearn-video-js .vjs-menu-item {
   padding: 0.5rem 0.75rem;
   color: var(--vjs-theme-contrast);
   font-size: 0.875rem;
 }
 
-.mentingo-video-js .vjs-menu-item:hover,
-.mentingo-video-js .vjs-menu-item.vjs-selected {
+.nextlearn-video-js .vjs-menu-item:hover,
+.nextlearn-video-js .vjs-menu-item.vjs-selected {
   background: color-mix(in srgb, var(--vjs-theme-contrast) 10%, transparent);
 }
 
-.mentingo-video-js .vjs-loading-spinner {
+.nextlearn-video-js .vjs-loading-spinner {
   display: none !important;
 }
 
@@ -732,7 +732,7 @@ input[type="checkbox"] {
   }
 }
 
-/* Mentingo app skin. Keep this as the final layer so exported courses look like the app shell. */
+/* NextLearn app skin. Keep this as the final layer so exported courses look like the app shell. */
 :root {
   --color-black: #121521;
   --color-white: #fcfcfc;

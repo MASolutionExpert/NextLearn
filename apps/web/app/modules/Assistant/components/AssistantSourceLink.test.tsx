@@ -74,7 +74,7 @@ describe("AssistantSourceLink", () => {
     const trigger = screen.getByRole("link", { name: "Audrey" });
     await user.hover(trigger);
     const preview = await screen.findByRole("dialog");
-    const open = within(preview).getByRole("link", { name: "Open in Mentingo" });
+    const open = within(preview).getByRole("link", { name: "Open in NextLearn" });
     expect(open).toHaveAttribute("href", "/admin/users/student-1");
     expect(open).not.toHaveAttribute("target");
     await user.hover(open);
@@ -89,7 +89,7 @@ describe("AssistantSourceLink", () => {
     await user.tab();
     const preview = await screen.findByRole("dialog");
     await user.tab();
-    expect(within(preview).getByRole("link", { name: "Open in Mentingo" })).toHaveFocus();
+    expect(within(preview).getByRole("link", { name: "Open in NextLearn" })).toHaveFocus();
     expect(preview).toBeVisible();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

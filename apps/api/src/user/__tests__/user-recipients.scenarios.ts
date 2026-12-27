@@ -109,7 +109,7 @@ export const RECIPIENT_QUERY_CASES: {
 
 export const DEFAULT_EMAIL_BRANDING = {
   primaryColor: "#4796FD",
-  companyName: "Mentingo.com",
+  companyName: "NextLearn",
 } as const;
 
 export const OVERDUE_RECIPIENT_BRANDING_CASES = [

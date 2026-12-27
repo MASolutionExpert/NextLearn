@@ -343,7 +343,7 @@ describe("MCP HTTP administrative and upload workflows (e2e)", () => {
       capabilities: {},
       clientInfo: { name: "integration", version: "1" },
     });
-    expect(initialized.result.serverInfo.name).toBe("mentingo");
+    expect(initialized.result.serverInfo.name).toBe("nextlearn");
     const tools = (await rpc(admin, "tools/list")).result.tools.map(
       (tool: ToolResult) => tool.name,
     );

@@ -24,12 +24,13 @@ const signature = (
   body = rawBody,
   destination = `${resource.url}/external-conversations`,
   seconds = timestamp,
+  protocol = "nextlearn-external-transcript-v1",
 ) =>
   sign(
     null,
     Buffer.from(
       [
-        "mentingo-external-transcript-v1",
+        protocol,
         "POST",
         destination,
         seconds,
@@ -44,8 +45,8 @@ const makeRequest = () => ({
   rawBody,
   body: { messages: ["hello"] },
   headers: {
-    "x-mentingo-transcript-timestamp": timestamp,
-    "x-mentingo-transcript-signature": signature(),
+    "x-nextlearn-transcript-timestamp": timestamp,
+    "x-nextlearn-transcript-signature": signature(),
   },
   externalConversationResource: undefined as typeof resource | undefined,
 });
@@ -66,6 +67,15 @@ describe("External integration signatures", () => {
   });
 
   afterEach(() => jest.restoreAllMocks());
+
+  it("accepts verified previous clients and rejects mixed header families", async () => {
+    const headers = {
+      "x-mentingo-transcript-timestamp": timestamp,
+      "x-mentingo-transcript-signature": signature(undefined, undefined, timestamp, "mentingo-external-transcript-v1"),
+    };
+    await expect(guard().canActivate(context({...makeRequest(), headers}))).resolves.toBe(true);
+    await expect(guard().canActivate(context({...makeRequest(), headers:{...headers,...makeRequest().headers}}))).rejects.toThrow(UnauthorizedException);
+  });
 
   it("requires only the signature guard", () => {
     expect(
@@ -106,11 +116,11 @@ describe("External integration signatures", () => {
 
   it.each([-301, 301])("rejects timestamp outside the allowed window: %s", async (offset) => {
     const request = makeRequest();
-    request.headers["x-mentingo-transcript-timestamp"] = String(Number(timestamp) + offset);
-    request.headers["x-mentingo-transcript-signature"] = signature(
+    request.headers["x-nextlearn-transcript-timestamp"] = String(Number(timestamp) + offset);
+    request.headers["x-nextlearn-transcript-signature"] = signature(
       rawBody,
       `${resource.url}/external-conversations`,
-      request.headers["x-mentingo-transcript-timestamp"],
+      request.headers["x-nextlearn-transcript-timestamp"],
     );
     await expect(guard().canActivate(context(request))).rejects.toThrow(UnauthorizedException);
   });
@@ -136,12 +146,12 @@ describe("External integration signatures", () => {
     await expect(guard().canActivate(context(request))).rejects.toThrow(UnauthorizedException);
     for (const value of ["", "invalid!", Buffer.from("short").toString("base64")]) {
       const invalid = makeRequest();
-      invalid.headers["x-mentingo-transcript-signature"] = value;
+      invalid.headers["x-nextlearn-transcript-signature"] = value;
       await expect(guard().canActivate(context(invalid))).rejects.toThrow(UnauthorizedException);
     }
 
     const unsigned = makeRequest();
-    Reflect.deleteProperty(unsigned.headers, "x-mentingo-transcript-signature");
+    Reflect.deleteProperty(unsigned.headers, "x-nextlearn-transcript-signature");
     await expect(guard().canActivate(context(unsigned))).rejects.toThrow(UnauthorizedException);
 
     const method = makeRequest();

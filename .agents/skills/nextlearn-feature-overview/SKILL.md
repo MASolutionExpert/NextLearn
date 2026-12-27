@@ -1,11 +1,11 @@
 ---
-name: mentingo-feature-overview
-description: Mentingo-specific feature discovery and business explanation workflow. Use when Codex needs to understand a Mentingo product feature by reading its implementation, frontend E2E tests, backend E2E specs, routes, API contracts, permissions, shared constants, and user-facing flows, then save a high-level HR and L&D business spec with only the most important technical context.
+name: nextlearn-feature-overview
+description: NextLearn-specific feature discovery and business explanation workflow. Use when Codex needs to understand a NextLearn product feature by reading its implementation, frontend E2E tests, backend E2E specs, routes, API contracts, permissions, shared constants, and user-facing flows, then save a high-level HR and L&D business spec with only the most important technical context.
 ---
 
-# Mentingo Feature Overview
+# NextLearn Feature Overview
 
-Use this skill to explain how a Mentingo feature works and why it matters to HR and L&D users. Read broadly, but report selectively.
+Use this skill to explain how a NextLearn feature works and why it matters to HR and L&D users. Read broadly, but report selectively.
 
 ## Discovery Workflow
 
@@ -91,8 +91,8 @@ Apply these rules before writing or updating a spec.
 - Write `Who Uses It` as persona + scenario + outcome, not generic role labels. Prefer "HR managers create onboarding courses from internal documentation" over "L&D admins accelerate training."
 - Order `Feature Functions` by user value. Put the most important business capabilities first; put availability rules, configuration gates, restrictions, and safeguards near the end or in `Key Technical Context`.
 - Keep `End-User Value` positive and outcome-focused. Do not spend this section on limitations, eligibility rules, configuration requirements, or implementation constraints.
-- Start `How It Works` with the human workflow: what the user wants, what they do, how Mentingo helps, and what visible result they get. Put configuration checks, empty-state rules, background processing, and source-code mechanics after the user-facing flow.
-- Explain external or internal platform names the first time they matter. For example, describe Luma as Mentingo's connected AI service for course generation, AI mentor behavior, or voice-mode configuration before relying on the name.
+- Start `How It Works` with the human workflow: what the user wants, what they do, how NextLearn helps, and what visible result they get. Put configuration checks, empty-state rules, background processing, and source-code mechanics after the user-facing flow.
+- Explain external or internal platform names the first time they matter. For example, describe Luma as NextLearn's connected AI service for course generation, AI mentor behavior, or voice-mode configuration before relying on the name.
 - Do not promote invisible implementation details to product capabilities. If a user cannot directly understand or operate something in the UI, keep it in `Key Technical Context` or omit it.
 - Remove duplicate bullets and vague wording. Avoid unexplained phrases like "validity impact", "create or load a draft", "existing curriculum", "when supported by configuration", or "voice input" when the product meaning is really configuration or setup.
 - When a feature is powered mostly by an external service and source code shows only the integration boundary, describe the visible user conversation or workflow as an evidence-backed inference and keep vendor mechanics brief.
@@ -147,7 +147,7 @@ Focus this section on benefits. Put limitations and technical constraints in `Ho
 
 ### How It Works
 
-Describe the workflow at product level in business language. Start with what the user is trying to accomplish, what they do, what Mentingo does for them, and what outcome appears in the product. Include only enough technical detail to make the behavior credible.
+Describe the workflow at product level in business language. Start with what the user is trying to accomplish, what they do, what NextLearn does for them, and what outcome appears in the product. Include only enough technical detail to make the behavior credible.
 
 If the implementation has important eligibility or setup rules, explain them after the main user-facing workflow. Do not open this section with configuration checks unless the configuration experience itself is the feature.
 
@@ -155,7 +155,7 @@ Do not write database-shaped prose here. Avoid table names, record names, DTO na
 
 For example, for announcements, prefer:
 
-"Admins can publish updates to the whole organization, a selected group, learners enrolled in a live training, or an individual learner who needs a due-date reminder. Mentingo turns each choice into the right audience so learners only see relevant messages, while operational/admin users are not interrupted by learner-facing announcements."
+"Admins can publish updates to the whole organization, a selected group, learners enrolled in a live training, or an individual learner who needs a due-date reminder. NextLearn turns each choice into the right audience so learners only see relevant messages, while operational/admin users are not interrupted by learner-facing announcements."
 
 Avoid:
 

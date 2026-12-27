@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Language and Localization let Mentingo support international learners and administrators through localized interface text and multilingual learning content. Users can work in a supported interface language, while editors can maintain translated versions of courses, curriculum, articles, Q&A, news, groups, categories, learning paths, live training, calendar content, and registration fields.
+Language and Localization let NextLearn support international learners and administrators through localized interface text and multilingual learning content. Users can work in a supported interface language, while editors can maintain translated versions of courses, curriculum, articles, Q&A, news, groups, categories, learning paths, live training, calendar content, and registration fields.
 
 For HR and L&D teams, this makes one learning platform usable across multiple countries or language groups. The feature also keeps authored content predictable by separating a base language from additional translations.
 
@@ -30,15 +30,15 @@ The main workflow is simple for learners: choose a preferred interface language 
 
 ## End-User Value
 
-Learners and employees can use Mentingo in a language that fits their day-to-day work, reducing friction and support needs. HR and L&D teams can deliver one learning program across regions while keeping structure and reporting consistent.
+Learners and employees can use NextLearn in a language that fits their day-to-day work, reducing friction and support needs. HR and L&D teams can deliver one learning program across regions while keeping structure and reporting consistent.
 
 Content teams can reuse the same course, article, or learning path across languages instead of duplicating whole learning assets for each region.
 
 ## How It Works
 
-Signed-in users change their interface language from settings. Mentingo saves the choice to the user's settings, updates the interface language, and applies the language to the page document. Visitors use the stored browser-side language choice or browser detection until they sign in.
+Signed-in users change their interface language from settings. NextLearn saves the choice to the user's settings, updates the interface language, and applies the language to the page document. Visitors use the stored browser-side language choice or browser detection until they sign in.
 
-Authored content uses base-language and available-language rules. Editors create the primary content in a base language, add translations for supported languages, and edit localized fields for each language. When a requested translation is missing, Mentingo can fall back to the base language so users still see usable content.
+Authored content uses base-language and available-language rules. Editors create the primary content in a base language, add translations for supported languages, and edit localized fields for each language. When a requested translation is missing, NextLearn can fall back to the base language so users still see usable content.
 
 Curriculum has an extra safeguard: chapter and lesson structure is controlled from the base language, while translated titles, descriptions, and lesson content can be edited in non-base languages.
 

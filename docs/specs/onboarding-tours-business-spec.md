@@ -2,9 +2,9 @@
 
 ## Business Overview
 
-Onboarding Tours help learners understand key Mentingo pages the first time they use them. Instead of relying on separate instructions or support messages, Mentingo can guide a learner through visible areas of the dashboard, courses, announcements, profile, settings, and provider information pages.
+Onboarding Tours help learners understand key NextLearn pages the first time they use them. Instead of relying on separate instructions or support messages, NextLearn can guide a learner through visible areas of the dashboard, courses, announcements, profile, settings, and provider information pages.
 
-The feature is designed to reduce friction during first use. Learners receive short, page-specific guidance only where it is relevant, and Mentingo remembers which tours they have already completed so the same guidance does not keep interrupting them.
+The feature is designed to reduce friction during first use. Learners receive short, page-specific guidance only where it is relevant, and NextLearn remembers which tours they have already completed so the same guidance does not keep interrupting them.
 
 For HR and L&D teams, guided onboarding supports faster adoption of the learning platform. Learners can discover where to check progress, find courses, review announcements, manage account settings, view certificates, and read provider information without needing manual walkthroughs from administrators.
 
@@ -17,7 +17,7 @@ For HR and L&D teams, guided onboarding supports faster adoption of the learning
 ## Feature Functions
 
 - Show guided steps on key learner pages such as dashboard, courses, announcements, settings, profile, and provider information.
-- Localize tour text through the normal Mentingo interface language system.
+- Localize tour text through the normal NextLearn interface language system.
 - Open a page tour only when the signed-in user has not completed that tour yet.
 - Mark a page tour as completed when the learner reaches the final step.
 - Persist onboarding completion per user and per page.
@@ -26,13 +26,13 @@ For HR and L&D teams, guided onboarding supports faster adoption of the learning
 
 ## End-User Value
 
-Onboarding Tours make Mentingo easier to adopt without adding administrator work. Learners get contextual help at the moment they need it, and HR or L&D teams can roll out the platform with less dependency on separate training calls, screenshots, or support instructions.
+Onboarding Tours make NextLearn easier to adopt without adding administrator work. Learners get contextual help at the moment they need it, and HR or L&D teams can roll out the platform with less dependency on separate training calls, screenshots, or support instructions.
 
 ## How It Works
 
-When a learner opens a supported page, Mentingo checks whether that user's tour for the page is already complete. If it is not complete, the page supplies a short set of guided steps and opens the tour after the page finishes loading. When the learner reaches the final step, Mentingo records that the page tour is complete for that user.
+When a learner opens a supported page, NextLearn checks whether that user's tour for the page is already complete. If it is not complete, the page supplies a short set of guided steps and opens the tour after the page finishes loading. When the learner reaches the final step, NextLearn records that the page tour is complete for that user.
 
-The account settings page includes a reset option. When a user resets onboarding, Mentingo clears the saved completion state for all supported onboarding pages, so tours can appear again the next time those pages are visited.
+The account settings page includes a reset option. When a user resets onboarding, NextLearn clears the saved completion state for all supported onboarding pages, so tours can appear again the next time those pages are visited.
 
 Tours are skipped in test/E2E environments so automated tests can exercise the pages without UI overlays changing the interaction flow.
 

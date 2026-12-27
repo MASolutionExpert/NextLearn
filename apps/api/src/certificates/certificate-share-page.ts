@@ -1,22 +1,22 @@
-import { MENTINGO_LOGO_SVG, normalizeCertificateColor } from "@repo/shared";
+import { NEXTLEARN_LOGO_SVG, normalizeCertificateColor } from "@repo/shared";
 import { escape } from "lodash";
 
 import type { CertificateSharePageContent } from "./certificates.share.types";
 
-const MENTINGO_PRIMARY_COLOR = "#3f58b6";
-const MENTINGO_CONTRAST_COLOR = "#ffffff";
+const NEXTLEARN_PRIMARY_COLOR = "#3f58b6";
+const NEXTLEARN_CONTRAST_COLOR = "#ffffff";
 
 /** Public certificate share page: a branded top bar above the certificate image, with link-preview metadata. */
 export function buildCertificateSharePageHtml(content: CertificateSharePageContent): string {
   const faviconUrl = content.faviconUrl ? escape(content.faviconUrl) : null;
-  const primaryColor = normalizeCertificateColor(content.primaryColor, MENTINGO_PRIMARY_COLOR);
-  const contrastColor = normalizeCertificateColor(content.contrastColor, MENTINGO_CONTRAST_COLOR);
+  const primaryColor = normalizeCertificateColor(content.primaryColor, NEXTLEARN_PRIMARY_COLOR);
+  const contrastColor = normalizeCertificateColor(content.contrastColor, NEXTLEARN_CONTRAST_COLOR);
   const homeUrl = escape(content.homeUrl);
 
   // Decorative: the link is labelled, so the tenant name or host never shows as alt text.
   const logoMarkup = content.logoUrl
     ? `<img class="logo" src="${escape(content.logoUrl)}" alt="" />`
-    : `<span class="logo">${MENTINGO_LOGO_SVG}</span>`;
+    : `<span class="logo">${NEXTLEARN_LOGO_SVG}</span>`;
 
   return `<!DOCTYPE html>
 <html lang="${escape(content.language)}">

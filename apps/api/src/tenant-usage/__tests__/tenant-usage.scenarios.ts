@@ -98,7 +98,7 @@ export const FEATURE_USAGE_SCENARIOS = [
     behaviour: "counts in-app assistant messages apart from bots",
     usage: {
       kind: FEATURE_USAGE_KINDS.ASSISTANT_MESSAGES,
-      source: AI_CONVERSATION_SOURCES.MENTINGO,
+      source: AI_CONVERSATION_SOURCES.NEXTLEARN,
       fromUser: 1,
       fromAssistant: 1,
     },

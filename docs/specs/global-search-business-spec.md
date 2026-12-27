@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Global Search helps Mentingo users find learning and administration content quickly from the main navigation. Instead of browsing through separate areas, users can open the search dialog, type a term, and jump directly to matching courses, lessons, learning paths, users, groups, categories, news, articles, or Q&A entries.
+Global Search helps NextLearn users find learning and administration content quickly from the main navigation. Instead of browsing through separate areas, users can open the search dialog, type a term, and jump directly to matching courses, lessons, learning paths, users, groups, categories, news, articles, or Q&A entries.
 
 For HR and L&D teams, this reduces navigation friction in large tenant workspaces where content libraries, learner records, and operational objects grow over time. It is especially useful for multilingual organizations because indexed learning and knowledge content can be found through any translated language that matches the user's search term, even when the interface is set to a different language.
 
@@ -28,13 +28,13 @@ The main workflow is direct: a user opens search from the top bar (the navigatio
 
 ## End-User Value
 
-Global Search saves time for learners and administrators by turning Mentingo into a searchable workspace instead of a collection of separate menus. It helps large organizations keep content discoverable as course catalogs, knowledge-base content, groups, and users expand.
+Global Search saves time for learners and administrators by turning NextLearn into a searchable workspace instead of a collection of separate menus. It helps large organizations keep content discoverable as course catalogs, knowledge-base content, groups, and users expand.
 
 The language-aware behavior improves multilingual delivery: users can search from their current interface without losing access to content whose searchable text exists in another language.
 
 ## How It Works
 
-Users open the search dialog from the navigation, enter a term, and Mentingo requests matching results for the current interface language. Learning and knowledge results appear in one relevance-ordered list with type labels, and selecting a result takes the user to the relevant course overview, lesson, article, user, or administration area.
+Users open the search dialog from the navigation, enter a term, and NextLearn requests matching results for the current interface language. Learning and knowledge results appear in one relevance-ordered list with type labels, and selecting a result takes the user to the relevant course overview, lesson, article, user, or administration area.
 
 Typing uses the existing keyword search. When the existing AI configuration check confirms effective OpenAI credentials and the query has at least three characters, a slim “Search with AI” row appears under the search field, showing the query it will run; it is hidden otherwise and does not depend on index completeness. Choosing it (click, Enter while it is highlighted, or ⌘Enter/Ctrl+Enter) submits the current text immediately and combines keyword results with semantic results for courses, lessons, learning paths, news, articles, and Q&A. People, groups, and categories continue to use keyword matching. For questions (ending in “?”) and queries of three or more words, the AI row starts highlighted, because sentences rarely match titles; shorter title-like queries start on the top keyword match, and Up Arrow reaches the AI row. While AI results are shown, a sparkle replaces the search icon in the field; editing or clearing the query returns to keyword search, and an empty AI result offers a “Back to keyword search” action. Removing AI configuration returns an active hybrid search to keyword mode. Semantic search is always a visible, explicit choice rather than a paid embedding request on each keystroke.
 
@@ -44,7 +44,7 @@ Duplicate course destinations appear once, preferring the enrolled or authored e
 
 Existing content is indexed progressively in the background. While searchable sources visible to the user still lack current embeddings, AI search combines the available semantic matches with keyword results without showing a notice; the API still reports this as a `pending` semantic status for integrations. If the embedding service is unavailable, the dialog explains that keyword results are being shown. Unsupported files continue to have filename/title coverage rather than extracted-content coverage.
 
-For indexed learning and knowledge content, Mentingo searches all language-specific documents attached to each item. The displayed title and category still use the user's selected interface language where those fields are localized, but a result can be found because its Polish, English, or other indexed text matched the query.
+For indexed learning and knowledge content, NextLearn searches all language-specific documents attached to each item. The displayed title and category still use the user's selected interface language where those fields are localized, but a result can be found because its Polish, English, or other indexed text matched the query.
 
 Search visibility remains permission-aware. For example, users without user-management permissions do not receive user results, and course/lesson results follow the existing course access distinctions.
 
@@ -84,7 +84,7 @@ The result tree is covered by unit tests for nesting, parent-only courses, cours
 
 The implemented correction removes category-based priority and uses one global keyword ranking and one global vector ranking before fusion. [Elastic's RRF documentation](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion) describes combining independently ranked retrieval lists without adding their incompatible raw scores. The application already used RRF, but previously restarted its ranking for every content type; those scores could not express a meaningful global order.
 
-Apply relevance cutoffs to vector similarity before fusion. [OpenSearch's RRF guidance](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/rrf/) explains that fusion discards score magnitudes, so a fused score is unsuitable as a confidence threshold. The new 0.55 floor is an engineering starting point, not a research-derived optimum for Mentingo.
+Apply relevance cutoffs to vector similarity before fusion. [OpenSearch's RRF guidance](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/rrf/) explains that fusion discards score magnitudes, so a fused score is unsuitable as a confidence threshold. The new 0.55 floor is an engineering starting point, not a research-derived optimum for NextLearn.
 
 A second-stage cross-encoder reranker is a possible next step: score the query together with a bounded set of retrieved titles/passages, then sort that shortlist. [Microsoft's hybrid ranking documentation](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) describes semantic reranking after RRF. This adds inference latency, cost, and another availability dependency; it is not enabled in this change.
 

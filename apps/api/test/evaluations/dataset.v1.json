@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "mentingo-core-ai-regression-v1",
+  "name": "nextlearn-core-ai-regression-v1",
   "cases": [
     {
       "id": "judge-at-threshold",

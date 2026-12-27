@@ -394,7 +394,7 @@ describe("AuthoringAssistantMessages", () => {
     const user: AuthoringChatMessage = {
       id: "command-1",
       role: "user",
-      parts: [{ type: "text", text: "Add a chapter about Mentingo" }],
+      parts: [{ type: "text", text: "Add a chapter about NextLearn" }],
       metadata: { commandId: "command-1", requestId: "request-1" },
     };
     const rendered = renderWith().render(
@@ -1285,7 +1285,7 @@ describe("AuthoringAssistantMessages", () => {
       choices: [],
       capability: null,
       reason: null,
-      answer: "Mentingo: Onboarding",
+      answer: "NextLearn: Onboarding",
       answered: true,
     };
     renderWith().render(
@@ -1372,8 +1372,8 @@ describe("AuthoringAssistantMessages", () => {
     const text = screen.getByTestId("course-authoring-assistant-messages").textContent ?? "";
     expect(text.indexOf("I can update the title.")).toBeLessThan(text.indexOf("Confirm the title"));
     expect(text.indexOf("Confirm the title")).toBeLessThan(text.indexOf(question.prompt));
-    expect(text.indexOf(question.prompt)).toBeLessThan(text.indexOf("Mentingo: Onboarding"));
-    expect(text.indexOf("Mentingo: Onboarding")).toBeLessThan(
+    expect(text.indexOf(question.prompt)).toBeLessThan(text.indexOf("NextLearn: Onboarding"));
+    expect(text.indexOf("NextLearn: Onboarding")).toBeLessThan(
       text.indexOf("I prepared a scoped edit for review."),
     );
     expect(text.indexOf("I prepared a scoped edit for review.")).toBeLessThan(
@@ -1944,12 +1944,12 @@ describe("AuthoringAssistantMessages", () => {
                   partKind: "text",
                   status: "completed",
                   text: [
-                    "Mentingo supports [guided onboarding](https://docs.mentingo.com/onboarding) for new admins.",
+                    "NextLearn supports [guided onboarding](https://docs.mentingo.com/onboarding) for new admins.",
                     "",
                     "Sources:",
-                    "- [Mentingo docs](https://docs.mentingo.com/onboarding)",
-                    "- https://www.mentingo.com/blog/onboarding",
-                    "- [Mentingo docs](https://docs.mentingo.com/onboarding)",
+                    "- [NextLearn docs](https://docs.mentingo.com/onboarding)",
+                    "- https://www.nextlearn.com/blog/onboarding",
+                    "- [NextLearn docs](https://docs.mentingo.com/onboarding)",
                   ].join("\n"),
                 },
                 1,
@@ -1969,7 +1969,7 @@ describe("AuthoringAssistantMessages", () => {
     expect(row).toHaveTextContent("Sources");
     expect(row.querySelectorAll('[data-testid="authoring-source-chip"]')).toHaveLength(2);
     expect(row).toHaveTextContent("docs.mentingo.com");
-    expect(row).toHaveTextContent("mentingo.com");
+    expect(row).toHaveTextContent("nextlearn.com");
     expect(screen.getAllByTestId("authoring-source-chip")).toHaveLength(3);
   });
 

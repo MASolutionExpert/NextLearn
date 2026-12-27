@@ -10,7 +10,7 @@ type CourseTypeCardProps = {
   description: string;
   href: string;
   icon: LucideIcon;
-  accent: "standard" | "scorm" | "mentingoPackage";
+  accent: "standard" | "scorm" | "nextlearnPackage";
   testId?: string;
 };
 
@@ -23,7 +23,7 @@ const accentClassNames = {
     row: "hover:border-emerald-500",
     icon: "bg-emerald-50 text-emerald-700",
   },
-  mentingoPackage: {
+  nextlearnPackage: {
     row: "hover:border-sky-500",
     icon: "bg-sky-50 text-sky-700",
   },

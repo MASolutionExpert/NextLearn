@@ -235,7 +235,7 @@ export class IntegrationController {
   @ApiEndpointDocs({
     summary: "Verify tenant phishing connectivity",
     description:
-      "Checks that Mentingo can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.",
+      "Checks that NextLearn can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.",
   })
   @Get("tenants/:tenantId/plugins/phishing")
   @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)
@@ -843,7 +843,7 @@ export class IntegrationController {
   @ApiEndpointDocs({
     summary: "Create user via integration API",
     description:
-      "Creates a new user inside the tenant selected by X-Tenant-Id.\n\nProvide the user payload in the request body. The response returns the created user ID so your external system can persist the Mentingo mapping.\n\nFails with 409 user.error.userLimitReached when the tenant's user capacity is reached.",
+      "Creates a new user inside the tenant selected by X-Tenant-Id.\n\nProvide the user payload in the request body. The response returns the created user ID so your external system can persist the NextLearn mapping.\n\nFails with 409 user.error.userLimitReached when the tenant's user capacity is reached.",
     headers: [API_HEADERS.X_TENANT_ID],
   })
   @Validate({
@@ -891,7 +891,7 @@ export class IntegrationController {
   @ApiEndpointDocs({
     summary: "Delete user via integration API",
     description:
-      "Deletes the tenant user identified by userId.\n\nUse this when your source-of-truth system has deprovisioned a user and Mentingo access should be removed as part of lifecycle automation.",
+      "Deletes the tenant user identified by userId.\n\nUse this when your source-of-truth system has deprovisioned a user and NextLearn access should be removed as part of lifecycle automation.",
     headers: [API_HEADERS.X_TENANT_ID],
   })
   @Validate({
@@ -912,7 +912,7 @@ export class IntegrationController {
   @ApiEndpointDocs({
     summary: "List groups for integration",
     description:
-      "Returns groups from the tenant selected by X-Tenant-Id.\n\nSupports keyword filtering, sorting, and pagination so your integration can resolve external groups to Mentingo group IDs before assignment or enrollment operations.",
+      "Returns groups from the tenant selected by X-Tenant-Id.\n\nSupports keyword filtering, sorting, and pagination so your integration can resolve external groups to NextLearn group IDs before assignment or enrollment operations.",
     headers: [API_HEADERS.X_TENANT_ID],
   })
   @Validate({

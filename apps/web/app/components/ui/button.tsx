@@ -5,7 +5,7 @@ import * as React from "react";
 import { designSystemFieldClassName, designSystemFieldSmallClassName } from "~/components/ui/input";
 import { cn } from "~/lib/utils";
 
-// Mentingo design system button (specs/components/button.md): All Round Gothic 600, uppercase,
+// NextLearn design system button (specs/components/button.md): All Round Gothic 600, uppercase,
 // letter-spacing .1em, line height 1.6, 12px corners. Applied to the variants the design system
 // defines and to ghost buttons with text (default, sm, lg); icon and xs ghosts and link stay compact.
 const designSystemTypography =

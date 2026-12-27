@@ -119,7 +119,7 @@ export const addDuplicateTitleFindings = (scans: ViewScan[]): ViewScan[] => {
     const isDuplicated = pathsWithSameTitle > 1;
     const result: AuditRuleResult = {
       ruleId: CUSTOM_RULE.PAGE_TITLE_UNIQUE,
-      engine: AUDIT_ENGINE.MENTINGO,
+      engine: AUDIT_ENGINE.NEXTLEARN,
       outcome: isDuplicated ? AUDIT_OUTCOME.VIOLATION : AUDIT_OUTCOME.PASS,
       criteria: ["2.4.2"],
       tags: ["wcag242"],
@@ -334,7 +334,7 @@ export const renderWcagAuditMarkdown = (summary: WcagAuditSummary) => {
   lines.push(
     "# WCAG 2.1 AA automated audit",
     "",
-    `Generated ${summary.generatedAt} with axe-core ${summary.axeVersion} and Mentingo checks; ${summary.views.length} views and states scanned.`,
+    `Generated ${summary.generatedAt} with axe-core ${summary.axeVersion} and NextLearn checks; ${summary.views.length} views and states scanned.`,
     "",
     "> Automated tools find only part of the accessibility problems. A criterion without automated failures is not proven to pass; only a manual audit (keyboard, screen readers, zoom, content review) can confirm conformance.",
     "",

@@ -62,7 +62,7 @@ const renderResource = (resource: ScormManifestResource) =>
 export const renderScormManifest = (
   manifest: ScormManifestFixture,
 ) => `<?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="${manifest.identifier ?? "mentingo-scorm-fixture"}" version="1.2"
+<manifest identifier="${manifest.identifier ?? "nextlearn-scorm-fixture"}" version="1.2"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2">
   <metadata>
@@ -96,7 +96,7 @@ const html = (title: string, body: string) =>
 export const buildMinimalScormPackage = () =>
   buildScormZip({
     "imsmanifest.xml": renderScormManifest({
-      identifier: "mentingo-minimal-scorm",
+      identifier: "nextlearn-minimal-scorm",
       defaultOrganization: "ORG-1",
       organizations: [
         {
@@ -121,7 +121,7 @@ export const buildMinimalScormPackage = () =>
 export const buildMultiScoScormPackage = () =>
   buildScormZip({
     "imsmanifest.xml": renderScormManifest({
-      identifier: "mentingo-multi-scorm",
+      identifier: "nextlearn-multi-scorm",
       defaultOrganization: "ORG-1",
       organizations: [
         {

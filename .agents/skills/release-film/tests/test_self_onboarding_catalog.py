@@ -467,7 +467,7 @@ class PlannerTests(unittest.TestCase):
 
 class RegistryTests(unittest.TestCase):
     def test_reviewed_registry_covers_domains_and_explicit_path_flows(self):
-        path = Path(__file__).resolve().parents[1] / 'projects' / 'mentingo-self-onboarding.json'
+        path = Path(__file__).resolve().parents[1] / 'projects' / 'nextlearn-self-onboarding.json'
         loaded = catalog.load_catalog(path)
         repo = Path(__file__).resolve().parents[4]
         public = json.loads((repo / 'packages/shared/src/constants/self-onboarding-areas.json').read_text())
@@ -479,7 +479,7 @@ class RegistryTests(unittest.TestCase):
                          'import-package', 'export-package', 'share-path'} <= ids)
 
     def test_offline_training_has_one_assignment_without_exceeding_short_video_limit(self):
-        source = catalog.load_catalog(Path(__file__).resolve().parents[1] / 'projects/mentingo-self-onboarding.json')
+        source = catalog.load_catalog(Path(__file__).resolve().parents[1] / 'projects/nextlearn-self-onboarding.json')
         domain = next(d for d in source['domains'] if d['domain'] == 'live-training')
         flow = next(f for f in domain['flows'] if f['id'] == 'run-offline-live-training')
         groups = catalog.validate_video_groups(domain)
@@ -492,14 +492,14 @@ class RegistryTests(unittest.TestCase):
 
     def test_section_language_removal_is_registered_once_without_changing_existing_groups(self):
         repo = Path(__file__).resolve().parents[4]
-        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/mentingo-self-onboarding.json')
+        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/nextlearn-self-onboarding.json')
         domain = next(d for d in loaded['domains'] if d['domain'] == 'knowledge-base-articles')
         groups = [v['key'] for v in domain['videos'] if 'remove-section-language' in v['flowIds']]
         self.assertEqual(groups, ['knowledge-base-articles.language-removal'])
 
     def test_category_base_language_has_one_assignment_without_repartitioning_existing_videos(self):
         repo=Path(__file__).resolve().parents[4]
-        loaded=catalog.load_catalog(repo/'.agents/skills/release-film/projects/mentingo-self-onboarding.json')
+        loaded=catalog.load_catalog(repo/'.agents/skills/release-film/projects/nextlearn-self-onboarding.json')
         domain=next(d for d in loaded['domains'] if d['domain']=='categories')
         flow=next(f for f in domain['flows'] if f['id']=='set-category-base-language')
         self.assertIn('category-management-business-spec.md',flow['specPaths'][0])
@@ -513,7 +513,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_failed_daily_practice_retry_has_an_explicit_short_video(self):
         repo = Path(__file__).resolve().parents[4]
-        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/mentingo-self-onboarding.json')
+        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/nextlearn-self-onboarding.json')
         domain = next(d for d in loaded['domains'] if d['domain'] == 'ai-mentor')
         assignments = [v['key'] for v in domain['videos'] if 'retry-practice-generation' in v['flowIds']]
         self.assertEqual(assignments, ['ai-mentor.recovery'])
@@ -522,7 +522,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_forum_registers_general_course_and_moderation_flows(self):
         repo = Path(__file__).resolve().parents[4]
-        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/mentingo-self-onboarding.json')
+        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/nextlearn-self-onboarding.json')
         domain = next(domain for domain in loaded['domains'] if domain['domain'] == 'forum')
         flows = {flow['id']: flow for flow in domain['flows']}
         self.assertEqual(set(flows), {'enable-forum', 'browse-forum', 'create-forum-topic',
@@ -541,7 +541,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_reviewer_quiz_journey_has_distinct_author_learner_and_reviewer_contracts(self):
         repo = Path(__file__).resolve().parents[4]
-        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/mentingo-self-onboarding.json')
+        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/nextlearn-self-onboarding.json')
         domains = {domain['domain']: domain for domain in loaded['domains']}
         reviewer = domains['quiz-grading']
         self.assertEqual({flow['id'] for flow in reviewer['flows']},
@@ -566,7 +566,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_app_coverage_audit_requires_every_area_spec_and_real_source(self):
         repo = Path(__file__).resolve().parents[4]
-        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/mentingo-self-onboarding.json')
+        loaded = catalog.load_catalog(repo / '.agents/skills/release-film/projects/nextlearn-self-onboarding.json')
         public = json.loads((repo / 'packages/shared/src/constants/self-onboarding-areas.json').read_text())
         report = catalog.validate_app_coverage(loaded, public, repo)
         self.assertEqual(report, {'areas': 33, 'specs': 62, 'flows': 254, 'videos': 110})
@@ -604,7 +604,7 @@ class RegistryTests(unittest.TestCase):
                 catalog.validate_app_coverage(loaded, public, shadow)
 
     def test_original_flow_contracts_and_video_groups_remain_stable(self):
-        path = Path(__file__).resolve().parents[1] / 'projects/mentingo-self-onboarding.json'
+        path = Path(__file__).resolve().parents[1] / 'projects/nextlearn-self-onboarding.json'
         loaded = catalog.load_catalog(path)
         original_ids = {'development-paths': ['browse-paths',
                                'create-path',
@@ -725,7 +725,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(json.dumps(retained, sort_keys=True).encode()).hexdigest(), '51df89e83c0e9f741d140ad2d65a596ed46571e701cb56cf70b2604e9971c577')
 
     def test_articles_spec_selects_its_supported_ui_flows(self):
-        path = Path(__file__).resolve().parents[1] / 'projects' / 'mentingo-self-onboarding.json'
+        path = Path(__file__).resolve().parents[1] / 'projects' / 'nextlearn-self-onboarding.json'
         loaded = catalog.load_catalog(path)
         articles = next(d for d in loaded['domains'] if d['domain'] == 'knowledge-base-articles')
         spec = 'docs/specs/knowledge-base-articles-business-spec.md'
@@ -739,7 +739,7 @@ class RegistryTests(unittest.TestCase):
                          'delete-article', 'browse-articles', 'remove-section-language', 'remove-article-language', 'upload-article-resource'} == {f['id'] for f in articles['flows']})
 
     def test_news_spec_selects_explicit_editorial_and_learner_flows(self):
-        path = Path(__file__).resolve().parents[1] / 'projects' / 'mentingo-self-onboarding.json'
+        path = Path(__file__).resolve().parents[1] / 'projects' / 'nextlearn-self-onboarding.json'
         loaded = catalog.load_catalog(path)
         news = next(d for d in loaded['domains'] if d['domain'] == 'news')
         spec = 'docs/specs/news-hub-business-spec.md'
@@ -753,7 +753,7 @@ class RegistryTests(unittest.TestCase):
                           'configure-public-news', 'delete-news'}, {f['id'] for f in news['flows']})
 
     def test_video_partition_rejects_missing_duplicate_unknown_and_oversized_membership(self):
-        path = Path(__file__).resolve().parents[1] / 'projects' / 'mentingo-self-onboarding.json'
+        path = Path(__file__).resolve().parents[1] / 'projects' / 'nextlearn-self-onboarding.json'
         loaded = catalog.load_catalog(path)
         mutations = (
             lambda d: d['videos'][0]['flowIds'].pop(),

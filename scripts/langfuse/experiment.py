@@ -25,7 +25,7 @@ from record import item_identity, normalize_report
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECTS = {
-    "mentingo": (
+    "nextlearn": (
         "cmiitc20o00qtad07rwd8bx29",
         "apps/api/test/evaluations/feature-catalogue.v1.json",
         "docs/langfuse/remote-setup.json",
@@ -56,7 +56,7 @@ def load_config(path):
     config = json.loads(path.read_text())
     profile = config.get("project")
     if profile not in PROJECTS:
-        raise ValueError("project must be mentingo")
+        raise ValueError("project must be nextlearn")
     base = path.parent
     repo = resolved_path(config.get("repo", str(ROOT)), base)
     project_id, manifest_path, setup_path, cwd = PROJECTS[profile]
@@ -647,7 +647,7 @@ def verify_receipt(config_path, receipt_path):
     config = json.loads(config_path.read_text())
     profile = config.get("project")
     if profile not in PROJECTS:
-        raise ValueError("project must be mentingo")
+        raise ValueError("project must be nextlearn")
     receipt = json.loads(receipt_path.read_text())
     receipt_rows(receipt)
     expected_id = PROJECTS[profile][0]

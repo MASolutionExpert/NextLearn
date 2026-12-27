@@ -8,14 +8,14 @@ export const SCORM_EXPORT_RUNTIME_PLAYER_FILES = [
   "player/video-js.js",
   "player/videojs-youtube.js",
   "player/vimeo-player.js",
-  "player/assets/mentingo-signet.svg",
+  "player/assets/nextlearn-signet.svg",
   "player/assets/fonts/open-sans-latin-400-normal.woff2",
   "player/assets/fonts/open-sans-latin-600-normal.woff2",
   "player/assets/fonts/open-sans-latin-700-normal.woff2",
   "player/assets/fonts/open-sans-latin-800-normal.woff2",
 ] as const;
 
-export const SCORM_EXPORT_DEFAULT_LOGO_PATH = "player/assets/mentingo-signet.svg";
+export const SCORM_EXPORT_DEFAULT_LOGO_PATH = "player/assets/nextlearn-signet.svg";
 
 export const SCORM_EXPORT_SUPPORTED_VIDEO_PROVIDERS = [
   "selfHosted",

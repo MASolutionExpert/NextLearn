@@ -75,7 +75,7 @@ type DirectorySyncGroupsEditorProps = {
 };
 
 /**
- * One list of Google groups. Each group can give its members a role and/or keep a Mentingo
+ * One list of Google groups. Each group can give its members a role and/or keep a NextLearn
  * group's membership in sync. Row order decides the role when a user is in several groups.
  */
 export function DirectorySyncGroupsEditor({
@@ -215,7 +215,7 @@ export function DirectorySyncGroupsEditor({
                   <TableHead>{t("directorySync.groups.columns.googleGroup")}</TableHead>
                   <TableHead className="w-48">{t("directorySync.groups.columns.role")}</TableHead>
                   <TableHead className="w-96">
-                    {t("directorySync.groups.columns.mentingoGroup")}
+                    {t("directorySync.groups.columns.nextlearnGroup")}
                   </TableHead>
                   <TableHead className="w-12">
                     <span className="sr-only">{t("directorySync.groups.columns.actions")}</span>
@@ -297,7 +297,7 @@ function GoogleGroupRowItem({
 
   const selectedGroupOptions = toSelectedGroupOptions(row, createGroupOption);
 
-  const searchMentingoGroups = async (searchPhrase: string): Promise<Option[]> => {
+  const searchNextLearnGroups = async (searchPhrase: string): Promise<Option[]> => {
     const groupsResponse = await queryClient.fetchQuery(
       groupsQueryOptions({ name: searchPhrase, language }),
     );
@@ -308,7 +308,7 @@ function GoogleGroupRowItem({
     ];
   };
 
-  const selectMentingoGroup = ([groupOption]: Option[]) => {
+  const selectNextLearnGroup = ([groupOption]: Option[]) => {
     if (!groupOption) {
       onChange({ syncsMembers: false, groupId: null, groupName: null });
       return;
@@ -367,12 +367,12 @@ function GoogleGroupRowItem({
       <TableCell className="py-2">
         <MultipleSelector
           value={selectedGroupOptions}
-          onSearch={searchMentingoGroups}
+          onSearch={searchNextLearnGroups}
           loadingIndicator={<DirectorySyncSearchLoading />}
           triggerSearchOnFocus
           delay={300}
           maxSelected={1}
-          onChange={selectMentingoGroup}
+          onChange={selectNextLearnGroup}
           placeholder={t("directorySync.groups.notSynced")}
           inputProps={{ className: cn(selectedGroupOptions.length > 0 && "w-px min-w-0") }}
           emptyIndicator={<p>{t("directorySync.form.noResults")}</p>}

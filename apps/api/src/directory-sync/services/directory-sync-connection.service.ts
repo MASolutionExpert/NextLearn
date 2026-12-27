@@ -206,7 +206,7 @@ export class DirectorySyncConnectionService {
   }
 
   /**
-   * A mapping without a Mentingo group creates one named after the directory group, in the
+   * A mapping without a NextLearn group creates one named after the directory group, in the
    * same transaction as the mappings.
    */
   async replaceGroupMappings(
@@ -290,7 +290,7 @@ export class DirectorySyncConnectionService {
   }
 
   /**
-   * Synced users stay in Mentingo and become manually managed again. Refused while a sync is
+   * Synced users stay in NextLearn and become manually managed again. Refused while a sync is
    * queued or running, so a worker never keeps writing for a connection that no longer exists.
    */
   async deleteConnection(provider: DirectorySyncProvider) {

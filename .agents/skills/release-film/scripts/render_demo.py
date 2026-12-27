@@ -22,7 +22,7 @@ import zlib
 
 from prepare_captions import prepare_captions
 import core
-import mentingo_frame
+import nextlearn_frame
 import tutorial_focus
 
 FFMPEG = "ffmpeg"
@@ -161,12 +161,12 @@ def load_plan(path, enforce_duration=True, strict=True):
         raise ValueError('Unknown film mode')
     colors = colors_of(data.get('colors'))
     theme = data.get('frameTheme')
-    if theme not in (None, 'mentingo'):
+    if theme not in (None, 'nextlearn'):
         raise ValueError('Unknown frame theme')
-    intro = mode == 'release' and theme == 'mentingo'
+    intro = mode == 'release' and theme == 'nextlearn'
     tag = data.get('releaseTag')
     if intro and (not isinstance(tag, str) or not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.]+)?', tag)):
-        raise ValueError('The Mentingo release intro needs a release tag')
+        raise ValueError('The NextLearn release intro needs a release tag')
     def asset(name):
         if not isinstance(name, str) or not name:
             raise ValueError('Input path must be a nonempty string')
@@ -181,7 +181,7 @@ def load_plan(path, enforce_duration=True, strict=True):
         return probe_cache[source]
     font = asset(data['font'])
     caption_font = asset(data['captionFont']) if data.get('captionFont') else font
-    title_ranges = core.font_ranges(font) if theme == 'mentingo' else None
+    title_ranges = core.font_ranges(font) if theme == 'nextlearn' else None
     caption_ranges = title_ranges if caption_font == font or not theme else core.font_ranges(caption_font)
     if not isinstance(data['chapters'], list) or not 1 <= len(data['chapters']) <= 20:
         raise ValueError('Expected 1–20 chapters')
@@ -593,7 +593,7 @@ def segment_key(plan, segment, chapter, cues):
                'ending': segment is plan['segments'][-1],
                'cues': [(c['start'] - segment['start'], c['end'] - segment['start'], c['text']) for c in cues],
                'font': file_digest(plan['font']), 'caption_font': file_digest(plan.get('caption_font', plan['font'])), 'colors': plan.get('colors') or COLORS, 'renderer': file_digest(__file__),
-               'frame': mentingo_frame.fingerprint() if plan.get('frame_theme') == 'mentingo' else None}
+               'frame': nextlearn_frame.fingerprint() if plan.get('frame_theme') == 'nextlearn' else None}
     if 'source' in segment:
         content['source'] = file_digest(segment['source'])
     return hashlib.sha256(json.dumps(content, sort_keys=True, default=str).encode()).hexdigest()[:24]
@@ -607,7 +607,7 @@ def encode_segment(plan, segment, work, pointers, output):
     name = Path(output).stem
     colors = plan.get('colors') or COLORS
     if 'release_tag' in segment:
-        inputs, visual = mentingo_frame.release_intro(segment, work / f'{name}-tag.txt')
+        inputs, visual = nextlearn_frame.release_intro(segment, work / f'{name}-tag.txt')
     elif segment['kind'] == 'card':
         inputs, visual = card_visual(segment, 0, length, work / f'{name}-card.txt', colors)
     elif segment['kind'] == 'image':
@@ -622,10 +622,10 @@ def encode_segment(plan, segment, work, pointers, output):
         if segment.get('focus'):
             focus_work.mkdir(exist_ok=True)
         inputs, visual = footage_visual(segment, 0, length, pointers[scale], colors, focus_work)
-    branded = plan.get('frame_theme') == 'mentingo'
+    branded = plan.get('frame_theme') == 'nextlearn'
     layer = 'v0'
     if branded and 'release_tag' not in segment:
-        inputs, visual, layer = mentingo_frame.compose(inputs, visual, segment, plan['language'], work, name)
+        inputs, visual, layer = nextlearn_frame.compose(inputs, visual, segment, plan['language'], work, name)
         if segment['kind'] == 'card':
             visual += f";[{layer}]{step_filter(work / f'{name}-title.txt', segment['title'], -1, length, colors, True)}[brandedtitle]"
             layer = 'brandedtitle'

@@ -20,7 +20,7 @@ All configuration is done through environment variables. `apps/api/.env.example`
 | Variable                   | Purpose                                                                                                                     |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `DEV_TENANT_ORIGINS`       | Comma-separated tenant origins seeded and allowed in development.                                                           |
-| `INTEGRATION_CORS_ORIGINS` | Additional origins allowed only for `/api/integration/*` routes - use this to embed Mentingo endpoints in your own product. |
+| `INTEGRATION_CORS_ORIGINS` | Additional origins allowed only for `/api/integration/*` routes - use this to embed NextLearn endpoints in your own product. |
 
 ## Single sign-on
 
@@ -29,7 +29,7 @@ Each provider is enabled independently, and the corresponding flag must be set i
 | Provider         | Variables                                                                                                         |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Google Workspace | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_OAUTH_ENABLED`                                                |
-| Microsoft 365    | `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_MENTINGO_MARKER_PROPERTY`, `MICROSOFT_OAUTH_ENABLED` |
+| Microsoft 365    | `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_NEXTLEARN_MARKER_PROPERTY`, `MICROSOFT_OAUTH_ENABLED` |
 | Slack            | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `SLACK_OAUTH_ENABLED`                                                   |
 
 ## AI

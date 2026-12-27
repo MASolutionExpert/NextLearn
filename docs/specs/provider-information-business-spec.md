@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Provider Information gives Mentingo tenants a place to display official company or training-provider details. It supports trust, transparency, and compliance by making organization identity information available in the learner-facing product.
+Provider Information gives NextLearn tenants a place to display official company or training-provider details. It supports trust, transparency, and compliance by making organization identity information available in the learner-facing product.
 
 The page can show company name, short name, registered address, tax number, email address, and court register number. Authorized administrators can edit these details, while learners and unauthenticated visitors can read the published information.
 
@@ -10,7 +10,7 @@ For HR and L&D, this is useful when training is delivered by an internal academy
 
 ## Who Uses It
 
-- Tenant administrators maintain official company or provider details shown in Mentingo.
+- Tenant administrators maintain official company or provider details shown in NextLearn.
 - Learners view provider information to understand who operates or delivers the learning platform.
 - Public visitors can read provider details when they access the provider-information page without signing in.
 - HR and L&D owners use the page to present the organization's identity consistently to learners.
@@ -32,11 +32,11 @@ Provider Information makes the platform feel more transparent and accountable. L
 
 ## How It Works
 
-A learner or visitor opens the Provider Information page and sees the currently configured provider details. If no details are configured, Mentingo shows an empty-state message instead of exposing incomplete data.
+A learner or visitor opens the Provider Information page and sees the currently configured provider details. If no details are configured, NextLearn shows an empty-state message instead of exposing incomplete data.
 
 An administrator with settings-management access can click Edit, update the relevant fields, and save the changes. The form validates important identity fields and supports partial updates so an administrator can change one value without re-entering the full company profile.
 
-When the provider-information page is part of the learner onboarding flow, Mentingo can show a short guided step that introduces the page to eligible learners.
+When the provider-information page is part of the learner onboarding flow, NextLearn can show a short guided step that introduces the page to eligible learners.
 
 ## Key Technical Context
 

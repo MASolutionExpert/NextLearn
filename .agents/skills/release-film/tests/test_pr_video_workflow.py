@@ -77,7 +77,7 @@ else:
                 gh.chmod(0o755)
                 env = dict(os.environ, PATH=temp + os.pathsep + os.environ["PATH"], CALLS=str(log),
                            ERROR=error, HEAD_SHA=head, BASE_REF="staging", REQUESTED_BY="writer",
-                           REPOSITORY="Selleo/mentingo", NUMBER="2375")
+                           REPOSITORY="MASolutionExpert/NextLearn", NUMBER="2375")
                 result = subprocess.run(["bash", "-c", command], env=env, capture_output=True, text=True)
                 self.assertEqual(result.returncode, status, result.stderr)
                 calls = [json.loads(line) for line in log.read_text().splitlines()]

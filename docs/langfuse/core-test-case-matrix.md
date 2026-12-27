@@ -1,4 +1,4 @@
-# Mentingo AI scenario registry
+# NextLearn AI scenario registry
 
 This registry catalogs versioned AI evaluation scenarios. The [feature coverage report](core-evaluation-guide.md) describes the product paths exercised and the remaining gaps.
 

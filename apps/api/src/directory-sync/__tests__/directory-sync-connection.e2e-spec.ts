@@ -419,7 +419,7 @@ describe("Directory sync connection settings (e2e)", () => {
   });
 
   describe("group mappings", () => {
-    it("creates a Mentingo group for a directory group mapped without one", async () => {
+    it("creates a NextLearn group for a directory group mapped without one", async () => {
       const connection = await arrangeConnection();
       const existingGroup = await arrangeGroup();
 
@@ -792,11 +792,11 @@ describe("Directory sync connection settings (e2e)", () => {
         { ...MAPPED_DIRECTORY_GROUPS.SALES, groupId: null },
         { ...MAPPED_DIRECTORY_GROUPS.SALES, groupId: null },
       ])
-      .with(INVALID_GROUP_MAPPINGS.DUPLICATE_MENTINGO_GROUP, () => [
+      .with(INVALID_GROUP_MAPPINGS.DUPLICATE_NEXTLEARN_GROUP, () => [
         { ...MAPPED_DIRECTORY_GROUPS.SALES, groupId: existingGroupId },
         { ...MAPPED_DIRECTORY_GROUPS.SUPPORT, groupId: existingGroupId },
       ])
-      .with(INVALID_GROUP_MAPPINGS.UNKNOWN_MENTINGO_GROUP, () => [
+      .with(INVALID_GROUP_MAPPINGS.UNKNOWN_NEXTLEARN_GROUP, () => [
         { ...MAPPED_DIRECTORY_GROUPS.SALES, groupId: faker.string.uuid() },
       ])
       .exhaustive();

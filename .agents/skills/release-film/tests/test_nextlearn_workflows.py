@@ -1,6 +1,6 @@
-"""Mentingo's release film workflows (.github/workflows/release-film*.yml): the seat's token only in the steps that call
+"""NextLearn's release film workflows (.github/workflows/release-film*.yml): the seat's token only in the steps that call
 Claude, never an API key, stable releases dispatch the recorder, publishing a separate job without the token, the Node of the
-project's recipe, and only this workflow's own knowledge read back. Mentingo is public: anyone signed in can download
+project's recipe, and only this workflow's own knowledge read back. NextLearn is public: anyone signed in can download
 its artifacts, so what they hold and what the token reaches is checked here."""
 import json
 import os
@@ -34,7 +34,7 @@ def uses(step, action):
     return str(step.get('uses') or '').startswith(action + '@')
 
 
-@unittest.skipUnless(yaml and RECORD.is_file() and PUBLISH.is_file(), "PyYAML and Mentingo's release film workflows")
+@unittest.skipUnless(yaml and RECORD.is_file() and PUBLISH.is_file(), "PyYAML and NextLearn's release film workflows")
 class Workflows(unittest.TestCase):
     def test_elevenlabs_pool_and_credentials_reach_only_the_required_steps(self):
         job = self.record['jobs']['film']
@@ -118,7 +118,7 @@ class Workflows(unittest.TestCase):
                         self.assertRegex(line, r'uses: [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$')
 
     def test_the_runner_has_the_node_of_the_recipe(self):
-        recipe = json.loads((SKILL / 'projects' / 'selleo__mentingo.json').read_text(encoding='utf-8'))['harness']
+        recipe = json.loads((SKILL / 'projects' / 'masolutionexpert__nextlearn.json').read_text(encoding='utf-8'))['harness']
         [node] = [s for s in self.film['steps'] if uses(s, 'actions/setup-node')]
         # the machine check wants the recipe's Node on the runner: a runner has no asdf to install it
         self.assertEqual(str(node['with']['node-version']), recipe['node'])
@@ -127,8 +127,8 @@ class Workflows(unittest.TestCase):
         self.assertEqual(recipe['env']['HUSKY'], '0')
         self.assertEqual(self.film['env']['RELEASE_FILM_CI_WORKERS'], '2')  # as the project's films were rehearsed
 
-    def test_the_films_and_their_pages_look_like_mentingo(self):  # apps/web/app/index.css: its fonts and colours
-        brand = json.loads((SKILL / 'projects' / 'selleo__mentingo.json').read_text(encoding='utf-8'))['brand']
+    def test_the_films_and_their_pages_look_like_nextlearn(self):  # apps/web/app/index.css: its fonts and colours
+        brand = json.loads((SKILL / 'projects' / 'masolutionexpert__nextlearn.json').read_text(encoding='utf-8'))['brand']
         self.assertEqual((brand['font']['family'], brand['font']['kit']),
                          ('all-round-gothic', 'https://use.typekit.net/qqt7bjl.css'))
         self.assertEqual(brand['body_font']['family'], 'Open Sans')
@@ -256,7 +256,7 @@ class Workflows(unittest.TestCase):
         self.assertEqual(re.findall(r"'DELETE'.*", helper), ["'DELETE', f'repos/{repo}/releases/assets/{assets[name][\"id\"]}')"])
 
 
-@unittest.skipUnless(yaml and AUTOMATE.is_file(), "PyYAML and Mentingo's release film automation")
+@unittest.skipUnless(yaml and AUTOMATE.is_file(), "PyYAML and NextLearn's release film automation")
 class PublishedRelease(unittest.TestCase):
     def setUp(self):
         self.workflow = load(AUTOMATE)
@@ -288,7 +288,7 @@ class PublishedRelease(unittest.TestCase):
             gh.chmod(0o755)
             summary = folder / 'summary'
             env = dict(os.environ, PATH=f'{folder}{os.pathsep}{os.environ["PATH"]}', RELEASE_TAG=tag,
-                       DEFAULT_BRANCH='main', GITHUB_REPOSITORY='Selleo/mentingo', GITHUB_SERVER_URL='https://github.com',
+                       DEFAULT_BRANCH='main', GITHUB_REPOSITORY='MASolutionExpert/NextLearn', GITHUB_SERVER_URL='https://github.com',
                        GITHUB_STEP_SUMMARY=str(summary), GH_TOKEN='fake-token', GH_ARGS=str(folder / 'args'),
                        GH_EXIT=str(exit_code))
             done = subprocess.run(['bash', '-c', self.step['run']], env=env, capture_output=True, text=True, timeout=10)
@@ -297,10 +297,10 @@ class PublishedRelease(unittest.TestCase):
     def test_the_published_tag_is_filmed_and_published_with_no_automatic_replacement(self):
         done, args, summary = self.dispatch()
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(args, ['workflow', 'run', 'release-film.yml', '--repo', 'Selleo/mentingo', '--ref', 'main',
+        self.assertEqual(args, ['workflow', 'run', 'release-film.yml', '--repo', 'MASolutionExpert/NextLearn', '--ref', 'main',
                                 '-f', 'mode=release', '-f', 'tag=v4.20.1', '-f', 'learn=sync', '-F', 'publish=true', '-F', 'replace=false'])
         self.assertIn('v4.20.1', summary)
-        self.assertIn('https://github.com/Selleo/mentingo/actions/workflows/release-film.yml', summary)
+        self.assertIn('https://github.com/MASolutionExpert/NextLearn/actions/workflows/release-film.yml', summary)
 
     def route(self, supplied):
         workflow = load(RECORD)

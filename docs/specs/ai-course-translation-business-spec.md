@@ -4,7 +4,7 @@
 
 AI course translation helps course authors prepare multilingual training without manually copying every course, chapter, lesson, quiz, AI Mentor, and AI Judge field into each language version.
 
-HR and L&D teams can add a supported language to a course and ask Mentingo to generate the content that is still missing. Existing translations remain intact, while generated content is assigned to the corresponding authoring field so the translated course remains structurally consistent with its base-language version.
+HR and L&D teams can add a supported language to a course and ask NextLearn to generate the content that is still missing. Existing translations remain intact, while generated content is assigned to the corresponding authoring field so the translated course remains structurally consistent with its base-language version.
 
 ## Who Uses It
 
@@ -19,7 +19,7 @@ HR and L&D teams can add a supported language to a course and ask Mentingo to ge
 - Show progress while a course is translating and resume from completed work after a temporary interruption.
 - Keep generated translations attached to their exact source fields even when an AI provider returns results in a different order.
 - Reject incomplete, duplicated, unknown, or malformed AI results before any generated values are saved.
-- Support either Mentingo's core AI provider or a configured Luma-connected AI runtime.
+- Support either NextLearn's core AI provider or a configured Luma-connected AI runtime.
 
 ## End-User Value
 
@@ -29,7 +29,7 @@ HR and L&D teams can deliver the same training across language groups faster, wi
 
 An authorized course author adds or selects a non-base course language and chooses **Generate missing translations**. After confirmation, Core starts a background job. The course editor and overview show progress for the selected language. Authors can leave and return while it runs, and the course refreshes once the translations are saved.
 
-Mentingo sends groups of missing fields to the configured AI runtime. Each field has an opaque item identifier. The AI response must return every identifier exactly once and preserve required rich-text structure. A group is saved as a checkpoint only after it passes those checks. Authors see generated content when the entire current set of missing translations can be saved together.
+NextLearn sends groups of missing fields to the configured AI runtime. Each field has an opaque item identifier. The AI response must return every identifier exactly once and preserve required rich-text structure. A group is saved as a checkpoint only after it passes those checks. Authors see generated content when the entire current set of missing translations can be saved together.
 
 For temporary provider errors, Core retries within a fixed budget and reuses validated results. If the run stops, the same generation action can resume it. Core checks that each checkpoint still matches the source and context used to generate it. When an author edits content during generation, Core reuses unaffected checkpoints and preserves target fields the author has filled.
 

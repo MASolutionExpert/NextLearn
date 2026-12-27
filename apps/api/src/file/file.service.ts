@@ -722,7 +722,7 @@ export class FileService {
 
     if (await this.s3Service.getFileExists(pdfPreviewKey)) return pdfPreviewKey;
 
-    const tempDirectory = await mkdtemp(path.join(tmpdir(), "mentingo-presentation-"));
+    const tempDirectory = await mkdtemp(path.join(tmpdir(), "nextlearn-presentation-"));
     const inputExtension = path.extname(fileKey) || ".pptx";
 
     const inputPath = path.join(tempDirectory, `presentation${inputExtension}`);

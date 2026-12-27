@@ -16,7 +16,7 @@ type TopBarBreadcrumbsProps = {
   breadcrumbs: TopBarBreadcrumb[];
 };
 
-// Mentingo design system breadcrumbs (.mds-breadcrumbs, specs/components/article.md): Body Small 600
+// NextLearn design system breadcrumbs (.mds-breadcrumbs, specs/components/article.md): Body Small 600
 // in the muted colour, "/" separators, current page in the accent colour. Hover and the current page
 // use the tenant's Primary 700 instead of the fixed design system accent.
 export const TopBarBreadcrumbs = ({ breadcrumbs }: TopBarBreadcrumbsProps) => {

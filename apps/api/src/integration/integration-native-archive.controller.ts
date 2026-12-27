@@ -53,7 +53,7 @@ export class IntegrationNativeArchiveController {
   @ApiEndpointDocs({
     summary: "Start a native archive export of a course",
     description:
-      "Queues a native archive (mentingo-package zip) export of a course in the tenant selected by X-Tenant-Id and returns the job id. Poll GET /integration/native-archive/jobs/:jobId until the job completes, then download the archive.\n\nRequires a managing tenant key whose owner has the course export permission.",
+      "Queues a native archive (nextlearn-package zip) export of a course in the tenant selected by X-Tenant-Id and returns the job id. Poll GET /integration/native-archive/jobs/:jobId until the job completes, then download the archive.\n\nRequires a managing tenant key whose owner has the course export permission.",
     headers: [API_HEADERS.X_TENANT_ID],
   })
   @Validate({

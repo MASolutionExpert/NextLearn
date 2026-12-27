@@ -8,7 +8,7 @@ import type { GetCompanyInformationResponse } from "~/api/generated-api";
 
 const PAGE_TITLE_SEPARATOR = " – ";
 
-const DEFAULT_PLATFORM_NAME = "Mentingo";
+const DEFAULT_PLATFORM_NAME = "NextLearn";
 
 export const getPlatformName = (companyInformation?: GetCompanyInformationResponse["data"]) =>
   companyInformation?.companyShortName?.trim() ||

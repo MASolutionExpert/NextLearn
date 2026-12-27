@@ -34,7 +34,7 @@ import type { DesignSystemNavGroup, DesignSystemSection } from "./designSystem.t
 import type { MetaFunction } from "@remix-run/react";
 import type { ComponentType } from "react";
 
-export const meta: MetaFunction = () => [{ title: "Design system – Mentingo" }];
+export const meta: MetaFunction = () => [{ title: "Design system – NextLearn" }];
 
 const SECTION_CONTENT: Record<string, ComponentType> = {
   przeglad: OverviewSection,
@@ -198,7 +198,7 @@ export default function DesignSystemPage() {
         <header className="sticky top-0 z-10 border-b border-mds-border bg-mds-bg-page/90 backdrop-blur-mds-pill">
           <div className="flex items-center justify-between gap-x-mds-16 px-mds-16 py-mds-12 md:px-mds-32">
             <p className="body-sm min-w-0 truncate text-mds-text-muted">
-              Mentingo App <span aria-hidden="true">·</span>{" "}
+              NextLearn App <span aria-hidden="true">·</span>{" "}
               <span className="font-semibold text-mds-text">{activeSection.title}</span>
             </p>
           </div>
@@ -216,7 +216,7 @@ export default function DesignSystemPage() {
         </header>
 
         <main className="mx-auto flex max-w-7xl flex-col gap-y-mds-96 px-mds-16 py-mds-48 md:px-mds-48">
-          <h1 className="sr-only">Design system Mentingo</h1>
+          <h1 className="sr-only">Design system NextLearn</h1>
           {ALL_SECTIONS.map((section) => {
             const Content = SECTION_CONTENT[section.id];
             return (

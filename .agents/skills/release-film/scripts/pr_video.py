@@ -86,7 +86,7 @@ def inspect(repository, number, actor, repo, run, expected_head=None):
         if path.startswith("docs/specs/") and path.endswith("-business-spec.md")
     }
     registry = core.load(
-        repo / ".agents/skills/release-film/projects/mentingo-self-onboarding.json"
+        repo / ".agents/skills/release-film/projects/nextlearn-self-onboarding.json"
     )
     specs = set()
     for domain in registry["domains"]:

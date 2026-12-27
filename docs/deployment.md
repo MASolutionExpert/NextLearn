@@ -1,4 +1,6 @@
-This guide provides a complete walkthrough for deploying the Mentingo application. The infrastructure will be hosted on Hetzner Cloud, while AWS will be used for DNS, container image storage (ECR), and user management (IAM).
+> Historical infrastructure notes. For NextLearn deployment use the [current installer and update guide](../README.md).
+
+This guide provides a complete walkthrough for deploying the NextLearn application. The infrastructure will be hosted on Hetzner Cloud, while AWS will be used for DNS, container image storage (ECR), and user management (IAM).
 
 ---
 
@@ -226,7 +228,7 @@ This guide provides a complete walkthrough for deploying the Mentingo applicatio
 
 #### **2.4 Bunny.net Video Streaming Setup**
 
-Bunny Stream is optional. Mentingo uses S3-compatible storage when Bunny Stream is not
+Bunny Stream is optional. NextLearn uses S3-compatible storage when Bunny Stream is not
 configured. If you want Bunny Stream for video uploads and playback, configure one Bunny Stream
 video library for the tenant before starting the API container.
 
@@ -251,12 +253,12 @@ video library for the tenant before starting the API container.
 3.  In the library's general settings, use the following playback and security configuration:
 
     - **Enable direct play**: enabled
-    - **Allowed domains**: add `*.<client-domain>` (for example, `*.mentingo.com`)
+    - **Allowed domains**: add `*.<client-domain>` (for example, `*.nextlearn.com`)
     - **Block direct URL file access**: enabled
     - **Embed view token authentication**: disabled
     - **CDN token authentication**: enabled
 
-    The CDN token authentication setting must be enabled because Mentingo signs playback and
+    The CDN token authentication setting must be enabled because NextLearn signs playback and
     thumbnail URLs with `BUNNY_STREAM_TOKEN_SIGNING_KEY`.
 
 4.  If using Bunny Stream, copy its values to the API environment file on the server
@@ -277,7 +279,7 @@ video library for the tenant before starting the API container.
     docker compose up -d app
     ```
 
-    Verify the integration by uploading a video from Mentingo and checking that Bunny sends a
+    Verify the integration by uploading a video from NextLearn and checking that Bunny sends a
     processing webhook to `/api/file/bunny/webhook`.
 
 ---
@@ -286,7 +288,7 @@ video library for the tenant before starting the API container.
 
 #### **3.1 Repository Setup**
 
-1.  Init a new GitHub repository as a single commit containing the copy of `https://github.com/Selleo/mentingo`
+1.  Init a new GitHub repository as a single commit containing the copy of `https://github.com/MASolutionExpert/NextLearn`
 2.  Single commit is preffered to clearly seperate IP boundry between open source and custom changes and simplifies appling patches in the future.
 
     ![Image23](images/image23.png)
@@ -347,8 +349,8 @@ video library for the tenant before starting the API container.
 
               # If no tag found, fetch from external repo
               if [ -z "$TAG_VERSION" ]; then
-                echo "⚠️ No local tags found. Fetching from Selleo/mentingo..."
-                TAG_VERSION=$(git ls-remote --tags https://github.com/Selleo/mentingo \
+                echo "⚠️ No local tags found. Fetching from MASolutionExpert/NextLearn..."
+                TAG_VERSION=$(git ls-remote --tags https://github.com/MASolutionExpert/NextLearn \
                   | awk -F/ '{print $3}' \
                   | sed 's/\^{}//' \
                   | grep '^v' \
@@ -404,8 +406,8 @@ video library for the tenant before starting the API container.
 
               # If no tag found, fetch from external repo
               if [ -z "$TAG_VERSION" ]; then
-                echo "⚠️ No local tags found. Fetching from Selleo/mentingo..."
-                TAG_VERSION=$(git ls-remote --tags https://github.com/Selleo/mentingo \
+                echo "⚠️ No local tags found. Fetching from MASolutionExpert/NextLearn..."
+                TAG_VERSION=$(git ls-remote --tags https://github.com/MASolutionExpert/NextLearn \
                   | awk -F/ '{print $3}' \
                   | sed 's/\^{}//' \
                   | grep '^v' \
@@ -505,22 +507,22 @@ video library for the tenant before starting the API container.
     sudo apt install amazon-ecr-credential-helper
     ```
 
-2.  Create mentingo user, add it to group docker and switch to it
+2.  Create nextlearn user, add it to group docker and switch to it
 
     ```bash
-    sudo add user mentingo
+    sudo add user nextlearn
     ```
 
     ![Image31](images/image31.png)
 
     ```bash
-    sudo user mod -aG docker mentingo
+    sudo user mod -aG docker nextlearn
     ```
 
     ![Image32](images/image32.png)
 
     ```bash
-    su mentingo
+    su nextlearn
     ```
 
 3.  Create the AWS config directory:
@@ -577,7 +579,7 @@ video library for the tenant before starting the API container.
 
 #### **4.4 Configure Docker Compose**
 
-1.  Create a new directory for your application (e.g., `/opt/mentingo`) and `cd` into it.
+1.  Create a new directory for your application (e.g., `/opt/nextlearn`) and `cd` into it.
 
 2.  Create a `docker-compose.yml` file with the following content:
 
@@ -802,4 +804,4 @@ video library for the tenant before starting the API container.
 
 ### **Deployment Complete\!** 🎉
 
-Your Mentingo instance should now be live and accessible at your domain.
+Your NextLearn instance should now be live and accessible at your domain.

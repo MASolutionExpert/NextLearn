@@ -343,7 +343,7 @@ export class AiRuntimeService {
     return AI_RUNTIME_SOURCES.CORE;
   }
 
-  /** Every Luma call falls back to Mentingo Core unless the caller aborted it. */
+  /** Every Luma call falls back to NextLearn Core unless the caller aborted it. */
   private async runWithLumaFallback<T>({
     capability,
     operation,

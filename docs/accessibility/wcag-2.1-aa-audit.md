@@ -2,7 +2,7 @@
 
 # WCAG 2.1 AA automated audit
 
-Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and Mentingo checks; 39 views and states scanned.
+Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and NextLearn checks; 39 views and states scanned.
 
 > Automated tools find only part of the accessibility problems. A criterion without automated failures is not proven to pass; only a manual audit (keyboard, screen readers, zoom, content review) can confirm conformance.
 
@@ -37,13 +37,13 @@ Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and Mentingo checks; 39 
 | [`aria-valid-attr-value`](https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value) | critical | 4.1.2  | 2     | 2           | 2                 | ARIA attributes must conform to valid values                                                                                                               |
 | [`color-contrast`](https://dequeuniversity.com/rules/axe/4.14/color-contrast)               | serious  | 1.4.3  | 25    | 153         | 137               | Elements must meet minimum color contrast ratio thresholds                                                                                                 |
 | [`dlitem`](https://dequeuniversity.com/rules/axe/4.14/dlitem)                               | serious  | 1.3.1  | 1     | 10          | 10                | &lt;dt&gt; and &lt;dd&gt; elements must be contained by a &lt;dl&gt;                                                                                       |
-| `mentingo-reflow-320`                                                                       | serious  | 1.4.10 | 6     | 8           | 5                 | The page does not scroll horizontally in a 320 CSS px wide viewport                                                                                        |
+| `nextlearn-reflow-320`                                                                       | serious  | 1.4.10 | 6     | 8           | 5                 | The page does not scroll horizontally in a 320 CSS px wide viewport                                                                                        |
 | [`aria-hidden-focus`](https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus)         | serious  | 4.1.2  | 2     | 4           | 4                 | ARIA hidden element must not be focusable or contain focusable elements                                                                                    |
 | [`listitem`](https://dequeuniversity.com/rules/axe/4.14/listitem)                           | serious  | 1.3.1  | 2     | 2           | 1                 | &lt;li&gt; elements must be contained in a &lt;ul&gt; or &lt;ol&gt;                                                                                        |
 | [`role-img-alt`](https://dequeuniversity.com/rules/axe/4.14/role-img-alt)                   | serious  | 1.1.1  | 1     | 2           | 2                 | [role="img"] and [role="image"] elements must have alternative text                                                                                        |
 | [`aria-input-field-name`](https://dequeuniversity.com/rules/axe/4.14/aria-input-field-name) | serious  | 4.1.2  | 1     | 1           | 1                 | ARIA input fields must have an accessible name                                                                                                             |
 | [`definition-list`](https://dequeuniversity.com/rules/axe/4.14/definition-list)             | serious  | 1.3.1  | 1     | 1           | 1                 | &lt;dl&gt; elements must only directly contain properly-ordered &lt;dt&gt; and &lt;dd&gt; groups, &lt;script&gt;, &lt;template&gt; or &lt;div&gt; elements |
-| `mentingo-page-title-unique`                                                                | moderate | 2.4.2  | 6     | 6           | 1                 | Each page has a title that tells it apart from other pages                                                                                                 |
+| `nextlearn-page-title-unique`                                                                | moderate | 2.4.2  | 6     | 6           | 1                 | Each page has a title that tells it apart from other pages                                                                                                 |
 
 ## Success criteria
 
@@ -65,23 +65,23 @@ Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and Mentingo checks; 39 
 | 1.4.3  | AA    | Contrast (Minimum)                                   | ❌ Failed                                      | fails: color-contrast                                                               |
 | 1.4.4  | AA    | Resize Text                                          | 🟡 No automated failures (manual check needed) | passes: meta-viewport                                                               |
 | 1.4.5  | AA    | Images of Text                                       | ⚪ Not verifiable automatically                | manual test only                                                                    |
-| 1.4.10 | AA    | Reflow                                               | ❌ Failed                                      | fails: mentingo-reflow-320                                                          |
+| 1.4.10 | AA    | Reflow                                               | ❌ Failed                                      | fails: nextlearn-reflow-320                                                          |
 | 1.4.11 | AA    | Non-text Contrast                                    | ⚪ Not verifiable automatically                | manual test only                                                                    |
-| 1.4.12 | AA    | Text Spacing                                         | 🟠 Needs review                                | review: mentingo-text-spacing                                                       |
+| 1.4.12 | AA    | Text Spacing                                         | 🟠 Needs review                                | review: nextlearn-text-spacing                                                       |
 | 1.4.13 | AA    | Content on Hover or Focus                            | ⚪ Not verifiable automatically                | manual test only                                                                    |
-| 2.1.1  | A     | Keyboard                                             | 🟠 Needs review                                | review: mentingo-pointer-only-control                                               |
-| 2.1.2  | A     | No Keyboard Trap                                     | 🟡 No automated failures (manual check needed) | passes: mentingo-keyboard-trap                                                      |
+| 2.1.1  | A     | Keyboard                                             | 🟠 Needs review                                | review: nextlearn-pointer-only-control                                               |
+| 2.1.2  | A     | No Keyboard Trap                                     | 🟡 No automated failures (manual check needed) | passes: nextlearn-keyboard-trap                                                      |
 | 2.1.4  | A     | Character Key Shortcuts                              | ⚪ Not verifiable automatically                | manual test only                                                                    |
 | 2.2.1  | A     | Timing Adjustable                                    | ⚪ Not verifiable automatically                | no applicable content in scanned views                                              |
 | 2.2.2  | A     | Pause, Stop, Hide                                    | ⚪ Not verifiable automatically                | no applicable content in scanned views                                              |
 | 2.3.1  | A     | Three Flashes or Below Threshold                     | ⚪ Not verifiable automatically                | manual test only                                                                    |
-| 2.4.1  | A     | Bypass Blocks                                        | 🟡 No automated failures (manual check needed) | passes: bypass, mentingo-skip-link                                                  |
-| 2.4.2  | A     | Page Titled                                          | ❌ Failed                                      | fails: mentingo-page-title-unique                                                   |
-| 2.4.3  | A     | Focus Order                                          | 🟡 No automated failures (manual check needed) | passes: mentingo-focus-on-hidden-element                                            |
+| 2.4.1  | A     | Bypass Blocks                                        | 🟡 No automated failures (manual check needed) | passes: bypass, nextlearn-skip-link                                                  |
+| 2.4.2  | A     | Page Titled                                          | ❌ Failed                                      | fails: nextlearn-page-title-unique                                                   |
+| 2.4.3  | A     | Focus Order                                          | 🟡 No automated failures (manual check needed) | passes: nextlearn-focus-on-hidden-element                                            |
 | 2.4.4  | A     | Link Purpose (In Context)                            | 🟡 No automated failures (manual check needed) | passes: link-name                                                                   |
 | 2.4.5  | AA    | Multiple Ways                                        | ⚪ Not verifiable automatically                | manual test only                                                                    |
 | 2.4.6  | AA    | Headings and Labels                                  | ⚪ Not verifiable automatically                | manual test only                                                                    |
-| 2.4.7  | AA    | Focus Visible                                        | 🟠 Needs review                                | review: mentingo-focus-indicator                                                    |
+| 2.4.7  | AA    | Focus Visible                                        | 🟠 Needs review                                | review: nextlearn-focus-indicator                                                    |
 | 2.5.1  | A     | Pointer Gestures                                     | ⚪ Not verifiable automatically                | manual test only                                                                    |
 | 2.5.2  | A     | Pointer Cancellation                                 | ⚪ Not verifiable automatically                | manual test only                                                                    |
 | 2.5.3  | A     | Label in Name                                        | 🟡 No automated failures (manual check needed) | passes: label-content-name-mismatch                                                 |
@@ -152,7 +152,7 @@ Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and Mentingo checks; 39 
   - `.hover\:border-primary-500.group.gap-4 > .min-w-0.flex-1 > .body-sm.mt-1.text-neutral-700` — Element has insufficient color contrast of 4.12 (foreground color: #7b7b7b, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
   - `.hover\:border-emerald-500 > .min-w-0.flex-1 > .body-sm.mt-1.text-neutral-700` — Element has insufficient color contrast of 4.12 (foreground color: #7b7b7b, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
   - `.hover\:border-sky-500 > .min-w-0.flex-1 > .body-sm.mt-1.text-neutral-700` — Element has insufficient color contrast of 4.12 (foreground color: #7b7b7b, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
-- `mentingo-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
+- `nextlearn-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
   - `title` — The same title is used on 2 different pages
 
 ### New course form (`admin-create-course`, admin, `/admin/beta-courses/new/standard`)
@@ -170,7 +170,7 @@ Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and Mentingo checks; 39 
   - `.text-neutral-850` — Element has insufficient color contrast of 3.45 (foreground color: #888888, background color: #fcfcfc, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1
   - `#categoryId > span` — Element has insufficient color contrast of 3.45 (foreground color: #888888, background color: #fcfcfc, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1
   - `.body-sm` — Element has insufficient color contrast of 3.95 (foreground color: #7b7b7b, background color: #f7f7f7, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
-- `mentingo-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
+- `nextlearn-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
   - `title` — The same title is used on 2 different pages
 
 ### Course editor: settings (`admin-edit-course-settings`, admin, `/admin/beta-courses/968b47c2-e88c-49c0-b42d-0928c07c4b06`)
@@ -184,7 +184,7 @@ Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and Mentingo checks; 39 
   - `.rounded` — Element has insufficient color contrast of 3.36 (foreground color: #7b7b7b, background color: #e5e5e5, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
 - [`listitem`](https://dequeuniversity.com/rules/axe/4.14/listitem) (serious, 1.3.1): &lt;li&gt; elements must be contained in a &lt;ul&gt; or &lt;ol&gt;
   - `ul > li` — List item parent element has a role that is not role="list". Ensure the parent element has role="list", or move the &lt;li&gt; inside a &lt;ul&gt; or &lt;ol&gt;.
-- `mentingo-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
+- `nextlearn-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
   - `[data-testid="edit-course-page-heading"]` — Right edge at 337px: the page scrolls horizontally at 320px
   - `div.flex.gap-4` — Right edge at 721px: the page scrolls horizontally at 320px
 
@@ -199,7 +199,7 @@ Generated 2026-11-21T14:37:03.830Z with axe-core 4.14.1 and Mentingo checks; 39 
   - `.rounded` — Element has insufficient color contrast of 3.36 (foreground color: #7b7b7b, background color: #e5e5e5, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1
 - [`listitem`](https://dequeuniversity.com/rules/axe/4.14/listitem) (serious, 1.3.1): &lt;li&gt; elements must be contained in a &lt;ul&gt; or &lt;ol&gt;
   - `ul > li` — List item parent element has a role that is not role="list". Ensure the parent element has role="list", or move the &lt;li&gt; inside a &lt;ul&gt; or &lt;ol&gt;.
-- `mentingo-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
+- `nextlearn-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
   - `[data-testid="edit-course-page-heading"]` — Right edge at 337px: the page scrolls horizontally at 320px
   - `div.flex.gap-4` — Right edge at 721px: the page scrolls horizontally at 320px
 
@@ -246,17 +246,17 @@ No WCAG 2.1 A/AA violations found by automation.
 - [`color-contrast`](https://dequeuniversity.com/rules/axe/4.14/color-contrast) (serious, 1.4.3): Elements must meet minimum color contrast ratio thresholds
   - `#change-language > .space-y-1\.5.p-6.flex-col > p` — Element has insufficient color contrast of 3.45 (foreground color: #888888, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
   - `form > .space-y-1\.5.p-6.flex-col > p` — Element has insufficient color contrast of 3.45 (foreground color: #888888, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
-- `mentingo-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
+- `nextlearn-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
   - `[data-testid="settings-reset-onboarding-button"]` — Right edge at 337px: the page scrolls horizontally at 320px
 
 ### Quiz with every question type (`student-quiz`, student, `/course/en61m-wcag-audit-quiz-1795271804211-course/lesson/dbdd2ab3-2e8c-4676-92a1-3634899cfe54`)
 
-- `mentingo-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
+- `nextlearn-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
   - `fieldset.flex.flex-col` — Right edge at 506px: the page scrolls horizontally at 320px
 
 ### Quiz results (`student-quiz-results`, student, `/course/en61m-wcag-audit-quiz-1795271804211-course/lesson/dbdd2ab3-2e8c-4676-92a1-3634899cfe54`)
 
-- `mentingo-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
+- `nextlearn-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
   - `fieldset.flex.flex-col` — Right edge at 506px: the page scrolls horizontally at 320px
 
 ### Admin dashboard (`admin-dashboard`, admin, `/dashboard`)
@@ -310,7 +310,7 @@ No WCAG 2.1 A/AA violations found by automation.
   - `.hover\:bg-neutral-100:nth-child(1) > td:nth-child(2) > .flex-col > .text-neutral-500.details` — Element has insufficient color contrast of 2.77 (foreground color: #999999, background color: #fcfcfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1
   - `.hover\:bg-neutral-100:nth-child(1) > td:nth-child(4) > .body-sm.text-neutral-700.gap-1\.5` — Element has insufficient color contrast of 4.12 (foreground color: #7b7b7b, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
   - …and 24 more
-- `mentingo-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
+- `nextlearn-reflow-320` (serious, 1.4.10): The page does not scroll horizontally in a 320 CSS px wide viewport
   - `a` — Right edge at 388px: the page scrolls horizontally at 320px
 
 ### Email templates (`admin-email-templates`, admin, `/admin/automations`)
@@ -374,12 +374,12 @@ No WCAG 2.1 A/AA violations found by automation.
 
 ### News (`student-news`, student, `/news`)
 
-- `mentingo-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
+- `nextlearn-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
   - `title` — The same title is used on 4 different pages
 
 ### Articles (`student-articles`, student, `/articles`)
 
-- `mentingo-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
+- `nextlearn-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
   - `title` — The same title is used on 4 different pages
 
 ### Q&A (`student-qa`, student, `/qa`)
@@ -391,7 +391,7 @@ No WCAG 2.1 A/AA violations found by automation.
 - [`color-contrast`](https://dequeuniversity.com/rules/axe/4.14/color-contrast) (serious, 1.4.3): Elements must meet minimum color contrast ratio thresholds
   - `.space-y-1 > p` — Element has insufficient color contrast of 3.24 (foreground color: #888888, background color: #f2f5fc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
   - `p[data-testid="forum-empty-state"]` — Element has insufficient color contrast of 3.24 (foreground color: #888888, background color: #f2f5fc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
-- `mentingo-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
+- `nextlearn-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
   - `title` — The same title is used on 4 different pages
 
 ### Leaderboard (`student-leaderboard`, student, `/leaderboards`)
@@ -399,7 +399,7 @@ No WCAG 2.1 A/AA violations found by automation.
 - [`color-contrast`](https://dequeuniversity.com/rules/axe/4.14/color-contrast) (serious, 1.4.3): Elements must meet minimum color contrast ratio thresholds
   - `.gap-y-1.flex-col > p` — Element has insufficient color contrast of 3.45 (foreground color: #888888, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
   - `p[data-testid="leaderboard-empty"]` — Element has insufficient color contrast of 3.45 (foreground color: #888888, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1
-- `mentingo-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
+- `nextlearn-page-title-unique` (moderate, 2.4.2): Each page has a title that tells it apart from other pages
   - `title` — The same title is used on 4 different pages
 
 ## Needs manual review
@@ -409,14 +409,14 @@ Results axe or the heuristics could not decide. They are not counted as failures
 | Rule                                                                                                  | WCAG   | Views | Occurrences | Check                                                                                                  |
 | ----------------------------------------------------------------------------------------------------- | ------ | ----- | ----------- | ------------------------------------------------------------------------------------------------------ |
 | [`aria-valid-attr-value`](https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value)           | 4.1.2  | 31    | 49          | ARIA attributes must conform to valid values                                                           |
-| `mentingo-pointer-only-control`                                                                       | 2.1.1  | 31    | 65          | Clickable-looking elements can be reached with the keyboard (heuristic)                                |
+| `nextlearn-pointer-only-control`                                                                       | 2.1.1  | 31    | 65          | Clickable-looking elements can be reached with the keyboard (heuristic)                                |
 | [`color-contrast`](https://dequeuniversity.com/rules/axe/4.14/color-contrast)                         | 1.4.3  | 10    | 41          | Elements must meet minimum color contrast ratio thresholds                                             |
 | [`aria-prohibited-attr`](https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr)             | 4.1.2  | 1     | 9           | Elements must only use permitted ARIA attributes                                                       |
 | [`aria-hidden-focus`](https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus)                   | 4.1.2  | 1     | 2           | ARIA hidden element must not be focusable or contain focusable elements                                |
-| `mentingo-focus-indicator`                                                                            | 2.4.7  | 25    | 53          | Focused element shows an outline or ring (heuristic: focus styled by other means needs a manual check) |
+| `nextlearn-focus-indicator`                                                                            | 2.4.7  | 25    | 53          | Focused element shows an outline or ring (heuristic: focus styled by other means needs a manual check) |
 | [`form-field-multiple-labels`](https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels) | 3.3.2  | 2     | 20          | Form field must not have multiple label elements                                                       |
-| `mentingo-reflow-320-region`                                                                          | 1.4.10 | 11    | 14          | No region scrolls sideways or cuts content off at 320 CSS px (heuristic)                               |
-| `mentingo-text-spacing`                                                                               | 1.4.12 | 1     | 1           | No text is cut off with increased line, letter, word and paragraph spacing (heuristic)                 |
+| `nextlearn-reflow-320-region`                                                                          | 1.4.10 | 11    | 14          | No region scrolls sideways or cuts content off at 320 CSS px (heuristic)                               |
+| `nextlearn-text-spacing`                                                                               | 1.4.12 | 1     | 1           | No text is cut off with increased line, letter, word and paragraph spacing (heuristic)                 |
 
 ## Outside WCAG 2.1 AA (informational)
 
@@ -440,42 +440,42 @@ WCAG 2.2 AA rules and axe best practices; not part of the score.
 
 | View                                                                    | Role      | Path                                                                                             | Title                                                                                       |
 | ----------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Login (`auth-login`)                                                    | anonymous | `/auth/login`                                                                                    | Login – Mentingo                                                                            |
-| Login with validation errors (`auth-login-validation-errors`)           | anonymous | `/auth/login`                                                                                    | Login – Mentingo                                                                            |
-| Login with wrong credentials (`auth-login-wrong-credentials`)           | anonymous | `/auth/login`                                                                                    | Login – Mentingo                                                                            |
-| Register (`auth-register`)                                              | anonymous | `/auth/register`                                                                                 | Register – Mentingo                                                                         |
-| Password recovery (`auth-password-recovery`)                            | anonymous | `/auth/password-recovery`                                                                        | Password Recovery – Mentingo                                                                |
-| Magic link sign-in (`auth-magic-link`)                                  | anonymous | `/auth/magic-link`                                                                               | Login Link – Mentingo                                                                       |
-| Courses list (`admin-courses`)                                          | admin     | `/courses`                                                                                       | Courses – Mentingo                                                                          |
-| New course: type selector (`admin-course-type-selector`)                | admin     | `/admin/beta-courses/new`                                                                        | Create a new course – Mentingo                                                              |
-| New course form (`admin-create-course`)                                 | admin     | `/admin/beta-courses/new/standard`                                                               | Create a new course – Mentingo                                                              |
-| Course editor: settings (`admin-edit-course-settings`)                  | admin     | `/admin/beta-courses/968b47c2-e88c-49c0-b42d-0928c07c4b06`                                       | Edit Course – Mentingo                                                                      |
-| Course editor: curriculum (`admin-edit-course-curriculum`)              | admin     | `/admin/beta-courses/968b47c2-e88c-49c0-b42d-0928c07c4b06`                                       | Edit Course – Mentingo                                                                      |
-| Student dashboard (`student-dashboard`)                                 | student   | `/dashboard`                                                                                     | Dashboard – Mentingo                                                                        |
-| Course catalogue (`student-courses`)                                    | student   | `/courses`                                                                                       | Courses – Mentingo                                                                          |
-| Course overview (`student-course-overview`)                             | student   | `/course/ctk6d-wcag-audit-1795271794810-course`                                                  | wcag-audit-1795271794810-course – Mentingo                                                  |
-| Content lesson (`student-content-lesson`)                               | student   | `/course/ctk6d-wcag-audit-1795271794810-course/lesson/26c0e830-c6ec-458e-a45d-9f481be54fb9`      | wcag-audit-1795271794810-first-lesson – wcag-audit-1795271794810-course – Mentingo          |
-| Content lesson after sidebar navigation (`student-content-lesson-next`) | student   | `/course/ctk6d-wcag-audit-1795271794810-course/lesson/1141ca3f-8d1e-4cc3-a772-1935ba6bed40`      | wcag-audit-1795271794810-second-lesson – wcag-audit-1795271794810-course – Mentingo         |
-| Open profile menu (`student-profile-menu-open`)                         | student   | `/course/ctk6d-wcag-audit-1795271794810-course/lesson/1141ca3f-8d1e-4cc3-a772-1935ba6bed40`      | wcag-audit-1795271794810-second-lesson – wcag-audit-1795271794810-course – Mentingo         |
-| Profile (`student-profile`)                                             | student   | `/profile/ab271252-7229-404d-b965-5f65f855b8f3`                                                  | Profile – Mentingo                                                                          |
-| Account settings (`student-settings`)                                   | student   | `/settings`                                                                                      | Settings – Mentingo                                                                         |
-| Quiz with every question type (`student-quiz`)                          | student   | `/course/en61m-wcag-audit-quiz-1795271804211-course/lesson/dbdd2ab3-2e8c-4676-92a1-3634899cfe54` | wcag-audit-quiz-1795271804211-quiz-lesson – wcag-audit-quiz-1795271804211-course – Mentingo |
-| Quiz results (`student-quiz-results`)                                   | student   | `/course/en61m-wcag-audit-quiz-1795271804211-course/lesson/dbdd2ab3-2e8c-4676-92a1-3634899cfe54` | wcag-audit-quiz-1795271804211-quiz-lesson – wcag-audit-quiz-1795271804211-course – Mentingo |
-| Admin dashboard (`admin-dashboard`)                                     | admin     | `/dashboard`                                                                                     | Dashboard – Mentingo                                                                        |
-| Users list (`admin-users`)                                              | admin     | `/admin/users`                                                                                   | Users – Mentingo                                                                            |
-| Create user (`admin-create-user`)                                       | admin     | `/admin/users/new`                                                                               | Create New User – Mentingo                                                                  |
-| Groups list (`admin-groups`)                                            | admin     | `/admin/groups`                                                                                  | Groups – Mentingo                                                                           |
-| Create group (`admin-create-group`)                                     | admin     | `/admin/groups/new`                                                                              | Create Group – Mentingo                                                                     |
-| Categories list (`admin-categories`)                                    | admin     | `/admin/categories`                                                                              | Categories – Mentingo                                                                       |
-| Learning paths management (`admin-learning-paths`)                      | admin     | `/development-paths`                                                                             | Development Paths – Mentingo                                                                |
-| Gamification settings (`admin-gamification`)                            | admin     | `/admin/gamification`                                                                            | Gamification – Mentingo                                                                     |
-| Email templates (`admin-email-templates`)                               | admin     | `/admin/automations`                                                                             | Admin – Mentingo                                                                            |
-| Reports (`admin-reports`)                                               | admin     | `/reports`                                                                                       | Reports – Mentingo                                                                          |
-| Platform settings (`admin-settings`)                                    | admin     | `/settings`                                                                                      | Settings – Mentingo                                                                         |
-| Learning paths (`student-learning-paths`)                               | student   | `/development-paths`                                                                             | Development Paths – Mentingo                                                                |
-| Calendar (`student-calendar`)                                           | student   | `/calendar`                                                                                      | Calendar – Mentingo                                                                         |
-| News (`student-news`)                                                   | student   | `/news`                                                                                          | Mentingo                                                                                    |
-| Articles (`student-articles`)                                           | student   | `/articles`                                                                                      | Mentingo                                                                                    |
-| Q&A (`student-qa`)                                                      | student   | `/qa`                                                                                            | Q&A – Mentingo                                                                              |
-| Forum (`student-forum`)                                                 | student   | `/forum`                                                                                         | Mentingo                                                                                    |
-| Leaderboard (`student-leaderboard`)                                     | student   | `/leaderboards`                                                                                  | Mentingo                                                                                    |
+| Login (`auth-login`)                                                    | anonymous | `/auth/login`                                                                                    | Login – NextLearn                                                                            |
+| Login with validation errors (`auth-login-validation-errors`)           | anonymous | `/auth/login`                                                                                    | Login – NextLearn                                                                            |
+| Login with wrong credentials (`auth-login-wrong-credentials`)           | anonymous | `/auth/login`                                                                                    | Login – NextLearn                                                                            |
+| Register (`auth-register`)                                              | anonymous | `/auth/register`                                                                                 | Register – NextLearn                                                                         |
+| Password recovery (`auth-password-recovery`)                            | anonymous | `/auth/password-recovery`                                                                        | Password Recovery – NextLearn                                                                |
+| Magic link sign-in (`auth-magic-link`)                                  | anonymous | `/auth/magic-link`                                                                               | Login Link – NextLearn                                                                       |
+| Courses list (`admin-courses`)                                          | admin     | `/courses`                                                                                       | Courses – NextLearn                                                                          |
+| New course: type selector (`admin-course-type-selector`)                | admin     | `/admin/beta-courses/new`                                                                        | Create a new course – NextLearn                                                              |
+| New course form (`admin-create-course`)                                 | admin     | `/admin/beta-courses/new/standard`                                                               | Create a new course – NextLearn                                                              |
+| Course editor: settings (`admin-edit-course-settings`)                  | admin     | `/admin/beta-courses/968b47c2-e88c-49c0-b42d-0928c07c4b06`                                       | Edit Course – NextLearn                                                                      |
+| Course editor: curriculum (`admin-edit-course-curriculum`)              | admin     | `/admin/beta-courses/968b47c2-e88c-49c0-b42d-0928c07c4b06`                                       | Edit Course – NextLearn                                                                      |
+| Student dashboard (`student-dashboard`)                                 | student   | `/dashboard`                                                                                     | Dashboard – NextLearn                                                                        |
+| Course catalogue (`student-courses`)                                    | student   | `/courses`                                                                                       | Courses – NextLearn                                                                          |
+| Course overview (`student-course-overview`)                             | student   | `/course/ctk6d-wcag-audit-1795271794810-course`                                                  | wcag-audit-1795271794810-course – NextLearn                                                  |
+| Content lesson (`student-content-lesson`)                               | student   | `/course/ctk6d-wcag-audit-1795271794810-course/lesson/26c0e830-c6ec-458e-a45d-9f481be54fb9`      | wcag-audit-1795271794810-first-lesson – wcag-audit-1795271794810-course – NextLearn          |
+| Content lesson after sidebar navigation (`student-content-lesson-next`) | student   | `/course/ctk6d-wcag-audit-1795271794810-course/lesson/1141ca3f-8d1e-4cc3-a772-1935ba6bed40`      | wcag-audit-1795271794810-second-lesson – wcag-audit-1795271794810-course – NextLearn         |
+| Open profile menu (`student-profile-menu-open`)                         | student   | `/course/ctk6d-wcag-audit-1795271794810-course/lesson/1141ca3f-8d1e-4cc3-a772-1935ba6bed40`      | wcag-audit-1795271794810-second-lesson – wcag-audit-1795271794810-course – NextLearn         |
+| Profile (`student-profile`)                                             | student   | `/profile/ab271252-7229-404d-b965-5f65f855b8f3`                                                  | Profile – NextLearn                                                                          |
+| Account settings (`student-settings`)                                   | student   | `/settings`                                                                                      | Settings – NextLearn                                                                         |
+| Quiz with every question type (`student-quiz`)                          | student   | `/course/en61m-wcag-audit-quiz-1795271804211-course/lesson/dbdd2ab3-2e8c-4676-92a1-3634899cfe54` | wcag-audit-quiz-1795271804211-quiz-lesson – wcag-audit-quiz-1795271804211-course – NextLearn |
+| Quiz results (`student-quiz-results`)                                   | student   | `/course/en61m-wcag-audit-quiz-1795271804211-course/lesson/dbdd2ab3-2e8c-4676-92a1-3634899cfe54` | wcag-audit-quiz-1795271804211-quiz-lesson – wcag-audit-quiz-1795271804211-course – NextLearn |
+| Admin dashboard (`admin-dashboard`)                                     | admin     | `/dashboard`                                                                                     | Dashboard – NextLearn                                                                        |
+| Users list (`admin-users`)                                              | admin     | `/admin/users`                                                                                   | Users – NextLearn                                                                            |
+| Create user (`admin-create-user`)                                       | admin     | `/admin/users/new`                                                                               | Create New User – NextLearn                                                                  |
+| Groups list (`admin-groups`)                                            | admin     | `/admin/groups`                                                                                  | Groups – NextLearn                                                                           |
+| Create group (`admin-create-group`)                                     | admin     | `/admin/groups/new`                                                                              | Create Group – NextLearn                                                                     |
+| Categories list (`admin-categories`)                                    | admin     | `/admin/categories`                                                                              | Categories – NextLearn                                                                       |
+| Learning paths management (`admin-learning-paths`)                      | admin     | `/development-paths`                                                                             | Development Paths – NextLearn                                                                |
+| Gamification settings (`admin-gamification`)                            | admin     | `/admin/gamification`                                                                            | Gamification – NextLearn                                                                     |
+| Email templates (`admin-email-templates`)                               | admin     | `/admin/automations`                                                                             | Admin – NextLearn                                                                            |
+| Reports (`admin-reports`)                                               | admin     | `/reports`                                                                                       | Reports – NextLearn                                                                          |
+| Platform settings (`admin-settings`)                                    | admin     | `/settings`                                                                                      | Settings – NextLearn                                                                         |
+| Learning paths (`student-learning-paths`)                               | student   | `/development-paths`                                                                             | Development Paths – NextLearn                                                                |
+| Calendar (`student-calendar`)                                           | student   | `/calendar`                                                                                      | Calendar – NextLearn                                                                         |
+| News (`student-news`)                                                   | student   | `/news`                                                                                          | NextLearn                                                                                    |
+| Articles (`student-articles`)                                           | student   | `/articles`                                                                                      | NextLearn                                                                                    |
+| Q&A (`student-qa`)                                                      | student   | `/qa`                                                                                            | Q&A – NextLearn                                                                              |
+| Forum (`student-forum`)                                                 | student   | `/forum`                                                                                         | NextLearn                                                                                    |
+| Leaderboard (`student-leaderboard`)                                     | student   | `/leaderboards`                                                                                  | NextLearn                                                                                    |

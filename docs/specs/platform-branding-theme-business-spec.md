@@ -2,9 +2,9 @@
 
 ## Business Overview
 
-Platform Branding and Theme let administrators adapt Mentingo's visual identity to the tenant's organization. The feature supports logos, login imagery, certificate background imagery, and theme colors so the learning experience can feel like an extension of the company's own environment.
+Platform Branding and Theme let administrators adapt NextLearn's visual identity to the tenant's organization. The feature supports logos, login imagery, certificate background imagery, and theme colors so the learning experience can feel like an extension of the company's own environment.
 
-This is especially useful for HR and L&D rollouts where learner trust and recognition matter. A branded login page, consistent platform logo, and organization-specific certificates help employees understand that Mentingo is part of their company's learning ecosystem.
+This is especially useful for HR and L&D rollouts where learner trust and recognition matter. A branded login page, consistent platform logo, and organization-specific certificates help employees understand that NextLearn is part of their company's learning ecosystem.
 
 The customization workflow is managed from Settings by authorized administrators. They can upload or remove supported branding assets and adjust the primary and contrast colors used across the interface.
 
@@ -12,7 +12,7 @@ The customization workflow is managed from Settings by authorized administrators
 
 - Tenant administrators configure platform logos, login imagery, certificate imagery, and color settings for the organization.
 - HR and L&D teams use branding to make learning programs feel official and recognizable to employees.
-- Learners benefit from a more familiar and trusted platform experience when Mentingo reflects the organization's identity.
+- Learners benefit from a more familiar and trusted platform experience when NextLearn reflects the organization's identity.
 
 ## Feature Functions
 
@@ -31,9 +31,9 @@ Branding improves platform recognition and learner confidence. HR and L&D teams 
 
 ## How It Works
 
-An administrator opens Settings and switches to the platform customization area. From there, Mentingo offers upload controls for platform logos, login background, and certificate background. When a file is uploaded, the tenant's public settings update so the relevant part of the product can render the new asset.
+An administrator opens Settings and switches to the platform customization area. From there, NextLearn offers upload controls for platform logos, login background, and certificate background. When a file is uploaded, the tenant's public settings update so the relevant part of the product can render the new asset.
 
-Theme color controls let the administrator adjust the primary and contrast colors. Mentingo applies color changes live while editing, then saves them only when the administrator confirms. Canceling restores the last saved colors so draft changes do not accidentally alter the platform.
+Theme color controls let the administrator adjust the primary and contrast colors. NextLearn applies color changes live while editing, then saves them only when the administrator confirms. Canceling restores the last saved colors so draft changes do not accidentally alter the platform.
 
 Public pages can request the configured assets through versioned image URLs. This lets unauthenticated experiences such as the login page show the tenant's branding while still keeping asset updates cache-friendly.
 

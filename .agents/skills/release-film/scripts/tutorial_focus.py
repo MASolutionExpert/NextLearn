@@ -180,7 +180,7 @@ def filters(values, frame=(1600, 900)):
 
 
 def ring(width, height):
-    """Antialiased rounded Mentingo ring + soft halo; transparent inside, no dimming.
+    """Antialiased rounded NextLearn ring + soft halo; transparent inside, no dimming.
 
     Returns an RGBA bitmap with 14px padding. Analytic distance keeps this
     offline and dependency-free; rasterize once, not once per video frame.

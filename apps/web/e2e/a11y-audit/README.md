@@ -1,6 +1,6 @@
 # WCAG 2.1 AA audit
 
-Automated accessibility audit of Mentingo's key views and user paths. It reports and scores
+Automated accessibility audit of NextLearn's key views and user paths. It reports and scores
 violations; it does not fail on them, except for views that opt into the regression check.
 
 It shares the axe scan (`e2e/utils/axe-scan.ts`) with the E2E accessibility specs
@@ -12,7 +12,7 @@ Every scanned view or state gets:
 
 - **axe-core** (`@axe-core/playwright`) with the WCAG 2.0/2.1 A and AA rules, plus WCAG 2.2 AA and
   best-practice rules reported outside the score.
-- **Mentingo checks** (`custom-checks.ts`) for what axe does not cover:
+- **NextLearn checks** (`custom-checks.ts`) for what axe does not cover:
   - Tab walk from the top of the page: focus on hidden elements (2.4.7, 2.4.3), keyboard traps
     (2.1.2), missing focus outline/ring (2.4.7, review), skip link (2.4.1, review);
   - pointer-only controls: pointer cursor on an element the keyboard cannot reach (2.1.1, review);

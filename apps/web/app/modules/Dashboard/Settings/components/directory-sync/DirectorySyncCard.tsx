@@ -174,7 +174,7 @@ export function DirectorySyncCard() {
 }
 
 /**
- * Resets the groups editor when saved mappings change, including a mapped Mentingo group being
+ * Resets the groups editor when saved mappings change, including a mapped NextLearn group being
  * renamed elsewhere, so the editor never shows stale names.
  */
 function getGroupsEditorKey(connection: DirectorySyncConnection) {

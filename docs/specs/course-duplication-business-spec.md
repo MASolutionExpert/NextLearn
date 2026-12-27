@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Course duplication lets content teams create an editable copy of an existing course without rebuilding the curriculum manually. An admin starts from the course list, lands immediately in the new draft course, and Mentingo copies the source content in the background.
+Course duplication lets content teams create an editable copy of an existing course without rebuilding the curriculum manually. An admin starts from the course list, lands immediately in the new draft course, and NextLearn copies the source content in the background.
 
 This helps HR and L&D teams reuse proven training programs for new audiences, campaigns, languages, or organizational variants. Instead of editing a live or previously assigned course, teams can start from a separate draft and adjust the duplicated version safely.
 
@@ -33,9 +33,9 @@ Realtime status updates make the async copy understandable: the user can move to
 
 ## How It Works
 
-An admin or course manager duplicates a course from the admin course list. Mentingo creates a draft placeholder right away, names it after the source course with a copy suffix, and sends the user to the new course editor with the duplication job attached to the URL.
+An admin or course manager duplicates a course from the admin course list. NextLearn creates a draft placeholder right away, names it after the source course with a copy suffix, and sends the user to the new course editor with the duplication job attached to the URL.
 
-While the background job copies content, the editor shows a processing notice and blocks curriculum and settings edits. When the job completes, Mentingo removes the job parameter from the URL, refreshes course data, and shows a success notification. If the job fails, the placeholder remains visible and editing stays locked for that duplication job context.
+While the background job copies content, the editor shows a processing notice and blocks curriculum and settings edits. When the job completes, NextLearn removes the job parameter from the URL, refreshes course data, and shows a success notification. If the job fails, the placeholder remains visible and editing stays locked for that duplication job context.
 
 The duplicate is designed as a separate course. It does not inherit enrollments, learner progress, quiz attempts, chat history, issued certificates, usage statistics, learning-path membership, calendar events, master export links, or readonly sync relationships from the source course.
 

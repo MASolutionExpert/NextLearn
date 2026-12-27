@@ -32,10 +32,10 @@ export const HlsQualitySelector = ({ options, selection, onSelect }: HlsQualityS
   if (!options.length) return null;
 
   return (
-    <div ref={rootRef} className="mentingo-vjs-quality-selector">
+    <div ref={rootRef} className="nextlearn-vjs-quality-selector">
       <button
         type="button"
-        className="mentingo-vjs-quality-selector__button"
+        className="nextlearn-vjs-quality-selector__button"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t("a11y.videoQuality")}
@@ -44,14 +44,14 @@ export const HlsQualitySelector = ({ options, selection, onSelect }: HlsQualityS
         {getHlsQualityLabel(selection, options)}
       </button>
       {open && (
-        <div className="mentingo-vjs-quality-selector__menu" role="menu">
+        <div className="nextlearn-vjs-quality-selector__menu" role="menu">
           {options.map((option) => (
             <button
               key={option.value}
               type="button"
               role="menuitemradio"
               aria-checked={selection === option.value}
-              className="mentingo-vjs-quality-selector__item"
+              className="nextlearn-vjs-quality-selector__item"
               data-selected={selection === option.value}
               onClick={() => {
                 onSelect(option.value);

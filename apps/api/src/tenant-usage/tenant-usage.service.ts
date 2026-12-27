@@ -178,7 +178,7 @@ export class TenantUsageService {
 
     const usageCountByFeature: Record<TenantUsageFeature, number> = {
       [TENANT_USAGE_FEATURES.AI_MENTOR]: sources.aiMentorThreads(tenantId),
-      [TENANT_USAGE_FEATURES.AI_ASSISTANT]: assistantMessagesFrom(AI_CONVERSATION_SOURCES.MENTINGO),
+      [TENANT_USAGE_FEATURES.AI_ASSISTANT]: assistantMessagesFrom(AI_CONVERSATION_SOURCES.NEXTLEARN),
       [TENANT_USAGE_FEATURES.MCP]: sources.mcpToolCalls(tenantId),
       [TENANT_USAGE_FEATURES.SLACK_BOT]: assistantMessagesFrom(AI_CONVERSATION_SOURCES.SLACK),
       [TENANT_USAGE_FEATURES.SSO]: sources.oauthLogins(tenantId),

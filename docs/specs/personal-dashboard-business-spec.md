@@ -2,7 +2,7 @@
 
 ## Business overview
 
-The personal dashboard turns Mentingo's home route into a compact, permission-aware action panel for learning and training operations. It combines personal actions, such as AI Mentor practice and To-do tasks, with the learning or management information the signed-in user is allowed to access.
+The personal dashboard turns NextLearn's home route into a compact, permission-aware action panel for learning and training operations. It combines personal actions, such as AI Mentor practice and To-do tasks, with the learning or management information the signed-in user is allowed to access.
 
 The dashboard is personalized without making users manage a separate save workflow. Visibility changes persist immediately; card order and supported size changes persist after the interaction completes. The localized page title is **Twój dashboard**.
 

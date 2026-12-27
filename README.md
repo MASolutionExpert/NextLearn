@@ -1,6 +1,6 @@
 # NextLearn
 
-Independent LMS based on Selleo/Mentingo snapshot 7aa00136f746736f178df35ac4d3f34e68a40138. Keep the original MIT notice in LICENSE. MENTINGO.md documents the original development setup. Do not run demo seeds against a populated database.
+Independent LMS based on Selleo upstream snapshot 7aa00136f746736f178df35ac4d3f34e68a40138. Keep the original MIT notice in LICENSE. NEXTLEARN.md documents the original development setup. Do not run demo seeds against a populated database.
 
 ## Docker preview
 

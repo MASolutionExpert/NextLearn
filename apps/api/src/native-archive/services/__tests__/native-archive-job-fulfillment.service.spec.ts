@@ -297,7 +297,7 @@ describe("NativeArchiveJobFulfillmentService", () => {
     {
       action: NATIVE_ARCHIVE_JOB_ACTION.EXPORT_COURSE,
       title: "🎓",
-      filename: "mentingo-package.zip",
+      filename: "nextlearn-package.zip",
     },
   ])("names the $action export titled $title as $filename", async ({ action, title, filename }) => {
     const snapshot = {

@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Gamification rewards learners for the learning habits HR and L&D teams want to build: logging in regularly, completing lessons and courses, and doing well in quizzes. Each habit is tracked by an achievement. When a learner reaches an achievement level, Mentingo grants experience points (XP), and accumulated XP moves the learner up through levels.
+Gamification rewards learners for the learning habits HR and L&D teams want to build: logging in regularly, completing lessons and courses, and doing well in quizzes. Each habit is tracked by an achievement. When a learner reaches an achievement level, NextLearn grants experience points (XP), and accumulated XP moves the learner up through levels.
 
 Learners see their own level, XP and achievements on their profile and in a dashboard widget, and get a toast when they unlock something new. A learner's detailed profile (achievements, levels and rewards) is visible only to that learner; leaderboards show other learners only their name, rank and score.
 
@@ -45,7 +45,7 @@ Administrators can also create their own achievements without code changes. They
 
 ## How It Works
 
-Learners use Mentingo as usual. When they log in, complete a lesson, finish a course or complete a quiz, Mentingo re-checks their achievements in the background a moment later. Any newly reached achievement level grants its XP. A learner's level rises with lifetime XP: level 2 at 100 XP, level 3 at 400 XP, level 4 at 900 XP, and so on.
+Learners use NextLearn as usual. When they log in, complete a lesson, finish a course or complete a quiz, NextLearn re-checks their achievements in the background a moment later. Any newly reached achievement level grants its XP. A learner's level rises with lifetime XP: level 2 at 100 XP, level 3 at 400 XP, level 4 at 900 XP, and so on.
 
 Counting is fair and predictable:
 

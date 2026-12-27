@@ -11,7 +11,7 @@ export default function CompetenciesPage() {
   const { t } = useTranslation();
   const configuration = useCompetenciesConfiguration();
   const breadcrumbs = [
-    { title: "Mentingo", href: "/dashboard" },
+    { title: "NextLearn", href: "/dashboard" },
     { title: t("competencies.title"), href: "/competencies" },
   ];
   if (configuration.isPending)

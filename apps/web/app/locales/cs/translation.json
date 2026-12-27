@@ -331,11 +331,11 @@
   },
   "mcpConnection": {
     "platformLogo": "Logo platformy",
-    "title": "Připojit {{clientName}} k Mentingo?",
-    "description": "Tento asistent může používat Mentingo podle vašich aktuálních oprávnění.",
-    "searchDescription": "Povolte tomuto asistentovi vyhledávat dostupné informace o kurzech, znalostní články, novinky a otázky a odpovědi a vracet odkazy do Mentingo. Nemůže měnit obsah, získávat obsah položek ani používat nástroje pro správu.",
+    "title": "Připojit {{clientName}} k NextLearn?",
+    "description": "Tento asistent může používat NextLearn podle vašich aktuálních oprávnění.",
+    "searchDescription": "Povolte tomuto asistentovi vyhledávat dostupné informace o kurzech, znalostní články, novinky a otázky a odpovědi a vracet odkazy do NextLearn. Nemůže měnit obsah, získávat obsah položek ani používat nástroje pro správu.",
     "studentDescription": "Přístup studenta pouze pro čtení: vyhledávat kurzy a položka, procházet kapitoly a číst texty položek v bezplatných veřejných kurzech nebo ve veřejných a soukromých kurzech, do kterých je tento účet aktivně zapsán. Informace o placených veřejných kurzech zůstávají viditelné. Pro správce platí stejná pravidla. Bez konceptů, archivovaných kurzů, změn, odpovědí na kvízy, instrukcí AI a URL souborů. K dispozici jsou také publikované články, novinky a otázky a odpovědi. Všichni uživatelé Slacku sdílejí přístup studenta připojeného účtu.",
-    "accountDescription": "Povolte tomuto asistentovi používat nástroje Mentingo dostupné pro váš účet, včetně čtení a provádění změn. Vždy platí vaše aktuální oprávnění a nastavení organizace. Před povolením přístupu zkontrolujte účet a adresu přesměrování.",
+    "accountDescription": "Povolte tomuto asistentovi používat nástroje NextLearn dostupné pro váš účet, včetně čtení a provádění změn. Vždy platí vaše aktuální oprávnění a nastavení organizace. Před povolením přístupu zkontrolujte účet a adresu přesměrování.",
     "explicitDescription": "Zkontrolujte níže požadovaná oprávnění. Omezují asistenta v rámci oprávnění vašeho účtu; čtení v nástrojích správy může zahrnovat koncepty a administrativní data.",
     "requestedScopes": "Požadovaná oprávnění",
     "signedInAs": "Přihlášeni jako {{email}}",
@@ -345,42 +345,42 @@
     "loading": "Načítání připojení…",
     "unavailableTitle": "Připojení není dostupné",
     "unavailable": "Vraťte se k asistentovi a začněte připojení znovu.",
-    "signInRequired": "Přihlaste se do Mentingo a začněte připojení znovu.",
+    "signInRequired": "Přihlaste se do NextLearn a začněte připojení znovu.",
     "signIn": "Přihlásit se"
   },
   "nativeArchive": {
     "importNotice": "Kurzy a vzdělávací cesty s existujícím identifikátorem se přeskočí. Nový obsah se vytvoří jako koncept.",
-    "uploadPrompt": "Vyberte nebo přetáhněte ZIP balíček Mentingo",
-    "dropPrompt": "Přetáhněte balíček Mentingo sem",
+    "uploadPrompt": "Vyberte nebo přetáhněte ZIP balíček NextLearn",
+    "dropPrompt": "Přetáhněte balíček NextLearn sem",
     "fileReady": "Připraveno k importu",
     "replaceFile": "Nahradit balíček",
     "removeFile": "Odebrat balíček",
-    "exportTitle": "Balíček Mentingo",
+    "exportTitle": "Balíček NextLearn",
     "exportDescription": {
       "course": "Exportujte kurz, jeho strukturu, nastavení a soubory jako balíček pro import do Mentinga.",
       "learning-path": "Exportujte vzdělávací cestu, její kurzy, nastavení a soubory jako balíček pro import do Mentinga."
     },
-    "exportButton": "Exportovat balíček Mentingo",
-    "preparing": "Příprava balíčku Mentingo…",
-    "exportReady": "Balíček Mentingo byl stažen",
-    "importTitle": "Importovat balíček Mentingo",
-    "selectFile": "Vybrat ZIP balíček Mentingo",
-    "importButton": "Importovat balíček Mentingo",
+    "exportButton": "Exportovat balíček NextLearn",
+    "preparing": "Příprava balíčku NextLearn…",
+    "exportReady": "Balíček NextLearn byl stažen",
+    "importTitle": "Importovat balíček NextLearn",
+    "selectFile": "Vybrat ZIP balíček NextLearn",
+    "importButton": "Importovat balíček NextLearn",
     "uploading": "Nahrávání…",
-    "importing": "Import balíčku Mentingo…",
+    "importing": "Import balíčku NextLearn…",
     "alreadyExists": "Tato položka již existuje. Nic se nezměnilo.",
     "importComplete": "Import dokončen: vytvořeno {{count}} kurzů, znovu použito {{reused}}.",
     "liveTrainingReview": "Před použitím zkontrolujte rozvrh a materiály importovaného živého školení.",
     "dismissReview": "Označit jako zkontrolované",
-    "error": "Balíček Mentingo se nepodařilo zpracovat.",
+    "error": "Balíček NextLearn se nepodařilo zpracovat.",
     "errors": {
       "storageUnavailable": "Úložiště souborů není dostupné.",
-      "liveTrainingUnavailable": "Pro import balíčku Mentingo je nutné zapnout živá školení.",
+      "liveTrainingUnavailable": "Pro import balíčku NextLearn je nutné zapnout živá školení.",
       "embeddingUnavailable": "Zpracování dokumentů AI není dostupné.",
-      "unsupportedVersion": "Tato verze balíčku Mentingo není podporována.",
-      "missingAsset": "V balíčku Mentingo chybí požadovaný soubor.",
-      "invalidArchive": "Tento ZIP není platným balíčkem Mentingo.",
-      "jobFailed": "Při zpracování balíčku Mentingo se něco pokazilo. Zkuste to znovu.",
+      "unsupportedVersion": "Tato verze balíčku NextLearn není podporována.",
+      "missingAsset": "V balíčku NextLearn chybí požadovaný soubor.",
+      "invalidArchive": "Tento ZIP není platným balíčkem NextLearn.",
+      "jobFailed": "Při zpracování balíčku NextLearn se něco pokazilo. Zkuste to znovu.",
       "videoStillProcessing": "Video v tomto kurzu se stále zpracovává. Zkuste to znovu za několik minut.",
       "videoEncodingFailed": "Video v tomto kurzu se nepodařilo zpracovat. Nahrajte ho znovu a zkuste to znovu.",
       "videoMp4Unavailable": "Video v tomto kurzu nemá verzi MP4 ke stažení. Zapněte MP4 fallback v nastavení knihovny videí a video znovu zakódujte.",
@@ -390,8 +390,8 @@
       "liveTrainingIncomplete": "Živé školení propojené s tímto kurzem je neúplné a nelze jej exportovat.",
       "courseNotFound": "Kurz k exportu nebyl nalezen.",
       "categoryNotFound": "Kategorie kurzu nebyla nalezena.",
-      "assetTooLarge": "Soubory kurzu jsou příliš velké, aby se vešly do balíčku Mentingo.",
-      "archiveTooLarge": "Balíček Mentingo je příliš velký."
+      "assetTooLarge": "Soubory kurzu jsou příliš velké, aby se vešly do balíčku NextLearn.",
+      "archiveTooLarge": "Balíček NextLearn je příliš velký."
     },
     "progress": {
       "waiting": "Čekání na spuštění…",
@@ -1383,9 +1383,9 @@
       "title": "SCORM",
       "description": "Vytvořte kurz z balíčku SCORM 1.2."
     },
-    "mentingoPackage": {
-      "title": "Balíček Mentingo",
-      "description": "Obnovte kurz nebo vzdělávací cestu z balíčku Mentingo."
+    "nextlearnPackage": {
+      "title": "Balíček NextLearn",
+      "description": "Obnovte kurz nebo vzdělávací cestu z balíčku NextLearn."
     }
   },
   "studentChapterCardView": {
@@ -1488,7 +1488,7 @@
     },
     "adminApproval": {
       "title": "Je vyžadováno schválení správcem Microsoft",
-      "description": "Organizace musí schválit přístup ke kalendáři, než Mentingo synchronizuje události Outlook."
+      "description": "Organizace musí schválit přístup ke kalendáři, než NextLearn synchronizuje události Outlook."
     },
     "disconnect": {
       "title": "Odpojit Kalendář Microsoft?",
@@ -1499,8 +1499,8 @@
       "description": "Připojení účtu {{email}} a jeho importované události budou před synchronizací nového účtu odstraněny."
     },
     "outbound": {
-      "title": "Synchronizovat události Mentingo",
-      "description": "Exportujte živá školení a termíny kurzů do samostatného kalendáře Mentingo v Outlooku.",
+      "title": "Synchronizovat události NextLearn",
+      "description": "Exportujte živá školení a termíny kurzů do samostatného kalendáře NextLearn v Outlooku.",
       "reauthorize": "Zapnutí vyžaduje oprávnění Microsoftu zapisovat události kalendáře.",
       "enable": "Povolit export",
       "disable": "Zakázat export"
@@ -1510,9 +1510,9 @@
       "syncFailed": "Kalendář Microsoft se nepodařilo synchronizovat.",
       "disconnected": "Kalendář Microsoft byl odpojen.",
       "disconnectFailed": "Kalendář Microsoft se nepodařilo odpojit.",
-      "outboundEnabled": "Události Mentingo se budou exportovat do Outlooku.",
-      "outboundDisabled": "Export událostí Mentingo byl zakázán.",
-      "outboundFailed": "Události Mentingo se nepodařilo exportovat."
+      "outboundEnabled": "Události NextLearn se budou exportovat do Outlooku.",
+      "outboundDisabled": "Export událostí NextLearn byl zakázán.",
+      "outboundFailed": "Události NextLearn se nepodařilo exportovat."
     },
     "oauth": {
       "connected": "Kalendář Microsoft se připojuje a byla zahájena první synchronizace.",
@@ -1565,8 +1565,8 @@
     },
     "outbound": {
       "title": "Synchronizovat události Mentinga",
-      "description": "Exportovat živá školení a termíny kurzů do samostatného kalendáře Mentingo v Kalendáři Google.",
-      "calendarDeleted": "Kalendář Mentingo byl v Kalendáři Google smazán. Znovu zapněte export a vytvořte jej znovu."
+      "description": "Exportovat živá školení a termíny kurzů do samostatného kalendáře NextLearn v Kalendáři Google.",
+      "calendarDeleted": "Kalendář NextLearn byl v Kalendáři Google smazán. Znovu zapněte export a vytvořte jej znovu."
     },
     "toast": {
       "syncQueued": "Synchronizace Kalendáře Google byla spuštěna.",
@@ -9204,7 +9204,7 @@
         "label": "Náhled",
         "systemTemplateNote": "Systémová šablona <strong>{{templateLabel}}</strong> — výchozí obsah je generován automaticky při odeslání.",
         "emailDescription": "Tento e-mail bude odeslán s obsahem odpovídajícím vybranému triggeru a namapovaným proměnným.",
-        "platformName": "Mentingo Learning Platform"
+        "platformName": "NextLearn Learning Platform"
       },
       "sampleData": {
         "firstName": "Jan",
@@ -9439,7 +9439,7 @@
       "dragHint": "Přetažením přesunete. Puštěním na X skryjete. Šipky přesouvají, Delete skryje.",
       "dropToDismiss": "Pusťte pro skrytí"
     },
-    "openSource": "Otevřít v Mentingo",
+    "openSource": "Otevřít v NextLearn",
     "sourceTypes": {
       "course": "Kurz",
       "lesson": "Položka",
@@ -9814,7 +9814,7 @@
       "own": "Požadavky na pozici {{profile}}.",
       "team": "Nejdůležitější rozhodnutí pro osoby, za které odpovídáte.",
       "matrix": "Zjistěte, kdo splňuje požadavky a kde je potřeba rozhodnout.",
-      "review": "Rozhodněte na základě pozorování, dokumentu nebo výsledku z Mentingo.",
+      "review": "Rozhodněte na základě pozorování, dokumentu nebo výsledku z NextLearn.",
       "plans": "Řešte nedostatky pomocí kurzů, praxe, mentoringu a recertifikace.",
       "people": "Procházejte zaměstnance a jejich potvrzené kompetence.",
       "catalog": "Společný katalog kompetencí, úrovní a způsobů potvrzení.",
@@ -10162,7 +10162,7 @@
     "demo": "Ukázka",
     "title": "Nápověda a návody",
     "heading": "Jak vám můžeme pomoci?",
-    "subtitle": "Najděte další krok v Mentingo.",
+    "subtitle": "Najděte další krok v NextLearn.",
     "loading": "Načítání nápovědy",
     "askAssistant": "Zeptat se asistenta",
     "assistantHint": "Popište, co chcete udělat.",
@@ -10185,13 +10185,13 @@
     "keywordFallback": "Vyhledávání AI není dostupné. Zobrazují se shody klíčových slov.",
     "languageFallback": "Video je dostupné v jazyce {{language}}",
     "retry": "Zkusit znovu",
-    "back": "Zpět do Mentingo",
+    "back": "Zpět do NextLearn",
     "chapterUnavailable": "Tato kapitola již není dostupná. Video se přehrává od začátku.",
     "errors": {
       "unavailable": "Návody jsou dočasně nedostupné. Zkuste to znovu.",
-      "versionUnavailable": "Pro tuto verzi Mentingo zatím není nápověda dostupná.",
+      "versionUnavailable": "Pro tuto verzi NextLearn zatím není nápověda dostupná.",
       "disabled": "Návody nápovědy nejsou v této instalaci zapnuté.",
-      "notFound": "Tento návod není pro vaši verzi Mentingo dostupný.",
+      "notFound": "Tento návod není pro vaši verzi NextLearn dostupný.",
       "invalidRequest": "Vyberte dostupný návod nebo upravte vyhledávání a zkuste to znovu."
     }
   },
@@ -10780,7 +10780,7 @@
     },
     "form": {
       "administratorEmail": "E-mail administrátora Google Workspace",
-      "administratorEmailDescription": "Mentingo čte adresář jménem tohoto administrátora. Po změně je nutné připojení znovu ověřit.",
+      "administratorEmailDescription": "NextLearn čte adresář jménem tohoto administrátora. Po změně je nutné připojení znovu ověřit.",
       "scope": "Uživatelé k synchronizaci",
       "scopeTypes": {
         "all_users": "Všichni uživatelé",
@@ -10800,7 +10800,7 @@
       "sendWelcomeEmailDescription": "Noví synchronizovaní uživatelé dostanou pozvánku e-mailem. Nechte vypnuté, pokud se přihlašují přes Google.",
       "archiveLimit": "Omezit archivaci na jednu synchronizaci",
       "archiveLimitDescription": "Zastavit synchronizaci, která by archivovala více než toto procento synchronizovaných uživatelů. Až 5 uživatelů lze archivovat vždy.",
-      "administratorEmailHelp": "Administrátor Google Workspace ve vaší doméně (např. superadministrátor). Mentingo jeho jménem adresář pouze čte."
+      "administratorEmailHelp": "Administrátor Google Workspace ve vaší doméně (např. superadministrátor). NextLearn jeho jménem adresář pouze čte."
     },
     "actions": {
       "verify": "Ověřit připojení",
@@ -10810,7 +10810,7 @@
     },
     "disconnect": {
       "title": "Odpojit synchronizaci adresáře?",
-      "description": "Synchronizovaní uživatelé zůstanou v Mentingo a budou spravováni ručně. Později se můžete znovu připojit."
+      "description": "Synchronizovaní uživatelé zůstanou v NextLearn a budou spravováni ručně. Později se můžete znovu připojit."
     },
     "roleMappings": {
       "title": "Mapování skupin na role",
@@ -10890,8 +10890,8 @@
       "invalidScope": "Vyberte alespoň jednu organizační jednotku nebo skupinu.",
       "invalidRole": "Jedna z vybraných rolí neexistuje.",
       "duplicateRoleMapping": "Každou skupinu lze namapovat jen jednou.",
-      "duplicateGroupMapping": "Každou skupinu Google a každou skupinu Mentingo lze namapovat jen jednou.",
-      "invalidGroup": "Jedna z vybraných skupin Mentingo neexistuje.",
+      "duplicateGroupMapping": "Každou skupinu Google a každou skupinu NextLearn lze namapovat jen jednou.",
+      "invalidGroup": "Jedna z vybraných skupin NextLearn neexistuje.",
       "groupMembershipManagedByDirectory": "Členství uživatelů synchronizovaných z Google Workspace v synchronizovaných skupinách nelze měnit ručně.",
       "mappedGroupNotDeletable": "Tato skupina se synchronizuje z Google Workspace a nelze ji smazat. Nejprve ji odeberte ze synchronizace skupin.",
       "directoryUserNotDeletable": "Uživatele synchronizované z Google Workspace nelze smazat. Při odchodu z adresáře jsou archivováni.",
@@ -10900,10 +10900,10 @@
     },
     "groupMappings": {
       "title": "Synchronizace skupin",
-      "description": "Synchronizovaní uživatelé jsou přidáváni do namapovaných skupin Mentingo a odebíráni z nich podle členství ve skupinách Google. Další osoby můžete do těchto skupin stále přidávat ručně.",
+      "description": "Synchronizovaní uživatelé jsou přidáváni do namapovaných skupin NextLearn a odebíráni z nich podle členství ve skupinách Google. Další osoby můžete do těchto skupin stále přidávat ručně.",
       "addGroup": "Přidat skupinu Google",
       "save": "Uložit synchronizaci skupin",
-      "pickGroup": "Existující skupina Mentingo",
+      "pickGroup": "Existující skupina NextLearn",
       "createsNewGroup": "Ponechte prázdné pro vytvoření nové skupiny s názvem „{{name}}“.",
       "remove": "Odebrat",
       "removeTitle": "Přestat synchronizovat „{{name}}“?",
@@ -10945,14 +10945,14 @@
       "history": "Historie"
     },
     "groups": {
-      "description": "Přidělte členům skupiny Google roli, synchronizujte je do skupiny Mentingo, nebo obojí. Je-li někdo ve více skupinách, o jeho roli rozhoduje skupina výše.",
+      "description": "Přidělte členům skupiny Google roli, synchronizujte je do skupiny NextLearn, nebo obojí. Je-li někdo ve více skupinách, o jeho roli rozhoduje skupina výše.",
       "addPlaceholder": "Vyhledat skupiny Google k přidání…",
       "empty": "Zatím nebyly přidány žádné skupiny Google.",
       "noRole": "Bez role",
       "columns": {
         "googleGroup": "Skupina Google",
         "role": "Role",
-        "mentingoGroup": "Skupina Mentingo",
+        "nextlearnGroup": "Skupina NextLearn",
         "actions": "Akce"
       },
       "notSynced": "Nesynchronizováno",
@@ -10989,13 +10989,13 @@
     },
     "manage": {
       "title": "Sdílené kalendáře",
-      "description": "Připojte externí kalendáře (např. Kalendář Google), aby byly v Mentingo viditelné pro všechny, vybrané skupiny nebo konkrétní osoby.",
+      "description": "Připojte externí kalendáře (např. Kalendář Google), aby byly v NextLearn viditelné pro všechny, vybrané skupiny nebo konkrétní osoby.",
       "empty": "Zatím žádné sdílené kalendáře. Přidejte první."
     },
     "form": {
       "createTitle": "Přidat sdílený kalendář",
       "editTitle": "Upravit sdílený kalendář",
-      "description": "Události se kopírují z adresy iCal kalendáře a obnovují se každých 30 minut. V Mentingo jsou pouze pro čtení.",
+      "description": "Události se kopírují z adresy iCal kalendáře a obnovují se každých 30 minut. V NextLearn jsou pouze pro čtení.",
       "name": "Název kalendáře",
       "namePlaceholder": "např. Firemní volno",
       "feedUrl": "Adresa iCal",

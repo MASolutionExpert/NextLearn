@@ -16,7 +16,7 @@ import harness
 class RecordingFiles(unittest.TestCase):
     @unittest.skipUnless(shutil.which('node'), 'Node is required to evaluate the recording config')
     def test_recording_api_reuses_playwright_browser_and_preserves_explicit_overrides(self):
-        source = (core.SKILL / 'projects/mentingo-recording/playwright.config.ts').read_text()
+        source = (core.SKILL / 'projects/nextlearn-recording/playwright.config.ts').read_text()
         source = source.replace('import { chromium, defineConfig } from "@playwright/test";', '')
         source = source.replace('import base from "./playwright.config";', '')
         source = source.replace('export default defineConfig(', 'globalThis.result = defineConfig(')
@@ -48,7 +48,7 @@ console.log(JSON.stringify(results));'''
         self.run = Path(self.temp.name)
         self.root = self.run / 'checkout'
         self.root.mkdir()
-        self.recipe = json.loads((core.SKILL / 'projects/selleo__mentingo.json').read_text())['harness']
+        self.recipe = json.loads((core.SKILL / 'projects/masolutionexpert__nextlearn.json').read_text())['harness']
         self.fixture = self.root / 'apps/web/e2e/fixtures/test.fixture.ts'
         self.fixture.parent.mkdir(parents=True)
         self.fixture.write_text('original release fixture')

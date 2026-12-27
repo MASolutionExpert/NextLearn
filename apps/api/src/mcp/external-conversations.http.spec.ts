@@ -76,7 +76,7 @@ describe("External transcript HTTP signature authentication", () => {
       null,
       Buffer.from(
         [
-          "mentingo-external-transcript-v1",
+          "nextlearn-external-transcript-v1",
           "POST",
           `${origin}/api/mcp/external-conversations`,
           timestamp,
@@ -88,8 +88,8 @@ describe("External transcript HTTP signature authentication", () => {
 
     return {
       "Content-Type": "application/json",
-      "X-Mentingo-Transcript-Timestamp": timestamp,
-      "X-Mentingo-Transcript-Signature": signature,
+      "X-NextLearn-Transcript-Timestamp": timestamp,
+      "X-NextLearn-Transcript-Signature": signature,
       Host: "tenant.example",
     };
   }

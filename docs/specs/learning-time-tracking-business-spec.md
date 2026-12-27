@@ -6,7 +6,7 @@ Learning Time Tracking records how long learners actively spend in lessons. It g
 
 For HR and L&D reporting, learning time supports course statistics, per-student review, and group comparison. It helps teams identify learners who may need support and understand how training effort varies across cohorts.
 
-The learner does not operate this feature directly. When a learner studies a lesson, Mentingo tracks active time in the background and turns it into course statistics.
+The learner does not operate this feature directly. When a learner studies a lesson, NextLearn tracks active time in the background and turns it into course statistics.
 
 ## Who Uses It
 
@@ -34,7 +34,7 @@ Group filtering also helps teams compare training engagement across cohorts, dep
 
 ## How It Works
 
-When a learner opens a lesson, Mentingo starts a learning-time session over the shared realtime connection. While the learner is active and the browser tab remains visible, the page sends periodic heartbeats. If the learner becomes idle, closes the page, disconnects, or leaves the lesson, Mentingo stops counting inactive time and saves any remaining active time.
+When a learner opens a lesson, NextLearn starts a learning-time session over the shared realtime connection. While the learner is active and the browser tab remains visible, the page sends periodic heartbeats. If the learner becomes idle, closes the page, disconnects, or leaves the lesson, NextLearn stops counting inactive time and saves any remaining active time.
 
 Saved time is accumulated per learner and lesson. Course statistics then summarize that data into average learning time and per-student learning-time reports. Group labels in those reports use each group's configured base-language name so managers see readable labels rather than translation data.
 

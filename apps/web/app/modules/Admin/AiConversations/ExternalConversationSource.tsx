@@ -4,7 +4,7 @@ import { match } from "ts-pattern";
 import { Icon } from "~/components/Icon";
 
 export function isExternalConversationSource(source?: string | null) {
-  return Boolean(source && source !== AI_CONVERSATION_SOURCES.MENTINGO);
+  return Boolean(source && source !== AI_CONVERSATION_SOURCES.NEXTLEARN);
 }
 
 export function ExternalConversationSource({ source }: { source?: string | null }) {

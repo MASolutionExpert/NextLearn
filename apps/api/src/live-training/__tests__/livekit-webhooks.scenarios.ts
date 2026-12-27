@@ -43,7 +43,7 @@ export type IgnoredEventKind = (typeof IGNORED_EVENT_KINDS)[keyof typeof IGNORED
 export const IGNORED_EVENT_CASES = [
   { title: "a join in a room no session uses", kind: IGNORED_EVENT_KINDS.UNKNOWN_ROOM },
   {
-    title: "a join by a participant LiveKit did not admit through Mentingo",
+    title: "a join by a participant LiveKit did not admit through NextLearn",
     kind: IGNORED_EVENT_KINDS.FOREIGN_IDENTITY,
   },
   {
@@ -52,7 +52,7 @@ export const IGNORED_EVENT_CASES = [
   },
 ] as const;
 
-export const FOREIGN_PARTICIPANT_IDENTITY = "guest-without-mentingo-account";
+export const FOREIGN_PARTICIPANT_IDENTITY = "guest-without-nextlearn-account";
 
 /** Seconds after the session clock starts at which a learner joins and leaves the room. */
 export const RECONNECTING_LEARNER_TIMELINE = {

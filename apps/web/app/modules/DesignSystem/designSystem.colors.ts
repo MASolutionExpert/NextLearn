@@ -14,14 +14,14 @@ export const COLOR_GROUPS: ColorGroup[] = [
     id: "primary",
     title: "Primary organizacji",
     description:
-      "Kolor marki organizacji, ustawiany przez ThemeProvider z jej ustawień. Nosi akcje: przyciski, linki i aktywne stany. Nie zastępuj go stałymi kolorami Mentingo.",
+      "Kolor marki organizacji, ustawiany przez ThemeProvider z jej ustawień. Nosi akcje: przyciski, linki i aktywne stany. Nie zastępuj go stałymi kolorami NextLearn.",
     tokens: scale("primary", "Primary", APP_SCALE_STEPS),
   },
   {
     id: "brand",
-    title: "Paleta Mentingo",
+    title: "Paleta NextLearn",
     description:
-      "Stałe kolory marki Mentingo (--mtg-*). Aplikacja używa ich przez tokeny semantyczne, a nie bezpośrednio.",
+      "Stałe kolory marki NextLearn (--mtg-*). Aplikacja używa ich przez tokeny semantyczne, a nie bezpośrednio.",
     tokens: [
       {
         variable: "--mtg-primary-200",
@@ -83,7 +83,7 @@ export const COLOR_GROUPS: ColorGroup[] = [
     id: "neutral",
     title: "Neutralne",
     description:
-      "Szarości aplikacji (neutral-*), wskazujące na najbliższe szarości palety Mentingo. Tekst to Black, nie czysta czerń.",
+      "Szarości aplikacji (neutral-*), wskazujące na najbliższe szarości palety NextLearn. Tekst to Black, nie czysta czerń.",
     tokens: [
       {
         variable: "--color-black",

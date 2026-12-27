@@ -1,4 +1,4 @@
-# Mentingo AI feature coverage
+# NextLearn AI feature coverage
 
 Use this guide to find which product behaviors the Core repository checks. The [scenario registry](core-test-case-matrix.md) lists exact case IDs, acceptance criteria and test locations. The [runbook](core-evaluation-runbook.md) explains how to execute the cases.
 

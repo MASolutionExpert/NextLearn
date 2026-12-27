@@ -331,11 +331,11 @@
   },
   "mcpConnection": {
     "platformLogo": "Plattformlogo",
-    "title": "{{clientName}} mit Mentingo verbinden?",
-    "description": "Dieser Assistent kann Mentingo mit Ihren aktuellen Berechtigungen nutzen.",
-    "searchDescription": "Erlaube diesem Assistenten, zugängliche Kursinformationen, Wissensartikel, Neuigkeiten und Fragen und Antworten zu suchen und Links zu Mentingo zurückzugeben. Er kann keine Inhalte ändern, Unterrichtsinhalte abrufen oder Verwaltungswerkzeuge verwenden.",
+    "title": "{{clientName}} mit NextLearn verbinden?",
+    "description": "Dieser Assistent kann NextLearn mit Ihren aktuellen Berechtigungen nutzen.",
+    "searchDescription": "Erlaube diesem Assistenten, zugängliche Kursinformationen, Wissensartikel, Neuigkeiten und Fragen und Antworten zu suchen und Links zu NextLearn zurückzugeben. Er kann keine Inhalte ändern, Unterrichtsinhalte abrufen oder Verwaltungswerkzeuge verwenden.",
     "studentDescription": "Lernendenzugriff nur zum Lesen: Kurse und Inhalte suchen, Kapitel durchsuchen und Lektionstexte in kostenlosen öffentlichen Kursen oder in öffentlichen und privaten Kursen lesen, in die dieses Konto aktiv eingeschrieben ist. Informationen zu kostenpflichtigen öffentlichen Kursen bleiben sichtbar. Für Administratoren gelten dieselben Regeln. Keine Entwürfe, archivierten Kurse, Änderungen, Quizlösungen, KI-Prompts oder Datei-URLs. Veröffentlichte Artikel, Nachrichten und Fragen und Antworten sind ebenfalls verfügbar. Alle Slack-Nutzer teilen den Lernendenzugriff des verbundenen Kontos.",
-    "accountDescription": "Erlaube diesem Assistenten, die für dein Konto verfügbaren Mentingo-Werkzeuge zu nutzen, einschließlich Lesen und Änderungen. Deine aktuellen Berechtigungen und Organisationseinstellungen gelten weiterhin. Prüfe das Konto und die Weiterleitungsadresse, bevor du Zugriff erlaubst.",
+    "accountDescription": "Erlaube diesem Assistenten, die für dein Konto verfügbaren NextLearn-Werkzeuge zu nutzen, einschließlich Lesen und Änderungen. Deine aktuellen Berechtigungen und Organisationseinstellungen gelten weiterhin. Prüfe das Konto und die Weiterleitungsadresse, bevor du Zugriff erlaubst.",
     "explicitDescription": "Prüfen Sie die angeforderten Berechtigungen unten. Sie begrenzen den Assistenten innerhalb Ihrer Kontoberechtigungen; Lesezugriff auf Verwaltungswerkzeuge kann Entwürfe und Verwaltungsdaten enthalten.",
     "requestedScopes": "Angeforderte Berechtigungen",
     "signedInAs": "Angemeldet als {{email}}",
@@ -345,42 +345,42 @@
     "loading": "Verbindung wird geladen…",
     "unavailableTitle": "Verbindung nicht verfügbar",
     "unavailable": "Kehren Sie zum Assistenten zurück und starten Sie die Verbindung erneut.",
-    "signInRequired": "Melden Sie sich bei Mentingo an und starten Sie die Verbindung erneut.",
+    "signInRequired": "Melden Sie sich bei NextLearn an und starten Sie die Verbindung erneut.",
     "signIn": "Anmelden"
   },
   "nativeArchive": {
     "importNotice": "Kurse und Lernpfade mit bereits vorhandener Kennung werden übersprungen. Neue Inhalte werden als Entwurf erstellt.",
-    "uploadPrompt": "Mentingo-Paket-ZIP auswählen oder ablegen",
-    "dropPrompt": "Mentingo-Paket hier ablegen",
+    "uploadPrompt": "NextLearn-Paket-ZIP auswählen oder ablegen",
+    "dropPrompt": "NextLearn-Paket hier ablegen",
     "fileReady": "Bereit zum Import",
     "replaceFile": "Paket ersetzen",
     "removeFile": "Paket entfernen",
-    "exportTitle": "Mentingo-Paket",
+    "exportTitle": "NextLearn-Paket",
     "exportDescription": {
-      "course": "Exportieren Sie diesen Kurs mit Struktur, Einstellungen und Dateien als Paket für den Import in Mentingo.",
-      "learning-path": "Exportieren Sie diesen Lernpfad mit Kursen, Einstellungen und Dateien als Paket für den Import in Mentingo."
+      "course": "Exportieren Sie diesen Kurs mit Struktur, Einstellungen und Dateien als Paket für den Import in NextLearn.",
+      "learning-path": "Exportieren Sie diesen Lernpfad mit Kursen, Einstellungen und Dateien als Paket für den Import in NextLearn."
     },
-    "exportButton": "Mentingo-Paket exportieren",
-    "preparing": "Mentingo-Paket wird vorbereitet…",
-    "exportReady": "Mentingo-Paket heruntergeladen",
-    "importTitle": "Mentingo-Paket importieren",
-    "selectFile": "Mentingo-Paket-ZIP auswählen",
-    "importButton": "Mentingo-Paket importieren",
+    "exportButton": "NextLearn-Paket exportieren",
+    "preparing": "NextLearn-Paket wird vorbereitet…",
+    "exportReady": "NextLearn-Paket heruntergeladen",
+    "importTitle": "NextLearn-Paket importieren",
+    "selectFile": "NextLearn-Paket-ZIP auswählen",
+    "importButton": "NextLearn-Paket importieren",
     "uploading": "Wird hochgeladen…",
-    "importing": "Mentingo-Paket wird importiert…",
+    "importing": "NextLearn-Paket wird importiert…",
     "alreadyExists": "Dieses Element existiert bereits. Es wurde nichts geändert.",
     "importComplete": "Import abgeschlossen: {{count}} Kurse erstellt, {{reused}} wiederverwendet.",
     "liveTrainingReview": "Prüfen Sie den Zeitplan und die Materialien dieser importierten Live-Schulung vor der Nutzung.",
     "dismissReview": "Als geprüft markieren",
-    "error": "Das Mentingo-Paket konnte nicht verarbeitet werden.",
+    "error": "Das NextLearn-Paket konnte nicht verarbeitet werden.",
     "errors": {
       "storageUnavailable": "Der Dateispeicher ist nicht verfügbar.",
-      "liveTrainingUnavailable": "Live-Schulungen müssen für den Import des Mentingo-Pakets aktiviert sein.",
+      "liveTrainingUnavailable": "Live-Schulungen müssen für den Import des NextLearn-Pakets aktiviert sein.",
       "embeddingUnavailable": "Die Verarbeitung von KI-Dokumenten ist nicht verfügbar.",
-      "unsupportedVersion": "Diese Mentingo-Paketversion wird nicht unterstützt.",
-      "missingAsset": "Im Mentingo-Paket fehlt eine erforderliche Datei.",
-      "invalidArchive": "Diese ZIP-Datei ist kein gültiges Mentingo-Paket.",
-      "jobFailed": "Beim Verarbeiten des Mentingo-Pakets ist ein Fehler aufgetreten. Versuche es erneut.",
+      "unsupportedVersion": "Diese NextLearn-Paketversion wird nicht unterstützt.",
+      "missingAsset": "Im NextLearn-Paket fehlt eine erforderliche Datei.",
+      "invalidArchive": "Diese ZIP-Datei ist kein gültiges NextLearn-Paket.",
+      "jobFailed": "Beim Verarbeiten des NextLearn-Pakets ist ein Fehler aufgetreten. Versuche es erneut.",
       "videoStillProcessing": "Ein Video in diesem Kurs wird noch verarbeitet. Versuche es in ein paar Minuten erneut.",
       "videoEncodingFailed": "Ein Video in diesem Kurs konnte nicht verarbeitet werden. Lade es erneut hoch und versuche es noch einmal.",
       "videoMp4Unavailable": "Ein Video in diesem Kurs hat keine herunterladbare MP4-Version. Aktiviere MP4 Fallback in den Einstellungen der Videobibliothek und kodiere das Video neu.",
@@ -390,8 +390,8 @@
       "liveTrainingIncomplete": "Eine mit diesem Kurs verknüpfte Live-Schulung ist unvollständig und kann nicht exportiert werden.",
       "courseNotFound": "Der zu exportierende Kurs wurde nicht gefunden.",
       "categoryNotFound": "Die Kurskategorie wurde nicht gefunden.",
-      "assetTooLarge": "Die Dateien des Kurses sind zu groß für ein Mentingo-Paket.",
-      "archiveTooLarge": "Das Mentingo-Paket ist zu groß."
+      "assetTooLarge": "Die Dateien des Kurses sind zu groß für ein NextLearn-Paket.",
+      "archiveTooLarge": "Das NextLearn-Paket ist zu groß."
     },
     "progress": {
       "waiting": "Warten auf den Start…",
@@ -1377,9 +1377,9 @@
       "title": "SCORM",
       "description": "Erstellen Sie einen Kurs aus einem SCORM-1.2-Paket."
     },
-    "mentingoPackage": {
-      "title": "Mentingo-Paket",
-      "description": "Stellen Sie einen Kurs oder Lernpfad aus einem Mentingo-Paket wieder her."
+    "nextlearnPackage": {
+      "title": "NextLearn-Paket",
+      "description": "Stellen Sie einen Kurs oder Lernpfad aus einem NextLearn-Paket wieder her."
     }
   },
   "studentChapterCardView": {
@@ -1455,7 +1455,7 @@
   },
   "microsoftCalendar": {
     "title": "Microsoft-Kalender",
-    "description": "Zeigen Sie Ihren primären Outlook-Kalender in Mentingo an. Outlook bleibt die Datenquelle.",
+    "description": "Zeigen Sie Ihren primären Outlook-Kalender in NextLearn an. Outlook bleibt die Datenquelle.",
     "account": "Verbundenes Konto",
     "lastSync": "Letzte erfolgreiche Synchronisierung",
     "status": {
@@ -1482,19 +1482,19 @@
     },
     "adminApproval": {
       "title": "Genehmigung durch Microsoft-Administrator erforderlich",
-      "description": "Ihre Organisation muss den Kalenderzugriff genehmigen, bevor Mentingo Outlook-Termine synchronisieren kann."
+      "description": "Ihre Organisation muss den Kalenderzugriff genehmigen, bevor NextLearn Outlook-Termine synchronisieren kann."
     },
     "disconnect": {
       "title": "Microsoft-Kalender trennen?",
-      "description": "Importierte Outlook-Termine werden aus Mentingo entfernt. Ihr Outlook-Kalender bleibt unverändert."
+      "description": "Importierte Outlook-Termine werden aus NextLearn entfernt. Ihr Outlook-Kalender bleibt unverändert."
     },
     "replace": {
       "title": "Anderes Microsoft-Konto verbinden?",
       "description": "Die Verbindung für {{email}} und deren importierte Termine werden vor der Synchronisierung des neuen Kontos entfernt."
     },
     "outbound": {
-      "title": "Mentingo-Ereignisse synchronisieren",
-      "description": "Live-Schulungen und Kursfristen in einen separaten Mentingo-Kalender in Outlook exportieren.",
+      "title": "NextLearn-Ereignisse synchronisieren",
+      "description": "Live-Schulungen und Kursfristen in einen separaten NextLearn-Kalender in Outlook exportieren.",
       "reauthorize": "Dafür benötigt Microsoft die Berechtigung, Kalenderereignisse zu schreiben.",
       "enable": "Export aktivieren",
       "disable": "Export deaktivieren"
@@ -1504,9 +1504,9 @@
       "syncFailed": "Der Microsoft-Kalender konnte nicht synchronisiert werden.",
       "disconnected": "Der Microsoft-Kalender wurde getrennt.",
       "disconnectFailed": "Der Microsoft-Kalender konnte nicht getrennt werden.",
-      "outboundEnabled": "Mentingo-Ereignisse werden nach Outlook exportiert.",
-      "outboundDisabled": "Der Export von Mentingo-Ereignissen wurde deaktiviert.",
-      "outboundFailed": "Mentingo-Ereignisse konnten nicht exportiert werden."
+      "outboundEnabled": "NextLearn-Ereignisse werden nach Outlook exportiert.",
+      "outboundDisabled": "Der Export von NextLearn-Ereignissen wurde deaktiviert.",
+      "outboundFailed": "NextLearn-Ereignisse konnten nicht exportiert werden."
     },
     "oauth": {
       "connected": "Der Microsoft-Kalender wird verbunden und die erste Synchronisierung wurde gestartet.",
@@ -1517,7 +1517,7 @@
   },
   "googleCalendar": {
     "title": "Google Kalender",
-    "description": "Übernehmen Sie Ihren primären Google Kalender in Mentingo. Google Kalender bleibt die maßgebliche Quelle.",
+    "description": "Übernehmen Sie Ihren primären Google Kalender in NextLearn. Google Kalender bleibt die maßgebliche Quelle.",
     "account": "Verbundenes Konto",
     "lastSync": "Letzte erfolgreiche Synchronisierung",
     "status": {
@@ -1551,25 +1551,25 @@
     },
     "disconnect": {
       "title": "Google Kalender trennen?",
-      "description": "Dadurch werden importierte Google Kalender-Termine aus Mentingo entfernt. Ihr Google Kalender wird nicht geändert."
+      "description": "Dadurch werden importierte Google Kalender-Termine aus NextLearn entfernt. Ihr Google Kalender wird nicht geändert."
     },
     "replace": {
       "title": "Ein anderes Google-Konto verbinden?",
       "description": "Die Verbindung für {{email}} und ihre importierten Termine werden entfernt, bevor das neue Konto synchronisiert wird."
     },
     "outbound": {
-      "title": "Mentingo-Termine synchronisieren",
-      "description": "Live-Trainings und Kursfälligkeiten in einen separaten Mentingo-Kalender in Google Kalender exportieren.",
-      "calendarDeleted": "Der Mentingo-Kalender wurde in Google Kalender gelöscht. Aktivieren Sie den Export erneut, um ihn neu zu erstellen."
+      "title": "NextLearn-Termine synchronisieren",
+      "description": "Live-Trainings und Kursfälligkeiten in einen separaten NextLearn-Kalender in Google Kalender exportieren.",
+      "calendarDeleted": "Der NextLearn-Kalender wurde in Google Kalender gelöscht. Aktivieren Sie den Export erneut, um ihn neu zu erstellen."
     },
     "toast": {
       "syncQueued": "Die Google Kalender-Synchronisierung wurde gestartet.",
       "syncFailed": "Google Kalender konnte nicht synchronisiert werden.",
       "disconnected": "Google Kalender wurde getrennt.",
       "disconnectFailed": "Google Kalender konnte nicht getrennt werden.",
-      "outboundEnabled": "Mentingo-Termine werden in Google Kalender exportiert.",
-      "outboundDisabled": "Der Export von Mentingo-Terminen wurde deaktiviert.",
-      "outboundFailed": "Mentingo-Termine konnten nicht exportiert werden."
+      "outboundEnabled": "NextLearn-Termine werden in Google Kalender exportiert.",
+      "outboundDisabled": "Der Export von NextLearn-Terminen wurde deaktiviert.",
+      "outboundFailed": "NextLearn-Termine konnten nicht exportiert werden."
     },
     "oauth": {
       "connected": "Google Kalender wird verbunden und die erste Synchronisierung wurde gestartet.",
@@ -8861,7 +8861,7 @@
         "label": "Vorschau",
         "systemTemplateNote": "Systemvorlage <strong>{{templateLabel}}</strong> — der Standardinhalt wird beim Versand automatisch generiert.",
         "emailDescription": "Diese E-Mail wird mit dem Inhalt gesendet, der zum ausgewählten Trigger und den zugeordneten Tags passt.",
-        "platformName": "Mentingo Learning Platform"
+        "platformName": "NextLearn Learning Platform"
       },
       "sampleData": {
         "firstName": "Max",
@@ -9409,7 +9409,7 @@
       "dragHint": "Zum Verschieben ziehen. Zum Ausblenden auf X ablegen. Pfeiltasten bewegen, Entf blendet aus.",
       "dropToDismiss": "Zum Ausblenden ablegen"
     },
-    "openSource": "In Mentingo öffnen",
+    "openSource": "In NextLearn öffnen",
     "sourceTypes": {
       "course": "Kurs",
       "lesson": "Inhalt",
@@ -9784,7 +9784,7 @@
       "own": "Anforderungen für die Rolle {{profile}}.",
       "team": "Die wichtigsten Entscheidungen für die Personen in Ihrer Verantwortung.",
       "matrix": "Sehen Sie, wer die Anforderungen erfüllt und wo eine Entscheidung nötig ist.",
-      "review": "Entscheiden Sie anhand einer Beobachtung, eines Dokuments oder eines Mentingo-Ergebnisses.",
+      "review": "Entscheiden Sie anhand einer Beobachtung, eines Dokuments oder eines NextLearn-Ergebnisses.",
       "plans": "Schließen Sie Lücken durch Kurse, praktische Übungen, Mentoring und Rezertifizierung.",
       "people": "Mitarbeitende und ihre bestätigten Kompetenzen durchsuchen.",
       "catalog": "Ein gemeinsamer Katalog für Kompetenzen, Stufen und Bestätigungsverfahren.",
@@ -10086,7 +10086,7 @@
     "demo": "Demo",
     "title": "Hilfe und Anleitungen",
     "heading": "Wie können wir helfen?",
-    "subtitle": "Finde deinen nächsten Schritt in Mentingo.",
+    "subtitle": "Finde deinen nächsten Schritt in NextLearn.",
     "loading": "Hilfe wird geladen",
     "askAssistant": "Assistenten fragen",
     "assistantHint": "Beschreibe, was du tun möchtest.",
@@ -10109,13 +10109,13 @@
     "keywordFallback": "Die KI-Suche ist nicht verfügbar. Es werden Stichworttreffer angezeigt.",
     "languageFallback": "Video auf {{language}} verfügbar",
     "retry": "Erneut versuchen",
-    "back": "Zurück zu Mentingo",
+    "back": "Zurück zu NextLearn",
     "chapterUnavailable": "Dieses Kapitel ist nicht mehr verfügbar. Das Video beginnt von vorn.",
     "errors": {
       "unavailable": "Anleitungen sind vorübergehend nicht verfügbar. Bitte versuche es erneut.",
-      "versionUnavailable": "Für diese Version von Mentingo ist noch keine Hilfe verfügbar.",
+      "versionUnavailable": "Für diese Version von NextLearn ist noch keine Hilfe verfügbar.",
       "disabled": "Hilfeanleitungen sind in dieser Installation nicht aktiviert.",
-      "notFound": "Diese Anleitung ist für deine Version von Mentingo nicht verfügbar.",
+      "notFound": "Diese Anleitung ist für deine Version von NextLearn nicht verfügbar.",
       "invalidRequest": "Wähle eine verfügbare Anleitung oder ändere den Suchbegriff und versuche es erneut."
     }
   },
@@ -10700,7 +10700,7 @@
     },
     "form": {
       "administratorEmail": "E-Mail des Google-Workspace-Administrators",
-      "administratorEmailDescription": "Mentingo liest Ihr Verzeichnis im Namen dieses Administrators. Nach einer Änderung muss die Verbindung erneut überprüft werden.",
+      "administratorEmailDescription": "NextLearn liest Ihr Verzeichnis im Namen dieses Administrators. Nach einer Änderung muss die Verbindung erneut überprüft werden.",
       "scope": "Zu synchronisierende Nutzer",
       "scopeTypes": {
         "all_users": "Alle Nutzer",
@@ -10720,7 +10720,7 @@
       "sendWelcomeEmailDescription": "Neue synchronisierte Nutzer erhalten eine Einladungs-E-Mail. Lassen Sie dies aus, wenn sie sich mit Google anmelden.",
       "archiveLimit": "Archivierung pro Synchronisierung begrenzen",
       "archiveLimitDescription": "Eine Synchronisierung stoppen, die mehr als diesen Prozentsatz der synchronisierten Nutzer archivieren würde. Bis zu 5 Nutzer können immer archiviert werden.",
-      "administratorEmailHelp": "Ein Google-Workspace-Administrator Ihrer Domain (z. B. ein Super Admin). Mentingo liest Ihr Verzeichnis nur in seinem Namen."
+      "administratorEmailHelp": "Ein Google-Workspace-Administrator Ihrer Domain (z. B. ein Super Admin). NextLearn liest Ihr Verzeichnis nur in seinem Namen."
     },
     "actions": {
       "verify": "Verbindung überprüfen",
@@ -10730,7 +10730,7 @@
     },
     "disconnect": {
       "title": "Verzeichnissynchronisierung trennen?",
-      "description": "Synchronisierte Nutzer bleiben in Mentingo und werden manuell verwaltet. Sie können später erneut verbinden."
+      "description": "Synchronisierte Nutzer bleiben in NextLearn und werden manuell verwaltet. Sie können später erneut verbinden."
     },
     "roleMappings": {
       "title": "Zuordnung von Gruppen zu Rollen",
@@ -10810,8 +10810,8 @@
       "invalidScope": "Wählen Sie mindestens eine Organisationseinheit oder Gruppe aus.",
       "invalidRole": "Eine der ausgewählten Rollen existiert nicht.",
       "duplicateRoleMapping": "Jede Gruppe kann nur einmal zugeordnet werden.",
-      "duplicateGroupMapping": "Jede Google-Gruppe und jede Mentingo-Gruppe kann nur einmal zugeordnet werden.",
-      "invalidGroup": "Eine der ausgewählten Mentingo-Gruppen existiert nicht.",
+      "duplicateGroupMapping": "Jede Google-Gruppe und jede NextLearn-Gruppe kann nur einmal zugeordnet werden.",
+      "invalidGroup": "Eine der ausgewählten NextLearn-Gruppen existiert nicht.",
       "groupMembershipManagedByDirectory": "Die Mitgliedschaft von aus Google Workspace synchronisierten Nutzern in synchronisierten Gruppen kann nicht manuell geändert werden.",
       "mappedGroupNotDeletable": "Diese Gruppe wird aus Google Workspace synchronisiert und kann nicht gelöscht werden. Entfernen Sie sie zuerst aus der Gruppensynchronisierung.",
       "directoryUserNotDeletable": "Aus Google Workspace synchronisierte Nutzer können nicht gelöscht werden. Sie werden archiviert, wenn sie das Verzeichnis verlassen.",
@@ -10820,10 +10820,10 @@
     },
     "groupMappings": {
       "title": "Gruppensynchronisierung",
-      "description": "Synchronisierte Nutzer werden anhand ihrer Google-Gruppenmitgliedschaft zu den zugeordneten Mentingo-Gruppen hinzugefügt und daraus entfernt. Andere Personen können Sie weiterhin manuell zu diesen Gruppen hinzufügen.",
+      "description": "Synchronisierte Nutzer werden anhand ihrer Google-Gruppenmitgliedschaft zu den zugeordneten NextLearn-Gruppen hinzugefügt und daraus entfernt. Andere Personen können Sie weiterhin manuell zu diesen Gruppen hinzufügen.",
       "addGroup": "Google-Gruppe hinzufügen",
       "save": "Gruppensynchronisierung speichern",
-      "pickGroup": "Bestehende Mentingo-Gruppe",
+      "pickGroup": "Bestehende NextLearn-Gruppe",
       "createsNewGroup": "Leer lassen, um eine neue Gruppe namens „{{name}}“ anzulegen.",
       "remove": "Entfernen",
       "removeTitle": "Synchronisierung von „{{name}}“ beenden?",
@@ -10865,14 +10865,14 @@
       "history": "Verlauf"
     },
     "groups": {
-      "description": "Geben Sie den Mitgliedern einer Google-Gruppe eine Rolle, synchronisieren Sie sie in eine Mentingo-Gruppe oder beides. Ist jemand in mehreren Gruppen, bestimmt die höhere die Rolle.",
+      "description": "Geben Sie den Mitgliedern einer Google-Gruppe eine Rolle, synchronisieren Sie sie in eine NextLearn-Gruppe oder beides. Ist jemand in mehreren Gruppen, bestimmt die höhere die Rolle.",
       "addPlaceholder": "Google-Gruppen zum Hinzufügen suchen…",
       "empty": "Noch keine Google-Gruppen hinzugefügt.",
       "noRole": "Keine Rolle",
       "columns": {
         "googleGroup": "Google-Gruppe",
         "role": "Rolle",
-        "mentingoGroup": "Mentingo-Gruppe",
+        "nextlearnGroup": "NextLearn-Gruppe",
         "actions": "Aktionen"
       },
       "notSynced": "Nicht synchronisiert",
@@ -10909,13 +10909,13 @@
     },
     "manage": {
       "title": "Geteilte Kalender",
-      "description": "Verbinden Sie externe Kalender (z. B. Google Kalender), damit sie in Mentingo für alle, ausgewählte Gruppen oder bestimmte Personen sichtbar sind.",
+      "description": "Verbinden Sie externe Kalender (z. B. Google Kalender), damit sie in NextLearn für alle, ausgewählte Gruppen oder bestimmte Personen sichtbar sind.",
       "empty": "Noch keine geteilten Kalender. Fügen Sie den ersten hinzu."
     },
     "form": {
       "createTitle": "Geteilten Kalender hinzufügen",
       "editTitle": "Geteilten Kalender bearbeiten",
-      "description": "Termine werden von der iCal-Adresse des Kalenders übernommen und alle 30 Minuten aktualisiert. In Mentingo sind sie schreibgeschützt.",
+      "description": "Termine werden von der iCal-Adresse des Kalenders übernommen und alle 30 Minuten aktualisiert. In NextLearn sind sie schreibgeschützt.",
       "name": "Kalendername",
       "namePlaceholder": "z. B. Betriebsferien",
       "feedUrl": "iCal-Adresse",

@@ -2,9 +2,9 @@
 
 ## Business Overview
 
-Role and Permission Management controls what each user can see and do in Mentingo. The platform defines system roles such as student, content creator, trainer, group manager, reviewer, and admin, then maps those roles to detailed permissions for learning, content creation, settings, users, billing, integrations, reports, tenant administration, and support operations.
+Role and Permission Management controls what each user can see and do in NextLearn. The platform defines system roles such as student, content creator, trainer, group manager, reviewer, and admin, then maps those roles to detailed permissions for learning, content creation, settings, users, billing, integrations, reports, tenant administration, and support operations.
 
-For HR and L&D teams, this creates safe separation of duties. Administrators assign business-readable roles, while Mentingo turns those assignments into precise access rules across API endpoints, routes, navigation, settings cards, and user-management screens.
+For HR and L&D teams, this creates safe separation of duties. Administrators assign business-readable roles, while NextLearn turns those assignments into precise access rules across API endpoints, routes, navigation, settings cards, and user-management screens.
 
 The main workflow lives in User Management. Administrators create or update users with one or more roles, bulk-change roles for selected users, and inspect a permissions matrix that explains what each system role grants.
 
@@ -33,7 +33,7 @@ Role and Permission Management reduces access mistakes and keeps sensitive workf
 
 ## How It Works
 
-An administrator opens User Management and assigns roles while creating a user, editing a user, or bulk-updating selected users. Mentingo validates that each user keeps at least one role and that the chosen roles are valid for the tenant.
+An administrator opens User Management and assigns roles while creating a user, editing a user, or bulk-updating selected users. NextLearn validates that each user keeps at least one role and that the chosen roles are valid for the tenant.
 
 The user list displays assigned role badges and includes a permissions matrix for the system roles. A user details page can also show the effective permissions produced by that user's assigned roles, helping administrators understand what access the user really has.
 
@@ -45,7 +45,7 @@ Every displayed permission has a dedicated description in Czech, German, English
 
 The Reviewer role exists for people who grade open quiz answers. It grants only self-service account and settings access plus two grading permissions: `quiz_grading.read` (view the queue of answers waiting for grading) and `quiz_grading.grade` (grade an answer and comment on it). Admins receive both grading permissions as well. In the first version a reviewer can grade answers from every course in the tenant. A reviewer cannot read or edit courses, users, enrollments, or groups. Until the grading queue is available, a reviewer who signs in lands on their account settings.
 
-When a user's roles change, Mentingo replaces the role assignments and checks whether the effective role set changed. If it did, the platform revokes the user's active sessions and emits a permissions-updated notification so stale access does not continue silently.
+When a user's roles change, NextLearn replaces the role assignments and checks whether the effective role set changed. If it did, the platform revokes the user's active sessions and emits a permissions-updated notification so stale access does not continue silently.
 
 ## Key Technical Context
 

@@ -7,7 +7,7 @@ import { useReportExportStatus } from "~/api/queries/useReportExportStatus";
 import type { ReportExportFormat, ReportsQuery } from "../types/reports-api.types";
 import type { SupportedLanguages } from "@repo/shared";
 
-const getExportFileName = (format: string) => `mentingo-report.${format}`;
+const getExportFileName = (format: string) => `nextlearn-report.${format}`;
 
 /** Starts report exports and downloads each one once, as soon as it completes. */
 export function useReportExports(language: SupportedLanguages) {

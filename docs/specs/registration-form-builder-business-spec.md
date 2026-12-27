@@ -34,7 +34,7 @@ Registration Form Builder lets teams adapt sign-up to their onboarding and compl
 
 An administrator opens Settings, switches to platform customization, and uses the Registration Form Builder card. They can add a checkbox, enter localized labels, set whether it is required, reorder the list, and save the configuration.
 
-When a new user opens registration, Mentingo requests the public registration form in the selected interface language. Active fields are rendered as checkboxes, required fields must be selected before submit, and archived fields are excluded from the public sign-up form.
+When a new user opens registration, NextLearn requests the public registration form in the selected interface language. Active fields are rendered as checkboxes, required fields must be selected before submit, and archived fields are excluded from the public sign-up form.
 
 Administrators can still see archived fields in the builder. Archiving a persisted field immediately saves that archived state; restoring it makes the field available again after the builder state is saved.
 

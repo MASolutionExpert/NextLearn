@@ -11,7 +11,7 @@ import postgres from "postgres";
 // container and never reads DATABASE_URL or connects to an existing database.
 const execute = promisify(execFile);
 const sdkEntry = require.resolve("@workflow/world-postgres");
-const container = `mentingo-workflow-schema-${process.pid}`;
+const container = `nextlearn-workflow-schema-${process.pid}`;
 
 async function docker(...args: string[]) {
   return execute("docker", args, { timeout: 30000, maxBuffer: 4 * 1024 * 1024 });

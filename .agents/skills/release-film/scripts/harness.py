@@ -288,7 +288,7 @@ def recording_files(run, recipe):
     root = (Path(run) / 'checkout').resolve()
     entries = list(recipe.get('recording_files') or [])
     if recipe.get('env', {}).get('SELF_ONBOARDING_DEMO') == '1':
-        entries.append({'source': 'projects/mentingo-recording/self-onboarding.accounts.ts',
+        entries.append({'source': 'projects/nextlearn-recording/self-onboarding.accounts.ts',
                         'target': 'apps/web/e2e/fixtures/release-film.accounts.ts'})
     for entry in entries:
         source = (core.SKILL / entry['source']).resolve()

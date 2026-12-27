@@ -43,7 +43,7 @@ import type { LoginBody } from "~/api/generated-api";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.login");
 
-const CHANGELOG_URL = "https://github.com/Selleo/mentingo/blob/main/CHANGELOG.md";
+const CHANGELOG_URL = "https://github.com/MASolutionExpert/NextLearn/commits/main";
 
 const loginSchema = (t: (key: string) => string) =>
   z.object({

@@ -671,7 +671,7 @@ describe("CourseAuthoringSessionService list", () => {
     return { service, authorize, listSessions };
   }
 
-  it("forwards keyword and pagination to the producer and maps its page into mentingo's pagination shape", async () => {
+  it("forwards keyword and pagination to the producer and maps its page into nextlearn's pagination shape", async () => {
     const test = setup();
 
     const result = await test.service.list(courseId, actor, {

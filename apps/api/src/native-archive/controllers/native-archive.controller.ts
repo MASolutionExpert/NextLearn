@@ -236,7 +236,7 @@ export class NativeArchiveController {
     FileInterceptor("file", {
       storage: diskStorage({
         destination: tmpdir(),
-        filename: (_req, _file, callback) => callback(null, `mentingo-native-${randomUUID()}.zip`),
+        filename: (_req, _file, callback) => callback(null, `nextlearn-native-${randomUUID()}.zip`),
       }),
       limits: {
         fileSize: NATIVE_ARCHIVE_LIMITS.MAX_ARCHIVE_BYTES,

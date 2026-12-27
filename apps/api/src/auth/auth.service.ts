@@ -1201,7 +1201,7 @@ export class AuthService {
     const { companyInformation } = await this.settingsService.getGlobalSettings();
     const companyName = companyInformation?.companyName;
 
-    return companyName || "Mentingo";
+    return companyName || "NextLearn";
   }
 
   private async buildMfaOtpAuthUri(email: string, secret: string): Promise<string> {

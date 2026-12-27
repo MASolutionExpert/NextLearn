@@ -446,7 +446,7 @@ describe("AuthController (e2e)", () => {
       expect(otpauth).toContain("Acme%20Corp%3A");
     });
 
-    it("should fallback to mentingo when the company name is missing", async () => {
+    it("should fallback to nextlearn when the company name is missing", async () => {
       const user = userFactory.build();
       const password = "Password123@";
 
@@ -469,8 +469,8 @@ describe("AuthController (e2e)", () => {
         .expect(201);
       const { otpauth } = response.body.data;
 
-      expect(otpauth).toContain("issuer=Mentingo");
-      expect(otpauth).toContain("Mentingo%3A");
+      expect(otpauth).toContain("issuer=NextLearn");
+      expect(otpauth).toContain("NextLearn%3A");
     });
   });
 

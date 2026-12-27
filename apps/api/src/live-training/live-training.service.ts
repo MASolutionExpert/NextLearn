@@ -350,7 +350,7 @@ export class LiveTrainingService {
 
     const liveTrainingRecordInput = {
       calendarEvent: {
-        uid: `live-training-${randomUUID()}@mentingo`,
+        uid: `live-training-${randomUUID()}@nextlearn`,
         status: CALENDAR_EVENT_STATUSES.SCHEDULED,
         baseLanguage: language,
         availableLocales,

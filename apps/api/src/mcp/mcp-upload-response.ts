@@ -51,7 +51,7 @@ export function withMcpUploadInstructions<T extends UploadResult>(
         : {}),
       instructions: tenantHosted
         ? "Upload to uploadUrl using the TUS protocol, returned tusHeaders and metadata. Use the same tenant host for any returned completion path; do not send multipart form data or substitute another API host."
-        : "Upload directly to the returned provider uploadUrl using the TUS protocol and returned tusHeaders and metadata. Do not send the Mentingo upload grant to any other URL.",
+        : "Upload directly to the returned provider uploadUrl using the TUS protocol and returned tusHeaders and metadata. Do not send the NextLearn upload grant to any other URL.",
     };
   }
 

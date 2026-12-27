@@ -27,7 +27,7 @@ The main workflow is investigation: an admin opens Activity Logs, identifies the
 - Record successful single-course and bulk-course deletions, including enough course context to investigate hard-deleted courses later.
 - Track who created, edited, published, archived, restored, or deleted an email template, and when a translation language was added or removed.
 - Audit automation creation (including workflow templates), draft saves and edits, publication/application, activation, deactivation, duplication, archiving, deletion, and simulation.
-- Track who exported or imported a course or learning path as a Mentingo package, including integration exports and content-marketplace imports.
+- Track who exported or imported a course or learning path as a NextLearn package, including integration exports and content-marketplace imports.
 - Preserve actor identity, actor role, timestamp, action type, resource type, and resource reference where the source event provides it.
 
 ## End-User Value
@@ -38,13 +38,13 @@ For compliance-oriented learning programs, the feature gives HR and L&D a tenant
 
 ## How It Works
 
-An administrator opens `/admin/activity-logs` from the admin navigation. Mentingo loads the latest logs in a table, displays the resource type and readable resource name, lets the admin search across actor and event details, narrow the view by resource, one or more actions, or date, and provides pagination for longer histories. Selecting the details control expands a row so the admin can inspect the resource name and ID alongside any event metadata.
+An administrator opens `/admin/activity-logs` from the admin navigation. NextLearn loads the latest logs in a table, displays the resource type and readable resource name, lets the admin search across actor and event details, narrow the view by resource, one or more actions, or date, and provides pagination for longer histories. Selecting the details control expands a row so the admin can inspect the resource name and ID alongside any event metadata.
 
-For audit consistency, Mentingo prefers a name captured when the event happened. If the log does not contain one, it resolves the current tenant-scoped resource from the stored resource ID. If the resource no longer exists and no historical name was captured, the page clearly marks the name as unavailable while preserving the ID for investigation.
+For audit consistency, NextLearn prefers a name captured when the event happened. If the log does not contain one, it resolves the current tenant-scoped resource from the stored resource ID. If the resource no longer exists and no historical name was captured, the page clearly marks the name as unavailable while preserving the ID for investigation.
 
 The general search is intentionally broader than the older email-only filter: it can find values stored in the actor email, actor role, resource ID, and serialized event metadata. The backend still accepts the previous actor-email query parameter for compatibility, and when both the old email filter and the broader keyword search are present, both filters must match.
 
-When supported domain events happen elsewhere in Mentingo, the activity-log handlers translate those events into audit entries. Course deletion is recorded only after the deletion succeeds: a single deletion keeps the course reference and title, while a bulk deletion keeps one aggregate entry with the deleted course IDs, titles, and count. In normal runtime those entries are queued for persistence so user workflows are not blocked by log writing. In test mode they can be written directly so behavior is deterministic. Each entry recorded from an event keeps the time the action happened, even when the event is delivered late or retried, so the timeline stays in the order actions took place.
+When supported domain events happen elsewhere in NextLearn, the activity-log handlers translate those events into audit entries. Course deletion is recorded only after the deletion succeeds: a single deletion keeps the course reference and title, while a bulk deletion keeps one aggregate entry with the deleted course IDs, titles, and count. In normal runtime those entries are queued for persistence so user workflows are not blocked by log writing. In test mode they can be written directly so behavior is deterministic. Each entry recorded from an event keeps the time the action happened, even when the event is delivered late or retried, so the timeline stays in the order actions took place.
 
 Email-template changes appear with the administrator, template name, and action. Editing details show before and after values for changed localized names, subjects, and content, alongside the affected fields and languages. Publishing one template also records the automatic archive of the previously active template. Administrators can add translations in supported languages and remove a saved non-base translation; removal clears that language's name, subject, and content after confirmation.
 

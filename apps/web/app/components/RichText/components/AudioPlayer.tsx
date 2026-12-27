@@ -31,8 +31,8 @@ const AUDIO_PLAYBACK_STATUS = {
 
 type AudioPlaybackStatus = (typeof AUDIO_PLAYBACK_STATUS)[keyof typeof AUDIO_PLAYBACK_STATUS];
 
-const AUDIO_PAUSE_EVENT = "mentingo:lesson-audios-pause";
-const AUDIO_RESUME_EVENT = "mentingo:lesson-audio-resume";
+const AUDIO_PAUSE_EVENT = "nextlearn:lesson-audios-pause";
+const AUDIO_RESUME_EVENT = "nextlearn:lesson-audio-resume";
 const AUDIO_RESUME_END_OFFSET_SECONDS = 0.5;
 
 type ResumeAudioEvent = CustomEvent<{ resourceEntityId: string }>;

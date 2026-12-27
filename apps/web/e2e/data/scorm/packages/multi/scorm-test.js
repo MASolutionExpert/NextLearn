@@ -9,7 +9,7 @@
     return null;
   }
 
-  window.MentingoScormTest = {
+  window.NextLearnScormTest = {
     boot: function (label) {
       var api = findApi(window);
       if (!api) {

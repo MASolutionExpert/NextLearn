@@ -51,7 +51,7 @@ const { parse: parseYaml } = promptRequire("yaml") as {
 export function validateFeatureCatalogue(catalogue: FeatureCatalogue): void {
   if (
     catalogue.version !== 1 ||
-    catalogue.project !== "mentingo" ||
+    catalogue.project !== "nextlearn" ||
     !Array.isArray(catalogue.features) ||
     !catalogue.features.length
   )

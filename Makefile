@@ -44,8 +44,8 @@ dry-release:
 	npx prettier CHANGELOG.md --write
 
 IMAGE_TAG ?= local-$(shell git rev-parse --short HEAD)
-API_IMAGE ?= mentingo-api:$(IMAGE_TAG)
-WEB_IMAGE ?= mentingo-web:$(IMAGE_TAG)
+API_IMAGE ?= nextlearn-api:$(IMAGE_TAG)
+WEB_IMAGE ?= nextlearn-web:$(IMAGE_TAG)
 TRIVY_SEVERITY ?= HIGH,CRITICAL
 TRIVY_EXIT_CODE ?= 1
 TRIVY_REPORTS_DIR ?= reports/trivy

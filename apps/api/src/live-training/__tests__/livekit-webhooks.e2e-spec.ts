@@ -177,7 +177,7 @@ describe("LiveKit webhooks (e2e)", () => {
     occurredAt,
   });
 
-  /** Lets the participant join through Mentingo, then delivers LiveKit's join event for them. */
+  /** Lets the participant join through NextLearn, then delivers LiveKit's join event for them. */
   const enterRoom = async (
     session: RunningSession,
     participant: SignedInUser,

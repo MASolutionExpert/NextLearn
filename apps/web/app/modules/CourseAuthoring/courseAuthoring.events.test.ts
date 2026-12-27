@@ -188,7 +188,7 @@ describe("course authoring event cursor", () => {
             firstSequence: 8,
             updatedSequence: 8,
             text: "Preparing ",
-            planSteps: ["Research Mentingo", "Write lessons"],
+            planSteps: ["Research NextLearn", "Write lessons"],
             tool: null,
             artifact: null,
           },
@@ -224,7 +224,7 @@ describe("course authoring event cursor", () => {
     });
 
     expect(second.records).toEqual([]);
-    expect(second.turns?.[0]?.parts[0]?.planSteps).toEqual(["Research Mentingo", "Write lessons"]);
+    expect(second.turns?.[0]?.parts[0]?.planSteps).toEqual(["Research NextLearn", "Write lessons"]);
     expect(second.turns).toEqual([
       {
         requestId: "request-1",
@@ -245,7 +245,7 @@ describe("course authoring event cursor", () => {
             updatedSequence: 9,
             text: "the lesson.",
             phase: null,
-            planSteps: ["Research Mentingo", "Write lessons"],
+            planSteps: ["Research NextLearn", "Write lessons"],
             tool: null,
             artifact: null,
           },

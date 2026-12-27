@@ -145,9 +145,9 @@ class Colors(unittest.TestCase):
 
 
 class Fonts(unittest.TestCase):
-    def test_missing_overlay_glyphs_keep_the_mentingo_face(self):
+    def test_missing_overlay_glyphs_keep_the_nextlearn_face(self):
         with mock.patch.object(cut, 'film_font', return_value=('brand.otf', 'all-round-gothic', None)) as select:
-            self.assertEqual(cut.tutorial_font({}, 'Reakcja 👍', 'Selleo/mentingo'), 'brand.otf')
+            self.assertEqual(cut.tutorial_font({}, 'Reakcja 👍', 'MASolutionExpert/NextLearn'), 'brand.otf')
             select.assert_called_once_with({}, '')
         ranges = [(32, 126), (0x100, 0x17f)]
         self.assertEqual(render_demo.overlay_text('Zażółć 👍🏽', ranges), 'Zażołć +1')

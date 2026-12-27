@@ -183,12 +183,12 @@ class TutorialMedia(unittest.TestCase):
         no_gap=cut.sentence_pause_points(self.ffmpeg,self.voice,words,['First.','Second.'])
         self.assertIsNone(no_gap[2], 'never insert dead air into a spoken waveform')
 
-    def test_mentingo_captions_require_the_reference_face_without_a_fallback(self):
+    def test_nextlearn_captions_require_the_reference_face_without_a_fallback(self):
         with mock.patch.object(cut,'film_font',return_value=('other.ttf','DejaVu Sans','fallback')):
             with self.assertRaisesRegex(ValueError,'All Round Gothic 600'):
-                cut.tutorial_font({},'Caption','Selleo/mentingo')
+                cut.tutorial_font({},'Caption','MASolutionExpert/NextLearn')
         with mock.patch.object(cut,'film_font',return_value=('brand.otf','all-round-gothic',None)):
-            self.assertEqual(cut.tutorial_font({},'Caption','Selleo/mentingo'),'brand.otf')
+            self.assertEqual(cut.tutorial_font({},'Caption','MASolutionExpert/NextLearn'),'brand.otf')
 
 
 if __name__ == '__main__':

@@ -105,7 +105,7 @@ export class IntegrationContentMarketplaceController {
   @ApiEndpointDocs({
     summary: "Verify tenant content marketplace connectivity",
     description:
-      "Checks that Mentingo can authenticate to the configured content marketplace plugin and reports whether the marketplace is enabled for the tenant. Requires a managing tenant key with tenant management permission. No credentials are returned.",
+      "Checks that NextLearn can authenticate to the configured content marketplace plugin and reports whether the marketplace is enabled for the tenant. Requires a managing tenant key with tenant management permission. No credentials are returned.",
   })
   @Get("tenants/:tenantId/plugins/content-marketplace")
   @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)

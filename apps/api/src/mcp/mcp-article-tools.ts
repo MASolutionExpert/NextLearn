@@ -200,7 +200,7 @@ export function registerMcpArticleTools(
     "create_article",
     {
       description:
-        "Create a published article in an existing section, matching the Mentingo article API. It starts with the default title and empty content; use update_article immediately to set its title, summary, and content.",
+        "Create a published article in an existing section, matching the NextLearn article API. It starts with the default title and empty content; use update_article immediately to set its title, summary, and content.",
       inputSchema: asMcpInputSchema(McpToolSchemas.createArticleInputSchema),
     },
     async ({ language, sectionId }) =>

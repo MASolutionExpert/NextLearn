@@ -6,7 +6,7 @@ export const FOUNDATION_SECTIONS: DesignSystemSection[] = [
     id: "przeglad",
     number: "00",
     title: "Przegląd",
-    lead: "Podstawy wyglądu aplikacji Mentingo: kolory, typografia, odstępy, zaokrąglenia, cienie i ruch. Wartości są czytane na żywo z tokenów aplikacji, więc ta strona nie rozjedzie się z kodem.",
+    lead: "Podstawy wyglądu aplikacji NextLearn: kolory, typografia, odstępy, zaokrąglenia, cienie i ruch. Wartości są czytane na żywo z tokenów aplikacji, więc ta strona nie rozjedzie się z kodem.",
   },
   {
     id: "logo",

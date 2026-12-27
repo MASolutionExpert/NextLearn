@@ -216,7 +216,7 @@ describe("course authoring turn part schema", () => {
         firstSequence: 1,
         updatedSequence: 1,
         text: "I’ll research and draft the course.",
-        planSteps: ["Research Mentingo", "Draft lessons"],
+        planSteps: ["Research NextLearn", "Draft lessons"],
       }),
     ).toBe(true);
   });

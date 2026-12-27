@@ -27,8 +27,8 @@ type Props = {
   title?: string | null;
 };
 
-const VIDEO_PAUSE_EVENT = "mentingo:lesson-videos-pause";
-const VIDEO_RESUME_EVENT = "mentingo:lesson-video-resume";
+const VIDEO_PAUSE_EVENT = "nextlearn:lesson-videos-pause";
+const VIDEO_RESUME_EVENT = "nextlearn:lesson-video-resume";
 
 type ResumeVideoEvent = CustomEvent<{ resourceEntityId: string; requestId: number }>;
 

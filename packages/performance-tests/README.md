@@ -1,10 +1,10 @@
-# Mentingo Performance Testing Suite
+# NextLearn Performance Testing Suite
 
-Comprehensive k6 performance testing suite for the Mentingo API designed to simulate realistic load scenarios with concurrent users.
+Comprehensive k6 performance testing suite for the NextLearn API designed to simulate realistic load scenarios with concurrent users.
 
 ## Overview
 
-This package contains performance and load testing scripts that simulate various user scenarios against the Mentingo API. It includes:
+This package contains performance and load testing scripts that simulate various user scenarios against the NextLearn API. It includes:
 
 - **Load Testing**: Sustained traffic at target load
 - **Stress Testing**: Gradual increase to find system limits
@@ -16,7 +16,7 @@ This package contains performance and load testing scripts that simulate various
 
 - **Node.js** 16+ and **pnpm**
 - **k6** installed globally: `brew install k6` (macOS) or [download](https://k6.io/docs/getting-started/installation/)
-- Access to a running Mentingo API instance
+- Access to a running NextLearn API instance
 - Test user accounts created in the target environment
 
 ## Installation
@@ -60,10 +60,10 @@ All commands should be run from the **monorepo root** or from the **performance-
 
 ```bash
 # Run from root using pnpm
-pnpm --filter @mentingo/performance-tests test:load
-pnpm --filter @mentingo/performance-tests test:stress
-pnpm --filter @mentingo/performance-tests test:spike
-pnpm --filter @mentingo/performance-tests test:soak
+pnpm --filter @nextlearn/performance-tests test:load
+pnpm --filter @nextlearn/performance-tests test:stress
+pnpm --filter @nextlearn/performance-tests test:spike
+pnpm --filter @nextlearn/performance-tests test:soak
 ```
 
 ### From Package Directory
@@ -164,7 +164,7 @@ K6 Cloud provides distributed load testing from multiple geographic locations wi
    ```env
    K6_CLOUD_TOKEN=your_k6_cloud_token
    K6_CLOUD_PROJECT_ID=your_project_id
-   K6_CLOUD_TEST_NAME="Mentingo Load Test"
+   K6_CLOUD_TEST_NAME="NextLearn Load Test"
    ```
 
 ### ⚠️ IMPORTANT: Update Your .env for Cloud Testing
@@ -354,8 +354,8 @@ Install k6 globally: `brew install k6` or see [k6 installation](https://k6.io/do
 
 ## Integration with Monorepo
 
-This package integrates with the Mentingo monorepo:
+This package integrates with the NextLearn monorepo:
 
 - **Workspace**: Defined in root `pnpm-workspace.yaml`
-- **Run from root**: `pnpm --filter @mentingo/performance-tests <script>`
-- **Shared configs**: Can reference types from `@mentingo/shared` if needed
+- **Run from root**: `pnpm --filter @nextlearn/performance-tests <script>`
+- **Shared configs**: Can reference types from `@nextlearn/shared` if needed

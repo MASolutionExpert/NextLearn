@@ -2,7 +2,7 @@
 
 ## Our commitment
 
-Mentingo is an open project maintained by [Selleo](https://selleo.com). Everyone taking part - contributors, maintainers, people opening issues or asking questions in Discussions - is entitled to a harassment-free experience, regardless of experience level, background or identity.
+NextLearn is an open project maintained by [Selleo](https://selleo.com). Everyone taking part - contributors, maintainers, people opening issues or asking questions in Discussions - is entitled to a harassment-free experience, regardless of experience level, background or identity.
 
 ## Expected behaviour
 

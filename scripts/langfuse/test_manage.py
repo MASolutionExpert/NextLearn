@@ -256,7 +256,7 @@ class AudioOutputMappingTests(unittest.TestCase):
         audio = manifest()["features"][0].copy()
         audio["id"] = "mentor-transcription"
         audio.pop("featureId", None)
-        definitions_list, _ = definitions("mentingo", [audio])
+        definitions_list, _ = definitions("nextlearn", [audio])
         definition = definitions_list[-1]
         self.assertIn(
             {
@@ -270,7 +270,7 @@ class AudioOutputMappingTests(unittest.TestCase):
             definition["modelConfig"],
             {"provider": "regression-judge", "model": "gpt-6-luna"},
         )
-        ordinary, _ = definitions("mentingo", manifest()["features"])
+        ordinary, _ = definitions("nextlearn", manifest()["features"])
         self.assertIn(
             {"variable": "output", "source": "output"}, ordinary[-1]["variableMapping"]
         )
@@ -280,7 +280,7 @@ class AudioOutputMappingTests(unittest.TestCase):
         from manage import llm_definition, preserved_audio_definition
 
         current = llm_definition(
-            "regression/mentingo/experiment-mentor-transcription/v1",
+            "regression/nextlearn/experiment-mentor-transcription/v1",
             "Original strict rubric",
             "existing-provider",
             "existing-model",
@@ -288,7 +288,7 @@ class AudioOutputMappingTests(unittest.TestCase):
         )
         current.update(id="owned", version=31, status="active")
         before = copy.deepcopy(current)
-        patch = preserved_audio_definition(current, "mentingo", "mentor-transcription")
+        patch = preserved_audio_definition(current, "nextlearn", "mentor-transcription")
         self.assertEqual(current, before)
         for field in ("type", "prompt", "modelConfig", "outputDefinition"):
             self.assertEqual(patch[field], current[field])
@@ -300,4 +300,4 @@ class AudioOutputMappingTests(unittest.TestCase):
             if mapping["variable"] != "output":
                 self.assertIn(mapping, patch["variableMapping"])
         with self.assertRaises(ValueError):
-            preserved_audio_definition(current, "mentingo", "unowned-feature")
+            preserved_audio_definition(current, "nextlearn", "unowned-feature")

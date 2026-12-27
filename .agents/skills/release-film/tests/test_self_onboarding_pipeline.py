@@ -39,7 +39,7 @@ class PipelineTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
         self.cache = self.root / 'cache'
-        self.catalog = self_onboarding_catalog.load_catalog(SKILL / 'projects' / 'mentingo-self-onboarding.json')
+        self.catalog = self_onboarding_catalog.load_catalog(SKILL / 'projects' / 'nextlearn-self-onboarding.json')
         self.domain = copy.deepcopy(self.catalog['domains'][0])
         self.commit = 'a' * 40
 
@@ -142,7 +142,7 @@ class PipelineTest(unittest.TestCase):
             self_onboarding.select_spec_domains(self.catalog, 'docs/specs/learning-paths-business-spec.md', ['course-authoring'])
 
     def test_production_cannot_select_an_untagged_ref(self):
-        args = SimpleNamespace(cache=str(self.cache), catalog=str(SKILL/'projects/mentingo-self-onboarding.json'),
+        args = SimpleNamespace(cache=str(self.cache), catalog=str(SKILL/'projects/nextlearn-self-onboarding.json'),
                                target_ref='HEAD', test_mode=False)
         with self.assertRaisesRegex(ValueError, 'isolated test mode'):
             self_onboarding.analyze(args)
@@ -154,7 +154,7 @@ class PipelineTest(unittest.TestCase):
         domain['videos'] = [{'key':domain['key'], 'title':domain['title'], 'description':domain['description'],
                              'flowIds':[f['id'] for f in domain['flows']]}]
         registry = {'domains': [copy.deepcopy(domain)]}
-        profile = hashlib.sha256(json.dumps({'provider': {}, 'pronunciation': {}, 'brand': {}, 'renderer': 'tutorial-v11-continuous-sentence-audio', 'frame': recording.render_demo.mentingo_frame.fingerprint()}, sort_keys=True).encode()).hexdigest()
+        profile = hashlib.sha256(json.dumps({'provider': {}, 'pronunciation': {}, 'brand': {}, 'renderer': 'tutorial-v11-continuous-sentence-audio', 'frame': recording.render_demo.nextlearn_frame.fingerprint()}, sort_keys=True).encode()).hexdigest()
         states = {}
         for flow in domain['flows']:
             video = self.cache/'segments'/flow['id']/'demo.mp4'
@@ -172,7 +172,7 @@ class PipelineTest(unittest.TestCase):
         core.save(plan, {'schemaVersion': 1, 'reports': [{'ok': True, 'domains': [domain],
             'commit': self.commit, 'version': '1.2.0', 'language': 'en'}]})
         args = SimpleNamespace(plan=str(plan), run=str(self.root/'run'), cache=str(self.cache),
-            out=str(self.cache/'bundles/new'), repository='Selleo/mentingo', repo=str(self.root), workflow_run_id='123')
+            out=str(self.cache/'bundles/new'), repository='MASolutionExpert/NextLearn', repo=str(self.root), workflow_run_id='123')
         with patch.object(self_onboarding_catalog, 'load_catalog', return_value=registry), \
              patch.object(self_onboarding.core, 'addon', return_value={}), \
              patch.object(self_onboarding.voice_provider, 'elevenlabs_config', return_value={}), \
@@ -381,7 +381,7 @@ class WorkflowsTest(unittest.TestCase):
         self.assertEqual(trigger['jobs']['queue']['permissions'], {'actions': 'write'})
 
     def test_recording_seeds_the_same_https_tenant_origin_used_by_browser_auth(self):
-        recipe = core.load(SKILL/'projects/selleo__mentingo.json')['harness']
+        recipe = core.load(SKILL/'projects/masolutionexpert__nextlearn.json')['harness']
         origin = self.load('e2e.yml')['env']['CORS_ORIGIN']
         self.assertEqual(recipe['env']['CORS_ORIGIN'], origin)
         self.assertTrue(origin.startswith('https://'))

@@ -21,7 +21,7 @@ export default function NativeArchiveImportPage() {
       <div className="flex w-full max-w-[820px] flex-col justify-center gap-y-6 px-8">
         <Breadcrumb
           backTo="/admin/beta-courses/new"
-          currentLabel={t("adminCourseTypeSelector.mentingoPackage.title")}
+          currentLabel={t("adminCourseTypeSelector.nextlearnPackage.title")}
         />
         <hgroup className="flex flex-col gap-1">
           <h1 className="h3 text-neutral-950">{t("nativeArchive.importTitle")}</h1>

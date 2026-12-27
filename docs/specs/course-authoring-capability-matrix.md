@@ -13,7 +13,7 @@ The assistant works on the course you currently have open. It can read that cour
 | Understand scanned pages and diagrams                | When image reading is configured | It should tell you when a page or image could not be read.                                                        |
 | Search the public web                                | With your permission             | “Research the latest product information.” Enable web search or answer the permission question.                   |
 | Read a public link you provide                       | With your permission             | Uses the same web access setting as search.                                                                       |
-| Search other courses in Mentingo                     | No                               | This assistant only has access to the current course.                                                             |
+| Search other courses in NextLearn                     | No                               | This assistant only has access to the current course.                                                             |
 | Read private websites or files you have not attached | No                               | It cannot sign in to websites or browse your drive.                                                               |
 
 ## Create and edit

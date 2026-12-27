@@ -62,7 +62,7 @@ export function registerMcpLessonResourceTools(
     "insert_lesson_resource",
     {
       description:
-        "Place a lesson file after request_authoring_upload has uploaded it. Pass the resourceId from the upload HTTP response, the same lessonId used for the grant, and expectedRevision from get_lesson. A fresh upload is not yet attached; this tool writes its Tiptap node and Mentingo attaches it automatically. preview: images, videos, PDFs, presentations. download: PDFs, presentations, documents.",
+        "Place a lesson file after request_authoring_upload has uploaded it. Pass the resourceId from the upload HTTP response, the same lessonId used for the grant, and expectedRevision from get_lesson. A fresh upload is not yet attached; this tool writes its Tiptap node and NextLearn attaches it automatically. preview: images, videos, PDFs, presentations. download: PDFs, presentations, documents.",
       inputSchema: asMcpInputSchema(McpToolSchemas.insertLessonResourceInputSchema),
       annotations: { readOnlyHint: false },
     },

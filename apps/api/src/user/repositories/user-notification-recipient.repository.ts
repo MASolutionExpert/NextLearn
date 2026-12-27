@@ -68,7 +68,7 @@ export class UserNotificationRecipientRepository {
           'primaryColor',
           COALESCE(NULLIF(${globalSettings.settings}->>'primaryColor', ''), '#4796FD'),
           'companyName',
-          COALESCE(NULLIF(${globalSettings.settings} #>> '{companyInformation,companyName}', ''), 'Mentingo.com')
+          COALESCE(NULLIF(${globalSettings.settings} #>> '{companyInformation,companyName}', ''), 'NextLearn')
         )`,
       })
       .from(users)

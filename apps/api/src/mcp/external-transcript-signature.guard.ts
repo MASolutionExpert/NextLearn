@@ -29,8 +29,13 @@ export class ExternalTranscriptSignatureGuard implements CanActivate {
       const publicKeyValue = this.configService.get<string>(
         "EXTERNAL_TRANSCRIPT_SIGNING_PUBLIC_KEY",
       );
-      const timestamp = request.headers["x-mentingo-transcript-timestamp"];
-      const signatureValue = request.headers["x-mentingo-transcript-signature"];
+      const legacy = request.headers["x-mentingo-transcript-timestamp"] !== undefined ||
+        request.headers["x-mentingo-transcript-signature"] !== undefined;
+      if (legacy && (request.headers["x-nextlearn-transcript-timestamp"] !== undefined ||
+        request.headers["x-nextlearn-transcript-signature"] !== undefined)) throw new Error("Ambiguous signature");
+      const prefix = legacy ? "x-mentingo-transcript" : "x-nextlearn-transcript";
+      const timestamp = request.headers[`${prefix}-timestamp`];
+      const signatureValue = request.headers[`${prefix}-signature`];
 
       if (
         !publicKeyValue ||
@@ -57,7 +62,7 @@ export class ExternalTranscriptSignatureGuard implements CanActivate {
 
       const resource = await this.mcpResourceService.fromRequest(request);
       const signed = [
-        "mentingo-external-transcript-v1",
+        legacy ? "mentingo-external-transcript-v1" : "nextlearn-external-transcript-v1",
         "POST",
         `${resource.url}/external-conversations`,
         timestamp,

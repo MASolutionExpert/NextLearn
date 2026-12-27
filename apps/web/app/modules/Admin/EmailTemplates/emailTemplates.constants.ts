@@ -59,7 +59,7 @@ export const EMAIL_TEMPLATE_BLOCK_OPTIONS = Object.values(
 export const EMAIL_TEMPLATE_BUILT_IN_KEYS = Object.values(
   BUILT_IN_EMAIL_TEMPLATE_KEYS,
 ) satisfies readonly EmailTemplateEvent[];
-export const EMAIL_TEMPLATE_VARIABLE_DRAG_TYPE = "application/x-mentingo-email-variable";
+export const EMAIL_TEMPLATE_VARIABLE_DRAG_TYPE = "application/x-nextlearn-email-variable";
 
 export const EMAIL_TEMPLATE_ACTIONS = {
   PUBLISH: "publish",

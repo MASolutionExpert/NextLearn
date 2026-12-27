@@ -1318,7 +1318,7 @@ export class UserService {
     }
   }
 
-  /** Synced users leave Mentingo through the directory, which archives them instead. */
+  /** Synced users leave NextLearn through the directory, which archives them instead. */
   private async assertUsersNotSyncedFromDirectory(userIds: UUIDType[]) {
     const directoryManagedUsers =
       await this.userDirectoryManagementRepository.findDirectoryManagedUserIds(userIds);

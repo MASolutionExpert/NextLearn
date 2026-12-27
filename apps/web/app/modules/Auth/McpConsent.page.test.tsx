@@ -10,7 +10,7 @@ vi.mock("~/api/queries/useMcpConsent", () => ({
     data: {
       clientName: "Assistant",
       accountEmail: "reader@example.test",
-      redirectUri: "https://bot.example.test/mentingo/oauth/callback",
+      redirectUri: "https://bot.example.test/nextlearn/oauth/callback",
       scopes: connection.scopes,
     },
     isLoading: false,

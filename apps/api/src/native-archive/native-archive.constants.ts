@@ -1,5 +1,5 @@
-export const NATIVE_ARCHIVE_FORMAT = "mentingo-package";
-export const NATIVE_ARCHIVE_DOWNLOAD_FILENAME = "mentingo-package.zip";
+export const NATIVE_ARCHIVE_FORMAT = "nextlearn-package";
+export const NATIVE_ARCHIVE_DOWNLOAD_FILENAME = "nextlearn-package.zip";
 export const NATIVE_ARCHIVE_VERSION = 1;
 
 export const NATIVE_ARCHIVE_KIND = {

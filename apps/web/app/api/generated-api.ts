@@ -44342,11 +44342,11 @@ export class HttpClient<SecurityDataType = unknown> {
 }
 
 /**
- * @title Mentingo API
+ * @title NextLearn API
  * @version v0.0.0
  * @contact
  *
- * This is the API documentation for Mentingo
+ * This is the API documentation for NextLearn
  */
 export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
   api = {
@@ -50951,7 +50951,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      *
      * @tags Directory Sync
      * @name DirectorySyncControllerVerifyDirectorySyncConnection
-     * @summary Check that Mentingo can read the customer's directory
+     * @summary Check that NextLearn can read the customer's directory
      * @request POST:/api/directory-sync/{provider}/connection/verification
      */
     directorySyncControllerVerifyDirectorySyncConnection: (
@@ -51035,7 +51035,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      *
      * @tags Directory Sync
      * @name DirectorySyncControllerReplaceDirectorySyncGroupMappings
-     * @summary Replace the directory group to Mentingo group mappings
+     * @summary Replace the directory group to NextLearn group mappings
      * @request PUT:/api/directory-sync/{provider}/connection/group-mappings
      */
     directorySyncControllerReplaceDirectorySyncGroupMappings: (
@@ -55239,7 +55239,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Checks that Mentingo can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.
+     * @description Checks that NextLearn can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.
      *
      * @tags Integration
      * @name IntegrationControllerPhishingConnectionStatus
@@ -55621,7 +55621,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Creates a new user inside the tenant selected by X-Tenant-Id. Provide the user payload in the request body. The response returns the created user ID so your external system can persist the Mentingo mapping. Fails with 409 user.error.userLimitReached when the tenant's user capacity is reached.
+     * @description Creates a new user inside the tenant selected by X-Tenant-Id. Provide the user payload in the request body. The response returns the created user ID so your external system can persist the NextLearn mapping. Fails with 409 user.error.userLimitReached when the tenant's user capacity is reached.
      *
      * @tags Integration
      * @name IntegrationControllerCreateUser
@@ -55706,7 +55706,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Deletes the tenant user identified by userId. Use this when your source-of-truth system has deprovisioned a user and Mentingo access should be removed as part of lifecycle automation.
+     * @description Deletes the tenant user identified by userId. Use this when your source-of-truth system has deprovisioned a user and NextLearn access should be removed as part of lifecycle automation.
      *
      * @tags Integration
      * @name IntegrationControllerDeleteUser
@@ -55722,7 +55722,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Returns groups from the tenant selected by X-Tenant-Id. Supports keyword filtering, sorting, and pagination so your integration can resolve external groups to Mentingo group IDs before assignment or enrollment operations.
+     * @description Returns groups from the tenant selected by X-Tenant-Id. Supports keyword filtering, sorting, and pagination so your integration can resolve external groups to NextLearn group IDs before assignment or enrollment operations.
      *
      * @tags Integration
      * @name IntegrationControllerGetGroups
@@ -55915,7 +55915,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Queues a native archive (mentingo-package zip) export of a course in the tenant selected by X-Tenant-Id and returns the job id. Poll GET /integration/native-archive/jobs/:jobId until the job completes, then download the archive. Requires a managing tenant key whose owner has the course export permission.
+     * @description Queues a native archive (nextlearn-package zip) export of a course in the tenant selected by X-Tenant-Id and returns the job id. Poll GET /integration/native-archive/jobs/:jobId until the job completes, then download the archive. Requires a managing tenant key whose owner has the course export permission.
      *
      * @tags Integration
      * @name IntegrationNativeArchiveControllerStartCourseArchiveExport
@@ -56031,7 +56031,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
 
     /**
-     * @description Checks that Mentingo can authenticate to the configured content marketplace plugin and reports whether the marketplace is enabled for the tenant. Requires a managing tenant key with tenant management permission. No credentials are returned.
+     * @description Checks that NextLearn can authenticate to the configured content marketplace plugin and reports whether the marketplace is enabled for the tenant. Requires a managing tenant key with tenant management permission. No credentials are returned.
      *
      * @tags Integration
      * @name IntegrationContentMarketplaceControllerCheckContentMarketplaceConnection

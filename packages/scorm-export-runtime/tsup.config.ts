@@ -13,7 +13,7 @@ export default defineConfig([
     },
     format: ["iife"],
     platform: "browser",
-    globalName: "MentingoScormExportRuntime",
+    globalName: "NextLearnScormExportRuntime",
     clean: false,
     dts: false,
     minify: true,

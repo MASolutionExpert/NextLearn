@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Each stable Mentingo release can present its main user-facing changes as a short narrated demonstration. Publishing
+Each stable NextLearn release can present its main user-facing changes as a short narrated demonstration. Publishing
 the release automatically queues the existing film process, so release owners do not need to start a recording
 separately. Viewers find an inline video player at the top of the release notes and can browse the public archive
 on GitHub Pages.
@@ -34,7 +34,7 @@ get a repeatable publication process with less manual coordination.
 
 ## How It Works
 
-A release owner publishes a stable release on GitHub. Mentingo queues a recording for that exact tag, compares it
+A release owner publishes a stable release on GitHub. NextLearn queues a recording for that exact tag, compares it
 with the previous published ancestor release, and selects changes that can be demonstrated through the interface.
 The existing process records scenes, checks the narration against the pictures, adds the voice and renders the film.
 

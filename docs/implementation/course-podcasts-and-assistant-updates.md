@@ -1,6 +1,6 @@
 # Lesson podcasts, Assistant realtime updates, and mobile practice
 
-This change stacks on [Core PR #2330](https://github.com/Selleo/mentingo/pull/2330) and pairs with a Mentingo AI change stacked on [AI PR #73](https://github.com/Selleo/mentingo-ai/pull/73). Core uses the parent branch’s published Luma SDK dependency and validates the lesson podcast export in its application contract.
+This change stacks on [Core PR #2330](https://github.com/Selleo/mentingo/pull/2330) and pairs with a NextLearn AI change stacked on [AI PR #73](https://github.com/Selleo/mentingo-ai/pull/73). Core uses the parent branch’s published Luma SDK dependency and validates the lesson podcast export in its application contract.
 
 ## Lesson podcasts
 
@@ -8,7 +8,7 @@ The planner can propose a podcast inside a content lesson when two perspectives,
 
 ### Voice configuration
 
-- [x] In Mentingo AI Runtime, add typed language settings to the selected TTS provider configuration. Use an English and Polish language picker and female and male default voice ID fields. Organization-owned settings can be reused through existing integration-key runtime assignments. Support the built-in provider selection as well as custom profiles.
+- [x] In NextLearn AI Runtime, add typed language settings to the selected TTS provider configuration. Use an English and Polish language picker and female and male default voice ID fields. Organization-owned settings can be reused through existing integration-key runtime assignments. Support the built-in provider selection as well as custom profiles.
 - [x] Add a provider-specific podcast voice pool for each language. Choose one female and one male voice at random from available pool entries and persist the resolved cast for the episode. Validate distinct IDs and isolate resolution to the organization and its selected provider.
 - [x] With no override, retain existing Voice Mentor presets. Seed the ElevenLabs Polish podcast pair with Magdalena (`N0GCuK2B0qwWozQNTS8F`) and Oscar (`04BD7Fenyf9Ysq983wrd`). For other provider and language combinations, use that provider's eligible built-in pair or existing language defaults. Verify synthesis access using the deployment's configured provider credentials before rollout. The planner should consider automatic podcasts only when the selected provider can resolve two eligible voices.
 

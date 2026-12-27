@@ -16,7 +16,7 @@ import {
   NATIVE_ARCHIVE_LIMITS,
 } from "../../native-archive.constants";
 import { buildNativeArchive, readNativeArchive } from "../native-archive-zip.service";
-import { verifyAssetDigests } from "../native-archive-zip.utils";
+import { readValidatedArchiveManifest, verifyAssetDigests } from "../native-archive-zip.utils";
 
 import type { UUIDType } from "src/common";
 
@@ -26,7 +26,7 @@ let temporaryDirectory: string;
 let zipPath: string;
 
 beforeEach(async () => {
-  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "mentingo-native-test-"));
+  temporaryDirectory = await mkdtemp(path.join(tmpdir(), "nextlearn-native-test-"));
   zipPath = path.join(temporaryDirectory, "archive.zip");
 });
 
@@ -93,6 +93,13 @@ describe("native archive ZIP", () => {
     } finally {
       await archive.cleanup();
     }
+  });
+
+  it("normalizes the historical package identifier before schema validation", async () => {
+    await writeArchive({ ...validCourseManifest(), format: "mentingo-package" });
+    const archive=await unzipper.Open.file(zipPath);
+    const manifest=await readValidatedArchiveManifest(new Map(archive.files.map(entry=>[entry.path,entry])));
+    expect(manifest.format).toBe("nextlearn-package");
   });
 
   it("rejects an unsupported archive version", async () => {

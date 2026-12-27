@@ -108,7 +108,7 @@ export class EmailService {
   ): Promise<DefaultEmailSettings> {
     return this.tenantDbRunnerService.runWithTenant(tenantId, async () => {
       const globalSettings = await this.settingsService.getGlobalSettings();
-      const companyName = globalSettings.companyInformation?.companyName || "Mentingo.com";
+      const companyName = globalSettings.companyInformation?.companyName || "NextLearn";
 
       return {
         primaryColor: globalSettings.primaryColor || DEFAULT_EMAIL_PRIMARY_COLOR,
@@ -127,7 +127,7 @@ export class EmailService {
         'primaryColor',
         COALESCE(NULLIF(${globalSettingsColumn}->>'primaryColor', ''), ${DEFAULT_EMAIL_PRIMARY_COLOR}),
         'companyName',
-        COALESCE(NULLIF(${globalSettingsColumn} #>> '{companyInformation,companyName}', ''), 'Mentingo.com')
+        COALESCE(NULLIF(${globalSettingsColumn} #>> '{companyInformation,companyName}', ''), 'NextLearn')
       )
     `;
   }

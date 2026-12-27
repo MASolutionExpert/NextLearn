@@ -388,6 +388,9 @@ export async function readValidatedArchiveManifest(
   if (!manifestEntry) rejectInvalidArchive();
 
   const manifestValue = await parseJsonEntry(manifestEntry);
+  if (isRecord(manifestValue) && manifestValue.format === "mentingo-package") {
+    manifestValue.format = NATIVE_ARCHIVE_FORMAT;
+  }
   assertSupportedManifestVersion(manifestValue);
   if (!Value.Check(nativeArchiveManifestSchema, manifestValue)) rejectInvalidArchive();
 

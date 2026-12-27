@@ -74,7 +74,7 @@ export type CoreAiFeature = {
   limitations: string[];
   items: FeatureItem[];
 };
-export type FeatureCatalogue = { version: 1; project: "mentingo"; features: CoreAiFeature[] };
+export type FeatureCatalogue = { version: 1; project: "nextlearn"; features: CoreAiFeature[] };
 export type PromptSnapshot = {
   name: string;
   version: number;

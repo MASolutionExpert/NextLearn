@@ -43,7 +43,7 @@ export class GoogleCalendarSyncWorker implements OnModuleDestroy {
           ),
         )
         .with({ kind: GOOGLE_CALENDAR_JOB_KINDS.OUTBOUND }, (outboundJob) =>
-          this.googleCalendarOutboundService.exportMentingoEventsToGoogleCalendar(
+          this.googleCalendarOutboundService.exportNextLearnEventsToGoogleCalendar(
             outboundJob.connectionId,
           ),
         )

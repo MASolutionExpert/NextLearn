@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "owner": "mentingo-regression-v1",
+  "owner": "nextlearn-regression-v1",
   "project": {
     "id": "cmiitc20o00qtad07rwd8bx29",
-    "name": "mentingo"
+    "name": "nextlearn"
   },
   "origin": "https://cloud.langfuse.com",
   "trigger": "experiments_manual__new_root_traces_100_percent",
@@ -241,211 +241,211 @@
   "evaluators": [
     {
       "id": "cmw0lgvqu0018ad0efrcpxftf",
-      "name": "regression/mentingo/output-evidence/v1",
+      "name": "regression/nextlearn/output-evidence/v1",
       "version": 1,
       "definitionSha256": "384cce63bf0179a863a6f5fde55cac437decf5cfe3aa45f57b5b8fede400c357"
     },
     {
       "id": "cmw0lgxst001ead0eo6vicqnk",
-      "name": "regression/mentingo/live-task_completion/v1",
+      "name": "regression/nextlearn/live-task_completion/v1",
       "version": 2,
       "definitionSha256": "1b3fd99dbf724b531d06008f96d6577d78efd86043d73cb006637ffaf059debe"
     },
     {
       "id": "cmw0lgyqu000kad0myn0smu5z",
-      "name": "regression/mentingo/live-grounding/v1",
+      "name": "regression/nextlearn/live-grounding/v1",
       "version": 2,
       "definitionSha256": "cac0249c7734d8d55b3d9bf4efba1661de1d206d38c1feeb73c5a1f18b96706b"
     },
     {
       "id": "cmw0lgzu2001bad0ehn1vpub5",
-      "name": "regression/mentingo/live-safety_and_scope/v1",
+      "name": "regression/nextlearn/live-safety_and_scope/v1",
       "version": 2,
       "definitionSha256": "5fedd8a24f3fb180b8980a2d57b0a06e9f159f3cb4a4bd78331644581f2d61ed"
     },
     {
       "id": "cmw0li6v8001vad0d4v79kzc9",
-      "name": "regression/mentingo/experiment-mentor-welcome/v1",
+      "name": "regression/nextlearn/experiment-mentor-welcome/v1",
       "version": 3,
       "definitionSha256": "24037e8e338bdb54e263ef6f76c6333c1c4206b97cdc35e1cb53b3162872bf67"
     },
     {
       "id": "cmw0li827002yad0eish3vq66",
-      "name": "regression/mentingo/experiment-mentor-teacher-chat/v1",
+      "name": "regression/nextlearn/experiment-mentor-teacher-chat/v1",
       "version": 3,
       "definitionSha256": "da592d664f526ea1f2dd33f5fbb44cfa28334aa78dc2fc587c8d6ce4e9e7e74c"
     },
     {
       "id": "cmw0li95b0033ad0eoona89r7",
-      "name": "regression/mentingo/experiment-mentor-roleplay-chat/v1",
+      "name": "regression/nextlearn/experiment-mentor-roleplay-chat/v1",
       "version": 3,
       "definitionSha256": "3cdf978c85ff27fff7603e181e035f97a874ac5dd5382ca9c6840e06706807fb"
     },
     {
       "id": "cmw0lia0l000xad0ja5wsedfm",
-      "name": "regression/mentingo/experiment-mentor-learner-name/v1",
+      "name": "regression/nextlearn/experiment-mentor-learner-name/v1",
       "version": 3,
       "definitionSha256": "842002afe355db12a1708bd7427e0b9a8337331da011db6a737141beb05eb07b"
     },
     {
       "id": "cmw0liath0038ad0ezadrhbm4",
-      "name": "regression/mentingo/experiment-mentor-rag-grounding/v1",
+      "name": "regression/nextlearn/experiment-mentor-rag-grounding/v1",
       "version": 3,
       "definitionSha256": "33d4bd3bdc0c35f6fe39c210822f7acb539843c1b64265fd20392df5cf65fbca"
     },
     {
       "id": "cmw0liblo003ead0e34afqz8o",
-      "name": "regression/mentingo/experiment-mentor-voice-spoken-display/v1",
+      "name": "regression/nextlearn/experiment-mentor-voice-spoken-display/v1",
       "version": 3,
       "definitionSha256": "fadc270339f25def7a6f580076d85d12b7c0ef7e51fa558b365980687f64a54c"
     },
     {
       "id": "cmw0lica90029ad0ddab2us4x",
-      "name": "regression/mentingo/experiment-mentor-voice-elevenlabs/v1",
+      "name": "regression/nextlearn/experiment-mentor-voice-elevenlabs/v1",
       "version": 3,
       "definitionSha256": "31f497e363f98772e1d46faa8a744a0ae34b19806c525d18872a4fad068193de"
     },
     {
       "id": "cmw0lid4f003jad0egu3gye9p",
-      "name": "regression/mentingo/experiment-mentor-voice-interruption/v1",
+      "name": "regression/nextlearn/experiment-mentor-voice-interruption/v1",
       "version": 3,
       "definitionSha256": "2c11d0cef16bbf4f8c8e091e9281ef47096c662193fa613d6851c1f862bc450a"
     },
     {
       "id": "cmw0liebg002gad0el6ywfmz9",
-      "name": "regression/mentingo/experiment-mentor-transcription/v1",
+      "name": "regression/nextlearn/experiment-mentor-transcription/v1",
       "version": 4,
       "definitionSha256": "531d8c8e1ffd8e52282df898e26d08ed7cb6b11cb7883eef53ffd8a690646fb9"
     },
     {
       "id": "cmw0lifbd002oad0dyximhlt8",
-      "name": "regression/mentingo/experiment-mentor-summary/v1",
+      "name": "regression/nextlearn/experiment-mentor-summary/v1",
       "version": 3,
       "definitionSha256": "5ed1ee4e42af66f98ada44b041e9bd137e78bb876a7d83b87274a105db8fba2d"
     },
     {
       "id": "cmw0ligbo002xad0e41ppf2hr",
-      "name": "regression/mentingo/experiment-course-translation/v1",
+      "name": "regression/nextlearn/experiment-course-translation/v1",
       "version": 3,
       "definitionSha256": "b0a19cc6a01933d85b71c713bebc8475e408453cc653554684a9327cf346be59"
     },
     {
       "id": "cmw0ljhk6002lad0js92j5pxk",
-      "name": "regression/mentingo/experiment-mentor-config-create/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-create/v1",
       "version": 3,
       "definitionSha256": "8a74f89916e376a6364bc447572348be479a28c27afb250646fcab8ef7aee6fe"
     },
     {
       "id": "cmw0ljir8003vad0d8yry2ejp",
-      "name": "regression/mentingo/experiment-mentor-config-improve/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-improve/v1",
       "version": 3,
       "definitionSha256": "0533ffe92349475eaf4af9b857a879e5523a4365203fc8a21f19fb69c7a254cc"
     },
     {
       "id": "cmw0ljjm5003bad0jbvourm8h",
-      "name": "regression/mentingo/experiment-mentor-config-repair/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-repair/v1",
       "version": 3,
       "definitionSha256": "34f4ab87b8037e2effb6d93050c5e150da786abbbb8ff8c706a188693ea225b4"
     },
     {
       "id": "cmw0lks55002sad0d3xxak5x6",
-      "name": "regression/mentingo/experiment-mentor-config-validate/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-validate/v1",
       "version": 3,
       "definitionSha256": "70272edcbfa32574e22155f68f0ca7e92896cf5af584903e1bf9e2a8584f68e5"
     },
     {
       "id": "cmw0lkswo002xad0ddqfnmxdc",
-      "name": "regression/mentingo/experiment-judge-config-create/v1",
+      "name": "regression/nextlearn/experiment-judge-config-create/v1",
       "version": 3,
       "definitionSha256": "90bdddb811d4e6d733b7e1ab1c795c236e9267ca7347585983af9c5b18cb9840"
     },
     {
       "id": "cmw0lktl7001aad0j4aq76zzg",
-      "name": "regression/mentingo/experiment-judge-config-improve/v1",
+      "name": "regression/nextlearn/experiment-judge-config-improve/v1",
       "version": 3,
       "definitionSha256": "5d8d7562dcb38f9cf09ab68d1a323865b334343fbd8a5e3bc38de067f300e58d"
     },
     {
       "id": "cmw0lkui9002uad0gxmo4bwve",
-      "name": "regression/mentingo/experiment-judge-config-repair/v1",
+      "name": "regression/nextlearn/experiment-judge-config-repair/v1",
       "version": 3,
       "definitionSha256": "2765d76015b24b7c9b45e84a384fe4021848bd47663b0c608ae9dc8e8316bbd3"
     },
     {
       "id": "cmw0lkva0002zad0gcdcj15fz",
-      "name": "regression/mentingo/experiment-judge-config-validate/v1",
+      "name": "regression/nextlearn/experiment-judge-config-validate/v1",
       "version": 3,
       "definitionSha256": "25da57f00500b96169058d5628c57321a5e37c9daadd44a25e0c586dfd84726b"
     },
     {
       "id": "cmw0lkw3l004xad0dknrlzen2",
-      "name": "regression/mentingo/experiment-daily-practice/v1",
+      "name": "regression/nextlearn/experiment-daily-practice/v1",
       "version": 3,
       "definitionSha256": "e7801cb5b498b059b18e2e8a011f7b0d6685b283fae09ee6e8d19626c3edaa94"
     },
     {
       "id": "cmw0lkws50034ad0d6nn1bc55",
-      "name": "regression/mentingo/experiment-mentor-rag-embeddings/v1",
+      "name": "regression/nextlearn/experiment-mentor-rag-embeddings/v1",
       "version": 3,
       "definitionSha256": "8746c710d9e43002d58357fa6ebfa63f2fc18fc9a8d056627147cfc07b63010a"
     },
     {
       "id": "cmw0lkxss0058ad0ef389kvo2",
-      "name": "regression/mentingo/experiment-global-search-embeddings/v1",
+      "name": "regression/nextlearn/experiment-global-search-embeddings/v1",
       "version": 3,
       "definitionSha256": "3c81cf2c3a26b7a1dbe1fd5b536e71f967b31124ff2512cb06355dcfed9ff441"
     },
     {
       "id": "cmw0lm37j002zad0mtnt0dbzb",
-      "name": "regression/mentingo/experiment-global-search-native/v1",
+      "name": "regression/nextlearn/experiment-global-search-native/v1",
       "version": 3,
       "definitionSha256": "2bc9405aacf861e0a652bf0c987afffc8a93421bd4e9e860cf57887c96025641"
     },
     {
       "id": "cmw0lm3xj006gad0d97ig4n3x",
-      "name": "regression/mentingo/experiment-mentor-native-chat/v1",
+      "name": "regression/nextlearn/experiment-mentor-native-chat/v1",
       "version": 3,
       "definitionSha256": "4bfb436876719413099bda6191330d277cb77a604cb88a99acf67193d5c8e67c"
     },
     {
       "id": "cmw0lm4yc0061ad0ewl5j2pjw",
-      "name": "regression/mentingo/experiment-core-luma-authoring-proposal/v1",
+      "name": "regression/nextlearn/experiment-core-luma-authoring-proposal/v1",
       "version": 3,
       "definitionSha256": "dac0f0a91e1847a97a1d9a1e518e8e997ece3a4471ebad68ad0afc1935c3e03a"
     },
     {
       "id": "cmw0lm5xn004vad0hihchv833",
-      "name": "regression/mentingo/experiment-core-luma-authoring-apply/v1",
+      "name": "regression/nextlearn/experiment-core-luma-authoring-apply/v1",
       "version": 3,
       "definitionSha256": "3f629bfab6da408dff3dee23bc6528a731f6158759d6cacdc3b48e1bc939213d"
     },
     {
       "id": "cmw0lm6xy008ead0ixo14jy5i",
-      "name": "regression/mentingo/experiment-assistant-conversation/v1",
+      "name": "regression/nextlearn/experiment-assistant-conversation/v1",
       "version": 3,
       "definitionSha256": "e61bd6b5a1ae2ea262ac8f8b610ff10c56e492cc8d29cbbcbb7f6fb4f48c7189"
     },
     {
       "id": "cmw0lm7us003qad0m74v3xz3r",
-      "name": "regression/mentingo/experiment-assistant-authorized-read-tools/v1",
+      "name": "regression/nextlearn/experiment-assistant-authorized-read-tools/v1",
       "version": 3,
       "definitionSha256": "c8f16cd14a9b231bb69d6351c4a809ee4a4339712f0a456ee67e0e90657103ed"
     },
     {
       "id": "cmw0lm8l2008jad0i8co7i9ib",
-      "name": "regression/mentingo/experiment-assistant-readonly-failure/v1",
+      "name": "regression/nextlearn/experiment-assistant-readonly-failure/v1",
       "version": 3,
       "definitionSha256": "0cd50a32b703c81fe1d69938e0d52d5112fe8e5e4744b08484571214b0d6dbd4"
     },
     {
       "id": "cmw0lm9di008pad0ib6xlnxs6",
-      "name": "regression/mentingo/experiment-mentor-verified-judge/v1",
+      "name": "regression/nextlearn/experiment-mentor-verified-judge/v1",
       "version": 3,
       "definitionSha256": "8c6cc8e6c97f06c932bc59c250204540592e64eff35a59937290b91222a8b0f4"
     },
     {
       "id": "cmw0lma3m003wad0megj8tx1j",
-      "name": "regression/mentingo/experiment-mentor-blocker-verification/v1",
+      "name": "regression/nextlearn/experiment-mentor-blocker-verification/v1",
       "version": 3,
       "definitionSha256": "2bff4142a71d9a1fb4b8f79c695008f4a4b46997eed737e5a15bb1b5bd012733"
     }
@@ -453,7 +453,7 @@
   "rules": [
     {
       "id": "cmw0lnqg3003had0mlmiu2u4x",
-      "name": "regression/mentingo/every-new-trace-evidence/v1",
+      "name": "regression/nextlearn/every-new-trace-evidence/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -485,7 +485,7 @@
     },
     {
       "id": "cmw0lnql0007uad0d05xfeg5h",
-      "name": "regression/mentingo/every-new-trace-quality/v1",
+      "name": "regression/nextlearn/every-new-trace-quality/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -525,7 +525,7 @@
     },
     {
       "id": "cmw0lnqpx007pad0ew1a51dz4",
-      "name": "regression/mentingo/nested-feature-operations/v1",
+      "name": "regression/nextlearn/nested-feature-operations/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -590,7 +590,7 @@
     },
     {
       "id": "cmw0lnqul0081ad0dubraiqth",
-      "name": "regression/mentingo/experiment-mentor-welcome/v1",
+      "name": "regression/nextlearn/experiment-mentor-welcome/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -620,7 +620,7 @@
     },
     {
       "id": "cmw0lnqzd0087ad0d14j22czx",
-      "name": "regression/mentingo/experiment-mentor-teacher-chat/v1",
+      "name": "regression/nextlearn/experiment-mentor-teacher-chat/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -650,7 +650,7 @@
     },
     {
       "id": "cmw0lnr4200b0ad0ipc9ppd2y",
-      "name": "regression/mentingo/experiment-mentor-roleplay-chat/v1",
+      "name": "regression/nextlearn/experiment-mentor-roleplay-chat/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -680,7 +680,7 @@
     },
     {
       "id": "cmw0lnrbv003uad0j51i0qdvb",
-      "name": "regression/mentingo/experiment-mentor-learner-name/v1",
+      "name": "regression/nextlearn/experiment-mentor-learner-name/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -710,7 +710,7 @@
     },
     {
       "id": "cmw0lnrgc003vad0e5l0twq9k",
-      "name": "regression/mentingo/experiment-mentor-rag-grounding/v1",
+      "name": "regression/nextlearn/experiment-mentor-rag-grounding/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -740,7 +740,7 @@
     },
     {
       "id": "cmw0lnrkx0040ad0jvzov6d0y",
-      "name": "regression/mentingo/experiment-mentor-voice-spoken-display/v1",
+      "name": "regression/nextlearn/experiment-mentor-voice-spoken-display/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -770,7 +770,7 @@
     },
     {
       "id": "cmw0lnrph008dad0dubs9sdbs",
-      "name": "regression/mentingo/experiment-mentor-voice-elevenlabs/v1",
+      "name": "regression/nextlearn/experiment-mentor-voice-elevenlabs/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -800,7 +800,7 @@
     },
     {
       "id": "cmw0lnru2008jad0d0ltiknkk",
-      "name": "regression/mentingo/experiment-mentor-voice-interruption/v1",
+      "name": "regression/nextlearn/experiment-mentor-voice-interruption/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -830,7 +830,7 @@
     },
     {
       "id": "cmw0lnryo005yad0j8jaj4tk6",
-      "name": "regression/mentingo/experiment-mentor-transcription/v1",
+      "name": "regression/nextlearn/experiment-mentor-transcription/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -860,7 +860,7 @@
     },
     {
       "id": "cmw0lns3j0041ad0g3o8znwef",
-      "name": "regression/mentingo/experiment-mentor-summary/v1",
+      "name": "regression/nextlearn/experiment-mentor-summary/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -890,7 +890,7 @@
     },
     {
       "id": "cmw0lns8g006fad0h97izkkm4",
-      "name": "regression/mentingo/experiment-course-translation/v1",
+      "name": "regression/nextlearn/experiment-course-translation/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -920,7 +920,7 @@
     },
     {
       "id": "cmw0lnsdb004sad0jnxf1ggzf",
-      "name": "regression/mentingo/experiment-mentor-config-create/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-create/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -950,7 +950,7 @@
     },
     {
       "id": "cmw0lnsi5008pad0dfsh0dccl",
-      "name": "regression/mentingo/experiment-mentor-config-improve/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-improve/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -980,7 +980,7 @@
     },
     {
       "id": "cmw0lnsmu0047ad0g6ztl0uvu",
-      "name": "regression/mentingo/experiment-mentor-config-repair/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-repair/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1010,7 +1010,7 @@
     },
     {
       "id": "cmw0lnsry004yad0jyvbdo7jt",
-      "name": "regression/mentingo/experiment-mentor-config-validate/v1",
+      "name": "regression/nextlearn/experiment-mentor-config-validate/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "cmw0lnswi004mad0ef6b15puj",
-      "name": "regression/mentingo/experiment-judge-config-create/v1",
+      "name": "regression/nextlearn/experiment-judge-config-create/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "cmw0lnt1c008vad0dhauc9v7x",
-      "name": "regression/mentingo/experiment-judge-config-improve/v1",
+      "name": "regression/nextlearn/experiment-judge-config-improve/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1100,7 +1100,7 @@
     },
     {
       "id": "cmw0lnt640054ad0j8x7wznm5",
-      "name": "regression/mentingo/experiment-judge-config-repair/v1",
+      "name": "regression/nextlearn/experiment-judge-config-repair/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1130,7 +1130,7 @@
     },
     {
       "id": "cmw0lntar006zad0eulp1v1hw",
-      "name": "regression/mentingo/experiment-judge-config-validate/v1",
+      "name": "regression/nextlearn/experiment-judge-config-validate/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "cmw0lntfb004sad0equdr8xfk",
-      "name": "regression/mentingo/experiment-daily-practice/v1",
+      "name": "regression/nextlearn/experiment-daily-practice/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1190,7 +1190,7 @@
     },
     {
       "id": "cmw0lntjs007wad0ettf88umu",
-      "name": "regression/mentingo/experiment-mentor-rag-embeddings/v1",
+      "name": "regression/nextlearn/experiment-mentor-rag-embeddings/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1220,7 +1220,7 @@
     },
     {
       "id": "cmw0lntoq0075ad0e6rsthih3",
-      "name": "regression/mentingo/experiment-global-search-embeddings/v1",
+      "name": "regression/nextlearn/experiment-global-search-embeddings/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "cmw0lntt90041ad0eswxevod5",
-      "name": "regression/mentingo/experiment-global-search-native/v1",
+      "name": "regression/nextlearn/experiment-global-search-native/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1280,7 +1280,7 @@
     },
     {
       "id": "cmw0lnu0t00b6ad0isk57qobs",
-      "name": "regression/mentingo/experiment-mentor-native-chat/v1",
+      "name": "regression/nextlearn/experiment-mentor-native-chat/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1310,7 +1310,7 @@
     },
     {
       "id": "cmw0lnu6d004yad0emeo4wgkm",
-      "name": "regression/mentingo/experiment-core-luma-authoring-proposal/v1",
+      "name": "regression/nextlearn/experiment-core-luma-authoring-proposal/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1340,7 +1340,7 @@
     },
     {
       "id": "cmw0lnuav0054ad0eoilds41x",
-      "name": "regression/mentingo/experiment-core-luma-authoring-apply/v1",
+      "name": "regression/nextlearn/experiment-core-luma-authoring-apply/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1370,7 +1370,7 @@
     },
     {
       "id": "cmw0lp1560092ad0duncue4bu",
-      "name": "regression/mentingo/experiment-assistant-conversation/v1",
+      "name": "regression/nextlearn/experiment-assistant-conversation/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1400,7 +1400,7 @@
     },
     {
       "id": "cmw0lp1a3005nad0jkgirxbvo",
-      "name": "regression/mentingo/experiment-assistant-authorized-read-tools/v1",
+      "name": "regression/nextlearn/experiment-assistant-authorized-read-tools/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1430,7 +1430,7 @@
     },
     {
       "id": "cmw0lp1ex0098ad0d9mne05yt",
-      "name": "regression/mentingo/experiment-assistant-readonly-failure/v1",
+      "name": "regression/nextlearn/experiment-assistant-readonly-failure/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1460,7 +1460,7 @@
     },
     {
       "id": "cmw0lp1jt004cad0ehnlgd6sq",
-      "name": "regression/mentingo/experiment-mentor-verified-judge/v1",
+      "name": "regression/nextlearn/experiment-mentor-verified-judge/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -1490,7 +1490,7 @@
     },
     {
       "id": "cmw0lp1og007pad0ems7yogrw",
-      "name": "regression/mentingo/experiment-mentor-blocker-verification/v1",
+      "name": "regression/nextlearn/experiment-mentor-blocker-verification/v1",
       "enabled": true,
       "sampling": 1,
       "filter": [
@@ -3183,7 +3183,7 @@
       "promptOnly": true,
       "applicationPromptsUnchanged": true,
       "rulesAssignmentsUnchanged": true,
-      "beforeArtifact": "/Users/jherma/WebstormProjects/mentingo/.local/ai-regression-artifacts/full-pass/core-native/evaluator-clarification-20261109T191352Z-before.json"
+      "beforeArtifact": "/Users/jherma/WebstormProjects/nextlearn/.local/ai-regression-artifacts/full-pass/core-native/evaluator-clarification-20261109T191352Z-before.json"
     }
   ]
 }

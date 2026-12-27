@@ -22,7 +22,7 @@ Ze wzorca Kursów przejmujemy trwałe zdarzenia, kursor i odzyskiwanie snapshotu
 
 ## Jak podzielić graf i stan
 
-**Decyzja architektoniczna:** Luma utrzymuje trzy osobne definicje grafu dla Kursów, Kompetencji i Automatyzacji. Każda definiuje własne przejścia i importuje wspólne węzły z tych samych modułów. Przykładowo obsługa pytania i wznowienia oraz emisja przyrostowej zmiany szkicu mają po jednej implementacji i wspólne testy kontraktu. Domena dostarcza typ pytania, typ zmiany i reguły walidacji. Research mogą współdzielić Kursy i Kompetencje. W Web pierwsza działająca ścieżka używa istniejącego design systemu Mentingo i natywnych edytorów.
+**Decyzja architektoniczna:** Luma utrzymuje trzy osobne definicje grafu dla Kursów, Kompetencji i Automatyzacji. Każda definiuje własne przejścia i importuje wspólne węzły z tych samych modułów. Przykładowo obsługa pytania i wznowienia oraz emisja przyrostowej zmiany szkicu mają po jednej implementacji i wspólne testy kontraktu. Domena dostarcza typ pytania, typ zmiany i reguły walidacji. Research mogą współdzielić Kursy i Kompetencje. W Web pierwsza działająca ścieżka używa istniejącego design systemu NextLearn i natywnych edytorów.
 
 W repozytorium Luma obecny graf Kursów zaczyna się w `apps/api/src/app/core/authoring/graph.py`. Rozdziela routing, kontekst, research, generowanie, walidację, pytania i zapis. Implementacje masz w `apps/api/src/app/services/authoring/`. Osobne zadania lekcji i zasobów pozostają częścią procesu Kursów. [Specyfikacja kreatora Kursów](../../specs/course-authoring-business-spec.md)
 

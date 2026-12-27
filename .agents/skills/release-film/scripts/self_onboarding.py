@@ -29,7 +29,7 @@ import self_onboarding_recording as recording
 import self_onboarding_voices as narrators
 import voice as voice_provider
 
-CATALOG = core.SKILL / 'projects' / 'mentingo-self-onboarding.json'
+CATALOG = core.SKILL / 'projects' / 'nextlearn-self-onboarding.json'
 
 
 def load_state(cache):
@@ -378,7 +378,7 @@ def generate(args):
                 profile = hashlib.sha256(json.dumps({'provider': profiles[code],
                     'pronunciation': trusted_addon.get('pronunciation', {}), 'brand': trusted_addon.get('brand', {}),
                     'renderer': 'tutorial-v11-continuous-sentence-audio',
-                    'frame': recording.render_demo.mentingo_frame.fingerprint()}, sort_keys=True).encode()).hexdigest()
+                    'frame': recording.render_demo.nextlearn_frame.fingerprint()}, sort_keys=True).encode()).hexdigest()
                 current = state['languages'].setdefault(code, {'schemaVersion': 1, 'domains': {}})
                 previous = current['domains'].get(domain_key, {})
                 previous.setdefault('commit', None)
@@ -574,7 +574,7 @@ def main():
     p.add_argument('--target-ref', help='Exact branch/commit to demonstrate in isolated test mode')
     p = commands.add_parser('generate')
     p.add_argument('--repo', default=str(core.REPO))
-    p.add_argument('--repository', default='Selleo/mentingo')
+    p.add_argument('--repository', default='MASolutionExpert/NextLearn')
     p.add_argument('--plan', required=True)
     p.add_argument('--cache', required=True)
     p.add_argument('--run', required=True)

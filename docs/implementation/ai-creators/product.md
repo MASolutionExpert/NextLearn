@@ -14,7 +14,7 @@ W scenariuszu powitania nowej osoby użytkownik widzi najpierw wyzwalacz „Doda
 
 Do prototypu proponujemy subtelny kursor AI z etykietą przy aktualnie opracowywanym elemencie. Gdy AI przechodzi z grafu do maila, znacznik pojawia się przy edytowanym polu. Użytkownik może w tym czasie oglądać inną gałąź lub fragment wiadomości. Własny fokus, pozycja przewijania i powiększenie grafu pozostają pod jego kontrolą. Przy ograniczonym ruchu wystarczy statyczny znacznik. Wygląd kursora i sposób otwierania podglądu maila ustalimy z designerką.
 
-### AI pracuje w obecnym interfejsie Mentingo
+### AI pracuje w obecnym interfejsie NextLearn
 
 Po przejściu z Asystenta użytkownik trafia do istniejącego obszaru produktu. Kompetencje pojawiają się w katalogu, a tworzone profile na liście profili. Po otwarciu pozycji użytkownik widzi dopisywane poziomy, warunki i wymagania w zwykłym edytorze. Znacznik AI wskazuje aktualnie zmieniane pole. Typowy przykład to obserwowanie, jak w profilu Lidera zmiany pojawia się wymagany poziom przyjęcia dostawy, i ręczna korekta tego samego pola. Excel ma krok potwierdzenia mapowania w kontekście importu. Po akceptacji wyniki pojawiają się w obecnych widokach konfiguracji.
 
@@ -30,7 +30,7 @@ Administrator może opisać cel, zobaczyć edytowalny szkic i iterować, aż bę
 2. **Iteracja.** Czat i natywny interfejs korzystają z jednego szkicu. Admin może sam zmienić dowolne edytowalne pole albo poprosić AI o szerszą zmianę. Pytania o konkretny kurs, weryfikatora czy mapowanie pojawiają się przy właściwym fragmencie szkicu. Kolejna tura korzysta z ręcznych poprawek.
 3. **Przegląd.** Przed zapisem użytkownik widzi różnicę względem obecnej konfiguracji, problemy oraz konsekwencje. Trwałe usunięcie w Kompetencjach ma osobne potwierdzenie z opisem skutków.
 4. **Zapis.** Wszystkie zatwierdzone zmiany zapisują się razem. Jeśli pojawi się błąd, szkic zostaje. Użytkownik może poprawić operację lub jawnie ją pominąć wraz z zależnymi zmianami, zobaczyć nowy podgląd i zatwierdzić pozostałe zmiany.
-5. **Powrót.** Rozmowa, pliki i szkic są prywatne dla autora. Po zastosowaniu inni uprawnieni administratorzy widzą wynik w dotychczasowych widokach Mentingo.
+5. **Powrót.** Rozmowa, pliki i szkic są prywatne dla autora. Po zastosowaniu inni uprawnieni administratorzy widzą wynik w dotychczasowych widokach NextLearn.
 
 ## Kompetencje
 
@@ -69,4 +69,4 @@ W Asystencie jedna karta nazywa docelowy kreator i informuje o przekazaniu rozmo
 
 Szuflada korzysta z kompozytora kursów. Podczas generowania zsuwa się, a na środku pozostaje pole następnej wiadomości. Wskaźnik AI pokazuje zmieniany element, a **Przejmij kontrolę** zatrzymuje dalsze zapisy AI w bieżącej turze. E-mail w grafie pokazuje osobno nazwę szablonu, temat i sformatowaną treść. Rewizja i atomowe zastosowanie pozostają oddzielnymi decyzjami administratora.
 
-Wybór wzorca opiera się na dwóch obserwacjach. Zapier pozwala opisać nowy workflow z poziomu edytora i dopracować go w rozmowie. Notion umieszcza akcję edycji przy wybranej treści. W Mentingo pierwsze podejście odpowiada wejściu **Utwórz z AI**, a drugie pracy przy otwartym rekordzie. [Zapier Copilot](https://help.zapier.com/hc/en-us/articles/15703650952077-Use-the-power-of-AI-to-generate-Zaps) · [Notion AI](https://www.notion.com/help/guides/notion-ai-for-docs)
+Wybór wzorca opiera się na dwóch obserwacjach. Zapier pozwala opisać nowy workflow z poziomu edytora i dopracować go w rozmowie. Notion umieszcza akcję edycji przy wybranej treści. W NextLearn pierwsze podejście odpowiada wejściu **Utwórz z AI**, a drugie pracy przy otwartym rekordzie. [Zapier Copilot](https://help.zapier.com/hc/en-us/articles/15703650952077-Use-the-power-of-AI-to-generate-Zaps) · [Notion AI](https://www.notion.com/help/guides/notion-ai-for-docs)

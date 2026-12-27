@@ -34,11 +34,11 @@ Group enrollment also makes recurring HR and L&D workflows easier: onboarding co
 
 ## How It Works
 
-Learners enroll from the course detail experience when the course is published and available to them. After a successful enrollment from the course overview, Mentingo takes them directly to the first lesson and prepares chapter and lesson progress tracking. Selecting an unenrolled course from the course list still opens its overview first, so learners can review the course before enrolling.
+Learners enroll from the course detail experience when the course is published and available to them. After a successful enrollment from the course overview, NextLearn takes them directly to the first lesson and prepares chapter and lesson progress tracking. Selecting an unenrolled course from the course list still opens its overview first, so learners can review the course before enrolling.
 
 Administrators manage assignment from the course edit screen. The enrolled-users table shows direct enrollment, group enrollment, and not-enrolled states. Admins can select rows for direct enrollment or unenrollment, and they can open group dialogs to add or remove group-based access.
 
-When a group is enrolled, Mentingo links the group to the course and grants access to eligible group members. If a group is later unenrolled, learners are removed only when they do not still qualify through another enrolled group. Mandatory group due dates can also feed calendar and reminder behavior.
+When a group is enrolled, NextLearn links the group to the course and grants access to eligible group members. If a group is later unenrolled, learners are removed only when they do not still qualify through another enrolled group. Mandatory group due dates can also feed calendar and reminder behavior.
 
 ## Key Technical Context
 

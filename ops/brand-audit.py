@@ -44,3 +44,25 @@ summary = dict(files=len(set(x[0] for x in hits)), groups=Counter(x[2] for x in 
 if "--details" in sys.argv:
     summary["locations"] = hits
 print(json.dumps(summary, indent=2, sort_keys=True))
+
+if "--check-web" in sys.argv:
+    # Only persisted API identifiers, the SCORM bridge and prior session key are compatible.
+    client = root / "apps/web/build/client"
+    if not (client / "index.html").is_file():
+        raise SystemExit("Build the web client first")
+    allowed = {
+        '"mentingo:scorm:ready"', '"mentingo:scorm:initialize"', '"mentingo:scorm:call"',
+        'NEXTLEARN:"mentingo"', 'replace(/^nextlearn:/,"mentingo:")',
+    }
+    problems = []
+    for path in client.rglob("*"):
+        if not path.is_file() or path.suffix not in {".js", ".css", ".svg", ".html", ".json", ".webmanifest"}:
+            continue
+        data = path.read_text()
+        for token in allowed:
+            data = data.replace(token, "")
+        if term.search(data) or re.search("menitngo|منت[یي]نگو", data, re.I):
+            problems.append(str(path.relative_to(client)))
+    if problems or summary["groups"]["filename"]:
+        raise SystemExit("Review filenames and web output " + repr(problems))
+    print("Web branding check passed")

@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Tailwind names for the Mentingo design tokens (app/styles/design-tokens.css).
+// Tailwind names for the NextLearn design tokens (app/styles/design-tokens.css).
 // Utilities use the mds- prefix: text-mds-text, bg-mds-bg-surface, p-mds-24, rounded-mds-card, text-mds-h2.
 // Values are var(--mds-*), so opacity modifiers (bg-mds-text/50) are not supported.
 // Shared by tailwind.config.ts, the tailwind-merge setup in app/lib/utils.ts and the /design-system page.

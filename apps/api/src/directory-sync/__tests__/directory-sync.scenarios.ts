@@ -193,7 +193,7 @@ export const DIRECTORY_CONFIGURATION_WITHOUT_USER_MANAGEMENT_CASES = [
     configurationRequest: DIRECTORY_CONFIGURATION_REQUESTS.ROLE_MAPPINGS,
   },
   {
-    title: "refuses to map directory groups to Mentingo groups without user management",
+    title: "refuses to map directory groups to NextLearn groups without user management",
     configurationRequest: DIRECTORY_CONFIGURATION_REQUESTS.GROUP_MAPPINGS,
   },
   {

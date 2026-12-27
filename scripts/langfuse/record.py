@@ -354,7 +354,7 @@ def record_report(client, setup, manifest, report, run_name, media_roots=None):
     exporter = VerifiedExporter()
     provider = TracerProvider(id_generator=ids)
     provider.add_span_processor(SimpleSpanProcessor(exporter))
-    tracer = provider.get_tracer("mentingo.explicit-regression-capture", "1")
+    tracer = provider.get_tracer("nextlearn.explicit-regression-capture", "1")
     receipts = []
     try:
         for row_index, row in enumerate(rows):

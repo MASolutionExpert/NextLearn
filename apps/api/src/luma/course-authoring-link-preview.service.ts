@@ -29,7 +29,7 @@ const MAX_REDIRECTS = 3;
 const SUCCESS_TTL_MS = 24 * 60 * 60 * 1000;
 const FAILURE_TTL_MS = 15 * 60 * 1000;
 const CACHE_PREFIX = "course-authoring:link-preview:";
-const USER_AGENT = "MentingoLinkPreview/1.0 (+https://mentingo.com)";
+const USER_AGENT = "NextLearnLinkPreview/1.0";
 
 /** Resolves DNS and refuses to connect when any returned address is non-public. */
 const guardedLookup: LookupFunction = (hostname, options, callback) => {

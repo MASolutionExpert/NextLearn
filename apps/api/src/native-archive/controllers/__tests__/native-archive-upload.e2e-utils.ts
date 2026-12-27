@@ -100,7 +100,7 @@ export function createNativeArchiveUploadE2EDoubles() {
       if (job.state !== "completed") throw new NotFoundException("nativeArchive.error.notReady");
       return {
         file: { stream: Readable.from(Buffer.from("archive")), contentLength: 7 },
-        filename: "mentingo-package.zip",
+        filename: "nextlearn-package.zip",
       };
     }),
   };

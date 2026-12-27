@@ -125,7 +125,7 @@ describe("NativeArchive export (e2e)", () => {
     const archive = await storage.readArchive(key);
     expect(archive.manifest).toEqual(
       expect.objectContaining({
-        format: "mentingo-package",
+        format: "nextlearn-package",
         kind: "course",
         rootId: course.id,
         courseIds: [course.id],

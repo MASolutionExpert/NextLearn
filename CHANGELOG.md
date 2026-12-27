@@ -54,7 +54,7 @@
 
 - update changelog for version v4.40.0
 
-- consolidate Mentingo AI feature coverage and scenarios ([#2399](https://github.com/Selleo/mentingo/issues/2399))
+- consolidate NextLearn AI feature coverage and scenarios ([#2399](https://github.com/Selleo/mentingo/issues/2399))
 
 ### Tests:
 
@@ -102,7 +102,7 @@
 
 - make the AI mentor placeholder text readable for low-vision learners ([#2379](https://github.com/Selleo/mentingo/issues/2379))
 
-- show release films in a native player with a Mentingo cover ([#2376](https://github.com/Selleo/mentingo/issues/2376))
+- show release films in a native player with a NextLearn cover ([#2376](https://github.com/Selleo/mentingo/issues/2376))
 
 - record visible PR fixes, explain skipped videos and route release films ([#2375](https://github.com/Selleo/mentingo/issues/2375))
 
@@ -646,7 +646,7 @@
 
 - add audio player to content lessons ([#2100](https://github.com/Selleo/mentingo/issues/2100))
 
-- show signed external assistant conversations in Mentingo ([#2096](https://github.com/Selleo/mentingo/issues/2096))
+- show signed external assistant conversations in NextLearn ([#2096](https://github.com/Selleo/mentingo/issues/2096))
 
 ### Bug Fixes:
 
@@ -836,13 +836,13 @@
 
 - centralize and harden course and learning path sharing ([#2042](https://github.com/Selleo/mentingo/issues/2042))
 
-- use shared mentingo package repository for the voice mentor and judge result UI ([#2023](https://github.com/Selleo/mentingo/issues/2023))
+- use shared nextlearn package repository for the voice mentor and judge result UI ([#2023](https://github.com/Selleo/mentingo/issues/2023))
 
 ### Documentation:
 
 - update changelog for version v4.23.0
 
-- document Mentingo MCP capabilities and setup ([#2014](https://github.com/Selleo/mentingo/issues/2014))
+- document NextLearn MCP capabilities and setup ([#2014](https://github.com/Selleo/mentingo/issues/2014))
 
 <a name="v4.22.0"></a>
 
@@ -878,11 +878,11 @@
 
 - add simulations and Mission Control integration
 
-- add Mentingo MCP server ([#1994](https://github.com/Selleo/mentingo/issues/1994))
+- add NextLearn MCP server ([#1994](https://github.com/Selleo/mentingo/issues/1994))
 
 - allow admins to archive courses ([#2000](https://github.com/Selleo/mentingo/issues/2000))
 
-- implement native Mentingo package export and import ([#1997](https://github.com/Selleo/mentingo/issues/1997))
+- implement native NextLearn package export and import ([#1997](https://github.com/Selleo/mentingo/issues/1997))
 
 - enable admins to create and customize email templates ([#1977](https://github.com/Selleo/mentingo/issues/1977))
 

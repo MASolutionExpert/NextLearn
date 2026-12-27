@@ -153,7 +153,7 @@ describe("createAuthoringChatTransport", () => {
             2,
             part({
               text: "I found ",
-              planSteps: ["Research Mentingo", "Draft lessons"],
+              planSteps: ["Research NextLearn", "Draft lessons"],
               phase: "preparing",
               updatedSequence: 2,
             }),
@@ -218,7 +218,7 @@ describe("createAuthoringChatTransport", () => {
     expect(chunks).toContainEqual(
       expect.objectContaining({
         type: "data-authoringPart",
-        data: expect.objectContaining({ planSteps: ["Research Mentingo", "Draft lessons"] }),
+        data: expect.objectContaining({ planSteps: ["Research NextLearn", "Draft lessons"] }),
       }),
     );
     const partChunks = chunks.filter(

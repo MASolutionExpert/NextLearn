@@ -331,11 +331,11 @@
   },
   "mcpConnection": {
     "platformLogo": "Platformos logotipas",
-    "title": "Prijungti {{clientName}} prie Mentingo?",
-    "description": "Šis asistentas gali naudotis Mentingo pagal jūsų dabartinius leidimus.",
-    "searchDescription": "Leiskite šiam asistentui ieškoti prieinamos kursų informacijos, žinių straipsnių, naujienų bei klausimų ir atsakymų ir pateikti nuorodas į Mentingo. Jis negali keisti turinio, gauti elementų turinio ar naudoti administravimo įrankių.",
+    "title": "Prijungti {{clientName}} prie NextLearn?",
+    "description": "Šis asistentas gali naudotis NextLearn pagal jūsų dabartinius leidimus.",
+    "searchDescription": "Leiskite šiam asistentui ieškoti prieinamos kursų informacijos, žinių straipsnių, naujienų bei klausimų ir atsakymų ir pateikti nuorodas į NextLearn. Jis negali keisti turinio, gauti elementų turinio ar naudoti administravimo įrankių.",
     "studentDescription": "Mokinio prieiga tik skaityti: ieškoti kursų ir elementų, naršyti skyrius ir skaityti elementų tekstus nemokamuose viešuose kursuose arba viešuose ir privačiuose kursuose, į kuriuos ši paskyra turi aktyvią registraciją. Mokamų viešų kursų informacija lieka matoma. Administratoriams taikomos tos pačios taisyklės. Be juodraščių, archyvuotų kursų, pakeitimų, viktorinų atsakymų, DI instrukcijų ar failų URL. Taip pat pasiekiami paskelbti straipsniai, naujienos ir klausimai bei atsakymai. Visi Slack naudotojai dalijasi prijungtos paskyros mokinio prieiga.",
-    "accountDescription": "Leiskite šiam asistentui naudoti jūsų paskyrai prieinamus Mentingo įrankius, įskaitant duomenų skaitymą ir pakeitimus. Visada taikomi dabartiniai jūsų leidimai ir organizacijos nustatymai. Prieš suteikdami prieigą patikrinkite paskyrą ir peradresavimo adresą.",
+    "accountDescription": "Leiskite šiam asistentui naudoti jūsų paskyrai prieinamus NextLearn įrankius, įskaitant duomenų skaitymą ir pakeitimus. Visada taikomi dabartiniai jūsų leidimai ir organizacijos nustatymai. Prieš suteikdami prieigą patikrinkite paskyrą ir peradresavimo adresą.",
     "explicitDescription": "Peržiūrėkite prašomus leidimus žemiau. Jie riboja asistento prieigą pagal jūsų paskyros leidimus; valdymo įrankių skaitymo prieiga gali apimti juodraščius ir administravimo duomenis.",
     "requestedScopes": "Prašomi leidimai",
     "signedInAs": "Prisijungta kaip {{email}}",
@@ -345,42 +345,42 @@
     "loading": "Įkeliamas prisijungimas…",
     "unavailableTitle": "Prisijungimas negalimas",
     "unavailable": "Grįžkite į asistentą ir pradėkite jungimą iš naujo.",
-    "signInRequired": "Prisijunkite prie Mentingo ir pradėkite jungimą iš naujo.",
+    "signInRequired": "Prisijunkite prie NextLearn ir pradėkite jungimą iš naujo.",
     "signIn": "Prisijungti"
   },
   "nativeArchive": {
     "importNotice": "Kursai ir mokymosi keliai su jau esančiu identifikatoriumi bus praleisti. Naujas turinys bus sukurtas kaip juodraštis.",
-    "uploadPrompt": "Pasirinkite arba nutempkite Mentingo paketo ZIP",
-    "dropPrompt": "Nutempkite Mentingo paketą čia",
+    "uploadPrompt": "Pasirinkite arba nutempkite NextLearn paketo ZIP",
+    "dropPrompt": "Nutempkite NextLearn paketą čia",
     "fileReady": "Paruošta importuoti",
     "replaceFile": "Pakeisti paketą",
     "removeFile": "Pašalinti paketą",
-    "exportTitle": "Mentingo paketas",
+    "exportTitle": "NextLearn paketas",
     "exportDescription": {
-      "course": "Eksportuokite šį kursą, jo struktūrą, nustatymus ir failus kaip paketą, kurį galima importuoti į Mentingo.",
-      "learning-path": "Eksportuokite mokymosi kelią, jo kursus, nustatymus ir failus kaip paketą, kurį galima importuoti į Mentingo."
+      "course": "Eksportuokite šį kursą, jo struktūrą, nustatymus ir failus kaip paketą, kurį galima importuoti į NextLearn.",
+      "learning-path": "Eksportuokite mokymosi kelią, jo kursus, nustatymus ir failus kaip paketą, kurį galima importuoti į NextLearn."
     },
-    "exportButton": "Eksportuoti Mentingo paketą",
-    "preparing": "Ruošiamas Mentingo paketas…",
-    "exportReady": "Mentingo paketas atsisiųstas",
-    "importTitle": "Importuoti Mentingo paketą",
-    "selectFile": "Pasirinkti Mentingo paketo ZIP",
-    "importButton": "Importuoti Mentingo paketą",
+    "exportButton": "Eksportuoti NextLearn paketą",
+    "preparing": "Ruošiamas NextLearn paketas…",
+    "exportReady": "NextLearn paketas atsisiųstas",
+    "importTitle": "Importuoti NextLearn paketą",
+    "selectFile": "Pasirinkti NextLearn paketo ZIP",
+    "importButton": "Importuoti NextLearn paketą",
     "uploading": "Įkeliama…",
-    "importing": "Importuojamas Mentingo paketas…",
+    "importing": "Importuojamas NextLearn paketas…",
     "alreadyExists": "Šis elementas jau yra. Niekas nebuvo pakeista.",
     "importComplete": "Importas baigtas: sukurta {{count}} kursų, panaudota esamų {{reused}}.",
     "liveTrainingReview": "Prieš naudodami patikrinkite importuotų tiesioginių mokymų tvarkaraštį ir medžiagą.",
     "dismissReview": "Pažymėti kaip patikrintą",
-    "error": "Nepavyko apdoroti Mentingo paketo.",
+    "error": "Nepavyko apdoroti NextLearn paketo.",
     "errors": {
       "storageUnavailable": "Failų saugykla nepasiekiama.",
-      "liveTrainingUnavailable": "Norint importuoti Mentingo paketą, reikia įjungti tiesioginius mokymus.",
+      "liveTrainingUnavailable": "Norint importuoti NextLearn paketą, reikia įjungti tiesioginius mokymus.",
       "embeddingUnavailable": "AI dokumentų apdorojimas nepasiekiamas.",
-      "unsupportedVersion": "Ši Mentingo paketo versija nepalaikoma.",
-      "missingAsset": "Mentingo pakete trūksta būtino failo.",
-      "invalidArchive": "Šis ZIP nėra galiojantis Mentingo paketas.",
-      "jobFailed": "Apdorojant Mentingo paketą įvyko klaida. Bandykite dar kartą.",
+      "unsupportedVersion": "Ši NextLearn paketo versija nepalaikoma.",
+      "missingAsset": "NextLearn pakete trūksta būtino failo.",
+      "invalidArchive": "Šis ZIP nėra galiojantis NextLearn paketas.",
+      "jobFailed": "Apdorojant NextLearn paketą įvyko klaida. Bandykite dar kartą.",
       "videoStillProcessing": "Šio kurso vaizdo įrašas vis dar apdorojamas. Bandykite dar kartą po kelių minučių.",
       "videoEncodingFailed": "Nepavyko apdoroti šio kurso vaizdo įrašo. Įkelkite jį iš naujo ir bandykite dar kartą.",
       "videoMp4Unavailable": "Šio kurso vaizdo įrašas neturi atsisiunčiamos MP4 versijos. Įjunkite MP4 fallback vaizdo įrašų bibliotekos nustatymuose ir iš naujo užkoduokite vaizdo įrašą.",
@@ -390,8 +390,8 @@
       "liveTrainingIncomplete": "Su šiuo kursu susieti tiesioginiai mokymai yra neišsamūs ir negali būti eksportuoti.",
       "courseNotFound": "Eksportuojamas kursas nerastas.",
       "categoryNotFound": "Kurso kategorija nerasta.",
-      "assetTooLarge": "Kurso failai per dideli, kad tilptų į Mentingo paketą.",
-      "archiveTooLarge": "Mentingo paketas per didelis."
+      "assetTooLarge": "Kurso failai per dideli, kad tilptų į NextLearn paketą.",
+      "archiveTooLarge": "NextLearn paketas per didelis."
     },
     "progress": {
       "waiting": "Laukiama pradžios…",
@@ -1377,9 +1377,9 @@
       "title": "SCORM",
       "description": "Sukurkite kursą iš SCORM 1.2 paketo."
     },
-    "mentingoPackage": {
-      "title": "Mentingo paketas",
-      "description": "Atkurkite kursą arba mokymosi kelią iš Mentingo paketo."
+    "nextlearnPackage": {
+      "title": "NextLearn paketas",
+      "description": "Atkurkite kursą arba mokymosi kelią iš NextLearn paketo."
     }
   },
   "studentChapterCardView": {
@@ -1455,7 +1455,7 @@
   },
   "microsoftCalendar": {
     "title": "Microsoft kalendorius",
-    "description": "Matykite pagrindinį Outlook kalendorių Mentingo sistemoje. Outlook lieka duomenų šaltiniu.",
+    "description": "Matykite pagrindinį Outlook kalendorių NextLearn sistemoje. Outlook lieka duomenų šaltiniu.",
     "account": "Prijungta paskyra",
     "lastSync": "Paskutinis sėkmingas sinchronizavimas",
     "status": {
@@ -1482,19 +1482,19 @@
     },
     "adminApproval": {
       "title": "Reikalingas Microsoft administratoriaus patvirtinimas",
-      "description": "Organizacija turi patvirtinti prieigą prie kalendoriaus, kad Mentingo galėtų sinchronizuoti Outlook įvykius."
+      "description": "Organizacija turi patvirtinti prieigą prie kalendoriaus, kad NextLearn galėtų sinchronizuoti Outlook įvykius."
     },
     "disconnect": {
       "title": "Atjungti Microsoft kalendorių?",
-      "description": "Importuoti Outlook įvykiai bus pašalinti iš Mentingo. Outlook kalendorius nebus pakeistas."
+      "description": "Importuoti Outlook įvykiai bus pašalinti iš NextLearn. Outlook kalendorius nebus pakeistas."
     },
     "replace": {
       "title": "Prijungti kitą Microsoft paskyrą?",
       "description": "Paskyros {{email}} ryšys ir importuoti įvykiai bus pašalinti prieš sinchronizuojant naują paskyrą."
     },
     "outbound": {
-      "title": "Sinchronizuoti Mentingo įvykius",
-      "description": "Eksportuokite tiesioginius mokymus ir kursų terminus į atskirą Mentingo kalendorių Outlook.",
+      "title": "Sinchronizuoti NextLearn įvykius",
+      "description": "Eksportuokite tiesioginius mokymus ir kursų terminus į atskirą NextLearn kalendorių Outlook.",
       "reauthorize": "Įjungus reikia Microsoft leidimo įrašyti kalendoriaus įvykius.",
       "enable": "Įjungti eksportą",
       "disable": "Išjungti eksportą"
@@ -1504,9 +1504,9 @@
       "syncFailed": "Nepavyko sinchronizuoti Microsoft kalendoriaus.",
       "disconnected": "Microsoft kalendorius atjungtas.",
       "disconnectFailed": "Nepavyko atjungti Microsoft kalendoriaus.",
-      "outboundEnabled": "Mentingo įvykiai bus eksportuojami į Outlook.",
-      "outboundDisabled": "Mentingo įvykių eksportas išjungtas.",
-      "outboundFailed": "Nepavyko eksportuoti Mentingo įvykių."
+      "outboundEnabled": "NextLearn įvykiai bus eksportuojami į Outlook.",
+      "outboundDisabled": "NextLearn įvykių eksportas išjungtas.",
+      "outboundFailed": "Nepavyko eksportuoti NextLearn įvykių."
     },
     "oauth": {
       "connected": "Microsoft kalendorius jungiamas ir pradėtas pirmasis sinchronizavimas.",
@@ -1517,7 +1517,7 @@
   },
   "googleCalendar": {
     "title": "Google kalendorius",
-    "description": "Perkelkite savo pagrindinį Google kalendorių į Mentingo. Google kalendorius išlieka tiesos šaltiniu.",
+    "description": "Perkelkite savo pagrindinį Google kalendorių į NextLearn. Google kalendorius išlieka tiesos šaltiniu.",
     "account": "Prijungta paskyra",
     "lastSync": "Paskutinis sėkmingas sinchronizavimas",
     "status": {
@@ -1551,25 +1551,25 @@
     },
     "disconnect": {
       "title": "Atjungti Google kalendorių?",
-      "description": "Bus pašalinti iš Google kalendoriaus importuoti įvykiai iš Mentingo. Jūsų Google kalendorius nebus pakeistas."
+      "description": "Bus pašalinti iš Google kalendoriaus importuoti įvykiai iš NextLearn. Jūsų Google kalendorius nebus pakeistas."
     },
     "replace": {
       "title": "Prijungti kitą Google paskyrą?",
       "description": "Ryšys su {{email}} ir jo importuoti įvykiai bus pašalinti prieš sinchronizuojant naują paskyrą."
     },
     "outbound": {
-      "title": "Sinchronizuoti Mentingo įvykius",
-      "description": "Eksportuokite tiesioginius mokymus ir kursų terminus į atskirą Mentingo kalendorių Google kalendoriuje.",
-      "calendarDeleted": "Mentingo kalendorius buvo ištrintas Google kalendoriuje. Vėl įjunkite eksportą, kad jis būtų sukurtas iš naujo."
+      "title": "Sinchronizuoti NextLearn įvykius",
+      "description": "Eksportuokite tiesioginius mokymus ir kursų terminus į atskirą NextLearn kalendorių Google kalendoriuje.",
+      "calendarDeleted": "NextLearn kalendorius buvo ištrintas Google kalendoriuje. Vėl įjunkite eksportą, kad jis būtų sukurtas iš naujo."
     },
     "toast": {
       "syncQueued": "Google kalendoriaus sinchronizavimas pradėtas.",
       "syncFailed": "Nepavyko sinchronizuoti Google kalendoriaus.",
       "disconnected": "Google kalendorius atjungtas.",
       "disconnectFailed": "Nepavyko atjungti Google kalendoriaus.",
-      "outboundEnabled": "Mentingo įvykiai bus eksportuojami į Google kalendorių.",
-      "outboundDisabled": "Mentingo įvykių eksportas išjungtas.",
-      "outboundFailed": "Nepavyko eksportuoti Mentingo įvykių."
+      "outboundEnabled": "NextLearn įvykiai bus eksportuojami į Google kalendorių.",
+      "outboundDisabled": "NextLearn įvykių eksportas išjungtas.",
+      "outboundFailed": "Nepavyko eksportuoti NextLearn įvykių."
     },
     "oauth": {
       "connected": "Google kalendorius jungiamas, pradėtas pirmasis sinchronizavimas.",
@@ -8881,7 +8881,7 @@
         "label": "Peržiūra",
         "systemTemplateNote": "Sistemos šablonas <strong>{{templateLabel}}</strong> — numatytasis turinys generuojamas automatiškai siuntimo metu.",
         "emailDescription": "Šis el. laiškas bus išsiųstas su turiniu, atitinkančiu pasirinktą trigerį ir susietas kintamuosius.",
-        "platformName": "Mentingo Learning Platform"
+        "platformName": "NextLearn Learning Platform"
       },
       "sampleData": {
         "firstName": "Jonas",
@@ -9437,7 +9437,7 @@
       "dragHint": "Vilkite norėdami perkelti. Numeskite ant X, kad paslėptumėte. Rodyklės perkelia, Delete paslepia.",
       "dropToDismiss": "Numeskite norėdami paslėpti"
     },
-    "openSource": "Atidaryti Mentingo",
+    "openSource": "Atidaryti NextLearn",
     "sourceTypes": {
       "course": "Kursas",
       "lesson": "Elementas",
@@ -9812,7 +9812,7 @@
       "own": "Pareigų {{profile}} reikalavimai.",
       "team": "Svarbiausi sprendimai dėl žmonių, už kuriuos atsakote.",
       "matrix": "Matykite, kas atitinka reikalavimus ir kur reikia sprendimo.",
-      "review": "Priimkite sprendimą pagal stebėjimą, dokumentą arba Mentingo rezultatą.",
+      "review": "Priimkite sprendimą pagal stebėjimą, dokumentą arba NextLearn rezultatą.",
       "plans": "Spragas paverskite kursais, praktika, mentoryste ir pakartotiniu sertifikavimu.",
       "people": "Peržiūrėkite darbuotojus ir jų patvirtintas kompetencijas.",
       "catalog": "Bendras kompetencijų, lygių ir patvirtinimo būdų katalogas.",
@@ -10160,7 +10160,7 @@
     "demo": "Demonstracija",
     "title": "Pagalba ir pamokos",
     "heading": "Kaip galime padėti?",
-    "subtitle": "Rask kitą žingsnį Mentingo.",
+    "subtitle": "Rask kitą žingsnį NextLearn.",
     "loading": "Įkeliama pagalba",
     "askAssistant": "Klausti asistento",
     "assistantHint": "Aprašyk, ką nori padaryti.",
@@ -10183,13 +10183,13 @@
     "keywordFallback": "DI paieška nepasiekiama. Rodomi raktažodžių atitikmenys.",
     "languageFallback": "Vaizdo įrašas prieinamas {{language}} kalba",
     "retry": "Bandyti dar kartą",
-    "back": "Grįžti į Mentingo",
+    "back": "Grįžti į NextLearn",
     "chapterUnavailable": "Šis skyrius nebepasiekiamas. Vaizdo įrašas rodomas nuo pradžių.",
     "errors": {
       "unavailable": "Pamokos laikinai nepasiekiamos. Bandykite dar kartą.",
-      "versionUnavailable": "Šiai Mentingo versijai pagalba dar nepasiekiama.",
+      "versionUnavailable": "Šiai NextLearn versijai pagalba dar nepasiekiama.",
       "disabled": "Šioje sistemoje pagalbos pamokos neįjungtos.",
-      "notFound": "Ši elementas nepasiekiama jūsų Mentingo versijai.",
+      "notFound": "Ši elementas nepasiekiama jūsų NextLearn versijai.",
       "invalidRequest": "Pasirinkite pasiekiamą elementą arba pakeiskite paieškos frazę ir bandykite dar kartą."
     }
   },
@@ -10778,7 +10778,7 @@
     },
     "form": {
       "administratorEmail": "Google Workspace administratoriaus el. paštas",
-      "administratorEmailDescription": "Mentingo skaito katalogą šio administratoriaus vardu. Pakeitus reikia iš naujo patikrinti ryšį.",
+      "administratorEmailDescription": "NextLearn skaito katalogą šio administratoriaus vardu. Pakeitus reikia iš naujo patikrinti ryšį.",
       "scope": "Sinchronizuojami naudotojai",
       "scopeTypes": {
         "all_users": "Visi naudotojai",
@@ -10798,7 +10798,7 @@
       "sendWelcomeEmailDescription": "Nauji sinchronizuoti naudotojai gaus kvietimą el. paštu. Palikite išjungtą, jei jie jungiasi per Google.",
       "archiveLimit": "Riboti archyvavimą per sinchronizavimą",
       "archiveLimitDescription": "Sustabdyti sinchronizavimą, kuris archyvuotų daugiau nei šis sinchronizuotų naudotojų procentas. Iki 5 naudotojų galima archyvuoti visada.",
-      "administratorEmailHelp": "Jūsų domeno Google Workspace administratorius (pvz., superadministratorius). Mentingo jo vardu katalogą tik skaito."
+      "administratorEmailHelp": "Jūsų domeno Google Workspace administratorius (pvz., superadministratorius). NextLearn jo vardu katalogą tik skaito."
     },
     "actions": {
       "verify": "Patikrinti ryšį",
@@ -10808,7 +10808,7 @@
     },
     "disconnect": {
       "title": "Atjungti katalogo sinchronizavimą?",
-      "description": "Sinchronizuoti naudotojai liks Mentingo ir bus valdomi rankiniu būdu. Vėliau galėsite prisijungti iš naujo."
+      "description": "Sinchronizuoti naudotojai liks NextLearn ir bus valdomi rankiniu būdu. Vėliau galėsite prisijungti iš naujo."
     },
     "roleMappings": {
       "title": "Grupių susiejimas su vaidmenimis",
@@ -10888,8 +10888,8 @@
       "invalidScope": "Pasirinkite bent vieną organizacinį vienetą arba grupę.",
       "invalidRole": "Vienas iš pasirinktų vaidmenų neegzistuoja.",
       "duplicateRoleMapping": "Kiekvieną grupę galima susieti tik kartą.",
-      "duplicateGroupMapping": "Kiekvieną Google grupę ir kiekvieną Mentingo grupę galima susieti tik kartą.",
-      "invalidGroup": "Viena iš pasirinktų Mentingo grupių neegzistuoja.",
+      "duplicateGroupMapping": "Kiekvieną Google grupę ir kiekvieną NextLearn grupę galima susieti tik kartą.",
+      "invalidGroup": "Viena iš pasirinktų NextLearn grupių neegzistuoja.",
       "groupMembershipManagedByDirectory": "Iš Google Workspace sinchronizuotų naudotojų narystės sinchronizuojamose grupėse negalima keisti rankiniu būdu.",
       "mappedGroupNotDeletable": "Ši grupė sinchronizuojama iš Google Workspace ir jos negalima ištrinti. Pirmiausia pašalinkite ją iš grupių sinchronizavimo.",
       "directoryUserNotDeletable": "Iš Google Workspace sinchronizuotų naudotojų negalima ištrinti. Jie archyvuojami, kai palieka katalogą.",
@@ -10898,10 +10898,10 @@
     },
     "groupMappings": {
       "title": "Grupių sinchronizavimas",
-      "description": "Sinchronizuoti naudotojai įtraukiami į susietas Mentingo grupes ir iš jų pašalinami pagal narystę Google grupėse. Į šias grupes vis tiek galite rankiniu būdu įtraukti kitus asmenis.",
+      "description": "Sinchronizuoti naudotojai įtraukiami į susietas NextLearn grupes ir iš jų pašalinami pagal narystę Google grupėse. Į šias grupes vis tiek galite rankiniu būdu įtraukti kitus asmenis.",
       "addGroup": "Pridėti Google grupę",
       "save": "Išsaugoti grupių sinchronizavimą",
-      "pickGroup": "Esama Mentingo grupė",
+      "pickGroup": "Esama NextLearn grupė",
       "createsNewGroup": "Palikite tuščią, kad būtų sukurta nauja grupė „{{name}}“.",
       "remove": "Pašalinti",
       "removeTitle": "Nustoti sinchronizuoti „{{name}}“?",
@@ -10943,14 +10943,14 @@
       "history": "Istorija"
     },
     "groups": {
-      "description": "Suteikite Google grupės nariams vaidmenį, sinchronizuokite juos į Mentingo grupę arba abu. Kai asmuo yra keliose grupėse, vaidmenį lemia aukščiau esanti.",
+      "description": "Suteikite Google grupės nariams vaidmenį, sinchronizuokite juos į NextLearn grupę arba abu. Kai asmuo yra keliose grupėse, vaidmenį lemia aukščiau esanti.",
       "addPlaceholder": "Ieškoti Google grupių pridėjimui…",
       "empty": "Google grupių dar nepridėta.",
       "noRole": "Be vaidmens",
       "columns": {
         "googleGroup": "Google grupė",
         "role": "Vaidmuo",
-        "mentingoGroup": "Mentingo grupė",
+        "nextlearnGroup": "NextLearn grupė",
         "actions": "Veiksmai"
       },
       "notSynced": "Nesinchronizuojama",
@@ -10987,13 +10987,13 @@
     },
     "manage": {
       "title": "Bendrinami kalendoriai",
-      "description": "Prijunkite išorinius kalendorius (pvz., „Google“ kalendorių), kad jie būtų matomi Mentingo visiems, pasirinktoms grupėms arba konkretiems žmonėms.",
+      "description": "Prijunkite išorinius kalendorius (pvz., „Google“ kalendorių), kad jie būtų matomi NextLearn visiems, pasirinktoms grupėms arba konkretiems žmonėms.",
       "empty": "Bendrinamų kalendorių dar nėra. Pridėkite pirmąjį."
     },
     "form": {
       "createTitle": "Pridėti bendrinamą kalendorių",
       "editTitle": "Redaguoti bendrinamą kalendorių",
-      "description": "Įvykiai kopijuojami iš kalendoriaus iCal adreso ir atnaujinami kas 30 minučių. Mentingo jie skirti tik skaityti.",
+      "description": "Įvykiai kopijuojami iš kalendoriaus iCal adreso ir atnaujinami kas 30 minučių. NextLearn jie skirti tik skaityti.",
       "name": "Kalendoriaus pavadinimas",
       "namePlaceholder": "pvz., Įmonės atostogos",
       "feedUrl": "iCal adresas",

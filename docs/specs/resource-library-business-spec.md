@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Resource Library is Mentingo's reusable asset workflow for rich training and communication content. It lets authors upload files into a shared library from the rich-text editor, reuse existing assets, control whether their own assets are public or private, and check where an asset is used before deleting it.
+Resource Library is NextLearn's reusable asset workflow for rich training and communication content. It lets authors upload files into a shared library from the rich-text editor, reuse existing assets, control whether their own assets are public or private, and check where an asset is used before deleting it.
 
 This matters for HR and L&D teams because the same policy PDF, workbook, image, presentation, or video may appear in multiple lessons, news posts, or articles. A managed library reduces duplicate uploads and makes asset maintenance safer.
 
@@ -37,17 +37,17 @@ Resource Library helps content teams keep training materials consistent and easi
 
 ## How It Works
 
-An author opens the asset-library dialog from a rich-text editor while editing a lesson, article, or news post. Mentingo lists reusable assets for the current language, supports search and pagination, and lets the author insert an existing asset into the editor.
+An author opens the asset-library dialog from a rich-text editor while editing a lesson, article, or news post. NextLearn lists reusable assets for the current language, supports search and pagination, and lets the author insert an existing asset into the editor.
 
 If the needed file is not already available, the author can upload it from the dialog. Library uploads are public by default. The uploader can later make their own asset private or return it to public, while administrators can manage visibility for any eligible asset. Private assets remain available to learners or readers through the lesson, article, or news item where they were placed, but are not shown to other creators in the Asset Library.
 
-When files are dragged into a rich-text editor, Mentingo asks the author to choose whether the entire dropped batch is public or private before uploading it. The choice applies consistently to images, documents, presentations, and videos.
+When files are dragged into a rich-text editor, NextLearn asks the author to choose whether the entire dropped batch is public or private before uploading it. The choice applies consistently to images, documents, presentations, and videos.
 
-When an author imports a native course or learning-path package, Mentingo adds its referenced supported images to the Resource Library as private assets owned by the importing author. The author can then find and reuse them in authoring flows. If the import fails, Mentingo archives those library entries and removes their uploaded files.
+When an author imports a native course or learning-path package, NextLearn adds its referenced supported images to the Resource Library as private assets owned by the importing author. The author can then find and reuse them in authoring flows. If the import fails, NextLearn archives those library entries and removes their uploaded files.
 
 Shared-course resource copies use a separate hidden state in the receiving tenant. They keep the shared course working but never appear in that tenant's Asset Library, including for administrators.
 
-When deleting an asset, Mentingo shows where it is used and asks for confirmation. Confirmed deletion archives the asset, removes explicit relations, and cleans up rich-text references so authors are not left with unmanaged links.
+When deleting an asset, NextLearn shows where it is used and asks for confirmation. Confirmed deletion archives the asset, removes explicit relations, and cleans up rich-text references so authors are not left with unmanaged links.
 
 ## Key Technical Context
 

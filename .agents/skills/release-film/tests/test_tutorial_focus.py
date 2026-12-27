@@ -78,7 +78,7 @@ class TutorialFocus(unittest.TestCase):
             self.assertGreaterEqual(y * zoom + top, 0)
             self.assertLessEqual((y+h) * zoom + top, 900)
 
-    def test_round_ring_has_clear_interior_and_corners_and_mentingo_blue_edge(self):
+    def test_round_ring_has_clear_interior_and_corners_and_nextlearn_blue_edge(self):
         (w,h), rows = focus.ring(200,60)
         self.assertEqual(rows[h//2][(w//2)*4+3], 0, 'never obscure the actual control')
         self.assertEqual(rows[0][3], 0)

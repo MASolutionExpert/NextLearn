@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <radialGradient id="sky" cx="85%" cy="0%" r="110%"><stop stop-color="#b5d5ff"/><stop offset=".5" stop-color="#eef4ff"/><stop offset="1" stop-color="#fafafa"/></radialGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#3f58b6" stroke-opacity=".07"/></pattern>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#222949" flood-opacity=".16"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<circle cx="1855" cy="130" r="260" fill="none" stroke="#4796fd" stroke-opacity=".14" stroke-width="28"/>
+<circle cx="70" cy="960" r="165" fill="#daeaff" fill-opacity=".65"/>
+<rect x="190" y="74" width="1540" height="868" rx="24" fill="#fff" filter="url(#shadow)"/>
+<g transform="translate(192 18) scale(.55)"><rect width="64" height="64" rx="17" fill="#3454D1"/><path d="M16 47V17h7l18 20V17h7v30h-7L23 27v20z" fill="#fff"/><path d="M30 14h10l-5 7z" fill="#71E6D7"/><g stroke="#162653" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="M80 47V17l22 30V17M129 37h-17c0-15 18-16 17 0m-17 0q1 15 16 8M137 27l15 20m0-20-15 20M163 19v22q0 8 8 6m-13-20h12M181 17v30h17M221 37h-17c0-15 18-16 17 0m-17 0q1 15 16 8M247 27v20m0-10a9 10 0 1 1-18 0 9 10 0 1 1 18 0M257 27v20m0-12q3-9 11-8M276 27v20m0-12c0-10 17-13 17 0v12"/></g></g></svg>

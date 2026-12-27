@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Mentingo lets HR and L&D teams build courses, prepare them privately, publish them when ready, and maintain them throughout their life in the learning catalog. Editors can keep the curriculum, media, translations, enrollment, and ownership together while reviewing how learners progress.
+NextLearn lets HR and L&D teams build courses, prepare them privately, publish them when ready, and maintain them throughout their life in the learning catalog. Editors can keep the curriculum, media, translations, enrollment, and ownership together while reviewing how learners progress.
 
 An administrator can create a course, add chapters and lessons, assign learners, and release it to the right audience. Content creators can maintain courses they authored; administrators with broader access can manage the catalog across authors. Courses can also be packaged for reuse or shared with managed tenants.
 
@@ -21,7 +21,7 @@ An administrator can create a course, add chapters and lessons, assign learners,
 - Configure course settings, certificates, sequencing, pricing when available, learner and group enrollment, and group assignment deadlines.
 - Transfer course ownership and review completion, learning time, quiz, and available AI Mentor results for courses the user manages.
 - Share eligible master courses with managed tenants and synchronize later source changes to their read-only copies.
-- Export supported courses as SCORM packages or download an editable Mentingo package; import a Mentingo package to create a draft in the destination tenant.
+- Export supported courses as SCORM packages or download an editable NextLearn package; import a NextLearn package to create a draft in the destination tenant.
 - Let learners inspect the course structure while keeping lessons they cannot yet access visible but unavailable to open.
 - Switch between the course catalogue and the course table, and share a filtered table view through its link.
 
@@ -43,9 +43,9 @@ An editor can archive a course from the list or its settings and later restore i
 
 Administrators can assign users or groups to a course. Group deadlines can be changed without changing whether each assignment is mandatory or optional. Eligible editors can open Statistics to review completion, progress, learning time, quiz results, and available AI Mentor outcomes. The statistics view is hidden in Learning Mode and cannot be opened for another author's course solely through a direct link.
 
-For reuse, an editor can download a Mentingo package ZIP from the course sharing area. A creator selects the package option in the new-course flow, uploads the ZIP, and sees the imported course when processing finishes. The destination course receives its own tenant-specific ID while retaining the source identity for repeat-import detection. It belongs to the importer, starts as a free draft, and reuses a destination category when its base-language title matches. Learner enrollments and progress are not imported. Reimporting an existing course leaves it unchanged and shows a notice. Imported live training keeps its authored schedule and materials and prompts an editor to review them; the reminder does not block publication.
+For reuse, an editor can download a NextLearn package ZIP from the course sharing area. A creator selects the package option in the new-course flow, uploads the ZIP, and sees the imported course when processing finishes. The destination course receives its own tenant-specific ID while retaining the source identity for repeat-import detection. It belongs to the importer, starts as a free draft, and reuses a destination category when its base-language title matches. Learner enrollments and progress are not imported. Reimporting an existing course leaves it unchanged and shows a notice. Imported live training keeps its authored schedule and materials and prompts an editor to review them; the reminder does not block publication.
 
-Managing-tenant administrators can instead share a master course with selected tenants. Those tenants receive read-only copies, including course media; later source changes can synchronize to the copies. SCORM export is a separate delivery format from both Mentingo packages and tenant sharing. Available course types and editing options depend on course type, tenant settings, connected services, and the user's access.
+Managing-tenant administrators can instead share a master course with selected tenants. Those tenants receive read-only copies, including course media; later source changes can synchronize to the copies. SCORM export is a separate delivery format from both NextLearn packages and tenant sharing. Available course types and editing options depend on course type, tenant settings, connected services, and the user's access.
 
 ## Key Technical Context
 
@@ -53,11 +53,11 @@ Managing-tenant administrators can instead share a master course with selected t
 - Course creation, own-course editing, any-course editing, enrollment, statistics, deletion, export, and category management have separate permission checks. Statistics additionally requires access to the specific course. Group deadline editing requires course-enrollment and group-read access.
 - The course table (`/courses?view=table`, with `/admin/courses` redirecting to it) accepts course editors and learners with assigned-course read access. The API list returns the union of what each of the user's roles grants: own courses for authors, managed groups' courses for group managers, and the learner scope for users with assigned-course read access who cannot read manageable courses. A learner who also manages groups therefore sees both, while draft, archived-only, and unenrolled private courses outside those scopes never reach them.
 - Archive state is separate from draft, private, and published status. Catalog and direct-course access enforce archive visibility while retaining access for enrolled learners.
-- Mentingo package export and import live in `apps/api/src/native-archive`. ZIPs contain a versioned manifest and checked assets; tenant-scoped background jobs process them. Import maps source identities to destination IDs and checks for an existing course before creating one.
+- NextLearn package export and import live in `apps/api/src/native-archive`. ZIPs contain a versioned manifest and checked assets; tenant-scoped background jobs process them. Import maps source identities to destination IDs and checks for an existing course before creating one.
 - Master-course sharing and synchronization run as queued work in `apps/api/src/courses/master-course/master-course.service.ts`; copied media belongs to the target tenant. Course language selection stays in the overview URL, and shared language and learning-outcome rules keep the UI and API aligned.
 
 ## Test Evidence
 
 - Web end-to-end tests cover course creation, list and bulk actions, settings, status, pricing, language variants, SCORM, chapter editing, and responsive Course Overview behavior. Focused component tests cover editing controls, translation warnings, learning outcomes, media selection, statistics visibility, and access-limited lessons.
 - Course API end-to-end tests cover draft deletion, archive and restore visibility, enrolled access, statistics access for own versus other authors' courses, localized metadata, and chapter-progress cleanup. Master-course tests cover tenant sharing, synchronization, and media copying.
-- Mentingo package API end-to-end tests cover course export, tenant-scoped import, chapter and lesson content, live training, SCORM assets, repeat import, permission rejection, and background job processing. ZIP and upload tests cover format validation and resumable transfer. A web component test covers selecting a ZIP for import; a browser end-to-end import and export journey is not yet covered.
+- NextLearn package API end-to-end tests cover course export, tenant-scoped import, chapter and lesson content, live training, SCORM assets, repeat import, permission rejection, and background job processing. ZIP and upload tests cover format validation and resumable transfer. A web component test covers selecting a ZIP for import; a browser end-to-end import and export journey is not yet covered.

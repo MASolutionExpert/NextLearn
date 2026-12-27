@@ -1,6 +1,6 @@
 # Contributing
 
-We welcome contributions to Mentingo!
+We welcome contributions to NextLearn!
 
 ### 📚 Naming Conventions: Branches, Commits, and Pull Requests
 

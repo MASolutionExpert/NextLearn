@@ -2,22 +2,22 @@
 
 Every release deserves a demo. For a release tag, this skill records a narrated film of the release's user-facing
 changes in the product itself, in short scenes an AI agent writes from the project's own end-to-end tests, and builds a
-page with the film, its chapters and every pull request of the release. For Mentingo v4.15.0, with 111 pull requests, it
+page with the film, its chapters and every pull request of the release. For NextLearn v4.15.0, with 111 pull requests, it
 made a 4-minute film in 8 chapters in 17 minutes of GitHub Actions, for $8.56 of model calls at API list prices.
 
-[![The first chapter of the Mentingo v4.15.0 release film, "Live Training scheduled from the calendar", in a player
+[![The first chapter of the NextLearn v4.15.0 release film, "Live Training scheduled from the calendar", in a player
 bar at 0:00 of 4:03 with the sound off: an admin clicks a day in the calendar, picks Live Training, types the
 workshop's title, keeps it in person with a room as its location and creates it; the training appears on that day,
 its details open, and a button leads to the training's own page. A bar under the picture says what happens at each
-step.](readme/film.webp)](https://selleo.github.io/mentingo/v4.15.0/)
+step.](readme/film.webp)](https://selleo.github.io/nextlearn/v4.15.0/)
 
-The first of the 8 chapters of the Mentingo v4.15.0 film, shown here without sound: [watch the whole film with its
-narration, chapters and the release's 111 pull requests](https://selleo.github.io/mentingo/v4.15.0/). Every film:
-https://selleo.github.io/mentingo/.
+The first of the 8 chapters of the NextLearn v4.15.0 film, shown here without sound: [watch the whole film with its
+narration, chapters and the release's 111 pull requests](https://selleo.github.io/nextlearn/v4.15.0/). Every film:
+https://selleo.github.io/nextlearn/.
 
 ## 1. The problem
 
-A release often bundles dozens of pull requests: Mentingo v4.15.0 has 111 since the previous published release, v4.9.0.
+A release often bundles dozens of pull requests: NextLearn v4.15.0 has 111 since the previous published release, v4.9.0.
 Turning them into a demo by hand means reading them and deciding which changes matter to users, starting the right
 version with data that shows each change, clicking through every feature until the take is clean, recording a
 voice-over, and editing.
@@ -29,7 +29,7 @@ answer "what did we ship?" are pulled away from development to make a video.
 We still want a demo for every release. A recording is cheap evidence that the filmed changes work end to end on the
 released build, and it shows stakeholders and clients what the release gave them. The skill needs a web product whose
 Playwright end-to-end tests start it with test data, which is what a CI job that runs those tests already does. We
-use it on Mentingo, an open-source learning platform (a NestJS API and a Remix front end in a pnpm monorepo), and on
+use it on NextLearn, an open-source learning platform (a NestJS API and a Remix front end in a pnpm monorepo), and on
 an internal product built on Rails, NestJS and React.
 
 ## 2. Business impact
@@ -59,7 +59,7 @@ merges, the pull request's number is in the commit subject:
 git log --oneline v4.9.0..v4.15.0 | grep -cE '\(#[0-9]+\)'
 ```
 
-For Mentingo this prints 111.
+For NextLearn this prints 111.
 
 **How many of those releases had a demo, and how much of the release did it show?** If the answers are "some" and
 "a few changes", stakeholders are guessing.
@@ -126,14 +126,14 @@ The film starts every sentence on that action and holds the picture while it is 
 stay together.
 
 **5. Check every sentence against the frames.** Claude Opus 5.5 compares each sentence with the frames of its own
-moment and rewrites or removes what they do not show. In the Mentingo recording in GitHub Actions it rewrote 13 of
+moment and rewrites or removes what they do not show. In the NextLearn recording in GitHub Actions it rewrote 13 of
 43 sentences. An example from a local recording of v4.15.0:
 
 ![Every sentence is checked against the frames. The scene worker wrote "With both drafts ticked, one dialog now
 publishes them together." The recorded page shows "Selected (0)" and no dialog, so "both drafts ticked" and "one
 dialog" fail; both courses show Published and a message confirms the update, so "publishes them together" holds. The
 sentence is rewritten to "We now publish both courses together, and a message confirms the update." In that local
-recording of Mentingo v4.15.0 the review rewrote 11 of 37 sentences and dropped none.](readme/review.webp)
+recording of NextLearn v4.15.0 the review rewrote 11 of 37 sentences and dropped none.](readme/review.webp)
 
 The agent had written that both drafts were ticked and that a dialog published them. The frames showed no ticked row
 and no dialog, only the result, so the sentence now says only what they show.
@@ -143,17 +143,17 @@ what happens, so the film works without sound. Scripts add the voice (Microsoft'
 chapter cards, in the product's own font and colours when its recipe names them, render a 1080p film and build the
 page with the film, its chapters and the list of pull requests.
 
-[![The page of the Mentingo v4.15.0 film: "Changes since v4.9.0: 111 pull requests, a 243-second film", the player and
-the list of 8 chapters with their times.](readme/page.webp)](https://selleo.github.io/mentingo/v4.15.0/)
+[![The page of the NextLearn v4.15.0 film: "Changes since v4.9.0: 111 pull requests, a 243-second film", the player and
+the list of 8 chapters with their times.](readme/page.webp)](https://selleo.github.io/nextlearn/v4.15.0/)
 
 **7. Learn for the next release.** What worked is written down, and the next recording reads it first. The first
-successful Mentingo recording in GitHub Actions started with nothing and kept 15 lessons (such as the five-minute cache
+successful NextLearn recording in GitHub Actions started with nothing and kept 15 lessons (such as the five-minute cache
 of lesson data), 8 recipes for preparing data and 10 rules for the narration.
 
 After a successful recording the film goes to the release on GitHub and to the project's GitHub Pages site of films. A
 release that already has a film keeps it: the recording stops before it starts, unless it is asked to replace the old
 film. To watch a film before it is published, record it with publishing off and publish it later, to the release or to
-the site alone, as the Mentingo v4.15.0 film was.
+the site alone, as the NextLearn v4.15.0 film was.
 
 To try it on a project, see [For developers](#for-developers) below.
 
@@ -196,7 +196,7 @@ re-runs after a failed recording.
   has nothing to film through.
 - **Projects outside GitHub.** The skill reads the release's pull requests from GitHub.
 - **Features that depend on outside services.** Payments, video calls or an AI provider cannot be shown with test
-  data. Mentingo's test environment has no AI provider configured, so no AI mentor change was filmed; the page lists
+  data. NextLearn's test environment has no AI provider configured, so no AI mentor change was filmed; the page lists
   four of them in a group of their own.
 - **Promotional videos.** A synthetic voice and automatic editing show stakeholders and clients what changed. They
   do not replace a produced launch video.
@@ -228,7 +228,7 @@ which Playwright config runs them, plus optional keys for its language, font and
 describes the keys and the other commands.
 
 <details>
-<summary>Mentingo's recipe, shortened</summary>
+<summary>NextLearn's recipe, shortened</summary>
 
 ```json
 {

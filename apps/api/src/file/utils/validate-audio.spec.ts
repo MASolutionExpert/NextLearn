@@ -211,7 +211,7 @@ describe("actual-content audio validation", () => {
 
   it("validates an in-memory upload with an empty browser MIME and removes its temporary copy", async () => {
     const tempEntriesBefore = (await readdir(tmpdir())).filter((entry) =>
-      entry.startsWith("mentingo-audio-"),
+      entry.startsWith("nextlearn-audio-"),
     );
     const buffer = await readFile(path.join(directory, "audio.wav"));
     await expect(
@@ -223,7 +223,7 @@ describe("actual-content audio validation", () => {
       } as Express.Multer.File),
     ).resolves.toMatchObject({ contentType: "audio/wav" });
     const tempEntriesAfter = (await readdir(tmpdir())).filter((entry) =>
-      entry.startsWith("mentingo-audio-"),
+      entry.startsWith("nextlearn-audio-"),
     );
     expect(tempEntriesAfter).toEqual(tempEntriesBefore);
   });

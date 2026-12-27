@@ -28,7 +28,7 @@ class LocalizationTest(unittest.TestCase):
         narrator = self.patch(recording.cut, 'narrate')
         with self.assertRaisesRegex(ValueError, 'footage language'):
             recording.render_flow(self.root/'run', self.flow, self.domain, 'pl', self.commit,
-                                  'Selleo/mentingo', {}, self.cache, reference)
+                                  'MASolutionExpert/NextLearn', {}, self.cache, reference)
         narrator.assert_not_called()
 
     def test_verified_translation_is_reused_without_calling_a_model_again(self):
@@ -54,7 +54,7 @@ class LocalizationTest(unittest.TestCase):
         # Save a source that uses the real localized recording fixture.
         source_root = self.root/'raw'/self.commit/self.flow['id']/'en'
         reference = recording.cache_capture(self.cache, self.root/'run', source_root, {'chapters': [self.chapter]},
-            self.flow, self.domain, self.commit, 'Selleo/mentingo', self.root/'checkout',
+            self.flow, self.domain, self.commit, 'MASolutionExpert/NextLearn', self.root/'checkout',
             scenario={'base': 'apps/web/e2e/specs/demo.spec.ts',
                       'source': 'import { test } from "../fixtures/self-onboarding.fixture";\n'
                                 'test("flow", async ({page}) => { await page.getByRole("button", '
@@ -72,7 +72,7 @@ class LocalizationTest(unittest.TestCase):
         self.patch(recording.harness, 'test_env', return_value={})
         self.patch(recording.takes, 'convert')
         worker = self.patch(recording.gaps, 'launch_workers', side_effect=AssertionError('No model needed for replay'))
-        result = recording.replay_flow(run, self.flow, self.domain, 'pl', self.commit, 'Selleo/mentingo',
+        result = recording.replay_flow(run, self.flow, self.domain, 'pl', self.commit, 'MASolutionExpert/NextLearn',
                                        {'harness': {}}, self.cache, reference)
         manifest, _ = recording.restore_capture(self.cache, result, self.root/'polish-restore')
         self.assertEqual(manifest['language'], 'pl')
@@ -120,7 +120,7 @@ class LocalizationTest(unittest.TestCase):
     def test_worker_try_preserves_demo_environment_when_reloading_base_recipe(self):
         run = self.root/'run'
         (run/'checkout').mkdir(parents=True)
-        core.save(run/'meta.json', {'repo': 'Selleo/mentingo', 'recordingMode': 'self-onboarding',
+        core.save(run/'meta.json', {'repo': 'MASolutionExpert/NextLearn', 'recordingMode': 'self-onboarding',
                                    'addon': {'harness': {'env': {'SELF_ONBOARDING_DEMO': '1'}}}})
         self.patch(self_onboarding.film.core, 'addon', return_value={'harness': {'env': {'CI': 'true'}}})
         camera = self.patch(self_onboarding.film.gaps, 'try_scene', return_value={'ok': True})
@@ -133,7 +133,7 @@ class LocalizationTest(unittest.TestCase):
         self.assertEqual(env['DEMO_FAILURE_SCREENSHOTS'], '1')
         self.assertEqual(env['CI'], 'true')
         # Ordinary release runs retain the base recipe and do not opt into demo seeds.
-        core.save(run/'meta.json', {'repo': 'Selleo/mentingo', 'addon': {}})
+        core.save(run/'meta.json', {'repo': 'MASolutionExpert/NextLearn', 'addon': {}})
         self.patch(self_onboarding.film.core, 'addon', return_value={'harness': {'env': {'CI': 'true'}}})
         self.assertNotIn('SELF_ONBOARDING_DEMO', self_onboarding.film.meta(run)['addon']['harness']['env'])
 
@@ -321,7 +321,7 @@ class LocalizationTest(unittest.TestCase):
         core.save(plan, {'schemaVersion':1, 'testMode':True, 'testFlow':'flow-0',
             'reports':[{'ok':True,'domains':[domain],'commit':self.commit,'version':'1.2.0','language':'en'}]})
         args = SimpleNamespace(plan=str(plan), run=str(self.root/'run'), cache=str(self.cache),
-            out=str(self.cache/'bundles/smoke'), repo=str(self.root), repository='Selleo/mentingo', workflow_run_id='123')
+            out=str(self.cache/'bundles/smoke'), repo=str(self.root), repository='MASolutionExpert/NextLearn', workflow_run_id='123')
         result = self_onboarding.generate(args)
         self.camera.assert_called_once(); self.render.assert_called_once()
         manifest = core.load(result['manifest'])
@@ -406,7 +406,7 @@ class LocalizationTest(unittest.TestCase):
         self.root = Path(temporary.name).resolve()
         self.cache = self.root/'cache'
         self.commit = 'a'*40
-        self.domain = copy.deepcopy(self_onboarding_catalog.load_catalog(SKILL/'projects/mentingo-self-onboarding.json')['domains'][0])
+        self.domain = copy.deepcopy(self_onboarding_catalog.load_catalog(SKILL/'projects/nextlearn-self-onboarding.json')['domains'][0])
         self.domain['flows'] = self.domain['flows'][:1]
         self.flow = self.domain['flows'][0]
         self.domain['videos'] = [{'key':self.domain['key'], 'title':self.domain['title'],
@@ -441,7 +441,7 @@ class LocalizationTest(unittest.TestCase):
             document.parent.mkdir(parents=True,exist_ok=True)
             document.write_text('Create and save a path.')
         return recording.cache_capture(self.cache,self.root/'run',source,{'chapters':[self.chapter]},flow,
-                                       self.domain,commit,'Selleo/mentingo',checkout, code=code,
+                                       self.domain,commit,'MASolutionExpert/NextLearn',checkout, code=code,
                                        scenario={'base': 'apps/web/e2e/specs/demo.spec.ts', 'source': 'test scenario'})
 
     def test_advisory_findings_survive_raw_capture_cache_and_restore(self):
@@ -502,7 +502,7 @@ class LocalizationTest(unittest.TestCase):
         plan=self.root/(name+'-plan.json')
         core.save(plan,{'schemaVersion':1,'reports':reports})
         args=SimpleNamespace(plan=str(plan),run=str(self.root/'run'),cache=str(self.cache),out=str(self.cache/'bundles'/name),
-            repository='Selleo/mentingo',repo=str(self.root),workflow_run_id='123')
+            repository='MASolutionExpert/NextLearn',repo=str(self.root),workflow_run_id='123')
         return self_onboarding.generate(args)
 
     def published(self):
@@ -875,11 +875,11 @@ class LocalizationTest(unittest.TestCase):
         self.patch(recording.render_demo,'render',side_effect=render)
         self.patch(recording.render_demo,'probe',side_effect=lambda path:{'format':{'duration':8 if Path(path).read_bytes()==b'pl' else 6}})
         brand = {'brand': {'colors': {'accent': '#3f58b6', 'frame': '#222949'}}}
-        english=recording.render_flow(run,self.flow,self.domain,'en',self.commit,'Selleo/mentingo',brand,self.cache,reference)
+        english=recording.render_flow(run,self.flow,self.domain,'en',self.commit,'MASolutionExpert/NextLearn',brand,self.cache,reference)
         authored = core.load(prepared.call_args.args[0])
         self.assertEqual(authored['colors'], brand['brand']['colors'])
-        self.assertEqual(authored['frameTheme'], 'mentingo')
-        polish=recording.render_flow(run,self.flow,self.domain,'pl',self.commit,'Selleo/mentingo',{},self.cache,self.raw(code='pl'))
+        self.assertEqual(authored['frameTheme'], 'nextlearn')
+        polish=recording.render_flow(run,self.flow,self.domain,'pl',self.commit,'MASolutionExpert/NextLearn',{},self.cache,self.raw(code='pl'))
         self.assertEqual((english['duration'],polish['duration']),(6,8))
         self.assertNotEqual(polish['captureId'],english['captureId'])
         self.assertEqual(verified.call_count,2); self.assertEqual(narration.call_count,2)

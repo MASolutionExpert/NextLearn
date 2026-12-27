@@ -1,7 +1,7 @@
 {
-  "name": "@mentingo/performance-tests",
+  "name": "@nextlearn/performance-tests",
   "version": "1.0.0",
-  "description": "K6 performance testing suite for Mentingo API - simulating concurrent users",
+  "description": "K6 performance testing suite for NextLearn API - simulating concurrent users",
   "private": true,
   "type": "module",
   "scripts": {
@@ -21,7 +21,7 @@
     "k6",
     "performance-testing",
     "load-testing",
-    "mentingo"
+    "nextlearn"
   ],
   "author": "",
   "license": "MIT"

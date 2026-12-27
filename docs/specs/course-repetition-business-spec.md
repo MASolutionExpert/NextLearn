@@ -4,7 +4,7 @@
 
 Learners can repeat an opted-in course to renew their training while retaining their accepted completion until they finish. Course managers enable repetition in the existing course settings.
 
-Mentingo keeps the accepted course result and one temporary repetition. During repetition, the learner starts with fresh lesson progress and results. Completing it replaces the accepted result. Previous detailed results are removed; this feature does not provide an attempt history.
+NextLearn keeps the accepted course result and one temporary repetition. During repetition, the learner starts with fresh lesson progress and results. Completing it replaces the accepted result. Previous detailed results are removed; this feature does not provide an attempt history.
 
 ## Who Uses It
 
@@ -29,7 +29,7 @@ Learners can renew training without temporarily losing proof that they already c
 
 ## How It Works
 
-The learner opens an enrolled, completed course and chooses **Repeat course**. Mentingo starts fresh progress and opens the first lesson. Returning to the course continues that repetition. Ordinary review of completed materials remains a separate existing action.
+The learner opens an enrolled, completed course and chooses **Repeat course**. NextLearn starts fresh progress and opens the first lesson. Returning to the course continues that repetition. Ordinary review of completed materials remains a separate existing action.
 
 While repetition is underway, the course shows the accepted completion and repetition progress. Authorized manager details retain accepted results and additionally show how much of the repetition is complete. Reviewing another learner's accepted lesson results does not advance that learner's progress.
 

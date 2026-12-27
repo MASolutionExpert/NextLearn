@@ -36,7 +36,7 @@ async function main() {
   const raw = baseRaw + "\n" + assessmentRaw;
   const dataset: RegressionDataset = {
     version: 1,
-    name: "mentingo-core-ai-regression-catalogue",
+    name: "nextlearn-core-ai-regression-catalogue",
     cases: [...baseDataset.cases, ...assessmentDataset.cases],
   };
   validateDataset(dataset);

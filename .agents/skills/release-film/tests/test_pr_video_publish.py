@@ -17,7 +17,7 @@ sys.path.insert(0, str(CI))
 import pr_video_publish as publisher
 import release_assets
 
-REPOSITORY = 'Selleo/mentingo'
+REPOSITORY = 'MASolutionExpert/NextLearn'
 NUMBER = 2468
 HEAD_SHA = 'a' * 40
 BASE_SHA = 'b' * 40

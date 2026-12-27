@@ -280,10 +280,10 @@ describe("VideoPlayer keyboard shortcuts", () => {
     playerContainer.appendChild(controlButton);
 
     fireEvent.mouseLeave(playerContainer);
-    expect(playerContainer).toHaveClass("mentingo-video-player--controls-hidden");
+    expect(playerContainer).toHaveClass("nextlearn-video-player--controls-hidden");
 
     fireEvent.keyDown(controlButton, { key: " " });
-    expect(playerContainer).not.toHaveClass("mentingo-video-player--controls-hidden");
+    expect(playerContainer).not.toHaveClass("nextlearn-video-player--controls-hidden");
   });
 
   it("ignores shortcuts from interactive descendants", async () => {

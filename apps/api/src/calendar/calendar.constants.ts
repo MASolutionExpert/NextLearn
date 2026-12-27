@@ -46,7 +46,7 @@ export type CalendarOutboundSourceType =
 export type MicrosoftCalendarOutboundErrorCode = CalendarOutboundErrorCode;
 export type MicrosoftCalendarOutboundSourceType = CalendarOutboundSourceType;
 
-export const MANAGED_CALENDAR_NAME = "Mentingo";
+export const MANAGED_CALENDAR_NAME = "NextLearn";
 export const MICROSOFT_CALENDAR_NAME = MANAGED_CALENDAR_NAME;
 export const MICROSOFT_CALENDAR_DEFAULT_MARKER_PROPERTY =
   "String {8f1c0f91-9f8a-4f2e-9e2e-4c454e54494e} Name MentingoManaged";

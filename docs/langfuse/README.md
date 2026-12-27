@@ -20,7 +20,7 @@ Run results stay in Langfuse or ignored local reports under `experiment-runs/`; 
 
 ## Real Langfuse dataset experiments
 
-Copy `experiment.mentingo.example.json` to a private config. Set the Core repository,
+Copy `experiment.nextlearn.example.json` to a private config. Set the Core repository,
 Python and env-file paths. The example explicitly tests bundled repository prompts.
 Relative paths resolve against that config's directory. Python needs `python-dotenv`,
 `opentelemetry-sdk`, and `opentelemetry-exporter-otlp-proto-http`.

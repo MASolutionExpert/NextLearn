@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { cn } from "./utils";
 
-describe("cn with Mentingo design token utilities", () => {
+describe("cn with NextLearn design token utilities", () => {
   it("lets a later radius replace a design system radius", () => {
     expect(cn("rounded-mds-inner", "rounded-lg")).toBe("rounded-lg");
     expect(cn("rounded-lg", "rounded-mds-card")).toBe("rounded-mds-card");

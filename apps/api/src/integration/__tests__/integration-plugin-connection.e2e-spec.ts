@@ -236,7 +236,7 @@ describe("plugin connection (e2e)", () => {
         .where(eq(secrets.tenantId, admin.tenantId));
       expect(ownerSecrets.some((row) => row.secretName.startsWith("PHISHING_"))).toBe(false);
     });
-    it("checks Mentingo-to-plugin authentication and validates a signed callback without enrollment", async () => {
+    it("checks NextLearn-to-plugin authentication and validates a signed callback without enrollment", async () => {
       const { apiKey, admin } = await createApiKey({ isManaging: true });
       const [{ id }] = await dbAdmin
         .insert(tenants)

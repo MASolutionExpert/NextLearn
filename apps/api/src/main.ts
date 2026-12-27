@@ -136,8 +136,8 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle("Mentingo API")
-    .setDescription("This is the API documentation for Mentingo")
+    .setTitle("NextLearn API")
+    .setDescription("This is the API documentation for NextLearn")
     .setVersion(version)
     .build();
 

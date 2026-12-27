@@ -1,6 +1,6 @@
 # Architecture
 
-Mentingo is a pnpm + Turborepo monorepo with two applications and a set of shared packages. Everything is TypeScript.
+NextLearn is a pnpm + Turborepo monorepo with two applications and a set of shared packages. Everything is TypeScript.
 
 ## Components
 
@@ -71,7 +71,7 @@ flowchart TB
 | `@repo/scorm-export-generator`                   | Node-side SCORM 1.2 export package generator.            |
 | `@repo/scorm-export-runtime`                     | Standalone browser runtime for exported SCORM packages.  |
 | `@repo/email-templates`                          | Transactional email templates (React Email).             |
-| `@mentingo/performance-tests`                    | k6 suite: load, stress, spike, soak and mixed scenarios. |
+| `@nextlearn/performance-tests`                    | k6 suite: load, stress, spike, soak and mixed scenarios. |
 | `@repo/eslint-config`, `@repo/typescript-config` | Shared tooling configuration.                            |
 
 ## Multi-tenancy
@@ -96,7 +96,7 @@ Long-running work - imports, exports, SCORM package generation, email delivery, 
 
 ## Sizing and performance
 
-The `@mentingo/performance-tests` package runs realistic concurrent-user scenarios against a deployment:
+The `@nextlearn/performance-tests` package runs realistic concurrent-user scenarios against a deployment:
 
 ```bash
 pnpm perf:load     # steady-state load

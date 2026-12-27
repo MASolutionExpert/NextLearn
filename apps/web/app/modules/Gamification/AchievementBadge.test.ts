@@ -7,7 +7,7 @@ import {
 } from "./AchievementBadge";
 
 const COLORS: AchievementBadgeColor[] = [
-  "mentingo",
+  "nextlearn",
   "blue",
   "dark_blue",
   "indigo",
@@ -50,6 +50,6 @@ describe("getClosestBadgeColor", () => {
   });
 
   it.each(["#777777", "", "rgb(1, 2, 3)"])("falls back to the default for %j", (primaryColor) => {
-    expect(getClosestBadgeColor(primaryColor)).toBe("mentingo");
+    expect(getClosestBadgeColor(primaryColor)).toBe("nextlearn");
   });
 });

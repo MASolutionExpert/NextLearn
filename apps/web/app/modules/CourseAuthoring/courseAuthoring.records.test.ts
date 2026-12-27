@@ -574,7 +574,7 @@ describe("course authoring record projection", () => {
           taskId: "task-1",
           route: "writer",
           message: "The lesson draft is ready to review.",
-          planSteps: ["Research Mentingo", "Draft the lesson"],
+          planSteps: ["Research NextLearn", "Draft the lesson"],
           partId: "assistant:task-1:route:1",
         },
       },
@@ -592,7 +592,7 @@ describe("course authoring record projection", () => {
         taskId: "task-1",
         route: "writer",
         message: "The lesson draft is ready to review.",
-        planSteps: ["Research Mentingo", "Draft the lesson"],
+        planSteps: ["Research NextLearn", "Draft the lesson"],
         partId: "assistant:task-1:route:1",
       },
     ]);

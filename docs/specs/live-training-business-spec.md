@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Live Training lets organizations run scheduled instructor-led sessions inside Mentingo. Sessions can be online when LiveKit is configured, or offline for classroom, workshop, or external meeting delivery.
+Live Training lets organizations run scheduled instructor-led sessions inside NextLearn. Sessions can be online when LiveKit is configured, or offline for classroom, workshop, or external meeting delivery.
 
 For HR and L&D teams, Live Training supports blended learning: self-paced courses can be combined with trainer-led sessions, calendar scheduling, materials, attendance-related completion, and participant communication.
 
@@ -37,7 +37,7 @@ L&D teams can coordinate blended programs more reliably because scheduling, cour
 
 Administrators create a live training item with title, schedule, delivery type, hosts, location or online room behavior, participant visibility, and optional course links. Sessions can also be created from the calendar, which pre-fills scheduling context.
 
-Authorized editors can adjust key session details directly from the Live Training workspace. Valid inline changes, including maximum participant capacity, are saved when the editor leaves the field and are then reflected in the session data and connected calendar views. Once a session is waiting to start or in progress, Mentingo locks Live Training configuration and participant/material management until the session is finished, while hosts retain the controls needed to run it.
+Authorized editors can adjust key session details directly from the Live Training workspace. Valid inline changes, including maximum participant capacity, are saved when the editor leaves the field and are then reflected in the session data and connected calendar views. Once a session is waiting to start or in progress, NextLearn locks Live Training configuration and participant/material management until the session is finished, while hosts retain the controls needed to run it.
 
 When LiveKit is configured, online sessions expose join-room behavior. When it is not configured, online delivery is not selectable and offline sessions remain available. Hosts can start and end sessions. For course-linked offline sessions, ending the session can complete the linked lesson for enrolled learners.
 

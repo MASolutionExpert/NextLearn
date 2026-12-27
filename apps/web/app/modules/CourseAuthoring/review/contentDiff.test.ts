@@ -85,7 +85,7 @@ describe("diffContentBlocks", () => {
     const before =
       '<p data-authoring-block-id="a">Welcome to the course</p><p data-authoring-block-id="b">Old tips</p><h2 data-authoring-block-id="c">Summary</h2>';
     const after =
-      '<p data-authoring-block-id="a">Welcome to the Mentingo course</p><h2 data-authoring-block-id="c">Summary</h2><p>Next steps</p>';
+      '<p data-authoring-block-id="a">Welcome to the NextLearn course</p><h2 data-authoring-block-id="c">Summary</h2><p>Next steps</p>';
 
     expect(diffContentBlocks(before, after).map((entry) => entry.status)).toEqual([
       "modified",
@@ -97,8 +97,8 @@ describe("diffContentBlocks", () => {
 
   it("treats a rewritten block without ids as a modification, not remove plus add", () => {
     const entries = diffContentBlocks(
-      "<p>Mentingo helps teams learn together</p>",
-      "<p>Mentingo helps whole teams learn together quickly</p>",
+      "<p>NextLearn helps teams learn together</p>",
+      "<p>NextLearn helps whole teams learn together quickly</p>",
     );
     expect(entries.map((entry) => entry.status)).toEqual(["modified"]);
   });

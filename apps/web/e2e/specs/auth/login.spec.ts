@@ -99,7 +99,7 @@ test("visitor can open changelog for the current app version", async ({
   await expect(changelogLink).toBeVisible();
   await expect(changelogLink).toHaveAttribute(
     "href",
-    `https://github.com/Selleo/mentingo/blob/main/CHANGELOG.md#${version}`,
+    `https://github.com/MASolutionExpert/NextLearn/commits/main#${version}`,
   );
   await expect(changelogLink).toHaveAttribute("target", "_blank");
 });

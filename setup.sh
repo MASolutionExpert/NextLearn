@@ -43,7 +43,7 @@ cleanup_on_error() {
 trap cleanup_on_error ERR
 
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-echo -e "${BLUE}          Mentingo Development Environment Setup           ${NC}"
+echo -e "${BLUE}          NextLearn Development Environment Setup           ${NC}"
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
 

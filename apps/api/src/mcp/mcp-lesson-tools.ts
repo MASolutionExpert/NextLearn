@@ -346,7 +346,7 @@ export function registerMcpLessonTools(
     "create_ai_mentor_lesson",
     {
       description:
-        "Create an AI Mentor lesson using Mentingo's mentor and judge configuration validators.",
+        "Create an AI Mentor lesson using NextLearn's mentor and judge configuration validators.",
       inputSchema: asMcpInputSchema(McpToolSchemas.createAiMentorLessonInputSchema),
     },
     async ({

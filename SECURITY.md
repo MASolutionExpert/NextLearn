@@ -1,6 +1,6 @@
 # Security Policy
 
-Mentingo is used to run mandatory and compliance training inside organisations, so security reports are treated as a priority, not as ordinary issues.
+NextLearn is used to run mandatory and compliance training inside organisations, so security reports are treated as a priority, not as ordinary issues.
 
 ## Supported versions
 
@@ -10,16 +10,13 @@ Mentingo is used to run mandatory and compliance training inside organisations, 
 | 4.x (older minors) | ⚠️ Upgrade to the latest 4.x |
 | < 4.0              | ❌ Not supported             |
 
-We ship fixes on the latest released minor. If you are self-hosting, subscribe to [Releases](https://github.com/Selleo/mentingo/releases) to be notified.
+We ship fixes on the latest released minor. If you are self-hosting, subscribe to [Releases](https://github.com/MASolutionExpert/NextLearn/releases) to be notified.
 
 ## Reporting a vulnerability
 
 **Please do not open a public issue, discussion or pull request for a security problem.**
 
-Report it privately in one of two ways:
-
-1. [GitHub Private Vulnerability Reporting](https://github.com/Selleo/mentingo/security/advisories/new) - preferred.
-2. Email **security@mentingo.com**. <!-- ETAP 2: potwierdzić, że skrzynka istnieje i kto ją czyta; jeśli nie - podmienić na istniejący adres -->
+Contact the deployment administrator privately or use [private vulnerability reporting](https://github.com/MASolutionExpert/NextLearn/security/advisories/new) if enabled.
 
 Please include, as far as you can:
 
@@ -43,7 +40,7 @@ We will keep you updated during the process and, unless you prefer otherwise, cr
 
 **In scope:** the code in this repository - API, web app, packages, database schema and the deployment configuration published in `docs/`.
 
-**Out of scope:** third-party services you configure yourself (your AI provider, object storage, video CDN, payment processor, identity provider), vulnerabilities that require access to a server you already control, findings against `mentingo.com` marketing pages, and reports produced solely by an automated scanner without a demonstrated impact.
+**Out of scope:** third-party services you configure yourself (your AI provider, object storage, video CDN, payment processor, identity provider), vulnerabilities that require access to a server you already control, findings against `nextlearn.com` marketing pages, and reports produced solely by an automated scanner without a demonstrated impact.
 
 ## For self-hosting operators
 

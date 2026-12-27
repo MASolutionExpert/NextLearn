@@ -66,7 +66,7 @@ export class CourseScormExportService {
     { snapshot }: CourseScormPreparedExport,
     { tenantOrigin, onFileStaged }: CourseScormBuildPackageOptions = {},
   ): Promise<CourseScormBuiltPackage> {
-    const directory = await mkdtemp(path.join(tmpdir(), "mentingo-scorm-export-"));
+    const directory = await mkdtemp(path.join(tmpdir(), "nextlearn-scorm-export-"));
     const cleanup = () => rm(directory, { recursive: true, force: true });
 
     try {

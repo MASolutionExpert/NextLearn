@@ -1,6 +1,6 @@
 import { cn } from "~/lib/utils";
 
-// Sidebar look follows the Mentingo design system side menu; the active item uses the tenant colour.
+// Sidebar look follows the NextLearn design system side menu; the active item uses the tenant colour.
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-mds-focus-outline";
 

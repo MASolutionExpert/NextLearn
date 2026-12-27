@@ -1,6 +1,6 @@
 # Prompt Management Guide
 
-This guide provides a complete walkthrough for creating, building, and integrating prompts with LangFuse in the Mentingo application.
+This guide provides a complete walkthrough for creating, building, and integrating prompts with LangFuse in the NextLearn application.
 
 ---
 

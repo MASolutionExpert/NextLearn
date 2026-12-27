@@ -12,7 +12,7 @@ function getEnvVar(key, defaultValue) {
   return __ENV[key] !== undefined ? __ENV[key] : defaultValue;
 }
 
-const TEST_EMAIL_DOMAIN = getEnvVar("TEST_EMAIL_DOMAIN", "mentingo.local");
+const TEST_EMAIL_DOMAIN = getEnvVar("TEST_EMAIL_DOMAIN", "nextlearn.local");
 
 // Seeded user counts (must match what's in the database)
 // These match the defaults in bulk-users-seed.ts

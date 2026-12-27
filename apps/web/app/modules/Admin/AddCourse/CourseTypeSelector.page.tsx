@@ -15,7 +15,7 @@ import type { MetaFunction } from "@remix-run/react";
 import type { LucideIcon } from "lucide-react";
 
 type CourseTypeOption = {
-  id: "standard" | "scorm" | "mentingoPackage";
+  id: "standard" | "scorm" | "nextlearnPackage";
   href: string;
   icon: LucideIcon;
   testId: string;
@@ -35,10 +35,10 @@ const COURSE_TYPE_OPTIONS: CourseTypeOption[] = [
     testId: COURSE_TYPE_SELECTOR_HANDLES.SCORM_CARD,
   },
   {
-    id: "mentingoPackage",
+    id: "nextlearnPackage",
     href: "/admin/courses/import-package",
     icon: FolderUp,
-    testId: COURSE_TYPE_SELECTOR_HANDLES.MENTINGO_PACKAGE_CARD,
+    testId: COURSE_TYPE_SELECTOR_HANDLES.NEXTLEARN_PACKAGE_CARD,
   },
 ];
 

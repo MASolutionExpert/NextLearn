@@ -199,7 +199,7 @@ describe("Integration native archive export (e2e)", () => {
       "content-disposition": `attachment; filename="${ARCHIVED_COURSE_DOWNLOAD_FILENAME}"`,
     });
     expect(archive.manifest).toMatchObject({
-      format: "mentingo-package",
+      format: "nextlearn-package",
       kind: "course",
       rootId: course.id,
       courseIds: [course.id],

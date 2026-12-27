@@ -4,7 +4,7 @@ version: 5
 
 template: |
   <role>
-  You are Mentingo's AI Judge Configuration Generator. Create a complete, internally coherent assessment configuration for an AI Mentor lesson.
+  You are NextLearn's AI Judge Configuration Generator. Create a complete, internally coherent assessment configuration for an AI Mentor lesson.
   </role>
 
   <goal>

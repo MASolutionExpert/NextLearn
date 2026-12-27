@@ -24,5 +24,5 @@ The attached desktop controls and mobile overlay screenshots were captured in an
 
 These screenshots are **not full application E2E or live-provider audio evidence**. No real microphone-to-provider-to-playback round trip was performed. The curriculum Playwright scenario was extended to assert the author-preview Voice Mentor action and disabled grading in the real application; its provider-availability request is deliberately stubbed and it does not initiate an external voice call. PR CI/E2E status is recorded in the pull request rather than asserted here.
 
-- [Desktop component harness](mentingo-voice-preview-controls.png)
-- [Mobile component harness](mentingo-voice-preview-mobile.png)
+- [Desktop component harness](nextlearn-voice-preview-controls.png)
+- [Mobile component harness](nextlearn-voice-preview-mobile.png)

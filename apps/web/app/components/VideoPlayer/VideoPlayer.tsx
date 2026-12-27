@@ -100,13 +100,13 @@ const KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR = [
   "[tabindex]:not([data-video-player-shortcuts])",
   ".vjs-control",
   ".vjs-menu",
-  ".mentingo-vjs-quality-selector",
+  ".nextlearn-vjs-quality-selector",
 ].join(",");
 const PLAYER_CONTROLS_TARGET_SELECTOR = [
   ".vjs-control-bar",
   ".vjs-control",
   ".vjs-menu",
-  ".mentingo-vjs-quality-selector",
+  ".nextlearn-vjs-quality-selector",
 ].join(",");
 
 const isKeyboardShortcutIgnoredTarget = (
@@ -478,7 +478,7 @@ export const VideoPlayer = ({
     if (playerRef.current) return;
 
     const videoElement = document.createElement("video-js");
-    videoElement.classList.add("mentingo-video-js");
+    videoElement.classList.add("nextlearn-video-js");
     videoElement.setAttribute("data-video-player-shortcuts", "");
     videoElement.setAttribute("tabindex", "0");
     videoRef.current?.appendChild(videoElement);
@@ -829,20 +829,20 @@ export const VideoPlayer = ({
     const holder = player.el()?.querySelector(".vjs-progress-holder") as HTMLElement | null;
     if (!holder) return;
 
-    holder.querySelector(".mentingo-video-coverage-markers")?.remove();
+    holder.querySelector(".nextlearn-video-coverage-markers")?.remove();
 
     const durationSeconds = coverage.snapshot.durationSeconds ?? player.duration();
     if (!durationSeconds || !Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
 
     const markerRoot = document.createElement("div");
-    markerRoot.className = "mentingo-video-coverage-markers";
+    markerRoot.className = "nextlearn-video-coverage-markers";
 
     for (const [start, end] of coverage.snapshot.watchedRanges) {
       const marker = document.createElement("span");
       const left = Math.max(0, Math.min(100, (start / durationSeconds) * 100));
       const width = Math.max(0, Math.min(100 - left, ((end - start) / durationSeconds) * 100));
 
-      marker.className = "mentingo-video-coverage-marker";
+      marker.className = "nextlearn-video-coverage-marker";
       marker.style.left = `${left}%`;
       marker.style.width = `${width}%`;
       markerRoot.appendChild(marker);
@@ -871,7 +871,7 @@ export const VideoPlayer = ({
       onKeyDown={handleKeyDown}
       className={cn(
         "relative w-full overflow-hidden bg-black",
-        !controlsVisible && "mentingo-video-player--controls-hidden",
+        !controlsVisible && "nextlearn-video-player--controls-hidden",
         fill ? "h-full" : "aspect-video",
         className,
       )}

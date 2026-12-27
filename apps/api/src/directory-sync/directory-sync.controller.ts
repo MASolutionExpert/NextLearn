@@ -111,7 +111,7 @@ export class DirectorySyncController {
 
   @Post("connection/verification")
   @RequirePermission(PERMISSIONS.DIRECTORY_SYNC_MANAGE)
-  @ApiOperation({ summary: "Check that Mentingo can read the customer's directory" })
+  @ApiOperation({ summary: "Check that NextLearn can read the customer's directory" })
   @Validate({
     request: [providerParam],
     response: baseResponse(directorySyncConnectionResponseSchema),
@@ -179,7 +179,7 @@ export class DirectorySyncController {
 
   @Put("connection/group-mappings")
   @RequirePermission(PERMISSIONS.DIRECTORY_SYNC_MANAGE)
-  @ApiOperation({ summary: "Replace the directory group to Mentingo group mappings" })
+  @ApiOperation({ summary: "Replace the directory group to NextLearn group mappings" })
   @Validate({
     request: [providerParam, { type: "body", schema: replaceDirectorySyncGroupMappingsSchema }],
     response: baseResponse(directorySyncConnectionResponseSchema),

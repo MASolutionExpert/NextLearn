@@ -143,7 +143,7 @@
       "get": {
         "operationId": "IntegrationController_phishingConnectionStatus",
         "summary": "Verify tenant phishing connectivity",
-        "description": "Checks that Mentingo can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.",
+        "description": "Checks that NextLearn can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1279,7 +1279,7 @@
       "post": {
         "operationId": "IntegrationController_createUser",
         "summary": "Create user via integration API",
-        "description": "Creates a new user inside the tenant selected by X-Tenant-Id.\n\nProvide the user payload in the request body. The response returns the created user ID so your external system can persist the Mentingo mapping.\n\nFails with 409 user.error.userLimitReached when the tenant's user capacity is reached.",
+        "description": "Creates a new user inside the tenant selected by X-Tenant-Id.\n\nProvide the user payload in the request body. The response returns the created user ID so your external system can persist the NextLearn mapping.\n\nFails with 409 user.error.userLimitReached when the tenant's user capacity is reached.",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1557,7 +1557,7 @@
       "delete": {
         "operationId": "IntegrationController_deleteUser",
         "summary": "Delete user via integration API",
-        "description": "Deletes the tenant user identified by userId.\n\nUse this when your source-of-truth system has deprovisioned a user and Mentingo access should be removed as part of lifecycle automation.",
+        "description": "Deletes the tenant user identified by userId.\n\nUse this when your source-of-truth system has deprovisioned a user and NextLearn access should be removed as part of lifecycle automation.",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1613,7 +1613,7 @@
       "get": {
         "operationId": "IntegrationController_getGroups",
         "summary": "List groups for integration",
-        "description": "Returns groups from the tenant selected by X-Tenant-Id.\n\nSupports keyword filtering, sorting, and pagination so your integration can resolve external groups to Mentingo group IDs before assignment or enrollment operations.",
+        "description": "Returns groups from the tenant selected by X-Tenant-Id.\n\nSupports keyword filtering, sorting, and pagination so your integration can resolve external groups to NextLearn group IDs before assignment or enrollment operations.",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -2288,7 +2288,7 @@
       "post": {
         "operationId": "IntegrationNativeArchiveController_startCourseArchiveExport",
         "summary": "Start a native archive export of a course",
-        "description": "Queues a native archive (mentingo-package zip) export of a course in the tenant selected by X-Tenant-Id and returns the job id. Poll GET /integration/native-archive/jobs/:jobId until the job completes, then download the archive.\n\nRequires a managing tenant key whose owner has the course export permission.",
+        "description": "Queues a native archive (nextlearn-package zip) export of a course in the tenant selected by X-Tenant-Id and returns the job id. Poll GET /integration/native-archive/jobs/:jobId until the job completes, then download the archive.\n\nRequires a managing tenant key whose owner has the course export permission.",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -2603,7 +2603,7 @@
       "get": {
         "operationId": "IntegrationContentMarketplaceController_checkContentMarketplaceConnection",
         "summary": "Verify tenant content marketplace connectivity",
-        "description": "Checks that Mentingo can authenticate to the configured content marketplace plugin and reports whether the marketplace is enabled for the tenant. Requires a managing tenant key with tenant management permission. No credentials are returned.",
+        "description": "Checks that NextLearn can authenticate to the configured content marketplace plugin and reports whether the marketplace is enabled for the tenant. Requires a managing tenant key with tenant management permission. No credentials are returned.",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -2742,8 +2742,8 @@
     }
   },
   "info": {
-    "title": "Mentingo API",
-    "description": "This is the API documentation for Mentingo",
+    "title": "NextLearn API",
+    "description": "This is the API documentation for NextLearn",
     "version": "v0.0.0",
     "contact": {}
   },

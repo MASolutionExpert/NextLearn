@@ -44,7 +44,7 @@ For listening-based training, creators upload an audio file into a content lesso
 
 Audio uses the existing lesson resources rather than a separate podcast lesson type. Upload progress and failures remain visible in the existing upload queue, and playback errors appear beside the player. Supported containers/codecs and browser limitations are documented in `docs/content-lesson-audio.md`. Audio does not introduce a listening-percentage completion requirement; normal content-lesson completion rules remain in place.
 
-When the selected language is the course base language, creators can change the curriculum structure. In non-base languages, structural controls are locked and the workflow focuses on translation-friendly edits. Mentingo uses this distinction to keep localized courses aligned without blocking content translation.
+When the selected language is the course base language, creators can change the curriculum structure. In non-base languages, structural controls are locked and the workflow focuses on translation-friendly edits. NextLearn uses this distinction to keep localized courses aligned without blocking content translation.
 
 Some lesson types depend on broader platform configuration or course type. The UI shows the available options for the current course, and the API protects curriculum mutations with course update permissions.
 

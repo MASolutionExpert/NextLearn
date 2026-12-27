@@ -100,7 +100,7 @@ describe("mapGoogleCalendarEvent", () => {
     expect(mapGoogleCalendarEvent(cancelledEvent, CALENDAR_TIMEZONE)).toBeNull();
   });
 
-  it("excludes Mentingo-managed Google copies from inbound import", () => {
+  it("excludes NextLearn-managed Google copies from inbound import", () => {
     expect(
       mapGoogleCalendarEvent(
         event({

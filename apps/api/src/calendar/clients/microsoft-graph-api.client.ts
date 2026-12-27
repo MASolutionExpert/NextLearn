@@ -22,7 +22,7 @@ import type {
 
 const MICROSOFT_AUTHORITY = "https://login.microsoftonline.com/common/oauth2/v2.0";
 const MICROSOFT_GRAPH = "https://graph.microsoft.com/v1.0";
-export const MICROSOFT_MENTINGO_MARKER_PROPERTY = MICROSOFT_CALENDAR_DEFAULT_MARKER_PROPERTY;
+export const MICROSOFT_NEXTLEARN_MARKER_PROPERTY = MICROSOFT_CALENDAR_DEFAULT_MARKER_PROPERTY;
 const MICROSOFT_CALENDAR_SCOPES = ["User.Read", "Calendars.ReadWrite", "offline_access"];
 
 type MicrosoftGraphErrorResponse = {
@@ -360,7 +360,7 @@ export class MicrosoftGraphApiClient {
   private getMarkerProperty() {
     return (
       this.configService.get<string>(
-        "microsoft_authorization.MICROSOFT_MENTINGO_MARKER_PROPERTY",
+        "microsoft_authorization.MICROSOFT_NEXTLEARN_MARKER_PROPERTY",
       ) ?? MICROSOFT_CALENDAR_DEFAULT_MARKER_PROPERTY
     );
   }

@@ -99,10 +99,10 @@ class RenderTest(unittest.TestCase):
 
     def test_tutorial_caption_uses_the_configured_display_face(self):
         data=copy.deepcopy(self.data)
-        data.update(mode='tutorial',frameTheme='mentingo',
+        data.update(mode='tutorial',frameTheme='nextlearn',
                     captionFont=self.data['font'])
         data['chapters'][0]['id']='fixture'
-        data['chapters'][0]['prs']=['https://github.com/Selleo/mentingo/blob/'+'a'*40+'/docs/specs/category-management-business-spec.md']
+        data['chapters'][0]['prs']=['https://github.com/MASolutionExpert/NextLearn/blob/'+'a'*40+'/docs/specs/category-management-business-spec.md']
         data['chapters'][0].pop('captions')
         data['chapters'][0]['srt']='caption-words.srt'
         (self.root/'caption-words.srt').write_text('1\n00:00:00,100 --> 00:00:00,800\nCaption.\n')
@@ -117,18 +117,18 @@ class RenderTest(unittest.TestCase):
         self.assertIn('fontfile=caption.ttf',render_demo.step_filter(
             self.root/'body.txt','A clear caption.',0,2,branded=True,font='caption.ttf'))
 
-    def test_mentingo_captions_have_no_accent_bar(self):
+    def test_nextlearn_captions_have_no_accent_bar(self):
         branded = render_demo.step_filter(self.root/'branded-label.txt','One visible step.',0,2,branded=True)
         self.assertNotIn('drawbox',branded)
         self.assertIn('fontcolor=0x222949',branded)
         self.assertIn('drawbox',render_demo.step_filter(self.root/'release-label.txt','Release step.',0,2))
 
-    def test_mentingo_frame_preserves_full_viewport_and_rounded_corners(self):
+    def test_nextlearn_frame_preserves_full_viewport_and_rounded_corners(self):
         data = copy.deepcopy(self.data)
-        data.update(mode='tutorial', frameTheme='mentingo', colors={'frame':'#222949','accent':'#4796fd'})
+        data.update(mode='tutorial', frameTheme='nextlearn', colors={'frame':'#222949','accent':'#4796fd'})
         data['chapters'][0].update(id='sample-flow', prs=['https://github.com/example/project/blob/abc/docs/spec.md'])
         plan = load_plan(self.plan(data, 'branded-input.json'), enforce_duration=False)
-        self.assertEqual(plan['frame_theme'], 'mentingo')
+        self.assertEqual(plan['frame_theme'], 'nextlearn')
         out = self.root/'branded-render'
         render(plan, out, jobs=1)
         pixels = self.frame(out/'demo.mp4', 0, 'null', 'rgb24')
@@ -153,7 +153,7 @@ class RenderTest(unittest.TestCase):
 
     def test_release_intro_is_both_frame_zero_and_the_poster(self):
         data = copy.deepcopy(self.data)
-        data.update(mode='release', frameTheme='mentingo', releaseTag='v4.38.1')
+        data.update(mode='release', frameTheme='nextlearn', releaseTag='v4.38.1')
         plan = load_plan(self.plan(data, 'release-input.json'), enforce_duration=False)
         self.assertEqual(plan['segments'][0]['release_tag'], 'v4.38.1')
         self.assertNotIn('opening', plan['segments'][0])
@@ -168,24 +168,24 @@ class RenderTest(unittest.TestCase):
         self.assertLess(self.difference(first, poster), 4)
         self.assertGreater(self.difference(first, self.frame(out/'demo.mp4', 2.5, 'scale=160:90')), 8)
 
-    def test_pr_film_uses_the_mentingo_frame_with_pr_provenance(self):
+    def test_pr_film_uses_the_nextlearn_frame_with_pr_provenance(self):
         data = copy.deepcopy(self.data)
-        data.update(mode='pull-request', frameTheme='mentingo', captionFont=self.data['font'])
+        data.update(mode='pull-request', frameTheme='nextlearn', captionFont=self.data['font'])
         chapter = data['chapters'][0]
-        chapter['prs'] = ['https://github.com/Selleo/mentingo/pull/2310']
+        chapter['prs'] = ['https://github.com/MASolutionExpert/NextLearn/pull/2310']
         data['chapters'].append(dict(copy.deepcopy(chapter), title='Confirm the result'))
         plan = load_plan(self.plan(data, 'pr-video-input.json'), enforce_duration=False)
         cards = [segment for segment in plan['segments'] if segment['kind'] == 'card']
         self.assertEqual(len(cards), 2)
         self.assertTrue(all(card['source'] == self.root/'capture.mp4' for card in cards))
-        self.assertEqual(plan['frame_theme'], 'mentingo')
+        self.assertEqual(plan['frame_theme'], 'nextlearn')
         self.assertEqual(plan['caption_font'], plan['font'])
         self.assertEqual(plan['chapters'][0]['prs'], chapter['prs'])
         output = self.root/'pr-video-render'
         render(plan, output)
         corner = self.frame(output/'demo.mp4', 2.5, 'crop=8:8:24:24', 'rgb24')
         self.assertGreater(min(corner), 170)
-        chapter['prs'] = ['https://github.com/Selleo/mentingo/blob/abc/docs/spec.md']
+        chapter['prs'] = ['https://github.com/MASolutionExpert/NextLearn/blob/abc/docs/spec.md']
         with self.assertRaisesRegex(ValueError, 'real GitHub PR URLs'):
             load_plan(self.plan(data, 'pr-with-spec-source.json'), enforce_duration=False)
 
@@ -194,7 +194,7 @@ class RenderTest(unittest.TestCase):
         data['mode'] = 'tutorial'
         chapter = data['chapters'][0]
         chapter['id'] = 'create-path'
-        chapter['prs'] = ['https://github.com/Selleo/mentingo/blob/' + 'a' * 40 + '/docs/specs/learning-paths-business-spec.md']
+        chapter['prs'] = ['https://github.com/MASolutionExpert/NextLearn/blob/' + 'a' * 40 + '/docs/specs/learning-paths-business-spec.md']
         prepared = load_plan(self.plan(data, 'tutorial-input.json'), enforce_duration=False)
         self.assertEqual(prepared['chapters'][0]['id'], 'create-path')
         # Tutorial provenance is explicit; a release plan still requires real PR URLs.

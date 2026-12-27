@@ -2,7 +2,7 @@ import videojs from "video.js";
 
 type VideoJSType = ReturnType<typeof videojs>;
 
-const HLS_QUALITY_CONTROL_NAME = "MentingoHlsQualityControl";
+const HLS_QUALITY_CONTROL_NAME = "NextLearnHlsQualityControl";
 const HLS_QUALITY_CONTROL_INDEX = 13;
 
 let registered = false;
@@ -15,7 +15,7 @@ export const registerHlsQualityControlComponent = () => {
   class HlsQualityControlComponent extends Component {
     createEl() {
       return videojs.dom.createEl("div", {
-        className: "mentingo-vjs-quality-selector-host vjs-hidden",
+        className: "nextlearn-vjs-quality-selector-host vjs-hidden",
       });
     }
   }

@@ -30,7 +30,7 @@ export const options = {
   ext: {
     loadimpact: {
       projectID: parseInt(getEnvVar("K6_CLOUD_PROJECT_ID", "3498765")),
-      name: getEnvVar("K6_CLOUD_TEST_NAME", "Mentingo Load Test - Sustained Users"),
+      name: getEnvVar("K6_CLOUD_TEST_NAME", "NextLearn Load Test - Sustained Users"),
       distribution: {
         "amazon:de:frankfurt": { loadZone: "amazon:de:frankfurt", percent: 100 },
       },

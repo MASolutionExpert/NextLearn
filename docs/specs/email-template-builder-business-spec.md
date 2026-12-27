@@ -2,9 +2,9 @@
 
 ## Business Overview
 
-The Email Template Builder lets organization administrators customize Mentingo's existing notification emails without writing HTML. Administrators can copy a read-only default email, adjust structured content and translations on the visual canvas, send a test with representative data, and publish it as the organization's override for a specific notification event.
+The Email Template Builder lets organization administrators customize NextLearn's existing notification emails without writing HTML. Administrators can copy a read-only default email, adjust structured content and translations on the visual canvas, send a test with representative data, and publish it as the organization's override for a specific notification event.
 
-The feature is intended for structured learning and account notifications rather than marketing campaigns. It helps HR and L&D teams keep learner communications on-brand, understandable, and multilingual while preserving Mentingo's existing recipients, triggers, and event data.
+The feature is intended for structured learning and account notifications rather than marketing campaigns. It helps HR and L&D teams keep learner communications on-brand, understandable, and multilingual while preserving NextLearn's existing recipients, triggers, and event data.
 
 ## Who Uses It
 
@@ -29,7 +29,7 @@ Administrators can improve the clarity and identity of operational emails withou
 
 ## How It Works
 
-Administrators open Email templates from the Manage navigation group. The paginated list shows organization-owned templates first, followed by Mentingo's read-only defaults with a System badge. Opening a system template lets an administrator inspect its content and variables, preview it, and copy it into an editable draft. An existing custom template can also be duplicated without changing the active email.
+Administrators open Email templates from the Manage navigation group. The paginated list shows organization-owned templates first, followed by NextLearn's read-only defaults with a System badge. Opening a system template lets an administrator inspect its content and variables, preview it, and copy it into an editable draft. An existing custom template can also be duplicated without changing the active email.
 
 The editor presents a visual email canvas alongside a block palette and searchable event variables. Administrators drag new blocks to insertion points, move existing blocks with drag handles, or use plus buttons between blocks. Selecting text enables floating formatting controls; selecting buttons, images, or spacers exposes settings on the right. Compact controls duplicate, remove, or move blocks without dragging. Variables can be dragged into editable text and supported settings fields. Clicking a variable inserts at the selected text cursor, or creates a text block when no text block is selected. Valid event variables are highlighted in primary color only in the editor; this highlighting is not stored in email content. The editing canvas supports desktop and 375px mobile widths and displays tenant branding. Preview hides both side panels and block-editing controls so administrators can inspect the current canvas without distractions.
 
@@ -43,7 +43,7 @@ When new email tags no longer match an active automation, publication shows the 
 
 The editor offers only the variables supplied by that event, with sample values for test email. Dynamic variables have visible descriptions in both the sidebar and insertion dropdown, explaining when text disappears or changes with the deadline, course context, or certificate state. Deadline reminders and certificate notices include variables for localized wording computed when the email is sent. They reflect the actual days remaining, certificate availability, and whether a certificate expired or was manually reset. Unchanged wording in previously copied defaults is resolved the same way during rendering; custom wording is preserved. The administrator can save incomplete work as a draft. Publishing requires a complete base-language subject and body plus valid block settings, links, images, and variables. Complete additional translations become active at the same time; incomplete translations use the base language for recipients.
 
-Sending now resolves the published tenant override for the notification event. If none exists, Mentingo preserves the existing code-defined email and its conditional content. The existing event handlers still control recipients, notification settings, and trigger timing. Custom rendering uses actual event values and selects one complete translation for both subject and body, falling back directly to the template's base language.
+Sending now resolves the published tenant override for the notification event. If none exists, NextLearn preserves the existing code-defined email and its conditional content. The existing event handlers still control recipients, notification settings, and trigger timing. Custom rendering uses actual event values and selects one complete translation for both subject and body, falling back directly to the template's base language.
 
 Administrators can request a test of unsaved content with sample data, sent only to their own authenticated email address. The request validates content and language without rendering or downloading images. Rendering and sending run in a tenant-scoped background job; accepting the request means it was queued, not delivered. Requests are limited to five per minute through the existing rate-limit system, and jobs retry transient failures up to three attempts.
 

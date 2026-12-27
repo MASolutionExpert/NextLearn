@@ -237,7 +237,7 @@ export class CompetenciesService {
 
   /**
    * One person's competencies. Course completions are reconciled first when any shown competency
-   * depends on a course, so the standings never lag behind Mentingo.
+   * depends on a course, so the standings never lag behind NextLearn.
    */
   async getSubjectCompetencies(
     actor: CurrentUserType,

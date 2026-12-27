@@ -2,7 +2,7 @@ import { cn } from "~/lib/utils";
 
 import type { ReactNode } from "react";
 
-// Mentingo design system segmented control: a white bar as high as a large button (46px) with a
+// NextLearn design system segmented control: a white bar as high as a large button (46px) with a
 // row of options filling it, e.g. switching the courses page between catalogue and table. Options
 // keep the same 14px semibold text in every state, so the bar does not change width; the selected
 // one is tinted with the tenant colour. Labels and counts never wrap; when the options do not fit,

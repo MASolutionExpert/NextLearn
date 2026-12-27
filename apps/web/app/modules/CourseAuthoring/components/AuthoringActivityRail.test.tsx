@@ -258,7 +258,7 @@ describe("AuthoringActivityRail asset decisions", () => {
   it.each([
     ["route_working", "Reading your request…"],
     ["planning", "Planning your course…"],
-    ["writing", "Generating your lesson…"],
+    ["writing", "Generating your content item…"],
     ["editing", "Updating your course…"],
     ["asset_working", "Creating a visual…"],
     ["source_working", "Searching sources…"],
@@ -298,7 +298,7 @@ describe("AuthoringActivityRail asset decisions", () => {
     renderWith().render(
       <AuthoringActivityRail
         compact
-        planSteps={["Research Mentingo", "Plan the outline", "Draft the lessons"]}
+        planSteps={["Research NextLearn", "Plan the outline", "Draft the lessons"]}
         tasks={[
           {
             taskId: "task-1",
@@ -324,7 +324,7 @@ describe("AuthoringActivityRail asset decisions", () => {
     expect(screen.getByText("Live work")).toBeVisible();
     expect(screen.getByText("Planning the course outline…")).toBeVisible();
     await user.click(screen.getByRole("button", { name: /Live work/ }));
-    expect(screen.getByText("Research Mentingo")).toBeVisible();
+    expect(screen.getByText("Research NextLearn")).toBeVisible();
     expect(screen.getByText("Plan the outline")).toBeVisible();
     expect(screen.getByText("Draft the lessons")).toBeVisible();
   });
@@ -815,7 +815,7 @@ describe("AuthoringActivityRail live work", () => {
               display: "First web search",
               status: "completed",
               result: {
-                query: "Mentingo authoring workflow: first query?",
+                query: "NextLearn authoring workflow: first query?",
                 sourceCount: 2,
                 sources: [{ url: "https://example.com/docs", title: "Fetched documentation" }],
               },
@@ -830,8 +830,8 @@ describe("AuthoringActivityRail live work", () => {
               display: "Second web search",
               status: "completed",
               result: {
-                query: "Mentingo authoring workflow: second query?",
-                queries: ["Earlier saved query", "Mentingo authoring workflow: first query?"],
+                query: "NextLearn authoring workflow: second query?",
+                queries: ["Earlier saved query", "NextLearn authoring workflow: first query?"],
                 sourceCount: 3,
                 sources: [
                   { url: "https://example.com/docs", title: "Fetched documentation" },
@@ -865,8 +865,8 @@ describe("AuthoringActivityRail live work", () => {
         .getAllByRole("listitem")
         .map((item) => item.textContent),
     ).toEqual([
-      "Mentingo authoring workflow: first query?",
-      "Mentingo authoring workflow: second query?",
+      "NextLearn authoring workflow: first query?",
+      "NextLearn authoring workflow: second query?",
       "Earlier saved query",
     ]);
   });
@@ -1039,8 +1039,8 @@ describe("AuthoringActivityRail live work", () => {
     expect(screen.getByText(/2 of 2 chapters planned/)).toBeVisible();
     expect(screen.getByText("Foundations")).toBeVisible();
     expect(screen.getByText("Practice")).toBeVisible();
-    expect(screen.getByText("3 lessons")).toBeVisible();
-    expect(screen.getByText("2 lessons")).toBeVisible();
+    expect(screen.getByText("3 content items")).toBeVisible();
+    expect(screen.getByText("2 content items")).toBeVisible();
     expect(screen.getAllByText("planned")).toHaveLength(2);
     expect(screen.queryByText("in progress")).toBeNull();
     expect(screen.getAllByRole("button", { name: /Live work/ })).toHaveLength(1);
@@ -1125,11 +1125,11 @@ describe("AuthoringActivityRail live work", () => {
 
     await user.click(screen.getByRole("button", { name: /Live work/ }));
     expect(screen.getByText("Foundations")).toBeVisible();
-    expect(screen.getByText("1 of 2 lessons complete in this chapter")).toBeVisible();
+    expect(screen.getByText("1 of 2 content items complete in this chapter")).toBeVisible();
     expect(screen.getAllByText("Practice the basics").length).toBeGreaterThan(0);
     expect(screen.getByTestId("course-authoring-tool-lesson-search")).toBeVisible();
     expect(screen.getByText("Foundations lesson research")).toBeVisible();
-    expect(screen.queryByText("Generating your lesson…")).toBeNull();
+    expect(screen.queryByText("Generating your content item…")).toBeNull();
     expect(screen.getAllByRole("button", { name: /Live work/ })).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: "Stop request" })).toHaveLength(1);
 
@@ -1176,7 +1176,7 @@ describe("AuthoringActivityRail live work", () => {
     expect(screen.getByText("Lesson 2")).toBeVisible();
     expect(screen.getByText("Lesson 3")).toBeVisible();
     expect(screen.queryByText("Lesson 4")).toBeNull();
-    expect(screen.getByText("+17 more lessons running")).toBeVisible();
+    expect(screen.getByText("+17 more content items running")).toBeVisible();
   });
 });
 

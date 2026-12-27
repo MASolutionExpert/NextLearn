@@ -49,7 +49,7 @@ export const buildCalendarFeed = (events: FeedEventFixture[]) =>
   [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Mentingo//Calendar subscription tests//EN",
+    "PRODID:-//NextLearn//Calendar subscription tests//EN",
     ...events.flatMap((event) => {
       const startsAt = getFixtureStart(event.startsInDays);
       const endsAt = new Date(startsAt.getTime() + 3_600_000);

@@ -228,7 +228,7 @@ export async function validateAudioUpload(
 
   assertAudioSize(file.buffer.length);
 
-  const directory = await mkdtemp(path.join(tmpdir(), "mentingo-audio-"));
+  const directory = await mkdtemp(path.join(tmpdir(), "nextlearn-audio-"));
 
   try {
     const filePath = path.join(directory, "upload");

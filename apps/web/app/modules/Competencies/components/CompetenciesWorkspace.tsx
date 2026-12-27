@@ -72,7 +72,7 @@ export function CompetenciesWorkspace({ capabilities }: CompetenciesWorkspacePro
     ? projectProfileDraft(profileDraft, trackEditor?.track)
     : trackEditor?.track;
   const stateBreadcrumbs = [
-    { title: "Mentingo", href: "/dashboard" },
+    { title: "NextLearn", href: "/dashboard" },
     { title: t("competencies.title"), href: "/competencies" },
   ];
   if (isPending)

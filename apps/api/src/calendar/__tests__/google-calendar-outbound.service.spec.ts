@@ -21,7 +21,7 @@ const connection = (overrides: Partial<CalendarConnection> = {}) =>
     provider: CALENDAR_PROVIDERS.GOOGLE,
     outboundSyncEnabled: true,
     outboundStatus: CALENDAR_OUTBOUND_STATUSES.QUEUED,
-    outboundCalendarId: "mentingo-calendar",
+    outboundCalendarId: "nextlearn-calendar",
     outboundErrorCode: null,
     ...overrides,
   }) as CalendarConnection;
@@ -94,7 +94,7 @@ describe("GoogleCalendarOutboundService", () => {
     calendarConnectionRepository.getOutboundMapping.mockResolvedValue(null);
     calendarConnectionRepository.listOutboundMappings.mockResolvedValue([]);
     googleCalendarAccessTokenService.getAccessToken.mockResolvedValue("access-token");
-    googleCalendarApiClient.getCalendar.mockResolvedValue({ id: "mentingo-calendar" });
+    googleCalendarApiClient.getCalendar.mockResolvedValue({ id: "nextlearn-calendar" });
     googleCalendarApiClient.createEvent.mockResolvedValue({ id: "google-event-1" });
     googleCalendarApiClient.updateEvent.mockResolvedValue(undefined);
   });
@@ -102,15 +102,15 @@ describe("GoogleCalendarOutboundService", () => {
   it("exports a live training as a marked timed event and stores the mapping", async () => {
     calendarConnectionRepository.listOutboundCandidates.mockResolvedValue([liveTraining()]);
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.createEvent).toHaveBeenCalledWith(
       "access-token",
-      "mentingo-calendar",
+      "nextlearn-calendar",
       expect.stringMatching(GOOGLE_EVENT_ID_PATTERN),
       {
         summary: "Onboarding live training",
-        description: "Bring your questions\n\nThis session is managed in Mentingo.",
+        description: "Bring your questions\n\nThis session is managed in NextLearn.",
         start: { dateTime: "2026-07-22T09:00:00.000Z", timeZone: "Europe/Warsaw" },
         end: { dateTime: "2026-07-22T10:00:00.000Z", timeZone: "Europe/Warsaw" },
         location: "Room 4",
@@ -133,11 +133,11 @@ describe("GoogleCalendarOutboundService", () => {
   it("exports course due dates as all-day events in the course timezone", async () => {
     calendarConnectionRepository.listOutboundCandidates.mockResolvedValue([courseDueDate()]);
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.createEvent).toHaveBeenCalledWith(
       "access-token",
-      "mentingo-calendar",
+      "nextlearn-calendar",
       expect.any(String),
       expect.objectContaining({
         start: { date: "2026-07-25" },
@@ -147,7 +147,7 @@ describe("GoogleCalendarOutboundService", () => {
     );
     expect(googleCalendarApiClient.createEvent).toHaveBeenCalledWith(
       "access-token",
-      "mentingo-calendar",
+      "nextlearn-calendar",
       expect.any(String),
       expect.not.objectContaining({ location: expect.anything() }),
     );
@@ -159,11 +159,11 @@ describe("GoogleCalendarOutboundService", () => {
       externalEventId: "google-event-1",
     });
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.updateEvent).toHaveBeenCalledWith(
       "access-token",
-      "mentingo-calendar",
+      "nextlearn-calendar",
       "google-event-1",
       expect.objectContaining({ summary: "Onboarding live training" }),
     );
@@ -179,7 +179,7 @@ describe("GoogleCalendarOutboundService", () => {
       new GoogleCalendarApiError("Not found", false, 404),
     );
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.createEvent).toHaveBeenCalled();
     expect(calendarConnectionRepository.upsertOutboundMapping).toHaveBeenCalledWith(
@@ -190,8 +190,8 @@ describe("GoogleCalendarOutboundService", () => {
   it("creates the same Google event ID for a commitment on every run", async () => {
     calendarConnectionRepository.listOutboundCandidates.mockResolvedValue([liveTraining()]);
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     const [firstEventId, secondEventId] = googleCalendarApiClient.createEvent.mock.calls.map(
       (call) => call[2],
@@ -205,12 +205,12 @@ describe("GoogleCalendarOutboundService", () => {
       new GoogleCalendarApiError("Duplicate", false, 409),
     );
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     const eventId = googleCalendarApiClient.createEvent.mock.calls[0][2];
     expect(googleCalendarApiClient.updateEvent).toHaveBeenCalledWith(
       "access-token",
-      "mentingo-calendar",
+      "nextlearn-calendar",
       eventId,
       expect.objectContaining({ summary: "Onboarding live training", status: "confirmed" }),
     );
@@ -223,7 +223,7 @@ describe("GoogleCalendarOutboundService", () => {
     );
   });
 
-  it("deletes exported events that are no longer Mentingo commitments", async () => {
+  it("deletes exported events that are no longer NextLearn commitments", async () => {
     calendarConnectionRepository.listOutboundMappings.mockResolvedValue([
       {
         id: "mapping-1",
@@ -233,35 +233,35 @@ describe("GoogleCalendarOutboundService", () => {
       },
     ]);
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.deleteEvent).toHaveBeenCalledWith(
       "access-token",
-      "mentingo-calendar",
+      "nextlearn-calendar",
       "google-event-stale",
     );
     expect(calendarConnectionRepository.deleteOutboundMapping).toHaveBeenCalledWith("mapping-1");
   });
 
-  it("reuses an existing owned Mentingo calendar before creating one", async () => {
+  it.each(["NextLearn","Mentingo"])("reuses an existing owned %s calendar before creating one", async (summary) => {
     calendarConnectionRepository.getConnectionById.mockResolvedValue(
       connection({ outboundCalendarId: null }),
     );
     googleCalendarApiClient.listCalendars.mockResolvedValue([
-      { id: "primary-calendar", summary: "Mentingo", primary: true, accessRole: "owner" },
-      { id: "shared-calendar", summary: "Mentingo", accessRole: "reader" },
-      { id: "owned-mentingo-calendar", summary: "Mentingo", accessRole: "owner" },
+      { id: "primary-calendar", summary: "NextLearn", primary: true, accessRole: "owner" },
+      { id: "shared-calendar", summary: "NextLearn", accessRole: "reader" },
+      { id: "owned-nextlearn-calendar", summary, accessRole: "owner" },
     ]);
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.createCalendar).not.toHaveBeenCalled();
     expect(calendarConnectionRepository.updateConnection).toHaveBeenCalledWith(connection().id, {
-      outboundCalendarId: "owned-mentingo-calendar",
+      outboundCalendarId: "owned-nextlearn-calendar",
     });
   });
 
-  it("creates the Mentingo calendar in the primary calendar timezone", async () => {
+  it("creates the NextLearn calendar in the primary calendar timezone", async () => {
     calendarConnectionRepository.getConnectionById.mockResolvedValue(
       connection({ outboundCalendarId: null }),
     );
@@ -270,26 +270,26 @@ describe("GoogleCalendarOutboundService", () => {
       id: "primary",
       timeZone: "Europe/Warsaw",
     });
-    googleCalendarApiClient.createCalendar.mockResolvedValue({ id: "new-mentingo-calendar" });
+    googleCalendarApiClient.createCalendar.mockResolvedValue({ id: "new-nextlearn-calendar" });
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.createCalendar).toHaveBeenCalledWith(
       "access-token",
       "Europe/Warsaw",
     );
     expect(calendarConnectionRepository.updateConnection).toHaveBeenCalledWith(connection().id, {
-      outboundCalendarId: "new-mentingo-calendar",
+      outboundCalendarId: "new-nextlearn-calendar",
     });
   });
 
-  it("disables export and forgets the deleted Mentingo calendar so it can be recreated", async () => {
+  it("disables export and forgets the deleted NextLearn calendar so it can be recreated", async () => {
     calendarConnectionRepository.listOutboundCandidates.mockResolvedValue([liveTraining()]);
     googleCalendarApiClient.getCalendar.mockRejectedValue(
       new GoogleCalendarApiError("Not found", false, 404),
     );
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(googleCalendarApiClient.createEvent).not.toHaveBeenCalled();
     expect(calendarConnectionRepository.updateConnection).toHaveBeenLastCalledWith(
@@ -311,7 +311,7 @@ describe("GoogleCalendarOutboundService", () => {
       new GoogleCalendarApiError("invalid grant", true, 400),
     );
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(calendarConnectionRepository.updateConnection).toHaveBeenLastCalledWith(
       connection().id,
@@ -328,7 +328,7 @@ describe("GoogleCalendarOutboundService", () => {
   ])("does nothing when %s", async (_scenario, skippedConnection) => {
     calendarConnectionRepository.getConnectionById.mockResolvedValue(skippedConnection);
 
-    await service.exportMentingoEventsToGoogleCalendar(connection().id);
+    await service.exportNextLearnEventsToGoogleCalendar(connection().id);
 
     expect(calendarConnectionRepository.updateConnection).not.toHaveBeenCalled();
     expect(googleCalendarAccessTokenService.getAccessToken).not.toHaveBeenCalled();

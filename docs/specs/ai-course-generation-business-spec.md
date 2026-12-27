@@ -4,7 +4,7 @@ Authorized authors can open **Create with AI** directly from the course manageme
 
 ## Business Overview
 
-AI Course Generation helps course creators turn a training need into a first curriculum draft without starting from a blank page. A creator can describe the course they need, optionally attach source material, and let Mentingo's connected AI course generation service, Luma, propose chapters and lessons inside the normal curriculum builder.
+AI Course Generation helps course creators turn a training need into a first curriculum draft without starting from a blank page. A creator can describe the course they need, optionally attach source material, and let NextLearn's connected AI course generation service, Luma, propose chapters and lessons inside the normal curriculum builder.
 
 For HR and L&D teams, this is useful when they need to move quickly from business knowledge to structured training. An HR manager can start an onboarding course from internal documents, or a sales team manager can draft a course about company-specific sales techniques and then refine it before publishing.
 
@@ -15,7 +15,7 @@ The main workflow starts in an empty course. The creator opens the curriculum ta
 - Course creators use it to create a first draft of a new course from a topic, audience, expected outcomes, or source documents.
 - HR managers use it to turn onboarding policies, internal guides, or compliance material into an editable course outline faster.
 - Team managers use it to draft team-specific training, such as a sales technique course based on how their company actually sells.
-- Learners benefit after the generated draft is reviewed, edited, and published as a normal Mentingo course.
+- Learners benefit after the generated draft is reviewed, edited, and published as a normal NextLearn course.
 
 ## Feature Functions
 
@@ -39,7 +39,7 @@ It keeps the authoring workflow familiar: generated material lands in the same c
 
 A creator opens an empty course and starts AI generation from the curriculum area. In the drawer, they explain what the course should teach, who it is for, and what outcomes matter. They can also attach supported source files, such as documents that describe the topic or internal process.
 
-Mentingo sends the conversation and attached context to Luma, the connected AI course generation service. As Luma streams back course-design events, Mentingo turns the visible result into course chapters and lessons. The creator can close the drawer after generation starts, see completion feedback, and then review the generated curriculum like any other course content.
+NextLearn sends the conversation and attached context to Luma, the connected AI course generation service. As Luma streams back course-design events, NextLearn turns the visible result into course chapters and lessons. The creator can close the drawer after generation starts, see completion feedback, and then review the generated curriculum like any other course content.
 
 Generation is intentionally limited to eligible empty courses and requires the Luma course generation configuration. That keeps the feature focused on creating first drafts rather than overwriting hand-authored curriculum.
 
@@ -47,7 +47,7 @@ Generation is intentionally limited to eligible empty courses and requires the L
 
 - Frontend UI lives under `apps/web/app/modules/Admin/EditCourse/components/course-generation`.
 - Backend integration endpoints live in `apps/api/src/luma/luma.controller.ts`.
-- `LumaService` creates or retrieves the draft, streams chat responses, ingests source files, and turns generated chapter/lesson events into Mentingo course content.
+- `LumaService` creates or retrieves the draft, streams chat responses, ingests source files, and turns generated chapter/lesson events into NextLearn course content.
 - Access requires `COURSE_AI_GENERATION`.
 - Luma configuration is exposed through `GET /api/env/luma`; the UI hides generation when `courseGenerationEnabled` is false.
 - Chat and file ingestion check that the course still has no chapters before proceeding.

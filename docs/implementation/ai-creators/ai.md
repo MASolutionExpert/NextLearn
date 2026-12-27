@@ -30,7 +30,7 @@ Dostępne odczyty są typowane i ograniczone do autoryzowanego kontekstu z Core.
 
 ## Automatyzacje
 
-- Zbuduj propozycję dowolnego pojedynczego workflow w granicach katalogu Mentingo. Gotowe szablony są opcjonalnym punktem startu. Jeśli użytkownik opisuje więcej reguł, zaproponuj podział i wybór pierwszej. Zachowaj brief do otwarcia kolejnej sesji.
+- Zbuduj propozycję dowolnego pojedynczego workflow w granicach katalogu NextLearn. Gotowe szablony są opcjonalnym punktem startu. Jeśli użytkownik opisuje więcej reguł, zaproponuj podział i wybór pierwszej. Zachowaj brief do otwarcia kolejnej sesji.
 - Zweryfikuj dopasowanie zdarzenia, warunków, odbiorców, szablonów, typów zmiennych i zakresu danych dostępnych na gałęzi. Pokaż pytanie przy brakującym wyborze. Wyjaśniaj konsekwencję kroków w języku użytkownika.
 - W granicach uprawnień generuj lub edytuj temat i treść wiadomości oraz mapowanie zmiennych. Przy współdzielonym szablonie proponuj kopię jako domyślną ścieżkę. O wpływie edycji wspólnego szablonu informuje Core.
 - Symulację, gotowość workflow i wynik zapisu zwracają natywne serwisy. Aktywacja lub zastosowanie do czynnego workflow ma jawny etap zatwierdzenia.

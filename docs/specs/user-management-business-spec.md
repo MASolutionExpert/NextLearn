@@ -6,7 +6,7 @@ User Management lets HR and L&D administrators manage people inside a tenant. Ad
 
 For learning operations, this turns organizational structure into platform access. Roles control what a person can do, groups help assign or segment training, and account lifecycle actions help teams keep the tenant clean as people join, move teams, or leave.
 
-The main workflow starts on the admin users page. An administrator finds users through search and filters, opens details for one user or selects many users for bulk action, and Mentingo validates and applies the change while keeping sessions, permissions, and account access consistent.
+The main workflow starts on the admin users page. An administrator finds users through search and filters, opens details for one user or selects many users for bulk action, and NextLearn validates and applies the change while keeping sessions, permissions, and account access consistent.
 
 ## Who Uses It
 
@@ -40,9 +40,9 @@ An admin opens the users page and filters by keyword, role, archived status, or 
 
 For high-volume work, admins select users and apply bulk role, group, password email, archive, or delete actions. The password email action checks each selected account and sends a reset email to users who already have a password, or a password-creation email to users who have not set one yet. Archived or unavailable users are skipped and included in the result count.
 
-Bulk role changes cannot include the current admin's own account. Deletion is limited to users who look like learner/student accounts and cannot include the actor; Mentingo soft-deletes eligible users, anonymizes their core identity fields, and deflates affected course statistics.
+Bulk role changes cannot include the current admin's own account. Deletion is limited to users who look like learner/student accounts and cannot include the actor; NextLearn soft-deletes eligible users, anonymizes their core identity fields, and deflates affected course statistics.
 
-For imports, admins upload a supported spreadsheet file. Mentingo creates new users, assigns known groups from the file, and gives learners the courses assigned to those groups. It reports imported users and skipped users such as duplicate emails. Malformed files show an error without completing the import.
+For imports, admins upload a supported spreadsheet file. NextLearn creates new users, assigns known groups from the file, and gives learners the courses assigned to those groups. It reports imported users and skipped users such as duplicate emails. Malformed files show an error without completing the import.
 
 ## Key Technical Context
 

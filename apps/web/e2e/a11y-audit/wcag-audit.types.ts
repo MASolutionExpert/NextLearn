@@ -18,7 +18,7 @@ export type AuditImpact = (typeof AUDIT_IMPACT)[keyof typeof AUDIT_IMPACT];
 
 export const AUDIT_ENGINE = {
   AXE: "axe-core",
-  MENTINGO: "mentingo-check",
+  NEXTLEARN: "nextlearn-check",
 } as const;
 
 export type AuditEngine = (typeof AUDIT_ENGINE)[keyof typeof AUDIT_ENGINE];

@@ -280,7 +280,7 @@ async function seedFeatureUsage(
   await match(feature)
     .with(TENANT_USAGE_SEED_FEATURES.MCP, () => seedMcpToolUsage(db, tenantId, periods))
     .with(TENANT_USAGE_SEED_FEATURES.AI_ASSISTANT, () =>
-      seedAssistantConversations(db, tenantId, AI_CONVERSATION_SOURCES.MENTINGO, periods),
+      seedAssistantConversations(db, tenantId, AI_CONVERSATION_SOURCES.NEXTLEARN, periods),
     )
     .with(TENANT_USAGE_SEED_FEATURES.SLACK_BOT, () =>
       seedAssistantConversations(db, tenantId, AI_CONVERSATION_SOURCES.SLACK, periods),

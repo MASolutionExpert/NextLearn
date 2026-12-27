@@ -79,7 +79,7 @@ const preview: CurriculumPreview = {
       targetId: "l1",
       type: "lesson.block.replace",
       dependencies: [],
-      payload: { blockId: "b1", html: '<p data-authoring-block-id="b1">Welcome to Mentingo</p>' },
+      payload: { blockId: "b1", html: '<p data-authoring-block-id="b1">Welcome to NextLearn</p>' },
     },
     {
       operationId: "op-delete",
@@ -290,7 +290,7 @@ describe("CurriculumReviewWorkspace", () => {
     await userEvent.setup().click(screen.getByRole("tab", { name: "What changed" }));
 
     const detail = screen.getByTestId("course-authoring-review-detail");
-    expect(within(detail).getByText("Mentingo")).toHaveClass("bg-success-100");
+    expect(within(detail).getByText("NextLearn")).toHaveClass("bg-success-100");
     expect(within(detail).getByText("the course")).toHaveClass("line-through");
   });
 
@@ -460,7 +460,7 @@ describe("CurriculumReviewWorkspace", () => {
     );
 
     expect(screen.getByRole("region", { name: "Review course outline" })).toBeVisible();
-    expect(screen.getByText("Review the structure before lesson writing starts.")).toBeVisible();
+    expect(screen.getByText("Review the structure before content item writing starts.")).toBeVisible();
     await userEvent.setup().click(screen.getByRole("button", { name: "Approve outline" }));
     expect(applyReview).toHaveBeenCalledWith({
       acceptedProposalIds: ["outline-proposal"],

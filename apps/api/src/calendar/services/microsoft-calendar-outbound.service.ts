@@ -167,7 +167,7 @@ export class MicrosoftCalendarOutboundService {
     const calendars = await this.microsoftGraphApiClient.listCalendars(accessToken);
 
     const existing = calendars.find(
-      (calendar) => calendar.name === MICROSOFT_CALENDAR_NAME && !calendar.isDefaultCalendar,
+      (calendar) => (calendar.name === MICROSOFT_CALENDAR_NAME || calendar.name === "Mentingo") && !calendar.isDefaultCalendar,
     );
     const calendar = existing ?? (await this.microsoftGraphApiClient.createCalendar(accessToken));
 
@@ -183,7 +183,7 @@ export class MicrosoftCalendarOutboundService {
     const body =
       candidate.sourceType === MICROSOFT_CALENDAR_OUTBOUND_SOURCE_TYPES.COURSE_DUE_DATE
         ? `<p>${escapeHtml(description ?? "Mandatory course due date")}</p><p>Course: ${escapeHtml(candidate.courseTitle ?? title)}</p><p>Group: ${escapeHtml(candidate.groupName ?? "")}</p><p>This is informational. No action is required in Outlook.</p>`
-        : `<p>${escapeHtml(description ?? "Mentingo live training")}</p><p>This session is managed in Mentingo.</p>`;
+        : `<p>${escapeHtml(description ?? "NextLearn live training")}</p><p>This session is managed in NextLearn.</p>`;
 
     return {
       subject: title,

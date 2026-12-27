@@ -176,7 +176,7 @@ describe("Automation upgrade compatibility (e2e)", () => {
         .update(automationSteps)
         .set({
           configuration: setConfiguration("{mappings}", {
-            authorFullName: staticMapping("Mentingo"),
+            authorFullName: staticMapping("NextLearn"),
             topic_title: staticMapping("News"),
             message: staticMapping("See the latest announcement."),
             topic_link: staticMapping("https://academy.example/notifications"),

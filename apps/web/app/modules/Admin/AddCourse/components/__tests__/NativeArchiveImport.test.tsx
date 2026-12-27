@@ -39,13 +39,13 @@ describe("NativeArchiveImport", () => {
 
   it("submits the selected ZIP without requesting course metadata", async () => {
     renderWith({ withQuery: true }).render(<NativeArchiveImport />);
-    const submitButton = screen.getByRole("button", { name: "Import Mentingo package" });
+    const submitButton = screen.getByRole("button", { name: "Import NextLearn package" });
     expect(submitButton).toBeDisabled();
-    expect(screen.getByText("Choose or drop a Mentingo package ZIP")).toBeInTheDocument();
-    expect(screen.queryByText("Use a package exported from Mentingo. ZIP files only.")).toBeNull();
+    expect(screen.getByText("Choose or drop a NextLearn package ZIP")).toBeInTheDocument();
+    expect(screen.queryByText("Use a package exported from NextLearn. ZIP files only.")).toBeNull();
 
     const archiveFile = new File(["zip"], "course.zip", { type: "application/zip" });
-    fireEvent.change(screen.getByLabelText("Select Mentingo package ZIP"), {
+    fireEvent.change(screen.getByLabelText("Select NextLearn package ZIP"), {
       target: { files: [archiveFile] },
     });
 
@@ -75,14 +75,14 @@ describe("NativeArchiveImport", () => {
   it("follows the upload and then the import job with a step and progress", async () => {
     renderWith({ withQuery: true }).render(<NativeArchiveImport />);
     const archiveFile = new File(["zip"], "course.zip", { type: "application/zip" });
-    fireEvent.change(screen.getByLabelText("Select Mentingo package ZIP"), {
+    fireEvent.change(screen.getByLabelText("Select NextLearn package ZIP"), {
       target: { files: [archiveFile] },
     });
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Import Mentingo package" })).toBeEnabled(),
+      expect(screen.getByRole("button", { name: "Import NextLearn package" })).toBeEnabled(),
     );
     importMutation.isPending = true;
-    fireEvent.click(screen.getByRole("button", { name: "Import Mentingo package" }));
+    fireEvent.click(screen.getByRole("button", { name: "Import NextLearn package" }));
 
     const [{ onUploadProgress }, { onSuccess }] = submitImport.mock.calls[0];
     act(() => onUploadProgress(42));

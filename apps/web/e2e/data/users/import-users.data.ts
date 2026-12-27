@@ -31,7 +31,7 @@ export const materializeUsersImportFile = async (
     throw new Error(`Unresolved users import template token in ${templatePath}`);
   }
 
-  const directory = await mkdtemp(join(tmpdir(), "mentingo-users-import-"));
+  const directory = await mkdtemp(join(tmpdir(), "nextlearn-users-import-"));
   const filePath = join(directory, basename(templatePath));
 
   await writeFile(filePath, contents, "utf8");

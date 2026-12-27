@@ -4,7 +4,7 @@
 
 Featured courses give administrators a simple way to place one published course at the front of the modern learner course experience. This helps HR and L&D teams direct attention to priority onboarding, compliance, or campaign training without changing the course's normal enrollment or access rules.
 
-An administrator clicks the hero banner of the course catalogue, picks a course from a searchable grid of course cards, and Mentingo presents it as the hero course for learners who can access it. The administrator can replace the selection or switch back to the automatic hero (the most popular course) when the promotion ends.
+An administrator clicks the hero banner of the course catalogue, picks a course from a searchable grid of course cards, and NextLearn presents it as the hero course for learners who can access it. The administrator can replace the selection or switch back to the automatic hero (the most popular course) when the promotion ends.
 
 ## Who Uses It
 
@@ -28,7 +28,7 @@ Organizations can focus learner attention on timely training without duplicating
 
 An administrator with settings-management access opens the modern course list and clicks the hero banner (outside its Play and More info buttons); hovering it shows an outline and a "Featured course · Click to change" tab. A dialog shows published, non-archived courses they can manage as cards with thumbnails, searchable by title in the active content language. After selection, the course appears in the hero area for learners who are eligible to see it. The administrator can change the selection, or choose "Automatic" to clear it, at any time.
 
-Mentingo accepts only published courses for a new selection. If the selected course later becomes unavailable through an individual or bulk status update, or is deleted, the global featured selection is cleared so the learner experience does not point at stale content. The selection is tenant-scoped and does not grant access to the course by itself.
+NextLearn accepts only published courses for a new selection. If the selected course later becomes unavailable through an individual or bulk status update, or is deleted, the global featured selection is cleared so the learner experience does not point at stale content. The selection is tenant-scoped and does not grant access to the course by itself.
 
 ## Key Technical Context
 

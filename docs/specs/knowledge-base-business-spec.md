@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Knowledge Base lets organizations publish structured reference content inside Mentingo. Articles can be organized into sections, maintained in multiple languages, enriched with media and attachments, edited through protected management views, and optionally exposed to public visitors when tenant settings allow it.
+Knowledge Base lets organizations publish structured reference content inside NextLearn. Articles can be organized into sections, maintained in multiple languages, enriched with media and attachments, edited through protected management views, and optionally exposed to public visitors when tenant settings allow it.
 
 For HR and L&D teams, this creates a maintained reference space for policies, onboarding guidance, learning support, and company knowledge that does not need to be packaged as a course.
 

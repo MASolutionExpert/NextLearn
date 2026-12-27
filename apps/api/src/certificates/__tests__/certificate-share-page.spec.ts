@@ -1,4 +1,4 @@
-import { MENTINGO_LOGO_SVG, SUPPORTED_LANGUAGES } from "@repo/shared";
+import { NEXTLEARN_LOGO_SVG, SUPPORTED_LANGUAGES } from "@repo/shared";
 
 import { buildCertificateSharePageHtml } from "../certificate-share-page";
 
@@ -36,7 +36,7 @@ describe("certificate share page", () => {
     );
   });
 
-  it("falls back to the Mentingo logo and colors when branding is missing or unsafe", () => {
+  it("falls back to the NextLearn logo and colors when branding is missing or unsafe", () => {
     const html = buildCertificateSharePageHtml({
       ...content,
       logoUrl: null,
@@ -44,7 +44,7 @@ describe("certificate share page", () => {
       contrastColor: null,
     });
 
-    expect(html).toContain(`<span class="logo">${MENTINGO_LOGO_SVG}</span>`);
+    expect(html).toContain(`<span class="logo">${NEXTLEARN_LOGO_SVG}</span>`);
     expect(html).toContain("background: #3f58b6;");
     expect(html).toContain("color: #ffffff;");
     expect(html).not.toContain("attacker.test");

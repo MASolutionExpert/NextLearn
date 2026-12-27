@@ -13,7 +13,7 @@ import type {
 import type { UUIDType } from "src/common";
 
 /**
- * Decides what a sync run changes in Mentingo, without touching the database.
+ * Decides what a sync run changes in NextLearn, without touching the database.
  * Existing accounts keep their name and email; only roles and archive state follow the directory.
  * Restores only accounts that the sync itself archived, never ones archived by an admin.
  * The user who started the run keeps their roles; instead of changing them, their roles are

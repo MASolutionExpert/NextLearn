@@ -26,8 +26,8 @@ Learners open the development paths page, browse available paths, enroll when el
 - Let eligible learners self-enroll in available paths.
 - Track path progress and issue certificates when path certification is enabled.
 - Export learning paths and linked courses to active recipient organizations where permitted.
-- Download a learning path and all its linked courses as one Mentingo package for later import into a compatible instance.
-- Import a Mentingo learning-path package from the development paths management view.
+- Download a learning path and all its linked courses as one NextLearn package for later import into a compatible instance.
+- Import a NextLearn learning-path package from the development paths management view.
 
 ## End-User Value
 
@@ -37,20 +37,20 @@ Group enrollment, sequence rules, certificates, and export support larger organi
 
 ## How It Works
 
-An editor who can manage a learning path can download a Mentingo package ZIP containing its ordered course set and the managed files those courses need. An administrator with both learning-path and course creation access can import a package in a dialog on `/development-paths`; the dialog closes after the import completes. The package picker remains available in the new-course experience. Mentingo creates draft copies of paths and courses with identifiers belonging to the destination tenant, while retaining their source identifiers so another import can recognize and reuse those copies. The path retains its localized metadata, course order, and authored settings. Learner assignments and progress are excluded.
+An editor who can manage a learning path can download a NextLearn package ZIP containing its ordered course set and the managed files those courses need. An administrator with both learning-path and course creation access can import a package in a dialog on `/development-paths`; the dialog closes after the import completes. The package picker remains available in the new-course experience. NextLearn creates draft copies of paths and courses with identifiers belonging to the destination tenant, while retaining their source identifiers so another import can recognize and reuse those copies. The path retains its localized metadata, course order, and authored settings. Learner assignments and progress are excluded.
 
 When learning paths are enabled, learners with access can open `/development-paths` and see path cards in their selected language. If they are eligible, they can enroll and start working through the path's courses.
 
-Administrators and content creators with learning-path authoring access use the learning-path management experience to define localized title and description, status, thumbnail, certificate settings, course order, and sequencing. They can enroll selected learners or groups. Managing-tenant administrators can share a path only with active recipient organizations; inactive organizations are omitted from the selector and rejected by the export API. When the path's courses, enrollment, order, or sequence setting changes, Mentingo synchronizes the course access each enrolled learner should have.
+Administrators and content creators with learning-path authoring access use the learning-path management experience to define localized title and description, status, thumbnail, certificate settings, course order, and sequencing. They can enroll selected learners or groups. Managing-tenant administrators can share a path only with active recipient organizations; inactive organizations are omitted from the selector and rejected by the export API. When the path's courses, enrollment, order, or sequence setting changes, NextLearn synchronizes the course access each enrolled learner should have.
 
 The sharing selector distinguishes queued, processing, failed, and successfully copied destinations. Accepted sharing requests remain stored during temporary queue outages and interrupted workers can be recovered. Administrators can retry failed or older incomplete shares. Retries reuse the same recipient path; when replacing an existing path, its metadata and course membership change together, preserving the previous version if that database update fails. Source synchronization preserves an existing recipient path's publication choice and local author. Learner enrollment reconciliation is requested after the path update commits and retried independently on failure.
 
-In sequence mode, learners receive access to the next course only after prior course requirements are met. When all required courses are completed and certificates are enabled, Mentingo can create a learning-path certificate that learners can view, download, or share.
+In sequence mode, learners receive access to the next course only after prior course requirements are met. When all required courses are completed and certificates are enabled, NextLearn can create a learning-path certificate that learners can view, download, or share.
 
 ## Key Technical Context
 
-- Mentingo package path export requires management access to the path itself; separate management access to every linked course is not required. Import needs both learning-path and course creation access.
-- Mentingo package import is tenant-scoped and performs the new course and path database writes in one transaction. ZIP entries and asset hashes are checked before restore.
+- NextLearn package path export requires management access to the path itself; separate management access to every linked course is not required. Import needs both learning-path and course creation access.
+- NextLearn package import is tenant-scoped and performs the new course and path database writes in one transaction. ZIP entries and asset hashes are checked before restore.
 - Imported courses and paths store their original identifiers separately from destination identifiers. Course links and import results use destination identifiers; a repeated import finds the existing destination copy.
 
 - Learner UI lives in `apps/web/app/modules/LearningPaths`; admin UI lives in `apps/web/app/modules/Admin/LearningPaths`.

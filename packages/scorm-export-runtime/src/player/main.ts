@@ -94,7 +94,7 @@ declare global {
   interface Window {
     API?: ScormApi;
     videojs?: (element: Element, options?: Record<string, unknown>) => VideoJsPlayer;
-    MentingoScormExportRuntime?: {
+    NextLearnScormExportRuntime?: {
       boot: () => Promise<void>;
     };
   }
@@ -124,7 +124,7 @@ type RuntimeLabels = {
 
 const DEFAULT_PRIMARY_COLOR = "#4596FD";
 const DEFAULT_CONTRAST_COLOR = "#FFFFFF";
-const DEFAULT_LOGO_PATH = "player/assets/mentingo-signet.svg";
+const DEFAULT_LOGO_PATH = "player/assets/nextlearn-signet.svg";
 const RUNTIME_LABELS: Record<string, RuntimeLabels> = {
   en: {
     passed: "Passed",
@@ -532,7 +532,7 @@ function enhanceContentNodes(root: HTMLElement) {
 function createVideoBlock(src: string, provider?: string) {
   const wrap = element("div", "video-frame");
   const video = document.createElement("video-js");
-  video.className = "mentingo-video-js";
+  video.className = "nextlearn-video-js";
   wrap.append(video);
 
   window.setTimeout(() => {
@@ -550,7 +550,7 @@ function createVideoBlock(src: string, provider?: string) {
         nativeVideoTracks: false,
       },
     });
-    player.ready(() => player.addClass?.("vjs-mentingo-ready"));
+    player.ready(() => player.addClass?.("vjs-nextlearn-ready"));
     player.src([{ src, type: getVideoType(src, provider) }]);
   });
 
@@ -1364,7 +1364,7 @@ async function boot() {
   document.documentElement.dataset.scormExportRuntime = "ready";
 }
 
-window.MentingoScormExportRuntime = { boot };
+window.NextLearnScormExportRuntime = { boot };
 
 void boot();
 

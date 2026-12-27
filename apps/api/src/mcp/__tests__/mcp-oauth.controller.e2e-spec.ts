@@ -201,7 +201,7 @@ describe("MCP OAuth HTTP authorization (e2e)", () => {
         },
       })
       .expect(200);
-    expect(initialized.text).toContain("mentingo");
+    expect(initialized.text).toContain("nextlearn");
     const renewed = await http("/api/oauth/token", "post")
       .type("form")
       .send({

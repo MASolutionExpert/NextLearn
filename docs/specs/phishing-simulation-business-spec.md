@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Phishing simulations help training teams identify risky email responses and connect those actions with follow-up learning. Authorized users select a scenario, audience, training course and sending window, then review campaign results and course progress in Mentingo.
+Phishing simulations help training teams identify risky email responses and connect those actions with follow-up learning. Authorized users select a scenario, audience, training course and sending window, then review campaign results and course progress in NextLearn.
 
 ## Who Uses It
 
@@ -29,11 +29,11 @@ Training teams can connect simulation outcomes to practical learning and track t
 
 ## How It Works
 
-An authorized user creates a campaign, chooses a scenario and audience, selects a training course and reviews the details before launch. The connected service sends the simulation. Mentingo displays campaign results alongside course progress and assigns follow-up learning after an authenticated risky-action notification.
+An authorized user creates a campaign, chooses a scenario and audience, selects a training course and reviews the details before launch. The connected service sends the simulation. NextLearn displays campaign results alongside course progress and assigns follow-up learning after an authenticated risky-action notification.
 
 For two-email scenarios, the sending window applies to the first email. The second becomes due 72 hours after the first successful SMTP send, even if that falls outside the original window. Both messages are simulated phishing emails, with separate tracking links and delivery retries. The campaign remains scheduled until both deliveries finish or fail. Cancellation stops pending messages; an in-flight delivery can still finish. If the first email exhausts its retries, its second email is cancelled. Reports continue to summarize people rather than individual messages.
 
-The emails use the same built-in publications and renderer as core; the action link leads to the simulation. Training reminders use the assignment-without-deadline template, account verification uses the magic-link template, and password reset uses the password-recovery template. Custom automation templates are not selected automatically. The simulation form never sends its input values. After the required risky action, the landing page waits for core to acknowledge enrollment before redirecting to the course. If enrollment takes longer than four minutes, it offers instructions to open Mentingo or refresh later.
+The emails use the same built-in publications and renderer as core; the action link leads to the simulation. Training reminders use the assignment-without-deadline template, account verification uses the magic-link template, and password reset uses the password-recovery template. Custom automation templates are not selected automatically. The simulation form never sends its input values. After the required risky action, the landing page waits for core to acknowledge enrollment before redirecting to the course. If enrollment takes longer than four minutes, it offers instructions to open NextLearn or refresh later.
 
 The tenant needs a service URL, API key and webhook secret, plus phishing enabled in Mission Control. The menu stays hidden while availability is unknown or the check fails. Users without phishing permissions do not trigger the menu's availability request. Existing page and API access checks still apply to direct links.
 

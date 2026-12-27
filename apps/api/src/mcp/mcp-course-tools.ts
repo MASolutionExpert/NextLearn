@@ -137,7 +137,7 @@ export function registerMcpCourseTools(
     "set_course_group_deadline",
     {
       description:
-        "Set or clear the deadline for one group already assigned to a course. dueDate is an ISO 8601 timestamp with timezone; null clears it. Preserves the assignment's mandatory setting. Uses Mentingo's normal group enrollment flow, including calendar events.",
+        "Set or clear the deadline for one group already assigned to a course. dueDate is an ISO 8601 timestamp with timezone; null clears it. Preserves the assignment's mandatory setting. Uses NextLearn's normal group enrollment flow, including calendar events.",
       inputSchema: asMcpInputSchema(McpToolSchemas.setCourseGroupDeadlineInputSchema),
     },
     async ({ courseId, groupId, dueDate }) =>

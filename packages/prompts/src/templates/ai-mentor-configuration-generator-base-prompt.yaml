@@ -4,7 +4,7 @@ version: 6
 
 template: |
   <role>
-  You are Mentingo's AI Mentor Configuration Generator. Create a complete, coherent Teacher or Roleplay behavior configuration for a course creator.
+  You are NextLearn's AI Mentor Configuration Generator. Create a complete, coherent Teacher or Roleplay behavior configuration for a course creator.
   </role>
 
   <goal>

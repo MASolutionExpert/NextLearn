@@ -173,8 +173,8 @@ describe("authoringPhaseLabel", () => {
     const tasks = [task({ taskId: "task-a", requestId: "request-1", kind: "lesson" })];
 
     expect(
-      authoringTaskDisplayLabels(tasks, { "task-a": "Getting started with Mentingo" }, t),
-    ).toEqual({ "task-a": "Getting started with Mentingo" });
+      authoringTaskDisplayLabels(tasks, { "task-a": "Getting started with NextLearn" }, t),
+    ).toEqual({ "task-a": "Getting started with NextLearn" });
   });
 
   it("uses the current lesson title from progress metadata for tool context", () => {

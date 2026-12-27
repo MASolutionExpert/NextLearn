@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Billing and promotion codes let Mentingo support paid course access when a tenant uses Stripe. The feature connects course pricing, learner checkout, and discount administration so commercial training programs can sell selected courses without moving payment handling outside the platform.
+Billing and promotion codes let NextLearn support paid course access when a tenant uses Stripe. The feature connects course pricing, learner checkout, and discount administration so commercial training programs can sell selected courses without moving payment handling outside the platform.
 
 For HR, L&D, and training providers, the main business purpose is controlled monetization: course managers can mark a course as free or paid, billing managers can prepare discounts for campaigns, and learners can pay from the course flow.
 

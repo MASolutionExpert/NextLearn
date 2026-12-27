@@ -64,7 +64,7 @@ in Polish, else English. `start` returns it and keeps it in the run's
 `sources.json`; the narration, the bottom bar, the card titles, the lines the
 film adds, the captions, the page and the voice all follow it.
 
-Mentingo's release workflow uses ElevenLabs (`RELEASE_FILM_VOICE=elevenlabs`),
+NextLearn's release workflow uses ElevenLabs (`RELEASE_FILM_VOICE=elevenlabs`),
 with `ELEVENLABS_API_KEY` in the `release-film` GitHub environment. Configure four
 unique voice IDs in that environment's variables: `ELEVENLABS_VOICE_ID_FEMALE_1`,
 `ELEVENLABS_VOICE_ID_FEMALE_2`, `ELEVENLABS_VOICE_ID_MALE_1`, and
@@ -105,7 +105,7 @@ best. Captions keep the written text. Every sentence of VoxCPM2's is made as
 loud as edge-tts's narrators (-19.5 LUFS), its peaks limited. A chapter whose
 sentences did not change keeps its voice.
 
-Mentingo releases open with a two-second cover showing the release tag. The poster uses
+NextLearn releases open with a two-second cover showing the release tag. The poster uses
 frame zero, and subsequent footage uses the PR film frame and caption typography.
 Publication needs the environment's `PR_VIDEO_UPLOAD_TOKEN` to attach the native player.
 After a media upload failure, retry publication with the original recording run ID.
@@ -272,7 +272,7 @@ the release's own files only, and `{tag}` in its name and in
 job's `E2E_IMAGE_TAG`); nothing else of the caller's environment reaches
 project commands.
 
-Mentingo release recordings use the standard populated `db:seed`, with its
+NextLearn release recordings use the standard populated `db:seed`, with its
 localhost demo accounts, rather than `db:seed-e2e`. The trusted recipe copies
 recording-only config and fixture adapters into the isolated tag checkout
 before dependency installation. The original test fixture is retained as
@@ -345,7 +345,7 @@ and preserves the remaining release notes. The inline player uses GitHub media a
 endpoint as the official GitHub CLI. GitHub may refuse an upload because of token permissions or its media
 size limit (up to 100 MB, depending on the repository plan). Publication stops on an upload error before removing or replacing release film assets.
 The existing recording artifact can be published again after the credential is approved.
-Mentingo's first two seconds hold its release cover, which also supplies the poster. Later chapters
+NextLearn's first two seconds hold its release cover, which also supplies the poster. Later chapters
 show the PR-style branded viewport. Narration and chapter timings stay unchanged.
 Captions are selectable in the Pages player; the inline GitHub player uses GitHub's own controls.
 There is no monthly schedule; each stable release starts its own film once the
@@ -374,7 +374,7 @@ nothing more.
 In CI, `ci/install-tools.sh` installs what a fresh Ubuntu 24.04 runner lacks
 (FFmpeg, DejaVu, poppler, Chromium's libraries, a pinned Claude Code), and
 `film.py voice-check` speaks one sentence with the narrator a run would use:
-Mentingo checks ElevenLabs before starting the recording. `film.py report` adds the
+NextLearn checks ElevenLabs before starting the recording. `film.py report` adds the
 seat's 5-hour and weekly limits used while the scene workers ran.
 
 - `python3 $S/film.py metrics --run RUN` measures the film from the run's
@@ -469,7 +469,7 @@ temporary policy after the test. Normal readiness runs omit the flag and continu
 on staging/main. Test mode never starts release recording/publication.
 
 
-Mentingo PR videos share the self-onboarding frame, rounded viewport, caption
+NextLearn PR videos share the self-onboarding frame, rounded viewport, caption
 font, and narration-aligned focus. The browser records the pinned PR head with
 demo data. Its chapters cite the PR and open directly on the visible change.
 

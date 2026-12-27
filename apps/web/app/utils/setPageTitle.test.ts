@@ -25,9 +25,9 @@ describe("getPlatformName", () => {
     );
   });
 
-  it("falls back to Mentingo without company information", () => {
-    expect(getPlatformName({ companyShortName: "", companyName: "" })).toBe("Mentingo");
-    expect(getPlatformName(undefined)).toBe("Mentingo");
+  it("falls back to NextLearn without company information", () => {
+    expect(getPlatformName({ companyShortName: "", companyName: "" })).toBe("NextLearn");
+    expect(getPlatformName(undefined)).toBe("NextLearn");
   });
 });
 

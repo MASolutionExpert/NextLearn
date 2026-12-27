@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "~/lib/utils";
 
-// Mentingo design system text field (specs/components/input.md): field background with a
+// NextLearn design system text field (specs/components/input.md): field background with a
 // --mds-color-border border at rest, --mds-color-border-strong on hover, the focus ring border on focus
 // and the error border when the field is invalid. Shared by Input, Textarea and SelectTrigger.
 export const designSystemFieldClassName =

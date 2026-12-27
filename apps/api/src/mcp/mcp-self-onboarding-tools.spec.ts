@@ -115,7 +115,7 @@ describe("Authenticated public product guidance tools", () => {
     );
     for (const [, config] of registerTool.mock.calls) {
       expect(config.annotations).toEqual({ readOnlyHint: true, destructiveHint: false });
-      expect(config.description).toMatch(/product|Mentingo product/);
+      expect(config.description).toMatch(/product|NextLearn product/);
     }
     const searchResult = await registerTool.mock.calls[0][2](input);
     expect(f.search).toHaveBeenCalledWith(input);

@@ -29,8 +29,8 @@ mkdirSync(fontDistRoot, { recursive: true });
 copyRequiredFile(join(playerSourceRoot, "index.html"), join(playerDistRoot, "index.html"));
 copyRequiredFile(join(playerSourceRoot, "styles.css"), join(playerDistRoot, "styles.css"));
 copyRequiredFile(
-  join(playerSourceRoot, "assets", "mentingo-signet.svg"),
-  join(assetDistRoot, "mentingo-signet.svg"),
+  join(playerSourceRoot, "assets", "nextlearn-signet.svg"),
+  join(assetDistRoot, "nextlearn-signet.svg"),
 );
 
 [

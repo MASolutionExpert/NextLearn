@@ -11,7 +11,7 @@ const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      // Mentingo design system checkbox (specs/components/checkbox.md): 20px square, control radius,
+      // NextLearn design system checkbox (specs/components/checkbox.md): 20px square, control radius,
       // strong border, surface background. The checked fill follows the tenant colour (--brand).
       isSquareCheck
         ? "mb-1 flex size-mds-checkbox-size shrink-0 items-center justify-center rounded-mds-control border border-primary-700 bg-mds-bg-surface"

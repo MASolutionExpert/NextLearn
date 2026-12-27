@@ -20,7 +20,7 @@ type SaveDirectorySyncGroupsVariables = {
   groupMappings: ReplaceDirectorySyncGroupMappingsBody;
 };
 
-/** Saves what each Google group means in Mentingo: its role and its synced Mentingo group. */
+/** Saves what each Google group means in NextLearn: its role and its synced NextLearn group. */
 export function useSaveDirectorySyncGroups() {
   const { toast } = useToast();
   const { t } = useTranslation();

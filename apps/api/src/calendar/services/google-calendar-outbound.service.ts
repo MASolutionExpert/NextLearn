@@ -40,7 +40,7 @@ export class GoogleCalendarOutboundService {
     private readonly googleCalendarAccessTokenService: GoogleCalendarAccessTokenService,
   ) {}
 
-  async exportMentingoEventsToGoogleCalendar(connectionId: UUIDType) {
+  async exportNextLearnEventsToGoogleCalendar(connectionId: UUIDType) {
     const connection = await this.calendarConnectionRepository.getConnectionById(connectionId);
     if (
       !connection ||
@@ -220,7 +220,7 @@ export class GoogleCalendarOutboundService {
     const calendars = await this.googleCalendarApiClient.listCalendars(accessToken);
     const existingCalendar = calendars.find(
       (calendar) =>
-        calendar.summary === MANAGED_CALENDAR_NAME &&
+        (calendar.summary === MANAGED_CALENDAR_NAME || calendar.summary === "Mentingo") &&
         !calendar.primary &&
         calendar.accessRole === "owner",
     );
@@ -293,8 +293,8 @@ export class GoogleCalendarOutboundService {
       )
       .with(CALENDAR_OUTBOUND_SOURCE_TYPES.LIVE_TRAINING, () =>
         [
-          candidate.description || "Mentingo live training",
-          "This session is managed in Mentingo.",
+          candidate.description || "NextLearn live training",
+          "This session is managed in NextLearn.",
         ].join("\n\n"),
       )
       .exhaustive();

@@ -15,7 +15,7 @@ export const SYSTEM_ACTOR_EMAIL_CASES = [
   {
     companyShortNameLabel: "missing",
     companyShortName: null,
-    expectedActorEmail: "system@mentingo.com",
+    expectedActorEmail: "system@nextlearn.invalid",
   },
 ];
 

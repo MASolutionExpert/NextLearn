@@ -178,7 +178,7 @@ test("reports save a configuration and download the spreadsheet", async ({ withW
       format: "xlsx",
       query: { view: "learner", subjectId: REPORTS_IDS.learner, page: 1, pageSize: 100 },
     });
-    expect(download.suggestedFilename()).toBe("mentingo-report.xlsx");
+    expect(download.suggestedFilename()).toBe("nextlearn-report.xlsx");
   });
 });
 

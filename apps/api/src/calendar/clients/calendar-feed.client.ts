@@ -18,7 +18,7 @@ import type { LookupFunction } from "node:net";
 const FEED_REQUEST_TIMEOUT_MS = 15_000;
 const FEED_MAX_BYTES = 10 * 1024 * 1024;
 const FEED_MAX_REDIRECTS = 3;
-const FEED_USER_AGENT = "MentingoCalendar/1.0";
+const FEED_USER_AGENT = "NextLearnCalendar/1.0";
 const ACCESS_DENIED_STATUSES = new Set([401, 403]);
 
 export class CalendarFeedError extends Error {

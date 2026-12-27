@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { version } from "~/../version.json";
-import { mockedUseNavigate, mockRemixReact } from "~/utils/mocks/remix-run-mock";
+import { mockRemixReact } from "~/utils/mocks/remix-run-mock";
 import { renderWith } from "~/utils/testUtils";
 
 import LoginPage from "./Login.page";
@@ -22,6 +22,8 @@ vi.mock("~/components/ui/use-toast", async (importOriginal) => ({
 }));
 
 mockRemixReact();
+const login = vi.hoisted(() => vi.fn());
+vi.mock("~/api/mutations/useLoginUser", () => ({ useLoginUser: () => ({ mutateAsync: login }) }));
 const methods = vi.hoisted(() => ({
   password: false,
   magicLink: true,
@@ -35,7 +37,7 @@ vi.mock("~/api/queries/useLoginMethods", () => ({ useLoginMethods: () => ({ data
 it("hides the entire password form and separator while keeping magic link independent", () => {
   const Stub = createRemixStub([{ path: "/", Component: LoginPage }]);
   renderWith({ withQuery: true }).render(<Stub />);
-  expect(screen.queryByLabelText("Email")).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("National ID or email")).not.toBeInTheDocument();
   expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
   expect(screen.queryByText(/Remember me/i)).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Login" })).not.toBeInTheDocument();
@@ -48,7 +50,7 @@ it("can hide magic link without hiding password login", () => {
   methods.magicLink = false;
   const Stub = createRemixStub([{ path: "/", Component: LoginPage }]);
   renderWith({ withQuery: true }).render(<Stub />);
-  expect(screen.getByLabelText("Email")).toBeInTheDocument();
+  expect(screen.getByLabelText("National ID or email")).toBeInTheDocument();
   expect(screen.queryByRole("link", { name: /email me a login link/i })).not.toBeInTheDocument();
   expect(screen.queryByText(/or continue with/i)).not.toBeInTheDocument();
   methods.password = false;
@@ -84,7 +86,7 @@ describe("Login page", () => {
 
     expect(screen.getByRole("link", { name: version })).toHaveAttribute(
       "href",
-      `https://github.com/Selleo/mentingo/blob/main/CHANGELOG.md#${version}`,
+      `https://github.com/MASolutionExpert/NextLearn/commits/main#${version}`,
     );
     expect(screen.queryByText(/App Version|Wersja aplikacji/i)).not.toBeInTheDocument();
   });
@@ -103,16 +105,23 @@ describe("Login page", () => {
     });
   });
 
-  it.skip("submits the form with valid data", async () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+  it("submits the form with valid data", async () => {
+    methods.password = true;
+    try {
+      renderWith({ withQuery: true }).render(<RemixStub />);
 
-    const user = userEvent.setup();
-    await user.type(screen.getByLabelText("Email"), "test@example.com");
-    await user.type(screen.getByLabelText("Password"), "password123");
-    await user.click(screen.getByRole("button", { name: "Login" }));
+      const user = userEvent.setup();
+      await user.type(screen.getByLabelText("National ID or email"), "test@example.com");
+      await user.type(screen.getByLabelText("Password"), "password123");
+      await user.click(screen.getByRole("button", { name: "Login" }));
 
-    await waitFor(() => {
-      expect(mockedUseNavigate).toHaveBeenCalledWith("/");
-    });
+      await waitFor(() => {
+        expect(login).toHaveBeenCalledWith({
+          data: expect.objectContaining({ email: "test@example.com", password: "password123" }),
+        });
+      });
+    } finally {
+      methods.password = false;
+    }
   });
 });

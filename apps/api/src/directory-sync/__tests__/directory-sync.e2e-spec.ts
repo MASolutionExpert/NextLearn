@@ -777,7 +777,7 @@ describe("Directory sync (e2e)", () => {
         .withAdminSettings(db)
         .create({
           tenantId: defaultTenantId,
-          email: `starter-${faker.string.alphanumeric(6)}@mentingo.test`,
+          email: `starter-${faker.string.alphanumeric(6)}@nextlearn.test`,
         });
       const connection = await connectionFactory.create({
         tenantId: defaultTenantId,
@@ -918,7 +918,7 @@ describe("Directory sync (e2e)", () => {
 
       return factoryForRole.create({
         tenantId: defaultTenantId,
-        email: `${roleSlug}-${faker.string.alphanumeric(6)}@mentingo.test`,
+        email: `${roleSlug}-${faker.string.alphanumeric(6)}@nextlearn.test`,
         roleSlug,
       });
     });
@@ -930,7 +930,7 @@ describe("Directory sync (e2e)", () => {
         .withUserSettings(db)
         .create({
           tenantId: defaultTenantId,
-          email: `directory-manager-${faker.string.alphanumeric(6)}@mentingo.test`,
+          email: `directory-manager-${faker.string.alphanumeric(6)}@nextlearn.test`,
         });
       await assignCustomRoleToUserInTests(db, user.id, defaultTenantId, [
         PERMISSIONS.DIRECTORY_SYNC_MANAGE,

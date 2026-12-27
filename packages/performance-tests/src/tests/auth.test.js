@@ -195,7 +195,7 @@ export function failedAuthenticationTests() {
 
     group("Non-existent user", () => {
       const payload = JSON.stringify({
-        email: getEnvVar("FAILED_LOGIN_EMAIL", "nonexistent@mentingo.local"),
+        email: getEnvVar("FAILED_LOGIN_EMAIL", "nonexistent@nextlearn.local"),
         password: "SomePassword123!",
       });
 

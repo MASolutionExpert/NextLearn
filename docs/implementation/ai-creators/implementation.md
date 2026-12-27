@@ -94,7 +94,7 @@ Core pobiera z rejestru npm pakiety `@mentingo/competencies-sdk@0.3.0` i `@menti
 
 ### Mission Control i weryfikacja z OpenAI
 
-Panel Mission Control i API Kompetencji uruchamia ten sam serwer z `mentingo-plugins/apps/platform`. Po zbudowaniu platformy proces `node dist/server/main.js` obsługuje panel pod `/control/` i SDK pod `/competencies`. Przy ponownym uruchomieniu trzeba zachować `DATA_DIR`, identyfikator tenanta Core i klucz ograniczony do Kompetencji. Konto operatora panelu jest osobne od konta administratora Mentingo. Instrukcje ustawienia środowiska i utworzenia operatora zawiera sekcja Mission Control w README repozytorium pluginów.
+Panel Mission Control i API Kompetencji uruchamia ten sam serwer z `nextlearn-plugins/apps/platform`. Po zbudowaniu platformy proces `node dist/server/main.js` obsługuje panel pod `/control/` i SDK pod `/competencies`. Przy ponownym uruchomieniu trzeba zachować `DATA_DIR`, identyfikator tenanta Core i klucz ograniczony do Kompetencji. Konto operatora panelu jest osobne od konta administratora NextLearn. Instrukcje ustawienia środowiska i utworzenia operatora zawiera sekcja Mission Control w README repozytorium pluginów.
 
 W teście z OpenAI administrator doprecyzował w rozmowie, że potrzebuje osobnej pozycji mimo podobnej kompetencji w katalogu. Zobaczył nową kompetencję, dwa poziomy i powiązany profil w prywatnym szkicu, sprawdził wpływ i zatwierdził zapis. Po przeładowaniu zwykłych widoków oraz ponownym uruchomieniu pełnego serwera platformy Core odczytał z pluginu kompetencję i profil w wersji 1. Dla automatyzacji druga instrukcja zmieniła wyłącznie temat wiadomości. Oba podglądy workflow przeszły walidację Core.
 

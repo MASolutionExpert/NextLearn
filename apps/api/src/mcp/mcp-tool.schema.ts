@@ -14,7 +14,7 @@ const parameterHelp: Record<string, string> = {
     "Translated AI Mentor texts for a non-base course language. The type must match the lesson's current mentor type from get_ai_mentor_configuration; send only the texts to change.",
   allowFullscreen: "Whether the embedded resource may enter fullscreen mode.",
   id: "ID of the item to read or edit, returned by its list or create tool.",
-  language: "Language code for the content to read or edit. Use a supported Mentingo language.",
+  language: "Language code for the content to read or edit. Use a supported NextLearn language.",
   courseId: "ID of the course, returned by list_courses or create_course.",
   chapterId: "ID of the chapter, returned by list_chapters or create_chapter.",
   lessonId: "ID of the lesson, returned by list_lessons or a create lesson tool.",
@@ -30,7 +30,7 @@ const parameterHelp: Record<string, string> = {
   groupId:
     "ID of an existing group, returned by list_groups, get_group, or course group discovery.",
   userId: "ID of an existing user, returned by list_users or global_search.",
-  searchQuery: "Text to find across accessible Mentingo content, users, categories, and groups.",
+  searchQuery: "Text to find across accessible NextLearn content, users, categories, and groups.",
   confirmName: "Exact current name of the login document to remove.",
   dueDate: "ISO 8601 date and time with timezone, or null to clear the group's course deadline.",
   uploadId: "ID returned when the video upload was initialized.",

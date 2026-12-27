@@ -227,7 +227,7 @@ export class NativeArchiveJobFulfillmentService {
       .with(NATIVE_ARCHIVE_IMPORT_ARCHIVE_ORIGINS.IMPORT_SOURCE, () => null)
       .exhaustive();
 
-    const directory = await mkdtemp(path.join(tmpdir(), "mentingo-native-upload-"));
+    const directory = await mkdtemp(path.join(tmpdir(), "nextlearn-native-upload-"));
     const filename = path.join(directory, "archive.zip");
 
     const reportDownloadedBytes = (downloadedBytes: number, totalBytes: number) =>

@@ -17,7 +17,7 @@ const BADGE_URLS = import.meta.glob<string>("../../assets/svgs/achievements/*/*.
 
 // Base fill of each badge colour set, used to match the tenant's primary colour.
 const BADGE_COLOR_HEXES = {
-  mentingo: "#058AEA",
+  nextlearn: "#058AEA",
   blue: "#054CEA",
   dark_blue: "#0535EA",
   indigo: "#3105EA",
@@ -33,7 +33,7 @@ const BADGE_COLOR_HEXES = {
 
 export type AchievementBadgeColor = keyof typeof BADGE_COLOR_HEXES;
 
-const DEFAULT_BADGE_COLOR: AchievementBadgeColor = "mentingo";
+const DEFAULT_BADGE_COLOR: AchievementBadgeColor = "nextlearn";
 // Below this saturation a theme colour is effectively grey, so its hue says nothing.
 const MIN_THEME_SATURATION = 15;
 

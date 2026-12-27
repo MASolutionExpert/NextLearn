@@ -52,7 +52,7 @@ export const assistantThreads = pgTable(
     source: text("source")
       .$type<AiConversationSource>()
       .notNull()
-      .default(AI_CONVERSATION_SOURCES.MENTINGO),
+      .default(AI_CONVERSATION_SOURCES.NEXTLEARN),
     externalThreadKey: text("external_thread_key"),
     externalIntegrationId: text("external_integration_id"),
     archived: boolean("archived").notNull().default(false),

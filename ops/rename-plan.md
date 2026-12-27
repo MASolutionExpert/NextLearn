@@ -1,6 +1,12 @@
-# Brand migration and service independence
+# NextLearn compatibility and service independence
 
 The release is built from this repository and its package lock. The installer uses prebuilt application images. Running the core installation on an internal Docker network checks that boot, migrations, storage and password sign-in work without an upstream SaaS connection. It does not prove that optional integrations work offline.
+
+## Release baseline
+
+NextLearn is the default display name, repository identity and new archive label. Organization logos and names still take precedence. Existing calendars are reused. The application accepts prior package identifiers and signed transcript requests, rejects mixed signature header families, and moves valid session selections to the new browser namespace.
+
+Keep the stored assistant source value, workflow job prefix and deterministic run IDs stable. The SCORM frame protocol and managed calendar markers also remain stable for installed clients. The original source attribution, historical issue URLs, reviewed migration files, provider coordinates and public SDK enum members must be audited separately from rendered branding. No stored customer content is rewritten.
 
 ## Dependency inventory
 

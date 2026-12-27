@@ -30,7 +30,7 @@ export async function buildNativeArchive(
   archiveInput: NativeArchiveBuildInput,
   buildOptions: NativeArchiveBuildOptions = {},
 ): Promise<NativeArchiveBuiltZip> {
-  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), "mentingo-export-"));
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), "nextlearn-export-"));
   const cleanup = () => rm(temporaryDirectory, { recursive: true, force: true });
 
   try {
@@ -70,7 +70,7 @@ export async function readNativeArchive(
   const documents = await readArchiveDocuments(manifest, entriesByPath);
   await verifyAssetDigests(manifest.assets, entriesByPath, readOptions);
 
-  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), "mentingo-import-"));
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), "nextlearn-import-"));
   const openAsset = (assetPath: string) =>
     openVerifiedAsset(manifest.assets, entriesByPath, assetPath);
 

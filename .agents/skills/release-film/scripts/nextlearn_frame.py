@@ -1,11 +1,11 @@
-"""Offline Mentingo website branding around the complete tutorial viewport."""
+"""Offline NextLearn website branding around the complete tutorial viewport."""
 import hashlib
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
-BANNER = ASSETS / 'mentingo-tutorial-banner.png'
-INTRO = ASSETS / 'mentingo-release-intro.png'
-MASK = ASSETS / 'mentingo-tutorial-mask.png'
+BANNER = ASSETS / 'nextlearn-tutorial-banner.png'
+INTRO = ASSETS / 'nextlearn-release-intro.png'
+MASK = ASSETS / 'nextlearn-tutorial-mask.png'
 
 
 def fingerprint():
@@ -36,7 +36,7 @@ def release_intro(segment, tag_path):
     """Hold the release cover for the opening card's existing two-second slot."""
     tag = segment['release_tag']
     tag_path.write_text(tag, encoding='utf-8')
-    heading = "Co nowego w Mentingo" if segment['intro_language'] == 'pl' else "Release highlights"
+    heading = "Co nowego w NextLearn" if segment['intro_language'] == 'pl' else "Release highlights"
     inputs = ['-loop', '1', '-framerate', '30', '-i', INTRO]
     # Keep even a long prerelease identifier inside the left column.
     size = min(156, 1420 // max(9, len(tag)))

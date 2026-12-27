@@ -211,8 +211,8 @@ export const INVALID_ROLE_MAPPINGS_CASES = [
 
 export const INVALID_GROUP_MAPPINGS = {
   DUPLICATE_DIRECTORY_GROUP: "duplicate_directory_group",
-  DUPLICATE_MENTINGO_GROUP: "duplicate_mentingo_group",
-  UNKNOWN_MENTINGO_GROUP: "unknown_mentingo_group",
+  DUPLICATE_NEXTLEARN_GROUP: "duplicate_nextlearn_group",
+  UNKNOWN_NEXTLEARN_GROUP: "unknown_nextlearn_group",
 } as const;
 
 export type InvalidGroupMappings =
@@ -225,13 +225,13 @@ export const INVALID_GROUP_MAPPINGS_CASES = [
     expectedMessage: DIRECTORY_SYNC_ERROR_KEYS.DUPLICATE_GROUP_MAPPING,
   },
   {
-    title: "refuses to map two directory groups to one Mentingo group",
-    invalidGroupMappings: INVALID_GROUP_MAPPINGS.DUPLICATE_MENTINGO_GROUP,
+    title: "refuses to map two directory groups to one NextLearn group",
+    invalidGroupMappings: INVALID_GROUP_MAPPINGS.DUPLICATE_NEXTLEARN_GROUP,
     expectedMessage: DIRECTORY_SYNC_ERROR_KEYS.DUPLICATE_GROUP_MAPPING,
   },
   {
-    title: "refuses a mapping to a Mentingo group that does not exist",
-    invalidGroupMappings: INVALID_GROUP_MAPPINGS.UNKNOWN_MENTINGO_GROUP,
+    title: "refuses a mapping to a NextLearn group that does not exist",
+    invalidGroupMappings: INVALID_GROUP_MAPPINGS.UNKNOWN_NEXTLEARN_GROUP,
     expectedMessage: DIRECTORY_SYNC_ERROR_KEYS.INVALID_GROUP,
   },
 ] as const;

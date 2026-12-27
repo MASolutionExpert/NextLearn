@@ -20,13 +20,21 @@ type SessionActor = Pick<CurrentUserResponse["data"], "id"> & {
 
 /** Normal tenant identity is its origin; support sessions also expose an explicit tenant ID. */
 export function assistantSessionKey(actor: SessionActor, origin: string) {
-  return `mentingo:assistant:last-thread:v1:${encodeURIComponent(origin)}:${encodeURIComponent(actor.supportContext?.targetTenantId ?? origin)}:${encodeURIComponent(actor.id)}`;
+  return `nextlearn:assistant:last-thread:v1:${encodeURIComponent(origin)}:${encodeURIComponent(actor.supportContext?.targetTenantId ?? origin)}:${encodeURIComponent(actor.id)}`;
 }
 
-export const ASSISTANT_SESSION_CHANGED = "mentingo:assistant-session-changed";
+export const ASSISTANT_SESSION_CHANGED = "nextlearn:assistant-session-changed";
 
 export function readAssistantSelection(key: string): string | null {
-  const value = readAssistantSessionValue(key);
+  let value = readAssistantSessionValue(key);
+  if (!value && key.startsWith("nextlearn:assistant:last-thread:v1:")) {
+    const previousKey = key.replace(/^nextlearn:/, "mentingo:");
+    value = readAssistantSessionValue(previousKey);
+    if (value) {
+      writeAssistantSessionValue(key, value);
+      if (readAssistantSessionValue(key) === value) writeAssistantSessionValue(previousKey, null);
+    }
+  }
   if (!value) return null;
   if (/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(value)) return value;
   writeAssistantSessionValue(key, null);
@@ -35,6 +43,9 @@ export function readAssistantSelection(key: string): string | null {
 
 export function writeAssistantSelection(key: string, threadId: string | null) {
   writeAssistantSessionValue(key, threadId);
+  if (key.startsWith("nextlearn:assistant:last-thread:v1:")) {
+    writeAssistantSessionValue(key.replace(/^nextlearn:/, "mentingo:"), null);
+  }
   window.dispatchEvent(new CustomEvent(ASSISTANT_SESSION_CHANGED, { detail: { key } }));
 }
 

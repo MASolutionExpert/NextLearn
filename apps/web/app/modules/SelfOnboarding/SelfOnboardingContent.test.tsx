@@ -134,7 +134,7 @@ describe("Helpdesk public tutorial search", () => {
     );
     setup();
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Help is not available for this version of Mentingo yet.",
+      "Help is not available for this version of NextLearn yet.",
     );
     expect(screen.queryByText("No tutorials found")).not.toBeInTheDocument();
     server.use(

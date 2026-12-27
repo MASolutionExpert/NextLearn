@@ -113,7 +113,7 @@ export const createDirectorySyncRoleMappingFactory = (db: DatabasePg) =>
     };
   });
 
-/** Maps a Google group to a Mentingo group whose membership the sync manages. */
+/** Maps a Google group to a NextLearn group whose membership the sync manages. */
 export const createDirectorySyncGroupMappingFactory = (db: DatabasePg) =>
   Factory.define<typeof directorySyncGroupMappings.$inferInsert>(({ onCreate }) => {
     onCreate(async (groupMapping) => {

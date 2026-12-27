@@ -34,7 +34,7 @@ export function HeroTrailerVideo({ src }: HeroTrailerVideoProps) {
     setFirstFrameLoaded(false);
 
     const videoElement = document.createElement("video-js");
-    videoElement.classList.add("mentingo-video-js", "mentingo-video-js--cover");
+    videoElement.classList.add("nextlearn-video-js", "nextlearn-video-js--cover");
     videoElement.setAttribute("playsinline", "true");
     containerRef.current.appendChild(videoElement);
 

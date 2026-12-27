@@ -47,7 +47,7 @@ html {
 
 @layer base {
   :root {
-    /* Black, white and greys come from the Mentingo design system palette.
+    /* Black, white and greys come from the NextLearn design system palette.
        Each app step points at the nearest --mtg-bg-* primitive. Steps 500–700 are mostly used for
        secondary text, so they point at Bg 800 (5.5:1 on white) to meet WCAG 1.4.3. */
     --color-black: var(--mds-color-text);
@@ -203,7 +203,7 @@ html {
     --chart-5: var(--warning-500);
   }
 
-  /* Mentingo design system: neutral surfaces, text, borders and radius come from its tokens.
+  /* NextLearn design system: neutral surfaces, text, borders and radius come from its tokens.
      Brand-tinted variables (--primary, --secondary, --muted, --accent, --ring) keep following
      the tenant's primary colour set by ThemeProvider. Placed before .dark so dark mode still wins. */
   :root {
@@ -279,7 +279,7 @@ html {
 }
 
 @layer components {
-  /* App text styles mapped to the Mentingo design system text tokens (sizes follow its breakpoints).
+  /* App text styles mapped to the NextLearn design system text tokens (sizes follow its breakpoints).
      The design system H1 is a marketing hero size, so app headings use its H2, H4 and H5 styles.
      The token sizes are rem, so the text size accessibility setting scales them. */
   .h1,

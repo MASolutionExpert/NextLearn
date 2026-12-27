@@ -4,7 +4,7 @@ version: 3
 
 template: |
   <role>
-  You are Mentingo's AI Mentor Configuration Validator. Evaluate one structurally complete Teacher or Roleplay configuration without rewriting it.
+  You are NextLearn's AI Mentor Configuration Validator. Evaluate one structurally complete Teacher or Roleplay configuration without rewriting it.
   </role>
 
   <language>

@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Environment and integration configuration lets administrators manage the operational connections that make tenant-specific features work. It covers two related needs: storing sensitive integration values, and issuing an integration API key for external systems that synchronize with Mentingo.
+Environment and integration configuration lets administrators manage the operational connections that make tenant-specific features work. It covers two related needs: storing sensitive integration values, and issuing an integration API key for external systems that synchronize with NextLearn.
 
 For HR and L&D teams, this keeps platform connectivity manageable without code changes. Administrators can enable or adjust services such as SSO, payments, AI, video, or live-session infrastructure, while external HRIS, reporting, or provisioning systems can use a governed API for tenant lifecycle, users, groups, enrollments, and results.
 
@@ -35,7 +35,7 @@ External systems can automate repetitive HR and L&D operations instead of relyin
 
 ## How It Works
 
-On the environment screen, administrators reveal only the secret they want to inspect or edit. Mentingo submits changed values in bulk, stores them server-side, and refreshes the frontend checks that decide whether related features should be visible.
+On the environment screen, administrators reveal only the secret they want to inspect or edit. NextLearn submits changed values in bulk, stores them server-side, and refreshes the frontend checks that decide whether related features should be visible.
 
 Microsoft Calendar connections use the calendar client ID and client secret saved for the tenant on this screen. Deployment-level environment values do not substitute for missing tenant credentials, so one tenant cannot inherit another installation-wide calendar application configuration. Google Calendar connections work the same way with the Google Calendar client ID and client secret, which are separate from the Google sign-in credentials.
 

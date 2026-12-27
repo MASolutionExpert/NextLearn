@@ -44,7 +44,7 @@ export const createAssistantConversationFactory = (db: DatabasePg) =>
     return {
       id: faker.string.uuid(),
       userId: null,
-      source: AI_CONVERSATION_SOURCES.MENTINGO,
+      source: AI_CONVERSATION_SOURCES.NEXTLEARN,
       externalThreadKey: faker.string.uuid(),
       externalIntegrationId: faker.string.uuid(),
     };

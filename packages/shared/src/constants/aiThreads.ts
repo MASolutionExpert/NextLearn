@@ -15,7 +15,7 @@ export const AI_THREAD_TYPES = {
 export type AiThreadType = (typeof AI_THREAD_TYPES)[keyof typeof AI_THREAD_TYPES];
 
 export const AI_CONVERSATION_SOURCES = {
-  MENTINGO: "mentingo",
+  NEXTLEARN: "mentingo",
   SLACK: "slack",
   DISCORD: "discord",
   WHATSAPP: "whatsapp",

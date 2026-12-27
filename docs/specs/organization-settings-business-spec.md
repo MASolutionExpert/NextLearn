@@ -2,7 +2,7 @@
 
 ## Business Overview
 
-Organization Settings give tenant administrators a central place to control platform-wide policies that affect access, security, communication, learner eligibility, and operational limits. These settings let HR, L&D, and platform administrators adapt Mentingo to the organization's governance model without changing product code.
+Organization Settings give tenant administrators a central place to control platform-wide policies that affect access, security, communication, learner eligibility, and operational limits. These settings let HR, L&D, and platform administrators adapt NextLearn to the organization's governance model without changing product code.
 
 The feature covers decisions such as which login methods are available, whether registration is invite-only, which system email triggers are enabled, which roles must use MFA, what default course currency should be used, whether age limits apply, how many live trainings may run in parallel, and which supporting files should appear on the login page.
 
@@ -17,7 +17,7 @@ For HR and L&D, this matters because learning programs often need to follow comp
 
 ## Feature Functions
 
-Administrators with settings management access can review Voice Mentor usage when the connected service makes it available. Organization settings show the base allowance, adjustments, total, used and remaining time, per-person allowance, renewal and last update. The billing month and last update remain visible. A previously confirmed reading can be shown for up to 24 hours during an outage. Changes to allowances are managed outside the learning platform. When the shared Voice Mentor pool reaches 80% or 100% in enforcement mode, tenant administrators receive an in-app notification. Mission Control sends a separate Mentingo-branded email in each administrator’s preferred language with a link to organization settings. The email uses Mentingo’s sender and logo independently of the organization’s announcement templates.
+Administrators with settings management access can review Voice Mentor usage when the connected service makes it available. Organization settings show the base allowance, adjustments, total, used and remaining time, per-person allowance, renewal and last update. The billing month and last update remain visible. A previously confirmed reading can be shown for up to 24 hours during an outage. Changes to allowances are managed outside the learning platform. When the shared Voice Mentor pool reaches 80% or 100% in enforcement mode, tenant administrators receive an in-app notification. Mission Control sends a separate NextLearn-branded email in each administrator’s preferred language with a link to organization settings. The email uses NextLearn’s sender and logo independently of the organization’s announcement templates.
 
 Administrators who can manage settings can request more Voice Mentor time from the usage card when enforcement is active. They can request whole hours for the current shared pool. The team receives the organization, current period, hours, signed-in administrator's email and any optional note (up to 500 characters). The note is included in the team's request email and request history. All settings administrators see the pending request until the team approves or rejects it. Approval adds the hours once for that period and preserves usage and individual limits. The team agrees pricing separately. Payment is handled outside the platform. Only customer requests appear in request history. Operators can still make manual changes independently.
 
@@ -34,11 +34,11 @@ Administrators who can manage settings can request more Voice Mentor time from t
 
 ## End-User Value
 
-Organization Settings help administrators keep Mentingo aligned with company policy and learner-program operations. Learners experience the right access rules, security expectations, and onboarding materials, while administrators gain a single control point for settings that would otherwise require support or engineering work.
+Organization Settings help administrators keep NextLearn aligned with company policy and learner-program operations. Learners experience the right access rules, security expectations, and onboarding materials, while administrators gain a single control point for settings that would otherwise require support or engineering work.
 
 ## How It Works
 
-An administrator opens Settings and uses the Organization tab to review configuration status and adjust tenant-wide controls. New tenants start with invite-only registration enabled, and an administrator can allow self-registration when appropriate. Mentingo shows controls that are relevant to the current tenant setup, such as login methods only for administrators who can manage environment settings and default currency only when Stripe is configured. There is no separate SSO enforcement switch: an organization that wants SSO-only access turns off password login, and tenants that had the former switch enabled were migrated to password login turned off.
+An administrator opens Settings and uses the Organization tab to review configuration status and adjust tenant-wide controls. New tenants start with invite-only registration enabled, and an administrator can allow self-registration when appropriate. NextLearn shows controls that are relevant to the current tenant setup, such as login methods only for administrators who can manage environment settings and default currency only when Stripe is configured. There is no separate SSO enforcement switch: an organization that wants SSO-only access turns off password login, and tenants that had the former switch enabled were migrated to password login turned off.
 
 Changes are saved through dedicated settings controls and immediately affect the tenant's platform behavior. Login-page documents can be added with a display name, previewed, and removed; these files are available publicly on the login page so unauthenticated learners or visitors can access the organization's supporting materials.
 

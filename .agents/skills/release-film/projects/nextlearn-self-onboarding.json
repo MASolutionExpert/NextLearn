@@ -29,7 +29,7 @@
         {
           "id": "browse-paths",
           "title": "Browse and search development paths",
-          "description": "Browse and search development paths in Mentingo.",
+          "description": "Browse and search development paths in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -61,7 +61,7 @@
         {
           "id": "create-path",
           "title": "Create a development path",
-          "description": "Create a development path in Mentingo.",
+          "description": "Create a development path in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -94,7 +94,7 @@
         {
           "id": "edit-path",
           "title": "Edit development-path details",
-          "description": "Edit development-path details in Mentingo.",
+          "description": "Edit development-path details in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -127,7 +127,7 @@
         {
           "id": "delete-path",
           "title": "Delete a development path",
-          "description": "Delete a development path in Mentingo.",
+          "description": "Delete a development path in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -159,7 +159,7 @@
         {
           "id": "localize-path",
           "title": "Add and edit path language versions",
-          "description": "Add and edit path language versions in Mentingo.",
+          "description": "Add and edit path language versions in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -192,7 +192,7 @@
         {
           "id": "add-courses",
           "title": "Add courses to a development path",
-          "description": "Add courses to a development path in Mentingo.",
+          "description": "Add courses to a development path in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -225,7 +225,7 @@
         {
           "id": "reorder-courses",
           "title": "Reorder courses in a development path",
-          "description": "Reorder courses in a development path in Mentingo.",
+          "description": "Reorder courses in a development path in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -258,7 +258,7 @@
         {
           "id": "remove-courses",
           "title": "Remove a course from a development path",
-          "description": "Remove a course from a development path in Mentingo.",
+          "description": "Remove a course from a development path in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -291,7 +291,7 @@
         {
           "id": "publish-path",
           "title": "Set draft, private and published path status",
-          "description": "Set draft, private and published path status in Mentingo.",
+          "description": "Set draft, private and published path status in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -324,7 +324,7 @@
         {
           "id": "configure-sequence",
           "title": "Require courses to be completed in order",
-          "description": "Require courses to be completed in order in Mentingo.",
+          "description": "Require courses to be completed in order in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -357,7 +357,7 @@
         {
           "id": "assign-learners",
           "title": "Enroll individual learners in a path",
-          "description": "Enroll individual learners in a path in Mentingo.",
+          "description": "Enroll individual learners in a path in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -390,7 +390,7 @@
         {
           "id": "assign-groups",
           "title": "Enroll a group in a path",
-          "description": "Enroll a group in a path in Mentingo.",
+          "description": "Enroll a group in a path in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -423,7 +423,7 @@
         {
           "id": "remove-enrollment",
           "title": "Remove direct and group path enrollment",
-          "description": "Remove direct and group path enrollment in Mentingo.",
+          "description": "Remove direct and group path enrollment in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -456,7 +456,7 @@
         {
           "id": "self-enroll",
           "title": "Self-enroll in an available path",
-          "description": "Self-enroll in an available path in Mentingo.",
+          "description": "Self-enroll in an available path in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -489,7 +489,7 @@
         {
           "id": "continue-path",
           "title": "Continue a path and inspect learning progress",
-          "description": "Continue a path and inspect learning progress in Mentingo.",
+          "description": "Continue a path and inspect learning progress in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -556,7 +556,7 @@
         {
           "id": "path-certificates",
           "title": "View and download a development-path certificate",
-          "description": "View and download a development-path certificate in Mentingo.",
+          "description": "View and download a development-path certificate in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -592,7 +592,7 @@
         {
           "id": "share-path",
           "title": "Share a path with active recipient organizations",
-          "description": "Share a path with active recipient organizations in Mentingo.",
+          "description": "Share a path with active recipient organizations in NextLearn.",
           "audiences": [
             "managing-tenant-administrator"
           ],
@@ -626,8 +626,8 @@
         },
         {
           "id": "export-package",
-          "title": "Download a Mentingo development-path package",
-          "description": "Download a Mentingo development-path package in Mentingo.",
+          "title": "Download a NextLearn development-path package",
+          "description": "Download a NextLearn development-path package in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -645,13 +645,13 @@
             "apps/api/src/learning-path-enrollment/**",
             "apps/api/src/native-archive/**"
           ],
-          "goal": "Download a Mentingo development-path package.",
+          "goal": "Download a NextLearn development-path package.",
           "preconditions": [
             "The account may manage this path and its synthetic course set."
           ],
           "actions": [
             "Open the path management actions.",
-            "Choose the Mentingo package download.",
+            "Choose the NextLearn package download.",
             "Wait for the supported export to produce its ZIP."
           ],
           "outcomes": [
@@ -660,8 +660,8 @@
         },
         {
           "id": "import-package",
-          "title": "Import a Mentingo development-path package",
-          "description": "Import a Mentingo development-path package in Mentingo.",
+          "title": "Import a NextLearn development-path package",
+          "description": "Import a NextLearn development-path package in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -679,7 +679,7 @@
             "apps/api/src/learning-path-enrollment/**",
             "apps/api/src/native-archive/**"
           ],
-          "goal": "Import a Mentingo development-path package.",
+          "goal": "Import a NextLearn development-path package.",
           "preconditions": [
             "The account may create paths and courses, and a synthetic path package exists."
           ],
@@ -697,7 +697,7 @@
         {
           "key": "development-paths.getting-started",
           "title": "Find and follow a development path",
-          "description": "Find and follow a development path in Mentingo.",
+          "description": "Find and follow a development path in NextLearn.",
           "flowIds": [
             "browse-paths",
             "self-enroll",
@@ -707,7 +707,7 @@
         {
           "key": "development-paths.path-details",
           "title": "Create and maintain path details",
-          "description": "Create and maintain path details in Mentingo.",
+          "description": "Create and maintain path details in NextLearn.",
           "flowIds": [
             "create-path",
             "edit-path",
@@ -717,7 +717,7 @@
         {
           "key": "development-paths.path-courses",
           "title": "Manage courses in a path",
-          "description": "Manage courses in a path in Mentingo.",
+          "description": "Manage courses in a path in NextLearn.",
           "flowIds": [
             "add-courses",
             "reorder-courses",
@@ -727,7 +727,7 @@
         {
           "key": "development-paths.availability",
           "title": "Publish and configure a path",
-          "description": "Publish and configure a path in Mentingo.",
+          "description": "Publish and configure a path in NextLearn.",
           "flowIds": [
             "publish-path",
             "configure-sequence",
@@ -737,7 +737,7 @@
         {
           "key": "development-paths.assignments",
           "title": "Manage path assignments",
-          "description": "Manage path assignments in Mentingo.",
+          "description": "Manage path assignments in NextLearn.",
           "flowIds": [
             "assign-learners",
             "assign-groups",
@@ -747,7 +747,7 @@
         {
           "key": "development-paths.certificates",
           "title": "Configure and download path certificates",
-          "description": "Configure and download path certificates in Mentingo.",
+          "description": "Configure and download path certificates in NextLearn.",
           "flowIds": [
             "configure-path-certificates",
             "path-certificates"
@@ -756,7 +756,7 @@
         {
           "key": "development-paths.packages",
           "title": "Move and remove paths",
-          "description": "Move and remove paths in Mentingo.",
+          "description": "Move and remove paths in NextLearn.",
           "flowIds": [
             "export-package",
             "import-package",
@@ -797,7 +797,7 @@
         {
           "id": "browse-courses",
           "title": "Find and filter manageable courses",
-          "description": "Find and filter manageable courses in Mentingo.",
+          "description": "Find and filter manageable courses in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -834,7 +834,7 @@
         {
           "id": "create-course",
           "title": "Create a draft course",
-          "description": "Create a draft course in Mentingo.",
+          "description": "Create a draft course in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -871,7 +871,7 @@
         {
           "id": "edit-overview",
           "title": "Edit course metadata and learning outcomes",
-          "description": "Edit course metadata and learning outcomes in Mentingo.",
+          "description": "Edit course metadata and learning outcomes in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -908,7 +908,7 @@
         {
           "id": "course-media",
           "title": "Set the course cover image and trailer",
-          "description": "Set the course cover image and trailer in Mentingo.",
+          "description": "Set the course cover image and trailer in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -945,7 +945,7 @@
         {
           "id": "localize-course",
           "title": "Manage course language versions",
-          "description": "Manage course language versions in Mentingo.",
+          "description": "Manage course language versions in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -982,7 +982,7 @@
         {
           "id": "manage-chapters",
           "title": "Create, reorder, edit and remove curriculum chapters",
-          "description": "Create, reorder, edit and remove curriculum chapters in Mentingo.",
+          "description": "Create, reorder, edit and remove curriculum chapters in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1019,7 +1019,7 @@
         {
           "id": "content-lessons",
           "title": "Create and maintain content lessons",
-          "description": "Create and maintain content lessons in Mentingo.",
+          "description": "Create and maintain content lessons in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1056,7 +1056,7 @@
         {
           "id": "quiz-lessons",
           "title": "Author quizzes and assessment rules",
-          "description": "Author quizzes and assessment rules in Mentingo.",
+          "description": "Author quizzes and assessment rules in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1097,7 +1097,7 @@
         {
           "id": "scorm-course-lessons",
           "title": "Import a SCORM course or lesson",
-          "description": "Import a SCORM course or lesson in Mentingo.",
+          "description": "Import a SCORM course or lesson in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1137,7 +1137,7 @@
         {
           "id": "other-lesson-types",
           "title": "Add supported embed, AI mentor and live-training lessons",
-          "description": "Add supported embed, AI mentor and live-training lessons in Mentingo.",
+          "description": "Add supported embed, AI mentor and live-training lessons in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1178,7 +1178,7 @@
         {
           "id": "publish-course",
           "title": "Publish a course or return it to private or draft",
-          "description": "Publish a course or return it to private or draft in Mentingo.",
+          "description": "Publish a course or return it to private or draft in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1215,7 +1215,7 @@
         {
           "id": "archive-restore-delete",
           "title": "Archive, restore and delete eligible draft courses",
-          "description": "Archive, restore and delete eligible draft courses in Mentingo.",
+          "description": "Archive, restore and delete eligible draft courses in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1252,7 +1252,7 @@
         {
           "id": "bulk-course-actions",
           "title": "Apply supported actions to multiple courses",
-          "description": "Apply supported actions to multiple courses in Mentingo.",
+          "description": "Apply supported actions to multiple courses in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1289,7 +1289,7 @@
         {
           "id": "course-settings",
           "title": "Configure sequencing and course behavior",
-          "description": "Configure sequencing and course behavior in Mentingo.",
+          "description": "Configure sequencing and course behavior in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1328,7 +1328,7 @@
         {
           "id": "course-certificates",
           "title": "Configure certificate issuance, appearance and validity",
-          "description": "Configure certificate issuance, appearance and validity in Mentingo.",
+          "description": "Configure certificate issuance, appearance and validity in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1367,7 +1367,7 @@
         {
           "id": "reset-certificates",
           "title": "Reset selected course certificates",
-          "description": "Reset selected course certificates in Mentingo.",
+          "description": "Reset selected course certificates in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -1406,7 +1406,7 @@
         {
           "id": "course-pricing",
           "title": "Configure pricing when available",
-          "description": "Configure pricing when available in Mentingo.",
+          "description": "Configure pricing when available in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1443,7 +1443,7 @@
         {
           "id": "enroll-users",
           "title": "Enroll and unenroll individual course learners",
-          "description": "Enroll and unenroll individual course learners in Mentingo.",
+          "description": "Enroll and unenroll individual course learners in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1481,7 +1481,7 @@
         {
           "id": "enroll-groups",
           "title": "Manage group course enrollment and deadlines",
-          "description": "Manage group course enrollment and deadlines in Mentingo.",
+          "description": "Manage group course enrollment and deadlines in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1519,7 +1519,7 @@
         {
           "id": "course-ownership",
           "title": "Transfer course ownership",
-          "description": "Transfer course ownership in Mentingo.",
+          "description": "Transfer course ownership in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -1556,7 +1556,7 @@
         {
           "id": "course-statistics",
           "title": "Review course completion and assessment statistics",
-          "description": "Review course completion and assessment statistics in Mentingo.",
+          "description": "Review course completion and assessment statistics in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1593,7 +1593,7 @@
         {
           "id": "share-course",
           "title": "Share and synchronize a master course",
-          "description": "Share and synchronize a master course in Mentingo.",
+          "description": "Share and synchronize a master course in NextLearn.",
           "audiences": [
             "managing-tenant-administrator"
           ],
@@ -1630,8 +1630,8 @@
         },
         {
           "id": "export-import-package",
-          "title": "Export and import an editable Mentingo course package",
-          "description": "Export and import an editable Mentingo course package in Mentingo.",
+          "title": "Export and import an editable NextLearn course package",
+          "description": "Export and import an editable NextLearn course package in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1653,12 +1653,12 @@
             "apps/api/src/lesson/**",
             "apps/api/src/native-archive/**"
           ],
-          "goal": "Export and import an editable Mentingo course package.",
+          "goal": "Export and import an editable NextLearn course package.",
           "preconditions": [
             "The synthetic course is manageable by this account; required course-type services are configured."
           ],
           "actions": [
-            "Download a Mentingo package from the course sharing area.",
+            "Download a NextLearn package from the course sharing area.",
             "Choose package import in new-course creation and upload the synthetic ZIP.",
             "Inspect the imported free draft and repeat-import notice."
           ],
@@ -1669,7 +1669,7 @@
         {
           "id": "export-scorm",
           "title": "Export supported course content as SCORM",
-          "description": "Export supported course content as SCORM in Mentingo.",
+          "description": "Export supported course content as SCORM in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1708,7 +1708,7 @@
         {
           "id": "duplicate-course",
           "title": "Create an independent course copy",
-          "description": "Create an independent course copy in Mentingo.",
+          "description": "Create an independent course copy in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1757,7 +1757,7 @@
         {
           "id": "generate-course-with-ai",
           "title": "Generate a course from a creator brief",
-          "description": "Generate a course from a creator brief in Mentingo.",
+          "description": "Generate a course from a creator brief in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1808,7 +1808,7 @@
         {
           "id": "translate-course-with-ai",
           "title": "Generate missing course translations",
-          "description": "Generate missing course translations in Mentingo.",
+          "description": "Generate missing course translations in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1858,7 +1858,7 @@
         {
           "id": "maintain-resource-library",
           "title": "Find and reuse a library resource",
-          "description": "Find and reuse a library resource in Mentingo.",
+          "description": "Find and reuse a library resource in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1907,7 +1907,7 @@
         {
           "id": "resource-privacy",
           "title": "Control resource visibility and removal",
-          "description": "Control resource visibility and removal in Mentingo.",
+          "description": "Control resource visibility and removal in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -1956,7 +1956,7 @@
         {
           "id": "author-ai-mentor",
           "title": "Configure an AI Mentor lesson",
-          "description": "Configure an AI Mentor lesson in Mentingo.",
+          "description": "Configure an AI Mentor lesson in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -2005,7 +2005,7 @@
         {
           "id": "estimate-course-duration",
           "title": "Inspect course duration estimates",
-          "description": "Inspect course duration estimates in Mentingo.",
+          "description": "Inspect course duration estimates in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -2054,7 +2054,7 @@
         {
           "id": "inspect-learning-time",
           "title": "Review learner engagement time",
-          "description": "Review learner engagement time in Mentingo.",
+          "description": "Review learner engagement time in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -2094,7 +2094,7 @@
         {
           "id": "configure-reviewer-grading",
           "title": "Require reviewer grading for open quiz questions",
-          "description": "Require reviewer grading for open quiz questions in Mentingo.",
+          "description": "Require reviewer grading for open quiz questions in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -2128,7 +2128,7 @@
         {
           "key": "course-authoring.course-details",
           "title": "Create and maintain course details",
-          "description": "Create and maintain course details in Mentingo.",
+          "description": "Create and maintain course details in NextLearn.",
           "flowIds": [
             "browse-courses",
             "create-course",
@@ -2138,7 +2138,7 @@
         {
           "key": "course-authoring.media-languages",
           "title": "Prepare course media and languages",
-          "description": "Prepare course media and languages in Mentingo.",
+          "description": "Prepare course media and languages in NextLearn.",
           "flowIds": [
             "course-media",
             "localize-course"
@@ -2147,7 +2147,7 @@
         {
           "key": "course-authoring.curriculum",
           "title": "Build chapters and core lessons",
-          "description": "Build chapters and core lessons in Mentingo.",
+          "description": "Build chapters and core lessons in NextLearn.",
           "flowIds": [
             "manage-chapters",
             "content-lessons",
@@ -2157,7 +2157,7 @@
         {
           "key": "course-authoring.lesson-formats",
           "title": "Add packaged and specialized lessons",
-          "description": "Add packaged and specialized lessons in Mentingo.",
+          "description": "Add packaged and specialized lessons in NextLearn.",
           "flowIds": [
             "scorm-course-lessons",
             "other-lesson-types"
@@ -2166,7 +2166,7 @@
         {
           "key": "course-authoring.course-lifecycle",
           "title": "Publish and maintain the course catalog",
-          "description": "Publish and maintain the course catalog in Mentingo.",
+          "description": "Publish and maintain the course catalog in NextLearn.",
           "flowIds": [
             "publish-course",
             "archive-restore-delete",
@@ -2176,7 +2176,7 @@
         {
           "key": "course-authoring.settings-pricing",
           "title": "Configure course access and ownership",
-          "description": "Configure course access and ownership in Mentingo.",
+          "description": "Configure course access and ownership in NextLearn.",
           "flowIds": [
             "course-settings",
             "course-pricing",
@@ -2186,7 +2186,7 @@
         {
           "key": "course-authoring.certificates",
           "title": "Manage course certificates",
-          "description": "Manage course certificates in Mentingo.",
+          "description": "Manage course certificates in NextLearn.",
           "flowIds": [
             "course-certificates",
             "reset-certificates"
@@ -2195,7 +2195,7 @@
         {
           "key": "course-authoring.enrollments",
           "title": "Assign courses and review participation",
-          "description": "Assign courses and review participation in Mentingo.",
+          "description": "Assign courses and review participation in NextLearn.",
           "flowIds": [
             "enroll-users",
             "enroll-groups",
@@ -2205,7 +2205,7 @@
         {
           "key": "course-authoring.sharing-packages",
           "title": "Share and export course content",
-          "description": "Share and export course content in Mentingo.",
+          "description": "Share and export course content in NextLearn.",
           "flowIds": [
             "share-course",
             "export-import-package",
@@ -2243,7 +2243,7 @@
         {
           "key": "course-authoring.engagement-time",
           "title": "Review course learner engagement time",
-          "description": "Review course learner engagement time in Mentingo.",
+          "description": "Review course learner engagement time in NextLearn.",
           "flowIds": [
             "inspect-learning-time"
           ]
@@ -2251,7 +2251,7 @@
         {
           "key": "course-authoring.reviewer-assessment",
           "title": "Configure reviewer-graded open quiz questions",
-          "description": "Configure reviewer-graded open quiz questions in Mentingo.",
+          "description": "Configure reviewer-graded open quiz questions in NextLearn.",
           "flowIds": [
             "configure-reviewer-grading"
           ]
@@ -2284,7 +2284,7 @@
         {
           "id": "browse-enroll",
           "title": "Inspect a course and self-enroll",
-          "description": "Inspect a course and self-enroll in Mentingo.",
+          "description": "Inspect a course and self-enroll in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2319,7 +2319,7 @@
         {
           "id": "start-resume",
           "title": "Start and continue learning",
-          "description": "Start and continue learning in Mentingo.",
+          "description": "Start and continue learning in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2352,7 +2352,7 @@
         {
           "id": "lesson-navigation",
           "title": "Navigate lessons and understand sequence locks",
-          "description": "Navigate lessons and understand sequence locks in Mentingo.",
+          "description": "Navigate lessons and understand sequence locks in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2385,7 +2385,7 @@
         {
           "id": "content-resources",
           "title": "Read content and use lesson resources",
-          "description": "Read content and use lesson resources in Mentingo.",
+          "description": "Read content and use lesson resources in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2418,7 +2418,7 @@
         {
           "id": "video-controls",
           "title": "Control lesson video playback",
-          "description": "Control lesson video playback in Mentingo.",
+          "description": "Control lesson video playback in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2451,7 +2451,7 @@
         {
           "id": "required-video-resume",
           "title": "Complete required videos and resume missed content",
-          "description": "Complete required videos and resume missed content in Mentingo.",
+          "description": "Complete required videos and resume missed content in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2484,7 +2484,7 @@
         {
           "id": "quiz-submit-retake",
           "title": "Submit a quiz, review feedback and retake when eligible",
-          "description": "Submit a quiz, review feedback and retake when eligible in Mentingo.",
+          "description": "Submit a quiz, review feedback and retake when eligible in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2519,7 +2519,7 @@
         {
           "id": "embed-lesson",
           "title": "Complete an embedded-content lesson",
-          "description": "Complete an embedded-content lesson in Mentingo.",
+          "description": "Complete an embedded-content lesson in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2552,7 +2552,7 @@
         {
           "id": "scorm-lesson",
           "title": "Launch, resume and complete SCORM learning",
-          "description": "Launch, resume and complete SCORM learning in Mentingo.",
+          "description": "Launch, resume and complete SCORM learning in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2578,7 +2578,7 @@
           "actions": [
             "Open a synthetic SCORM lesson.",
             "Navigate its sections, save progress and return to resume.",
-            "Complete the required SCOs and inspect Mentingo progress."
+            "Complete the required SCOs and inspect NextLearn progress."
           ],
           "outcomes": [
             "Runtime state resumes and completion follows the package rules."
@@ -2587,7 +2587,7 @@
         {
           "id": "ai-mentor-lesson",
           "title": "Use an available AI mentor lesson",
-          "description": "Use an available AI mentor lesson in Mentingo.",
+          "description": "Use an available AI mentor lesson in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2622,7 +2622,7 @@
         {
           "id": "live-training",
           "title": "Access live-training schedule and materials",
-          "description": "Access live-training schedule and materials in Mentingo.",
+          "description": "Access live-training schedule and materials in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2659,7 +2659,7 @@
         {
           "id": "course-completion",
           "title": "Inspect course and chapter completion",
-          "description": "Inspect course and chapter completion in Mentingo.",
+          "description": "Inspect course and chapter completion in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2692,7 +2692,7 @@
         {
           "id": "learner-certificates",
           "title": "Preview, download and share an earned certificate",
-          "description": "Preview, download and share an earned certificate in Mentingo.",
+          "description": "Preview, download and share an earned certificate in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2728,7 +2728,7 @@
         {
           "id": "repeat-course",
           "title": "Repeat completed training without losing accepted completion",
-          "description": "Repeat completed training without losing accepted completion in Mentingo.",
+          "description": "Repeat completed training without losing accepted completion in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2762,7 +2762,7 @@
         {
           "id": "course-discussion",
           "title": "Participate in an enrolled-course discussion",
-          "description": "Participate in an enrolled-course discussion in Mentingo.",
+          "description": "Participate in an enrolled-course discussion in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2799,7 +2799,7 @@
         {
           "id": "plan-remaining-learning-time",
           "title": "Plan learning with remaining duration",
-          "description": "Plan learning with remaining duration in Mentingo.",
+          "description": "Plan learning with remaining duration in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2835,7 +2835,7 @@
         {
           "id": "submit-reviewer-graded-quiz",
           "title": "Submit an answer that needs reviewer grading",
-          "description": "Submit an answer that needs reviewer grading in Mentingo.",
+          "description": "Submit an answer that needs reviewer grading in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2868,7 +2868,7 @@
         {
           "id": "read-reviewed-quiz-result",
           "title": "Read a reviewed quiz result and feedback",
-          "description": "Read a reviewed quiz result and feedback in Mentingo.",
+          "description": "Read a reviewed quiz result and feedback in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -2902,7 +2902,7 @@
         {
           "key": "course-learning.getting-started",
           "title": "Find and navigate a course",
-          "description": "Find and navigate a course in Mentingo.",
+          "description": "Find and navigate a course in NextLearn.",
           "flowIds": [
             "browse-enroll",
             "start-resume",
@@ -2912,7 +2912,7 @@
         {
           "key": "course-learning.resources-video",
           "title": "Read resources and watch videos",
-          "description": "Read resources and watch videos in Mentingo.",
+          "description": "Read resources and watch videos in NextLearn.",
           "flowIds": [
             "content-resources",
             "video-controls",
@@ -2922,7 +2922,7 @@
         {
           "key": "course-learning.interactive-content",
           "title": "Complete quizzes and embedded content",
-          "description": "Complete quizzes and embedded content in Mentingo.",
+          "description": "Complete quizzes and embedded content in NextLearn.",
           "flowIds": [
             "quiz-submit-retake",
             "embed-lesson",
@@ -2932,7 +2932,7 @@
         {
           "key": "course-learning.guided-learning",
           "title": "Learn with a mentor and other participants",
-          "description": "Learn with a mentor and other participants in Mentingo.",
+          "description": "Learn with a mentor and other participants in NextLearn.",
           "flowIds": [
             "ai-mentor-lesson",
             "live-training",
@@ -2942,7 +2942,7 @@
         {
           "key": "course-learning.completion",
           "title": "Complete and revisit learning",
-          "description": "Complete and revisit learning in Mentingo.",
+          "description": "Complete and revisit learning in NextLearn.",
           "flowIds": [
             "course-completion",
             "learner-certificates",
@@ -2952,7 +2952,7 @@
         {
           "key": "course-learning.remaining-time",
           "title": "Plan a learning session with duration estimates",
-          "description": "Plan a learning session with duration estimates in Mentingo.",
+          "description": "Plan a learning session with duration estimates in NextLearn.",
           "flowIds": [
             "plan-remaining-learning-time"
           ]
@@ -2960,7 +2960,7 @@
         {
           "key": "course-learning.reviewed-assessment",
           "title": "Submit and inspect reviewer-graded quizzes",
-          "description": "Submit and inspect reviewer-graded quizzes in Mentingo.",
+          "description": "Submit and inspect reviewer-graded quizzes in NextLearn.",
           "flowIds": [
             "submit-reviewer-graded-quiz",
             "read-reviewed-quiz-result"
@@ -2987,7 +2987,7 @@
         {
           "id": "browse-articles",
           "title": "Browse and read knowledge-base articles",
-          "description": "Browse and read knowledge-base articles in Mentingo.",
+          "description": "Browse and read knowledge-base articles in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -3020,7 +3020,7 @@
         {
           "id": "create-section",
           "title": "Create an article section",
-          "description": "Create an article section in Mentingo.",
+          "description": "Create an article section in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -3052,7 +3052,7 @@
         {
           "id": "edit-section",
           "title": "Rename and localize an article section",
-          "description": "Rename and localize an article section in Mentingo.",
+          "description": "Rename and localize an article section in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -3086,7 +3086,7 @@
         {
           "id": "create-article",
           "title": "Create an article in a section",
-          "description": "Create an article in a section in Mentingo.",
+          "description": "Create an article in a section in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3119,7 +3119,7 @@
         {
           "id": "edit-article",
           "title": "Edit article title, summary and content",
-          "description": "Edit article title, summary and content in Mentingo.",
+          "description": "Edit article title, summary and content in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3153,7 +3153,7 @@
         {
           "id": "preview-article",
           "title": "Preview article content before saving",
-          "description": "Preview article content before saving in Mentingo.",
+          "description": "Preview article content before saving in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3187,7 +3187,7 @@
         {
           "id": "localize-article",
           "title": "Maintain multiple article language versions",
-          "description": "Maintain multiple article language versions in Mentingo.",
+          "description": "Maintain multiple article language versions in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3221,7 +3221,7 @@
         {
           "id": "replace-article-cover",
           "title": "Replace an article cover image",
-          "description": "Replace an article cover image in Mentingo.",
+          "description": "Replace an article cover image in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3255,7 +3255,7 @@
         {
           "id": "configure-public-article",
           "title": "Control public article access",
-          "description": "Control public article access in Mentingo.",
+          "description": "Control public article access in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -3289,7 +3289,7 @@
         {
           "id": "delete-article",
           "title": "Delete an article",
-          "description": "Delete an article in Mentingo.",
+          "description": "Delete an article in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -3322,7 +3322,7 @@
         {
           "id": "delete-section",
           "title": "Delete an article section",
-          "description": "Delete an article section in Mentingo.",
+          "description": "Delete an article section in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -3460,7 +3460,7 @@
         {
           "key": "knowledge-base-articles.writing",
           "title": "Create and edit articles",
-          "description": "Create and edit articles in Mentingo.",
+          "description": "Create and edit articles in NextLearn.",
           "flowIds": [
             "create-article",
             "edit-article",
@@ -3470,7 +3470,7 @@
         {
           "key": "knowledge-base-articles.sections",
           "title": "Organize article sections",
-          "description": "Organize article sections in Mentingo.",
+          "description": "Organize article sections in NextLearn.",
           "flowIds": [
             "create-section",
             "edit-section",
@@ -3480,7 +3480,7 @@
         {
           "key": "knowledge-base-articles.languages-covers",
           "title": "Prepare article languages and covers",
-          "description": "Prepare article languages and covers in Mentingo.",
+          "description": "Prepare article languages and covers in NextLearn.",
           "flowIds": [
             "localize-article",
             "replace-article-cover"
@@ -3489,7 +3489,7 @@
         {
           "key": "knowledge-base-articles.access-lifecycle",
           "title": "Read and manage article availability",
-          "description": "Read and manage article availability in Mentingo.",
+          "description": "Read and manage article availability in NextLearn.",
           "flowIds": [
             "browse-articles",
             "configure-public-article",
@@ -3539,7 +3539,7 @@
         {
           "id": "browse-news",
           "title": "Browse and read company news",
-          "description": "Browse and read company news in Mentingo.",
+          "description": "Browse and read company news in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -3572,7 +3572,7 @@
         {
           "id": "create-news-draft",
           "title": "Create a news draft",
-          "description": "Create a news draft in Mentingo.",
+          "description": "Create a news draft in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3605,7 +3605,7 @@
         {
           "id": "edit-news",
           "title": "Edit a news post",
-          "description": "Edit a news post in Mentingo.",
+          "description": "Edit a news post in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3639,7 +3639,7 @@
         {
           "id": "publish-news",
           "title": "Publish a news draft",
-          "description": "Publish a news draft in Mentingo.",
+          "description": "Publish a news draft in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3672,7 +3672,7 @@
         {
           "id": "unpublish-news",
           "title": "Return published news to draft",
-          "description": "Return published news to draft in Mentingo.",
+          "description": "Return published news to draft in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3705,7 +3705,7 @@
         {
           "id": "localize-news",
           "title": "Maintain multiple news language versions",
-          "description": "Maintain multiple news language versions in Mentingo.",
+          "description": "Maintain multiple news language versions in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3739,7 +3739,7 @@
         {
           "id": "preview-news",
           "title": "Preview unsaved news content",
-          "description": "Preview unsaved news content in Mentingo.",
+          "description": "Preview unsaved news content in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3773,7 +3773,7 @@
         {
           "id": "replace-news-cover",
           "title": "Replace a news cover image",
-          "description": "Replace a news cover image in Mentingo.",
+          "description": "Replace a news cover image in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3807,7 +3807,7 @@
         {
           "id": "embed-news-resource",
           "title": "Add supporting media to news",
-          "description": "Add supporting media to news in Mentingo.",
+          "description": "Add supporting media to news in NextLearn.",
           "audiences": [
             "course-author"
           ],
@@ -3841,7 +3841,7 @@
         {
           "id": "configure-public-news",
           "title": "Control public news access",
-          "description": "Control public news access in Mentingo.",
+          "description": "Control public news access in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -3875,7 +3875,7 @@
         {
           "id": "delete-news",
           "title": "Delete a news post",
-          "description": "Delete a news post in Mentingo.",
+          "description": "Delete a news post in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -3910,7 +3910,7 @@
         {
           "key": "news.writing",
           "title": "Create and edit news",
-          "description": "Create and edit news in Mentingo.",
+          "description": "Create and edit news in NextLearn.",
           "flowIds": [
             "create-news-draft",
             "edit-news",
@@ -3920,7 +3920,7 @@
         {
           "key": "news.publishing",
           "title": "Publish news and control public access",
-          "description": "Publish news and control public access in Mentingo.",
+          "description": "Publish news and control public access in NextLearn.",
           "flowIds": [
             "publish-news",
             "unpublish-news",
@@ -3930,7 +3930,7 @@
         {
           "key": "news.languages-media",
           "title": "Prepare news languages and media",
-          "description": "Prepare news languages and media in Mentingo.",
+          "description": "Prepare news languages and media in NextLearn.",
           "flowIds": [
             "localize-news",
             "replace-news-cover",
@@ -3940,7 +3940,7 @@
         {
           "key": "news.reading-lifecycle",
           "title": "Read and remove news",
-          "description": "Read and remove news in Mentingo.",
+          "description": "Read and remove news in NextLearn.",
           "flowIds": [
             "browse-news",
             "delete-news"
@@ -3955,7 +3955,7 @@
       "description": "Learn to use account access.",
       "specPaths": [
         "docs/specs/authentication-account-access-business-spec.md",
-        "docs/specs/mentingo-mcp-business-spec.md"
+        "docs/specs/nextlearn-mcp-business-spec.md"
       ],
       "watchPaths": [
         "apps/web/app/modules/Auth/**",
@@ -3967,7 +3967,7 @@
         {
           "id": "sign-in-out",
           "title": "Sign in and sign out",
-          "description": "Sign in and sign out in Mentingo.",
+          "description": "Sign in and sign out in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -3977,7 +3977,7 @@
           ],
           "specPaths": [
             "docs/specs/authentication-account-access-business-spec.md",
-            "docs/specs/mentingo-mcp-business-spec.md"
+            "docs/specs/nextlearn-mcp-business-spec.md"
           ],
           "watchPaths": [
             "apps/web/app/modules/Auth/**",
@@ -4000,7 +4000,7 @@
         {
           "id": "register-account",
           "title": "Create an account through registration",
-          "description": "Create an account through registration in Mentingo.",
+          "description": "Create an account through registration in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4010,7 +4010,7 @@
           ],
           "specPaths": [
             "docs/specs/authentication-account-access-business-spec.md",
-            "docs/specs/mentingo-mcp-business-spec.md"
+            "docs/specs/nextlearn-mcp-business-spec.md"
           ],
           "watchPaths": [
             "apps/web/app/modules/Auth/**",
@@ -4035,7 +4035,7 @@
         {
           "id": "recover-password",
           "title": "Recover account access",
-          "description": "Recover account access in Mentingo.",
+          "description": "Recover account access in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4045,7 +4045,7 @@
           ],
           "specPaths": [
             "docs/specs/authentication-account-access-business-spec.md",
-            "docs/specs/mentingo-mcp-business-spec.md"
+            "docs/specs/nextlearn-mcp-business-spec.md"
           ],
           "watchPaths": [
             "apps/web/app/modules/Auth/**",
@@ -4070,7 +4070,7 @@
         {
           "id": "accept-invitation",
           "title": "Set a password from an invitation",
-          "description": "Set a password from an invitation in Mentingo.",
+          "description": "Set a password from an invitation in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4080,7 +4080,7 @@
           ],
           "specPaths": [
             "docs/specs/authentication-account-access-business-spec.md",
-            "docs/specs/mentingo-mcp-business-spec.md"
+            "docs/specs/nextlearn-mcp-business-spec.md"
           ],
           "watchPaths": [
             "apps/web/app/modules/Auth/**",
@@ -4105,7 +4105,7 @@
         {
           "id": "use-magic-link",
           "title": "Sign in with a magic link",
-          "description": "Sign in with a magic link in Mentingo.",
+          "description": "Sign in with a magic link in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4115,7 +4115,7 @@
           ],
           "specPaths": [
             "docs/specs/authentication-account-access-business-spec.md",
-            "docs/specs/mentingo-mcp-business-spec.md"
+            "docs/specs/nextlearn-mcp-business-spec.md"
           ],
           "watchPaths": [
             "apps/web/app/modules/Auth/**",
@@ -4139,7 +4139,7 @@
         {
           "id": "complete-mfa",
           "title": "Complete an MFA sign-in",
-          "description": "Complete an MFA sign-in in Mentingo.",
+          "description": "Complete an MFA sign-in in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4149,7 +4149,7 @@
           ],
           "specPaths": [
             "docs/specs/authentication-account-access-business-spec.md",
-            "docs/specs/mentingo-mcp-business-spec.md"
+            "docs/specs/nextlearn-mcp-business-spec.md"
           ],
           "watchPaths": [
             "apps/web/app/modules/Auth/**",
@@ -4173,7 +4173,7 @@
         {
           "id": "oauth-consent",
           "title": "Review an assistant connection request",
-          "description": "Review an assistant connection request in Mentingo.",
+          "description": "Review an assistant connection request in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4183,7 +4183,7 @@
           ],
           "specPaths": [
             "docs/specs/authentication-account-access-business-spec.md",
-            "docs/specs/mentingo-mcp-business-spec.md"
+            "docs/specs/nextlearn-mcp-business-spec.md"
           ],
           "watchPaths": [
             "apps/web/app/modules/Auth/**",
@@ -4210,7 +4210,7 @@
         {
           "key": "authentication.password-access",
           "title": "Use password sign-in and registration",
-          "description": "Use password sign-in and registration in Mentingo.",
+          "description": "Use password sign-in and registration in NextLearn.",
           "flowIds": [
             "sign-in-out",
             "register-account",
@@ -4220,7 +4220,7 @@
         {
           "key": "authentication.email-access",
           "title": "Use invitation and magic-link access",
-          "description": "Use invitation and magic-link access in Mentingo.",
+          "description": "Use invitation and magic-link access in NextLearn.",
           "flowIds": [
             "accept-invitation",
             "use-magic-link"
@@ -4229,7 +4229,7 @@
         {
           "key": "authentication.verification-consent",
           "title": "Verify access and review connections",
-          "description": "Verify access and review connections in Mentingo.",
+          "description": "Verify access and review connections in NextLearn.",
           "flowIds": [
             "complete-mfa",
             "oauth-consent"
@@ -4260,7 +4260,7 @@
         {
           "id": "read-dashboard",
           "title": "Use the personal dashboard",
-          "description": "Use the personal dashboard in Mentingo.",
+          "description": "Use the personal dashboard in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4298,7 +4298,7 @@
         {
           "id": "choose-widgets",
           "title": "Choose dashboard widgets",
-          "description": "Choose dashboard widgets in Mentingo.",
+          "description": "Choose dashboard widgets in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4336,7 +4336,7 @@
         {
           "id": "arrange-widgets",
           "title": "Arrange and resize dashboard cards",
-          "description": "Arrange and resize dashboard cards in Mentingo.",
+          "description": "Arrange and resize dashboard cards in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4374,7 +4374,7 @@
         {
           "id": "reset-dashboard",
           "title": "Restore dashboard defaults",
-          "description": "Restore dashboard defaults in Mentingo.",
+          "description": "Restore dashboard defaults in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4411,7 +4411,7 @@
         {
           "id": "manage-todos",
           "title": "Maintain personal tasks",
-          "description": "Maintain personal tasks in Mentingo.",
+          "description": "Maintain personal tasks in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4449,7 +4449,7 @@
         {
           "id": "keyword-search",
           "title": "Find content with global search",
-          "description": "Find content with global search in Mentingo.",
+          "description": "Find content with global search in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4487,7 +4487,7 @@
         {
           "id": "hybrid-search",
           "title": "Search learning content by meaning",
-          "description": "Search learning content by meaning in Mentingo.",
+          "description": "Search learning content by meaning in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4526,7 +4526,7 @@
         {
           "id": "find-tutorial",
           "title": "Find and watch a product tutorial",
-          "description": "Find and watch a product tutorial in Mentingo.",
+          "description": "Find and watch a product tutorial in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4565,7 +4565,7 @@
         {
           "id": "follow-page-tour",
           "title": "Follow a page onboarding tour",
-          "description": "Follow a page onboarding tour in Mentingo.",
+          "description": "Follow a page onboarding tour in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4605,7 +4605,7 @@
         {
           "key": "dashboard.overview-layout",
           "title": "Read and personalize the dashboard",
-          "description": "Read and personalize the dashboard in Mentingo.",
+          "description": "Read and personalize the dashboard in NextLearn.",
           "flowIds": [
             "read-dashboard",
             "choose-widgets",
@@ -4615,7 +4615,7 @@
         {
           "key": "dashboard.tasks-defaults",
           "title": "Maintain tasks and dashboard defaults",
-          "description": "Maintain tasks and dashboard defaults in Mentingo.",
+          "description": "Maintain tasks and dashboard defaults in NextLearn.",
           "flowIds": [
             "manage-todos",
             "reset-dashboard"
@@ -4624,7 +4624,7 @@
         {
           "key": "dashboard.search-help",
           "title": "Find content and product guidance",
-          "description": "Find content and product guidance in Mentingo.",
+          "description": "Find content and product guidance in NextLearn.",
           "flowIds": [
             "keyword-search",
             "hybrid-search",
@@ -4634,7 +4634,7 @@
         {
           "key": "dashboard.page-tours",
           "title": "Follow onboarding guidance",
-          "description": "Follow onboarding guidance in Mentingo.",
+          "description": "Follow onboarding guidance in NextLearn.",
           "flowIds": [
             "follow-page-tour"
           ]
@@ -4658,7 +4658,7 @@
         {
           "id": "ask-assistant",
           "title": "Ask the assistant for learning guidance",
-          "description": "Ask the assistant for learning guidance in Mentingo.",
+          "description": "Ask the assistant for learning guidance in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4691,7 +4691,7 @@
         {
           "id": "continue-assistant",
           "title": "Continue and find a conversation",
-          "description": "Continue and find a conversation in Mentingo.",
+          "description": "Continue and find a conversation in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4723,7 +4723,7 @@
         {
           "id": "use-floating-assistant",
           "title": "Use the assistant while browsing",
-          "description": "Use the assistant while browsing in Mentingo.",
+          "description": "Use the assistant while browsing in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4755,7 +4755,7 @@
         {
           "id": "stop-assistant-response",
           "title": "Stop an assistant response",
-          "description": "Stop an assistant response in Mentingo.",
+          "description": "Stop an assistant response in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4788,7 +4788,7 @@
         {
           "id": "dictate-assistant-question",
           "title": "Dictate a question into the assistant draft",
-          "description": "Dictate a question into the assistant draft in Mentingo.",
+          "description": "Dictate a question into the assistant draft in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4823,7 +4823,7 @@
         {
           "key": "assistant.conversations",
           "title": "Ask and continue assistant conversations",
-          "description": "Ask and continue assistant conversations in Mentingo.",
+          "description": "Ask and continue assistant conversations in NextLearn.",
           "flowIds": [
             "ask-assistant",
             "continue-assistant"
@@ -4832,7 +4832,7 @@
         {
           "key": "assistant.in-app-assistant",
           "title": "Use and control the assistant while browsing",
-          "description": "Use and control the assistant while browsing in Mentingo.",
+          "description": "Use and control the assistant while browsing in NextLearn.",
           "flowIds": [
             "use-floating-assistant",
             "stop-assistant-response"
@@ -4841,7 +4841,7 @@
         {
           "key": "assistant.dictation",
           "title": "Dictate and review an assistant question",
-          "description": "Dictate and review an assistant question in Mentingo.",
+          "description": "Dictate and review an assistant question in NextLearn.",
           "flowIds": [
             "dictate-assistant-question"
           ]
@@ -4865,7 +4865,7 @@
         {
           "id": "create-practice",
           "title": "Start an AI Mentor practice",
-          "description": "Start an AI Mentor practice in Mentingo.",
+          "description": "Start an AI Mentor practice in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4897,7 +4897,7 @@
         {
           "id": "chat-practice",
           "title": "Continue a mentor practice",
-          "description": "Continue a mentor practice in Mentingo.",
+          "description": "Continue a mentor practice in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4928,7 +4928,7 @@
         {
           "id": "evaluate-practice",
           "title": "Check and replay a practice",
-          "description": "Check and replay a practice in Mentingo.",
+          "description": "Check and replay a practice in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -4960,7 +4960,7 @@
         {
           "id": "use-practice-voice",
           "title": "Use voice in mentor practice",
-          "description": "Use voice in mentor practice in Mentingo.",
+          "description": "Use voice in mentor practice in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -5029,7 +5029,7 @@
         {
           "key": "ai-mentor.practice",
           "title": "Start and continue practice",
-          "description": "Start and continue practice in Mentingo.",
+          "description": "Start and continue practice in NextLearn.",
           "flowIds": [
             "create-practice",
             "chat-practice",
@@ -5039,7 +5039,7 @@
         {
           "key": "ai-mentor.voice",
           "title": "Practice with voice",
-          "description": "Practice with voice in Mentingo.",
+          "description": "Practice with voice in NextLearn.",
           "flowIds": [
             "use-practice-voice"
           ]
@@ -5070,7 +5070,7 @@
         {
           "id": "browse-phishing",
           "title": "Review phishing campaigns",
-          "description": "Review phishing campaigns in Mentingo.",
+          "description": "Review phishing campaigns in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5101,7 +5101,7 @@
         {
           "id": "create-phishing",
           "title": "Create a phishing campaign",
-          "description": "Create a phishing campaign in Mentingo.",
+          "description": "Create a phishing campaign in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5133,7 +5133,7 @@
         {
           "id": "inspect-phishing-results",
           "title": "Inspect phishing outcomes",
-          "description": "Inspect phishing outcomes in Mentingo.",
+          "description": "Inspect phishing outcomes in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5164,7 +5164,7 @@
         {
           "id": "cancel-phishing",
           "title": "Cancel a campaign",
-          "description": "Cancel a campaign in Mentingo.",
+          "description": "Cancel a campaign in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5197,7 +5197,7 @@
         {
           "key": "phishing.campaigns",
           "title": "Browse and prepare phishing campaigns",
-          "description": "Browse and prepare phishing campaigns in Mentingo.",
+          "description": "Browse and prepare phishing campaigns in NextLearn.",
           "flowIds": [
             "browse-phishing",
             "create-phishing"
@@ -5206,7 +5206,7 @@
         {
           "key": "phishing.outcomes",
           "title": "Review outcomes and cancel campaigns",
-          "description": "Review outcomes and cancel campaigns in Mentingo.",
+          "description": "Review outcomes and cancel campaigns in NextLearn.",
           "flowIds": [
             "inspect-phishing-results",
             "cancel-phishing"
@@ -5230,7 +5230,7 @@
         {
           "id": "browse-marketplace",
           "title": "Find a marketplace course",
-          "description": "Find a marketplace course in Mentingo.",
+          "description": "Find a marketplace course in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5262,7 +5262,7 @@
         {
           "id": "copy-marketplace-course",
           "title": "Add a marketplace course",
-          "description": "Add a marketplace course in Mentingo.",
+          "description": "Add a marketplace course in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5294,7 +5294,7 @@
         {
           "id": "sync-marketplace-course",
           "title": "Update copied marketplace content",
-          "description": "Update copied marketplace content in Mentingo.",
+          "description": "Update copied marketplace content in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5326,7 +5326,7 @@
         {
           "id": "duplicate-marketplace-course",
           "title": "Create an editable marketplace copy",
-          "description": "Create an editable marketplace copy in Mentingo.",
+          "description": "Create an editable marketplace copy in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5360,7 +5360,7 @@
         {
           "key": "content-marketplace.discover-copy",
           "title": "Find and add marketplace courses",
-          "description": "Find and add marketplace courses in Mentingo.",
+          "description": "Find and add marketplace courses in NextLearn.",
           "flowIds": [
             "browse-marketplace",
             "copy-marketplace-course"
@@ -5369,7 +5369,7 @@
         {
           "key": "content-marketplace.maintain-copy",
           "title": "Update and duplicate marketplace courses",
-          "description": "Update and duplicate marketplace courses in Mentingo.",
+          "description": "Update and duplicate marketplace courses in NextLearn.",
           "flowIds": [
             "sync-marketplace-course",
             "duplicate-marketplace-course"
@@ -5394,7 +5394,7 @@
         {
           "id": "read-notifications",
           "title": "Read and manage notifications",
-          "description": "Read and manage notifications in Mentingo.",
+          "description": "Read and manage notifications in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -5426,7 +5426,7 @@
         {
           "id": "create-announcement",
           "title": "Create a targeted announcement",
-          "description": "Create a targeted announcement in Mentingo.",
+          "description": "Create a targeted announcement in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5458,7 +5458,7 @@
         {
           "id": "schedule-announcement",
           "title": "Schedule a localized announcement",
-          "description": "Schedule a localized announcement in Mentingo.",
+          "description": "Schedule a localized announcement in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5490,7 +5490,7 @@
         {
           "id": "delete-announcement",
           "title": "Remove an announcement",
-          "description": "Remove an announcement in Mentingo.",
+          "description": "Remove an announcement in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5523,7 +5523,7 @@
         {
           "key": "notifications.reading-targeting",
           "title": "Read and target announcements",
-          "description": "Read and target announcements in Mentingo.",
+          "description": "Read and target announcements in NextLearn.",
           "flowIds": [
             "read-notifications",
             "create-announcement"
@@ -5532,7 +5532,7 @@
         {
           "key": "notifications.schedule-maintenance",
           "title": "Schedule and remove announcements",
-          "description": "Schedule and remove announcements in Mentingo.",
+          "description": "Schedule and remove announcements in NextLearn.",
           "flowIds": [
             "schedule-announcement",
             "delete-announcement"
@@ -5568,7 +5568,7 @@
         {
           "id": "change-interface-language",
           "title": "Change the interface language",
-          "description": "Change the interface language in Mentingo.",
+          "description": "Change the interface language in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -5608,7 +5608,7 @@
         {
           "id": "reset-onboarding",
           "title": "Reset page onboarding guides",
-          "description": "Reset page onboarding guides in Mentingo.",
+          "description": "Reset page onboarding guides in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -5648,7 +5648,7 @@
         {
           "id": "notification-preferences",
           "title": "Choose notification preferences",
-          "description": "Choose notification preferences in Mentingo.",
+          "description": "Choose notification preferences in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -5688,7 +5688,7 @@
         {
           "id": "change-account-password",
           "title": "Change the account password",
-          "description": "Change the account password in Mentingo.",
+          "description": "Change the account password in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -5728,7 +5728,7 @@
         {
           "id": "configure-login-policy",
           "title": "Configure organization sign-in policy",
-          "description": "Configure organization sign-in policy in Mentingo.",
+          "description": "Configure organization sign-in policy in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5769,7 +5769,7 @@
         {
           "id": "configure-mfa-policy",
           "title": "Require MFA for selected roles",
-          "description": "Require MFA for selected roles in Mentingo.",
+          "description": "Require MFA for selected roles in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5841,7 +5841,7 @@
         {
           "id": "organization-learning-settings",
           "title": "Configure organization learning preferences",
-          "description": "Configure organization learning preferences in Mentingo.",
+          "description": "Configure organization learning preferences in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5882,7 +5882,7 @@
         {
           "id": "brand-assets",
           "title": "Change platform branding assets",
-          "description": "Change platform branding assets in Mentingo.",
+          "description": "Change platform branding assets in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5922,7 +5922,7 @@
         {
           "id": "theme-colors",
           "title": "Preview and save platform colors",
-          "description": "Preview and save platform colors in Mentingo.",
+          "description": "Preview and save platform colors in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -5962,7 +5962,7 @@
         {
           "id": "registration-fields",
           "title": "Maintain registration checkboxes",
-          "description": "Maintain registration checkboxes in Mentingo.",
+          "description": "Maintain registration checkboxes in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6002,7 +6002,7 @@
         {
           "id": "archive-registration-field",
           "title": "Archive and restore a registration field",
-          "description": "Archive and restore a registration field in Mentingo.",
+          "description": "Archive and restore a registration field in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6042,7 +6042,7 @@
         {
           "id": "adjust-accessibility-settings",
           "title": "Adjust accessibility settings",
-          "description": "Adjust accessibility settings in Mentingo.",
+          "description": "Adjust accessibility settings in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6075,7 +6075,7 @@
         {
           "key": "personal-settings.account-preferences",
           "title": "Adjust personal preferences",
-          "description": "Adjust personal preferences in Mentingo.",
+          "description": "Adjust personal preferences in NextLearn.",
           "flowIds": [
             "change-interface-language",
             "reset-onboarding",
@@ -6085,7 +6085,7 @@
         {
           "key": "personal-settings.security",
           "title": "Maintain account and organization security",
-          "description": "Maintain account and organization security in Mentingo.",
+          "description": "Maintain account and organization security in NextLearn.",
           "flowIds": [
             "change-account-password",
             "configure-login-policy",
@@ -6103,7 +6103,7 @@
         {
           "key": "personal-settings.branding",
           "title": "Configure organization preferences and branding",
-          "description": "Configure organization preferences and branding in Mentingo.",
+          "description": "Configure organization preferences and branding in NextLearn.",
           "flowIds": [
             "organization-learning-settings",
             "brand-assets",
@@ -6113,7 +6113,7 @@
         {
           "key": "personal-settings.registration",
           "title": "Maintain registration requirements",
-          "description": "Maintain registration requirements in Mentingo.",
+          "description": "Maintain registration requirements in NextLearn.",
           "flowIds": [
             "registration-fields",
             "archive-registration-field"
@@ -6122,7 +6122,7 @@
         {
           "key": "personal-settings.accessibility",
           "title": "Adjust accessibility settings",
-          "description": "Adjust accessibility settings in Mentingo.",
+          "description": "Adjust accessibility settings in NextLearn.",
           "flowIds": [
             "adjust-accessibility-settings"
           ]
@@ -6145,7 +6145,7 @@
         {
           "id": "read-provider",
           "title": "Find provider information",
-          "description": "Find provider information in Mentingo.",
+          "description": "Find provider information in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6175,7 +6175,7 @@
         {
           "id": "edit-provider",
           "title": "Update provider details",
-          "description": "Update provider details in Mentingo.",
+          "description": "Update provider details in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6208,7 +6208,7 @@
         {
           "key": "provider-information.provider-details",
           "title": "Read and maintain provider information",
-          "description": "Read and maintain provider information in Mentingo.",
+          "description": "Read and maintain provider information in NextLearn.",
           "flowIds": [
             "read-provider",
             "edit-provider"
@@ -6236,7 +6236,7 @@
         {
           "id": "view-profile",
           "title": "View an accessible user profile",
-          "description": "View an accessible user profile in Mentingo.",
+          "description": "View an accessible user profile in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6270,7 +6270,7 @@
         {
           "id": "edit-profile",
           "title": "Edit personal profile information",
-          "description": "Edit personal profile information in Mentingo.",
+          "description": "Edit personal profile information in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6305,7 +6305,7 @@
         {
           "id": "profile-certificates",
           "title": "View personal certificates",
-          "description": "View personal certificates in Mentingo.",
+          "description": "View personal certificates in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6341,7 +6341,7 @@
         {
           "key": "profiles.personal-profile",
           "title": "Read and maintain your profile",
-          "description": "Read and maintain your profile in Mentingo.",
+          "description": "Read and maintain your profile in NextLearn.",
           "flowIds": [
             "view-profile",
             "edit-profile",
@@ -6367,7 +6367,7 @@
         {
           "id": "browse-calendar",
           "title": "Find calendar events",
-          "description": "Find calendar events in Mentingo.",
+          "description": "Find calendar events in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6399,7 +6399,7 @@
         {
           "id": "open-calendar-training",
           "title": "Open training from the calendar",
-          "description": "Open training from the calendar in Mentingo.",
+          "description": "Open training from the calendar in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6430,7 +6430,7 @@
         {
           "id": "create-calendar-training",
           "title": "Create training from a selected date",
-          "description": "Create training from a selected date in Mentingo.",
+          "description": "Create training from a selected date in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6462,7 +6462,7 @@
         {
           "id": "connect-calendar",
           "title": "Manage a Microsoft calendar connection",
-          "description": "Manage a Microsoft calendar connection in Mentingo.",
+          "description": "Manage a Microsoft calendar connection in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6495,7 +6495,7 @@
         {
           "id": "connect-google-calendar",
           "title": "Manage a Google calendar connection",
-          "description": "Manage a Google calendar connection in Mentingo.",
+          "description": "Manage a Google calendar connection in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6528,7 +6528,7 @@
         {
           "id": "share-external-calendar",
           "title": "Share an external calendar",
-          "description": "Share an external calendar in Mentingo.",
+          "description": "Share an external calendar in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6561,7 +6561,7 @@
         {
           "id": "personalize-shared-calendars",
           "title": "Personalize shared calendars",
-          "description": "Personalize shared calendars in Mentingo.",
+          "description": "Personalize shared calendars in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6596,7 +6596,7 @@
         {
           "key": "calendar.calendar-events",
           "title": "Find and create calendar training events",
-          "description": "Find and create calendar training events in Mentingo.",
+          "description": "Find and create calendar training events in NextLearn.",
           "flowIds": [
             "browse-calendar",
             "open-calendar-training",
@@ -6606,7 +6606,7 @@
         {
           "key": "calendar.outlook-integration",
           "title": "Manage Outlook synchronization",
-          "description": "Manage Outlook synchronization in Mentingo.",
+          "description": "Manage Outlook synchronization in NextLearn.",
           "flowIds": [
             "connect-calendar"
           ]
@@ -6614,7 +6614,7 @@
         {
           "key": "calendar.google-integration",
           "title": "Manage Google Calendar synchronization",
-          "description": "Manage Google Calendar synchronization in Mentingo.",
+          "description": "Manage Google Calendar synchronization in NextLearn.",
           "flowIds": [
             "connect-google-calendar"
           ]
@@ -6622,7 +6622,7 @@
         {
           "key": "calendar.shared-calendars",
           "title": "Share and personalize calendars",
-          "description": "Share and personalize calendars in Mentingo.",
+          "description": "Share and personalize calendars in NextLearn.",
           "flowIds": [
             "share-external-calendar",
             "personalize-shared-calendars"
@@ -6648,7 +6648,7 @@
         {
           "id": "choose-report-view",
           "title": "Choose a report subject",
-          "description": "Choose a report subject in Mentingo.",
+          "description": "Choose a report subject in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6681,7 +6681,7 @@
         {
           "id": "filter-report",
           "title": "Build report conditions",
-          "description": "Build report conditions in Mentingo.",
+          "description": "Build report conditions in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6714,7 +6714,7 @@
         {
           "id": "save-report",
           "title": "Save and reuse report configurations",
-          "description": "Save and reuse report configurations in Mentingo.",
+          "description": "Save and reuse report configurations in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6747,7 +6747,7 @@
         {
           "id": "export-report",
           "title": "Export report results",
-          "description": "Export report results in Mentingo.",
+          "description": "Export report results in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6782,7 +6782,7 @@
         {
           "key": "reports.views-filters",
           "title": "Choose and filter report results",
-          "description": "Choose and filter report results in Mentingo.",
+          "description": "Choose and filter report results in NextLearn.",
           "flowIds": [
             "choose-report-view",
             "filter-report"
@@ -6791,7 +6791,7 @@
         {
           "key": "reports.saved-exports",
           "title": "Reuse and export reports",
-          "description": "Reuse and export reports in Mentingo.",
+          "description": "Reuse and export reports in NextLearn.",
           "flowIds": [
             "save-report",
             "export-report"
@@ -6815,7 +6815,7 @@
         {
           "id": "browse-qa",
           "title": "Find and open a question",
-          "description": "Find and open a question in Mentingo.",
+          "description": "Find and open a question in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -6845,7 +6845,7 @@
         {
           "id": "create-qa",
           "title": "Create a question and answer",
-          "description": "Create a question and answer in Mentingo.",
+          "description": "Create a question and answer in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6876,7 +6876,7 @@
         {
           "id": "edit-qa",
           "title": "Edit a Q&A entry",
-          "description": "Edit a Q&A entry in Mentingo.",
+          "description": "Edit a Q&A entry in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6907,7 +6907,7 @@
         {
           "id": "localize-qa",
           "title": "Manage Q&A language versions",
-          "description": "Manage Q&A language versions in Mentingo.",
+          "description": "Manage Q&A language versions in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6938,7 +6938,7 @@
         {
           "id": "delete-qa",
           "title": "Delete a Q&A entry",
-          "description": "Delete a Q&A entry in Mentingo.",
+          "description": "Delete a Q&A entry in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -6970,7 +6970,7 @@
         {
           "key": "qa.questions",
           "title": "Browse and maintain questions",
-          "description": "Browse and maintain questions in Mentingo.",
+          "description": "Browse and maintain questions in NextLearn.",
           "flowIds": [
             "browse-qa",
             "create-qa",
@@ -6980,7 +6980,7 @@
         {
           "key": "qa.languages-lifecycle",
           "title": "Manage Q&A translations and removal",
-          "description": "Manage Q&A translations and removal in Mentingo.",
+          "description": "Manage Q&A translations and removal in NextLearn.",
           "flowIds": [
             "localize-qa",
             "delete-qa"
@@ -7005,7 +7005,7 @@
         {
           "id": "create-live-training",
           "title": "Schedule live training",
-          "description": "Schedule live training in Mentingo.",
+          "description": "Schedule live training in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7037,7 +7037,7 @@
         {
           "id": "edit-live-training",
           "title": "Update scheduled training",
-          "description": "Update scheduled training in Mentingo.",
+          "description": "Update scheduled training in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7069,7 +7069,7 @@
         {
           "id": "training-materials",
           "title": "Attach training materials",
-          "description": "Attach training materials in Mentingo.",
+          "description": "Attach training materials in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7101,7 +7101,7 @@
         {
           "id": "join-live-training",
           "title": "Start and join an online training",
-          "description": "Start and join an online training in Mentingo.",
+          "description": "Start and join an online training in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7134,7 +7134,7 @@
         {
           "id": "delete-live-training",
           "title": "Delete scheduled training",
-          "description": "Delete scheduled training in Mentingo.",
+          "description": "Delete scheduled training in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7166,7 +7166,7 @@
         {
           "id": "run-offline-live-training",
           "title": "Start and finish an offline training session",
-          "description": "Run an offline training session and inspect its completion in Mentingo.",
+          "description": "Run an offline training session and inspect its completion in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7204,7 +7204,7 @@
         {
           "key": "live-training.schedule",
           "title": "Create and update training",
-          "description": "Create and update training in Mentingo.",
+          "description": "Create and update training in NextLearn.",
           "flowIds": [
             "create-live-training",
             "edit-live-training"
@@ -7213,7 +7213,7 @@
         {
           "key": "live-training.materials-room",
           "title": "Manage materials and run a session",
-          "description": "Manage materials and run a session in Mentingo.",
+          "description": "Manage materials and run a session in NextLearn.",
           "flowIds": [
             "training-materials",
             "join-live-training",
@@ -7223,7 +7223,7 @@
         {
           "key": "live-training.training-lifecycle",
           "title": "Remove scheduled training",
-          "description": "Remove scheduled training in Mentingo.",
+          "description": "Remove scheduled training in NextLearn.",
           "flowIds": [
             "delete-live-training"
           ]
@@ -7247,7 +7247,7 @@
         {
           "id": "inspect-integration-settings",
           "title": "Inspect integration configuration",
-          "description": "Inspect integration configuration in Mentingo.",
+          "description": "Inspect integration configuration in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7278,7 +7278,7 @@
         {
           "id": "update-demo-secret",
           "title": "Update a disposable integration setting",
-          "description": "Update a disposable integration setting in Mentingo.",
+          "description": "Update a disposable integration setting in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7311,7 +7311,7 @@
         {
           "id": "manage-integration-key",
           "title": "Create and rotate an integration API key",
-          "description": "Create and rotate an integration API key in Mentingo.",
+          "description": "Create and rotate an integration API key in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7346,7 +7346,7 @@
         {
           "key": "environment-configuration.integration-configuration",
           "title": "Inspect and maintain integration configuration",
-          "description": "Inspect and maintain integration configuration in Mentingo.",
+          "description": "Inspect and maintain integration configuration in NextLearn.",
           "flowIds": [
             "inspect-integration-settings",
             "update-demo-secret",
@@ -7374,7 +7374,7 @@
         {
           "id": "browse-users",
           "title": "Find and inspect users",
-          "description": "Find and inspect users in Mentingo.",
+          "description": "Find and inspect users in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7407,7 +7407,7 @@
         {
           "id": "create-user",
           "title": "Create a user",
-          "description": "Create a user in Mentingo.",
+          "description": "Create a user in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7441,7 +7441,7 @@
         {
           "id": "edit-user",
           "title": "Edit a user",
-          "description": "Edit a user in Mentingo.",
+          "description": "Edit a user in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7475,7 +7475,7 @@
         {
           "id": "import-users",
           "title": "Import a list of users",
-          "description": "Import a list of users in Mentingo.",
+          "description": "Import a list of users in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7509,7 +7509,7 @@
         {
           "id": "bulk-user-roles",
           "title": "Change roles for selected users",
-          "description": "Change roles for selected users in Mentingo.",
+          "description": "Change roles for selected users in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7543,7 +7543,7 @@
         {
           "id": "bulk-user-groups",
           "title": "Assign groups to selected users",
-          "description": "Assign groups to selected users in Mentingo.",
+          "description": "Assign groups to selected users in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7577,7 +7577,7 @@
         {
           "id": "user-password-email",
           "title": "Send account-access emails",
-          "description": "Send account-access emails in Mentingo.",
+          "description": "Send account-access emails in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7611,7 +7611,7 @@
         {
           "id": "archive-users",
           "title": "Archive users",
-          "description": "Archive users in Mentingo.",
+          "description": "Archive users in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7645,7 +7645,7 @@
         {
           "id": "delete-users",
           "title": "Delete disposable learner accounts",
-          "description": "Delete disposable learner accounts in Mentingo.",
+          "description": "Delete disposable learner accounts in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7678,7 +7678,7 @@
         {
           "id": "assign-group-manager",
           "title": "Assign a group manager",
-          "description": "Assign a group manager in Mentingo.",
+          "description": "Assign a group manager in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7714,7 +7714,7 @@
         {
           "key": "users.user-basics",
           "title": "Find, create and edit people",
-          "description": "Find, create and edit people in Mentingo.",
+          "description": "Find, create and edit people in NextLearn.",
           "flowIds": [
             "browse-users",
             "create-user",
@@ -7724,7 +7724,7 @@
         {
           "key": "users.bulk-users",
           "title": "Import and organize users",
-          "description": "Import and organize users in Mentingo.",
+          "description": "Import and organize users in NextLearn.",
           "flowIds": [
             "import-users",
             "bulk-user-roles",
@@ -7734,7 +7734,7 @@
         {
           "key": "users.account-lifecycle",
           "title": "Maintain account access and lifecycle",
-          "description": "Maintain account access and lifecycle in Mentingo.",
+          "description": "Maintain account access and lifecycle in NextLearn.",
           "flowIds": [
             "user-password-email",
             "archive-users",
@@ -7744,7 +7744,7 @@
         {
           "key": "users.managed-access",
           "title": "Assign scoped group management",
-          "description": "Assign scoped group management in Mentingo.",
+          "description": "Assign scoped group management in NextLearn.",
           "flowIds": [
             "assign-group-manager"
           ]
@@ -7768,7 +7768,7 @@
         {
           "id": "browse-automations",
           "title": "Find automation workflows",
-          "description": "Find automation workflows in Mentingo.",
+          "description": "Find automation workflows in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7800,7 +7800,7 @@
         {
           "id": "create-automation",
           "title": "Create a workflow from a template",
-          "description": "Create a workflow from a template in Mentingo.",
+          "description": "Create a workflow from a template in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7833,7 +7833,7 @@
         {
           "id": "publish-automation",
           "title": "Publish and activate an automation",
-          "description": "Publish and activate an automation in Mentingo.",
+          "description": "Publish and activate an automation in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7866,7 +7866,7 @@
         {
           "id": "maintain-automation",
           "title": "Deactivate or archive a workflow",
-          "description": "Deactivate or archive a workflow in Mentingo.",
+          "description": "Deactivate or archive a workflow in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7898,7 +7898,7 @@
         {
           "id": "inspect-automation-log",
           "title": "Inspect automation delivery results",
-          "description": "Inspect automation delivery results in Mentingo.",
+          "description": "Inspect automation delivery results in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -7968,7 +7968,7 @@
         {
           "key": "automations.workflow-drafts",
           "title": "Browse and prepare automations",
-          "description": "Browse and prepare automations in Mentingo.",
+          "description": "Browse and prepare automations in NextLearn.",
           "flowIds": [
             "browse-automations",
             "create-automation"
@@ -7977,7 +7977,7 @@
         {
           "key": "automations.workflow-lifecycle",
           "title": "Publish, maintain and inspect automations",
-          "description": "Publish, maintain and inspect automations in Mentingo.",
+          "description": "Publish, maintain and inspect automations in NextLearn.",
           "flowIds": [
             "publish-automation",
             "maintain-automation",
@@ -8010,7 +8010,7 @@
         {
           "id": "browse-email-templates",
           "title": "Find email templates",
-          "description": "Find email templates in Mentingo.",
+          "description": "Find email templates in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8041,7 +8041,7 @@
         {
           "id": "create-email-template",
           "title": "Create a customized email draft",
-          "description": "Create a customized email draft in Mentingo.",
+          "description": "Create a customized email draft in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8072,7 +8072,7 @@
         {
           "id": "edit-email-canvas",
           "title": "Build email content",
-          "description": "Build email content in Mentingo.",
+          "description": "Build email content in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8104,7 +8104,7 @@
         {
           "id": "localize-email",
           "title": "Manage email translations",
-          "description": "Manage email translations in Mentingo.",
+          "description": "Manage email translations in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8136,7 +8136,7 @@
         {
           "id": "preview-email",
           "title": "Preview and test an email",
-          "description": "Preview and test an email in Mentingo.",
+          "description": "Preview and test an email in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8168,7 +8168,7 @@
         {
           "id": "publish-email-template",
           "title": "Publish an email override",
-          "description": "Publish an email override in Mentingo.",
+          "description": "Publish an email override in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8200,7 +8200,7 @@
         {
           "id": "maintain-email-template",
           "title": "Archive, restore and delete an email draft",
-          "description": "Archive, restore and delete an email draft in Mentingo.",
+          "description": "Archive, restore and delete an email draft in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8233,7 +8233,7 @@
         {
           "key": "email-templates.email-authoring",
           "title": "Find and build customized emails",
-          "description": "Find and build customized emails in Mentingo.",
+          "description": "Find and build customized emails in NextLearn.",
           "flowIds": [
             "browse-email-templates",
             "create-email-template",
@@ -8243,7 +8243,7 @@
         {
           "key": "email-templates.email-review",
           "title": "Localize, preview and publish emails",
-          "description": "Localize, preview and publish emails in Mentingo.",
+          "description": "Localize, preview and publish emails in NextLearn.",
           "flowIds": [
             "localize-email",
             "preview-email",
@@ -8253,7 +8253,7 @@
         {
           "key": "email-templates.email-lifecycle",
           "title": "Maintain email template lifecycle",
-          "description": "Maintain email template lifecycle in Mentingo.",
+          "description": "Maintain email template lifecycle in NextLearn.",
           "flowIds": [
             "maintain-email-template"
           ]
@@ -8279,7 +8279,7 @@
         {
           "id": "browse-categories",
           "title": "Find course categories",
-          "description": "Find course categories in Mentingo.",
+          "description": "Find course categories in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8309,7 +8309,7 @@
         {
           "id": "create-category",
           "title": "Create and rename a category",
-          "description": "Create and rename a category in Mentingo.",
+          "description": "Create and rename a category in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8340,7 +8340,7 @@
         {
           "id": "localize-category",
           "title": "Maintain category translations",
-          "description": "Maintain category translations in Mentingo.",
+          "description": "Maintain category translations in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8403,7 +8403,7 @@
         {
           "id": "delete-category",
           "title": "Remove an unused category",
-          "description": "Remove an unused category in Mentingo.",
+          "description": "Remove an unused category in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8433,7 +8433,7 @@
         {
           "id": "add-category-from-catalogue",
           "title": "Add a category from the course catalogue",
-          "description": "Add a category from the course catalogue in Mentingo.",
+          "description": "Add a category from the course catalogue in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8467,7 +8467,7 @@
         {
           "id": "search-categories-globally",
           "title": "Find categories through global search",
-          "description": "Find categories through global search in Mentingo.",
+          "description": "Find categories through global search in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8502,7 +8502,7 @@
         {
           "key": "categories.category-authoring",
           "title": "Find and localize categories",
-          "description": "Find and localize categories in Mentingo.",
+          "description": "Find and localize categories in NextLearn.",
           "flowIds": [
             "browse-categories",
             "create-category",
@@ -8546,7 +8546,7 @@
         {
           "id": "browse-groups",
           "title": "Find and select groups",
-          "description": "Find and select groups in Mentingo.",
+          "description": "Find and select groups in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8577,7 +8577,7 @@
         {
           "id": "create-group",
           "title": "Create and edit a group",
-          "description": "Create and edit a group in Mentingo.",
+          "description": "Create and edit a group in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8608,7 +8608,7 @@
         {
           "id": "localize-group",
           "title": "Maintain group translations",
-          "description": "Maintain group translations in Mentingo.",
+          "description": "Maintain group translations in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8640,7 +8640,7 @@
         {
           "id": "managed-group-learning",
           "title": "Review managed-group learning",
-          "description": "Review managed-group learning in Mentingo.",
+          "description": "Review managed-group learning in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8672,7 +8672,7 @@
         {
           "id": "delete-groups",
           "title": "Delete disposable groups",
-          "description": "Delete disposable groups in Mentingo.",
+          "description": "Delete disposable groups in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8705,7 +8705,7 @@
         {
           "key": "groups.group-authoring",
           "title": "Find and maintain groups",
-          "description": "Find and maintain groups in Mentingo.",
+          "description": "Find and maintain groups in NextLearn.",
           "flowIds": [
             "browse-groups",
             "create-group",
@@ -8715,7 +8715,7 @@
         {
           "key": "groups.group-oversight",
           "title": "Review managed learning and remove groups",
-          "description": "Review managed learning and remove groups in Mentingo.",
+          "description": "Review managed learning and remove groups in NextLearn.",
           "flowIds": [
             "managed-group-learning",
             "delete-groups"
@@ -8739,7 +8739,7 @@
         {
           "id": "browse-promotion-codes",
           "title": "Inspect promotion codes",
-          "description": "Inspect promotion codes in Mentingo.",
+          "description": "Inspect promotion codes in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8770,7 +8770,7 @@
         {
           "id": "create-promotion-code",
           "title": "Create a promotion code",
-          "description": "Create a promotion code in Mentingo.",
+          "description": "Create a promotion code in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8802,7 +8802,7 @@
         {
           "id": "edit-promotion-code",
           "title": "Update promotion-code limits",
-          "description": "Update promotion-code limits in Mentingo.",
+          "description": "Update promotion-code limits in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8835,7 +8835,7 @@
         {
           "key": "promotion-codes.promotion-management",
           "title": "Manage promotion codes",
-          "description": "Manage promotion codes in Mentingo.",
+          "description": "Manage promotion codes in NextLearn.",
           "flowIds": [
             "browse-promotion-codes",
             "create-promotion-code",
@@ -8860,7 +8860,7 @@
         {
           "id": "browse-activity",
           "title": "Review the activity timeline",
-          "description": "Review the activity timeline in Mentingo.",
+          "description": "Review the activity timeline in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8891,7 +8891,7 @@
         {
           "id": "filter-activity",
           "title": "Filter an activity investigation",
-          "description": "Filter an activity investigation in Mentingo.",
+          "description": "Filter an activity investigation in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8924,7 +8924,7 @@
         {
           "key": "activity-logs.activity-investigation",
           "title": "Inspect and filter activity history",
-          "description": "Inspect and filter activity history in Mentingo.",
+          "description": "Inspect and filter activity history in NextLearn.",
           "flowIds": [
             "browse-activity",
             "filter-activity"
@@ -8948,7 +8948,7 @@
         {
           "id": "find-ai-conversation",
           "title": "Find a learner conversation",
-          "description": "Find a learner conversation in Mentingo.",
+          "description": "Find a learner conversation in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -8979,7 +8979,7 @@
         {
           "id": "read-ai-conversation",
           "title": "Review messages and saved feedback",
-          "description": "Review messages and saved feedback in Mentingo.",
+          "description": "Review messages and saved feedback in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9013,7 +9013,7 @@
         {
           "key": "ai-conversations.conversation-review",
           "title": "Find and inspect learner conversations",
-          "description": "Find and inspect learner conversations in Mentingo.",
+          "description": "Find and inspect learner conversations in NextLearn.",
           "flowIds": [
             "find-ai-conversation",
             "read-ai-conversation"
@@ -9038,7 +9038,7 @@
         {
           "id": "browse-tenants",
           "title": "Review tenant organizations",
-          "description": "Review tenant organizations in Mentingo.",
+          "description": "Review tenant organizations in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9071,7 +9071,7 @@
         {
           "id": "create-tenant",
           "title": "Create an isolated organization",
-          "description": "Create an isolated organization in Mentingo.",
+          "description": "Create an isolated organization in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9104,7 +9104,7 @@
         {
           "id": "edit-tenant",
           "title": "Update tenant identity and status",
-          "description": "Update tenant identity and status in Mentingo.",
+          "description": "Update tenant identity and status in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9137,7 +9137,7 @@
         {
           "id": "support-session",
           "title": "Enter and exit support mode",
-          "description": "Enter and exit support mode in Mentingo.",
+          "description": "Enter and exit support mode in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9170,7 +9170,7 @@
         {
           "id": "delete-tenant",
           "title": "Delete a disposable organization",
-          "description": "Delete a disposable organization in Mentingo.",
+          "description": "Delete a disposable organization in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9204,7 +9204,7 @@
         {
           "key": "tenants.tenant-management",
           "title": "Find, create and update organizations",
-          "description": "Find, create and update organizations in Mentingo.",
+          "description": "Find, create and update organizations in NextLearn.",
           "flowIds": [
             "browse-tenants",
             "create-tenant",
@@ -9214,7 +9214,7 @@
         {
           "key": "tenants.tenant-support",
           "title": "Use support mode and retire organizations",
-          "description": "Use support mode and retire organizations in Mentingo.",
+          "description": "Use support mode and retire organizations in NextLearn.",
           "flowIds": [
             "support-session",
             "delete-tenant"
@@ -9238,7 +9238,7 @@
         {
           "id": "categories",
           "title": "Manage competency categories",
-          "description": "Manage competency categories in Mentingo.",
+          "description": "Manage competency categories in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9270,7 +9270,7 @@
         {
           "id": "competency-conditions",
           "title": "Define competencies and level conditions",
-          "description": "Define competencies and level conditions in Mentingo.",
+          "description": "Define competencies and level conditions in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9302,7 +9302,7 @@
         {
           "id": "delete-competency",
           "title": "Delete a disposable competency",
-          "description": "Delete a disposable competency in Mentingo.",
+          "description": "Delete a disposable competency in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9333,7 +9333,7 @@
         {
           "id": "competency-tracks",
           "title": "Create and update competency profiles",
-          "description": "Create and update competency profiles in Mentingo.",
+          "description": "Create and update competency profiles in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9365,7 +9365,7 @@
         {
           "id": "assign-tracks",
           "title": "Assign and clear a person’s competency profiles",
-          "description": "Assign and clear a person’s competency profiles in Mentingo.",
+          "description": "Assign and clear a person’s competency profiles in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9397,7 +9397,7 @@
         {
           "id": "delete-track",
           "title": "Delete an unassigned competency profile",
-          "description": "Delete an unassigned competency profile in Mentingo.",
+          "description": "Delete an unassigned competency profile in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9428,7 +9428,7 @@
         {
           "id": "my-competencies",
           "title": "Inspect personal competency requirements",
-          "description": "Inspect personal competency requirements in Mentingo.",
+          "description": "Inspect personal competency requirements in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -9460,7 +9460,7 @@
         {
           "id": "submit-document",
           "title": "Submit a document for designated review",
-          "description": "Submit a document for designated review in Mentingo.",
+          "description": "Submit a document for designated review in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -9492,7 +9492,7 @@
         {
           "id": "review-documents",
           "title": "Approve or reject assigned evidence",
-          "description": "Approve or reject assigned evidence in Mentingo.",
+          "description": "Approve or reject assigned evidence in NextLearn.",
           "audiences": [
             "verifier"
           ],
@@ -9524,7 +9524,7 @@
         {
           "id": "record-observation",
           "title": "Confirm an assigned observation",
-          "description": "Confirm an assigned observation in Mentingo.",
+          "description": "Confirm an assigned observation in NextLearn.",
           "audiences": [
             "verifier"
           ],
@@ -9556,7 +9556,7 @@
         {
           "id": "recognize-conditions",
           "title": "Recognize prior qualifications",
-          "description": "Recognize prior qualifications in Mentingo.",
+          "description": "Recognize prior qualifications in NextLearn.",
           "audiences": [
             "verifier"
           ],
@@ -9588,7 +9588,7 @@
         {
           "id": "revoke-evidence",
           "title": "Revoke an authorized confirmation",
-          "description": "Revoke an authorized confirmation in Mentingo.",
+          "description": "Revoke an authorized confirmation in NextLearn.",
           "audiences": [
             "verifier"
           ],
@@ -9619,7 +9619,7 @@
         {
           "id": "team-matrix",
           "title": "Inspect team requirements and matrix",
-          "description": "Inspect team requirements and matrix in Mentingo.",
+          "description": "Inspect team requirements and matrix in NextLearn.",
           "audiences": [
             "manager"
           ],
@@ -9651,7 +9651,7 @@
         {
           "id": "override-condition",
           "title": "Apply and restore an administrative condition override",
-          "description": "Apply and restore an administrative condition override in Mentingo.",
+          "description": "Apply and restore an administrative condition override in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9683,7 +9683,7 @@
         {
           "id": "expiry-reminders",
           "title": "Configure expiry reminders",
-          "description": "Configure expiry reminders in Mentingo.",
+          "description": "Configure expiry reminders in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9751,7 +9751,7 @@
         {
           "key": "competencies.catalog",
           "title": "Maintain categories and competency definitions",
-          "description": "Maintain categories and competency definitions in Mentingo.",
+          "description": "Maintain categories and competency definitions in NextLearn.",
           "flowIds": [
             "categories",
             "competency-conditions",
@@ -9761,7 +9761,7 @@
         {
           "key": "competencies.tracks",
           "title": "Maintain and assign competency tracks",
-          "description": "Maintain and assign competency tracks in Mentingo.",
+          "description": "Maintain and assign competency tracks in NextLearn.",
           "flowIds": [
             "competency-tracks",
             "assign-tracks",
@@ -9771,7 +9771,7 @@
         {
           "key": "competencies.documents",
           "title": "Inspect requirements and submit or review documents",
-          "description": "Inspect requirements and submit or review documents in Mentingo.",
+          "description": "Inspect requirements and submit or review documents in NextLearn.",
           "flowIds": [
             "my-competencies",
             "submit-document",
@@ -9781,7 +9781,7 @@
         {
           "key": "competencies.verification",
           "title": "Record, recognize and revoke confirmations",
-          "description": "Record, recognize and revoke confirmations in Mentingo.",
+          "description": "Record, recognize and revoke confirmations in NextLearn.",
           "flowIds": [
             "record-observation",
             "recognize-conditions",
@@ -9791,7 +9791,7 @@
         {
           "key": "competencies.management",
           "title": "Inspect teams and manage evaluation settings",
-          "description": "Inspect teams and manage evaluation settings in Mentingo.",
+          "description": "Inspect teams and manage evaluation settings in NextLearn.",
           "flowIds": [
             "team-matrix",
             "override-condition",
@@ -9825,7 +9825,7 @@
         {
           "id": "review-achievements",
           "title": "Switch gamification on and review achievements",
-          "description": "Switch gamification on and review achievements in Mentingo.",
+          "description": "Switch gamification on and review achievements in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9857,7 +9857,7 @@
         {
           "id": "create-achievement",
           "title": "Create a custom achievement",
-          "description": "Create a custom achievement in Mentingo.",
+          "description": "Create a custom achievement in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9891,7 +9891,7 @@
         {
           "key": "gamification.configure-achievements",
           "title": "Configure gamification and achievements",
-          "description": "Configure gamification and achievements in Mentingo.",
+          "description": "Configure gamification and achievements in NextLearn.",
           "flowIds": [
             "review-achievements",
             "create-achievement"
@@ -9917,7 +9917,7 @@
         {
           "id": "enable-forum",
           "title": "Enable the organization forum",
-          "description": "Enable the organization forum in Mentingo.",
+          "description": "Enable the organization forum in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -9951,7 +9951,7 @@
         {
           "id": "browse-forum",
           "title": "Find a forum conversation",
-          "description": "Find a forum conversation in Mentingo.",
+          "description": "Find a forum conversation in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -9987,7 +9987,7 @@
         {
           "id": "create-forum-topic",
           "title": "Start an organization-wide topic",
-          "description": "Start an organization-wide topic in Mentingo.",
+          "description": "Start an organization-wide topic in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -10023,7 +10023,7 @@
         {
           "id": "reply-forum-topic",
           "title": "Reply and read forum conversations",
-          "description": "Reply and read forum conversations in Mentingo.",
+          "description": "Reply and read forum conversations in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -10059,7 +10059,7 @@
         {
           "id": "follow-forum-topic",
           "title": "Follow a forum topic",
-          "description": "Follow a forum topic in Mentingo.",
+          "description": "Follow a forum topic in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -10095,7 +10095,7 @@
         {
           "id": "follow-course-forum-thread",
           "title": "Continue a course discussion from the forum",
-          "description": "Continue a course discussion from the forum in Mentingo.",
+          "description": "Continue a course discussion from the forum in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -10131,7 +10131,7 @@
         {
           "id": "delete-own-forum-post",
           "title": "Remove your own forum posts",
-          "description": "Remove your own forum posts in Mentingo.",
+          "description": "Remove your own forum posts in NextLearn.",
           "audiences": [
             "learner"
           ],
@@ -10167,7 +10167,7 @@
         {
           "id": "moderate-forum-posts",
           "title": "Moderate organization forum posts",
-          "description": "Moderate organization forum posts in Mentingo.",
+          "description": "Moderate organization forum posts in NextLearn.",
           "audiences": [
             "administrator"
           ],
@@ -10205,7 +10205,7 @@
         {
           "key": "forum.availability-discovery",
           "title": "Enable Forum and find discussions",
-          "description": "Enable Forum and find discussions in Mentingo.",
+          "description": "Enable Forum and find discussions in NextLearn.",
           "flowIds": [
             "enable-forum",
             "browse-forum"
@@ -10214,7 +10214,7 @@
         {
           "key": "forum.topics-replies",
           "title": "Start a topic and join the discussion",
-          "description": "Start a topic and join the discussion in Mentingo.",
+          "description": "Start a topic and join the discussion in NextLearn.",
           "flowIds": [
             "create-forum-topic",
             "reply-forum-topic",
@@ -10224,7 +10224,7 @@
         {
           "key": "forum.course-discussions",
           "title": "Continue course discussions through Forum",
-          "description": "Continue course discussions through Forum in Mentingo.",
+          "description": "Continue course discussions through Forum in NextLearn.",
           "flowIds": [
             "follow-course-forum-thread"
           ]
@@ -10232,7 +10232,7 @@
         {
           "key": "forum.moderation",
           "title": "Remove and moderate forum posts",
-          "description": "Remove and moderate forum posts in Mentingo.",
+          "description": "Remove and moderate forum posts in NextLearn.",
           "flowIds": [
             "delete-own-forum-post",
             "moderate-forum-posts"
@@ -10256,7 +10256,7 @@
         {
           "id": "browse-grading-queue",
           "title": "Find open answers to grade",
-          "description": "Find open answers to grade in Mentingo.",
+          "description": "Find open answers to grade in NextLearn.",
           "audiences": [
             "reviewer"
           ],
@@ -10288,7 +10288,7 @@
         {
           "id": "grade-open-answer",
           "title": "Grade an open quiz answer",
-          "description": "Grade an open quiz answer in Mentingo.",
+          "description": "Grade an open quiz answer in NextLearn.",
           "audiences": [
             "reviewer"
           ],
@@ -10320,7 +10320,7 @@
         {
           "id": "navigate-next-answer",
           "title": "Move through pending grading work",
-          "description": "Move through pending grading work in Mentingo.",
+          "description": "Move through pending grading work in NextLearn.",
           "audiences": [
             "reviewer"
           ],
@@ -10352,7 +10352,7 @@
         {
           "id": "regrade-open-answer",
           "title": "Revise a grade and inspect review history",
-          "description": "Revise a grade and inspect review history in Mentingo.",
+          "description": "Revise a grade and inspect review history in NextLearn.",
           "audiences": [
             "reviewer"
           ],
@@ -10386,7 +10386,7 @@
         {
           "key": "quiz-grading.queue-navigation",
           "title": "Find answers and move through the grading queue",
-          "description": "Find answers and move through the grading queue in Mentingo.",
+          "description": "Find answers and move through the grading queue in NextLearn.",
           "flowIds": [
             "browse-grading-queue",
             "navigate-next-answer"
@@ -10395,7 +10395,7 @@
         {
           "key": "quiz-grading.grading-history",
           "title": "Grade and revise open answers",
-          "description": "Grade and revise open answers in Mentingo.",
+          "description": "Grade and revise open answers in NextLearn.",
           "flowIds": [
             "grade-open-answer",
             "regrade-open-answer"

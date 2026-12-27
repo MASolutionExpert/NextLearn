@@ -152,7 +152,7 @@ export class BrandingSettingsService {
     const companyName =
       parsedSettings.companyInformation?.companyShortName ||
       parsedSettings.companyInformation?.companyName ||
-      "Mentingo";
+      "NextLearn";
     const shortName = parsedSettings.companyInformation?.companyShortName || companyName;
     const simpleLogoUrl = buildSettingsImageUrl(
       SETTINGS_IMAGE_ASSET.PLATFORM_SIMPLE_LOGO,

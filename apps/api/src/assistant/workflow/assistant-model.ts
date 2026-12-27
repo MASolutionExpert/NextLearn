@@ -12,7 +12,7 @@ import type { LanguageModelV4, LanguageModelV4CallOptions } from "@ai-sdk/provid
 /** Persist actor/run identity only. Resolve tenant credentials afresh inside each model step. */
 export class AssistantModel implements LanguageModelV4 {
   readonly specificationVersion = "v4";
-  readonly provider = "mentingo.openai";
+  readonly provider = "nextlearn.openai";
   readonly modelId = "core-assistant";
   readonly supportedUrls = {};
 

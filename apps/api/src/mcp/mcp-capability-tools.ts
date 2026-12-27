@@ -30,7 +30,7 @@ export function registerMcpCapabilityTools(
     "get_my_capabilities",
     {
       description:
-        "Show current Mentingo capabilities. In native Assistant sessions, features distinguishes disabled modules from unavailable list/read access. Capability metadata does not establish factual content access.",
+        "Show current NextLearn capabilities. In native Assistant sessions, features distinguishes disabled modules from unavailable list/read access. Capability metadata does not establish factual content access.",
       inputSchema: asMcpInputSchema(McpToolSchemas.getMyCapabilitiesInputSchema),
       annotations: { readOnlyHint: true },
     },

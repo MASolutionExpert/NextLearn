@@ -8,16 +8,16 @@ import type { Page } from "@playwright/test";
  * reported as `needs-review`, never as a pass of the criterion.
  */
 export const CUSTOM_RULE = {
-  PAGE_TITLE: "mentingo-page-title",
-  PAGE_TITLE_UNIQUE: "mentingo-page-title-unique",
-  FOCUS_ON_HIDDEN_ELEMENT: "mentingo-focus-on-hidden-element",
-  FOCUS_INDICATOR: "mentingo-focus-indicator",
-  KEYBOARD_TRAP: "mentingo-keyboard-trap",
-  SKIP_LINK: "mentingo-skip-link",
-  POINTER_ONLY_CONTROL: "mentingo-pointer-only-control",
-  REFLOW_320: "mentingo-reflow-320",
-  REFLOW_320_REGION: "mentingo-reflow-320-region",
-  TEXT_SPACING: "mentingo-text-spacing",
+  PAGE_TITLE: "nextlearn-page-title",
+  PAGE_TITLE_UNIQUE: "nextlearn-page-title-unique",
+  FOCUS_ON_HIDDEN_ELEMENT: "nextlearn-focus-on-hidden-element",
+  FOCUS_INDICATOR: "nextlearn-focus-indicator",
+  KEYBOARD_TRAP: "nextlearn-keyboard-trap",
+  SKIP_LINK: "nextlearn-skip-link",
+  POINTER_ONLY_CONTROL: "nextlearn-pointer-only-control",
+  REFLOW_320: "nextlearn-reflow-320",
+  REFLOW_320_REGION: "nextlearn-reflow-320-region",
+  TEXT_SPACING: "nextlearn-text-spacing",
 } as const;
 
 const MAX_REPORTED_NODES = 25;
@@ -42,7 +42,7 @@ const buildCustomResult = ({
   impact,
 }: CustomResultInput): AuditRuleResult => ({
   ruleId,
-  engine: AUDIT_ENGINE.MENTINGO,
+  engine: AUDIT_ENGINE.NEXTLEARN,
   outcome: failingNodes.length ? failingOutcome : AUDIT_OUTCOME.PASS,
   criteria,
   tags: criteria.map((criterion) => `wcag${criterion.replaceAll(".", "")}`),

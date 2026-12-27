@@ -19,7 +19,7 @@ const RadioGroupItem = React.forwardRef<
     <RadioGroupPrimitive.Item
       ref={ref}
       className={cn(
-        // Mentingo design system radio: same size, border and focus as Checkbox, round. The selected
+        // NextLearn design system radio: same size, border and focus as Checkbox, round. The selected
         // border and dot follow the tenant colour (--brand).
         "peer flex aspect-square size-mds-checkbox-size shrink-0 items-center justify-center rounded-full border border-mds-border-strong bg-mds-bg-surface focus-visible:shadow-mds-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-brand",
         className,

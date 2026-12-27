@@ -78,7 +78,7 @@ function Leaderboard() {
   const loadError = settingsError ?? scopesError ?? leaderboardError;
 
   const breadcrumbs = [
-    { title: "Mentingo", href: "/dashboard" },
+    { title: "NextLearn", href: "/dashboard" },
     { title: t("gamification.leaderboard.title"), href: "/leaderboards" },
   ];
 

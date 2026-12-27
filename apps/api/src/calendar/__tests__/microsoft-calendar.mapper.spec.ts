@@ -1,6 +1,6 @@
 import { OUTLOOK_EVENT_AVAILABILITIES, OUTLOOK_EVENT_SENSITIVITIES } from "@repo/shared";
 
-import { MICROSOFT_MENTINGO_MARKER_PROPERTY } from "../clients/microsoft-graph-api.client";
+import { MICROSOFT_NEXTLEARN_MARKER_PROPERTY } from "../clients/microsoft-graph-api.client";
 import { mapMicrosoftGraphEvent } from "../mappers/microsoft-calendar.mapper";
 
 import type { MicrosoftGraphEvent } from "../types/microsoft-calendar.types";
@@ -66,12 +66,12 @@ describe("mapMicrosoftGraphEvent", () => {
     expect(mapMicrosoftGraphEvent(event({ "@removed": { reason: "deleted" } }))).toBeNull();
   });
 
-  it("excludes Mentingo-managed Outlook copies from inbound import", () => {
+  it("excludes NextLearn-managed Outlook copies from inbound import", () => {
     expect(
       mapMicrosoftGraphEvent(
         event({
           singleValueExtendedProperties: [
-            { id: MICROSOFT_MENTINGO_MARKER_PROPERTY, value: "true" },
+            { id: MICROSOFT_NEXTLEARN_MARKER_PROPERTY, value: "true" },
           ],
         }),
       ),
