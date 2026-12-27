@@ -73,7 +73,7 @@ const LessonCard = ({
         defaultValue: "Draft preview is read-only until you apply it.",
       })
     : t("courseAuthoring.livePreview.contentPending", {
-        defaultValue: "The content for this lesson hasn’t been generated yet.",
+        defaultValue: "This item hasn’t been generated yet.",
       });
 
   const card = (

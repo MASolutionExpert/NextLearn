@@ -47,7 +47,9 @@
     "missing": "No national ID on file. Enter the ten digits including leading zeros.",
     "file": "Include nationalId and phone. Email and password are optional. Protect files containing passwords. Missing leading zeros are restored during import."
   },
-  "directoryEdit": { "edit": "Edit user" },
+  "directoryEdit": {
+    "edit": "Edit user"
+  },
   "sms": {
     "title": "Kavenegar SMS",
     "description": "Connect Kavenegar for text messages and configure a verification template.",
@@ -286,7 +288,7 @@
     }
   },
   "courseRepetition": {
-    "lessonProgress": "Kartojimas: {{completed}} iš {{total}} pamokų",
+    "lessonProgress": "Kartojimas: {{completed}} iš {{total}} elementų",
     "repeat": "Kartoti kursą",
     "setting": "Leisti kartoti kursą",
     "settingDescription": "Dalyviai gali kartoti baigtą kursą ir pradėti mokymosi pažangą iš naujo.",
@@ -331,8 +333,8 @@
     "platformLogo": "Platformos logotipas",
     "title": "Prijungti {{clientName}} prie Mentingo?",
     "description": "Šis asistentas gali naudotis Mentingo pagal jūsų dabartinius leidimus.",
-    "searchDescription": "Leiskite šiam asistentui ieškoti prieinamos kursų informacijos, žinių straipsnių, naujienų bei klausimų ir atsakymų ir pateikti nuorodas į Mentingo. Jis negali keisti turinio, gauti pamokų turinio ar naudoti administravimo įrankių.",
-    "studentDescription": "Mokinio prieiga tik skaityti: ieškoti kursų ir pamokų, naršyti skyrius ir skaityti pamokų tekstus nemokamuose viešuose kursuose arba viešuose ir privačiuose kursuose, į kuriuos ši paskyra turi aktyvią registraciją. Mokamų viešų kursų informacija lieka matoma. Administratoriams taikomos tos pačios taisyklės. Be juodraščių, archyvuotų kursų, pakeitimų, viktorinų atsakymų, DI instrukcijų ar failų URL. Taip pat pasiekiami paskelbti straipsniai, naujienos ir klausimai bei atsakymai. Visi Slack naudotojai dalijasi prijungtos paskyros mokinio prieiga.",
+    "searchDescription": "Leiskite šiam asistentui ieškoti prieinamos kursų informacijos, žinių straipsnių, naujienų bei klausimų ir atsakymų ir pateikti nuorodas į Mentingo. Jis negali keisti turinio, gauti elementų turinio ar naudoti administravimo įrankių.",
+    "studentDescription": "Mokinio prieiga tik skaityti: ieškoti kursų ir elementų, naršyti skyrius ir skaityti elementų tekstus nemokamuose viešuose kursuose arba viešuose ir privačiuose kursuose, į kuriuos ši paskyra turi aktyvią registraciją. Mokamų viešų kursų informacija lieka matoma. Administratoriams taikomos tos pačios taisyklės. Be juodraščių, archyvuotų kursų, pakeitimų, viktorinų atsakymų, DI instrukcijų ar failų URL. Taip pat pasiekiami paskelbti straipsniai, naujienos ir klausimai bei atsakymai. Visi Slack naudotojai dalijasi prijungtos paskyros mokinio prieiga.",
     "accountDescription": "Leiskite šiam asistentui naudoti jūsų paskyrai prieinamus Mentingo įrankius, įskaitant duomenų skaitymą ir pakeitimus. Visada taikomi dabartiniai jūsų leidimai ir organizacijos nustatymai. Prieš suteikdami prieigą patikrinkite paskyrą ir peradresavimo adresą.",
     "explicitDescription": "Peržiūrėkite prašomus leidimus žemiau. Jie riboja asistento prieigą pagal jūsų paskyros leidimus; valdymo įrankių skaitymo prieiga gali apimti juodraščius ir administravimo duomenis.",
     "requestedScopes": "Prašomi leidimai",
@@ -427,7 +429,7 @@
     "source": "Kursas",
     "view": "Peržiūrėti pokalbį",
     "title": "DI pokalbiai",
-    "description": "Peržiūrėkite praktikos sesijas ir DI mentoriaus pamokas.",
+    "description": "Peržiūrėkite praktikos sesijas ir DI mentoriaus elementus.",
     "owner": "Naudotojas",
     "loading": "Įkeliama…",
     "retry": "Bandyti dar kartą",
@@ -457,7 +459,7 @@
     "empty": "Pokalbių dar nėra.",
     "types": {
       "practice": "Praktikos sesija",
-      "ai-mentor": "DI mentoriaus pamoka",
+      "ai-mentor": "DI mentoriaus elementas",
       "assistant": "Asistentas"
     },
     "statuses": {
@@ -819,7 +821,7 @@
         },
         "gamification": {
           "description": "Jūsų lygis, XP ir naujausi pasiekimai",
-          "empty": "Baikite pamokas ir kursus, kad gautumėte pirmąjį pasiekimą.",
+          "empty": "Baikite elementus ir kursus, kad gautumėte pirmąjį pasiekimą.",
           "recentRewards": "Naujausi pasiekimai"
         }
       },
@@ -1071,7 +1073,7 @@
       "ai_mentor": "AI mentorius",
       "embed": "Įterpti",
       "scorm": "SCORM",
-      "live_training": "Tiesioginiai mokymai"
+      "live_training": "Internetinė klasė"
     },
     "error": {
       "somethingWentWrong": "Oi! Kažkas nutiko.",
@@ -1137,8 +1139,8 @@
     }
   },
   "lessons": {
-    "sequenceUpdatedSuccessfully": "Pamokų seka sėkmingai atnaujinta",
-    "sequenceUpdateFailed": "Nepavyko atnaujinti pamokų sekos",
+    "sequenceUpdatedSuccessfully": "Elementų seka sėkmingai atnaujinta",
+    "sequenceUpdateFailed": "Nepavyko atnaujinti elementų sekos",
     "quizFeedbackUpdatedSuccessfully": "Parinktis „Viktorinos atsiliepimai“ sėkmingai atnaujinta",
     "quizFeedbackUpdateFailed": "Nepavyko atnaujinti parinkties „Viktorinos atsiliepimai“.",
     "videoCompletionTrackingUpdatedSuccessfully": "Parinktis „Vaizdo įrašo užbaigimo sekimas“ sėkmingai atnaujinta",
@@ -1251,7 +1253,7 @@
     },
     "importFailure": {
       "courseDescription": "Kursas pašalintas, nes SCORM paketo nepavyko importuoti.",
-      "lessonDescription": "SCORM pamoka arba paketas pašalinti, nes paketo nepavyko importuoti."
+      "lessonDescription": "SCORM elementas arba paketas pašalinti, nes paketo nepavyko importuoti."
     },
     "importProcessing": {
       "description": "Paketas vis dar importuojamas. Galite tęsti darbą, kol importas baigsis."
@@ -1281,7 +1283,7 @@
       "uploadIncomplete": "SCORM įkėlimas nebaigtas.",
       "uploadSessionNotFound": "SCORM įkėlimo seansas nerastas.",
       "uploadForbidden": "Šis SCORM įkėlimas nepriklauso dabartiniam naudotojui.",
-      "packageAlreadyAttached": "Ši SCORM pamoka jau turi paketą pasirinktai kalbai.",
+      "packageAlreadyAttached": "Ši SCORM elementas jau turi paketą pasirinktai kalbai.",
       "invalidPackagePath": "SCORM pakete yra neteisingas failo kelias.",
       "externalPackagePath": "SCORM pakete yra išorinis failo kelias.",
       "importFailed": "SCORM paketo importuoti nepavyko.",
@@ -1347,9 +1349,9 @@
     "lesson": {
       "packageSection": "SCORM paketas",
       "packageAttached": "SCORM paketas pridėtas",
-      "packageLocked": "Šio paketo negalima pakeisti sukūrus pamoką.",
+      "packageLocked": "Šio paketo negalima pakeisti sukūrus elementą.",
       "importNotice": "Didelių SCORM paketų importas gali užtrukti kelias minutes. Likite šiame puslapyje, kol įkėlimas bus baigtas.",
-      "replacePackageTooltip": "Jei norite pridėti kitą SCORM paketą, ištrinkite šią pamoką ir sukurkite naują.",
+      "replacePackageTooltip": "Jei norite pridėti kitą SCORM paketą, ištrinkite šią elementą ir sukurkite naują.",
       "languagePackageTooltip": "Įkelkite SCORM paketą pasirinktai kalbai. Esamų kalbos paketų pakeisti negalima.",
       "validation": {
         "titleRequired": "Pavadinimas būtinas",
@@ -1920,8 +1922,8 @@
     "deleteDialog": {
       "title": "Ištrinti tiesioginius mokymus?",
       "description": "Tai atšauks tiesioginius mokymus ir pašalins juos iš kalendoriaus. Šio veiksmo anuliuoti negalima.",
-      "assignedToLessonsDescription": "Šie tiesioginiai mokymai susieti su {{count}} pamoka. Prieš ištrindami tiesioginius mokymus, pirmiausia ištrinkite susietą pamoką.",
-      "assignedToLessonsDescription_plural": "Šie tiesioginiai mokymai susieti su {{count}} pamokomis. Prieš ištrindami tiesioginius mokymus, pirmiausia ištrinkite susietas pamokas.",
+      "assignedToLessonsDescription": "Šie tiesioginiai mokymai susieti su {{count}} elementas. Prieš ištrindami tiesioginius mokymus, pirmiausia ištrinkite susietą elementą.",
+      "assignedToLessonsDescription_plural": "Šie tiesioginiai mokymai susieti su {{count}} pamokomis. Prieš ištrindami tiesioginius mokymus, pirmiausia ištrinkite susietas elementus.",
       "toast": {
         "success": "Tiesioginiai mokymai sėkmingai ištrinti."
       }
@@ -2015,7 +2017,7 @@
     "searchInDescriptionWithAi": "Įveskite pavadinimą, kad iškart jį atidarytumėte, arba aprašykite, ko jums reikia, ir ieškokite su DI.",
     "types": {
       "course": "Kursas",
-      "lesson": "Pamoka",
+      "lesson": "Elementas",
       "learningPath": "Tobulėjimo kelias",
       "news": "Naujiena",
       "article": "Straipsnis",
@@ -2370,7 +2372,7 @@
       "noDataAvailable": "Nėra duomenų",
       "rates": "Kainos",
       "numberOf": "Skaičius",
-      "noLessonsToContinue": "Šiuo metu nėra jokių pamokų, kurias būtų galima tęsti.",
+      "noLessonsToContinue": "Šiuo metu nėra jokių elementų, kurias būtų galima tęsti.",
       "continueLearning": "Tęskite mokymąsi:"
     }
   },
@@ -2501,7 +2503,7 @@
     },
     "other": {
       "selected": "Pasirinkta",
-      "noLessons": "Jokių pamokų"
+      "noLessons": "Jokių elementų"
     },
     "button": {
       "uploadScorm": "Įkelti SCORM",
@@ -3345,7 +3347,7 @@
     "errors": {
       "featureUnavailable": {
         "curriculum": "SCORM kursuose mokymo programos redagavimas nepasiekiamas.",
-        "lessonSequence": "SCORM kursuose pamokų eigos privalomas laikymasis nepasiekiamas.",
+        "lessonSequence": "SCORM kursuose elementų eigos privalomas laikymasis nepasiekiamas.",
         "quizFeedback": "SCORM kursuose viktorinos grįžtamojo ryšio nustatymai nepasiekiami.",
         "videoCompletionTracking": "SCORM kursuose vaizdo įrašo užbaigimo sekimas nepasiekiamas.",
         "audioCompletionTracking": "SCORM kursuose garso įrašo užbaigimo sekimas nepasiekiamas."
@@ -3354,7 +3356,7 @@
         "course": "Kursas nerastas.",
         "category": "Kategorija nerasta.",
         "chapter": "Skyrius nerastas.",
-        "lesson": "Pamoka nerasta.",
+        "lesson": "Elementas nerasta.",
         "author": "Kurso autorius nerastas."
       },
       "forbidden": {
@@ -3408,10 +3410,10 @@
       "RUNNING_CURRICULUM_DESIGN": "Vykdomas mokymo programos kūrimas...",
       "INITIALIZING_CURRICULUM_PLAN": "Inicijuojamas mokymo programos planas...",
       "DESIGNING_CHAPTERS": "Kuriame skyrius...",
-      "DESIGNING_LESSON_BLUEPRINTS": "Kuriame pamokų brėžinius...",
+      "DESIGNING_LESSON_BLUEPRINTS": "Kuriame elementų brėžinius...",
       "FINALIZING_COURSE_STRUCTURE": "Baigiama kurso struktūra...",
       "PREPARING_FINAL_COURSE_SHELL": "Ruošiamas galutinis kurso apvalkalas...",
-      "FINALIZING_LESSON_PAYLOADS": "Baigiamas pamokų krūvis...",
+      "FINALIZING_LESSON_PAYLOADS": "Baigiamas elementų krūvis...",
       "COURSE_FINISHED": "Išsaugomas sugeneruotas kursas...",
       "WRITING_RESPONSE": "Rašomas atsakymas...",
       "WAITING_FOR_CONFIRMATION": "Laukiu jūsų patvirtinimo...",
@@ -3426,7 +3428,7 @@
       "finishedDescription": "Jūsų skyriai ir pamokos yra paruošti peržiūrėti.",
       "preparingStructure": "Ruošiama skyriaus struktūra...",
       "syncProcessingTitle": "Baigiamas sugeneruotas kursas",
-      "syncProcessingDescription": "Įrašome sugeneruotus skyrius, pamokas, testus ir išteklius. Kursą galėsite peržiūrėti, kai tai bus baigta.",
+      "syncProcessingDescription": "Įrašome sugeneruotus skyrius, elementus, testus ir išteklius. Kursą galėsite peržiūrėti, kai tai bus baigta.",
       "syncProcessingAction": "Apdorojama...",
       "syncFailedTitle": "Sugeneruoto kurso sinchronizavimas nepavyko",
       "syncFailedDescription": "Įrašant sugeneruotą kursą kažkas nepavyko.",
@@ -3527,14 +3529,14 @@
         "certificatePreviewButton": "Peržiūra",
         "certificatePreviewStudentName": "Mokinio vardas",
         "certificatePreviewCourseName": "Kurso pavadinimas",
-        "enforceLessonSequence": "Vykdykite pamokų seką",
-        "requireSequentialLessons": "Reikalauti, kad mokiniai baigtų pamokas eilės tvarka",
+        "enforceLessonSequence": "Vykdykite elementų seką",
+        "requireSequentialLessons": "Reikalauti, kad mokiniai baigtų elementus eilės tvarka",
         "quizRetake": "Leisti kartoti testą",
         "quizRetakeHint": "Išjungus leidžiamas vienas bandymas. Įjungus taikomi testo bandymų ir laukimo apribojimai.",
         "enableQuizFeedback": "Atsiliepimai apie viktoriną",
         "enableQuizFeedbackDescription": "Pateikęs viktoriną, mokinys matys, kurie atsakymai buvo teisingi, neteisingi ar neatsakyti.",
         "enableVideoCompletionTracking": "Vaizdo įrašo užbaigimo sekimas",
-        "enableVideoCompletionTrackingDescription": "Besimokantysis turi peržiūrėti bent 90 % kiekvieno pamokos vaizdo įrašo, kad pamoka būtų pažymėta kaip baigta.",
+        "enableVideoCompletionTrackingDescription": "Besimokantysis turi peržiūrėti bent 90 % kiekvieno pamokos vaizdo įrašo, kad elementas būtų pažymėta kaip baigta.",
         "archiveCourseDescription": "Archyvavus kursas paslepiamas kataloge ir neleidžiama naujai užsiregistruoti savarankiškai. Jau užsiregistravę dalyviai išsaugo prieigą.",
         "archiveCourseTitle": "Archyvuoti kursą",
         "archivedCourseTitle": "Kursas archyvuotas",
@@ -3543,7 +3545,7 @@
         "fallbackLanguageWarningDescription": "Kai kurie šios kalbos versijos laukai yra tušti. Tose vietose mokiniai matys turinį iš numatytosios kalbos, kol nepridėsite vertimų.",
         "baseLanguageTooltip": "Negalite pakeisti ar pašalinti šios kalbos. Tai yra numatytoji ir visada bus kurso dalis.",
         "enableAudioCompletionTracking": "Garso įrašo užbaigimo sekimas",
-        "enableAudioCompletionTrackingDescription": "Besimokantysis turi perklausyti bent 90 % kiekvieno pamokos garso įrašo, kad pamoka būtų pažymėta kaip baigta."
+        "enableAudioCompletionTrackingDescription": "Besimokantysis turi perklausyti bent 90 % kiekvieno pamokos garso įrašo, kad elementas būtų pažymėta kaip baigta."
       },
       "validation": {
         "titleMinLength": "Pavadinimą turi sudaryti bent 2 simboliai.",
@@ -3579,20 +3581,20 @@
         "subHeader": "Norėdami sukurti naujus arba atnaujinti esamus skyrius, naudokite skydelį kairėje"
       },
       "other": {
-        "lessonNumber": "Pamokų skaičius",
+        "lessonNumber": "Turinio vienetų skaičius",
         "chapter": "skyrius",
-        "lesson": "Pamoka",
+        "lesson": "Elementas",
         "edit": "Redaguoti",
         "create": "Sukurti",
         "resources": "Ištekliai",
         "removeContentQuestionBody": "Tai pašalins klausimą iš viktorinos",
         "removeContentBody": "Taip bus pašalinti visi pateikti duomenys, įskaitant įkeltas laikmenas.",
-        "removeContentLesson": "Ar tikrai norite ištrinti šią turinio pamoką iš skyriaus?",
-        "removeQuizLesson": "Ar tikrai norite ištrinti šią viktorinos pamoką iš skyriaus?",
-        "removeAiMentorLesson": "Ar tikrai norite ištrinti šią AI mentoriaus pamoką iš skyriaus?",
-        "removeEmbedLesson": "Ar tikrai norite ištrinti šią įdėjimo pamoką iš skyriaus?",
-        "removeScormLesson": "Ar tikrai norite ištrinti šią SCORM pamoką iš skyriaus?",
-        "removeLiveTrainingLesson": "Ar tikrai norite ištrinti šią Tiesioginiai mokymai pamoką iš skyriaus?",
+        "removeContentLesson": "Ar tikrai norite ištrinti šią turinio elementą iš skyriaus?",
+        "removeQuizLesson": "Ar tikrai norite ištrinti šią viktorinos elementą iš skyriaus?",
+        "removeAiMentorLesson": "Ar tikrai norite ištrinti šią AI mentoriaus elementą iš skyriaus?",
+        "removeEmbedLesson": "Ar tikrai norite ištrinti šią įdėjimo elementą iš skyriaus?",
+        "removeScormLesson": "Ar tikrai norite ištrinti šią SCORM elementą iš skyriaus?",
+        "removeLiveTrainingLesson": "Ar tikrai norite ištrinti šią Tiesioginiai mokymai elementą iš skyriaus?",
         "removeChapter": "Ar tikrai norite ištrinti šį skyrių?",
         "removeQuestion": "Ar tikrai norite ištrinti klausimą?",
         "removeContent": "Ar tikrai norite ištrinti turinį?"
@@ -3636,7 +3638,7 @@
           "addResource": "Pridėti išteklių",
           "removeResource": "Pašalinti išteklius",
           "uploadFiles": "Įkelti failus",
-          "addLessonDisabledTooltip": "Norėdami sukurti pamoką, turite kalbėti pagrindine kalba."
+          "addLessonDisabledTooltip": "Norėdami sukurti elementą, turite kalbėti pagrindine kalba."
         },
         "breadcrumbs": {
           "back": "Atgal"
@@ -3716,34 +3718,34 @@
           "lessonDisplayOrderUpdatedSuccessfully": "Pamokos rodymo tvarka sėkmingai atnaujinta",
           "errorWhileUpdating": "Atnaujinant įvyko klaida.",
           "unexpectedError": "Įvyko netikėta klaida.",
-          "lessonCreatedSuccessfully": "Pamoka sėkmingai sukurta",
+          "lessonCreatedSuccessfully": "Elementas sukurtas.",
           "fileLessonCreatedSuccessfully": "Failo elementas sėkmingai sukurtas",
-          "contentLessonCreatedSuccessfully": "Turinio pamoka sėkmingai sukurta",
-          "scormLessonCreatedSuccessfully": "SCORM pamoka sėkmingai sukurta",
+          "contentLessonCreatedSuccessfully": "Turinio elementas sėkmingai sukurta",
+          "scormLessonCreatedSuccessfully": "SCORM elementas sėkmingai sukurta",
           "scormLessonPackageAttachedSuccessfully": "SCORM paketas sėkmingai pridėtas",
           "quizLessonCreatedSuccessfully": "Viktorina sėkmingai sukurta",
-          "aiMentorLessonCreatedSuccessfully": "AI mentoriaus pamoka sėkmingai sukurta",
-          "liveTrainingLessonCreated": "Tiesioginiai mokymai pamoka sėkmingai sukurta",
-          "liveTrainingLessonUpdated": "Tiesioginiai mokymai pamoka sėkmingai atnaujinta",
+          "aiMentorLessonCreatedSuccessfully": "AI mentoriaus elementas sėkmingai sukurta",
+          "liveTrainingLessonCreated": "Tiesioginiai mokymai elementas sėkmingai sukurta",
+          "liveTrainingLessonUpdated": "Tiesioginiai mokymai elementas sėkmingai atnaujinta",
           "liveTrainingLessonAttached": "Tiesioginiai mokymai priskyrimas sėkmingai pridėtas",
-          "aiMentorLessonUpdatedSuccessfully": "AI mentoriaus pamoka sėkmingai atnaujinta",
-          "aiMentorLessonFileAddedSuccessfully": "AI Mentor pamokų failai sėkmingai įkelti",
+          "aiMentorLessonUpdatedSuccessfully": "AI mentoriaus elementas sėkmingai atnaujinta",
+          "aiMentorLessonFileAddedSuccessfully": "AI Mentor elementų failai sėkmingai įkelti",
           "courseGenerationFileAddedToUploadQueue": "Failas įtrauktas į įkėlimo eilę",
-          "aiMentorLessonFileDeletedSuccessfully": "AI Mentor pamokų failai sėkmingai ištrinti",
-          "lessonUpdatedSuccessfully": "Pamoka sėkmingai atnaujinta",
-          "lessonDeletedSuccessfully": "Pamoka sėkmingai ištrinta",
+          "aiMentorLessonFileDeletedSuccessfully": "AI Mentor elementų failai sėkmingai ištrinti",
+          "lessonUpdatedSuccessfully": "Elementas atnaujintas.",
+          "lessonDeletedSuccessfully": "Elementas pašalintas.",
           "lessonDeleteError": "Nepavyko ištrinti pamokos",
-          "contentLessonUpdatedSuccessfully": "Turinio pamoka sėkmingai atnaujinta",
+          "contentLessonUpdatedSuccessfully": "Turinio elementas sėkmingai atnaujinta",
           "fileLessonUpdatedSuccessfully": "Failo elementas sėkmingai atnaujintas",
           "questionOptionsUpdatedSuccessfully": "Klausimo parinktys sėkmingai atnaujintos",
-          "embedLessonCreatedSuccessfully": "Įdėti pamoka sėkmingai sukurta",
-          "embedLessonUpdatedSuccessfully": "Įterpti pamoką sėkmingai atnaujinta",
+          "embedLessonCreatedSuccessfully": "Įdėti elementas sėkmingai sukurta",
+          "embedLessonUpdatedSuccessfully": "Įterpti elementą sėkmingai atnaujinta",
           "embedLessonCreateError": "Nepavyko sukurti įdėjimo pamokos. Patikrinkite visus laukus ir bandykite dar kartą.",
           "embedLessonUpdateError": "Nepavyko atnaujinti įdėjimo pamokos. Patikrinkite visus laukus ir bandykite dar kartą."
         },
         "liveTraining": {
-          "createTitle": "Sukurti Tiesioginiai mokymai pamoką",
-          "editTitle": "Redaguoti Tiesioginiai mokymai pamoką",
+          "createTitle": "Sukurti Tiesioginiai mokymai elementą",
+          "editTitle": "Redaguoti Tiesioginiai mokymai elementą",
           "lessonTitle": "Pamokos pavadinimas",
           "lessonTitlePlaceholder": "Kurse rodomas pamokos pavadinimas",
           "createNewTab": "Sukurti naują",
@@ -3755,7 +3757,7 @@
           "openLiveTraining": "Atidaryti Tiesioginiai mokymai",
           "openBaseLiveTraining": "Atidaryti bazinį Tiesioginiai mokymai",
           "languageMissingTitle": "Šiai kalbai Tiesioginiai mokymai nepriskirtas",
-          "languageMissingDescription": "Ši pamoka naudoja kurso bazinės kalbos Tiesioginiai mokymai. Sukurkite arba susiekite suplanuotą Tiesioginiai mokymai, jei norite jį pakeisti pasirinktai kalbai.",
+          "languageMissingDescription": "Ši elementas naudoja kurso bazinės kalbos Tiesioginiai mokymai. Sukurkite arba susiekite suplanuotą Tiesioginiai mokymai, jei norite jį pakeisti pasirinktai kalbai.",
           "validation": {
             "liveTrainingRequired": "Pasirinkite suplanuotą Tiesioginiai mokymai susiejimui."
           }
@@ -3953,7 +3955,7 @@
           },
           "validation": {
             "required": "Šis laukas privalomas.",
-            "configurationRequired": "Prieš išsaugodami pamoką sukonfigūruokite AI mentoriaus elgseną."
+            "configurationRequired": "Prieš išsaugodami elementą sukonfigūruokite AI mentoriaus elgseną."
           }
         },
         "aiMentorGeneration": {
@@ -4043,7 +4045,7 @@
         "aiJudge": {
           "cardTitle": "Baigimo sąlygos",
           "configured": "Sukonfigūruota",
-          "emptyDescription": "Nustatykite, kaip bus vertinamas mokinio atsakymas ir kada pamoka bus išlaikyta.",
+          "emptyDescription": "Nustatykite, kaip bus vertinamas mokinio atsakymas ir kada elementas bus išlaikyta.",
           "baseLanguageRequired": "Prieš versdami sukurkite vertinimo struktūrą pagrindine kurso kalba.",
           "structureLockedTooltip": "Vertinimo struktūrą galima keisti tik pagrindine kurso kalba.",
           "summary": "{{criteria}} kriterijai · iš viso {{score}} taškų · {{threshold}} % išlaikymui · {{blockingErrors}} blokuojančios klaidos",
@@ -4266,7 +4268,7 @@
             "reviewAssessment": "Peržiūrėti vertinimą"
           },
           "validation": {
-            "configurationRequired": "Prieš išsaugodami šią pamoką sukonfigūruokite baigimo sąlygas",
+            "configurationRequired": "Prieš išsaugodami šią elementą sukonfigūruokite baigimo sąlygas",
             "taskGoalRequired": "Užduoties tikslas yra privalomas",
             "thresholdRange": "Išlaikymo slenkstis turi būti nuo 0 iki 100",
             "titleRequired": "Kriterijaus pavadinimas yra privalomas",
@@ -4293,7 +4295,7 @@
           }
         },
         "other": {
-          "lessonNumber": "Pamokų skaičius",
+          "lessonNumber": "Turinio vienetų skaičius",
           "chooseType": "Pasirinkite turinio tipą",
           "chooseLessonTypeAriaLabel": "Pasirinkti {{type}} pamokos tipą",
           "content": "Turinys",
@@ -4301,7 +4303,7 @@
           "aiMentor": "AI mentorius",
           "embed": "Įterpti",
           "scorm": "SCORM",
-          "liveTraining": "Tiesioginiai mokymai",
+          "liveTraining": "Internetinė klasė",
           "correct": "Teisingai",
           "true": "Tiesa",
           "false": "Netiesa",
@@ -4344,7 +4346,7 @@
           "voiceConfigCartesiaTooltip": "Balso garsas naudoja Cartesia. Pasirinkite Male arba Female, kad būtų naudojamas sukonfigūruotas balsų susiejimas, arba pasirinkite Custom ir įveskite Cartesia balso ID.",
           "voiceConfigElevenLabsTooltip": "Balso garsas naudoja ElevenLabs. Pasirinkite Male arba Female, kad būtų naudojamas sukonfigūruotas balsų susiejimas, arba pasirinkite Custom ir įveskite ElevenLabs balso ID.",
           "voiceConfigOpenAiCompatibleTooltip": "Balso garsas naudoja su OpenAI suderinamą teksto į kalbą endpointą. Male ir Female naudoja OpenAI balso presetus. Pasirinkite Custom, jei norite įvesti kitą šio endpointo palaikomą balso reikšmę.",
-          "aiMentorPersonaTooltip": "Tai apibrėžia pamokos asmenybę. Galite pasirinkti AI mentoriaus vardą ir pseudoportretą. Asmuo atpažins save šiuo vardu, o pasirinktas avataras bus rodomas pamokų metu.",
+          "aiMentorPersonaTooltip": "Tai apibrėžia pamokos asmenybę. Galite pasirinkti AI mentoriaus vardą ir pseudoportretą. Asmuo atpažins save šiuo vardu, o pasirinktas avataras bus rodomas elementų metu.",
           "suggestedExamples": "Siūlomi pavyzdžiai",
           "charactersLeft": "liko simbolių",
           "optional": "neprivaloma",
@@ -4510,14 +4512,15 @@
       "details": "Detalės",
       "filterByQuiz": "Filtruoti pagal viktoriną",
       "allQuizzes": "Visos viktorinos",
-      "filterByLesson": "Filtruoti pagal pamoką",
+      "filterByLesson": "Filtruoti pagal elementą",
       "allLessons": "Visos pamokos",
       "tabs": {
         "progress": "Pažanga",
         "quizResults": "Viktorinos rezultatai",
         "aiMentorResults": "AI mentoriaus rezultatai",
         "learningTime": "Mokymosi laikas",
-        "certificates": "Sertifikatai"
+        "certificates": "Sertifikatai",
+        "attendance": "Lankomumas"
       },
       "certificates": {
         "learner": "Besimokantysis",
@@ -4539,12 +4542,12 @@
         "groupName": "Grupė",
         "completedLessonsCount": "Baigtos pamokos",
         "lastActivity": "Paskutinė veikla",
-        "lastCompletedLesson": "Paskutinė baigta pamoka",
+        "lastCompletedLesson": "Paskutinė baigta elementas",
         "quizName": "Viktorina",
         "quizScore": "Rezultatas",
         "attempts": "Bandymai",
         "lastAttempt": "Paskutinis bandymas",
-        "lessonName": "Pamoka",
+        "lessonName": "Elementas",
         "lastSession": "Paskutinė sesija",
         "score": "Rezultatas",
         "totalTime": "Visas laikas"
@@ -4585,7 +4588,7 @@
       "description": "Ar tikrai norite sukurti naują šio kurso kalbą?",
       "success": "Kalba sėkmingai sukurta",
       "alreadyExists": "Ši kalba jau egzistuoja.",
-      "editConstraints": "Kitomis kalbomis nei {{baseLanguage}} negalite kurti naujų pamokų, skyrių ar pridėti naujų klausimų prie viktorinų."
+      "editConstraints": "Kitomis kalbomis nei {{baseLanguage}} negalite kurti naujų elementų, skyrių ar pridėti naujų klausimų prie viktorinų."
     },
     "deleteLanguage": {
       "title": "Ištrinti kalbą",
@@ -4613,14 +4616,14 @@
       "success": "SCORM paketo atsisiuntimas pradėtas.",
       "warning": {
         "title": "Nepalaikomos pamokos bus praleistos",
-        "description": "Šiame kurse yra {{count}} pamoka, kuri nepalaikoma SCORM paketuose. AI Mentor ir Tiesioginiai mokymai pamokos eksportuojant praleidžiamos. Ar norite tęsti?",
-        "description_other": "Šiame kurse yra {{count}} pamokų, kurios nepalaikomos SCORM paketuose. AI Mentor ir Tiesioginiai mokymai pamokos eksportuojant praleidžiamos. Ar norite tęsti?",
+        "description": "Šiame kurse yra {{count}} elementas, kuri nepalaikoma SCORM paketuose. AI Mentor ir Tiesioginiai mokymai pamokos eksportuojant praleidžiamos. Ar norite tęsti?",
+        "description_other": "Šiame kurse yra {{count}} elementų, kurios nepalaikomos SCORM paketuose. AI Mentor ir Tiesioginiai mokymai pamokos eksportuojant praleidžiamos. Ar norite tęsti?",
         "confirm": "Vis tiek eksportuoti"
       },
       "error": {
         "courseNotFound": "Kursas nerastas.",
         "accessDenied": "Neturite teisės eksportuoti šio kurso.",
-        "noExportableLessons": "Šiame kurse nėra pamokų, kurias galima eksportuoti į SCORM.",
+        "noExportableLessons": "Šiame kurse nėra elementų, kurias galima eksportuoti į SCORM.",
         "unsupportedLessonType": "Šiame kurse yra pamokos tipas, kurio negalima eksportuoti į SCORM.",
         "missingAsset": "Šiame kurse yra failas arba išteklius, kurio nepavyko paruošti eksportui.",
         "bunnyNotConfigured": "Vaizdo įrašų eksportas nesukonfigūruotas. Prieš eksportuodami kursus su vaizdo pamokomis sukonfigūruokite Bunny Stream.",
@@ -4674,18 +4677,18 @@
       "failed": "Neišlaikyta"
     },
     "other": {
-      "lesson": "Pamoka",
+      "lesson": "Elementas",
       "lessons": "Pamokos",
       "quiz": "Viktorina",
       "quizzes": "Viktorinos",
       "free": "Nemokama",
       "public": "Viešas",
-      "editLesson": "Redaguoti pamoką {{title}}",
+      "editLesson": "Redaguoti elementą {{title}}",
       "questionCount_one": "{{count}} klausimas",
       "questionCount_few": "{{count}} klausimai",
       "questionCount_many": "{{count}} klausimo",
       "questionCount_other": "{{count}} klausimų",
-      "statusLegend": "Pamokų būsenų legenda"
+      "statusLegend": "Elementų būsenų legenda"
     }
   },
   "forgotPasswordView": {
@@ -4842,8 +4845,8 @@
         "dialogDescription": "Pasirinkite paskelbtą kursą, kurį besimokantieji pirmiausia matys kursų puslapyje.",
         "clickToChange": "Spustelėkite, kad pakeistumėte"
       },
-      "lessonsCount_one": "{{count}} pamoka",
-      "lessonsCount_other": "{{count}} pamokų",
+      "lessonsCount_one": "{{count}} elementas",
+      "lessonsCount_other": "{{count}} elementų",
       "inlineEdit": {
         "addCourse": "Pridėti kursą",
         "addCourseTo": "Pridėti kursą į {{category}}",
@@ -4880,17 +4883,17 @@
   },
   "studentLessonView": {
     "error": {
-      "loginTitle": "Prisijunkite, kad galėtumėte pereiti į pamoką",
-      "loginDescription": "Prisijunkite arba sukurkite paskyrą, kad galėtumėte tęsti pamoką.",
+      "loginTitle": "Prisijunkite, kad galėtumėte pereiti į elementą",
+      "loginDescription": "Prisijunkite arba sukurkite paskyrą, kad galėtumėte tęsti elementą.",
       "lessonIdNotFound": "Pamokos ID nerastas",
       "notAuthorizedTitle": "Neįgaliotas",
       "notAuthorizedDescription": "Jūs neturite teisės pasiekti šios pamokos.",
       "goBackToCourse": "Grįžkite į kursą",
-      "quizNotCompleted": "Prieš baigdami šią pamoką užbaikite testą.",
-      "aiMentorDataRequired": "Norint užbaigti šią pamoką, reikalingi AI Mentoriaus pamokos rezultatai."
+      "quizNotCompleted": "Prieš baigdami šią elementą užbaikite testą.",
+      "aiMentorDataRequired": "Norint užbaigti šią elementą, reikalingi AI Mentoriaus pamokos rezultatai."
     },
     "other": {
-      "lesson": "Pamoka",
+      "lesson": "Elementas",
       "chapter": "skyrius",
       "correctAnswers": "Teisingi atsakymai:",
       "correctSentence": "Teisingas sakinys:",
@@ -4931,19 +4934,19 @@
     },
     "aiMentor": {
       "title": "AI mentoriaus sesija",
-      "description": "Tai AI pagrįsta mentorystės sesija. AI padės jums per pamoką pagal instruktoriaus nurodymus."
+      "description": "Tai AI pagrįsta mentorystės sesija. AI padės jums per elementą pagal instruktoriaus nurodymus."
     },
     "scorm": {
       "loading": "Įkeliamas SCORM turinys...",
       "launchFailed": "Nepavyko paleisti SCORM turinio.",
       "launchFailedBody": "Bandykite dar kartą. Jei problema išlieka, SCORM paketą gali reikėti įkelti iš naujo.",
-      "contentAccessExpired": "Nepavyko atnaujinti prieigos prie SCORM turinio. Norėdami tęsti, iš naujo atidarykite pamoką.",
+      "contentAccessExpired": "Nepavyko atnaujinti prieigos prie SCORM turinio. Norėdami tęsti, iš naujo atidarykite elementą.",
       "saveFailed": "Nepavyko išsaugoti SCORM pažangos.",
       "saving": "Išsaugoma pažanga",
       "previousSco": "Ankstesnė dalis",
       "nextSco": "Kita dalis",
       "tryAgain": "Bandykite dar kartą",
-      "lessonFinished": "SCORM pamoka baigta.",
+      "lessonFinished": "SCORM elementas baigta.",
       "progressReset": "SCORM pažanga nustatyta iš naujo.",
       "progressUpdated": "SCORM pažanga atnaujinta."
     },
@@ -4968,8 +4971,8 @@
       "completedSummary": "Užbaigta {{completed}} iš {{total}}",
       "overviewAriaLabel": "Pamokos vaizdo įrašų eiga",
       "segmentAriaLabel": "{{index}} vaizdo įrašo eiga: peržiūrėta {{progress}}%",
-      "requirementSingle": "Peržiūrėkite visą vaizdo įrašą, kad užbaigtumėte šią pamoką.",
-      "requirementMultiple": "Peržiūrėkite visus vaizdo įrašus, kad užbaigtumėte šią pamoką.",
+      "requirementSingle": "Peržiūrėkite visą vaizdo įrašą, kad užbaigtumėte šią elementą.",
+      "requirementMultiple": "Peržiūrėkite visus vaizdo įrašus, kad užbaigtumėte šią elementą.",
       "errors": {
         "resourceNotFound": "Nepavyko išsaugoti šios pamokos vaizdo įrašo pažangos.",
         "unsupportedLessonType": "Vaizdo įrašo pažanga pasiekiama tik turinio pamokoms.",
@@ -4981,8 +4984,8 @@
     },
     "requiredVideoLeave": {
       "title": "Peržiūrėti prieš išeinant?",
-      "descriptionSingle": "Norint užbaigti šią pamoką, reikia peržiūrėti visą vaizdo įrašą.",
-      "descriptionMultiple": "Norint užbaigti šią pamoką, reikia peržiūrėti visus vaizdo įrašus.",
+      "descriptionSingle": "Norint užbaigti šią elementą, reikia peržiūrėti visą vaizdo įrašą.",
+      "descriptionMultiple": "Norint užbaigti šią elementą, reikia peržiūrėti visus vaizdo įrašus.",
       "exitAnyway": "Išeiti vis tiek",
       "continueWatching": "Tęsti peržiūrą",
       "remember": "Nerodyti šiame kurse"
@@ -5066,8 +5069,8 @@
       "completedSummary": "Baigta {{completed}} iš {{total}}",
       "overviewAriaLabel": "Pamokos garso įrašų pažanga",
       "segmentAriaLabel": "Garso įrašo {{index}} pažanga: perklausyta {{progress}} %",
-      "requirementSingle": "Perklausykite visą garso įrašą, kad užbaigtumėte šią pamoką.",
-      "requirementMultiple": "Perklausykite visus garso įrašus, kad užbaigtumėte šią pamoką.",
+      "requirementSingle": "Perklausykite visą garso įrašą, kad užbaigtumėte šią elementą.",
+      "requirementMultiple": "Perklausykite visus garso įrašus, kad užbaigtumėte šią elementą.",
       "errors": {
         "resourceNotFound": "Nepavyko išsaugoti šios pamokos garso įrašų pažangos.",
         "unsupportedLessonType": "Garso įrašų pažanga pasiekiama tik turinio pamokoms.",
@@ -5078,24 +5081,24 @@
     },
     "requiredAudioLeave": {
       "title": "Baigti klausyti prieš išeinant?",
-      "descriptionSingle": "Kad pamoka būtų baigta, reikia perklausyti visą garso įrašą.",
-      "descriptionMultiple": "Kad pamoka būtų baigta, reikia perklausyti visus garso įrašus.",
+      "descriptionSingle": "Kad elementas būtų baigta, reikia perklausyti visą garso įrašą.",
+      "descriptionMultiple": "Kad elementas būtų baigta, reikia perklausyti visus garso įrašus.",
       "continueListening": "Tęsti klausymą"
     },
     "requiredMediaLeave": {
       "title": "Baigti pamokos medžiagą prieš išeinant?",
-      "description": "Kad pamoka būtų baigta, reikia peržiūrėti visus vaizdo įrašus ir perklausyti visus garso įrašus.",
+      "description": "Kad elementas būtų baigta, reikia peržiūrėti visus vaizdo įrašus ir perklausyti visus garso įrašus.",
       "continue": "Tęsti"
     },
     "mediaProgress": {
-      "requirementSingle": "Peržiūrėkite vaizdo įrašą ir perklausykite garso įrašą, kad užbaigtumėte šią pamoką.",
-      "requirementMultiple": "Peržiūrėkite visus vaizdo įrašus ir perklausykite visus garso įrašus, kad užbaigtumėte šią pamoką.",
+      "requirementSingle": "Peržiūrėkite vaizdo įrašą ir perklausykite garso įrašą, kad užbaigtumėte šią elementą.",
+      "requirementMultiple": "Peržiūrėkite visus vaizdo įrašus ir perklausykite visus garso įrašus, kad užbaigtumėte šią elementą.",
       "label": "Pamokos pažanga",
       "overviewAriaLabel": "Pamokos medžiagos pažanga"
     },
     "navigation": {
-      "previousLesson": "Ankstesnė pamoka",
-      "nextLesson": "Kita pamoka"
+      "previousLesson": "Ankstesnė elementas",
+      "nextLesson": "Kita elementas"
     }
   },
   "studentCourseView": {
@@ -5138,12 +5141,12 @@
         "taskButton": "Užduoties aprašymas",
         "taskDescriptionEmpty": "Šiai pamokai nepridėtas užduoties aprašymas.",
         "resultButton": "Rezultatas",
-        "resultButtonDisabledTooltip": "Pirmiausia patikrinkite pamoką, kad pamatytumėte rezultatą.",
+        "resultButtonDisabledTooltip": "Pirmiausia patikrinkite elementą, kad pamatytumėte rezultatą.",
         "taskDescriptionExpand": "Spustelėkite norėdami išplėsti",
         "taskDescriptionCollapse": "Spustelėkite, kad sutrauktumėte",
         "evaluation": {
-          "passedTitle": "Pamoka išlaikyta",
-          "failedTitle": "Pamoka neišlaikyta",
+          "passedTitle": "Elementas išlaikyta",
+          "failedTitle": "Elementas neišlaikyta",
           "passedDescription": "Jūsų atsakymas atitiko šios pamokos reikalavimus.",
           "failedDescription": "Peržiūrėkite grįžtamąjį ryšį ir bandykite dar kartą, kai būsite pasiruošę.",
           "scoreLabel": "Rezultatas",
@@ -5206,10 +5209,10 @@
             "default": "Čia bus rodoma atsakymo peržiūra."
           }
         },
-        "retakeModalTitle": "Ar tikrai norite perskaityti pamoką?",
+        "retakeModalTitle": "Ar tikrai norite perskaityti elementą?",
         "retakeModalDescription": "Tai iš naujo nustatys jūsų pažangą šioje pamokoje. Šio veiksmo anuliuoti negalima.",
         "retakeLoadingTitle": "Ruošiame kitą bandymą",
-        "retakeAccessDenied": "Šią pamoką galite kartoti tik jei esate įtrauktas į kursą arba esate kurso autorius."
+        "retakeAccessDenied": "Šią elementą galite kartoti tik jei esate įtrauktas į kursą arba esate kurso autorius."
       }
     },
     "sideSection": {
@@ -5225,7 +5228,7 @@
         "remainingChapters": "Likę skyriai",
         "completedChapters": "Užbaigti skyriai",
         "noData": "Nėra duomenų",
-        "informationText": "Greitai tęskite ten, kur baigėte paskutinę pamoką."
+        "informationText": "Greitai tęskite ten, kur baigėte paskutinę elementą."
       },
       "button": {
         "shareCourse": "Pasidalinkite šiuo kursu",
@@ -5233,7 +5236,7 @@
         "startLearning": "Pradėkite mokytis",
         "enrollCourse": "Užsirašyk į kursą",
         "goToContentCreatorPage": "Eikite į turinio kūrėjo puslapį",
-        "repeatLessons": "Pakartokite pamokas",
+        "repeatLessons": "Pakartokite elementus",
         "enrollGroups": "Registruokitės į grupes"
       }
     },
@@ -5309,7 +5312,7 @@
     },
     "other": {
       "enrollmentRequired": "Norėdami atidaryti, užsiregistruokite į kursą.",
-      "purchaseRequired": "Atraskite šią pamoką įsigiję kursą."
+      "purchaseRequired": "Atraskite šią elementą įsigiję kursą."
     }
   },
   "settings": {
@@ -5370,7 +5373,7 @@
       "newUserNotifications": "Nauji vartotojo pranešimai",
       "newUserNotificationsDescription": "Gaukite pranešimus, kai sukuriamas naujas vartotojas",
       "coursesVisibility": "Rodyti kursus lankytojams",
-      "coursesVisibilityDescription": "Leidžia neprisijungusiems žmonėms naršyti kursų sąrašą ir atidaryti nemokamas pamokas.",
+      "coursesVisibilityDescription": "Leidžia neprisijungusiems žmonėms naršyti kursų sąrašą ir atidaryti nemokamas elementus.",
       "modernCourseList": "Naudokite šiuolaikinį kursų sąrašo rodinį",
       "modernCourseListDescription": "Įgalinkite naują kursų sąrašo dizainą su herojų ir geriausių kursų skiltimis",
       "courseListLayout": "Kursų sąrašo išdėstymas",
@@ -5400,8 +5403,8 @@
       "finishedCourseNotificationDescription": "Gaukite pranešimus, kai vartotojas baigia kursą",
       "studentsWithOverdueCourseNotification": "Studentai su pranešimais apie vėluojančius kursus",
       "studentsWithOverdueCourseNotificationDescription": "Gaukite pranešimus, kai studentai vėluoja mokytis",
-      "publicCoursePreview": "Pamokų peržiūra prieš registraciją į kursą",
-      "publicCoursePreviewDescription": "Leidžia prisijungusiems naudotojams atidaryti nemokamų kursų pamokas prieš užsiregistruojant. Testams ir pažangos sekimui vis tiek reikia registracijos.",
+      "publicCoursePreview": "Elementų peržiūra prieš registraciją į kursą",
+      "publicCoursePreviewDescription": "Leidžia prisijungusiems naudotojams atidaryti nemokamų kursų elementus prieš užsiregistruojant. Testams ir pažangos sekimui vis tiek reikia registracijos.",
       "forum": "Įjungti forumą",
       "forumDescription": "Leiskite visiems organizacijos nariams kurti temas ir atsakyti. Užsiregistravę naudotojai ten taip pat mato savo kursų diskusijas"
     },
@@ -5702,7 +5705,7 @@
     "preview": {
       "title": "Peržiūra",
       "courseTitle": "Įvadas į dizainą",
-      "courseDetails": "12 pamokų · 3 valandos",
+      "courseDetails": "12 elementų · 3 valandos",
       "badge": "Vykdoma",
       "overviewTab": "Apžvalga",
       "lessonsTab": "Pamokos",
@@ -5948,7 +5951,7 @@
     "dropVisibilityDialog": {
       "title": "Pasirinkite išteklių matomumą",
       "description": "Pasirinkite visų {{count}} nutemptų išteklių matomumą.",
-      "privateInfo": "Privatūs ištekliai išteklių bibliotekoje matomi tik jums ir administratoriams, tačiau lieka prieinami besimokantiesiems pamokų turinyje."
+      "privateInfo": "Privatūs ištekliai išteklių bibliotekoje matomi tik jums ir administratoriams, tačiau lieka prieinami besimokantiesiems elementų turinyje."
     },
     "uploadDisplayModeDialog": {
       "title": "Pasirinkite, kaip rodyti šį failą",
@@ -6058,7 +6061,7 @@
         "other": "Kita"
       },
       "entities": {
-        "lesson": "Pamoka",
+        "lesson": "Elementas",
         "articles": "Straipsnis",
         "news": "Naujiena"
       },
@@ -6079,7 +6082,7 @@
     "providerInformation": "Teikėjo informacija",
     "courses": "Kursai",
     "profile": "Profilis",
-    "lesson": "Pamoka",
+    "lesson": "Elementas",
     "lessonPreview": "Pamokos peržiūra",
     "register": "Registruotis",
     "passwordRecovery": "Slaptažodžio atkūrimas",
@@ -6162,7 +6165,7 @@
       "sourceCategoryNotFound": "Saltinio kurso kategorija nerasta",
       "courseNotFound": "Kursas nerastas",
       "chapterNotFound": "Skyrius nerastas",
-      "lessonNotFound": "Pamoka nerasta",
+      "lessonNotFound": "Elementas nerasta",
       "noTargetTenants": "Pasirinkite bent viena tiksline organizacija",
       "sourceTenantMissing": "Saltinio tenantas nerastas",
       "exportedCourseCannotBeSource": "Eksportuotas kursas negali buti naudojamas kaip saltinis",
@@ -6271,7 +6274,7 @@
       "remove_email_template_language": "Pašalinta el. laiško šablono kalba",
       "send_password_reset_email": "Slaptažodžio atkūrimo el. laiškas išsiųstas",
       "resend_password_creation_email": "Slaptažodžio sukūrimo el. laiškas išsiųstas pakartotinai",
-      "complete_lesson": "Pamoka užbaigta",
+      "complete_lesson": "Elementas užbaigta",
       "complete_course": "Kursas užbaigtas",
       "complete_chapter": "Skyrius užbaigtas",
       "expire_certificate": "Sertifikatas nebegalioja",
@@ -6289,7 +6292,7 @@
       "automation": "Automatizavimas",
       "course": "Kursas",
       "chapter": "Skyrius",
-      "lesson": "Pamoka",
+      "lesson": "Elementas",
       "question": "Klausimas",
       "news": "Naujienos",
       "article": "Straipsnis",
@@ -7087,15 +7090,15 @@
       "hostMustHaveTrainerRole": "Priskirti hostai turi turėti Trainer rolę.",
       "trainerAssignmentForbidden": "Neturite teisės priskirti trenerių.",
       "linkNotCreated": "Nepavyko sukurti Tiesioginiai mokymai susiejimo.",
-      "lessonAlreadyLinked": "Ši pamoka jau susieta su Tiesioginiai mokymai.",
+      "lessonAlreadyLinked": "Ši elementas jau susieta su Tiesioginiai mokymai.",
       "invalidLessonLinkMode": "Pasirinkite, ar kurti naują Tiesioginiai mokymai, ar susieti esamą.",
       "onlyScheduledCanBeLinked": "Su pamokomis galima susieti tik suplanuotus Tiesioginiai mokymai.",
-      "trainingAlreadyLinkedToLesson": "Šis Tiesioginiai mokymai šiame kurse jau susietas su pamoka.",
+      "trainingAlreadyLinkedToLesson": "Šis Tiesioginiai mokymai šiame kurse jau susietas su elementas.",
       "lessonOnlyTitleEditable": "Čia galima redaguoti tik pamokos pavadinimą. Atidarykite Tiesioginiai mokymai, kad pakeistumėte sesijos duomenis.",
       "unsupportedLessonLanguage": "Šis kursas nepalaiko pasirinktos kalbos.",
-      "baseLanguageAssignmentRequired": "Tiesioginiai mokymai pamoką pirmiausia reikia sukurti pagrindine kurso kalba.",
-      "invalidLessonType": "Tiesioginiai mokymai priskyrimus galima pridėti tik prie Tiesioginiai mokymai pamokų.",
-      "deleteAssignedToLesson": "Šis Tiesioginiai mokymai susietas su pamoka. Pirmiausia ištrinkite pamoką, tada Tiesioginiai mokymai.",
+      "baseLanguageAssignmentRequired": "Tiesioginiai mokymai elementą pirmiausia reikia sukurti pagrindine kurso kalba.",
+      "invalidLessonType": "Tiesioginiai mokymai priskyrimus galima pridėti tik prie Tiesioginiai mokymai elementų.",
+      "deleteAssignedToLesson": "Šis Tiesioginiai mokymai susietas su elementas. Pirmiausia ištrinkite elementą, tada Tiesioginiai mokymai.",
       "liveKitNotConfigured": "LiveKit nėra sukonfigūruotas.",
       "liveKitRoomNotAvailable": "Šiai sesijai skirtas LiveKit kambarys nepasiekiamas.",
       "activeSessionUpdateForbidden": "Šio tiesioginio mokymo negalima keisti, kol vyksta sesija.",
@@ -7240,9 +7243,9 @@
       "completedChapters_one": "Baigtas {{count}} skyrius",
       "completedChapters_few": "Baigti {{count}} skyriai",
       "completedChapters_other": "Baigta {{count}} skyrių",
-      "lessons_one": "{{count}} pamoka",
+      "lessons_one": "{{count}} elementas",
       "lessons_few": "{{count}} pamokos",
-      "lessons_other": "{{count}} pamokų",
+      "lessons_other": "{{count}} elementų",
       "showAllChapters": "Rodyti visus skyrius (dar {{count}})",
       "courseStatistics": "Kurso statistika",
       "statisticsDescription": "Dalyvių pažangos ir įsitraukimo apžvalga",
@@ -7256,7 +7259,7 @@
         "content": "Turinys",
         "quiz": "Testas",
         "aiMentor": "DI mentorius",
-        "lesson": "Pamoka"
+        "lesson": "Elementas"
       },
       "about": "Apie kursą"
     },
@@ -7271,7 +7274,7 @@
       "language": "Kalba",
       "category": "Kategorija",
       "certificate": "Sertifikatas",
-      "certificateDescription": "Užbaigus visas pamokas",
+      "certificateDescription": "Užbaigus visas elementus",
       "configure": "Konfigūruoti",
       "deadline": "Užbaigimo terminas",
       "nearestDeadline": "Artimiausias terminas",
@@ -7317,12 +7320,12 @@
       },
       "outlineReady": {
         "status": "Paruošta peržiūrai",
-        "description": "Pirmiausia patvirtinkite struktūrą. Tada DI parašys pamokas.",
+        "description": "Pirmiausia patvirtinkite struktūrą. Tada DI parašys elementus.",
         "action": "Peržiūrėti planą"
       },
       "outlineApproved": {
         "status": "Patvirtinta",
-        "description": "DI rašo pamokas. Jos atsiras čia peržiūrai."
+        "description": "DI rašo elementus. Jos atsiras čia peržiūrai."
       },
       "approvedNotApplied": {
         "status": "Dar nepritaikyta",
@@ -7364,7 +7367,7 @@
       "heading": "Siūlomi pakeitimai",
       "outlineHeading": "Kurso planas",
       "lessonCount": "Pamokos: {{count}}",
-      "lessonCount_one": "Pamoka: {{count}}",
+      "lessonCount_one": "Elementas: {{count}}",
       "lessonCount_other": "Pamokos: {{count}}"
     },
     "reviewMode": {
@@ -7378,13 +7381,13 @@
       "summaryLine_other": "Pakeitimai: {{count}} · niekas neišsaugoma, kol nepritaikysite",
       "previously": "Anksčiau: {{value}}",
       "applyingToast": "Pakeitimai pritaikomi. Programa netrukus atsinaujins.",
-      "outlineApprovedToast": "Planas patvirtintas. DI rašo pamokas.",
+      "outlineApprovedToast": "Planas patvirtintas. DI rašo elementus.",
       "discardedToast": "Pakeitimai atmesti. Kursas nepakeistas.",
-      "outlineLessonPending": "Ši pamoka bus parašyta, kai patvirtinsite planą.",
+      "outlineLessonPending": "Ši elementas bus parašyta, kai patvirtinsite planą.",
       "qualityNotes": "Kokybės pastabos: {{count}}",
       "summaryLine": "Pakeitimai: {{count}} · niekas neišsaugoma, kol nepritaikysite",
       "outlineTitle": "Peržiūrėti kurso planą",
-      "outlineHint": "Prieš kuriant pamokas peržiūrėkite struktūrą.",
+      "outlineHint": "Prieš kuriant elementus peržiūrėkite struktūrą.",
       "detailView": {
         "form": "Siūloma versija",
         "changes": "Kas pasikeitė"
@@ -7408,11 +7411,11 @@
       "pendingHint": "Neišspręsti pakeitimai: {{count}}. Jie liks pokalbyje vėlesniam laikui.",
       "courseDetails": "Kurso informacija",
       "chapterBreadcrumb": "{{number}} skyrius",
-      "lessonBreadcrumb": "{{chapter}} skyrius · {{lesson}} pamoka",
+      "lessonBreadcrumb": "{{chapter}} skyrius · {{lesson}} elementas",
       "movedFromChapter": "Perkelta iš {{number}} skyriaus",
       "movedFromPosition": "Perkeliama iš {{chapter}} skyriaus, {{position}} vietos.",
       "chapterMovedFrom": "Perkeliama iš {{position}} vietos.",
-      "lessonRemovedNotice": "Ši pamoka bus ištrinta. Žemiau rodomas dabartinis jos turinys.",
+      "lessonRemovedNotice": "Ši elementas bus ištrinta. Žemiau rodomas dabartinis jos turinys.",
       "chapterRemovedNotice": "Šis skyrius ir jo pamokos ({{count}}) bus ištrinti.",
       "noChanges": "Šioje pamokoje pakeitimų nėra.",
       "titleOnly": "Keičiasi tik pavadinimas.",
@@ -7422,10 +7425,10 @@
       "sharedChanges": "Šiame pasiūlyme yra ir kitų pakeitimų ({{count}}); dėl jų sprendžiama kartu.",
       "requiresOthers": "Priėmus bus įtraukti ir būtini pakeitimai ({{count}}).",
       "undoDecision": "Atšaukti",
-      "selectPrompt": "Pasirinkite skyrių arba pamoką, kad pamatytumėte pakeitimus.",
+      "selectPrompt": "Pasirinkite skyrių arba elementą, kad pamatytumėte pakeitimus.",
       "changedBlocks": "Pakeisti blokai: {{count}}",
       "unchangedBlocks": "Nepakeisti blokai: {{count}}",
-      "noContent": "Ši pamoka neturi turinio.",
+      "noContent": "Ši elementas neturi turinio.",
       "viewMode": "Palyginimo rodinys",
       "passScore": "Išlaikymo riba",
       "attempts": "Bandymai",
@@ -7536,7 +7539,7 @@
         "iteration": "Etapas {{count}}"
       },
       "planningLessons": "Planuojamos pamokos…",
-      "writingLesson": "Rašoma pamoka…",
+      "writingLesson": "Rašoma elementas…",
       "distinctTaskLabel": "{{label}} · {{number}}",
       "readingSources": "Skaitomi jūsų šaltiniai…",
       "creatingVisual": "Kuriamas vaizdas…",
@@ -7641,7 +7644,7 @@
       "entireCourse": "Visas kursas",
       "choose": "Pasirinkite, ką keisti",
       "selected": "Pasirinkta: {{count}}",
-      "description": "Palikite „Visas kursas“, kad dirbtumėte su visu kursu, arba pasirinkite keičiamus skyrius ir pamokas.",
+      "description": "Palikite „Visas kursas“, kad dirbtumėte su visu kursu, arba pasirinkite keičiamus skyrius ir elementus.",
       "exactOutlineHint": "Tikslus planas iš parinkčių pakeičia kurso tikslą.",
       "empty": "Šiame kurse dar nėra skyrių.",
       "selectBlock": "Pasirinkti bloką {{number}} iš {{title}}",
@@ -7726,15 +7729,15 @@
       "planStepCount_one": "Žingsnis: {{count}}",
       "planStepCount_other": "Žingsniai: {{count}}",
       "stepsComplete": "Atlikta {{completed}} iš {{total}}",
-      "lessonsProgress": "Užbaigta pamokų: {{completed}} iš {{total}}",
-      "chapterPlanningProgress": "Planuojamas pamokų turinys · suplanuota {{completed}} iš {{total}} skyrių",
-      "chapterLessonsProgress": "Šiame skyriuje užbaigta pamokų: {{completed}} iš {{total}}",
-      "chapterLessonCount": "Pamokų: {{count}}",
-      "chapterLessonCount_one": "Pamoka: {{count}}",
-      "chapterLessonCount_other": "Pamokų: {{count}}",
+      "lessonsProgress": "Užbaigta elementų: {{completed}} iš {{total}}",
+      "chapterPlanningProgress": "Planuojamas elementų turinys · suplanuota {{completed}} iš {{total}} skyrių",
+      "chapterLessonsProgress": "Šiame skyriuje užbaigta elementų: {{completed}} iš {{total}}",
+      "chapterLessonCount": "Elementų: {{count}}",
+      "chapterLessonCount_one": "Elementas: {{count}}",
+      "chapterLessonCount_other": "Elementų: {{count}}",
       "chapterContext": "Skyrius: {{chapter}}",
       "chapterLessonContext": "{{chapter}} · {{lesson}}",
-      "moreLessonsRunning": "+{{count}} kitų pamokų vykdoma",
+      "moreLessonsRunning": "+{{count}} kitų elementų vykdoma",
       "moreToolUpdates": "+{{count}} daugiau veiksmų",
       "searchQueries": "Paieškos užklausos",
       "moreSearchQueries": "+{{count}} daugiau užklausų",
@@ -7750,7 +7753,7 @@
         "planningCourse": "Planuojamas kursas…",
         "checkingLesson": "Tikrinamas pamokos turinys…",
         "checkingLessonPlan": "Tikrinamas pamokos planas…",
-        "generatingLesson": "Kuriama pamoka…",
+        "generatingLesson": "Kuriama elementas…",
         "revisingLesson": "Tikrinamas ir taisomas pamokos turinys…",
         "revisingLessonPlan": "Tikrinamas ir taisomas pamokos planas…",
         "updatingCourse": "Atnaujinamas kursas…",
@@ -7823,7 +7826,7 @@
       "requiredScopeChange": "Privaloma: keisti apimtį",
       "skipOptionalAsset": "Praleisti vaizdą",
       "omitFailedPodcast": "Praleisti tinklalaidę",
-      "podcastFailedTerminal": "Šios tinklalaidės sukurti nepavyko. Praleiskite ją, kad pamoką pritaikytumėte be jos, arba paprašykite DI pakeisti pasiūlymą.",
+      "podcastFailedTerminal": "Šios tinklalaidės sukurti nepavyko. Praleiskite ją, kad elementą pritaikytumėte be jos, arba paprašykite DI pakeisti pasiūlymą.",
       "requiredCannotSkip": "Ši medija privaloma ir jos praleisti negalima. Jei jos sukurti nepavyksta, paprašykite DI pakeisti pasiūlymą, kad jos nereikėtų.",
       "applicationHistory": "Pritaikyti pakeitimai",
       "apply": "Taikyti {{id}}",
@@ -7854,8 +7857,8 @@
       "mappingInstruction": "Kiekvienai daliai pasirinkite atitinkamą naujo failo dalį arba pašalinkite taisyklę. Niekas nepasikeis, kol neišspręsite visų dalių.",
       "lessonTasks": "Perrašytinos pamokos",
       "lessonTasksHint": "Pasirinktos pamokos bus perrašytos pagal naują šaltinį.",
-      "lessonNotEligible": "Pirmiausia susiekite dalis, tada pasirinkite šią pamoką.",
-      "lessonFallback": "Pamoka {{taskId}}",
+      "lessonNotEligible": "Pirmiausia susiekite dalis, tada pasirinkite šią elementą.",
+      "lessonFallback": "Elementas {{taskId}}",
       "mappingUnavailable": "Pasirinktas šaltinis arba jo pakaitalas nebeprieinamas.",
       "mappingFor": "Skyrius {{sectionId}}",
       "sectionKind": {
@@ -7900,7 +7903,7 @@
       "invalidSignatureType": "Siūlomas pažymėjimo parašo tipas nepalaikomas.",
       "lessonTypeChangeUnsupported": "Esamos pamokos tipo keitimas nepalaikomas.",
       "mentorJudgeRequired": "Naujai DI mentoriaus pamokai prieš pridedant reikia vertinimo kriterijų.",
-      "mentorPreparationRequired": "DI mentoriaus pamoka dar ruošiama. Netrukus bandykite dar kartą.",
+      "mentorPreparationRequired": "DI mentoriaus elementas dar ruošiama. Netrukus bandykite dar kartą.",
       "missingDependency": "Kai kuriems pasirinktiems pakeitimams reikia kitų pakeitimų. Pasirinkite ir juos, tada pritaikykite.",
       "outboxUnavailable": "Pakeitimų išsaugoti nepavyko. Bandykite dar kartą.",
       "proposalNotReady": "Kai kurie pakeitimai dar ruošiami. Palaukite ir bandykite dar kartą.",
@@ -7948,7 +7951,7 @@
         "roleplay": "Vaidmenų žaidimas"
       },
       "impacts": {
-        "lessonSequence": "Besimokantiesiems gali tekti užbaigti pamokas kita tvarka.",
+        "lessonSequence": "Besimokantiesiems gali tekti užbaigti elementus kita tvarka.",
         "videoCompletion": "Vaizdo pamokoms gali reikėti peržiūrėti 90 %, kad jos būtų užbaigtos.",
         "certificateValidity": "Naujiems pažymėjimams bus taikomas siūlomas galiojimas. Esami pažymėjimai keičiami tik aiškiai paprašius.",
         "existingCertificates": "Galiojimo pakeitimas gali paveikti aktyvius pažymėjimus ir kurso eigą."
@@ -7972,10 +7975,10 @@
       "editProposedContent": "Redaguoti siūlomą pamokos turinį",
       "saveAsNewDraft": "Išsaugoti kaip naują juodraštį",
       "operationTypes": {
-        "lessonCreate": "Sukurti pamoką",
-        "lessonUpdate": "Redaguoti pamoką",
-        "lessonDelete": "Pašalinti pamoką",
-        "lessonReorder": "Pertvarkyti pamokas",
+        "lessonCreate": "Sukurti elementą",
+        "lessonUpdate": "Redaguoti elementą",
+        "lessonDelete": "Pašalinti elementą",
+        "lessonReorder": "Pertvarkyti elementus",
         "chapterCreate": "Sukurti skyrių",
         "chapterUpdate": "Redaguoti skyrių",
         "chapterDelete": "Pašalinti skyrių",
@@ -7996,7 +7999,7 @@
       "purposes": {
         "podcast": "Tinklalaidė",
         "thumbnail": "Miniatiūra",
-        "lesson": "Pamoka",
+        "lesson": "Elementas",
         "diagram": "Diagrama",
         "avatar": "Avataras",
         "signature": "Parašas"
@@ -8006,7 +8009,7 @@
         "identified": "Nustatyta",
         "unknown": "Nežinoma"
       },
-      "podcastNotReady": "Kad galėtumėte pritaikyti pamoką, tinklalaidė turi būti paruošta.",
+      "podcastNotReady": "Kad galėtumėte pritaikyti elementą, tinklalaidė turi būti paruošta.",
       "omitOptionalAsset": "Praleisti neprivalomą išteklių {{title}}",
       "omit": "Praleisti",
       "requiredAssetNotReady": "Privalomas vaizdas arba tinklalaidė neparuošti. Patvirtinkite arba bandykite dar kartą veiklos skydelyje, arba paprašykite DI pakeisti pasiūlymą.",
@@ -8064,7 +8067,7 @@
       "warningSummary": "Įspėjimai ({{count}})",
       "targetFallback": "Tikslas {{id}}",
       "targetChapter": "Skyrius {{number}}: {{title}}",
-      "targetLesson": "Pamoka {{chapter}}.{{lesson}}: {{title}}",
+      "targetLesson": "Elementas {{chapter}}.{{lesson}}: {{title}}",
       "targetBlock": "{{lesson}} · Blokas {{number}}",
       "decisionSummary": {
         "accepted": "Patvirtinta taikyti. Kursas bus atnaujintas tik sėkmingai pritaikius pakeitimus.",
@@ -8085,7 +8088,7 @@
       "removeLearningOutcome": "Pašalinti mokymosi rezultatą",
       "preparedThumbnailRetained": "Įtraukta nauja miniatiūra",
       "remove": "Pašalinti",
-      "requireLessonsInSequence": "Reikalauti pamokų eilės tvarkos",
+      "requireLessonsInSequence": "Reikalauti elementų eilės tvarkos",
       "showQuizFeedback": "Rodyti viktorinos grįžtamąjį ryšį",
       "requireVideoCompletion": "Reikalauti užbaigti vaizdo įrašą",
       "applyValidityToExistingCertificates": "Taikyti galiojimą esamiems pažymėjimams",
@@ -8170,7 +8173,7 @@
       "lessonTitle": "Pamokos {{number}} pavadinimas",
       "lessonTitlePlaceholder": "Pamokos pavadinimas",
       "lessonType": "Pamokos tipas",
-      "removeLesson": "Pašalinti pamoką"
+      "removeLesson": "Pašalinti elementą"
     }
   },
   "phishing": {
@@ -9074,7 +9077,7 @@
       "apply": "Taikyti laikotarpį",
       "period": "Populiarumo laikotarpis: {{from}} - {{to}} (ataskaitos laiko juosta).",
       "definition": "Populiarumas skaičiuoja kiekvieną atitinkantį dalyvį vieną kartą kiekvienam kursui. Neaktyvumas remiasi paskutine užfiksuota dalyvių veikla per visą laiką pasirinktame diapazone. Turinio redagavimas nėra dalyvių veikla. Be automatinio archyvavimo.",
-      "limitation": "Veikla apima paskutinį kurso atidarymą, kursų ir pamokų baigimą bei pateiktus testus (įskaitant ankstesnius mokymosi ciklus). Senesni atidarymai nesaugomi, todėl ankstesnių laikotarpių populiarumas gali būti mažesnis. Juodraščiai ir archyvuoti kursai neįtraukiami. Kursai be registracijų rodomi tik be grupių, dalyvių ir mokymosi filtrų. Laikotarpis taikomas tik šioms diagramoms; jis neišsaugomas ir neeksportuojamas.",
+      "limitation": "Veikla apima paskutinį kurso atidarymą, kursų ir elementų baigimą bei pateiktus testus (įskaitant ankstesnius mokymosi ciklus). Senesni atidarymai nesaugomi, todėl ankstesnių laikotarpių populiarumas gali būti mažesnis. Juodraščiai ir archyvuoti kursai neįtraukiami. Kursai be registracijų rodomi tik be grupių, dalyvių ir mokymosi filtrų. Laikotarpis taikomas tik šioms diagramoms; jis neišsaugomas ir neeksportuojamas.",
       "periodLabel": "Populiarumo laikotarpis",
       "custom": "Pasirinktinis laikotarpis",
       "lastDays_one": "Paskutinė {{count}} diena",
@@ -9437,7 +9440,7 @@
     "openSource": "Atidaryti Mentingo",
     "sourceTypes": {
       "course": "Kursas",
-      "lesson": "Pamoka",
+      "lesson": "Elementas",
       "user": "Naudotojas",
       "group": "Grupė",
       "category": "Kategorija",
@@ -9447,7 +9450,7 @@
       "development_path": "Mokymosi kelias",
       "resource": "Išteklius",
       "reference": "Šaltinis",
-      "helpdesk": "Pagalbos pamoka"
+      "helpdesk": "Pagalbos elementas"
     },
     "title": "Asistentas",
     "eyebrow": "Jūsų platformos žinios",
@@ -10165,7 +10168,7 @@
     "clear": "Išvalyti paiešką",
     "results": "Pamokos",
     "suggested": "Siūloma tau",
-    "empty": "Pamokų nerasta",
+    "empty": "Elementų nerasta",
     "emptyHint": "Išbandyk trumpesnę frazę arba kitą temą.",
     "chapterCount": "{{count}} skyriai",
     "timeline": "Vaizdo laiko juosta",
@@ -10186,8 +10189,8 @@
       "unavailable": "Pamokos laikinai nepasiekiamos. Bandykite dar kartą.",
       "versionUnavailable": "Šiai Mentingo versijai pagalba dar nepasiekiama.",
       "disabled": "Šioje sistemoje pagalbos pamokos neįjungtos.",
-      "notFound": "Ši pamoka nepasiekiama jūsų Mentingo versijai.",
-      "invalidRequest": "Pasirinkite pasiekiamą pamoką arba pakeiskite paieškos frazę ir bandykite dar kartą."
+      "notFound": "Ši elementas nepasiekiama jūsų Mentingo versijai.",
+      "invalidRequest": "Pasirinkite pasiekiamą elementą arba pakeiskite paieškos frazę ir bandykite dar kartą."
     }
   },
   "learningPathView": {
@@ -10296,7 +10299,7 @@
       "predefined": "Iš anksto nustatytas",
       "events": {
         "login": "Prisijungimas",
-        "lesson_completed": "Užbaigta pamoka",
+        "lesson_completed": "Užbaigta elementas",
         "course_completed": "Užbaigtas kursas",
         "quiz_completed": "Užbaigtas testas"
       },
@@ -10430,13 +10433,13 @@
         "thresholdLabels": {
           "count": {
             "login": "Prisijungimų skaičius",
-            "lesson_completed": "Užbaigtų pamokų skaičius",
+            "lesson_completed": "Užbaigtų elementų skaičius",
             "course_completed": "Užbaigtų kursų skaičius",
             "quiz_completed": "Užbaigtų testų skaičius"
           },
           "streak": {
             "login": "Dienos iš eilės su prisijungimu",
-            "lesson_completed": "Dienos iš eilės su užbaigta pamoka",
+            "lesson_completed": "Dienos iš eilės su užbaigta elementas",
             "course_completed": "Dienos iš eilės su užbaigtu kursu",
             "quiz_completed": "Dienos iš eilės su užbaigtu testu"
           },
@@ -10494,7 +10497,7 @@
     "filters": {
       "status": "Būsena",
       "course": "Kursas",
-      "lesson": "Pamoka",
+      "lesson": "Elementas",
       "student": "Besimokantysis",
       "allCourses": "Visi kursai",
       "allLessons": "Visos pamokos",
@@ -10507,7 +10510,7 @@
     "columns": {
       "question": "Klausimas",
       "course": "Kursas",
-      "lesson": "Pamoka",
+      "lesson": "Elementas",
       "student": "Besimokantysis",
       "submittedAt": "Pateikta",
       "status": "Būsena",
@@ -10700,7 +10703,7 @@
     "avatar": "Avataras",
     "avatarFor": "Avataras: {{name}}",
     "selectGroup": "Pažymėti grupę {{name}}",
-    "lessonWithTitle": "Pamoka: {{title}}"
+    "lessonWithTitle": "Elementas: {{title}}"
   },
   "discussionNotifications": {
     "preferences": {
@@ -11059,5 +11062,23 @@
       "private": "Privatus įvykis",
       "untitled": "Įvykis be pavadinimo"
     }
+  },
+  "classroom": {
+    "title": "Internetinė klasė",
+    "enter": "Prisijungti",
+    "attendance": "Lankomumas",
+    "count": "Turinio vienetų skaičius",
+    "present": "Dalyvavo",
+    "absent": "Nedalyvavo",
+    "pending": "Laukiama",
+    "refresh": "Atnaujinti",
+    "export": "Eksportuoti Excel",
+    "warning": "Prieš pradedant administratorius turi įjungti LiveKit arba plugNmeet.",
+    "empty": "Internetinių užsiėmimų dar nebuvo.",
+    "error": "Nepavyko įkelti ataskaitos.",
+    "scope": "Dabartiniai dalyviai. Excel faile pateikti visi pasirinktos grupės apsilankymai.",
+    "trainer": "Dėstytojai",
+    "search": "Ieškoti dėstytojo",
+    "none": "Dėstytojų nerasta."
   }
 }

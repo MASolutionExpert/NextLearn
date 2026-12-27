@@ -43,7 +43,7 @@
     "title": "آزمون‌ها",
     "course": "دوره",
     "chapter": "فصل",
-    "lesson": "درس آزمون",
+    "lesson": "آزمون",
     "edit": "ویرایش",
     "copy": "کپی به پیش‌نویس",
     "drafts": "پیش‌نویس‌های من",
@@ -349,7 +349,7 @@
     }
   },
   "courseRepetition": {
-    "lessonProgress": "تکرار: {{completed}} از {{total}} درس‌ها",
+    "lessonProgress": "تکرار: {{completed}} از {{total}} محتواها",
     "repeat": "تکرار دوره",
     "setting": "اجازه تکرار دوره",
     "settingDescription": "دانش آموزان می توانند یک دوره کامل را با پیشرفت تازه تکرار کنند.",
@@ -394,8 +394,8 @@
     "platformLogo": "پلتفرم Logo",
     "title": "اتصال Connect {{clientName}} به منینگو؟",
     "description": "این دستیار می تواند از Mentingo با اجازه های فعلی شما استفاده کند.",
-    "searchDescription": "اجازه دهید این دستیار برای جستجوی فراداده های دوره قابل دسترس، مقالات دانش، خبر و Q&A و لینک ها را به Mentingo بازگردانید. نمی تواند محتوا را تغییر دهد، محتوای درس را بازیابی کند یا از ابزارهای مدیریت استفاده کند.",
-    "studentDescription": "تنها دسترسی به فراگیر: دوره‌های جستجو و درس ها، فصل های مرور، و خواندن متن درس در دوره‌های عمومی آزاد، یا دوره‌های عمومی و خصوصی این حساب به طور فعال ثبت نام می شود. لیست های پرداخت شده عمومی همچنان قابل مشاهده هستند. مدیران همان قوانین را دنبال می کنند. نه پیش نویس، دوره‌های بایگانی شده، تغییر، پاسخ های آزمون، AI باعث یا URL فایل می شود. مقالات منتشر شده، اخبار و Q&A نیز در دسترس هستند. همه کاربران Slack دسترسی به یاد ماندنی حساب متصل را به اشتراک می گذارند.",
+    "searchDescription": "اجازه دهید این دستیار برای جستجوی فراداده های دوره قابل دسترس، مقالات دانش، خبر و Q&A و لینک ها را به Mentingo بازگردانید. نمی تواند محتوا را تغییر دهد، محتوای محتوا را بازیابی کند یا از ابزارهای مدیریت استفاده کند.",
+    "studentDescription": "تنها دسترسی به فراگیر: دوره‌های جستجو و محتواها، فصل های مرور، و خواندن متن محتوا در دوره‌های عمومی آزاد، یا دوره‌های عمومی و خصوصی این حساب به طور فعال ثبت نام می شود. لیست های پرداخت شده عمومی همچنان قابل مشاهده هستند. مدیران همان قوانین را دنبال می کنند. نه پیش نویس، دوره‌های بایگانی شده، تغییر، پاسخ های آزمون، AI باعث یا URL فایل می شود. مقالات منتشر شده، اخبار و Q&A نیز در دسترس هستند. همه کاربران Slack دسترسی به یاد ماندنی حساب متصل را به اشتراک می گذارند.",
     "accountDescription": "اجازه دهید این دستیار از ابزار Mentingo موجود در حساب شما استفاده کند. از جمله خواندن و ایجاد تغییرات. اجازه های فعلی و تنظیمات سازمان شما همیشه اعمال می شود. آدرس حساب وریدایرکت را قبل از اجازه دسترسی بررسی کنید.",
     "explicitDescription": "مجوزهای درخواست شده در زیر را بررسی کنید. این دامنه ها دسترسی دستیار را در مجوزهای حساب فعلی شما محدود می کنند؛ دامنه های خواندن برای ابزارهای مدیریتی می تواند شامل پیش نویس ها و داده های مدیریت باشد.",
     "requestedScopes": "درخواست مجوز",
@@ -490,7 +490,7 @@
     "source": "دوره",
     "view": "مشاهده گفتگو",
     "title": "گفتگوهای AI",
-    "description": "بررسی جلسات تمرین و درس های هوش مصنوعی Mentor",
+    "description": "بررسی جلسات تمرین و محتواهای هوش مصنوعی Mentor",
     "owner": "کاربر",
     "loading": "دانلود ...",
     "retry": "دوباره امتحان کنید",
@@ -520,7 +520,7 @@
     "empty": "هنوز گفتگو نمی کند.",
     "types": {
       "practice": "تمرین جلسه تمرین",
-      "ai-mentor": "درس هوش مصنوعی Mentor",
+      "ai-mentor": "محتوا هوش مصنوعی Mentor",
       "assistant": "دستیار دستیار"
     },
     "statuses": {
@@ -882,7 +882,7 @@
         },
         "gamification": {
           "description": "سطح شما، XP و آخرین دستاوردهای",
-          "empty": "درس ها و دوره‌های کامل برای به دست آوردن اولین دستاورد خود را.",
+          "empty": "محتواها و دوره‌های کامل برای به دست آوردن اولین دستاورد خود را.",
           "recentRewards": "دستاوردهای اخیر"
         }
       },
@@ -1101,7 +1101,7 @@
       "globalSettingsNotFound": "تنظیمات جهانی یافت نشد",
       "somethingWentWrong": "چیزی اشتباه کرد ...",
       "notFound": "منابع یافت نشده",
-      "lessonAccessDenied": "شما اجازه دسترسی به این درس را ندارید.",
+      "lessonAccessDenied": "شما اجازه دسترسی به این محتوا را ندارید.",
       "tooManyRequests": "درخواست های زیاد دوباره امتحان کنید {{seconds}} ثانیه",
       "invalidRequest": "درخواست Invalid",
       "courseAccessDenied": "شما به این دوره دسترسی ندارید."
@@ -1134,7 +1134,7 @@
       "ai_mentor": "هوش مصنوعی Mentor",
       "embed": "تخت خواب",
       "scorm": "SCORM",
-      "live_training": "آموزش زنده"
+      "live_training": "کلاس آنلاین"
     },
     "error": {
       "somethingWentWrong": "Oops! چیزی اشتباه کرد.",
@@ -1200,8 +1200,8 @@
     }
   },
   "lessons": {
-    "sequenceUpdatedSuccessfully": "درس درس به روز شده با موفقیت به روز شده",
-    "sequenceUpdateFailed": "شکست در به روز رسانی درس درس",
+    "sequenceUpdatedSuccessfully": "محتوا به روز شده با موفقیت به روز شده",
+    "sequenceUpdateFailed": "شکست در به روز رسانی محتوا",
     "quizFeedbackUpdatedSuccessfully": "گزینه “Quiznumeric” به روز شده با موفقیت",
     "quizFeedbackUpdateFailed": "شکست در به روز رسانی گزینه \"Quiz Smile\"",
     "videoCompletionTrackingUpdatedSuccessfully": "گزینه “Video End Track” با موفقیت به روز می شود",
@@ -1314,7 +1314,7 @@
     },
     "importFailure": {
       "courseDescription": "این دوره حذف شد زیرا بسته SCORM نمی تواند وارد شود.",
-      "lessonDescription": "درس یا بسته SCORM حذف شد، زیرا بسته نمی تواند وارد شود."
+      "lessonDescription": "محتوا یا بسته SCORM حذف شد، زیرا بسته نمی تواند وارد شود."
     },
     "importProcessing": {
       "description": "این بسته هنوز وارد شده است. شما می توانید کار خود را در حالی که تمام می شود ادامه دهید."
@@ -1344,7 +1344,7 @@
       "uploadIncomplete": "آپلود SCORM ناقص است.",
       "uploadSessionNotFound": "جلسه آپلود SCORM پیدا نشد.",
       "uploadForbidden": "این آپلود SCORM به کاربر فعلی تعلق ندارد.",
-      "packageAlreadyAttached": "این درس SCORM در حال حاضر یک بسته برای زبان انتخاب شده است.",
+      "packageAlreadyAttached": "این محتوا SCORM در حال حاضر یک بسته برای زبان انتخاب شده است.",
       "invalidPackagePath": "بسته SCORM شامل یک مسیر فایل نامعتبر است.",
       "externalPackagePath": "بسته SCORM شامل یک مسیر فایل خارجی است.",
       "importFailed": "واردات بسته SCORM شکست خورد.",
@@ -1410,9 +1410,9 @@
     "lesson": {
       "packageSection": "بسته بندی SCORM",
       "packageAttached": "بسته SCORM متصل شده",
-      "packageLocked": "این بسته را نمی توان پس از ایجاد درس جایگزین کرد.",
+      "packageLocked": "این بسته را نمی توان پس از ایجاد محتوا جایگزین کرد.",
       "importNotice": "بسته های بزرگ SCORM می توانند چند دقیقه طول بکشند تا وارد شوند. این صفحه را تا زمانی که آپلود تمام شود باز نگه دارید.",
-      "replacePackageTooltip": "اگر می خواهید یک بسته SCORM مختلف اضافه کنید، این درس را حذف کنید و یک بسته جدید ایجاد کنید.",
+      "replacePackageTooltip": "اگر می خواهید یک بسته SCORM مختلف اضافه کنید، این محتوا را حذف کنید و یک بسته جدید ایجاد کنید.",
       "languagePackageTooltip": "یک بسته SCORM را برای زبان انتخاب شده آپلود کنید. بسته های زبانی موجود را نمی توان جایگزین کرد.",
       "validation": {
         "titleRequired": "عنوان مورد نیاز است",
@@ -1428,7 +1428,7 @@
     "subtitle": "انتخاب کنید که چگونه دوره خود را ایجاد کنید.",
     "standard": {
       "title": "استاندارد استاندارد استاندارد",
-      "description": "یک دوره با برنامه درسی داخلی، درس ها، آزمون ها و تنظیمات ایجاد کنید."
+      "description": "یک دوره با برنامه درسی داخلی، محتواها، آزمون ها و تنظیمات ایجاد کنید."
     },
     "ai": {
       "title": "ایجاد با AI",
@@ -1984,8 +1984,8 @@
     "deleteDialog": {
       "title": "آموزش زنده را حذف کنید؟",
       "description": "این کار آموزش زنده را لغو می کند و آن را از تقویم حذف می کند. این عمل را نمی توان انجام داد.",
-      "assignedToLessonsDescription": "این آموزش زنده با این ارتباط دارد {{count}} درس حذف درس های مرتبط اول قبل از حذف آموزش زنده.",
-      "assignedToLessonsDescription_plural": "این آموزش زنده با این ارتباط دارد {{count}} درس ها حذف درس های مرتبط اول قبل از حذف آموزش زنده.",
+      "assignedToLessonsDescription": "این آموزش زنده با این ارتباط دارد {{count}} محتوا حذف محتواهای مرتبط اول قبل از حذف آموزش زنده.",
+      "assignedToLessonsDescription_plural": "این آموزش زنده با این ارتباط دارد {{count}} محتوا حذف محتواهای مرتبط اول قبل از حذف آموزش زنده.",
       "toast": {
         "success": "آموزش زنده با موفقیت حذف شده است."
       }
@@ -2079,7 +2079,7 @@
     "searchInDescriptionWithAi": "یک عنوان را برای پریدن به آن تایپ کنید یا آنچه را که نیاز دارید و با AI جستجو کنید، توصیف کنید.",
     "types": {
       "course": "دوره",
-      "lesson": "درس",
+      "lesson": "محتوا",
       "learningPath": "مسیر توسعه",
       "news": "اخبار",
       "article": "ماده ماده",
@@ -2098,7 +2098,7 @@
       "availableCourses": "دوره‌های موجود",
       "noSearchResults": "هیچ نتیجه جستجو برای:",
       "announcements": "اطلاعیه‌ها",
-      "lessons": "درس‌ها",
+      "lessons": "محتواها",
       "learningPaths": "مسیر های توسعه",
       "news": "اخبار",
       "articles": "مقالات مقالات",
@@ -2428,13 +2428,13 @@
       "avgQuizCompletionPercentage": "Avg درصد رقابت های دوره",
       "noData": "هیچ داده ای",
       "courses": "دوره‌ها",
-      "lessons": "درس‌ها",
+      "lessons": "محتواها",
       "completed": "تکمیل‌شده",
       "started": "شروع کار",
       "noDataAvailable": "هیچ اطلاعاتی در دسترس نیست",
       "rates": "نرخ ها",
       "numberOf": "تعداد",
-      "noLessonsToContinue": "در حال حاضر درس هایی برای ادامه دادن ندارد.",
+      "noLessonsToContinue": "در حال حاضر محتوایی برای ادامه وجود ندارد.",
       "continueLearning": "ادامه یادگیری در:"
     }
   },
@@ -2565,7 +2565,7 @@
     },
     "other": {
       "selected": "انتخاب انتخاب شده",
-      "noLessons": "درس های بدون درس"
+      "noLessons": "هنوز محتوایی اضافه نشده است."
     },
     "button": {
       "uploadScorm": "آپلود SCORM",
@@ -3409,7 +3409,7 @@
     "errors": {
       "featureUnavailable": {
         "curriculum": "ویرایش برنامه درسی برای دوره‌های SCORM در دسترس نیست.",
-        "lessonSequence": "اجرای توالی درس برای دوره‌های SCORM در دسترس نیست.",
+        "lessonSequence": "اجرای توالی محتوا برای دوره‌های SCORM در دسترس نیست.",
         "quizFeedback": "تنظیمات بازخورد آزمون برای دوره‌های SCORM در دسترس نیست.",
         "videoCompletionTracking": "ردیابی تکمیل ویدئو برای دوره‌های SCORM در دسترس نیست.",
         "audioCompletionTracking": "پیگیری اتمام صدا برای دوره‌های SCORM در دسترس نیست."
@@ -3418,7 +3418,7 @@
         "course": "البته پیدا نشد.",
         "category": "رده پیدا نشد.",
         "chapter": "فصل پیدا نشد.",
-        "lesson": "درس پیدا نشد.",
+        "lesson": "محتوا پیدا نشد.",
         "author": "نویسنده دوره پیدا نشد."
       },
       "forbidden": {
@@ -3442,12 +3442,12 @@
       },
       "lesson": {
         "customTtsReferenceRequired": "مرجع سفارشی TTS برای حالت صوتی سفارشی مورد نیاز است.",
-        "aiMentorCreateFailed": "شکست برای ایجاد درس Mentor AI",
+        "aiMentorCreateFailed": "شکست برای ایجاد محتوا Mentor AI",
         "questionsRequired": "حداقل یک سوال لازم است.",
-        "quizCreateFailed": "شکست برای ایجاد درس آزمون",
+        "quizCreateFailed": "شکست برای ایجاد آزمون",
         "optionUpdateFailed": "شکست در به روز رسانی گزینه آزمون.",
         "optionInsertFailed": "شکست برای اضافه کردن گزینه آزمون.",
-        "embedCreateFailed": "شکست برای ایجاد درس های جاسازی شده",
+        "embedCreateFailed": "شکست برای ایجاد محتواهای جاسازی شده",
         "signedUrlDownloadFailed": "شکست خورده برای دانلود فایل از URL امضا شده."
       },
       "update": {
@@ -3487,10 +3487,10 @@
       "exitDialogTitle": "این صفحه را ترک کنید؟",
       "exitWarning": "نسل دوره در حال پیشرفت است. آیا مطمئن هستید که می خواهید این صفحه را ترک کنید؟",
       "finishedTitle": "نسل نهایی",
-      "finishedDescription": "فصل ها و درس های شما آماده بررسی هستند.",
+      "finishedDescription": "فصل ها و محتواهای شما آماده بررسی هستند.",
       "preparingStructure": "آماده سازی ساختار فصل ...",
       "syncProcessingTitle": "دوره تولید شده",
-      "syncProcessingDescription": "ما فصل های تولید شده، درس ها، آزمون ها و منابع را صرفه جویی می کنیم. شما می توانید دوره زمانی که این پایان می یابد را بررسی کنید.",
+      "syncProcessingDescription": "ما فصل های تولید شده، محتواها، آزمون ها و منابع را صرفه جویی می کنیم. شما می توانید دوره زمانی که این پایان می یابد را بررسی کنید.",
       "syncProcessingAction": "پردازش ...",
       "syncFailedTitle": "همگام سازی دوره ای شکست خورده",
       "syncFailedDescription": "چیزی در هنگام نجات دوره تولید اشتباه بود.",
@@ -3592,13 +3592,13 @@
         "certificatePreviewStudentName": "نام دانش آموز",
         "certificatePreviewCourseName": "نام دوره",
         "enforceLessonSequence": "آموزش مقدماتی",
-        "requireSequentialLessons": "نیاز به دانش آموزان برای تکمیل درس به منظور",
+        "requireSequentialLessons": "نیاز به دانش آموزان برای تکمیل محتوا به منظور",
         "quizRetake": "اجازه شرکت مجدد در آزمون",
         "quizRetakeHint": "با خاموش کردن این گزینه هر آزمون فقط یک بار قابل انجام است. در حالت روشن محدودیت تعداد و فاصله تلاش‌های هر آزمون اعمال می‌شود.",
         "enableQuizFeedback": "بازخورد آزمون",
         "enableQuizFeedbackDescription": "پس از ثبت آزمون، دانشجو پاسخ‌های درست، نادرست و سؤال‌های بی‌پاسخ را می‌بیند.",
         "enableVideoCompletionTracking": "پیگیری تکمیل ویدئو",
-        "enableVideoCompletionTrackingDescription": "نیاز به دانش آموزان برای تماشای حداقل 90٪ از هر ویدیو در یک درس قبل از آن که به عنوان تکمیل شده است.",
+        "enableVideoCompletionTrackingDescription": "نیاز به دانش آموزان برای تماشای حداقل 90٪ از هر ویدیو در یک محتوا قبل از آن که به عنوان تکمیل شده است.",
         "archiveCourseDescription": "بایگانی ها دوره را از کاتالوگ پنهان می کنند و خود ثبت های جدید را مسدود می کنند. دانش آموزان ثبت شده دسترسی دارند.",
         "archiveCourseTitle": "Archive Course",
         "archivedCourseTitle": "دوره بایگانی",
@@ -3607,7 +3607,7 @@
         "fallbackLanguageWarningDescription": "برخی از زمینه ها در این نسخه زبان خالی هستند. در این مکان ها، دانش آموزان محتوا را از زبان پیش فرض می بینند تا زمانی که ترجمه ها را اضافه کنید.",
         "baseLanguageTooltip": "شما نمی توانید این زبان را تغییر دهید یا حذف کنید. این پیش فرض است و همیشه بخشی از دوره خواهد بود.",
         "enableAudioCompletionTracking": "پیگیری تکمیل فایل صوتی",
-        "enableAudioCompletionTrackingDescription": "به زبان آموزان نیاز دارید تا حداقل 90٪ از هر ضبط صوتی را در یک درس قبل از آن که به عنوان تکمیل شده است گوش دهند."
+        "enableAudioCompletionTrackingDescription": "به زبان آموزان نیاز دارید تا حداقل 90٪ از هر ضبط صوتی را در یک محتوا قبل از آن که به عنوان تکمیل شده است گوش دهند."
       },
       "validation": {
         "titleMinLength": "عنوان باید حداقل 2 کاراکتر باشد.",
@@ -3643,20 +3643,20 @@
         "subHeader": "استفاده از پانل در سمت چپ برای ایجاد فصول جدید یا به روز رسانی"
       },
       "other": {
-        "lessonNumber": "تعداد درس ها",
+        "lessonNumber": "تعداد محتواها",
         "chapter": "فصل",
-        "lesson": "درس",
+        "lesson": "محتوا",
         "edit": "ویرایش",
         "create": "ایجاد",
         "resources": "منابع",
         "removeContentQuestionBody": "این سوال را از آزمون حذف می کند.",
         "removeContentBody": "این کار تمام داده های ارائه شده از جمله رسانه های آپلود شده را حذف می کند.",
-        "removeContentLesson": "آیا مطمئن هستید که می خواهید این درس محتوا را از فصل حذف کنید؟",
-        "removeQuizLesson": "آیا مطمئن هستید که می خواهید این درس را از فصل حذف کنید؟",
-        "removeAiMentorLesson": "آیا مطمئن هستید که می خواهید این درس هوش مصنوعی را از فصل حذف کنید؟",
-        "removeEmbedLesson": "آیا مطمئن هستید که می خواهید این درس را از فصل حذف کنید؟",
-        "removeScormLesson": "آیا مطمئن هستید که می خواهید این درس را از فصل حذف کنید؟",
-        "removeLiveTrainingLesson": "آیا مطمئن هستید که می خواهید این درس آموزشی زنده را از فصل حذف کنید؟",
+        "removeContentLesson": "آیا مطمئن هستید که می خواهید این محتوا را از فصل حذف کنید؟",
+        "removeQuizLesson": "آیا مطمئن هستید که می خواهید این محتوا را از فصل حذف کنید؟",
+        "removeAiMentorLesson": "آیا مطمئن هستید که می خواهید این محتوا هوش مصنوعی را از فصل حذف کنید؟",
+        "removeEmbedLesson": "آیا مطمئن هستید که می خواهید این محتوا را از فصل حذف کنید؟",
+        "removeScormLesson": "آیا مطمئن هستید که می خواهید این محتوا را از فصل حذف کنید؟",
+        "removeLiveTrainingLesson": "آیا مطمئن هستید که می خواهید این محتوا آموزشی زنده را از فصل حذف کنید؟",
         "removeChapter": "آیا مطمئن هستید که می خواهید این فصل را حذف کنید؟",
         "removeQuestion": "آیا مطمئن هستید که می خواهید سوال را حذف کنید؟",
         "removeContent": "آیا مطمئن هستید که می خواهید محتوا را حذف کنید؟"
@@ -3678,7 +3678,7 @@
           "title": "عنوان"
         },
         "errors": {
-          "freemiumRequiresContentLessons": "فقط فصل هایی با درس های محتوا می توانند آزاد یا عمومی شوند.",
+          "freemiumRequiresContentLessons": "فقط فصل هایی با متن و رسانه می توانند آزاد یا عمومی شوند.",
           "publicRequiresCourseAccess": "امکان دسترسی دوره به بازدید کنندگان در تنظیمات پلت فرم برای ایجاد فصول رایگان دوره عمومی."
         },
         "other": {
@@ -3696,11 +3696,11 @@
           "addOption": "افزودن گزینه",
           "deleteQuestion": "حذف سؤال",
           "addWords": "اضافه کردن کلمات",
-          "saveLesson": "ذخیرهٔ درس",
+          "saveLesson": "ذخیرهٔ محتوا",
           "addResource": "اضافه کردن منابع",
           "removeResource": "حذف منابع",
           "uploadFiles": "آپلود فایل ها",
-          "addLessonDisabledTooltip": "برای ایجاد یک درس، شما باید در زبان پایه باشید."
+          "addLessonDisabledTooltip": "برای ایجاد یک محتوا، شما باید در زبان پایه باشید."
         },
         "breadcrumbs": {
           "back": "بازگشت"
@@ -3777,49 +3777,49 @@
           "optionFeedbackMaxLength": "بازخورد می تواند در اکثر موارد {{max}} شخصیت ها"
         },
         "toast": {
-          "lessonDisplayOrderUpdatedSuccessfully": "دستور صفحه نمایش درس به روز شده با موفقیت به روز شده",
+          "lessonDisplayOrderUpdatedSuccessfully": "ترتیب محتواها به‌روز شد.",
           "errorWhileUpdating": "یک خطا در هنگام به روز رسانی رخ داد.",
           "unexpectedError": "یک خطای غیرمنتظره رخ داد.",
-          "lessonCreatedSuccessfully": "درس هایی که با موفقیت خلق شده اند",
-          "fileLessonCreatedSuccessfully": "پرونده فایل ایجاد شده با موفقیت",
-          "contentLessonCreatedSuccessfully": "درس محتوا با موفقیت ایجاد شد",
-          "scormLessonCreatedSuccessfully": "درس SCORM با موفقیت ایجاد شد",
+          "lessonCreatedSuccessfully": "محتوا ذخیره شد.",
+          "fileLessonCreatedSuccessfully": "فایل ذخیره شد.",
+          "contentLessonCreatedSuccessfully": "محتوا ذخیره شد.",
+          "scormLessonCreatedSuccessfully": "محتوا SCORM با موفقیت ایجاد شد",
           "scormLessonPackageAttachedSuccessfully": "بسته SCORM با موفقیت متصل شده است",
-          "quizLessonCreatedSuccessfully": "موفقیت آمیز خلق کرد",
-          "aiMentorLessonCreatedSuccessfully": "درس هوش مصنوعی با موفقیت خلق شد",
-          "liveTrainingLessonCreated": "درس آموزش زنده با موفقیت ایجاد شد",
-          "liveTrainingLessonUpdated": "آموزش زنده به روز رسانی موفقیت آمیز",
-          "liveTrainingLessonAttached": "برنامه آموزشی زنده متصل به موفقیت",
-          "aiMentorLessonUpdatedSuccessfully": "درس AI Mentor به روز شده با موفقیت به روز شده",
-          "aiMentorLessonFileAddedSuccessfully": "فایل های درسی AI Mentor آپلود شده با موفقیت",
+          "quizLessonCreatedSuccessfully": "آزمون ایجاد شد.",
+          "aiMentorLessonCreatedSuccessfully": "مربی هوش مصنوعی اضافه شد.",
+          "liveTrainingLessonCreated": "کلاس آنلاین ذخیره شد.",
+          "liveTrainingLessonUpdated": "کلاس آنلاین ذخیره شد.",
+          "liveTrainingLessonAttached": "کلاس به دوره متصل شد.",
+          "aiMentorLessonUpdatedSuccessfully": "مربی هوش مصنوعی به‌روز شد.",
+          "aiMentorLessonFileAddedSuccessfully": "فایل مربی بارگذاری شد.",
           "courseGenerationFileAddedToUploadQueue": "فایل اضافه شده به صف آپلود",
-          "aiMentorLessonFileDeletedSuccessfully": "فایل های درسی هوش مصنوعی با موفقیت حذف شده اند",
-          "lessonUpdatedSuccessfully": "درس به روز شده با موفقیت",
-          "lessonDeletedSuccessfully": "درس حذف شده با موفقیت",
-          "lessonDeleteError": "شکست برای حذف درس",
-          "contentLessonUpdatedSuccessfully": "درس محتوا با موفقیت به روز می شود",
-          "fileLessonUpdatedSuccessfully": "پرونده فایل به روز شده با موفقیت",
+          "aiMentorLessonFileDeletedSuccessfully": "فایل مربی حذف شد.",
+          "lessonUpdatedSuccessfully": "محتوا ذخیره شد.",
+          "lessonDeletedSuccessfully": "محتوا حذف شد.",
+          "lessonDeleteError": "حذف محتوا انجام نشد.",
+          "contentLessonUpdatedSuccessfully": "محتوا ذخیره شد.",
+          "fileLessonUpdatedSuccessfully": "فایل به‌روز شد.",
           "questionOptionsUpdatedSuccessfully": "گزینه های پرسش به روز شده با موفقیت",
-          "embedLessonCreatedSuccessfully": "درس خواندن با موفقیت خلق شد",
-          "embedLessonUpdatedSuccessfully": "درسی که با موفقیت به روز می شود",
-          "embedLessonCreateError": "شکست برای ایجاد درس های جاسازی شده لطفا تمام زمینه ها را بررسی کنید و دوباره امتحان کنید.",
-          "embedLessonUpdateError": "شکست خورده برای به روز رسانی درس جاسازی شده است. لطفا تمام زمینه ها را بررسی کنید و دوباره امتحان کنید."
+          "embedLessonCreatedSuccessfully": "محتوای تعبیه‌شده ذخیره شد.",
+          "embedLessonUpdatedSuccessfully": "محتوای تعبیه‌شده به‌روز شد.",
+          "embedLessonCreateError": "شکست برای ایجاد محتواهای جاسازی شده لطفا تمام زمینه ها را بررسی کنید و دوباره امتحان کنید.",
+          "embedLessonUpdateError": "شکست خورده برای به روز رسانی محتوا جاسازی شده است. لطفا تمام زمینه ها را بررسی کنید و دوباره امتحان کنید."
         },
         "liveTraining": {
-          "createTitle": "ایجاد آموزش زنده",
-          "editTitle": "آموزش زنده",
-          "lessonTitle": "عنوان درس",
-          "lessonTitlePlaceholder": "عنوان درس نشان داده شده در دوره",
-          "createNewTab": "ایجاد جدید",
-          "linkExistingTab": "لینک های موجود",
-          "linkExistingLoading": "برنامه ریزی شده آموزش های زنده ...",
-          "linkExistingEmpty": "هیچ آموزش زنده برنامه ریزی شده ای در دسترس نیست.",
-          "linkedTitle": "آموزش زنده مرتبط",
+          "createTitle": "افزودن کلاس آنلاین",
+          "editTitle": "ویرایش کلاس آنلاین",
+          "lessonTitle": "عنوان در فهرست محتوا",
+          "lessonTitlePlaceholder": "عنوان محتوای نشان داده شده در دوره",
+          "createNewTab": "کلاس جدید",
+          "linkExistingTab": "اتصال کلاس موجود",
+          "linkExistingLoading": "در حال دریافت کلاس‌ها…",
+          "linkExistingEmpty": "کلاس زمان‌بندی‌شده‌ای برای اتصال وجود ندارد.",
+          "linkedTitle": "کلاس متصل به دوره",
           "linkedDescription": "برنامه ریزی، مربیان، فایل ها و تنظیمات جلسه در صفحه آموزش زنده مدیریت می شود.",
-          "openLiveTraining": "آموزش زنده",
-          "openBaseLiveTraining": "آموزش Openbase Live Education",
-          "languageMissingTitle": "آموزش زنده ای که برای این زبان اختصاص داده شده است",
-          "languageMissingDescription": "این درس به زبان پایه دوره برمی گردد. ایجاد یا پیوند یک آموزش زنده برنامه ریزی شده برای لغو آن برای زبان انتخاب شده.",
+          "openLiveTraining": "مدیریت کلاس",
+          "openBaseLiveTraining": "مشاهدهٔ کلاس زبان اصلی",
+          "languageMissingTitle": "برای این زبان کلاسی تعیین نشده است.",
+          "languageMissingDescription": "این محتوا به زبان پایه دوره برمی گردد. ایجاد یا پیوند یک آموزش زنده برنامه ریزی شده برای لغو آن برای زبان انتخاب شده.",
           "validation": {
             "liveTrainingRequired": "یک آموزش زنده برنامه ریزی شده را برای پیوند انتخاب کنید."
           }
@@ -3848,15 +3848,15 @@
           "voiceMode": "حالت صدا",
           "ttsPreset": "TTS Preset",
           "customTTSReference": "مرجع سفارشی TTS",
-          "includeFiles_one": "اضافه کردن تا 1 فایل زیر {{maxSize}} به عنوان زمینه در درس ها استفاده شود",
-          "includeFiles_other": "اضافه کردن تا {{ count }} فایل های زیر {{maxSize}} به عنوان زمینه در درس ها استفاده شود",
+          "includeFiles_one": "اضافه کردن تا 1 فایل زیر {{maxSize}} به عنوان زمینه در محتواها استفاده شود",
+          "includeFiles_other": "اضافه کردن تا {{ count }} فایل های زیر {{maxSize}} به عنوان زمینه در محتواها استفاده شود",
           "matchingScoring": "شیوهٔ نمره‌دهی",
           "answerFeedback": "بازخورد پاسخ",
           "correctFeedback": "بازخورد پاسخ صحیح",
           "incorrectFeedback": "بازخورد پاسخ اشتباه"
         },
         "placeholder": {
-          "title": "عنوان درس را ارائه دهید ...",
+          "title": "عنوان محتوای را ارائه دهید ...",
           "fileDescription": "ارائه توضیحات در مورد {{type}}...",
           "option": "گزینه",
           "matchedWords": "کلمات مطابقت",
@@ -3866,7 +3866,7 @@
           "enterURL": "URL را وارد کنید ...",
           "sourceUrl": "URL منبع را وارد کنید ...",
           "allowFullscreen": "اجازه دهید Fullscreen",
-          "aiMentorInstructions": "توضیح دهید که چگونه مدیر عامل AI باید در طول درس رفتار کند ...",
+          "aiMentorInstructions": "توضیح دهید که چگونه مدیر عامل AI باید در طول محتوا رفتار کند ...",
           "taskDescription": "شرح وظیفه ای که شرکت کننده باید تکمیل کند...",
           "passThreshold": "به عنوان مثال، 70٪",
           "customTTSReference": "گزینه سفارشی TTS مرجع ID را وارد کنید.",
@@ -4017,7 +4017,7 @@
           },
           "validation": {
             "required": "این زمینه لازم است.",
-            "configurationRequired": "رفتار Mentor AI را قبل از صرفه جویی در درس شکل دهید."
+            "configurationRequired": "رفتار Mentor AI را قبل از صرفه جویی در محتوا شکل دهید."
           }
         },
         "aiMentorGeneration": {
@@ -4107,7 +4107,7 @@
         "aiJudge": {
           "cardTitle": "شرایط مقدماتی",
           "configured": "Configured",
-          "emptyDescription": "تعریف کنید که چگونه پاسخ یادگیرنده ارزیابی خواهد شد و زمانی که درس گذشت.",
+          "emptyDescription": "تعریف کنید که چگونه پاسخ یادگیرنده ارزیابی خواهد شد و زمانی که محتوا گذشت.",
           "baseLanguageRequired": "ایجاد ساختار ارزیابی در زبان پایه دوره قبل از ترجمه آن.",
           "structureLockedTooltip": "ساختار ارزیابی فقط می تواند در زبان پایه دوره تغییر کند.",
           "summary": "{{criteria}} · معیارهای · {{score}} مجموع امتیازها · {{threshold}}درصد برای گذر {{blockingErrors}} مسدود کردن خطاهای",
@@ -4319,16 +4319,16 @@
             "draftSummary": "{{criteria}} · معیارهای · {{score}} مجموع امتیازها · {{threshold}}درصد برای گذر {{blockingErrors}} مسدود کردن خطاهای",
             "review": {
               "completedTitle": "پیش نویس بررسی کیفیت را تصویب کرد",
-              "completedDescription": "بررسی ارزیابی قبل از درخواست آن به شکل درس.",
+              "completedDescription": "بررسی ارزیابی قبل از درخواست آن به شکل محتوا.",
               "currentDraftTitle": "پیش نویس فعلی برای بررسی آماده است",
-              "currentDraftDescription": "بازخورد کیفیت هنوز بی فایده است. پیش نویس را بررسی کنید، آن را در صورت لزوم ویرایش کنید، سپس آن را به فرم درس اعمال کنید.",
+              "currentDraftDescription": "بازخورد کیفیت هنوز بی فایده است. پیش نویس را بررسی کنید، آن را در صورت لزوم ویرایش کنید، سپس آن را به فرم محتوا اعمال کنید.",
               "requiresReviewTitle": "پیش نویس نیاز به تصمیم گیری شما دارد",
               "notSaved": "هیچ چیز به صورت خودکار ذخیره یا منتشر نشده است."
             },
             "reviewAssessment": "بررسی ارزیابی"
           },
           "validation": {
-            "configurationRequired": "شرایط تکمیل شکل قبل از صرفه جویی در این درس",
+            "configurationRequired": "شرایط تکمیل شکل قبل از صرفه جویی در این محتوا",
             "taskGoalRequired": "هدف وظایف مورد نیاز است",
             "thresholdRange": "آستانه عبور باید بین 0 و 100 باشد.",
             "titleRequired": "عنوان Criterion مورد نیاز است",
@@ -4355,15 +4355,15 @@
           }
         },
         "other": {
-          "lessonNumber": "تعداد درس ها",
+          "lessonNumber": "تعداد محتواها",
           "chooseType": "نوع محتوا را انتخاب کنید",
-          "chooseLessonTypeAriaLabel": "انتخاب درس {{type}}",
-          "content": "محتوا",
+          "chooseLessonTypeAriaLabel": "انتخاب محتوا {{type}}",
+          "content": "متن و رسانه",
           "quiz": "آزمون",
-          "aiMentor": "هوش مصنوعی Mentor",
-          "embed": "تخت خواب",
+          "aiMentor": "مربی هوش مصنوعی",
+          "embed": "محتوای تعبیه‌شده",
           "scorm": "SCORM",
-          "liveTraining": "آموزش زنده",
+          "liveTraining": "کلاس آنلاین",
           "correct": "پاسخ صحیح",
           "true": "درست",
           "false": "نادرست",
@@ -4379,23 +4379,23 @@
           "detailedResponse": "پاسخ تشریحی",
           "scale_1_5": "مقیاس ۱ تا ۵",
           "selectQuestionType": "نوع سؤال را انتخاب کنید",
-          "contentLessonDescription": "متن با چند رسانه ای (تصاویر، فیلم ها، سخنرانی ها)",
+          "contentLessonDescription": "افزودن متن، تصویر، ویدیو یا فایل ارائه",
           "quizLessonDescription": "سؤال‌ها را طراحی کنید و زمان، حد نصاب قبولی و نحوهٔ نمایش نتیجه را تعیین کنید.",
           "aiMentorLessonDescription": "گفتگوی تعاملی با یک مربی مجازی AI",
-          "scormLessonDescription": "محتوای درسی بسته SCORM",
-          "liveTrainingLessonDescription": "برنامه ریزی جلسه زنده متصل به این دوره.",
+          "scormLessonDescription": "بارگذاری بستهٔ آموزشی SCORM",
+          "liveTrainingLessonDescription": "زمان‌بندی کلاس، تعیین استاد و ورود از فهرست محتوای دوره",
           "fillInTheBlanksDescription": "این سوال شامل یک جمله است؛ دانش آموزان باید کلمه صحیح را به سفید بکشند و رها کنند.",
           "gapFillDescription": "این سوال با کلمات گم شده که دانش آموزان باید تایپ کنند، حکم خواهد کرد.",
           "embedLessonDescription": "منابع خارجی (به عنوان مثال. Google Form، Canva Presentation یا YouTube Live Stream",
           "fillInTheBlanksSentenceTip": "یک جمله بنویسید و کلمات را به آن اضافه کنید.",
           "fillInTheBlanksWordTip": "ایجاد و رها کردن کلمه به جمله.",
-          "leaveContentHeader": "از ویرایش درس خارج می‌شوید؟",
+          "leaveContentHeader": "از ویرایش محتوا خارج می‌شوید؟",
           "leaveContentBody": "تغییرات ذخیره‌نشده از دست می‌روند.",
           "leaveContentCancel": "ادامه ویرایش",
           "leaveContentDiscard": "خروج بدون ذخیره",
           "dropOrClick": "در اینجا تصویر را رها کنید یا کلیک کنید.",
           "allowedFormats": "PNG، JPG/JPEG، WEBP یا SVG (حداکثر. {{maxSize}})",
-          "aiMentorInstructionsTooltip": "توضیح دهید که چگونه باید در طول درس رفتار کند. شامل زمینه، نقش یا سناریویی که AI باید دنبال کند. این تعریف می کند که چگونه AI مکالمه را هدایت می کند.",
+          "aiMentorInstructionsTooltip": "توضیح دهید که چگونه باید در طول محتوا رفتار کند. شامل زمینه، نقش یا سناریویی که AI باید دنبال کند. این تعریف می کند که چگونه AI مکالمه را هدایت می کند.",
           "updateAiMentorAvatarDescription": "یک تصویر جدید را برای مربی هوش مصنوعی آپلود کنید یا تصویر فعلی را حذف کنید.",
           "updateAiMentorAvatar": "به روز رسانی AI Guide Avatar",
           "aiMentorTypesTooltip": "نوع Mentor AI را انتخاب کنید: Mentor شما را به پاسخ راهنمایی می کند، به طور مستقیم معلم ها را راهنمایی می کند و نقش آفرینی شبیه سازی سناریوهای واقعی (به عنوان مثال. مشتری و فروشنده",
@@ -4406,7 +4406,7 @@
           "voiceConfigCartesiaTooltip": "صدای صوتی از Cartesia استفاده می کند. مرد یا زن را برای استفاده از نقشه برداری صوتی پیکربندی شده انتخاب کنید یا سفارشی انتخاب کنید و وارد یک کارتزیا صدا ID شوید.",
           "voiceConfigElevenLabsTooltip": "صدای صوتی از 11Labs استفاده می کند. مرد یا زن را انتخاب کنید تا از نقشه برداری صوتی پیکربندی شده استفاده کنید یا سفارشی انتخاب کنید و وارد یک شناسه صوتی 11Labs شوید.",
           "voiceConfigOpenAiCompatibleTooltip": "صدای صوتی از یک متن متن سازگار با OpenAI به نقطه پایانی استفاده می کند. مردان و زنان از پیش فرض های صوتی OpenAI استفاده می کنند. انتخاب سفارشی برای وارد کردن یک ارزش صوتی دیگر پشتیبانی شده توسط آن نقطه پایانی.",
-          "aiMentorPersonaTooltip": "این تعریف شخصیت درس است. شما می توانید یک نام و آواتار را برای منتور AI انتخاب کنید. فردا خود را با این نام شناسایی می کند و آواتار انتخاب شده در طول درس ها نشان داده می شود.",
+          "aiMentorPersonaTooltip": "این تعریف شخصیت محتوا است. شما می توانید یک نام و آواتار را برای منتور AI انتخاب کنید. فردا خود را با این نام شناسایی می کند و آواتار انتخاب شده در طول محتواها نشان داده می شود.",
           "suggestedExamples": "مثال های پیشنهادی",
           "charactersLeft": "شخصیت های چپ",
           "optional": "اختیاری",
@@ -4572,14 +4572,15 @@
       "details": "جزئیات عملکرد",
       "filterByQuiz": "انتخاب آزمون",
       "allQuizzes": "همهٔ آزمون‌ها",
-      "filterByLesson": "فیلتر با درس",
-      "allLessons": "همه درس ها",
+      "filterByLesson": "فیلتر با محتوا",
+      "allLessons": "همه محتواها",
       "tabs": {
         "progress": "پیشرفت",
         "quizResults": "نتایج و نمرات آزمون‌ها",
         "aiMentorResults": "نتایج Mentor AI",
         "learningTime": "یادگیری زمان",
-        "certificates": "گواهی‌نامه‌ها"
+        "certificates": "گواهی‌نامه‌ها",
+        "attendance": "حضور و غیاب"
       },
       "certificates": {
         "learner": "Learner",
@@ -4599,14 +4600,14 @@
       "field": {
         "studentName": "دانشجو",
         "groupName": "گروه گروه Group",
-        "completedLessonsCount": "درس های کامل",
+        "completedLessonsCount": "محتواهای کامل",
         "lastActivity": "آخرین فعالیت",
-        "lastCompletedLesson": "آخرین درس تکمیل شده",
+        "lastCompletedLesson": "آخرین محتوا تکمیل شده",
         "quizName": "آزمون",
         "quizScore": "درصد",
         "attempts": "تلاش ها",
         "lastAttempt": "آخرین تلاش",
-        "lessonName": "درس",
+        "lessonName": "محتوا",
         "lastSession": "آخرین جلسه",
         "score": "امتیاز امتیاز",
         "totalTime": "مجموع زمان"
@@ -4647,7 +4648,7 @@
       "description": "آیا می خواهید یک زبان جدید برای این دوره ایجاد کنید؟",
       "success": "زبان ایجاد شده با موفقیت",
       "alreadyExists": "این زبان در حال حاضر وجود دارد.",
-      "editConstraints": "به زبان های غیر از {{baseLanguage}}شما نمی توانید درس های جدید، فصل ها یا سوالات جدید را برای آزمون ها ایجاد کنید."
+      "editConstraints": "به زبان های غیر از {{baseLanguage}}شما نمی توانید محتواهای جدید، فصل ها یا سوالات جدید را برای آزمون ها ایجاد کنید."
     },
     "deleteLanguage": {
       "title": "حذف زبان",
@@ -4674,18 +4675,18 @@
       "exportingButton": "صادرات ...",
       "success": "دانلود بسته SCORM آغاز شد.",
       "warning": {
-        "title": "درس های پشتیبانی نشده از بین می روند",
-        "description": "این دوره شامل {{count}} درس هایی که در بسته های SCORM پشتیبانی نمی شود. مربیان هوش مصنوعی و درس های آموزشی زنده در طول صادرات از بین می روند. آیا می خواهید ادامه دهید؟",
-        "description_other": "این دوره شامل {{count}} درس هایی که در بسته های SCORM پشتیبانی نمی شود. مربیان هوش مصنوعی و درس های آموزشی زنده در طول صادرات از بین می روند. آیا می خواهید ادامه دهید؟",
+        "title": "محتواهای پشتیبانی نشده از بین می روند",
+        "description": "این دوره شامل {{count}} محتوای که در بسته های SCORM پشتیبانی نمی شود. مربیان هوش مصنوعی و محتواهای آموزشی زنده در طول صادرات از بین می روند. آیا می خواهید ادامه دهید؟",
+        "description_other": "این دوره شامل {{count}} محتوای که در بسته های SCORM پشتیبانی نمی شود. مربیان هوش مصنوعی و محتواهای آموزشی زنده در طول صادرات از بین می روند. آیا می خواهید ادامه دهید؟",
         "confirm": "صادرات در هر صورت"
       },
       "error": {
         "courseNotFound": "البته پیدا نشد.",
         "accessDenied": "شما اجازه صادرات این دوره را ندارید.",
-        "noExportableLessons": "این دوره هیچ درسی ندارد که بتواند به SCORM صادر شود.",
-        "unsupportedLessonType": "این دوره شامل یک نوع درس است که نمی تواند به SCORM صادر شود.",
+        "noExportableLessons": "این دوره هیچ محتوایی ندارد که بتواند به SCORM صادر شود.",
+        "unsupportedLessonType": "این دوره شامل یک نوع محتوا است که نمی تواند به SCORM صادر شود.",
         "missingAsset": "این دوره شامل یک فایل یا منبع است که نمی تواند برای صادرات حل شود.",
-        "bunnyNotConfigured": "صادرات ویدئو پیکربندی نشده است. Configure Bunny Stream قبل از صادرات دوره ها با درس های ویدئویی",
+        "bunnyNotConfigured": "صادرات ویدئو پیکربندی نشده است. Configure Bunny Stream قبل از صادرات دوره ها با محتواهای ویدئویی",
         "invalidSnapshot": "این دوره را نمی توان برای صادرات SCORM آماده کرد.",
         "fallback": "صادرات SCORM شکست خورد."
       }
@@ -4736,16 +4737,16 @@
       "failed": "شکست خورده"
     },
     "other": {
-      "lesson": "درس",
-      "lessons": "درس‌ها",
+      "lesson": "محتوا",
+      "lessons": "محتواها",
       "quiz": "آزمون",
       "quizzes": "آزمون‌ها",
       "free": "آزاد آزاد آزاد",
       "public": "عمومی عمومی عمومی",
-      "editLesson": "درس مقدماتی {{title}}",
+      "editLesson": "محتوا مقدماتی {{title}}",
       "questionCount_one": "{{count}} پرسش",
       "questionCount_other": "{{count}} پرسش‌ها",
-      "statusLegend": "افسانه وضعیت درس"
+      "statusLegend": "افسانه وضعیت محتوا"
     }
   },
   "forgotPasswordView": {
@@ -4844,7 +4845,7 @@
     "other": {
       "cannotFindCourses": "ما نمی توانیم هیچ دوره ای را پیدا کنیم",
       "changeSearchCriteria": "لطفاً معیارهای جستجو را تغییر دهید یا بعداً دوباره امتحان کنید",
-      "freeLessons": "درس های آزاد!",
+      "freeLessons": "محتواهای آزاد!",
       "successfullyEnrolledToCourse": "موفق ثبت نام در دوره"
     },
     "breadcrumbs": {
@@ -4902,8 +4903,8 @@
         "dialogDescription": "ابتدا زبان آموزان دوره منتشر شده را در صفحه دوره ها مشاهده کنید.",
         "clickToChange": "گزینه Click to Change"
       },
-      "lessonsCount_one": "{{count}} درس",
-      "lessonsCount_other": "{{count}} درس‌ها",
+      "lessonsCount_one": "{{count}} محتوا",
+      "lessonsCount_other": "{{count}} محتوا",
       "inlineEdit": {
         "addCourse": "افزودن دوره",
         "addCourseTo": "اضافه کردن دوره به {{category}}",
@@ -4940,17 +4941,17 @@
   },
   "studentLessonView": {
     "error": {
-      "loginTitle": "ثبت نام در دسترسی به درس",
-      "loginDescription": "لطفا ثبت نام کنید یا یک حساب برای ادامه درس ایجاد کنید.",
-      "lessonIdNotFound": "شناسهٔ درس یافت نشد",
+      "loginTitle": "ثبت نام در دسترسی به محتوا",
+      "loginDescription": "لطفا ثبت نام کنید یا یک حساب برای ادامه محتوا ایجاد کنید.",
+      "lessonIdNotFound": "شناسهٔ محتوا یافت نشد",
       "notAuthorizedTitle": "اجازه داده نشده",
-      "notAuthorizedDescription": "شما مجاز به دسترسی به این درس نیستید.",
+      "notAuthorizedDescription": "شما مجاز به دسترسی به این محتوا نیستید.",
       "goBackToCourse": "بازگشت به دوره",
-      "quizNotCompleted": "قبل از اتمام این درس، آزمون را تکمیل کنید.",
-      "aiMentorDataRequired": "نتایج درسی هوش مصنوعی برای تکمیل این درس لازم است."
+      "quizNotCompleted": "قبل از اتمام این محتوا، آزمون را تکمیل کنید.",
+      "aiMentorDataRequired": "نتایج درسی هوش مصنوعی برای تکمیل این محتوا لازم است."
     },
     "other": {
-      "lesson": "درس",
+      "lesson": "محتوا",
       "chapter": "فصل",
       "correctAnswers": "پاسخ‌های صحیح",
       "correctSentence": "جملهٔ صحیح",
@@ -4991,19 +4992,19 @@
     },
     "aiMentor": {
       "title": "دانلود موسیقی متن فیلم Mentor Session",
-      "description": "این یک جلسه مربیگری مبتنی بر هوش مصنوعی است. AI شما را از طریق درس بر اساس دستورالعمل های مربی هدایت می کند."
+      "description": "این یک جلسه مربیگری مبتنی بر هوش مصنوعی است. AI شما را از طریق محتوا بر اساس دستورالعمل های مربی هدایت می کند."
     },
     "scorm": {
       "loading": "بارگذاری محتوای SCORM ...",
       "launchFailed": "محتوای SCORM را نمی توان راه اندازی کرد.",
       "launchFailedBody": "لطفا دوباره امتحان کنید. اگر مشکل ادامه یابد، بسته SCORM ممکن است نیاز به بارگذاری مجدد داشته باشد.",
-      "contentAccessExpired": "دسترسی به محتوای SCORM نمی تواند تمدید شود. درس را باز کنید تا ادامه یابد.",
+      "contentAccessExpired": "دسترسی به محتوای SCORM نمی تواند تمدید شود. محتوا را باز کنید تا ادامه یابد.",
       "saveFailed": "پیشرفت SCORM را نمی توان نجات داد.",
       "saving": "پس انداز پیشرفت",
       "previousSco": "بخش قبلی",
       "nextSco": "بخش بعدی",
       "tryAgain": "دوباره امتحان کنید",
-      "lessonFinished": "درس SCORM به پایان رسید.",
+      "lessonFinished": "محتوا SCORM به پایان رسید.",
       "progressReset": "پیشرفت SCORM تنظیم مجدد",
       "progressUpdated": "پیشرفت SCORM به روز شده است."
     },
@@ -5017,7 +5018,7 @@
       "inactiveLabel": "آموزش زنده",
       "inactiveTitle": "آموزش زنده فعال نیست",
       "locationNotice": "موقعیت مکانی",
-      "notAvailable": "آموزش زنده برای این درس در دسترس نیست."
+      "notAvailable": "آموزش زنده برای این محتوا در دسترس نیست."
     },
     "videoProcessing": {
       "title": "ویدئو پردازش می شود",
@@ -5028,21 +5029,21 @@
       "completedSummary": "{{completed}} از {{total}} تکمیل‌شده",
       "overviewAriaLabel": "پیشرفت ویدئو",
       "segmentAriaLabel": "ویدئو {{index}} پیشرفت: {{progress}}درصد مشاهده شده",
-      "requirementSingle": "تمام ویدئو را برای تکمیل این درس ببینید.",
-      "requirementMultiple": "تمام فیلم ها را برای تکمیل این درس تماشا کنید.",
+      "requirementSingle": "تمام ویدئو را برای تکمیل این محتوا ببینید.",
+      "requirementMultiple": "تمام فیلم ها را برای تکمیل این محتوا تماشا کنید.",
       "errors": {
-        "resourceNotFound": "پیشرفت های ویدئویی نمی تواند برای این درس ذخیره شود.",
-        "unsupportedLessonType": "پیشرفت ویدئو فقط برای درس های محتوا در دسترس است.",
+        "resourceNotFound": "پیشرفت های ویدئویی نمی تواند برای این محتوا ذخیره شود.",
+        "unsupportedLessonType": "پیشرفت ویدئو فقط برای متن و رسانه در دسترس است.",
         "unsupportedBucketSize": "پیشرفت ویدئو از یک فاصله ردیابی بدون پشتیبانی استفاده می کند.",
         "invalidResourceType": "این منبع را نمی توان به عنوان یک ویدیو درسی ردیابی کرد.",
         "trackingDisabled": "ردیابی تکمیل ویدئو برای این دوره غیرفعال است.",
-        "accessDenied": "شما دسترسی به پیشرفت ویدیو به روز رسانی برای این درس ندارید."
+        "accessDenied": "شما دسترسی به پیشرفت ویدیو به روز رسانی برای این محتوا ندارید."
       }
     },
     "requiredVideoLeave": {
       "title": "تماشا کردن را قبل از رفتن به پایان برسانید؟",
-      "descriptionSingle": "این درس نیاز به تمام ویدئو قبل از تکمیل آن دارد.",
-      "descriptionMultiple": "این درس نیاز به تمام فیلم ها قبل از تکمیل آن دارد.",
+      "descriptionSingle": "این محتوا نیاز به تمام ویدئو قبل از تکمیل آن دارد.",
+      "descriptionMultiple": "این محتوا نیاز به تمام فیلم ها قبل از تکمیل آن دارد.",
       "exitAnyway": "در هر صورت خروج",
       "continueWatching": "ادامه تماشای",
       "remember": "برای این دوره"
@@ -5095,7 +5096,7 @@
       "unansweredQuestions": "به همهٔ سؤال‌ها پاسخ دهید.",
       "unansweredQuestionsWithNames": "به این سؤال‌ها پاسخ نداده‌اید؛ {{questionNames}}",
       "quizAlreadyAnswered": "پاسخ‌های این آزمون قبلاً ثبت شده‌اند.",
-      "lessonAssignmentRequired": "شما به این درس اختصاص داده نمی شود.",
+      "lessonAssignmentRequired": "شما به این محتوا اختصاص داده نمی شود.",
       "quizEvaluationFailed": "تصحیح آزمون انجام نشد. دوباره تلاش کنید.",
       "quizNotAnsweredYet": "هنوز در آزمون شرکت نکرده‌اید.",
       "courseEnrollmentRequired": "شما در این دوره ثبت نام نمی کنید.",
@@ -5124,38 +5125,38 @@
     "audioProgress": {
       "label": "پیشرفت صوتی",
       "completedSummary": "{{completed}} از {{total}} تکمیل‌شده",
-      "overviewAriaLabel": "درس پیشرفت صوتی",
+      "overviewAriaLabel": "محتوا پیشرفت صوتی",
       "segmentAriaLabel": "Audio Audio {{index}} پیشرفت: {{progress}}درصد گوش ها",
-      "requirementSingle": "به تمام ضبط صوتی گوش دهید تا این درس را تکمیل کنید.",
-      "requirementMultiple": "به تمام ضبط های صوتی گوش دهید تا این درس را تکمیل کنید.",
+      "requirementSingle": "به تمام ضبط صوتی گوش دهید تا این محتوا را تکمیل کنید.",
+      "requirementMultiple": "به تمام ضبط های صوتی گوش دهید تا این محتوا را تکمیل کنید.",
       "errors": {
-        "resourceNotFound": "پیشرفت صوتی نمی تواند برای این درس ذخیره شود.",
-        "unsupportedLessonType": "پیشرفت صوتی فقط برای درس های محتوا در دسترس است.",
+        "resourceNotFound": "پیشرفت صوتی نمی تواند برای این محتوا ذخیره شود.",
+        "unsupportedLessonType": "پیشرفت صوتی فقط برای متن و رسانه در دسترس است.",
         "unsupportedBucketSize": "پیشرفت صوتی از یک فاصله ردیابی بدون پشتیبانی استفاده می کند.",
-        "invalidResourceType": "این منبع را نمی توان به عنوان یک ضبط صوتی درس ردیابی کرد.",
-        "accessDenied": "شما دسترسی به به به روز رسانی پیشرفت صوتی برای این درس ندارید."
+        "invalidResourceType": "این منبع را نمی توان به عنوان یک ضبط صوتی محتوا ردیابی کرد.",
+        "accessDenied": "شما دسترسی به به به روز رسانی پیشرفت صوتی برای این محتوا ندارید."
       }
     },
     "requiredAudioLeave": {
       "title": "گوش دادن را قبل از رفتن به پایان برسانید؟",
-      "descriptionSingle": "این درس نیاز به تمام ضبط صدا قبل از تکمیل آن دارد.",
-      "descriptionMultiple": "این درس نیاز به تمام ضبط های صوتی دارد تا قبل از تکمیل آن گوش داده شود.",
+      "descriptionSingle": "این محتوا نیاز به تمام ضبط صدا قبل از تکمیل آن دارد.",
+      "descriptionMultiple": "این محتوا نیاز به تمام ضبط های صوتی دارد تا قبل از تکمیل آن گوش داده شود.",
       "continueListening": "ادامه گوش دادن"
     },
     "requiredMediaLeave": {
       "title": "رسانه های درسی را قبل از ترک کردن به پایان برسانید؟",
-      "description": "این درس نیاز به تمام فیلم های تماشا و تمام ضبط های صوتی قبل از تکمیل آن دارد.",
+      "description": "این محتوا نیاز به تمام فیلم های تماشا و تمام ضبط های صوتی قبل از تکمیل آن دارد.",
       "continue": "ادامه"
     },
     "mediaProgress": {
-      "requirementSingle": "ویدئو را تماشا کنید و به ضبط صوتی گوش دهید تا این درس را تکمیل کنید.",
-      "requirementMultiple": "تمام فیلم ها را تماشا کنید و به تمام ضبط های صوتی گوش دهید تا این درس را تکمیل کنید.",
-      "label": "پیشرفت درس",
+      "requirementSingle": "ویدئو را تماشا کنید و به ضبط صوتی گوش دهید تا این محتوا را تکمیل کنید.",
+      "requirementMultiple": "تمام فیلم ها را تماشا کنید و به تمام ضبط های صوتی گوش دهید تا این محتوا را تکمیل کنید.",
+      "label": "پیشرفت محتوا",
       "overviewAriaLabel": "پیشرفت رسانه ها"
     },
     "navigation": {
-      "previousLesson": "درس قبلی",
-      "nextLesson": "درس بعدی"
+      "previousLesson": "محتوا قبلی",
+      "nextLesson": "محتوا بعدی"
     }
   },
   "studentCourseView": {
@@ -5196,15 +5197,15 @@
         "stopVoiceRecording": "ضبط صدا را متوقف کنید",
         "taskDescription": "شرح وظایف",
         "taskButton": "شرح وظایف",
-        "taskDescriptionEmpty": "هیچ شرح کاری به این درس اضافه نشده است.",
+        "taskDescriptionEmpty": "هیچ شرح کاری به این محتوا اضافه نشده است.",
         "resultButton": "نتیجه",
-        "resultButtonDisabledTooltip": "ابتدا درس را بررسی کنید تا نتیجه خود را ببینید.",
+        "resultButtonDisabledTooltip": "ابتدا محتوا را بررسی کنید تا نتیجه خود را ببینید.",
         "taskDescriptionExpand": "کلیک برای گسترش",
         "taskDescriptionCollapse": "کلیک بر روی فروپاشی",
         "evaluation": {
-          "passedTitle": "درس گذشت",
-          "failedTitle": "درس هایی که نمی گذشت",
-          "passedDescription": "پاسخ شما الزامات این درس را برآورده می کند.",
+          "passedTitle": "محتوا گذشت",
+          "failedTitle": "محتواهایی که نمی گذشت",
+          "passedDescription": "پاسخ شما الزامات این محتوا را برآورده می کند.",
           "failedDescription": "بازخورد را مرور کنید و دوباره سعی کنید زمانی که آماده هستید.",
           "scoreLabel": "امتیاز امتیاز",
           "scoreValue": "{{score}}/{{maxScore}} شرایط ({{percentage}}%)",
@@ -5266,10 +5267,10 @@
             "default": "پیش نمایش پاسخ در اینجا ظاهر خواهد شد."
           }
         },
-        "retakeModalTitle": "آیا مطمئن هستید که می خواهید درس را دوباره بگیرید؟",
-        "retakeModalDescription": "این کار پیشرفت شما را در این درس تنظیم خواهد کرد. این عمل را نمی توان انجام داد.",
+        "retakeModalTitle": "آیا مطمئن هستید که می خواهید محتوا را دوباره بگیرید؟",
+        "retakeModalDescription": "این کار پیشرفت شما را در این محتوا تنظیم خواهد کرد. این عمل را نمی توان انجام داد.",
         "retakeLoadingTitle": "راه اندازی تلاش بعدی خود را",
-        "retakeAccessDenied": "شما می توانید این درس را فقط در صورتی که در دوره ثبت نام کرده اید یا نویسنده دوره هستید، دوباره بگیرید."
+        "retakeAccessDenied": "شما می توانید این محتوا را فقط در صورتی که در دوره ثبت نام کرده اید یا نویسنده دوره هستید، دوباره بگیرید."
       }
     },
     "sideSection": {
@@ -5285,7 +5286,7 @@
         "remainingChapters": "فصل های باقی مانده",
         "completedChapters": "فصل های کامل",
         "noData": "هیچ داده ای",
-        "informationText": "به سرعت جایی را انتخاب کنید که با آخرین درس خود کنار گذاشته اید."
+        "informationText": "به سرعت جایی را انتخاب کنید که با آخرین محتوا خود کنار گذاشته اید."
       },
       "button": {
         "shareCourse": "این دوره را به اشتراک بگذارید",
@@ -5293,7 +5294,7 @@
         "startLearning": "شروع یادگیری",
         "enrollCourse": "ثبت نام به دوره",
         "goToContentCreatorPage": "به صفحه سازنده محتوا بروید",
-        "repeatLessons": "درس های تکراری",
+        "repeatLessons": "محتواهای تکراری",
         "enrollGroups": "گروه های ثبت نام"
       }
     },
@@ -5312,7 +5313,7 @@
       "enter": "حالت یادگیری Enter Learning Mode",
       "exit": "حالت یادگیری خروج",
       "bannerTitle": "شما این دوره را در حالت یادگیری می گیرید",
-      "bannerDescription": "پیشرفت یادگیری شما ردیابی می شود. درس های کامل به سمت اتمام شخصی و آمار دوره شما شمارش می شود.",
+      "bannerDescription": "پیشرفت یادگیری شما ردیابی می شود. محتواهای کامل به سمت اتمام شخصی و آمار دوره شما شمارش می شود.",
       "exitBanner": "حالت یادگیری خروج",
       "learningModeRequired": "حالت یادگیری برای این دوره فعال نیست.",
       "draftCourseTooltip": "این دوره در وضعیت پیش نویس است. شما نمی توانید در آن ثبت نام کنید یا به یادگیری ادامه دهید."
@@ -5367,7 +5368,7 @@
     },
     "other": {
       "enrollmentRequired": "ثبت نام در دوره برای باز کردن.",
-      "purchaseRequired": "این درس را با خرید دوره باز کنید."
+      "purchaseRequired": "این محتوا را با خرید دوره باز کنید."
     }
   },
   "settings": {
@@ -5428,7 +5429,7 @@
       "newUserNotifications": "اعلان های کاربری جدید",
       "newUserNotificationsDescription": "دریافت اعلان زمانی که یک کاربر جدید ایجاد می شود",
       "coursesVisibility": "نشان دادن دوره ها به بازدید کنندگان",
-      "coursesVisibilityDescription": "اجازه دهید افرادی که در فهرست دوره ثبت نام نمی کنند و درس های رایگان باز می کنند.",
+      "coursesVisibilityDescription": "اجازه دهید افرادی که در فهرست دوره ثبت نام نمی کنند و محتواهای رایگان باز می کنند.",
       "modernCourseList": "استفاده از نمای مدرن",
       "modernCourseListDescription": "امکان طراحی لیست دوره جدید با قهرمانان و بخش های برتر",
       "courseListLayout": "لیست مقدماتی",
@@ -5447,19 +5448,19 @@
       "courseDiscussionsDescription": "یک برگه بحث را به هر دوره اضافه می کند که کاربران ثبت نام می توانند سوال، پاسخ و واکنش بپرسند.",
       "calendar": "امکان پذیر کردن تقویم",
       "calendarDescription": "اجازه دهید کاربران وقایع برنامه ریزی شده را در تقویم مشاهده کنند",
-      "liveTraining": "آموزش زنده زنده",
-      "liveTrainingDescription": "اجازه دهید مربیان برنامه ریزی و اجرای جلسات آنلاین زنده. دانش آموزان جلسات آینده را در تقویم خود مشاهده می کنند و در مرورگر به آنها ملحق می شوند.",
+      "liveTraining": "کلاس آنلاین",
+      "liveTrainingDescription": "برای افزودن کلاس به فصل‌های دوره این گزینه را روشن کنید. برگزاری جلسه به یک موتور فعال نیاز دارد.",
       "liveTrainingMaxParallelSessions": "مکس موازی جلسات آموزشی زنده",
       "liveTrainingMaxParallelSessionsDescription": "محدود کردن تعداد جلسات آموزشی زنده در همان زمان می تواند فعال باشد.",
-      "liveTrainingTooltip": "این را تنها زمانی که مستاجر باید از جلسات زنده تحت رهبری مربی استفاده کند، فعال کنید.",
+      "liveTrainingTooltip": "موتور کلاس را در تنظیمات محیط انتخاب کنید.",
       "liveTrainingDisableBlockedTooltip_one": "در حال حاضر شما {{count}} کاربر با نقش مربی آن را به منظور غیرفعال کردن این ویژگی، باز کنید.",
       "liveTrainingDisableBlockedTooltip_other": "در حال حاضر شما {{count}} کاربران با نقش مربی آن ها را به منظور غیرفعال کردن این ویژگی، باز کنید.",
       "finishedCourseNotification": "پایان دوره اطلاع رسانی",
       "finishedCourseNotificationDescription": "دریافت اعلان زمانی که یک کاربر یک دوره را تمام می کند",
       "studentsWithOverdueCourseNotification": "دانش آموزان با اعلان دوره‌های Overdue",
       "studentsWithOverdueCourseNotificationDescription": "دریافت اعلان زمانی که دانش آموزان دوره‌های بیش از حد",
-      "publicCoursePreview": "مشاهده درس قبل از ثبت نام در یک دوره",
-      "publicCoursePreviewDescription": "اجازه می دهد تا به کاربران درس های باز از دوره‌های رایگان قبل از ثبت نام. ردیابی و پیگیری پیشرفت هنوز نیاز به ثبت نام دارد.",
+      "publicCoursePreview": "مشاهده محتوا قبل از ثبت نام در یک دوره",
+      "publicCoursePreviewDescription": "اجازه می دهد تا به کاربران محتواهای باز از دوره‌های رایگان قبل از ثبت نام. ردیابی و پیگیری پیشرفت هنوز نیاز به ثبت نام دارد.",
       "forum": "امکان پذیر کردن انجمن",
       "forumDescription": "اجازه دهید همه افراد در سازمان موضوعات و پاسخ را شروع کنند. کاربران ثبت نام نیز بحث های دوره خود را در آنجا مشاهده می کنند."
     },
@@ -5779,10 +5780,10 @@
     "preview": {
       "title": "Preview Preview Preview",
       "courseTitle": "مقدمه ای بر طراحی",
-      "courseDetails": "12 درس · 3 ساعت",
+      "courseDetails": "12 محتوا · 3 ساعت",
       "badge": "پیشرفت در پیشرفت",
       "overviewTab": "بررسی اجمالی",
-      "lessonsTab": "درس‌ها",
+      "lessonsTab": "محتواها",
       "progress": "پیشرفت",
       "primaryButton": "ادامهٔ یادگیری",
       "outlineButton": "پس انداز برای بعد",
@@ -6018,14 +6019,14 @@
       "remove": "حذف صدا",
       "loading": "دانلود موسیقی متن فیلم Rem ...",
       "error": "صدا نمی تواند بازی کند. دوباره امتحان کنید یا از مرورگر دیگری استفاده کنید.",
-      "invalidType": "یک فایل صوتی MP3، M4A، WAV، Ogg یا WebM را انتخاب کنید. صدا تنها در درس های محتوا پشتیبانی می شود.",
+      "invalidType": "یک فایل صوتی MP3، M4A، WAV، Ogg یا WebM را انتخاب کنید. صدا تنها در متن و رسانه پشتیبانی می شود.",
       "tooLarge": "صدا نباید بزرگتر از {{maxMB}} MB.",
       "uploadFailed": "آپلود صوتی شکست خورد. لطفا دوباره امتحان کنید."
     },
     "dropVisibilityDialog": {
       "title": "انتخاب بازدید از دارایی",
       "description": "دید را برای همه انتخاب کنید {{count}} دارایی های کاهش یافته",
-      "privateInfo": "دارایی های خصوصی فقط برای شما و مدیران در کتابخانه دارایی قابل مشاهده هستند، اما در دسترس دانش آموزان در محتوای درس قرار می گیرند."
+      "privateInfo": "دارایی های خصوصی فقط برای شما و مدیران در کتابخانه دارایی قابل مشاهده هستند، اما در دسترس دانش آموزان در محتوای محتوا قرار می گیرند."
     },
     "uploadDisplayModeDialog": {
       "title": "نحوه نمایش این فایل را انتخاب کنید",
@@ -6135,7 +6136,7 @@
         "other": "دیگر دیگر"
       },
       "entities": {
-        "lesson": "درس",
+        "lesson": "محتوا",
         "articles": "ماده ماده",
         "news": "اخبار"
       },
@@ -6155,8 +6156,8 @@
     "providerInformation": "ارائه دهنده اطلاعات",
     "courses": "دوره‌ها",
     "profile": "پروفایل",
-    "lesson": "درس",
-    "lessonPreview": "پیش‌نمایش درس",
+    "lesson": "محتوا",
+    "lessonPreview": "پیش‌نمایش محتوا",
     "register": "ثبت نام",
     "passwordRecovery": "بازیابی Password Recovery",
     "login": "ورود",
@@ -6980,7 +6981,7 @@
       "sourceCategoryNotFound": "رده بندی دوره منبع یافت نشد",
       "courseNotFound": "دوره ای که پیدا نشد",
       "chapterNotFound": "فصل پیدا نشد",
-      "lessonNotFound": "درس هایی که پیدا نشد",
+      "lessonNotFound": "محتواهایی که پیدا نشد",
       "noTargetTenants": "انتخاب حداقل یک هدف مستاجر",
       "sourceTenantMissing": "منبع ده پیدا نشد",
       "exportedCourseCannotBeSource": "دوره صادرات را نمی توان به عنوان یک منبع استفاده کرد",
@@ -7089,7 +7090,7 @@
       "remove_email_template_language": "زبان قالب ایمیل حذف شد",
       "send_password_reset_email": "ارسال ایمیل Password Resetmail",
       "resend_password_creation_email": "ایمیل ایجاد رمز عبور از",
-      "complete_lesson": "درس تکمیل شده",
+      "complete_lesson": "محتوا تکمیل شده",
       "complete_course": "دوره تکمیل شده",
       "complete_chapter": "فصل تکمیل شده",
       "expire_certificate": "گواهی تایید شده",
@@ -7107,7 +7108,7 @@
       "automation": "اتوماسیون اتوماسیون اتوماسیون اتوماسیون",
       "course": "دوره",
       "chapter": "فصل",
-      "lesson": "درس",
+      "lesson": "محتوا",
       "question": "پرسش",
       "news": "اخبار",
       "article": "ماده ماده",
@@ -7141,8 +7142,8 @@
   "luma": {
     "errors": {
       "invalidBlankAnswerId": "آزمون های تولید شده شامل یک شناسه پاسخ سفید بی اعتبار است. لطفا نسل دوره را دوباره امتحان کنید.",
-      "invalidAiMentorConfiguration": "درس Mentor AI تولید شده شامل یک پیکربندی مربی نامعتبر است. لطفا نسل دوره را دوباره امتحان کنید.",
-      "invalidAiJudgeConfiguration": "درس Mentor AI تولید شده شامل یک پیکربندی ارزیابی نامعتبر است. لطفا نسل دوره را دوباره امتحان کنید."
+      "invalidAiMentorConfiguration": "محتوا Mentor AI تولید شده شامل یک پیکربندی مربی نامعتبر است. لطفا نسل دوره را دوباره امتحان کنید.",
+      "invalidAiJudgeConfiguration": "محتوا Mentor AI تولید شده شامل یک پیکربندی ارزیابی نامعتبر است. لطفا نسل دوره را دوباره امتحان کنید."
     }
   },
   "liveTraining": {
@@ -7161,15 +7162,15 @@
       "hostMustHaveTrainerRole": "میزبان های متعهد باید نقش مربی داشته باشند.",
       "trainerAssignmentForbidden": "شما اجازه ندارید که مربیان خود را اختصاص دهید.",
       "linkNotCreated": "لینک آموزشی زنده نمی تواند ایجاد شود.",
-      "lessonAlreadyLinked": "این درس در حال حاضر دارای یک آموزش زنده مرتبط است.",
+      "lessonAlreadyLinked": "این محتوا در حال حاضر دارای یک آموزش زنده مرتبط است.",
       "invalidLessonLinkMode": "انتخاب کنید که آیا یک آموزش زنده جدید ایجاد کنید یا یک آموزش موجود را پیوند دهید.",
-      "onlyScheduledCanBeLinked": "فقط آموزش های زنده برنامه ریزی شده می توانند با درس ها ارتباط برقرار کنند.",
-      "trainingAlreadyLinkedToLesson": "این آموزش زنده در حال حاضر با یک درس در این دوره مرتبط است.",
-      "lessonOnlyTitleEditable": "فقط عنوان درس را می توان در اینجا ویرایش کرد. آموزش زنده را برای تغییر جزئیات جلسه باز کنید.",
+      "onlyScheduledCanBeLinked": "فقط آموزش های زنده برنامه ریزی شده می توانند با محتواها ارتباط برقرار کنند.",
+      "trainingAlreadyLinkedToLesson": "این آموزش زنده در حال حاضر با یک محتوا در این دوره مرتبط است.",
+      "lessonOnlyTitleEditable": "فقط عنوان محتوای را می توان در اینجا ویرایش کرد. آموزش زنده را برای تغییر جزئیات جلسه باز کنید.",
       "unsupportedLessonLanguage": "این دوره از زبان انتخاب شده پشتیبانی نمی کند.",
-      "baseLanguageAssignmentRequired": "درس های آموزشی زنده باید در زبان پایه دوره اول ایجاد شود.",
-      "invalidLessonType": "فقط درس های آموزشی زنده می توانند تکالیف آموزشی زنده داشته باشند.",
-      "deleteAssignedToLesson": "این آموزش زنده با یک درس مرتبط است. حذف درس اول قبل از حذف آموزش زنده.",
+      "baseLanguageAssignmentRequired": "محتواهای آموزشی زنده باید در زبان پایه دوره اول ایجاد شود.",
+      "invalidLessonType": "فقط محتواهای آموزشی زنده می توانند تکالیف آموزشی زنده داشته باشند.",
+      "deleteAssignedToLesson": "این آموزش زنده با یک محتوا مرتبط است. حذف محتوا اول قبل از حذف آموزش زنده.",
       "liveKitNotConfigured": "LiveKit پیکربندی نشده است.",
       "liveKitRoomNotAvailable": "اتاق LiveKit برای این جلسه در دسترس نیست.",
       "activeSessionUpdateForbidden": "این آموزش زنده را نمی توان تغییر داد در حالی که یک جلسه در حال پیشرفت است.",
@@ -7196,7 +7197,7 @@
     },
     "learningMode": {
       "title": "شما این دوره را در حالت یادگیری می گیرید",
-      "description": "پیشرفت یادگیری شما ردیابی می شود. درس های کامل به سمت اتمام شخصی و آمار دوره شما شمارش می شود.",
+      "description": "پیشرفت یادگیری شما ردیابی می شود. محتواهای کامل به سمت اتمام شخصی و آمار دوره شما شمارش می شود.",
       "enter": "حالت یادگیری Enter Learning Mode",
       "exit": "حالت یادگیری خروج"
     },
@@ -7298,7 +7299,7 @@
       "close": "تنظیمات نویسنده نزدیک",
       "pictureAlt": "تصویر نویسنده",
       "showSection": "بخش نویسنده Show",
-      "showSectionDescription": "نمایش اطلاعات نویسنده در صفحه درس",
+      "showSectionDescription": "نمایش اطلاعات نویسنده در صفحه محتوا",
       "otherCourses": "دوره‌های دیگر"
     },
     "contents": {
@@ -7310,8 +7311,8 @@
       "missingTranslationsDescription": "برخی از مطالب دوره، ترجمه در زبان انتخاب شده را از دست می دهند.",
       "completedChapters_one": "{{count}} فصل تکمیل شده",
       "completedChapters_other": "{{count}} فصل های کامل",
-      "lessons_one": "{{count}} درس",
-      "lessons_other": "{{count}} درس‌ها",
+      "lessons_one": "{{count}} محتوا",
+      "lessons_other": "{{count}} محتوا",
       "showAllChapters": "همه فصل ها را نشان دهید ({{count}} بیشتر)",
       "courseStatistics": "آمار دوره",
       "statisticsDescription": "بررسی پیشرفت دانش آموز و تعامل",
@@ -7325,7 +7326,7 @@
         "content": "محتوا",
         "quiz": "آزمون",
         "aiMentor": "هوش مصنوعی Mentor",
-        "lesson": "درس"
+        "lesson": "محتوا"
       },
       "about": "درباره"
     },
@@ -7340,7 +7341,7 @@
       "language": "زبان",
       "category": "Category",
       "certificate": "CERTIFICATE",
-      "certificateDescription": "پس از اتمام تمام درس ها",
+      "certificateDescription": "پس از اتمام تمام محتواها",
       "configure": "سازنده : Configure",
       "deadline": "پایان نامه مقدماتی",
       "nearestDeadline": "نزدیک ترین مهلت",
@@ -7386,12 +7387,12 @@
       },
       "outlineReady": {
         "status": "آماده برای بررسی",
-        "description": "ابتدا ساختار را تقویت کنید. سپس AI درس ها را می نویسد.",
+        "description": "ابتدا ساختار را تقویت کنید. سپس AI محتواها را می نویسد.",
         "action": "طرح مقدماتی"
       },
       "outlineApproved": {
         "status": "تایید تایید تایید",
-        "description": "هوش مصنوعی درس ها را می نویسد. در اینجا برای بررسی ظاهر خواهد شد."
+        "description": "هوش مصنوعی محتواها را می نویسد. در اینجا برای بررسی ظاهر خواهد شد."
       },
       "approvedNotApplied": {
         "status": "هنوز اعمال نشده است",
@@ -7420,7 +7421,7 @@
       },
       "generating": {
         "status": "پایان دادن پیش نویس",
-        "description": "صبر کنید تا همه درس ها قبل از بررسی این نسخه آماده باشند."
+        "description": "صبر کنید تا همه محتواها قبل از بررسی این نسخه آماده باشند."
       },
       "discarded": {
         "status": "بازی Discarded",
@@ -7432,9 +7433,9 @@
       "retry": "دوباره امتحان کنید",
       "heading": "تغییرات احتمالی",
       "outlineHeading": "برنامه ریزی دوره",
-      "lessonCount": "{{count}} درس‌ها",
-      "lessonCount_one": "{{count}} درس",
-      "lessonCount_other": "{{count}} درس‌ها"
+      "lessonCount": "{{count}} محتوا",
+      "lessonCount_one": "{{count}} محتوا",
+      "lessonCount_other": "{{count}} محتوا"
     },
     "reviewMode": {
       "requestChanges": "تغییرات تقاضا",
@@ -7446,13 +7447,13 @@
       "previously": "پیش از این: {{value}}",
       "summaryLine_one": "{{count}} تغییر هیچ چیز نجات پیدا نمی کند تا زمانی که درخواست کنید",
       "applyingToast": "اعمال تغییرات شما به روز رسانی های برنامه درسی در یک لحظه.",
-      "outlineApprovedToast": "تایید شده هوش مصنوعی درس ها را می نویسد.",
+      "outlineApprovedToast": "تایید شده هوش مصنوعی محتواها را می نویسد.",
       "discardedToast": "تغییراتی که از بین رفته اند دوره شما تغییر نکرده است.",
-      "outlineLessonPending": "این درس پس از تایید طرح نوشته شده است.",
+      "outlineLessonPending": "این محتوا پس از تایید طرح نوشته شده است.",
       "qualityNotes": "یادداشت های کیفیت: {{count}}",
       "summaryLine_other": "{{count}} هیچ چیز ذخیره نمی شود تا زمانی که درخواست کنید",
       "outlineTitle": "دوره مقدماتی",
-      "outlineHint": "ساختار را قبل از شروع نوشتن درس بررسی کنید.",
+      "outlineHint": "ساختار را قبل از شروع نوشتن محتوا بررسی کنید.",
       "detailView": {
         "form": "نسخه Proposed",
         "changes": "آنچه تغییر کرد"
@@ -7476,13 +7477,13 @@
       "pendingHint": "تغییرات قطعی: {{count}}. آنها بعدا در چت می مانند.",
       "courseDetails": "جزئیات دوره",
       "chapterBreadcrumb": "فصل {{number}}",
-      "lessonBreadcrumb": "فصل {{chapter}} · درس {{lesson}}",
+      "lessonBreadcrumb": "فصل {{chapter}} · محتوا {{lesson}}",
       "movedFromChapter": "حرکت از فصل {{number}}",
       "movedFromPosition": "حرکت از فصل {{chapter}}, موقعیت {{position}}.",
       "chapterMovedFrom": "حرکت از موقعیت {{position}}.",
-      "lessonRemovedNotice": "این درس حذف خواهد شد. محتوای فعلی آن در زیر نشان داده شده است.",
-      "chapterRemovedNotice": "این فصل و درس های آن{{count}}حذف خواهد شد.",
-      "noChanges": "هیچ تغییری در این درس وجود ندارد.",
+      "lessonRemovedNotice": "این محتوا حذف خواهد شد. محتوای فعلی آن در زیر نشان داده شده است.",
+      "chapterRemovedNotice": "این فصل و محتواهای آن{{count}}حذف خواهد شد.",
+      "noChanges": "هیچ تغییری در این محتوا وجود ندارد.",
       "titleOnly": "فقط تغییر عنوان.",
       "proposedVersion": "نسخه Proposed",
       "courseTitle": "عنوان دوره",
@@ -7490,10 +7491,10 @@
       "sharedChanges": "این پیشنهاد همچنین شامل تغییرات دیگری نیز می شود.{{count}}آنها با هم تصمیم می گیرند.",
       "requiresOthers": "پذیرش همچنین شامل تغییرات لازم ({{count}}).",
       "undoDecision": "Undo",
-      "selectPrompt": "یک فصل یا درس را انتخاب کنید تا ببینید چه تغییراتی را تجربه می کنید.",
+      "selectPrompt": "یک فصل یا محتوا را انتخاب کنید تا ببینید چه تغییراتی را تجربه می کنید.",
       "changedBlocks": "تغییر بلوک ها: {{count}}",
       "unchangedBlocks": "بلوک های غیر قابل تغییر: {{count}}",
-      "noContent": "این درس هیچ محتوایی ندارد.",
+      "noContent": "این محتوا هیچ محتوایی ندارد.",
       "viewMode": "مقایسه دیدگاه",
       "passScore": "Pass نمره Pass",
       "attempts": "تلاش ها",
@@ -7548,7 +7549,7 @@
       "position": "{{level}}, {{position}} از {{total}}",
       "lowDescription": "پاسخ های سریع برای ویرایش های کوچک و سوالات ساده",
       "mediumDescription": "تعادل سرعت و عمق برای اکثر تغییرات دوره.",
-      "highDescription": "زمان بیشتری برای برنامه ریزی بازسازی های پیچیده و درس های غنی است."
+      "highDescription": "زمان بیشتری برای برنامه ریزی بازسازی های پیچیده و محتواهای غنی است."
     },
     "title": "تولید دوره AI",
     "conversation": {
@@ -7603,8 +7604,8 @@
         "chapters": "فصل ها در پیش نویس: {{count}}",
         "iteration": "Pass Pass {{count}}"
       },
-      "planningLessons": "برنامه ریزی درس ها ...",
-      "writingLesson": "نوشتن یک درس ...",
+      "planningLessons": "برنامه ریزی محتواها ...",
+      "writingLesson": "نوشتن یک محتوا ...",
       "distinctTaskLabel": "{{label}} · {{number}}",
       "readingSources": "خواندن منابع شما ...",
       "creatingVisual": "ایجاد یک تصویر ...",
@@ -7703,13 +7704,13 @@
       "back": "بازگشت"
     },
     "scope": {
-      "lessonCount": "درس: {{count}}",
+      "lessonCount": "محتوا: {{count}}",
       "innerSelected": "انتخاب: {{count}}",
       "label": "هدف",
       "entireCourse": "کل دوره",
       "choose": "انتخاب کنید که چه چیزی را تغییر دهید",
       "selected": "{{count}} انتخاب انتخاب شده",
-      "description": "تمام دوره را برای کار بر روی کل دوره نگه دارید یا فصل ها و درس ها را برای تغییر انتخاب کنید.",
+      "description": "تمام دوره را برای کار بر روی کل دوره نگه دارید یا فصل ها و محتواها را برای تغییر انتخاب کنید.",
       "exactOutlineHint": "طرح های دقیق از طرح در گزینه ها به جای یک هدف دوره استفاده می کنند.",
       "empty": "این دوره هنوز فصل ندارد.",
       "selectBlock": "بلوک انتخاب شده {{number}} از {{title}}",
@@ -7760,7 +7761,7 @@
       "economy": "اقتصاد · پیش نویس سریع",
       "balanced": "متعادل · توصیه می شود",
       "exactHint": "هوش مصنوعی بدون تغییر سفارش خود، ساختار را پر می کند.",
-      "outlineRequired": "یک عنوان را به هر فصل و درس در طرح دقیق قبل از ارسال اضافه کنید."
+      "outlineRequired": "یک عنوان را به هر فصل و محتوا در طرح دقیق قبل از ارسال اضافه کنید."
     },
     "livePreview": {
       "label": "Live Preview",
@@ -7771,7 +7772,7 @@
       "untitled": "پیش نمایش پیش نویس",
       "previewInCurriculum": "پیش نمایش در برنامه درسی",
       "exitToChat": "خروج از چت",
-      "contentPending": "محتوای این درس هنوز تولید نشده است.",
+      "contentPending": "این محتوا هنوز تولید نشده است.",
       "readOnly": "پیش نویس فقط خواندن است تا زمانی که آن را اعمال کنید."
     },
     "openWorkspace": "ویرایش با AI",
@@ -7794,15 +7795,15 @@
       "planStepCount_one": "{{count}} گام گام گام گام",
       "planStepCount_other": "{{count}} گام های گام",
       "stepsComplete": "{{completed}} از {{total}} تکمیل کامل",
-      "lessonsProgress": "{{completed}} از {{total}} درس های کامل",
-      "chapterPlanningProgress": "جزئیات درس برنامه ریزی · {{completed}} از {{total}} فصل های برنامه ریزی",
-      "chapterLessonsProgress": "{{completed}} از {{total}} درس های کامل در این فصل",
-      "chapterLessonCount": "{{count}} درس‌ها",
-      "chapterLessonCount_one": "{{count}} درس",
-      "chapterLessonCount_other": "{{count}} درس‌ها",
+      "lessonsProgress": "{{completed}} از {{total}} محتواهای کامل",
+      "chapterPlanningProgress": "جزئیات محتوا برنامه ریزی · {{completed}} از {{total}} فصل های برنامه ریزی",
+      "chapterLessonsProgress": "{{completed}} از {{total}} محتواهای کامل در این فصل",
+      "chapterLessonCount": "{{count}} محتوا",
+      "chapterLessonCount_one": "{{count}} محتوا",
+      "chapterLessonCount_other": "{{count}} محتوا",
       "chapterContext": "فصل: {{chapter}}",
       "chapterLessonContext": "{{chapter}} · {{lesson}}",
-      "moreLessonsRunning": "+{{count}} درس های بیشتر دویدن",
+      "moreLessonsRunning": "+{{count}} محتوای بیشتر دویدن",
       "moreToolUpdates": "+{{count}} گام های بیشتر",
       "searchQueries": "جستجو Search Ques",
       "moreSearchQueries": "+{{count}} سوالات بیشتر",
@@ -7816,9 +7817,9 @@
       "taskKind": {
         "searchingSources": "منابع جستجو ...",
         "planningCourse": "برنامه ریزی دوره خود را ...",
-        "checkingLesson": "بررسی محتوای درس ...",
+        "checkingLesson": "بررسی محتوای محتوا ...",
         "checkingLessonPlan": "بررسی برنامه درسی ...",
-        "generatingLesson": "ایجاد درس شما ...",
+        "generatingLesson": "ایجاد محتوا شما ...",
         "revisingLesson": "بررسی و بازنویسی مطالب درسی ...",
         "revisingLessonPlan": "بررسی و بازسازی برنامه درسی ...",
         "updatingCourse": "دوره خود را بالا ببرید ...",
@@ -7891,7 +7892,7 @@
       "requiredScopeChange": "نیاز: تغییر دامنه",
       "skipOptionalAsset": "تصویر پرشی",
       "omitFailedPodcast": "Omit پادکست",
-      "podcastFailedTerminal": "این پادکست نمی تواند ایجاد شود. آن را به اعمال درس بدون آن، و یا از AI برای تغییر پیشنهاد بپرسید.",
+      "podcastFailedTerminal": "این پادکست نمی تواند ایجاد شود. آن را به اعمال محتوا بدون آن، و یا از AI برای تغییر پیشنهاد بپرسید.",
       "requiredCannotSkip": "این موضوع رسانه ای مورد نیاز است و نمی توان آن را نادیده گرفت. اگر نمی توان آن را ایجاد کرد، از AI بخواهید که پیشنهاد را تغییر دهد تا نیازی به آن نباشد.",
       "applicationHistory": "تغییرات کاربردی",
       "apply": "درخواست {{id}}",
@@ -7914,16 +7915,16 @@
         "refreshed": "تازه تجدید شده",
         "needs_mapping": "نیاز به انتخاب شما"
       },
-      "completed": "منبع منبع منبع {{oldId}} جایگزین شده با {{replacementId}}. درس هایی که انتخاب نکرده اید، همان طور که بودند باقی مانده اند.",
+      "completed": "منبع منبع منبع {{oldId}} جایگزین شده با {{replacementId}}. محتواهایی که انتخاب نکرده اید، همان طور که بودند باقی مانده اند.",
       "mappingNeeded": "فایل جدید آماده است. قبل از ادامه، با بخش هایی که به عنوان مورد نیاز یا غیر مجاز به بخش در فایل جدید مشخص کرده اید، مطابقت داشته باشید.",
       "affectedTasks": "گام های تحت تاثیر",
       "affectedProposals": "تغییرات موثر",
       "none": "هیچ‌کدام",
       "mappingInstruction": "برای هر بخش، بخش تطبیق را در فایل جدید انتخاب کنید یا قانون را حذف کنید. هیچ تغییری تا زمانی که هر بخش مورد نظر قرار گیرد، رخ نمی دهد.",
-      "lessonTasks": "درس هایی برای بازنویسی",
-      "lessonTasksHint": "درس های انتخاب شده دوباره با استفاده از منبع جدید نوشته می شوند.",
-      "lessonNotEligible": "ابتدا بخش ها را بررسی کنید، سپس این درس را انتخاب کنید.",
-      "lessonFallback": "درس {{taskId}}",
+      "lessonTasks": "محتواهای برای بازنویسی",
+      "lessonTasksHint": "محتواهای انتخاب شده دوباره با استفاده از منبع جدید نوشته می شوند.",
+      "lessonNotEligible": "ابتدا بخش ها را بررسی کنید، سپس این محتوا را انتخاب کنید.",
+      "lessonFallback": "محتوا {{taskId}}",
       "mappingUnavailable": "منبع انتخاب شده یا جایگزینی دیگر در دسترس نیست.",
       "mappingFor": "بخش بخش {{sectionId}}",
       "sectionKind": {
@@ -7957,18 +7958,18 @@
       "exportChanged": "این تغییرات به روز شد. آنها را قبل از درخواست دوباره بررسی کنید.",
       "exportHashMismatch": "این تغییرات را نمی توان قبل از درخواست بررسی کرد. دوباره امتحان کنید.",
       "exportIdentityConflict": "این تغییرات در حال حاضر ارسال شده است. تازه به دیدن آخرین حالت.",
-      "invalidBlockTarget": "تغییر پیشنهادی دیگر متناسب با درس آن نیست. از AI بخواهید آن را به روز کند.",
+      "invalidBlockTarget": "تغییر پیشنهادی دیگر متناسب با محتوا آن نیست. از AI بخواهید آن را به روز کند.",
       "invalidCommand": "این کار نکرد. آخرین نسخه چت شما بازسازی شده است.",
       "invalidExportValue": "برخی تغییرات حاوی مقادیری هستند که البته نمی تواند استفاده کند. از AI بخواهید آنها را به روز کند.",
       "invalidFieldBaseline": "یک رشته پس از بررسی آن ویرایش شد. آخرین نسخه را بررسی کنید.",
-      "invalidMentorMaterial": "برخی از مواد برای درس هوش مصنوعی گم شده است یا شما دیگر به آن دسترسی ندارید.",
+      "invalidMentorMaterial": "برخی از مواد برای محتوا هوش مصنوعی گم شده است یا شما دیگر به آن دسترسی ندارید.",
       "invalidOperations": "بعضی ها پیشنهاد می کنند که تغییرات نمی تواند اعمال شود. از AI بخواهید آنها را به روز کند.",
       "invalidReorder": "سفارش پیشنهادی با دوره فعلی مطابقت ندارد. از AI بخواهید آن را به روز کند.",
       "invalidServiceResponse": "هوش مصنوعی نتیجه ای را برگرداند که نمی تواند مورد استفاده قرار گیرد. دوباره امتحان کنید.",
       "invalidSignatureType": "نوع امضای گواهی پیشنهادی پشتیبانی نمی شود.",
-      "lessonTypeChangeUnsupported": "تغییر یک درس موجود به نوع دیگر پشتیبانی نمی شود.",
-      "mentorJudgeRequired": "یک درس جدید AI Mentor نیاز به درجه بندی معیارهای قبل از آن می تواند اضافه شود.",
-      "mentorPreparationRequired": "درس هوش مصنوعی هنوز آماده است. دوباره در یک لحظه امتحان کنید.",
+      "lessonTypeChangeUnsupported": "تغییر یک محتوا موجود به نوع دیگر پشتیبانی نمی شود.",
+      "mentorJudgeRequired": "یک محتوا جدید AI Mentor نیاز به درجه بندی معیارهای قبل از آن می تواند اضافه شود.",
+      "mentorPreparationRequired": "محتوا هوش مصنوعی هنوز آماده است. دوباره در یک لحظه امتحان کنید.",
       "missingDependency": "برخی تغییرات انتخاب شده نیازمند تغییرات دیگری برای کار هستند. آن ها را هم انتخاب کنید، سپس درخواست کنید.",
       "outboxUnavailable": "این تغییرات را نمی توان نجات داد. دوباره امتحان کنید.",
       "proposalNotReady": "برخی تغییرات هنوز آماده هستند. یک لحظه صبر کنید و دوباره امتحان کنید.",
@@ -8016,8 +8017,8 @@
         "roleplay": "نقش آفرینی"
       },
       "impacts": {
-        "lessonSequence": "دانش آموزان ممکن است نیاز به تکمیل درس در یک دستور مختلف.",
-        "videoCompletion": "درس های ویدئویی ممکن است نیاز به 90٪ پیشرفت برای تکمیل داشته باشد.",
+        "lessonSequence": "دانش آموزان ممکن است نیاز به تکمیل محتوا در یک دستور مختلف.",
+        "videoCompletion": "محتواهای ویدئویی ممکن است نیاز به 90٪ پیشرفت برای تکمیل داشته باشد.",
         "certificateValidity": "گواهینامه های جدید از اعتبار پیشنهادی استفاده خواهند کرد. گواهینامه های موجود تنها زمانی تغییر می کنند که به طور واضح درخواست شده باشند.",
         "existingCertificates": "گواهینامه های فعال موجود و پیشرفت دوره ممکن است تحت تاثیر تغییر اعتبار قرار گیرد."
       },
@@ -8040,20 +8041,20 @@
       "editProposedContent": "دانلود متن متن متن آموزشی Udemy Writing Tale",
       "saveAsNewDraft": "ذخیره سازی به عنوان پیش نویس جدید",
       "operationTypes": {
-        "lessonCreate": "ایجاد درس",
+        "lessonCreate": "ایجاد محتوا",
         "lessonUpdate": "آموزش به روز رسانی",
-        "lessonDelete": "حذف درس",
-        "lessonReorder": "درس های Reorder",
+        "lessonDelete": "حذف محتوا",
+        "lessonReorder": "محتواهای Reorder",
         "chapterCreate": "ایجاد فصل",
         "chapterUpdate": "فصل به روز رسانی",
         "chapterDelete": "فصل حذف",
         "chapterReorder": "Reorder Seasons",
         "metadataUpdate": "جزئیات مقدماتی",
         "settingsUpdate": "تنظیمات Update",
-        "blockReplace": "جایگزین کردن محتوای درس"
+        "blockReplace": "جایگزین کردن محتوای محتوا"
       },
       "unknownChange": "تغییر دوره",
-      "visualAssets": "درس رسانه ها",
+      "visualAssets": "محتوا رسانه ها",
       "visualAssetsDescription": "هر تصویر و پادکست را قبل از درخواست بررسی کنید. شما می توانید رسانه های اختیاری را ترک کنید. رسانه های مورد نیاز باید تایید شوند یا از AI بخواهند که این پیشنهاد را تغییر دهد.",
       "selected": "{{count}} انتخاب انتخاب شده",
       "ready": "آمادگی آماده",
@@ -8064,7 +8065,7 @@
       "purposes": {
         "podcast": "پادکست Podcast",
         "thumbnail": "تصویر بندانگشتی",
-        "lesson": "درس",
+        "lesson": "محتوا",
         "diagram": "Diagram",
         "avatar": "آواتار Avatar",
         "signature": "امضای"
@@ -8074,7 +8075,7 @@
         "identified": "شناسایی شده",
         "unknown": "ناشناخته ناشناخته"
       },
-      "podcastNotReady": "پادکست باید قبل از اینکه بتوانید درس را اعمال کنید، آماده باشد.",
+      "podcastNotReady": "پادکست باید قبل از اینکه بتوانید محتوا را اعمال کنید، آماده باشد.",
       "omitOptionalAsset": "پرداخت دارایی اختیاری {{title}}",
       "omit": "Omit",
       "requiredAssetNotReady": "یک تصویر یا پادکست مورد نیاز آماده نیست. آن را در پنل فعالیت امتحان کنید یا از AI بخواهید که پیشنهاد را تغییر دهد.",
@@ -8132,7 +8133,7 @@
       "warningSummary": "هشدارها ({{count}})",
       "targetFallback": "هدف {{id}}",
       "targetChapter": "فصل {{number}}: {{title}}",
-      "targetLesson": "درس {{chapter}}.{{lesson}}: {{title}}",
+      "targetLesson": "محتوا {{chapter}}.{{lesson}}: {{title}}",
       "targetBlock": "{{lesson}} · Block {{number}}",
       "decisionSummary": {
         "accepted": "پذیرفته شده برای درخواست این دوره به روز نمی شود تا برنامه موفق شود.",
@@ -8153,7 +8154,7 @@
       "removeLearningOutcome": "حذف نتایج یادگیری",
       "preparedThumbnailRetained": "عکس های جدید شامل",
       "remove": "حذف",
-      "requireLessonsInSequence": "درس های مورد نیاز در توالی",
+      "requireLessonsInSequence": "محتواهای مورد نیاز در توالی",
       "showQuizFeedback": "نشان دادن بازخورد آزمون",
       "requireVideoCompletion": "نیاز به تکمیل ویدئو",
       "applyValidityToExistingCertificates": "اعتبار را به گواهینامه های موجود اعمال کنید",
@@ -8165,9 +8166,9 @@
       "preparedCertificateSignatureRetained": "امضای گواهی جدید شامل",
       "photoSingleChoice": "سوال عکس · یک انتخاب",
       "photoMultipleChoice": "سوال عکس · چندین انتخاب",
-      "lessonTitle": "عنوان درس",
-      "lessonDescription": "شرح درس",
-      "quizLessonDescription": "شرح درس مقدماتی",
+      "lessonTitle": "عنوان محتوا",
+      "lessonDescription": "شرح محتوا",
+      "quizLessonDescription": "شرح محتوا مقدماتی",
       "passScore": "نمره Pass (٪)",
       "attemptLimit": "محدودیت تلاش",
       "cooldownHours": "Cooldown (ساعت)",
@@ -8235,10 +8236,10 @@
       "moveChapterUp": "انتقال فصل به بالا",
       "moveChapterDown": "انتقال فصل به پایین",
       "removeChapter": "حذف فصل",
-      "lessonTitle": "درس {{number}} عنوان",
-      "lessonTitlePlaceholder": "عنوان درس",
-      "lessonType": "نوع درس",
-      "removeLesson": "حذف درس"
+      "lessonTitle": "محتوا {{number}} عنوان",
+      "lessonTitlePlaceholder": "عنوان محتوا",
+      "lessonType": "نوع محتوا",
+      "removeLesson": "حذف محتوا"
     }
   },
   "phishing": {
@@ -8423,7 +8424,7 @@
       "apply": "درخواست دوره",
       "period": "دوره محبوب: {{from}} - {{to}} (منطقه زمانی گزارش)",
       "definition": "محبوبیت هر یک از دانش آموز تطبیق دهنده را یک بار در هر دوره شمارش می کند. عدم فعالیت از آخرین فعالیت های ثبت شده در سراسر تاریخ، در محدوده انتخاب شده استفاده می کند. ویرایش محتوا فعالیت های یادگیرنده نیست. آرشیو اتوماتیک نیست.",
-      "limitation": "فعالیت ثبت شده شامل آخرین باز شدن دوره، دوره و تکمیل درس، و آزمون ها (از جمله چرخه های یادگیری قبلی) را ارائه دهید. بازهای قدیمی تر حفظ نمی شوند، بنابراین ممکن است محبوبیت گذشته کم شود. پیش نویس ها و دوره‌های بایگانی شده حذف می شوند. دوره‌های ثبت نشده تنها بدون گروه ظاهر می شوند. آموزش دهنده یا فیلترهای یادگیری انتخاب دوره فقط در این نمودارها اعمال می شود؛ آن را ذخیره یا صادر نمی کند.",
+      "limitation": "فعالیت ثبت شده شامل آخرین باز شدن دوره، دوره و تکمیل محتوا، و آزمون ها (از جمله چرخه های یادگیری قبلی) را ارائه دهید. بازهای قدیمی تر حفظ نمی شوند، بنابراین ممکن است محبوبیت گذشته کم شود. پیش نویس ها و دوره‌های بایگانی شده حذف می شوند. دوره‌های ثبت نشده تنها بدون گروه ظاهر می شوند. آموزش دهنده یا فیلترهای یادگیری انتخاب دوره فقط در این نمودارها اعمال می شود؛ آن را ذخیره یا صادر نمی کند.",
       "periodLabel": "دوره محبوب",
       "custom": "محدوده سفارشی",
       "lastDays_one": "آخرین آخرین {{count}} روز روز",
@@ -9182,9 +9183,9 @@
       "live_training_content": "پیام آموزشی زنده",
       "live_training_link": "لینک آموزشی Live",
       "create_password_link": "ایجاد لینک رمز عبور",
-      "lessonName": "نام درس",
+      "lessonName": "نام محتوا",
       "quizScore": "نمره آزمون (٪)",
-      "lessonUrl": "پیوند درس",
+      "lessonUrl": "پیوند محتوا",
       "newAnswersCount": "پاسخ های جدید",
       "pendingAnswersCount": "پاسخ هایی که منتظر بررسی هستند",
       "gradingQueueUrl": "لینک رده Grading",
@@ -9490,14 +9491,14 @@
       "guidanceNotFound": "راهنمایی هایی که پیدا نشد.",
       "blockingErrorNotFound": "خطایی که پیدا نشد",
       "configurationNotFound": "پیکربندی شرایط تکمیل یافت نشد.",
-      "invalidLessonType": "شرایط تکمیل فقط برای درس های هوش مصنوعی در دسترس است."
+      "invalidLessonType": "شرایط تکمیل فقط برای محتواهای هوش مصنوعی در دسترس است."
     }
   },
   "aiMentorConfiguration": {
     "errors": {
       "translationRequiresNonBaseLanguage": "ترجمه ها فقط می توانند به زبان غیر از زبان پایه دوره ویرایش شوند.",
       "configurationNotFound": "پیکربندی Mentor AI یافت نشد.",
-      "invalidLessonType": "پیکربندی AI Mentor تنها برای درس های AI Mentor در دسترس است.",
+      "invalidLessonType": "پیکربندی AI Mentor تنها برای محتواهای AI Mentor در دسترس است.",
       "invalidGraph": "پیکربندی AI Mentor بی اعتبار است."
     }
   },
@@ -9514,7 +9515,7 @@
     "openSource": "باز در Mentingo",
     "sourceTypes": {
       "course": "دوره",
-      "lesson": "درس",
+      "lesson": "محتوا",
       "user": "شخص شخصی",
       "group": "گروه گروه Group",
       "category": "Category",
@@ -10327,7 +10328,7 @@
       "predefined": "پیش تعریف شده",
       "events": {
         "login": "ورود",
-        "lesson_completed": "درس تکمیل شده",
+        "lesson_completed": "محتوا تکمیل شده",
         "course_completed": "دوره تکمیل شده",
         "quiz_completed": "پایان نامه کامل"
       },
@@ -10461,19 +10462,19 @@
         "thresholdLabels": {
           "count": {
             "login": "تعداد ورودها",
-            "lesson_completed": "تعداد درس های تکمیل شده",
+            "lesson_completed": "تعداد محتواهای تکمیل شده",
             "course_completed": "تعداد دوره‌های تکمیل شده",
             "quiz_completed": "تعداد آزمون های تکمیل شده"
           },
           "streak": {
             "login": "روزهای متوالی با یک ورود",
-            "lesson_completed": "روزهای متوالی با یک درس کامل",
+            "lesson_completed": "روزهای متوالی با یک محتوا کامل",
             "course_completed": "روزهای متوالی با یک دوره کامل",
             "quiz_completed": "روز در یک ردیف با یک آزمون کامل"
           },
           "time_window": {
             "login": "ورودی در پنجره",
-            "lesson_completed": "درس های تکمیل شده در پنجره",
+            "lesson_completed": "محتواهای تکمیل شده در پنجره",
             "course_completed": "دوره‌های تکمیل شده در پنجره",
             "quiz_completed": "پایان نامه ها در پنجره"
           }
@@ -10525,10 +10526,10 @@
     "filters": {
       "status": "وضعیت",
       "course": "دوره",
-      "lesson": "درس",
+      "lesson": "محتوا",
       "student": "دانشجو",
       "allCourses": "همهٔ دوره‌ها",
-      "allLessons": "همه درس ها",
+      "allLessons": "همه محتواها",
       "allStudents": "همه دانش آموزان"
     },
     "status": {
@@ -10538,7 +10539,7 @@
     "columns": {
       "question": "سؤال",
       "course": "دوره",
-      "lesson": "درس",
+      "lesson": "محتوا",
       "student": "فراگیر",
       "submittedAt": "زمان ارسال",
       "status": "وضعیت",
@@ -10727,7 +10728,7 @@
     "avatar": "آواتار Avatar",
     "avatarFor": "آواتار برای {{name}}",
     "selectGroup": "انتخاب گروه {{name}}",
-    "lessonWithTitle": "درس: {{title}}"
+    "lessonWithTitle": "محتوا: {{title}}"
   },
   "discussionNotifications": {
     "preferences": {
@@ -11086,5 +11087,23 @@
       "private": "رویداد خصوصی",
       "untitled": "رویداد بدون حق"
     }
+  },
+  "classroom": {
+    "title": "کلاس آنلاین",
+    "enter": "ورود به کلاس آنلاین",
+    "attendance": "حضور و غیاب",
+    "count": "تعداد محتواها",
+    "present": "حاضر",
+    "absent": "غایب",
+    "pending": "هنوز وارد نشده",
+    "refresh": "به‌روزرسانی",
+    "export": "دریافت اکسل",
+    "warning": "می‌توانید کلاس را زمان‌بندی کنید. برای شروع جلسه، مدیر باید در تنظیمات محیط، LiveKit یا plugNmeet را فعال کند.",
+    "empty": "هنوز جلسه‌ای برای این دوره شروع نشده است.",
+    "error": "گزارش دریافت نشد. دوباره تلاش کنید.",
+    "scope": "مبنای گزارش، دانشجویان فعلی دوره است. فایل اکسل شامل همهٔ افراد گروه انتخابی و جزئیات هر ورود و خروج است.",
+    "trainer": "استادان کلاس",
+    "search": "جست‌وجوی استاد با نام، موبایل، کد ملی یا ایمیل",
+    "none": "استادی پیدا نشد."
   }
 }

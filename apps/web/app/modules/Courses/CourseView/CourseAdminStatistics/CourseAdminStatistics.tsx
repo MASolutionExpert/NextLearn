@@ -1,3 +1,4 @@
+import { AttendanceReport } from "./components/AttendanceReport";
 import { QuizReport } from "./components/QuizReport";
 import { useSearchParams } from "@remix-run/react";
 import { TabsList, TabsTrigger } from "@radix-ui/react-tabs";
@@ -98,6 +99,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
     required: [PERMISSIONS.REPORT_READ, PERMISSIONS.MANAGED_GROUP_RESULTS_READ],
   });
 
+  const [attendanceSearch, setAttendanceSearch] = useState<string>();
   const [groupId, setGroupId] = useState<string | undefined>(undefined);
 
   const [courseStatisticsParams, setCourseStatisticsParams] = useState<CourseStatisticsParams>({});
@@ -290,6 +292,8 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
 
   const getSearchValue = () => {
     switch (activeTab) {
+      case "attendance":
+        return attendanceSearch;
       case "progress":
         return progressSearchParams.search;
       case "quizResults":
@@ -307,6 +311,9 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
 
   const handleTabSearchChange = (name: string, value: FilterValue) => {
     switch (activeTab) {
+      case "attendance":
+        setAttendanceSearch(value as string | undefined);
+        break;
       case "progress":
         handleProgressFilterChange(name, value);
         break;
@@ -412,7 +419,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
         <Tabs id="course-results" value={activeTab} className="h-full scroll-mt-24">
           <div className="flex items-start gap-2 flex-col pb-6">
             <h2 className="h4 text-neutral-950">{t("adminCourseView.statistics.details")}</h2>
-            <div className="flex w-full flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+            <div className="flex w-full flex-col gap-3 2xl:flex-row 2xl:items-center 2xl:justify-between">
               <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:items-center xl:w-auto">
                 <div className="w-full min-w-0 sm:w-[360px]">
                   <SearchFilter
@@ -498,7 +505,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
                   style={statisticsTabsFadeStyle}
                   className={cn(
                     segmentedControlClassName,
-                    "flex w-max [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                    "flex w-max max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
                   )}
                 >
                   {visibleStatisticsTabs.map((tab) => (
@@ -510,6 +517,7 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
                           quizResults: COURSE_STATISTICS_HANDLES.QUIZ_RESULTS_TAB,
                           aiMentorResults: COURSE_STATISTICS_HANDLES.AI_MENTOR_RESULTS_TAB,
                           learningTime: COURSE_STATISTICS_HANDLES.LEARNING_TIME_TAB,
+                          attendance: "course-attendance-tab",
                           certificates: undefined,
                         }[tab]
                       }
@@ -532,6 +540,15 @@ export function CourseAdminStatistics({ course, canManageCourse }: CourseAdminSt
               </div>
             </div>
           </div>
+          <TabsContent value={CourseAdminStatisticsTabs.attendance}>
+            <AttendanceReport
+              key={courseId}
+              courseId={courseId}
+              language={language}
+              groupId={groupId}
+              search={attendanceSearch}
+            />
+          </TabsContent>
           <TabsContent value={CourseAdminStatisticsTabs.progress}>
             <CourseStudentsProgressTable
               courseId={courseId}

@@ -316,7 +316,8 @@ export class LiveTrainingService {
     dbInstance?: DatabasePg,
   ): Promise<UUIDType> {
     this.assertValidSchedule(body.startsAt, body.endsAt);
-    await this.assertOnlineDeliveryConfigured(body.deliveryType);
+    // Course authors can schedule ahead of provisioning. Starting still requires a provider.
+    if (!dbInstance) await this.assertOnlineDeliveryConfigured(body.deliveryType);
 
     const linkedCourseIds = this.getUniqueIds(body.linkedCourseIds);
     const hostUserIds = this.getCreateHostUserIds(currentUser.userId, body.hostUserIds);

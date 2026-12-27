@@ -99,11 +99,12 @@ const SelectLessonType = ({ setContentTypeToDisplay }: SelectLessonTypeProps) =>
                 <div
                   key={handle}
                   data-testid={CURRICULUM_HANDLES.lessonTypeOption(handle)}
-                  className="flex flex-col gap-y-6 rounded-lg border border-neutral-200 px-6 py-4 hover:border-primary-500"
+                  className="flex flex-col min-w-0 gap-y-3 rounded-xl border border-neutral-200 p-4 transition-colors hover:border-primary-500 hover:bg-primary-50/30 focus-visible:ring-2 focus-visible:ring-primary-500"
                   role="button"
                   onClick={() => setContentTypeToDisplay(contentType)}
                   onKeyDown={(event) => {
-                    if (event.key === "Enter") {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
                       setContentTypeToDisplay(contentType);
                     }
                   }}
@@ -116,9 +117,9 @@ const SelectLessonType = ({ setContentTypeToDisplay }: SelectLessonTypeProps) =>
                   )}
                 >
                   {LucideIcon ? (
-                    <LucideIcon className="mb-6 size-8 text-primary-700" aria-hidden="true" />
+                    <LucideIcon className="size-7 text-primary-700" aria-hidden="true" />
                   ) : (
-                    icon && <Icon name={icon} className="mb-6 size-8 text-primary-700" />
+                    icon && <Icon name={icon} className="size-7 text-primary-700" />
                   )}
                   <hgroup className="space-y-3">
                     <div className="flex flex-wrap items-center gap-x-2">

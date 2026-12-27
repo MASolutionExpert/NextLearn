@@ -1,3 +1,4 @@
+import { readAttendance, type AttendanceOptions } from "./attendance";
 import { readQuizReport, type ReportOptions } from "./quiz-report";
 import { Inject, Injectable } from "@nestjs/common";
 import {
@@ -364,6 +365,9 @@ export class CourseStatisticsRepository {
     return totalCount;
   }
 
+  attendance(opts: AttendanceOptions, tenant: string, scope: CourseStatisticsLearnerScope) {
+    return readAttendance(this.db, tenant, scope, opts);
+  }
   quizReport(opts: ReportOptions, tenant: string, scope: CourseStatisticsLearnerScope) {
     return readQuizReport(this.db, tenant, scope, opts);
   }

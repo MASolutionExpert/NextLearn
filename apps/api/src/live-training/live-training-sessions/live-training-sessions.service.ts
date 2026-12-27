@@ -290,7 +290,15 @@ export class LiveTrainingSessionsService {
           await call(
             config,
             "room/create",
-            roomPayload(config, room, liveTraining.title, liveTraining.maxParticipants, callback),
+            roomPayload(
+              config,
+              room,
+              liveTraining.linkedCourses?.length === 1
+                ? liveTraining.linkedCourses[0].title
+                : liveTraining.title,
+              liveTraining.maxParticipants,
+              callback,
+            ),
           )
         ).room_info;
         if (!info?.sid || info.room_id !== room)
@@ -306,7 +314,14 @@ export class LiveTrainingSessionsService {
         const room = await this.liveKitService.createRoom({
           roomName,
           maxParticipants: liveTraining.maxParticipants,
-          metadata: { tenantId: currentUser.tenantId, liveTrainingId, sessionId: session.id },
+          metadata: {
+            ...(liveTraining.linkedCourses?.length === 1
+              ? { title: liveTraining.linkedCourses[0].title }
+              : {}),
+            tenantId: currentUser.tenantId,
+            liveTrainingId,
+            sessionId: session.id,
+          },
         });
         await this.liveTrainingSessionsRepository.activateLiveTrainingSession({
           ...base,
@@ -400,9 +415,18 @@ export class LiveTrainingSessionsService {
     const teacher =
       role === LIVE_TRAINING_PARTICIPANT_ROLES.HOST &&
       currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER);
-    const displayName = teacher
-      ? [user.fullName, "(استاد)"].filter(Boolean).join(" ")
-      : user.fullName;
+    const label = currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN)
+      ? "مدیر"
+      : teacher
+        ? "استاد"
+        : currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR)
+          ? "اپراتور"
+          : role === LIVE_TRAINING_PARTICIPANT_ROLES.HOST
+            ? "میزبان"
+            : currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.STUDENT)
+              ? "دانشجو"
+              : "ناظر";
+    const displayName = [user.fullName, "(" + label + ")"].filter(Boolean).join(" ");
     if (external) {
       const moderator =
         role === LIVE_TRAINING_PARTICIPANT_ROLES.HOST ||
@@ -1291,8 +1315,10 @@ export class LiveTrainingSessionsService {
     currentUser: CurrentUserType,
   ) {
     return (
-      liveTraining.authorId === currentUser.userId ||
-      liveTraining.hostIds.includes(currentUser.userId) ||
+      (liveTraining.authorId === currentUser.userId &&
+        currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_START)) ||
+      (currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
+        liveTraining.hostIds.includes(currentUser.userId)) ||
       currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE)
     );
   }
@@ -1309,8 +1335,10 @@ export class LiveTrainingSessionsService {
     }
 
     if (
-      liveTraining.authorId === currentUser.userId ||
-      liveTraining.hostIds.includes(currentUser.userId)
+      (liveTraining.authorId === currentUser.userId &&
+        currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_START)) ||
+      (currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
+        liveTraining.hostIds.includes(currentUser.userId))
     ) {
       return LIVE_TRAINING_PARTICIPANT_ROLES.HOST;
     }

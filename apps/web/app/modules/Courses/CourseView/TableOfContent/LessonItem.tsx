@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "@remix-run/react";
 import { LESSON_TYPES } from "@repo/shared";
 
@@ -54,6 +55,11 @@ export default function LessonItem({
 }: LessonItemProps) {
   const { data: currentUser } = useCurrentUser();
   const { course, isCourseStudentModeActive, isPreviewMode } = useCourseAccessProvider();
+  const { t } = useTranslation();
+  const room =
+    lesson.type === LESSON_TYPES.LIVE_TRAINING && lesson.liveTrainingId && currentUser
+      ? "/live-training/" + lesson.liveTrainingId + "/room"
+      : null;
   const isPublicVisitor = !currentUser;
   const hasPublicVisitorAccess =
     isPublicVisitor && isFreemiumChapter && lesson.type === LESSON_TYPES.CONTENT;
@@ -62,7 +68,9 @@ export default function LessonItem({
     (!isPublicVisitor &&
       (isFreemiumChapter || Boolean(course.enrolled) || isCourseStudentModeActive));
   const canOpenLesson =
-    (isPreviewMode && !isPublicVisitor) || (hasCourseLearningAccess && lesson.hasAccess);
+    Boolean(room && (isAdminExperience || !course.enrolled)) ||
+    (isPreviewMode && !isPublicVisitor) ||
+    (hasCourseLearningAccess && lesson.hasAccess);
   const lessonStatus = canOpenLesson ? lesson.status : LESSON_PROGRESS_STATUSES.BLOCKED;
   const lessonContent = (
     <>
@@ -72,6 +80,11 @@ export default function LessonItem({
       <div className="min-w-0 flex-1">
         <p className="text-base font-medium leading-relaxed text-neutral-950 transition-colors group-hover/lesson:text-primary-700 md:text-sm">
           {lesson.title}
+          {room && canOpenLesson && lesson.title !== t("classroom.enter") && (
+            <span className="block text-xs font-medium text-primary-700">
+              {t("classroom.enter")}
+            </span>
+          )}
         </p>
       </div>
       {!isAdminExperience && <LessonStatusIcon status={lessonStatus} />}
@@ -89,7 +102,7 @@ export default function LessonItem({
   return (
     <div>
       {canOpenLesson ? (
-        <Link to={`/course/${courseSlug}/lesson/${lesson.id}`} className={lessonClassName}>
+        <Link to={room ?? `/course/${courseSlug}/lesson/${lesson.id}`} className={lessonClassName}>
           {lessonContent}
         </Link>
       ) : (

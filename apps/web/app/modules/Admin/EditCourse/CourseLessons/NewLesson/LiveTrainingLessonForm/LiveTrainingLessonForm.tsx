@@ -52,6 +52,13 @@ export function LiveTrainingLessonForm({
     formMode,
     isPending,
     isLoadingScheduledLiveTrainings,
+    canSelectTrainer,
+    trainerSearch,
+    setTrainerSearch,
+    trainers,
+    setTrainers,
+    trainerResults,
+    engineMissing,
     isOnlineDeliveryAvailable,
     liveTrainingFormFieldErrors,
     liveTrainingFormError,
@@ -115,6 +122,13 @@ export function LiveTrainingLessonForm({
               onSubmit={form.handleSubmit(isEditMode ? onSubmitEdit : onSubmit)}
               className="flex flex-col gap-y-6"
             >
+              {engineMissing &&
+                shouldShowAssignmentTabs &&
+                liveTrainingFormState.deliveryType === "online" && (
+                  <p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+                    {t("classroom.warning")}
+                  </p>
+                )}
               <FormTextField
                 data-testid={LIVE_TRAINING_LESSON_FORM_HANDLES.TITLE_INPUT}
                 name="title"
@@ -202,6 +216,59 @@ export function LiveTrainingLessonForm({
                             portalledDatePicker
                             isOnlineDeliveryAvailable={isOnlineDeliveryAvailable}
                           />
+                          {canSelectTrainer && (
+                            <div className="grid min-w-0 gap-2 rounded-lg border p-3">
+                              <label className="grid gap-2 text-sm font-medium">
+                                {t("classroom.trainer")}
+                                <input
+                                  type="search"
+                                  className="min-w-0 rounded-md border p-2"
+                                  value={trainerSearch}
+                                  placeholder={t("classroom.search")}
+                                  onChange={(e) => setTrainerSearch(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter") e.preventDefault();
+                                  }}
+                                />
+                              </label>
+                              <div className="flex flex-wrap gap-2">
+                                {trainers.map((x) => (
+                                  <Button
+                                    type="button"
+                                    key={x.id}
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() =>
+                                      setTrainers((old) => old.filter((y) => x.id !== y.id))
+                                    }
+                                  >
+                                    {x.name} ×
+                                  </Button>
+                                ))}
+                              </div>
+                              {trainerResults?.length === 0 && (
+                                <p className="text-sm">{t("classroom.none")}</p>
+                              )}
+                              {trainerResults
+                                ?.filter((x) => !trainers.some((y) => y.id === x.id))
+                                .map((x) => (
+                                  <button
+                                    type="button"
+                                    key={x.id}
+                                    className="truncate rounded-md p-2 text-start hover:bg-neutral-100"
+                                    onClick={() => {
+                                      setTrainers((old) => [
+                                        ...old,
+                                        { id: x.id, name: x.firstName + " " + x.lastName },
+                                      ]);
+                                      setTrainerSearch("");
+                                    }}
+                                  >
+                                    + {x.firstName} {x.lastName} <bdi>{x.email}</bdi>
+                                  </button>
+                                ))}
+                            </div>
+                          )}
                           {liveTrainingFormError && (
                             <p className="text-sm font-medium text-error-600">
                               {liveTrainingFormError}

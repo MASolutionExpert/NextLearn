@@ -135,6 +135,17 @@ export class CourseStatisticsService {
     };
   }
 
+  async attendance(
+    opts: import("src/courses/statistics/attendance").AttendanceOptions,
+    user: CurrentUserType,
+  ) {
+    await this.assertCanViewCourseStatistics(opts.courseId, user);
+    return this.courseStatisticsRepository.attendance(
+      opts,
+      user.tenantId,
+      await this.getCourseStatisticsLearnerScope(opts.groupId, user),
+    );
+  }
   async quizReport(
     opts: import("src/courses/statistics/quiz-report").ReportOptions,
     user: CurrentUserType,

@@ -47,7 +47,9 @@
     "missing": "No national ID on file. Enter the ten digits including leading zeros.",
     "file": "Include nationalId and phone. Email and password are optional. Protect files containing passwords. Missing leading zeros are restored during import."
   },
-  "directoryEdit": { "edit": "Edit user" },
+  "directoryEdit": {
+    "edit": "Edit user"
+  },
   "sms": {
     "title": "Kavenegar SMS",
     "description": "Connect Kavenegar for text messages and configure a verification template.",
@@ -286,7 +288,7 @@
     }
   },
   "courseRepetition": {
-    "lessonProgress": "Reprise : {{completed}} sur {{total}} leçons",
+    "lessonProgress": "Reprise : {{completed}} sur {{total}} contenus",
     "repeat": "Reprendre le cours",
     "setting": "Autoriser la reprise du cours",
     "settingDescription": "Les participants peuvent reprendre un cours terminé avec une nouvelle progression.",
@@ -331,8 +333,8 @@
     "platformLogo": "Logo de la plateforme",
     "title": "Connecter {{clientName}} à Mentingo ?",
     "description": "Cet assistant peut utiliser Mentingo selon vos autorisations actuelles.",
-    "searchDescription": "Autorisez cet assistant à rechercher les informations accessibles sur les cours, les articles de connaissances, les actualités et les questions-réponses, et à fournir des liens vers Mentingo. Il ne peut pas modifier le contenu, récupérer le contenu des leçons ni utiliser les outils d’administration.",
-    "studentDescription": "Accès apprenant en lecture seule : rechercher des cours et des leçons, parcourir les chapitres et lire les textes des leçons des cours publics gratuits, ou des cours publics et privés auxquels ce compte est activement inscrit. Les informations sur les cours publics payants restent visibles. Les administrateurs suivent les mêmes règles. Aucun brouillon, cours archivé, modification, réponse aux quiz, instruction IA ni URL de fichier. Les articles, actualités et questions-réponses publiés sont également disponibles. Tous les utilisateurs Slack partagent l’accès apprenant du compte connecté.",
+    "searchDescription": "Autorisez cet assistant à rechercher les informations accessibles sur les cours, les articles de connaissances, les actualités et les questions-réponses, et à fournir des liens vers Mentingo. Il ne peut pas modifier le contenu, récupérer le contenu des contenus ni utiliser les outils d’administration.",
+    "studentDescription": "Accès apprenant en lecture seule : rechercher des cours et des contenus, parcourir les chapitres et lire les textes des contenus des cours publics gratuits, ou des cours publics et privés auxquels ce compte est activement inscrit. Les informations sur les cours publics payants restent visibles. Les administrateurs suivent les mêmes règles. Aucun brouillon, cours archivé, modification, réponse aux quiz, instruction IA ni URL de fichier. Les articles, actualités et questions-réponses publiés sont également disponibles. Tous les utilisateurs Slack partagent l’accès apprenant du compte connecté.",
     "accountDescription": "Autorisez cet assistant à utiliser les outils Mentingo disponibles pour votre compte, y compris la lecture et les modifications. Vos autorisations actuelles et les paramètres de votre organisation restent applicables. Vérifiez le compte et l’adresse de redirection avant d’autoriser l’accès.",
     "explicitDescription": "Vérifiez les autorisations demandées ci-dessous. Elles limitent l’assistant dans les droits de votre compte ; la lecture via les outils de gestion peut inclure des brouillons et des données administratives.",
     "requestedScopes": "Autorisations demandées",
@@ -427,7 +429,7 @@
     "source": "Cours",
     "view": "Voir la conversation",
     "title": "Conversations IA",
-    "description": "Consultez les sessions de pratique et les leçons avec le mentor IA.",
+    "description": "Consultez les sessions de pratique et les contenus avec le mentor IA.",
     "owner": "Utilisateur",
     "loading": "Chargement…",
     "retry": "Réessayer",
@@ -457,7 +459,7 @@
     "empty": "Aucune conversation pour le moment.",
     "types": {
       "practice": "Session de pratique",
-      "ai-mentor": "Leçon avec le mentor IA",
+      "ai-mentor": "Contenu avec le mentor IA",
       "assistant": "Assistant"
     },
     "statuses": {
@@ -835,7 +837,7 @@
         },
         "gamification": {
           "description": "Votre niveau, vos XP et vos derniers succès",
-          "empty": "Terminez des leçons et des cours pour obtenir votre premier succès.",
+          "empty": "Terminez des contenus et des cours pour obtenir votre premier succès.",
           "recentRewards": "Succès récents"
         }
       },
@@ -1039,7 +1041,7 @@
       "globalSettingsNotFound": "Paramètres globaux introuvables",
       "somethingWentWrong": "Une erreur est survenue...",
       "notFound": "Ressource introuvable",
-      "lessonAccessDenied": "Vous n'avez pas la permission d'accéder à cette leçon.",
+      "lessonAccessDenied": "Vous n'avez pas la permission d'accéder à cette contenu.",
       "tooManyRequests": "Trop de requêtes. Réessayez dans {{seconds}} secondes.",
       "invalidRequest": "Requête invalide.",
       "courseAccessDenied": "Vous n'avez pas accès à ce cours."
@@ -1072,7 +1074,7 @@
       "ai_mentor": "AI Mentor",
       "embed": "Contenu intégré",
       "scorm": "SCORM",
-      "live_training": "Formation en direct"
+      "live_training": "Classe en ligne"
     },
     "error": {
       "somethingWentWrong": "Oups ! Quelque chose s'est mal passé.",
@@ -1136,8 +1138,8 @@
     }
   },
   "lessons": {
-    "sequenceUpdatedSuccessfully": "L'ordre des leçons a bien été mis à jour",
-    "sequenceUpdateFailed": "Impossible de mettre à jour l'ordre des leçons",
+    "sequenceUpdatedSuccessfully": "L'ordre des contenus a bien été mis à jour",
+    "sequenceUpdateFailed": "Impossible de mettre à jour l'ordre des contenus",
     "quizFeedbackUpdatedSuccessfully": "Option \"Commentaires sur le quiz\" mise à jour avec succès",
     "quizFeedbackUpdateFailed": "Échec de la mise à jour de l'option « Commentaires sur le quiz »",
     "videoCompletionTrackingUpdatedSuccessfully": "Option « Suivi de l'achèvement de la vidéo » mise à jour avec succès",
@@ -1250,7 +1252,7 @@
     },
     "importFailure": {
       "courseDescription": "Le cours a été supprimé car le package SCORM n'a pas pu être importé.",
-      "lessonDescription": "La leçon ou le package SCORM a été supprimé car le package n'a pas pu être importé."
+      "lessonDescription": "La contenu ou le package SCORM a été supprimé car le package n'a pas pu être importé."
     },
     "importProcessing": {
       "description": "Le package est toujours en cours d'importation. Vous pouvez continuer à travailler jusqu'à la fin."
@@ -1280,7 +1282,7 @@
       "uploadIncomplete": "Le téléchargement SCORM est incomplet.",
       "uploadSessionNotFound": "La session de téléchargement SCORM est introuvable.",
       "uploadForbidden": "Ce téléchargement SCORM n'appartient pas à l'utilisateur actuel.",
-      "packageAlreadyAttached": "Cette leçon SCORM contient déjà un package pour la langue sélectionnée.",
+      "packageAlreadyAttached": "Cette contenu SCORM contient déjà un package pour la langue sélectionnée.",
       "invalidPackagePath": "Le package SCORM contient un chemin de fichier non valide.",
       "externalPackagePath": "Le package SCORM contient un chemin de fichier externe.",
       "importFailed": "L'importation du package SCORM a échoué.",
@@ -1346,9 +1348,9 @@
     "lesson": {
       "packageSection": "Package SCORM",
       "packageAttached": "Package SCORM joint",
-      "packageLocked": "Ce package ne peut pas être remplacé une fois la leçon créée.",
+      "packageLocked": "Ce package ne peut pas être remplacé une fois la contenu créée.",
       "importNotice": "L’importation de gros packages SCORM peut prendre quelques minutes. Gardez cette page ouverte jusqu'à la fin du téléchargement.",
-      "replacePackageTooltip": "Si vous souhaitez ajouter un autre package SCORM, supprimez cette leçon et créez-en une nouvelle.",
+      "replacePackageTooltip": "Si vous souhaitez ajouter un autre package SCORM, supprimez cette contenu et créez-en une nouvelle.",
       "languagePackageTooltip": "Importez un package SCORM pour la langue sélectionnée. Les packages existants ne peuvent pas être remplacés.",
       "validation": {
         "titleRequired": "Le titre est requis",
@@ -1364,7 +1366,7 @@
     "subtitle": "Choisissez comment créer votre cours.",
     "standard": {
       "title": "Norme",
-      "description": "Créez un cours avec le programme d'études, les leçons, les quiz et les paramètres intégrés."
+      "description": "Créez un cours avec le programme d'études, les contenus, les quiz et les paramètres intégrés."
     },
     "ai": {
       "title": "Créer avec l’IA",
@@ -1920,8 +1922,8 @@
     "deleteDialog": {
       "title": "Supprimer la formation en direct ?",
       "description": "Cela annulera la formation en direct et la supprimera du calendrier. Cette action ne peut pas être annulée.",
-      "assignedToLessonsDescription": "Cette formation en direct est liée à {{count}} leçon. Supprimez d'abord la leçon associée avant de supprimer la formation en direct.",
-      "assignedToLessonsDescription_plural": "Cette formation en direct est liée à {{count}} leçons. Supprimez d'abord les leçons associées avant de supprimer la formation en direct.",
+      "assignedToLessonsDescription": "Cette formation en direct est liée à {{count}} contenu. Supprimez d'abord la contenu associée avant de supprimer la formation en direct.",
+      "assignedToLessonsDescription_plural": "Cette formation en direct est liée à {{count}} contenus. Supprimez d'abord les contenus associées avant de supprimer la formation en direct.",
       "toast": {
         "success": "Formation en direct supprimée avec succès."
       }
@@ -2011,7 +2013,7 @@
     "searchInDescriptionWithAi": "Saisissez un titre pour y accéder directement, ou décrivez votre besoin et recherchez avec l’IA.",
     "types": {
       "course": "Cours",
-      "lesson": "Leçon",
+      "lesson": "Contenu",
       "learningPath": "Parcours de développement",
       "news": "Actualité",
       "article": "Article",
@@ -2030,7 +2032,7 @@
       "availableCourses": "Cours disponibles",
       "noSearchResults": "Aucun résultat de recherche pour :",
       "announcements": "Annonces",
-      "lessons": "Leçons",
+      "lessons": "Contenus",
       "learningPaths": "Parcours de développement",
       "news": "Actualités",
       "articles": "Articles",
@@ -2360,13 +2362,13 @@
       "avgQuizCompletionPercentage": "Taux moyen de progression des cours (%)",
       "noData": "Aucune donnée",
       "courses": "Cours",
-      "lessons": "Leçons",
+      "lessons": "Contenus",
       "completed": "Terminé",
       "started": "Commencé",
       "noDataAvailable": "Aucune donnée disponible",
       "rates": "Tarifs",
       "numberOf": "Nombre de",
-      "noLessonsToContinue": "Aucune leçon à poursuivre pour le moment.",
+      "noLessonsToContinue": "Aucune contenu à poursuivre pour le moment.",
       "continueLearning": "Poursuivre l'apprentissage dans :"
     }
   },
@@ -2383,7 +2385,7 @@
     "header": "Bienvenue,",
     "other": {
       "courseCompletionPercentage": "Pourcentage d'achèvement des cours",
-      "conversionsAfterFreemiumLesson": "Conversions après la leçon Freemium",
+      "conversionsAfterFreemiumLesson": "Conversions après la contenu Freemium",
       "avgQuizScore": "Score moyen aux quiz",
       "purchasedCourse": "Cours acheté",
       "remainedOnFreemium": "Resté sur Freemium",
@@ -3348,7 +3350,7 @@
         "course": "Cours introuvable.",
         "category": "Catégorie introuvable.",
         "chapter": "Chapitre introuvable.",
-        "lesson": "Leçon introuvable.",
+        "lesson": "Contenu introuvable.",
         "author": "Auteur du cours introuvable."
       },
       "forbidden": {
@@ -3368,12 +3370,12 @@
       },
       "lesson": {
         "customTtsReferenceRequired": "Une référence TTS personnalisée est requise pour le mode vocal personnalisé.",
-        "aiMentorCreateFailed": "Échec de la création de la leçon AI Mentor.",
+        "aiMentorCreateFailed": "Échec de la création de la contenu AI Mentor.",
         "questionsRequired": "Au moins une question est requise.",
-        "quizCreateFailed": "Échec de la création d'une leçon de quiz.",
+        "quizCreateFailed": "Échec de la création d'une contenu de quiz.",
         "optionUpdateFailed": "Échec de la mise à jour de l'option du quiz.",
         "optionInsertFailed": "Échec de l'ajout de l'option de quiz.",
-        "embedCreateFailed": "Échec de la création de la leçon d'intégration.",
+        "embedCreateFailed": "Échec de la création de la contenu d'intégration.",
         "signedUrlDownloadFailed": "Échec du téléchargement du fichier à partir de l'URL signée."
       },
       "media": {
@@ -3405,7 +3407,7 @@
       "DESIGNING_LESSON_BLUEPRINTS": "Concevoir des plans de cours...",
       "FINALIZING_COURSE_STRUCTURE": "Finalisation de la structure des cours...",
       "PREPARING_FINAL_COURSE_SHELL": "Préparation du shell final du cours...",
-      "FINALIZING_LESSON_PAYLOADS": "Finalisation des charges utiles de la leçon...",
+      "FINALIZING_LESSON_PAYLOADS": "Finalisation des charges utiles de la contenu...",
       "COURSE_FINISHED": "Sauvegarde du cours généré...",
       "WRITING_RESPONSE": "Rédaction de la réponse...",
       "WAITING_FOR_CONFIRMATION": "En attente de votre confirmation...",
@@ -3417,10 +3419,10 @@
       "exitDialogTitle": "Quitter cette page ?",
       "exitWarning": "La génération de cours est en cours. Êtes-vous sûr de vouloir quitter cette page ?",
       "finishedTitle": "Génération de cours terminée",
-      "finishedDescription": "Vos chapitres et leçons sont prêts à être révisés.",
+      "finishedDescription": "Vos chapitres et contenus sont prêts à être révisés.",
       "preparingStructure": "Préparation de la structure des chapitres...",
       "syncProcessingTitle": "Finalisation du cours généré",
-      "syncProcessingDescription": "Nous enregistrons les chapitres, leçons, quiz et ressources générés. Vous pourrez revoir le cours une fois celui-ci terminé.",
+      "syncProcessingDescription": "Nous enregistrons les chapitres, contenus, quiz et ressources générés. Vous pourrez revoir le cours une fois celui-ci terminé.",
       "syncProcessingAction": "Traitement...",
       "syncFailedTitle": "La synchronisation du cours généré a échoué",
       "syncFailedDescription": "Une erreur s'est produite lors de l'enregistrement du cours généré.",
@@ -3522,13 +3524,13 @@
         "certificatePreviewStudentName": "Nom de l'apprenant",
         "certificatePreviewCourseName": "Nom du cours",
         "enforceLessonSequence": "Appliquer la séquence de cours",
-        "requireSequentialLessons": "Exiger des apprenants qu'ils terminent les leçons afin",
+        "requireSequentialLessons": "Exiger des apprenants qu'ils terminent les contenus afin",
         "quizRetake": "Autoriser de nouvelles tentatives",
         "quizRetakeHint": "Si désactivé, une seule tentative est possible. Sinon, les limites et délais du quiz s’appliquent.",
         "enableQuizFeedback": "Commentaires sur le quiz",
         "enableQuizFeedbackDescription": "Après avoir soumis le quiz, l'apprenant verra quelles réponses étaient correctes, incorrectes ou sans réponse.",
         "enableVideoCompletionTracking": "Suivi de l'achèvement de la vidéo",
-        "enableVideoCompletionTrackingDescription": "Exigez des apprenants qu'ils regardent au moins 90 % de chaque vidéo d'une leçon avant qu'elle ne soit marquée comme terminée.",
+        "enableVideoCompletionTrackingDescription": "Exigez des apprenants qu'ils regardent au moins 90 % de chaque vidéo d'une contenu avant qu'elle ne soit marquée comme terminée.",
         "archiveCourseDescription": "L'archivage masque le cours dans le catalogue et empêche les nouvelles auto-inscriptions. Les apprenants déjà inscrits conservent leur accès.",
         "archiveCourseTitle": "Archiver le cours",
         "archivedCourseTitle": "Cours archivé",
@@ -3537,7 +3539,7 @@
         "fallbackLanguageWarningDescription": "Certains champs de cette version linguistique sont vides. À ces endroits, les apprenants verront le contenu de la langue par défaut jusqu'à ce que vous ajoutiez des traductions.",
         "baseLanguageTooltip": "Vous ne pouvez pas modifier ou supprimer cette langue. C'est la valeur par défaut et fera toujours partie du cours.",
         "enableAudioCompletionTracking": "Suivi de l'achèvement de l'audio",
-        "enableAudioCompletionTrackingDescription": "Exigez des apprenants qu'ils écoutent au moins 90 % de chaque enregistrement audio d'une leçon avant qu'elle ne soit marquée comme terminée."
+        "enableAudioCompletionTrackingDescription": "Exigez des apprenants qu'ils écoutent au moins 90 % de chaque enregistrement audio d'une contenu avant qu'elle ne soit marquée comme terminée."
       },
       "validation": {
         "titleMinLength": "Le titre doit comporter au moins 2 caractères.",
@@ -3573,20 +3575,20 @@
         "subHeader": "Utilisez le panneau de gauche pour créer de nouveaux chapitres ou mettre à jour les chapitres existants"
       },
       "other": {
-        "lessonNumber": "Nombre de leçons",
+        "lessonNumber": "Nombre de contenus",
         "chapter": "Chapitre",
-        "lesson": "Leçon",
+        "lesson": "Contenu",
         "edit": "Modifier",
         "create": "Créer",
         "resources": "Ressources",
         "removeContentQuestionBody": "Cela supprimera la question du quiz",
         "removeContentBody": "Cela supprimera toutes les données fournies, y compris les médias téléchargés.",
-        "removeContentLesson": "Êtes-vous sûr de vouloir supprimer cette leçon de contenu du chapitre ?",
-        "removeQuizLesson": "Êtes-vous sûr de vouloir supprimer cette leçon de quiz du chapitre ?",
-        "removeAiMentorLesson": "Êtes-vous sûr de vouloir supprimer cette leçon AI Mentor du chapitre ?",
-        "removeEmbedLesson": "Êtes-vous sûr de vouloir supprimer cette leçon intégrée du chapitre ?",
-        "removeScormLesson": "Êtes-vous sûr de vouloir supprimer cette leçon SCORM du chapitre ?",
-        "removeLiveTrainingLesson": "Êtes-vous sûr de vouloir supprimer cette leçon de formation en direct du chapitre ?",
+        "removeContentLesson": "Êtes-vous sûr de vouloir supprimer cette contenu de contenu du chapitre ?",
+        "removeQuizLesson": "Êtes-vous sûr de vouloir supprimer cette contenu de quiz du chapitre ?",
+        "removeAiMentorLesson": "Êtes-vous sûr de vouloir supprimer cette contenu AI Mentor du chapitre ?",
+        "removeEmbedLesson": "Êtes-vous sûr de vouloir supprimer cette contenu intégrée du chapitre ?",
+        "removeScormLesson": "Êtes-vous sûr de vouloir supprimer cette contenu SCORM du chapitre ?",
+        "removeLiveTrainingLesson": "Êtes-vous sûr de vouloir supprimer cette contenu de formation en direct du chapitre ?",
         "removeChapter": "Êtes-vous sûr de vouloir supprimer ce chapitre ?",
         "removeQuestion": "Êtes-vous sûr de vouloir supprimer la question ?",
         "removeContent": "Etes-vous sûr de vouloir supprimer du contenu ?"
@@ -3608,7 +3610,7 @@
           "title": "Titre"
         },
         "errors": {
-          "freemiumRequiresContentLessons": "Seuls les chapitres comportant des leçons de contenu peuvent être rendus gratuits ou publics.",
+          "freemiumRequiresContentLessons": "Seuls les chapitres comportant des contenus de contenu peuvent être rendus gratuits ou publics.",
           "publicRequiresCourseAccess": "Activez l'accès aux cours pour les visiteurs dans les paramètres de la plateforme afin de rendre publics les chapitres des cours gratuits."
         },
         "other": {
@@ -3630,7 +3632,7 @@
           "addResource": "Ajouter une ressource",
           "removeResource": "Supprimer la ressource",
           "uploadFiles": "Importer des fichiers",
-          "addLessonDisabledTooltip": "Pour créer une leçon, vous devez être dans la langue de base."
+          "addLessonDisabledTooltip": "Pour créer une contenu, vous devez être dans la langue de base."
         },
         "breadcrumbs": {
           "back": "Retour"
@@ -3707,39 +3709,39 @@
           "optionFeedbackMaxLength": "Le commentaire peut contenir au maximum {{max}} caractères"
         },
         "toast": {
-          "lessonDisplayOrderUpdatedSuccessfully": "L'ordre d'affichage des leçons a été mis à jour avec succès",
+          "lessonDisplayOrderUpdatedSuccessfully": "L'ordre d'affichage des contenus a été mis à jour avec succès",
           "errorWhileUpdating": "Une erreur s'est produite lors de la mise à jour.",
           "unexpectedError": "Une erreur inattendue s'est produite.",
-          "lessonCreatedSuccessfully": "Leçon créée avec succès",
+          "lessonCreatedSuccessfully": "Contenu créé.",
           "fileLessonCreatedSuccessfully": "Élément de fichier créé avec succès",
-          "contentLessonCreatedSuccessfully": "Leçon de contenu créée avec succès",
-          "scormLessonCreatedSuccessfully": "Leçon SCORM créée avec succès",
+          "contentLessonCreatedSuccessfully": "Contenu de contenu créée avec succès",
+          "scormLessonCreatedSuccessfully": "Contenu SCORM créée avec succès",
           "scormLessonPackageAttachedSuccessfully": "Package SCORM attaché avec succès",
           "quizLessonCreatedSuccessfully": "Quiz créé avec succès",
-          "aiMentorLessonCreatedSuccessfully": "Leçon AI Mentor créée avec succès",
-          "liveTrainingLessonCreated": "Leçon de formation en direct créée avec succès",
-          "liveTrainingLessonUpdated": "Leçon de formation en direct mise à jour avec succès",
+          "aiMentorLessonCreatedSuccessfully": "Contenu AI Mentor créée avec succès",
+          "liveTrainingLessonCreated": "Contenu de formation en direct créée avec succès",
+          "liveTrainingLessonUpdated": "Contenu de formation en direct mise à jour avec succès",
           "liveTrainingLessonAttached": "Devoir de formation en direct joint avec succès",
-          "aiMentorLessonUpdatedSuccessfully": "Leçon AI Mentor mise à jour avec succès",
-          "aiMentorLessonFileAddedSuccessfully": "Les fichiers de la leçon AI Mentor ont bien été importés",
+          "aiMentorLessonUpdatedSuccessfully": "Contenu AI Mentor mise à jour avec succès",
+          "aiMentorLessonFileAddedSuccessfully": "Les fichiers de la contenu AI Mentor ont bien été importés",
           "courseGenerationFileAddedToUploadQueue": "Fichier ajouté à la file d'attente de téléchargement",
           "aiMentorLessonFileDeletedSuccessfully": "Fichiers de cours AI Mentor supprimés avec succès",
-          "lessonUpdatedSuccessfully": "Leçon mise à jour avec succès",
-          "lessonDeletedSuccessfully": "Leçon supprimée avec succès",
-          "lessonDeleteError": "Échec de la suppression de la leçon",
-          "contentLessonUpdatedSuccessfully": "Contenu de la leçon mis à jour avec succès",
+          "lessonUpdatedSuccessfully": "Contenu mis à jour.",
+          "lessonDeletedSuccessfully": "Contenu supprimé.",
+          "lessonDeleteError": "Échec de la suppression de la contenu",
+          "contentLessonUpdatedSuccessfully": "Contenu de la contenu mis à jour avec succès",
           "fileLessonUpdatedSuccessfully": "Élément de fichier mis à jour avec succès",
           "questionOptionsUpdatedSuccessfully": "Options de questions mises à jour avec succès",
-          "embedLessonCreatedSuccessfully": "Intégrer la leçon créée avec succès",
-          "embedLessonUpdatedSuccessfully": "Intégrer la leçon mise à jour avec succès",
-          "embedLessonCreateError": "Échec de la création de la leçon d'intégration. Veuillez vérifier tous les champs et réessayer.",
-          "embedLessonUpdateError": "Échec de la mise à jour de la leçon intégrée. Veuillez vérifier tous les champs et réessayer."
+          "embedLessonCreatedSuccessfully": "Intégrer la contenu créée avec succès",
+          "embedLessonUpdatedSuccessfully": "Intégrer la contenu mise à jour avec succès",
+          "embedLessonCreateError": "Échec de la création de la contenu d'intégration. Veuillez vérifier tous les champs et réessayer.",
+          "embedLessonUpdateError": "Échec de la mise à jour de la contenu intégrée. Veuillez vérifier tous les champs et réessayer."
         },
         "liveTraining": {
-          "createTitle": "Créer une leçon de formation en direct",
-          "editTitle": "Modifier une leçon de formation en direct",
-          "lessonTitle": "Titre de la leçon",
-          "lessonTitlePlaceholder": "Titre de la leçon affiché dans le cours",
+          "createTitle": "Créer une contenu de formation en direct",
+          "editTitle": "Modifier une contenu de formation en direct",
+          "lessonTitle": "Titre de la contenu",
+          "lessonTitlePlaceholder": "Titre de la contenu affiché dans le cours",
           "createNewTab": "Créer",
           "linkExistingTab": "Lien existant",
           "linkExistingLoading": "Chargement des formations en direct programmées...",
@@ -3749,7 +3751,7 @@
           "openLiveTraining": "Formation ouverte en direct",
           "openBaseLiveTraining": "Formation en direct à base ouverte",
           "languageMissingTitle": "Aucune formation en direct assignée pour cette langue",
-          "languageMissingDescription": "Cette leçon revient à la langue de base du cours. Créez ou liez une formation en direct programmée pour la remplacer pour la langue sélectionnée.",
+          "languageMissingDescription": "Cette contenu revient à la langue de base du cours. Créez ou liez une formation en direct programmée pour la remplacer pour la langue sélectionnée.",
           "validation": {
             "liveTrainingRequired": "Sélectionnez une formation en direct programmée à lier."
           }
@@ -3778,15 +3780,15 @@
           "voiceMode": "Mode vocal",
           "ttsPreset": "Préréglage TTS",
           "customTTSReference": "Référence TTS personnalisée",
-          "includeFiles_one": "Joignez jusqu'à 1 fichier inférieur à {{maxSize}} à utiliser comme contexte dans les leçons.",
-          "includeFiles_other": "Joignez jusqu'à {{ count }} fichiers inférieurs à {{maxSize}} à utiliser comme contexte dans les leçons.",
+          "includeFiles_one": "Joignez jusqu'à 1 fichier inférieur à {{maxSize}} à utiliser comme contexte dans les contenus.",
+          "includeFiles_other": "Joignez jusqu'à {{ count }} fichiers inférieurs à {{maxSize}} à utiliser comme contexte dans les contenus.",
           "matchingScoring": "Notation",
           "answerFeedback": "Commentaire sur la réponse",
           "correctFeedback": "Quand la réponse est correcte",
           "incorrectFeedback": "Quand la réponse est incorrecte"
         },
         "placeholder": {
-          "title": "Donnez le titre de la leçon...",
+          "title": "Donnez le titre de la contenu...",
           "fileDescription": "Fournissez une description du {{type}}...",
           "option": "Options",
           "matchedWords": "Mots correspondants",
@@ -3796,7 +3798,7 @@
           "enterURL": "Entrez l'URL…",
           "sourceUrl": "Entrez l'URL source...",
           "allowFullscreen": "Autoriser le plein écran",
-          "aiMentorInstructions": "Décrivez le comportement attendu de l'AI Mentor pendant la leçon...",
+          "aiMentorInstructions": "Décrivez le comportement attendu de l'AI Mentor pendant la contenu...",
           "taskDescription": "Décrivez la tâche que le participant doit accomplir...",
           "passThreshold": "par exemple, 70 %",
           "customTTSReference": "Entrez l'ID de référence TTS personnalisé...",
@@ -3806,7 +3808,7 @@
         "aiJudge": {
           "cardTitle": "Conditions de réalisation",
           "configured": "Configuré",
-          "emptyDescription": "Définissez comment la réponse de l'apprenant sera évaluée et quand la leçon sera réussie.",
+          "emptyDescription": "Définissez comment la réponse de l'apprenant sera évaluée et quand la contenu sera réussie.",
           "baseLanguageRequired": "Créez la structure d'évaluation dans la langue de base du cours avant de la traduire.",
           "structureLockedTooltip": "La structure d'évaluation ne peut être modifiée que dans la langue de base du cours.",
           "summary": "{{criteria}} critères · {{score}} points totaux · {{threshold}}% à réussir · {{blockingErrors}} erreurs de blocage",
@@ -4026,7 +4028,7 @@
             "reviewAssessment": "Examen de l'évaluation"
           },
           "validation": {
-            "configurationRequired": "Configurez les conditions d'achèvement avant d'enregistrer cette leçon",
+            "configurationRequired": "Configurez les conditions d'achèvement avant d'enregistrer cette contenu",
             "taskGoalRequired": "L'objectif de la tâche est requis",
             "thresholdRange": "Le seuil de réussite doit être compris entre 0 et 100",
             "titleRequired": "Le titre du critère est requis",
@@ -4053,7 +4055,7 @@
           }
         },
         "other": {
-          "lessonNumber": "Nombre de leçons",
+          "lessonNumber": "Nombre de contenus",
           "chooseType": "Choisir le type de contenu",
           "chooseLessonTypeAriaLabel": "Choisissez {{type}} type de cours",
           "content": "Contenu",
@@ -4061,7 +4063,7 @@
           "aiMentor": "AI Mentor",
           "embed": "Intégrer",
           "scorm": "SCORM",
-          "liveTraining": "Formation en direct",
+          "liveTraining": "Classe en ligne",
           "correct": "Correct",
           "true": "Vrai",
           "false": "Faux",
@@ -4080,20 +4082,20 @@
           "contentLessonDescription": "Texte avec multimédia (images, vidéos, présentations).",
           "quizLessonDescription": "Une série de questions pour vérifier les connaissances.",
           "aiMentorLessonDescription": "Conversation interactive avec un mentor virtuel en IA.",
-          "scormLessonDescription": "Contenu des leçons du package SCORM.",
+          "scormLessonDescription": "Contenu des contenus du package SCORM.",
           "liveTrainingLessonDescription": "Session en direct programmée connectée à ce cours.",
           "fillInTheBlanksDescription": "Cette question contient une phrase ; les apprenants doivent glisser et déposer le mot correct dans l'espace vide.",
           "gapFillDescription": "Cette question comportera une phrase avec des mots manquants que les apprenants devront saisir.",
           "embedLessonDescription": "Ressource externe (par exemple, formulaire Google, présentation Canva ou diffusion en direct sur YouTube).",
           "fillInTheBlanksSentenceTip": "Écrivez une phrase et ajoutez-y des mots.",
           "fillInTheBlanksWordTip": "Créez et déposez le mot dans la phrase.",
-          "leaveContentHeader": "Quitter cet éditeur de leçon ?",
+          "leaveContentHeader": "Quitter cet éditeur de contenu ?",
           "leaveContentBody": "Vous avez des modifications non enregistrées. Si vous partez maintenant, elles seront perdues.",
           "leaveContentCancel": "Continuer la modification",
           "leaveContentDiscard": "Quitter sans enregistrer",
           "dropOrClick": "Déposez l'image ici ou cliquez pour l'importer",
           "allowedFormats": "PNG, JPG/JPEG, WEBP ou SVG (max. {{maxSize}})",
-          "aiMentorInstructionsTooltip": "Décrivez le comportement attendu de l'AI Mentor pendant la leçon. Précisez le contexte, le rôle ou le scénario à suivre afin de définir la manière dont il guidera la conversation.",
+          "aiMentorInstructionsTooltip": "Décrivez le comportement attendu de l'AI Mentor pendant la contenu. Précisez le contexte, le rôle ou le scénario à suivre afin de définir la manière dont il guidera la conversation.",
           "updateAiMentorAvatarDescription": "Importez une nouvelle image pour l'AI Mentor ou supprimez l'image actuelle.",
           "updateAiMentorAvatar": "Mettre à jour l'avatar de l'AI Mentor",
           "aiMentorTypesTooltip": "Choisissez le type d'AI Mentor : Mentor guide l'apprenant vers les réponses, Enseignant transmet directement les connaissances et Jeu de rôle simule une situation réelle.",
@@ -4104,7 +4106,7 @@
           "voiceConfigCartesiaTooltip": "L'audio vocal utilise Cartesia. Choisissez Homme ou Femme pour utiliser le mappage vocal configuré, ou choisissez Personnalisé et saisissez un identifiant vocal Cartesia.",
           "voiceConfigElevenLabsTooltip": "L'audio vocal utilise ElevenLabs. Choisissez Homme ou Femme pour utiliser le mappage vocal configuré, ou choisissez Personnalisé et saisissez un identifiant vocal ElevenLabs.",
           "voiceConfigOpenAiCompatibleTooltip": "L'audio vocal utilise un point de terminaison de synthèse vocale compatible OpenAI. Les hommes et les femmes utilisent les préréglages vocaux OpenAI. Choisissez Personnalisé pour saisir une autre valeur vocale prise en charge par ce point de terminaison.",
-          "aiMentorPersonaTooltip": "Définissez le personnage de la leçon en choisissant un nom et un avatar pour l'AI Mentor. Il utilisera ce nom et cet avatar pendant le cours.",
+          "aiMentorPersonaTooltip": "Définissez le personnage de la contenu en choisissant un nom et un avatar pour l'AI Mentor. Il utilisera ce nom et cet avatar pendant le cours.",
           "suggestedExamples": "Exemples suggérés",
           "charactersLeft": "caractères restants",
           "optional": "facultatif",
@@ -4271,13 +4273,14 @@
       "filterByQuiz": "Filtrer par quiz",
       "allQuizzes": "Tous les quiz",
       "filterByLesson": "Filtrer par cours",
-      "allLessons": "Toutes les leçons",
+      "allLessons": "Toutes les contenus",
       "tabs": {
         "progress": "Progrès",
         "quizResults": "Résultats du quiz",
         "aiMentorResults": "Résultats de l'AI Mentor",
         "learningTime": "Temps d'apprentissage",
-        "certificates": "Certificats"
+        "certificates": "Certificats",
+        "attendance": "Présences"
       },
       "certificates": {
         "learner": "Apprenant",
@@ -4299,12 +4302,12 @@
         "groupName": "Groupe",
         "completedLessonsCount": "Cours terminés",
         "lastActivity": "Dernière activité",
-        "lastCompletedLesson": "Dernière leçon terminée",
+        "lastCompletedLesson": "Dernière contenu terminée",
         "quizName": "Quiz",
         "quizScore": "Score",
         "attempts": "Tentatives",
         "lastAttempt": "Dernière tentative",
-        "lessonName": "Leçon",
+        "lessonName": "Contenu",
         "lastSession": "Dernière séance",
         "score": "Score",
         "totalTime": "Durée totale"
@@ -4345,7 +4348,7 @@
       "description": "Êtes-vous sûr de vouloir créer une nouvelle langue pour ce cours ?",
       "success": "Langue créée avec succès",
       "alreadyExists": "Cette langue existe déjà.",
-      "editConstraints": "Dans des langues autres que {{baseLanguage}}, vous ne pouvez pas créer de nouvelles leçons, de nouveaux chapitres ou ajouter de nouvelles questions aux quiz."
+      "editConstraints": "Dans des langues autres que {{baseLanguage}}, vous ne pouvez pas créer de nouvelles contenus, de nouveaux chapitres ou ajouter de nouvelles questions aux quiz."
     },
     "deleteLanguage": {
       "title": "Supprimer la langue",
@@ -4372,18 +4375,18 @@
       "exportingButton": "Exportation...",
       "success": "Le téléchargement du package SCORM a commencé.",
       "warning": {
-        "title": "Les leçons non prises en charge seront ignorées",
-        "description": "Ce cours contient {{count}} leçon qui n'est pas prise en charge dans les packages SCORM. Les leçons AI Mentor et Live Training sont ignorées lors de l’exportation. Voulez-vous continuer ?",
-        "description_other": "Ce cours contient {{count}} leçons qui ne sont pas prises en charge dans les packages SCORM. Les leçons AI Mentor et Live Training sont ignorées lors de l’exportation. Voulez-vous continuer ?",
+        "title": "Les contenus non prises en charge seront ignorées",
+        "description": "Ce cours contient {{count}} contenu qui n'est pas prise en charge dans les packages SCORM. Les contenus AI Mentor et Live Training sont ignorées lors de l’exportation. Voulez-vous continuer ?",
+        "description_other": "Ce cours contient {{count}} contenus qui ne sont pas prises en charge dans les packages SCORM. Les contenus AI Mentor et Live Training sont ignorées lors de l’exportation. Voulez-vous continuer ?",
         "confirm": "Exporter quand même"
       },
       "error": {
         "courseNotFound": "Le cours n'a pas été trouvé.",
         "accessDenied": "Vous n'êtes pas autorisé à exporter ce cours.",
-        "noExportableLessons": "Ce cours ne contient aucune leçon pouvant être exportée vers SCORM.",
+        "noExportableLessons": "Ce cours ne contient aucune contenu pouvant être exportée vers SCORM.",
         "unsupportedLessonType": "Ce cours contient un type de cours qui ne peut pas être exporté vers SCORM.",
         "missingAsset": "Ce cours contient un fichier ou une ressource qui n'a pas pu être résolu pour l'exportation.",
-        "bunnyNotConfigured": "L'exportation vidéo n'est pas configurée. Configurez Bunny Stream avant d'exporter des cours avec des leçons vidéo.",
+        "bunnyNotConfigured": "L'exportation vidéo n'est pas configurée. Configurez Bunny Stream avant d'exporter des cours avec des contenus vidéo.",
         "invalidSnapshot": "Ce cours n'a pas pu être préparé pour l'exportation SCORM.",
         "fallback": "L'exportation SCORM a échoué."
       }
@@ -4434,8 +4437,8 @@
       "failed": "Non réussie"
     },
     "other": {
-      "lesson": "Leçon",
-      "lessons": "Leçons",
+      "lesson": "Contenu",
+      "lessons": "Contenus",
       "quiz": "Quiz",
       "quizzes": "Quiz",
       "free": "Gratuit",
@@ -4443,8 +4446,8 @@
       "questionCount_one": "{{count}} question",
       "questionCount_many": "{{count}} questions",
       "questionCount_other": "{{count}} questions",
-      "statusLegend": "Légende des statuts des leçons",
-      "editLesson": "Modifier la leçon {{title}}"
+      "statusLegend": "Légende des statuts des contenus",
+      "editLesson": "Modifier la contenu {{title}}"
     }
   },
   "forgotPasswordView": {
@@ -4594,8 +4597,8 @@
         "dialogDescription": "Choisissez le cours publié que les apprenants verront en premier sur la page des cours.",
         "clickToChange": "Cliquez pour modifier"
       },
-      "lessonsCount_one": "{{count}} leçon",
-      "lessonsCount_other": "{{count}} leçons",
+      "lessonsCount_one": "{{count}} contenu",
+      "lessonsCount_other": "{{count}} contenus",
       "inlineEdit": {
         "addCourse": "Ajouter un cours",
         "addCourseTo": "Ajouter un cours à {{category}}",
@@ -4617,17 +4620,17 @@
   },
   "studentLessonView": {
     "error": {
-      "loginTitle": "Connectez-vous pour accéder à la leçon",
-      "loginDescription": "Connectez-vous ou créez un compte pour accéder à la leçon.",
-      "lessonIdNotFound": "ID de leçon introuvable",
+      "loginTitle": "Connectez-vous pour accéder à la contenu",
+      "loginDescription": "Connectez-vous ou créez un compte pour accéder à la contenu.",
+      "lessonIdNotFound": "ID de contenu introuvable",
       "notAuthorizedTitle": "Non autorisé",
-      "notAuthorizedDescription": "Vous n'êtes pas autorisé à accéder à cette leçon.",
+      "notAuthorizedDescription": "Vous n'êtes pas autorisé à accéder à cette contenu.",
       "goBackToCourse": "Revenir au cours",
-      "quizNotCompleted": "Terminez le quiz avant de terminer cette leçon.",
-      "aiMentorDataRequired": "Les résultats de la leçon AI Mentor sont requis pour terminer cette leçon."
+      "quizNotCompleted": "Terminez le quiz avant de terminer cette contenu.",
+      "aiMentorDataRequired": "Les résultats de la contenu AI Mentor sont requis pour terminer cette contenu."
     },
     "other": {
-      "lesson": "Leçon",
+      "lesson": "Contenu",
       "chapter": "Chapitre",
       "correctAnswers": "Bonnes réponses :",
       "correctSentence": "Phrase correcte :",
@@ -4668,19 +4671,19 @@
     },
     "aiMentor": {
       "title": "Session avec l'AI Mentor",
-      "description": "Il s'agit d'une session de mentorat basée sur l'IA. L'IA vous guidera tout au long de la leçon en fonction des directives de l'instructeur."
+      "description": "Il s'agit d'une session de mentorat basée sur l'IA. L'IA vous guidera tout au long de la contenu en fonction des directives de l'instructeur."
     },
     "scorm": {
       "loading": "Chargement du contenu SCORM...",
       "launchFailed": "Le contenu SCORM n'a pas pu être lancé.",
       "launchFailedBody": "Veuillez réessayer. Si le problème persiste, le package SCORM devra peut-être être rechargé.",
-      "contentAccessExpired": "L’accès au contenu SCORM n’a pas pu être renouvelé. Rouvrez la leçon pour continuer.",
+      "contentAccessExpired": "L’accès au contenu SCORM n’a pas pu être renouvelé. Rouvrez la contenu pour continuer.",
       "saveFailed": "La progression de SCORM n'a pas pu être enregistrée.",
       "saving": "Sauvegarde de la progression",
       "previousSco": "Section précédente",
       "nextSco": "Section suivante",
       "tryAgain": "Réessayez",
-      "lessonFinished": "Leçon SCORM terminée.",
+      "lessonFinished": "Contenu SCORM terminée.",
       "progressReset": "Réinitialisation de la progression SCORM.",
       "progressUpdated": "Progrès SCORM mis à jour."
     },
@@ -4694,7 +4697,7 @@
       "inactiveLabel": "Formation en direct",
       "inactiveTitle": "Aucune formation en direct n'est active",
       "locationNotice": "Emplacement",
-      "notAvailable": "La formation en direct n'est pas disponible pour cette leçon."
+      "notAvailable": "La formation en direct n'est pas disponible pour cette contenu."
     },
     "videoProcessing": {
       "title": "La vidéo est en cours de traitement",
@@ -4703,15 +4706,15 @@
     "videoProgress": {
       "label": "Progression vidéo",
       "completedSummary": "{{completed}} sur {{total}} terminés",
-      "overviewAriaLabel": "Progression vidéo de la leçon",
+      "overviewAriaLabel": "Progression vidéo de la contenu",
       "segmentAriaLabel": "Progression de la vidéo {{index}} : {{progress}} % regardée",
       "errors": {
-        "resourceNotFound": "La progression vidéo n'a pas pu être enregistrée pour cette leçon.",
-        "unsupportedLessonType": "La progression vidéo n'est disponible que pour les leçons de contenu.",
+        "resourceNotFound": "La progression vidéo n'a pas pu être enregistrée pour cette contenu.",
+        "unsupportedLessonType": "La progression vidéo n'est disponible que pour les contenus de contenu.",
         "unsupportedBucketSize": "La progression de la vidéo utilise un intervalle de suivi non pris en charge.",
         "invalidResourceType": "Cette ressource ne peut pas être suivie en tant que vidéo de cours.",
         "trackingDisabled": "Le suivi de l'achèvement de la vidéo est désactivé pour ce cours.",
-        "accessDenied": "Vous n'avez pas accès à la mise à jour de la progression vidéo pour cette leçon."
+        "accessDenied": "Vous n'avez pas accès à la mise à jour de la progression vidéo pour cette contenu."
       }
     },
     "playNext": {
@@ -4762,7 +4765,7 @@
       "unansweredQuestions": "Il semble que vous n'ayez pas encore vérifié toutes les réponses. Veuillez les consulter et réessayer !",
       "unansweredQuestionsWithNames": "Veuillez répondre aux questions manquantes : {{questionNames}}",
       "quizAlreadyAnswered": "Vous avez déjà répondu à ce quiz.",
-      "lessonAssignmentRequired": "Vous n'êtes pas affecté à cette leçon.",
+      "lessonAssignmentRequired": "Vous n'êtes pas affecté à cette contenu.",
       "quizEvaluationFailed": "L'évaluation du quiz a échoué. Veuillez réessayer.",
       "quizNotAnsweredYet": "Vous n'avez pas encore répondu à ce quiz.",
       "courseEnrollmentRequired": "Vous n'êtes pas inscrit à ce cours.",
@@ -4791,38 +4794,38 @@
     "audioProgress": {
       "label": "Progression audio",
       "completedSummary": "{{completed}} sur {{total}} terminés",
-      "overviewAriaLabel": "Progression audio de la leçon",
+      "overviewAriaLabel": "Progression audio de la contenu",
       "segmentAriaLabel": "Progression de l'audio {{index}} : {{progress}} % écouté",
-      "requirementSingle": "Écoutez l'intégralité de l'enregistrement audio pour terminer cette leçon.",
-      "requirementMultiple": "Écoutez tous les enregistrements audio pour terminer cette leçon.",
+      "requirementSingle": "Écoutez l'intégralité de l'enregistrement audio pour terminer cette contenu.",
+      "requirementMultiple": "Écoutez tous les enregistrements audio pour terminer cette contenu.",
       "errors": {
-        "resourceNotFound": "La progression audio n'a pas pu être enregistrée pour cette leçon.",
-        "unsupportedLessonType": "La progression audio n'est disponible que pour les leçons de contenu.",
+        "resourceNotFound": "La progression audio n'a pas pu être enregistrée pour cette contenu.",
+        "unsupportedLessonType": "La progression audio n'est disponible que pour les contenus de contenu.",
         "unsupportedBucketSize": "La progression audio utilise un intervalle de suivi non pris en charge.",
-        "invalidResourceType": "Cette ressource ne peut pas être suivie comme enregistrement audio de la leçon.",
-        "accessDenied": "Vous n'avez pas l'autorisation de mettre à jour la progression audio de cette leçon."
+        "invalidResourceType": "Cette ressource ne peut pas être suivie comme enregistrement audio de la contenu.",
+        "accessDenied": "Vous n'avez pas l'autorisation de mettre à jour la progression audio de cette contenu."
       }
     },
     "requiredAudioLeave": {
       "title": "Terminer l'écoute avant de partir ?",
-      "descriptionSingle": "Cette leçon exige l'écoute de l'intégralité de l'enregistrement audio avant de pouvoir être terminée.",
-      "descriptionMultiple": "Cette leçon exige l'écoute de tous les enregistrements audio avant de pouvoir être terminée.",
+      "descriptionSingle": "Cette contenu exige l'écoute de l'intégralité de l'enregistrement audio avant de pouvoir être terminée.",
+      "descriptionMultiple": "Cette contenu exige l'écoute de tous les enregistrements audio avant de pouvoir être terminée.",
       "continueListening": "Continuer l'écoute"
     },
     "requiredMediaLeave": {
-      "title": "Terminer les médias de la leçon avant de partir ?",
-      "description": "Cette leçon exige de regarder toutes les vidéos et d'écouter tous les enregistrements audio avant de pouvoir être terminée.",
+      "title": "Terminer les médias de la contenu avant de partir ?",
+      "description": "Cette contenu exige de regarder toutes les vidéos et d'écouter tous les enregistrements audio avant de pouvoir être terminée.",
       "continue": "Continuer"
     },
     "mediaProgress": {
-      "requirementSingle": "Regardez la vidéo et écoutez l'enregistrement audio pour terminer cette leçon.",
-      "requirementMultiple": "Regardez toutes les vidéos et écoutez tous les enregistrements audio pour terminer cette leçon.",
-      "label": "Progression de la leçon",
-      "overviewAriaLabel": "Progression des médias de la leçon"
+      "requirementSingle": "Regardez la vidéo et écoutez l'enregistrement audio pour terminer cette contenu.",
+      "requirementMultiple": "Regardez toutes les vidéos et écoutez tous les enregistrements audio pour terminer cette contenu.",
+      "label": "Progression de la contenu",
+      "overviewAriaLabel": "Progression des médias de la contenu"
     },
     "navigation": {
-      "previousLesson": "Leçon précédente",
-      "nextLesson": "Leçon suivante"
+      "previousLesson": "Contenu précédente",
+      "nextLesson": "Contenu suivante"
     }
   },
   "studentCourseView": {
@@ -4863,15 +4866,15 @@
         "stopVoiceRecording": "Arrêter l'enregistrement vocal",
         "taskDescription": "Description de la tâche",
         "taskButton": "Description de la tâche",
-        "taskDescriptionEmpty": "Aucune description de la tâche n’a été ajoutée à cette leçon.",
+        "taskDescriptionEmpty": "Aucune description de la tâche n’a été ajoutée à cette contenu.",
         "resultButton": "Résultat",
-        "resultButtonDisabledTooltip": "Vérifiez d'abord la leçon pour voir votre résultat.",
+        "resultButtonDisabledTooltip": "Vérifiez d'abord la contenu pour voir votre résultat.",
         "taskDescriptionExpand": "Cliquez pour agrandir",
         "taskDescriptionCollapse": "Cliquez pour réduire",
         "evaluation": {
-          "passedTitle": "Leçon réussie",
-          "failedTitle": "Leçon non réussie",
-          "passedDescription": "Votre réponse répond aux exigences de cette leçon.",
+          "passedTitle": "Contenu réussie",
+          "failedTitle": "Contenu non réussie",
+          "passedDescription": "Votre réponse répond aux exigences de cette contenu.",
           "failedDescription": "Consultez les commentaires et réessayez lorsque vous êtes prêt.",
           "scoreLabel": "Score",
           "scoreValue": "{{score}}/{{maxScore}} conditions remplies ({{percentage}} %)",
@@ -4884,7 +4887,7 @@
           "noFeedbackTitle": "Aucun retour détaillé disponible",
           "noFeedbackDescription": "Cette évaluation n'a aucun critère de notation et aucune erreur de blocage n'a été détectée lors de votre tentative.",
           "loadingTitle": "Vérification de votre tentative",
-          "loadingDescription": "Réviser la conversation par rapport aux critères de la leçon. Cela peut prendre un moment.",
+          "loadingDescription": "Réviser la conversation par rapport aux critères de la contenu. Cela peut prendre un moment.",
           "openDetails": "Ouvrir les détails de l'évaluation",
           "kicker": "Évaluation par l'AI Mentor",
           "title": "Résumé de la conversation",
@@ -4928,10 +4931,10 @@
             "default": "Un aperçu de la réponse apparaîtra ici."
           }
         },
-        "retakeModalTitle": "Êtes-vous sûr de vouloir reprendre la leçon ?",
-        "retakeModalDescription": "Cela réinitialisera votre progression dans cette leçon. Cette action ne peut pas être annulée.",
+        "retakeModalTitle": "Êtes-vous sûr de vouloir reprendre la contenu ?",
+        "retakeModalDescription": "Cela réinitialisera votre progression dans cette contenu. Cette action ne peut pas être annulée.",
         "retakeLoadingTitle": "Préparation de votre prochaine tentative",
-        "retakeAccessDenied": "Vous ne pouvez reprendre cette leçon que si vous êtes inscrit au cours ou si vous en êtes l'auteur."
+        "retakeAccessDenied": "Vous ne pouvez reprendre cette contenu que si vous êtes inscrit au cours ou si vous en êtes l'auteur."
       }
     },
     "sideSection": {
@@ -4947,7 +4950,7 @@
         "remainingChapters": "Chapitres restants",
         "completedChapters": "Chapitres terminés",
         "noData": "Aucune donnée",
-        "informationText": "Reprenez rapidement là où vous vous êtes arrêté avec votre leçon la plus récente."
+        "informationText": "Reprenez rapidement là où vous vous êtes arrêté avec votre contenu la plus récente."
       },
       "button": {
         "shareCourse": "Partagez ce cours",
@@ -4955,7 +4958,7 @@
         "startLearning": "Commencez à apprendre",
         "enrollCourse": "S'inscrire au cours",
         "goToContentCreatorPage": "Accéder à la page du créateur de contenu",
-        "repeatLessons": "Répéter les leçons",
+        "repeatLessons": "Répéter les contenus",
         "enrollGroups": "Inscrire des groupes"
       }
     },
@@ -4974,7 +4977,7 @@
       "enter": "Passer en mode apprentissage",
       "exit": "Quitter le mode apprentissage",
       "bannerTitle": "Vous suivez ce cours en mode apprentissage",
-      "bannerDescription": "Vos progrès d’apprentissage sont suivis. Les leçons terminées comptent dans votre achèvement personnel et vos statistiques de cours.",
+      "bannerDescription": "Vos progrès d’apprentissage sont suivis. Les contenus terminées comptent dans votre achèvement personnel et vos statistiques de cours.",
       "exitBanner": "Quitter le mode apprentissage",
       "learningModeRequired": "Le mode apprentissage n'est pas actif pour ce cours.",
       "draftCourseTooltip": "Ce cours est à l'état de brouillon. Vous ne pouvez pas vous y inscrire ni continuer à apprendre."
@@ -5029,7 +5032,7 @@
     },
     "other": {
       "enrollmentRequired": "Inscrivez-vous au cours pour ouvrir.",
-      "purchaseRequired": "Débloquez cette leçon en achetant le cours."
+      "purchaseRequired": "Débloquez cette contenu en achetant le cours."
     }
   },
   "settings": {
@@ -5090,7 +5093,7 @@
       "newUserNotifications": "Notifications des nouveaux utilisateurs",
       "newUserNotificationsDescription": "Recevoir des notifications lorsqu'un nouvel utilisateur est créé",
       "coursesVisibility": "Afficher les cours aux visiteurs",
-      "coursesVisibilityDescription": "Permet aux personnes non connectées de parcourir la liste des cours et d'ouvrir les leçons gratuites.",
+      "coursesVisibilityDescription": "Permet aux personnes non connectées de parcourir la liste des cours et d'ouvrir les contenus gratuites.",
       "modernCourseList": "Utiliser la vue moderne de la liste des cours",
       "modernCourseListDescription": "Activez la nouvelle conception de la liste de cours avec les sections héros et meilleurs cours",
       "courseListLayoutRecommended": "Recommandé",
@@ -5109,8 +5112,8 @@
       "finishedCourseNotificationDescription": "Recevoir des notifications lorsqu'un utilisateur termine un cours",
       "studentsWithOverdueCourseNotification": "Apprenants avec notifications de cours en retard",
       "studentsWithOverdueCourseNotificationDescription": "Recevez des notifications lorsque les apprenants ont des cours en retard",
-      "publicCoursePreview": "Consulter les leçons avant de s’inscrire à un cours",
-      "publicCoursePreviewDescription": "Permet aux utilisateurs connectés d'ouvrir les leçons des cours gratuits avant de s'inscrire. Les quiz et le suivi de la progression nécessitent toujours une inscription.",
+      "publicCoursePreview": "Consulter les contenus avant de s’inscrire à un cours",
+      "publicCoursePreviewDescription": "Permet aux utilisateurs connectés d'ouvrir les contenus des cours gratuits avant de s'inscrire. Les quiz et le suivi de la progression nécessitent toujours une inscription.",
       "forum": "Activer le forum",
       "forumDescription": "Permettre à tous les membres de l'organisation de créer des sujets et d'y répondre. Les utilisateurs inscrits y voient aussi les discussions de leurs cours"
     },
@@ -5430,10 +5433,10 @@
     "preview": {
       "title": "Aperçu",
       "courseTitle": "Introduction au design",
-      "courseDetails": "12 leçons · 3 heures",
+      "courseDetails": "12 contenus · 3 heures",
       "badge": "En cours",
       "overviewTab": "Vue d'ensemble",
-      "lessonsTab": "Leçons",
+      "lessonsTab": "Contenus",
       "progress": "Progression",
       "primaryButton": "Continuer",
       "outlineButton": "Enregistrer pour plus tard",
@@ -5669,14 +5672,14 @@
       "remove": "Supprimer l’audio",
       "loading": "Chargement de l’audio…",
       "error": "Impossible de lire l’audio. Réessayez ou utilisez un autre navigateur.",
-      "invalidType": "Choisissez un fichier audio MP3, M4A, WAV, Ogg ou WebM. L’audio est pris en charge uniquement dans les leçons de contenu.",
+      "invalidType": "Choisissez un fichier audio MP3, M4A, WAV, Ogg ou WebM. L’audio est pris en charge uniquement dans les contenus de contenu.",
       "tooLarge": "Le fichier audio ne doit pas dépasser {{maxMB}} Mo.",
       "uploadFailed": "Échec de l’importation audio. Veuillez réessayer."
     },
     "dropVisibilityDialog": {
       "title": "Choisir la visibilité des ressources",
       "description": "Choisissez la visibilité des {{count}} ressources déposées.",
-      "privateInfo": "Les ressources privées sont visibles uniquement par vous et les administrateurs dans la bibliothèque de ressources, mais restent disponibles pour les apprenants dans le contenu des leçons."
+      "privateInfo": "Les ressources privées sont visibles uniquement par vous et les administrateurs dans la bibliothèque de ressources, mais restent disponibles pour les apprenants dans le contenu des contenus."
     },
     "uploadDisplayModeDialog": {
       "title": "Choisissez comment afficher ce fichier",
@@ -5786,7 +5789,7 @@
         "other": "Autre"
       },
       "entities": {
-        "lesson": "Leçon",
+        "lesson": "Contenu",
         "articles": "Articles",
         "news": "Actualités"
       },
@@ -5806,8 +5809,8 @@
     "providerInformation": "Informations sur le fournisseur",
     "courses": "Cours",
     "profile": "Profil",
-    "lesson": "Leçon",
-    "lessonPreview": "Aperçu de la leçon",
+    "lesson": "Contenu",
+    "lessonPreview": "Aperçu de la contenu",
     "register": "S'inscrire",
     "passwordRecovery": "Récupération de mot de passe",
     "login": "Connexion",
@@ -6631,7 +6634,7 @@
       "sourceCategoryNotFound": "Catégorie de cours source introuvable",
       "courseNotFound": "Cours introuvable",
       "chapterNotFound": "Chapitre introuvable",
-      "lessonNotFound": "Leçon introuvable",
+      "lessonNotFound": "Contenu introuvable",
       "noTargetTenants": "Sélectionnez au moins un locataire cible",
       "sourceTenantMissing": "Locataire source introuvable",
       "exportedCourseCannotBeSource": "Le cours exporté ne peut pas être utilisé comme source",
@@ -6740,7 +6743,7 @@
       "remove_email_template_language": "Langue supprimée du modèle d’e-mail",
       "send_password_reset_email": "E-mail de réinitialisation du mot de passe envoyé",
       "resend_password_creation_email": "E-mail de création de mot de passe renvoyé",
-      "complete_lesson": "Leçon terminée",
+      "complete_lesson": "Contenu terminée",
       "complete_course": "Cours terminé",
       "complete_chapter": "Chapitre terminé",
       "expire_certificate": "Certificat expiré",
@@ -6758,7 +6761,7 @@
       "automation": "Automatisation",
       "course": "Cours",
       "chapter": "Chapitre",
-      "lesson": "Leçon",
+      "lesson": "Contenu",
       "question": "Question",
       "news": "Actualités",
       "article": "Articles",
@@ -6792,8 +6795,8 @@
   "luma": {
     "errors": {
       "invalidBlankAnswerId": "Le quiz généré contient un identifiant de réponse vide non valide. Veuillez réessayer la génération de cours.",
-      "invalidAiMentorConfiguration": "La leçon AI Mentor générée contient une configuration de mentor non valide. Veuillez réessayer la génération de cours.",
-      "invalidAiJudgeConfiguration": "La leçon AI Mentor générée contient une configuration d’évaluation non valide. Veuillez réessayer la génération de cours."
+      "invalidAiMentorConfiguration": "La contenu AI Mentor générée contient une configuration de mentor non valide. Veuillez réessayer la génération de cours.",
+      "invalidAiJudgeConfiguration": "La contenu AI Mentor générée contient une configuration d’évaluation non valide. Veuillez réessayer la génération de cours."
     }
   },
   "liveTraining": {
@@ -6812,15 +6815,15 @@
       "hostMustHaveTrainerRole": "Les hôtes attribués doivent avoir le rôle de formateur.",
       "trainerAssignmentForbidden": "Vous n'êtes pas autorisé à affecter des formateurs.",
       "linkNotCreated": "Le lien de formation en direct n'a pas pu être créé.",
-      "lessonAlreadyLinked": "Cette leçon est déjà associée à une formation en direct.",
+      "lessonAlreadyLinked": "Cette contenu est déjà associée à une formation en direct.",
       "invalidLessonLinkMode": "Choisissez si vous souhaitez créer une nouvelle formation en direct ou en lier une existante.",
-      "onlyScheduledCanBeLinked": "Seules les formations en direct programmées peuvent être liées aux leçons.",
-      "trainingAlreadyLinkedToLesson": "Cette formation en direct est déjà liée à une leçon de ce cours.",
-      "lessonOnlyTitleEditable": "Seul le titre de la leçon peut être modifié ici. Ouvrez Live Training pour modifier les détails de la session.",
+      "onlyScheduledCanBeLinked": "Seules les formations en direct programmées peuvent être liées aux contenus.",
+      "trainingAlreadyLinkedToLesson": "Cette formation en direct est déjà liée à une contenu de ce cours.",
+      "lessonOnlyTitleEditable": "Seul le titre de la contenu peut être modifié ici. Ouvrez Live Training pour modifier les détails de la session.",
       "unsupportedLessonLanguage": "Ce cours ne prend pas en charge la langue sélectionnée.",
-      "baseLanguageAssignmentRequired": "Les leçons de formation en direct doivent d'abord être créées dans la langue de base du cours.",
-      "invalidLessonType": "Seules les leçons de formation en direct peuvent avoir des tâches de formation en direct.",
-      "deleteAssignedToLesson": "Cette Live Training est liée à une leçon. Supprimez d'abord la leçon avant de supprimer la formation en direct.",
+      "baseLanguageAssignmentRequired": "Les contenus de formation en direct doivent d'abord être créées dans la langue de base du cours.",
+      "invalidLessonType": "Seules les contenus de formation en direct peuvent avoir des tâches de formation en direct.",
+      "deleteAssignedToLesson": "Cette Live Training est liée à une contenu. Supprimez d'abord la contenu avant de supprimer la formation en direct.",
       "liveKitNotConfigured": "LiveKit n'est pas configuré.",
       "liveKitRoomNotAvailable": "La salle LiveKit de cette session n'est pas disponible.",
       "activeSessionUpdateForbidden": "Cette formation en direct ne peut pas être modifiée pendant une session en cours.",
@@ -6847,7 +6850,7 @@
     },
     "learningMode": {
       "title": "Vous suivez ce cours en mode apprentissage",
-      "description": "Votre progression est suivie. Les leçons terminées comptent dans votre progression personnelle et les statistiques du cours.",
+      "description": "Votre progression est suivie. Les contenus terminées comptent dans votre progression personnelle et les statistiques du cours.",
       "enter": "Entrer en mode apprentissage",
       "exit": "Quitter le mode apprentissage"
     },
@@ -6961,8 +6964,8 @@
       "missingTranslationsDescription": "Certains contenus du cours ne sont pas traduits dans la langue sélectionnée.",
       "completedChapters_one": "{{count}} chapitre terminé",
       "completedChapters_other": "{{count}} chapitres terminés",
-      "lessons_one": "{{count}} leçon",
-      "lessons_other": "{{count}} leçons",
+      "lessons_one": "{{count}} contenu",
+      "lessons_other": "{{count}} contenus",
       "showAllChapters": "Afficher tous les chapitres ({{count}} de plus)",
       "courseStatistics": "Statistiques du cours",
       "statisticsDescription": "Aperçu de la progression et de l'engagement des étudiants",
@@ -6976,7 +6979,7 @@
         "content": "Contenu",
         "quiz": "Quiz",
         "aiMentor": "Mentor IA",
-        "lesson": "Leçon"
+        "lesson": "Contenu"
       },
       "about": "À propos"
     },
@@ -6991,7 +6994,7 @@
       "language": "Langue",
       "category": "Catégorie",
       "certificate": "Certificat",
-      "certificateDescription": "Après avoir terminé toutes les leçons",
+      "certificateDescription": "Après avoir terminé toutes les contenus",
       "configure": "Configurer",
       "deadline": "Date limite",
       "nearestDeadline": "Prochaine échéance",
@@ -7037,12 +7040,12 @@
       },
       "outlineReady": {
         "status": "Prêt à examiner",
-        "description": "Validez d’abord la structure. L’IA rédige ensuite les leçons.",
+        "description": "Validez d’abord la structure. L’IA rédige ensuite les contenus.",
         "action": "Examiner le plan"
       },
       "outlineApproved": {
         "status": "Validé",
-        "description": "L’IA rédige les leçons. Elles apparaîtront ici pour examen."
+        "description": "L’IA rédige les contenus. Elles apparaîtront ici pour examen."
       },
       "approvedNotApplied": {
         "status": "Pas encore appliqué",
@@ -7071,7 +7074,7 @@
       },
       "generating": {
         "status": "Brouillon en cours",
-        "description": "Attendez que toutes les leçons soient prêtes avant de vérifier cette version."
+        "description": "Attendez que toutes les contenus soient prêtes avant de vérifier cette version."
       },
       "discarded": {
         "status": "Ignoré",
@@ -7083,9 +7086,9 @@
       "retry": "Réessayer",
       "heading": "Modifications proposées",
       "outlineHeading": "Plan du cours",
-      "lessonCount": "{{count}} leçons",
-      "lessonCount_one": "{{count}} leçon",
-      "lessonCount_other": "{{count}} leçons"
+      "lessonCount": "{{count}} contenus",
+      "lessonCount_one": "{{count}} contenu",
+      "lessonCount_other": "{{count}} contenus"
     },
     "reviewMode": {
       "requestChanges": "Demander des modifications",
@@ -7098,13 +7101,13 @@
       "summaryLine_other": "Modifications : {{count}} · rien n’est enregistré avant d’appliquer",
       "previously": "Auparavant : {{value}}",
       "applyingToast": "Application de vos modifications. Le programme se met à jour dans un instant.",
-      "outlineApprovedToast": "Plan validé. L’IA rédige les leçons.",
+      "outlineApprovedToast": "Plan validé. L’IA rédige les contenus.",
       "discardedToast": "Modifications ignorées. Votre cours n’a pas été modifié.",
-      "outlineLessonPending": "Cette leçon sera rédigée après l’approbation du plan.",
+      "outlineLessonPending": "Cette contenu sera rédigée après l’approbation du plan.",
       "qualityNotes": "Remarques de qualité : {{count}}",
       "summaryLine": "Modifications : {{count}} · rien n’est enregistré avant d’appliquer",
       "outlineTitle": "Examiner le plan du cours",
-      "outlineHint": "Vérifiez la structure avant la rédaction des leçons.",
+      "outlineHint": "Vérifiez la structure avant la rédaction des contenus.",
       "detailView": {
         "form": "Version proposée",
         "changes": "Ce qui change"
@@ -7128,13 +7131,13 @@
       "pendingHint": "Modifications non décidées : {{count}}. Elles restent dans le chat pour plus tard.",
       "courseDetails": "Détails du cours",
       "chapterBreadcrumb": "Chapitre {{number}}",
-      "lessonBreadcrumb": "Chapitre {{chapter}} · Leçon {{lesson}}",
+      "lessonBreadcrumb": "Chapitre {{chapter}} · Contenu {{lesson}}",
       "movedFromChapter": "Déplacé du chapitre {{number}}",
       "movedFromPosition": "Déplacé du chapitre {{chapter}}, position {{position}}.",
       "chapterMovedFrom": "Déplacé depuis la position {{position}}.",
-      "lessonRemovedNotice": "Cette leçon sera supprimée. Son contenu actuel est affiché ci-dessous.",
-      "chapterRemovedNotice": "Ce chapitre et ses leçons ({{count}}) seront supprimés.",
-      "noChanges": "Aucune modification pour cette leçon.",
+      "lessonRemovedNotice": "Cette contenu sera supprimée. Son contenu actuel est affiché ci-dessous.",
+      "chapterRemovedNotice": "Ce chapitre et ses contenus ({{count}}) seront supprimés.",
+      "noChanges": "Aucune modification pour cette contenu.",
       "titleOnly": "Seul le titre change.",
       "proposedVersion": "Version proposée",
       "courseTitle": "Titre du cours",
@@ -7142,10 +7145,10 @@
       "sharedChanges": "Cette proposition inclut d’autres modifications ({{count}}) ; elles sont décidées ensemble.",
       "requiresOthers": "Accepter inclut aussi des modifications requises ({{count}}).",
       "undoDecision": "Annuler",
-      "selectPrompt": "Sélectionnez un chapitre ou une leçon pour voir les modifications.",
+      "selectPrompt": "Sélectionnez un chapitre ou une contenu pour voir les modifications.",
       "changedBlocks": "Blocs modifiés : {{count}}",
       "unchangedBlocks": "Blocs inchangés : {{count}}",
-      "noContent": "Cette leçon n’a pas de contenu.",
+      "noContent": "Cette contenu n’a pas de contenu.",
       "viewMode": "Vue de comparaison",
       "passScore": "Score de réussite",
       "attempts": "Tentatives",
@@ -7200,7 +7203,7 @@
       "position": "{{level}}, {{position}} sur {{total}}",
       "lowDescription": "Réponses rapides pour les petites modifications et les questions simples.",
       "mediumDescription": "Équilibre vitesse et profondeur pour la plupart des modifications du cours.",
-      "highDescription": "Prend plus de temps pour planifier des restructurations complexes et des leçons riches."
+      "highDescription": "Prend plus de temps pour planifier des restructurations complexes et des contenus riches."
     },
     "title": "Création de cours avec l’IA",
     "conversation": {
@@ -7255,8 +7258,8 @@
         "iteration": "Passe {{count}}"
       },
       "checkingCourse": "Vérification de la cohérence du cours…",
-      "planningLessons": "Planification des leçons…",
-      "writingLesson": "Rédaction d’une leçon…",
+      "planningLessons": "Planification des contenus…",
+      "writingLesson": "Rédaction d’une contenu…",
       "distinctTaskLabel": "{{label}} · {{number}}",
       "readingSources": "Lecture de vos sources…",
       "creatingVisual": "Création d’un visuel…",
@@ -7355,13 +7358,13 @@
       "back": "Retour"
     },
     "scope": {
-      "lessonCount": "Leçons : {{count}}",
+      "lessonCount": "Contenus : {{count}}",
       "innerSelected": "Sélectionnés : {{count}}",
       "label": "Cible",
       "entireCourse": "Cours entier",
       "choose": "Choisir quoi modifier",
       "selected": "{{count}} sélectionné(s)",
-      "description": "Laissez « Cours entier » pour travailler sur tout le cours, ou choisissez les chapitres et leçons à modifier.",
+      "description": "Laissez « Cours entier » pour travailler sur tout le cours, ou choisissez les chapitres et contenus à modifier.",
       "exactOutlineHint": "Le plan exact des options remplace la cible du cours.",
       "empty": "Ce cours ne contient pas encore de chapitres.",
       "selectBlock": "Sélectionner le bloc {{number}} de {{title}}",
@@ -7412,7 +7415,7 @@
       "economy": "Économie · brouillon rapide",
       "balanced": "Équilibrée · recommandée",
       "exactHint": "L’IA remplit la structure sans modifier son ordre.",
-      "outlineRequired": "Ajoutez un titre à chaque chapitre et leçon du plan exact avant l’envoi."
+      "outlineRequired": "Ajoutez un titre à chaque chapitre et contenu du plan exact avant l’envoi."
     },
     "livePreview": {
       "exitToChat": "Revenir au chat",
@@ -7423,7 +7426,7 @@
       "content": "Contenu en brouillon",
       "untitled": "Aperçu du brouillon",
       "previewInCurriculum": "Prévisualiser dans le programme",
-      "contentPending": "Le contenu de cette leçon n’a pas encore été généré.",
+      "contentPending": "Le contenu de cette contenu n’a pas encore été généré.",
       "readOnly": "L’aperçu du brouillon est en lecture seule jusqu’à son application."
     },
     "openWorkspace": "Modifier avec l’IA",
@@ -7446,15 +7449,15 @@
       "planStepCount_one": "{{count}} étape",
       "planStepCount_other": "{{count}} étapes",
       "stepsComplete": "{{completed}} sur {{total}} terminées",
-      "lessonsProgress": "{{completed}} leçons sur {{total}} terminées",
+      "lessonsProgress": "{{completed}} contenus sur {{total}} terminées",
       "chapterPlanningProgress": "Planification des détails · {{completed}} chapitres sur {{total}} planifiés",
-      "chapterLessonsProgress": "Dans ce chapitre, {{completed}} leçons sur {{total}} terminées",
-      "chapterLessonCount": "{{count}} leçons",
-      "chapterLessonCount_one": "{{count}} leçon",
-      "chapterLessonCount_other": "{{count}} leçons",
+      "chapterLessonsProgress": "Dans ce chapitre, {{completed}} contenus sur {{total}} terminées",
+      "chapterLessonCount": "{{count}} contenus",
+      "chapterLessonCount_one": "{{count}} contenu",
+      "chapterLessonCount_other": "{{count}} contenus",
       "chapterContext": "Chapitre : {{chapter}}",
       "chapterLessonContext": "{{chapter}} · {{lesson}}",
-      "moreLessonsRunning": "+{{count}} autres leçons en cours",
+      "moreLessonsRunning": "+{{count}} autres contenus en cours",
       "moreToolUpdates": "+{{count}} autres étapes",
       "searchQueries": "Requêtes de recherche",
       "moreSearchQueries": "+{{count}} requêtes de plus",
@@ -7468,11 +7471,11 @@
       "taskKind": {
         "searchingSources": "Recherche de sources…",
         "planningCourse": "Planification du cours…",
-        "checkingLesson": "Vérification du contenu de la leçon…",
-        "checkingLessonPlan": "Vérification du plan de la leçon…",
-        "generatingLesson": "Création de la leçon…",
-        "revisingLesson": "Vérification et révision du contenu de la leçon…",
-        "revisingLessonPlan": "Vérification et révision du plan de la leçon…",
+        "checkingLesson": "Vérification du contenu de la contenu…",
+        "checkingLessonPlan": "Vérification du plan de la contenu…",
+        "generatingLesson": "Création de la contenu…",
+        "revisingLesson": "Vérification et révision du contenu de la contenu…",
+        "revisingLessonPlan": "Vérification et révision du plan de la contenu…",
         "updatingCourse": "Mise à jour du cours…",
         "working": "Traitement de votre demande…"
       },
@@ -7543,7 +7546,7 @@
       "requiredScopeChange": "Obligatoire : modifier le périmètre",
       "skipOptionalAsset": "Ignorer l’image",
       "omitFailedPodcast": "Omettre le podcast",
-      "podcastFailedTerminal": "Ce podcast n’a pas pu être créé. Omettez-le pour appliquer la leçon sans lui, ou demandez à l’IA de modifier la proposition.",
+      "podcastFailedTerminal": "Ce podcast n’a pas pu être créé. Omettez-le pour appliquer la contenu sans lui, ou demandez à l’IA de modifier la proposition.",
       "requiredCannotSkip": "Ce média est obligatoire et ne peut pas être ignoré. S’il ne peut pas être créé, demandez à l’IA de modifier la proposition pour s’en passer.",
       "applicationHistory": "Modifications appliquées",
       "apply": "Appliquer {{id}}",
@@ -7566,16 +7569,16 @@
         "refreshed": "actualisée",
         "needs_mapping": "choix requis"
       },
-      "completed": "La source {{oldId}} a été remplacée par {{replacementId}}. Les leçons non sélectionnées restent inchangées.",
+      "completed": "La source {{oldId}} a été remplacée par {{replacementId}}. Les contenus non sélectionnées restent inchangées.",
       "mappingNeeded": "Le nouveau fichier est prêt. Avant de continuer, associez les sections marquées comme obligatoires ou exclues aux sections du nouveau fichier.",
       "affectedTasks": "Étapes concernées",
       "affectedProposals": "Modifications concernées",
       "none": "Aucune",
       "mappingInstruction": "Pour chaque section, choisissez la section correspondante dans le nouveau fichier ou supprimez la règle. Rien ne change tant que toutes les sections ne sont pas traitées.",
-      "lessonTasks": "Leçons à réécrire",
-      "lessonTasksHint": "Les leçons sélectionnées seront réécrites à partir de la nouvelle source.",
-      "lessonNotEligible": "Associez d’abord les sections, puis sélectionnez cette leçon.",
-      "lessonFallback": "Leçon {{taskId}}",
+      "lessonTasks": "Contenus à réécrire",
+      "lessonTasksHint": "Les contenus sélectionnées seront réécrites à partir de la nouvelle source.",
+      "lessonNotEligible": "Associez d’abord les sections, puis sélectionnez cette contenu.",
+      "lessonFallback": "Contenu {{taskId}}",
       "mappingUnavailable": "La source ou le remplacement sélectionné n’est plus disponible.",
       "mappingFor": "Section {{sectionId}}",
       "sectionKind": {
@@ -7605,13 +7608,13 @@
       "mediaInvalid": "Les médias préparés n’ont pas pu être ajoutés à ces modifications. Actualisez la vérification des modifications et vérifiez le média concerné.",
       "assetTooLarge": "Une image est trop volumineuse pour être ajoutée au cours.",
       "baselineChanged": "Le cours a changé depuis la création de ce brouillon. Vérifiez la dernière version.",
-      "blockNotFound": "La partie de la leçon sélectionnée n’existe plus.",
+      "blockNotFound": "La partie de la contenu sélectionnée n’existe plus.",
       "dependencyCycle": "Ces modifications dépendent les unes des autres et ne peuvent pas être appliquées. Demandez à l’IA de les revoir.",
       "duplicateOperation": "La même modification est sélectionnée deux fois. Vérifiez votre sélection et réessayez.",
       "exportChanged": "Les modifications ont été mises à jour. Vérifiez-les à nouveau avant de les appliquer.",
       "exportHashMismatch": "Les modifications n’ont pas pu être vérifiées avant l’application. Réessayez.",
       "exportIdentityConflict": "Ces modifications ont déjà été envoyées. Actualisez la page pour voir l’état actuel.",
-      "invalidBlockTarget": "Une modification proposée ne correspond plus à sa leçon. Demandez à l’IA de la mettre à jour.",
+      "invalidBlockTarget": "Une modification proposée ne correspond plus à sa contenu. Demandez à l’IA de la mettre à jour.",
       "invalidCommand": "Cela n’a pas fonctionné. La dernière version de votre discussion a été restaurée.",
       "invalidExportValue": "Certaines modifications contiennent des valeurs que le cours ne peut pas utiliser. Demandez à l’IA de les mettre à jour.",
       "invalidFieldBaseline": "Un champ a été modifié après votre vérification. Consultez la dernière version.",
@@ -7620,9 +7623,9 @@
       "invalidReorder": "L’ordre proposé ne correspond pas au cours actuel. Demandez à l’IA de le mettre à jour.",
       "invalidServiceResponse": "L’IA a renvoyé un résultat inutilisable. Réessayez.",
       "invalidSignatureType": "Le type de signature de certificat proposé n’est pas pris en charge.",
-      "lessonTypeChangeUnsupported": "La modification du type d’une leçon existante n’est pas prise en charge.",
-      "mentorJudgeRequired": "Une nouvelle leçon AI Mentor nécessite des critères d’évaluation avant d’être ajoutée.",
-      "mentorPreparationRequired": "La leçon AI Mentor est encore en préparation. Réessayez dans un instant.",
+      "lessonTypeChangeUnsupported": "La modification du type d’une contenu existante n’est pas prise en charge.",
+      "mentorJudgeRequired": "Une nouvelle contenu AI Mentor nécessite des critères d’évaluation avant d’être ajoutée.",
+      "mentorPreparationRequired": "La contenu AI Mentor est encore en préparation. Réessayez dans un instant.",
       "missingDependency": "Certaines modifications sélectionnées en nécessitent d’autres. Sélectionnez-les aussi, puis appliquez.",
       "outboxUnavailable": "Les modifications n’ont pas pu être enregistrées. Réessayez.",
       "proposalNotReady": "Certaines modifications sont encore en préparation. Patientez un instant et réessayez.",
@@ -7668,8 +7671,8 @@
         "roleplay": "Jeu de rôle"
       },
       "impacts": {
-        "lessonSequence": "Les apprenants devront peut-être terminer les leçons dans un autre ordre.",
-        "videoCompletion": "Les leçons vidéo peuvent exiger 90 % de visionnage pour être terminées.",
+        "lessonSequence": "Les apprenants devront peut-être terminer les contenus dans un autre ordre.",
+        "videoCompletion": "Les contenus vidéo peuvent exiger 90 % de visionnage pour être terminées.",
         "certificateValidity": "Les nouveaux certificats utiliseront la validité proposée. Les certificats existants ne changent que sur demande explicite.",
         "existingCertificates": "Le changement de validité peut affecter les certificats actifs et la progression dans le cours."
       },
@@ -7689,23 +7692,23 @@
       "educationalConcernsBody": "J’ai examiné les réserves ci-dessus et je souhaite quand même approuver ce brouillon.",
       "proposedOutlineApproval": "Plan proposé · approbation requise",
       "editProposedTitle": "Modifier le titre proposé",
-      "editProposedContent": "Modifier le contenu de leçon proposé",
+      "editProposedContent": "Modifier le contenu de contenu proposé",
       "saveAsNewDraft": "Enregistrer comme nouveau brouillon",
       "operationTypes": {
-        "lessonCreate": "Créer la leçon",
-        "lessonUpdate": "Modifier la leçon",
-        "lessonDelete": "Supprimer la leçon",
-        "lessonReorder": "Réorganiser les leçons",
+        "lessonCreate": "Créer la contenu",
+        "lessonUpdate": "Modifier la contenu",
+        "lessonDelete": "Supprimer la contenu",
+        "lessonReorder": "Réorganiser les contenus",
         "chapterCreate": "Créer le chapitre",
         "chapterUpdate": "Modifier le chapitre",
         "chapterDelete": "Supprimer le chapitre",
         "chapterReorder": "Réorganiser les chapitres",
         "metadataUpdate": "Modifier les détails du cours",
         "settingsUpdate": "Modifier les paramètres du cours",
-        "blockReplace": "Remplacer le contenu de la leçon"
+        "blockReplace": "Remplacer le contenu de la contenu"
       },
       "unknownChange": "Modification du cours",
-      "visualAssets": "Médias de la leçon",
+      "visualAssets": "Médias de la contenu",
       "visualAssetsDescription": "Vérifiez chaque image et chaque podcast avant d’appliquer. Vous pouvez omettre les médias facultatifs. Les médias obligatoires doivent être approuvés, sinon demandez à l’IA de modifier la proposition.",
       "selected": "{{count}} sélectionnés",
       "ready": "Prêt",
@@ -7716,7 +7719,7 @@
       "purposes": {
         "podcast": "Podcast",
         "thumbnail": "Miniature",
-        "lesson": "Leçon",
+        "lesson": "Contenu",
         "diagram": "Diagramme",
         "avatar": "Avatar",
         "signature": "Signature"
@@ -7726,7 +7729,7 @@
         "identified": "Identifiée",
         "unknown": "Inconnue"
       },
-      "podcastNotReady": "Le podcast doit être prêt avant que vous puissiez appliquer la leçon.",
+      "podcastNotReady": "Le podcast doit être prêt avant que vous puissiez appliquer la contenu.",
       "omitOptionalAsset": "Ignorer la ressource facultative {{title}}",
       "omit": "Ignorer",
       "requiredAssetNotReady": "Une image ou un podcast obligatoire n’est pas prêt. Approuvez-le ou relancez-le dans le panneau d’activité, ou demandez à l’IA de modifier la proposition.",
@@ -7784,7 +7787,7 @@
       "warningSummary": "Avertissements ({{count}})",
       "targetFallback": "Cible {{id}}",
       "targetChapter": "Chapitre {{number}} : {{title}}",
-      "targetLesson": "Leçon {{chapter}}.{{lesson}} : {{title}}",
+      "targetLesson": "Contenu {{chapter}}.{{lesson}} : {{title}}",
       "targetBlock": "{{lesson}} · Bloc {{number}}",
       "decisionSummary": {
         "accepted": "Accepté pour application. Le cours ne sera mis à jour qu’après réussite de l’application.",
@@ -7805,7 +7808,7 @@
       "removeLearningOutcome": "Supprimer le résultat d’apprentissage",
       "preparedThumbnailRetained": "Nouvelle miniature incluse",
       "remove": "Supprimer",
-      "requireLessonsInSequence": "Exiger les leçons dans l’ordre",
+      "requireLessonsInSequence": "Exiger les contenus dans l’ordre",
       "showQuizFeedback": "Afficher les commentaires du quiz",
       "requireVideoCompletion": "Exiger la fin de la vidéo",
       "applyValidityToExistingCertificates": "Appliquer la validité aux certificats existants",
@@ -7817,9 +7820,9 @@
       "preparedCertificateSignatureRetained": "Nouvelle signature de certificat incluse",
       "photoSingleChoice": "Question avec photo · choix unique",
       "photoMultipleChoice": "Question avec photo · choix multiples",
-      "lessonTitle": "Titre de la leçon",
-      "lessonDescription": "Description de la leçon",
-      "quizLessonDescription": "Description de la leçon de quiz",
+      "lessonTitle": "Titre de la contenu",
+      "lessonDescription": "Description de la contenu",
+      "quizLessonDescription": "Description de la contenu de quiz",
       "passScore": "Seuil de réussite (%)",
       "attemptLimit": "Limite de tentatives",
       "cooldownHours": "Délai d’attente (heures)",
@@ -7887,10 +7890,10 @@
       "moveChapterUp": "Déplacer le chapitre vers le haut",
       "moveChapterDown": "Déplacer le chapitre vers le bas",
       "removeChapter": "Supprimer le chapitre",
-      "lessonTitle": "Titre de la leçon {{number}}",
-      "lessonTitlePlaceholder": "Titre de la leçon",
-      "lessonType": "Type de leçon",
-      "removeLesson": "Supprimer la leçon"
+      "lessonTitle": "Titre de la contenu {{number}}",
+      "lessonTitlePlaceholder": "Titre de la contenu",
+      "lessonType": "Type de contenu",
+      "removeLesson": "Supprimer la contenu"
     }
   },
   "phishing": {
@@ -8075,7 +8078,7 @@
       "apply": "Appliquer la période",
       "period": "Période de popularité : {{from}} - {{to}} (fuseau horaire du rapport).",
       "definition": "La popularité compte chaque participant correspondant une fois par cours. L’inactivité utilise la dernière activité apprenant enregistrée, toutes dates confondues, dans le périmètre sélectionné. La modification du contenu n’est pas une activité apprenant. Aucun archivage automatique.",
-      "limitation": "L’activité inclut la dernière ouverture du cours, les cours et leçons terminés et les quiz soumis (y compris les cycles précédents). Les anciennes ouvertures ne sont pas conservées : la popularité passée peut être sous-estimée. Les brouillons et cours archivés sont exclus. Les cours sans inscription n’apparaissent que sans filtres de groupes, participants ou apprentissage. La période ne concerne que ces graphiques ; elle n’est ni enregistrée ni exportée.",
+      "limitation": "L’activité inclut la dernière ouverture du cours, les cours et contenus terminés et les quiz soumis (y compris les cycles précédents). Les anciennes ouvertures ne sont pas conservées : la popularité passée peut être sous-estimée. Les brouillons et cours archivés sont exclus. Les cours sans inscription n’apparaissent que sans filtres de groupes, participants ou apprentissage. La période ne concerne que ces graphiques ; elle n’est ni enregistrée ni exportée.",
       "periodLabel": "Période de popularité",
       "custom": "Période personnalisée",
       "lastDays_one": "Dernier {{count}} jour",
@@ -8677,9 +8680,9 @@
       "live_training_content": "Message de la formation en direct",
       "live_training_link": "Lien vers la formation en direct",
       "create_password_link": "Lien de création du mot de passe",
-      "lessonName": "Nom de la leçon",
+      "lessonName": "Nom de la contenu",
       "quizScore": "Score du quiz (%)",
-      "lessonUrl": "Lien de la leçon",
+      "lessonUrl": "Lien de la contenu",
       "newAnswersCount": "Nouvelles réponses",
       "pendingAnswersCount": "Réponses en attente d’évaluation",
       "gradingQueueUrl": "Lien de la file d’évaluation",
@@ -8906,14 +8909,14 @@
       "guidanceNotFound": "Consigne d'évaluation introuvable.",
       "blockingErrorNotFound": "Erreur bloquante introuvable.",
       "configurationNotFound": "La configuration des conditions d’achèvement est introuvable.",
-      "invalidLessonType": "Les conditions d’achèvement ne sont disponibles que pour les leçons AI Mentor."
+      "invalidLessonType": "Les conditions d’achèvement ne sont disponibles que pour les contenus AI Mentor."
     }
   },
   "aiMentorConfiguration": {
     "errors": {
       "translationRequiresNonBaseLanguage": "Les traductions ne peuvent être modifiées que dans une langue différente de la langue de base du cours.",
       "configurationNotFound": "La configuration de l'AI Mentor est introuvable.",
-      "invalidLessonType": "La configuration de l'AI Mentor n'est disponible que pour les leçons AI Mentor.",
+      "invalidLessonType": "La configuration de l'AI Mentor n'est disponible que pour les contenus AI Mentor.",
       "invalidGraph": "La configuration de l'AI Mentor est invalide."
     }
   },
@@ -8930,7 +8933,7 @@
     "openSource": "Ouvrir dans Mentingo",
     "sourceTypes": {
       "course": "Cours",
-      "lesson": "Leçon",
+      "lesson": "Contenu",
       "user": "Personne",
       "group": "Groupe",
       "category": "Catégorie",
@@ -9744,7 +9747,7 @@
       "predefined": "Prédéfini",
       "events": {
         "login": "Connexion",
-        "lesson_completed": "Leçon terminée",
+        "lesson_completed": "Contenu terminée",
         "course_completed": "Cours terminé",
         "quiz_completed": "Quiz terminé"
       },
@@ -9878,19 +9881,19 @@
         "thresholdLabels": {
           "count": {
             "login": "Nombre de connexions",
-            "lesson_completed": "Nombre de leçons terminées",
+            "lesson_completed": "Nombre de contenus terminées",
             "course_completed": "Nombre de cours terminés",
             "quiz_completed": "Nombre de quiz terminés"
           },
           "streak": {
             "login": "Jours d'affilée avec une connexion",
-            "lesson_completed": "Jours d'affilée avec une leçon terminée",
+            "lesson_completed": "Jours d'affilée avec une contenu terminée",
             "course_completed": "Jours d'affilée avec un cours terminé",
             "quiz_completed": "Jours d'affilée avec un quiz terminé"
           },
           "time_window": {
             "login": "Connexions dans la période",
-            "lesson_completed": "Leçons terminées dans la période",
+            "lesson_completed": "Contenus terminées dans la période",
             "course_completed": "Cours terminés dans la période",
             "quiz_completed": "Quiz terminés dans la période"
           }
@@ -9943,10 +9946,10 @@
     "filters": {
       "status": "Statut",
       "course": "Cours",
-      "lesson": "Leçon",
+      "lesson": "Contenu",
       "student": "Apprenant",
       "allCourses": "Tous les cours",
-      "allLessons": "Toutes les leçons",
+      "allLessons": "Toutes les contenus",
       "allStudents": "Tous les apprenants"
     },
     "status": {
@@ -9956,7 +9959,7 @@
     "columns": {
       "question": "Question",
       "course": "Cours",
-      "lesson": "Leçon",
+      "lesson": "Contenu",
       "student": "Apprenant",
       "submittedAt": "Envoyée",
       "status": "Statut",
@@ -10145,7 +10148,7 @@
     "avatar": "Avatar",
     "avatarFor": "Avatar de {{name}}",
     "selectGroup": "Sélectionner le groupe {{name}}",
-    "lessonWithTitle": "Leçon : {{title}}"
+    "lessonWithTitle": "Contenu : {{title}}"
   },
   "discussionNotifications": {
     "preferences": {
@@ -10504,5 +10507,23 @@
       "private": "Événement privé",
       "untitled": "Événement sans titre"
     }
+  },
+  "classroom": {
+    "title": "Classe en ligne",
+    "enter": "Rejoindre la classe",
+    "attendance": "Présences",
+    "count": "Nombre de contenus",
+    "present": "Présents",
+    "absent": "Absents",
+    "pending": "En attente",
+    "refresh": "Actualiser",
+    "export": "Exporter Excel",
+    "warning": "Avant le début du cours, un administrateur doit activer LiveKit ou plugNmeet.",
+    "empty": "Aucune séance en ligne pour le moment.",
+    "error": "Impossible de charger le rapport.",
+    "scope": "Inscriptions actuelles. Excel inclut toutes les visites du groupe sélectionné.",
+    "trainer": "Formateurs",
+    "search": "Rechercher un formateur",
+    "none": "Aucun formateur trouvé."
   }
 }

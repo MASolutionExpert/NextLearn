@@ -12,6 +12,8 @@ import { match } from "ts-pattern";
 import { EnvService } from "src/env/services/env.service";
 import { DB, DB_ADMIN } from "src/storage/db/db.providers";
 import {
+  studentCourses,
+  liveTrainingAttendance,
   liveTrainingSessionParticipants,
   liveTrainingSessions,
   liveTrainings,
@@ -176,6 +178,67 @@ describe("Live training online sessions (e2e)", () => {
   const roomsOf = (liveTrainingId: UUIDType) =>
     [...liveKitRooms.rooms.keys()].filter((roomName) => roomName.includes(liveTrainingId));
 
+  it("reports actual visits separately from token requests and exports the scoped roster", async () => {
+    const admin = await enrollment.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.ADMIN);
+    const student = await enrollment.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.STUDENT);
+    const absent = await enrollment.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.STUDENT);
+    const { course } = await enrollment.arrangeCourseWithContent({
+      authorId: admin.user.id,
+      contentShape: [],
+    });
+    await runInTenant(() =>
+      db.insert(studentCourses).values(
+        [student, absent].map((x) => ({
+          courseId: course.id,
+          studentId: x.user.id,
+          enrolledAt: new Date().toISOString(),
+        })),
+      ),
+    );
+    const training = await helpers.arrangeLiveTraining(admin, {
+      deliveryType: LIVE_TRAINING_DELIVERY_TYPES.ONLINE,
+      linkedCourseIds: [course.id],
+    });
+    const session = await helpers.arrangeStartedSession(admin, training);
+    await helpers.joinCurrentSession(student, training).expect(201);
+    const report = (who: SignedInUser) =>
+      helpers
+        .sendAs(
+          who,
+          request(app.getHttpServer()).get(`/api/course/${course.id}/statistics/attendance`),
+        )
+        .query({ language: "en" });
+    const before = await report(admin).expect(200);
+    expect(before.body.data.sections[0].rows.map((r: string[]) => r[1])).toEqual([
+      "Pending",
+      "Pending",
+    ]);
+    await runInTenant(async () => {
+      const [person] = await db
+        .select()
+        .from(liveTrainingSessionParticipants)
+        .where(eq(liveTrainingSessionParticipants.userId, student.user.id));
+      await db.insert(liveTrainingAttendance).values({
+        liveTrainingSessionParticipantId: person.id,
+        liveTrainingSessionId: session,
+        liveTrainingId: training,
+        userId: student.user.id,
+        joinedAt: new Date().toISOString(),
+      });
+    });
+    await helpers.endSession(admin, training, session).expect(201);
+    const after = await report(admin).expect(200);
+    expect(after.body.data.sections[0].rows.map((r: string[]) => r[1]).sort()).toEqual([
+      "Absent",
+      "Present",
+    ]);
+    expect(after.body.data.sections[1].rows).toHaveLength(1);
+    await report(admin)
+      .query({ format: "xlsx" })
+      .expect(200)
+      .expect("Content-Type", /spreadsheetml/);
+    expect([403, 404]).toContain((await report(student)).status);
+  });
   describe("starting a session", () => {
     it("opens a LiveKit room sized to the training and waits for participants", async () => {
       const training = await arrangeOnlineTraining();

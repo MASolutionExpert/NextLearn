@@ -85,7 +85,7 @@ export const CourseChapterLesson = ({
   const lessonElement = (
     <div
       data-testid={COURSE_TOC_HANDLES.lesson(lesson.id)}
-      className="group/lesson flex w-full items-center gap-x-mds-16 py-mds-4 text-left md:gap-x-mds-24"
+      className="group/lesson flex w-full items-center gap-x-mds-16 py-mds-4 text-start md:gap-x-mds-24"
     >
       {/* As wide as the chapter's 40px arrow button, so lesson titles line up with the chapter title. */}
       <span className="flex w-10 shrink-0 justify-center">
@@ -108,6 +108,14 @@ export const CourseChapterLesson = ({
         data-testid={COURSE_TOC_HANDLES.LESSON_TITLE}
       >
         {lesson.title}
+        {lesson.type === "live_training" &&
+          lesson.liveTrainingId &&
+          hasAccess &&
+          lesson.title !== t("classroom.enter") && (
+            <span className="block text-xs font-medium text-primary-700">
+              {t("classroom.enter")}
+            </span>
+          )}
       </p>
       <span className="flex shrink-0 items-center gap-x-mds-8 text-sm text-mds-text-muted">
         {lessonTypeIcon}

@@ -377,7 +377,7 @@ describe("LiveTrainingController (e2e)", () => {
       })
       .expect(403);
 
-    const liveTraining = await createOfflineLiveTraining(trainer);
+    const liveTraining = await createOfflineLiveTraining(admin);
 
     await request(app.getHttpServer())
       .patch(`/api/live-training/${liveTraining.id}`)
@@ -557,6 +557,57 @@ describe("LiveTrainingController (e2e)", () => {
     expect(afterEndResponse.body.data.materials.after).toHaveLength(1);
   });
 
+  it("schedules a course room before provisioning and limits its course link to members", async () => {
+    const admin = await createAdmin(),
+      student = await createStudent(),
+      trainer = await createTrainer(),
+      other = await createTrainer();
+    const course = await courseFactory.create({
+      authorId: admin.id,
+      status: "published",
+      baseLanguage: language,
+      availableLocales: [language],
+    });
+    const chapter = await chapterFactory.create({ courseId: course.id, authorId: admin.id });
+    await db
+      .insert(studentCourses)
+      .values({ courseId: course.id, studentId: student.id, status: COURSE_ENROLLMENT.ENROLLED });
+    const created = await request(app.getHttpServer())
+      .post("/api/lesson/beta-create-lesson/live")
+      .set("Cookie", await cookieFor(admin, app))
+      .send({
+        title: "Enter online class",
+        chapterId: chapter.id,
+        language,
+        liveTraining: {
+          title: "Class",
+          startsAt: getFutureDateOnScheduleStep(60),
+          endsAt: getFutureDateOnScheduleStep(120),
+          timezone,
+          deliveryType: LIVE_TRAINING_DELIVERY_TYPES.ONLINE,
+          hostUserIds: [trainer.id],
+        },
+      })
+      .expect(201);
+    const id = created.body.data.liveTrainingId;
+    expect(id).toBeTruthy();
+    for (const user of [student, trainer, admin, other]) {
+      const cookie = await cookieFor(user, app);
+      const detail = await request(app.getHttpServer())
+        .get("/api/course")
+        .query({ id: course.id, language })
+        .set("Cookie", cookie)
+        .expect(200);
+      expect(detail.body.data.chapters[0].lessons[0].liveTrainingId ?? null).toEqual(
+        user === other ? null : id,
+      );
+      await request(app.getHttpServer())
+        .get("/api/live-training/" + id)
+        .query({ language })
+        .set("Cookie", cookie)
+        .expect(user === other ? 404 : 200);
+    }
+  });
   it("ends offline linked live lesson and completes it for enrolled students", async () => {
     const admin = await createAdmin();
     const student = await createStudent();

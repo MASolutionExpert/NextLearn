@@ -15,6 +15,7 @@ export const liveKitConfigSchema = Type.Object({
 export type LiveKitConfig = Static<typeof liveKitConfigSchema>;
 
 export const liveKitRoomMetadataSchema = Type.Object({
+  title: Type.Optional(Type.String()),
   tenantId: UUIDSchema,
   liveTrainingId: UUIDSchema,
   sessionId: UUIDSchema,

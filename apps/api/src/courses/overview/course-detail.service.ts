@@ -145,6 +145,7 @@ export class CourseDetailService {
       userId,
       language,
       isEnrolled || canPreviewPublicCourse,
+      isEnrolled || hasPermission(userPermissions, PERMISSIONS.LIVE_TRAINING_UPDATE),
     );
 
     const durationHierarchy = await this.courseDurationService.getCourseDurationHierarchy(

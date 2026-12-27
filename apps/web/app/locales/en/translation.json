@@ -43,7 +43,7 @@
     "title": "Quizzes",
     "course": "Course",
     "chapter": "Chapter",
-    "lesson": "Quiz lesson",
+    "lesson": "Quiz",
     "edit": "Edit",
     "copy": "Copy to drafts",
     "drafts": "My drafts",
@@ -108,7 +108,9 @@
     "missing": "No national ID on file. Enter the ten digits including leading zeros.",
     "file": "Include nationalId and phone. Email and password are optional. Protect files containing passwords. Missing leading zeros are restored during import."
   },
-  "directoryEdit": { "edit": "Edit user" },
+  "directoryEdit": {
+    "edit": "Edit user"
+  },
   "sms": {
     "title": "Kavenegar SMS",
     "description": "Connect Kavenegar for text messages and configure a verification template.",
@@ -347,7 +349,7 @@
     }
   },
   "courseRepetition": {
-    "lessonProgress": "Repeating: {{completed}} of {{total}} lessons",
+    "lessonProgress": "Repeating: {{completed}} of {{total}} content items",
     "repeat": "Repeat course",
     "setting": "Allow course repetition",
     "settingDescription": "Learners can repeat a completed course with fresh progress.",
@@ -392,8 +394,8 @@
     "platformLogo": "Platform logo",
     "title": "Connect {{clientName}} to Mentingo?",
     "description": "This assistant can use Mentingo with your current permissions.",
-    "searchDescription": "Allow this assistant to search accessible course metadata, knowledge articles, news and Q&A, and return links to Mentingo. It cannot modify content, retrieve lesson content or use administration tools.",
-    "studentDescription": "Read-only learner access: search courses and lessons, browse chapters, and read authored lesson text in free public courses, or public and private courses this account is actively enrolled in. Paid public course listings remain visible. Administrators follow the same rules. No drafts, archived courses, changes, quiz answers, AI prompts or file URLs. Published articles, news and Q&A are also available. All Slack users share the connected account’s learner access.",
+    "searchDescription": "Allow this assistant to search accessible course metadata, knowledge articles, news and Q&A, and return links to Mentingo. It cannot modify content, retrieve content or use administration tools.",
+    "studentDescription": "Read-only learner access: search courses and content items, browse chapters, and read authored content item text in free public courses, or public and private courses this account is actively enrolled in. Paid public course listings remain visible. Administrators follow the same rules. No drafts, archived courses, changes, quiz answers, AI prompts or file URLs. Published articles, news and Q&A are also available. All Slack users share the connected account’s learner access.",
     "accountDescription": "Allow this assistant to use the Mentingo tools available to your account, including reading and making changes. Your current permissions and organisation settings always apply. Review the account and redirect address before allowing access.",
     "explicitDescription": "Review the requested permissions below. These scopes limit the assistant’s access within your current account permissions; read scopes for management tools can include drafts and administration data.",
     "requestedScopes": "Requested permissions",
@@ -488,7 +490,7 @@
     "source": "Course",
     "view": "View conversation",
     "title": "AI conversations",
-    "description": "Review practice sessions and AI Mentor lessons.",
+    "description": "Review practice sessions and AI Mentor.",
     "owner": "User",
     "loading": "Loading…",
     "retry": "Try again",
@@ -518,7 +520,7 @@
     "empty": "No conversations yet.",
     "types": {
       "practice": "Practice session",
-      "ai-mentor": "AI Mentor lesson",
+      "ai-mentor": "AI Mentor",
       "assistant": "Assistant"
     },
     "statuses": {
@@ -880,7 +882,7 @@
         },
         "gamification": {
           "description": "Your level, XP and latest achievements",
-          "empty": "Complete lessons and courses to earn your first achievement.",
+          "empty": "Complete content items and courses to earn your first achievement.",
           "recentRewards": "Recent achievements"
         }
       },
@@ -1099,7 +1101,7 @@
       "globalSettingsNotFound": "Global settings not found",
       "somethingWentWrong": "Something went wrong...",
       "notFound": "Resource not found",
-      "lessonAccessDenied": "You do not have permission to access this lesson.",
+      "lessonAccessDenied": "You do not have permission to access this content item.",
       "tooManyRequests": "Too many requests. Try again in {{seconds}} seconds.",
       "invalidRequest": "Invalid request.",
       "courseAccessDenied": "You do not have access to this course."
@@ -1132,7 +1134,7 @@
       "ai_mentor": "AI Mentor",
       "embed": "Embed",
       "scorm": "SCORM",
-      "live_training": "Live Training"
+      "live_training": "Online class"
     },
     "error": {
       "somethingWentWrong": "Oops! Something went wrong.",
@@ -1198,8 +1200,8 @@
     }
   },
   "lessons": {
-    "sequenceUpdatedSuccessfully": "Lesson sequence updated successfully",
-    "sequenceUpdateFailed": "Failed to update lesson sequence",
+    "sequenceUpdatedSuccessfully": "Content item sequence updated successfully",
+    "sequenceUpdateFailed": "Failed to update content item sequence",
     "quizFeedbackUpdatedSuccessfully": "\"Quiz feedback\" option updated successfully",
     "quizFeedbackUpdateFailed": "Failed to update \"Quiz feedback\" option",
     "videoCompletionTrackingUpdatedSuccessfully": "\"Video completion tracking\" option updated successfully",
@@ -1312,7 +1314,7 @@
     },
     "importFailure": {
       "courseDescription": "The course was removed because the SCORM package could not be imported.",
-      "lessonDescription": "The SCORM lesson or package was removed because the package could not be imported."
+      "lessonDescription": "The SCORM or package was removed because the package could not be imported."
     },
     "importProcessing": {
       "description": "The package is still being imported. You can keep working while it finishes."
@@ -1342,7 +1344,7 @@
       "uploadIncomplete": "SCORM upload is incomplete.",
       "uploadSessionNotFound": "SCORM upload session was not found.",
       "uploadForbidden": "This SCORM upload does not belong to the current user.",
-      "packageAlreadyAttached": "This SCORM lesson already has a package for the selected language.",
+      "packageAlreadyAttached": "This SCORM already has a package for the selected language.",
       "invalidPackagePath": "SCORM package contains an invalid file path.",
       "externalPackagePath": "SCORM package contains an external file path.",
       "importFailed": "SCORM package import failed.",
@@ -1408,9 +1410,9 @@
     "lesson": {
       "packageSection": "SCORM package",
       "packageAttached": "SCORM package attached",
-      "packageLocked": "This package cannot be replaced after the lesson is created.",
+      "packageLocked": "This package cannot be replaced after the content item is created.",
       "importNotice": "Large SCORM packages can take a few minutes to import. Keep this page open until the upload finishes.",
-      "replacePackageTooltip": "If you want to add a different SCORM package, delete this lesson and create a new one.",
+      "replacePackageTooltip": "If you want to add a different SCORM package, delete this content item and create a new one.",
       "languagePackageTooltip": "Upload a SCORM package for the selected language. Existing language packages cannot be replaced.",
       "validation": {
         "titleRequired": "Title is required",
@@ -1426,7 +1428,7 @@
     "subtitle": "Choose how to create your course.",
     "standard": {
       "title": "Standard",
-      "description": "Create a course with the built-in curriculum, lessons, quizzes, and settings."
+      "description": "Create a course with the built-in curriculum, content items, quizzes, and settings."
     },
     "ai": {
       "title": "Create with AI",
@@ -1982,8 +1984,8 @@
     "deleteDialog": {
       "title": "Delete Live Training?",
       "description": "This will cancel the Live Training and remove it from the calendar. This action cannot be undone.",
-      "assignedToLessonsDescription": "This Live Training is linked to {{count}} lesson. Delete the related lesson first before deleting the Live Training.",
-      "assignedToLessonsDescription_plural": "This Live Training is linked to {{count}} lessons. Delete the related lessons first before deleting the Live Training.",
+      "assignedToLessonsDescription": "This Live Training is linked to {{count}} content item. Delete the related content item first before deleting the Live Training.",
+      "assignedToLessonsDescription_plural": "This Live Training is linked to {{count}} content items. Delete the related content items first before deleting the Live Training.",
       "toast": {
         "success": "Live Training deleted successfully."
       }
@@ -2077,7 +2079,7 @@
     "searchInDescriptionWithAi": "Type a title to jump to it, or describe what you need and search with AI.",
     "types": {
       "course": "Course",
-      "lesson": "Lesson",
+      "lesson": "Content item",
       "learningPath": "Development path",
       "news": "News",
       "article": "Article",
@@ -2096,7 +2098,7 @@
       "availableCourses": "Available Courses",
       "noSearchResults": "No search results for:",
       "announcements": "Announcements",
-      "lessons": "Lessons",
+      "lessons": "Content items",
       "learningPaths": "Development Paths",
       "news": "News",
       "articles": "Articles",
@@ -2426,13 +2428,13 @@
       "avgQuizCompletionPercentage": "Avg. Percent of Course Competition",
       "noData": "No data",
       "courses": "Courses",
-      "lessons": "Lessons",
+      "lessons": "Content items",
       "completed": "Completed",
       "started": "Started",
       "noDataAvailable": "No data available",
       "rates": "Rates",
       "numberOf": "Number of",
-      "noLessonsToContinue": "Currently have no lessons to continue.",
+      "noLessonsToContinue": "Currently have no content items to continue.",
       "continueLearning": "Continue learning in:"
     }
   },
@@ -2449,7 +2451,7 @@
     "header": "Welcome back,",
     "other": {
       "courseCompletionPercentage": "Course Completion Percentage",
-      "conversionsAfterFreemiumLesson": "Conversions After Freemium Lesson",
+      "conversionsAfterFreemiumLesson": "Conversions After Freemium Content item",
       "avgQuizScore": "Avg. Score Across All Quizzes",
       "purchasedCourse": "Purchased Course",
       "remainedOnFreemium": "Remained on Freemium",
@@ -2563,7 +2565,7 @@
     },
     "other": {
       "selected": "Selected",
-      "noLessons": "No lessons"
+      "noLessons": "No content items"
     },
     "button": {
       "uploadScorm": "Upload SCORM",
@@ -3407,7 +3409,7 @@
     "errors": {
       "featureUnavailable": {
         "curriculum": "Curriculum editing is not available for SCORM courses.",
-        "lessonSequence": "Lesson sequence enforcement is not available for SCORM courses.",
+        "lessonSequence": "Content item sequence enforcement is not available for SCORM courses.",
         "quizFeedback": "Quiz feedback settings are not available for SCORM courses.",
         "videoCompletionTracking": "Video completion tracking is not available for SCORM courses.",
         "audioCompletionTracking": "Audio completion tracking is not available for SCORM courses."
@@ -3416,7 +3418,7 @@
         "course": "Course not found.",
         "category": "Category not found.",
         "chapter": "Chapter not found.",
-        "lesson": "Lesson not found.",
+        "lesson": "Content item not found.",
         "author": "Course author not found."
       },
       "forbidden": {
@@ -3440,12 +3442,12 @@
       },
       "lesson": {
         "customTtsReferenceRequired": "Custom TTS reference is required for custom voice mode.",
-        "aiMentorCreateFailed": "Failed to create AI Mentor lesson.",
+        "aiMentorCreateFailed": "Failed to create AI Mentor.",
         "questionsRequired": "At least one question is required.",
-        "quizCreateFailed": "Failed to create quiz lesson.",
+        "quizCreateFailed": "Failed to create quiz.",
         "optionUpdateFailed": "Failed to update quiz option.",
         "optionInsertFailed": "Failed to add quiz option.",
-        "embedCreateFailed": "Failed to create embed lesson.",
+        "embedCreateFailed": "Failed to create embed content item.",
         "signedUrlDownloadFailed": "Failed to download the file from the signed URL."
       },
       "update": {
@@ -3470,10 +3472,10 @@
       "RUNNING_CURRICULUM_DESIGN": "Running curriculum design...",
       "INITIALIZING_CURRICULUM_PLAN": "Initializing curriculum plan...",
       "DESIGNING_CHAPTERS": "Designing chapters...",
-      "DESIGNING_LESSON_BLUEPRINTS": "Designing lesson blueprints...",
+      "DESIGNING_LESSON_BLUEPRINTS": "Designing content item blueprints...",
       "FINALIZING_COURSE_STRUCTURE": "Finalizing course structure...",
       "PREPARING_FINAL_COURSE_SHELL": "Preparing final course shell...",
-      "FINALIZING_LESSON_PAYLOADS": "Finalizing lesson payloads...",
+      "FINALIZING_LESSON_PAYLOADS": "Finalizing content item payloads...",
       "COURSE_FINISHED": "Saving generated course...",
       "WRITING_RESPONSE": "Writing response...",
       "WAITING_FOR_CONFIRMATION": "Waiting for your confirmation...",
@@ -3485,10 +3487,10 @@
       "exitDialogTitle": "Leave this page?",
       "exitWarning": "Course generation is in progress. Are you sure you want to leave this page?",
       "finishedTitle": "Course generation finished",
-      "finishedDescription": "Your chapters and lessons are ready to review.",
+      "finishedDescription": "Your chapters and content items are ready to review.",
       "preparingStructure": "Preparing chapter structure...",
       "syncProcessingTitle": "Finalizing generated course",
-      "syncProcessingDescription": "We are saving the generated chapters, lessons, quizzes, and resources. You can review the course when this finishes.",
+      "syncProcessingDescription": "We are saving the generated chapters, content items, quizzes, and resources. You can review the course when this finishes.",
       "syncProcessingAction": "Processing...",
       "syncFailedTitle": "Generated course sync failed",
       "syncFailedDescription": "Something went wrong while saving the generated course.",
@@ -3589,14 +3591,14 @@
         "certificatePreviewButton": "Preview",
         "certificatePreviewStudentName": "Student Name",
         "certificatePreviewCourseName": "Course Name",
-        "enforceLessonSequence": "Enforce lesson sequence",
-        "requireSequentialLessons": "Require students to complete lessons in order",
+        "enforceLessonSequence": "Enforce content item sequence",
+        "requireSequentialLessons": "Require students to complete content items in order",
         "quizRetake": "Allow quiz retakes",
         "quizRetakeHint": "Off allows one attempt per quiz. When on, each quiz’s attempt and cooldown limits still apply.",
         "enableQuizFeedback": "Quiz feedback",
         "enableQuizFeedbackDescription": "After submitting the quiz, the student will see which answers were correct, incorrect, or unanswered.",
         "enableVideoCompletionTracking": "Video completion tracking",
-        "enableVideoCompletionTrackingDescription": "Require learners to watch at least 90% of each video in a lesson before it is marked as completed.",
+        "enableVideoCompletionTrackingDescription": "Require learners to watch at least 90% of each video in a content item before it is marked as completed.",
         "archiveCourseDescription": "Archiving hides the course from the catalog and blocks new self-enrollments. Enrolled learners keep access.",
         "archiveCourseTitle": "Archive course",
         "archivedCourseTitle": "Course archived",
@@ -3605,7 +3607,7 @@
         "fallbackLanguageWarningDescription": "Some fields in this language version are empty. In those places, students will see content from the default language until you add translations.",
         "baseLanguageTooltip": "You cannot change or remove this language. It is the default and will always be part of the course.",
         "enableAudioCompletionTracking": "Audio completion tracking",
-        "enableAudioCompletionTrackingDescription": "Require learners to listen to at least 90% of each audio recording in a lesson before it is marked as completed."
+        "enableAudioCompletionTrackingDescription": "Require learners to listen to at least 90% of each audio recording in a content item before it is marked as completed."
       },
       "validation": {
         "titleMinLength": "Title must be at least 2 characters.",
@@ -3641,20 +3643,20 @@
         "subHeader": "Use the panel on the left to create new or update the existing chapters"
       },
       "other": {
-        "lessonNumber": "Number of lessons",
+        "lessonNumber": "Number of content items",
         "chapter": "Chapter",
-        "lesson": "Lesson",
+        "lesson": "Content item",
         "edit": "Edit",
         "create": "Create",
         "resources": "Resources",
         "removeContentQuestionBody": "This will remove question from quiz",
         "removeContentBody": "This will remove all data provided including uploaded media.",
-        "removeContentLesson": "Are you sure you want to delete this content lesson from chapter?",
-        "removeQuizLesson": "Are you sure you want to delete this quiz lesson from chapter?",
-        "removeAiMentorLesson": "Are you sure you want to delete this AI Mentor lesson from chapter?",
-        "removeEmbedLesson": "Are you sure you want to delete this embed lesson from chapter?",
-        "removeScormLesson": "Are you sure you want to delete this SCORM lesson from chapter?",
-        "removeLiveTrainingLesson": "Are you sure you want to delete this Live Training lesson from chapter?",
+        "removeContentLesson": "Are you sure you want to delete this content from chapter?",
+        "removeQuizLesson": "Are you sure you want to delete this quiz from chapter?",
+        "removeAiMentorLesson": "Are you sure you want to delete this AI Mentor from chapter?",
+        "removeEmbedLesson": "Are you sure you want to delete this embed content item from chapter?",
+        "removeScormLesson": "Are you sure you want to delete this SCORM from chapter?",
+        "removeLiveTrainingLesson": "Are you sure you want to delete this Live Training from chapter?",
         "removeChapter": "Are you sure you want to delete this chapter?",
         "removeQuestion": "Are you sure you want to delete question?",
         "removeContent": "Are you sure you want to delete content?"
@@ -3676,7 +3678,7 @@
           "title": "Title"
         },
         "errors": {
-          "freemiumRequiresContentLessons": "Only chapters with content lessons can be made free or public.",
+          "freemiumRequiresContentLessons": "Only chapters with content can be made free or public.",
           "publicRequiresCourseAccess": "Enable course access for visitors in platform settings to make free-course chapters public."
         },
         "other": {
@@ -3698,7 +3700,7 @@
           "addResource": "Add resource",
           "removeResource": "Remove resource",
           "uploadFiles": "Upload files",
-          "addLessonDisabledTooltip": "To create a lesson, you must be in the base language."
+          "addLessonDisabledTooltip": "To create a content item, you must be in the base language."
         },
         "breadcrumbs": {
           "back": "Back"
@@ -3775,39 +3777,39 @@
           "optionFeedbackMaxLength": "Feedback can have at most {{max}} characters"
         },
         "toast": {
-          "lessonDisplayOrderUpdatedSuccessfully": "Lesson display order updated successfully",
+          "lessonDisplayOrderUpdatedSuccessfully": "Content item display order updated successfully",
           "errorWhileUpdating": "An error occurred while updating.",
           "unexpectedError": "An unexpected error occurred.",
-          "lessonCreatedSuccessfully": "Lesson created successfully",
+          "lessonCreatedSuccessfully": "Content item created successfully",
           "fileLessonCreatedSuccessfully": "File item created successfully",
-          "contentLessonCreatedSuccessfully": "Content lesson created successfully",
-          "scormLessonCreatedSuccessfully": "SCORM lesson created successfully",
+          "contentLessonCreatedSuccessfully": "Content created successfully",
+          "scormLessonCreatedSuccessfully": "SCORM created successfully",
           "scormLessonPackageAttachedSuccessfully": "SCORM package attached successfully",
           "quizLessonCreatedSuccessfully": "Quiz created successfully",
-          "aiMentorLessonCreatedSuccessfully": "AI Mentor lesson created successfully",
-          "liveTrainingLessonCreated": "Live Training lesson created successfully",
-          "liveTrainingLessonUpdated": "Live Training lesson updated successfully",
+          "aiMentorLessonCreatedSuccessfully": "AI Mentor created successfully",
+          "liveTrainingLessonCreated": "Live Training created successfully",
+          "liveTrainingLessonUpdated": "Live Training updated successfully",
           "liveTrainingLessonAttached": "Live Training assignment attached successfully",
-          "aiMentorLessonUpdatedSuccessfully": "AI Mentor lesson updated successfully",
-          "aiMentorLessonFileAddedSuccessfully": "AI Mentor lesson files uploaded successfully",
+          "aiMentorLessonUpdatedSuccessfully": "AI Mentor updated successfully",
+          "aiMentorLessonFileAddedSuccessfully": "AI Mentor files uploaded successfully",
           "courseGenerationFileAddedToUploadQueue": "File added to the upload queue",
-          "aiMentorLessonFileDeletedSuccessfully": "AI Mentor lesson files deleted successfully",
-          "lessonUpdatedSuccessfully": "Lesson updated successfully",
-          "lessonDeletedSuccessfully": "Lesson deleted successfully",
-          "lessonDeleteError": "Failed to delete lesson",
-          "contentLessonUpdatedSuccessfully": "Content lesson updated successfully",
+          "aiMentorLessonFileDeletedSuccessfully": "AI Mentor files deleted successfully",
+          "lessonUpdatedSuccessfully": "Content item updated successfully",
+          "lessonDeletedSuccessfully": "Content item deleted successfully",
+          "lessonDeleteError": "Failed to delete content item",
+          "contentLessonUpdatedSuccessfully": "Content updated successfully",
           "fileLessonUpdatedSuccessfully": "File item updated successfully",
           "questionOptionsUpdatedSuccessfully": "Question options updated successfully",
-          "embedLessonCreatedSuccessfully": "Embed lesson created successfully",
-          "embedLessonUpdatedSuccessfully": "Embed lesson updated successfully",
-          "embedLessonCreateError": "Failed to create embed lesson. Please check all the fields and try again.",
-          "embedLessonUpdateError": "Failed to update embed lesson. Please check all the fields and try again."
+          "embedLessonCreatedSuccessfully": "Embed content item created successfully",
+          "embedLessonUpdatedSuccessfully": "Embed content item updated successfully",
+          "embedLessonCreateError": "Failed to create embed content item. Please check all the fields and try again.",
+          "embedLessonUpdateError": "Failed to update embed content item. Please check all the fields and try again."
         },
         "liveTraining": {
-          "createTitle": "Create Live Training lesson",
-          "editTitle": "Edit Live Training lesson",
-          "lessonTitle": "Lesson title",
-          "lessonTitlePlaceholder": "Lesson title shown in the course",
+          "createTitle": "Add online class",
+          "editTitle": "Edit online class",
+          "lessonTitle": "Content title",
+          "lessonTitlePlaceholder": "Content title shown in the course",
           "createNewTab": "Create new",
           "linkExistingTab": "Link existing",
           "linkExistingLoading": "Loading scheduled Live Trainings...",
@@ -3817,7 +3819,7 @@
           "openLiveTraining": "Open Live Training",
           "openBaseLiveTraining": "Open base Live Training",
           "languageMissingTitle": "No Live Training assigned for this language",
-          "languageMissingDescription": "This lesson falls back to the course base language. Create or link a scheduled Live Training to override it for the selected language.",
+          "languageMissingDescription": "This content item falls back to the course base language. Create or link a scheduled Live Training to override it for the selected language.",
           "validation": {
             "liveTrainingRequired": "Select a scheduled Live Training to link."
           }
@@ -3846,15 +3848,15 @@
           "voiceMode": "Voice Mode",
           "ttsPreset": "TTS Preset",
           "customTTSReference": "Custom TTS Reference",
-          "includeFiles_one": "Attach up to 1 file below {{maxSize}} to be used as context in lessons",
-          "includeFiles_other": "Attach up to {{ count }} files below {{maxSize}} to be used as context in lessons",
+          "includeFiles_one": "Attach up to 1 file below {{maxSize}} to be used as context in content items",
+          "includeFiles_other": "Attach up to {{ count }} files below {{maxSize}} to be used as context in content items",
           "matchingScoring": "Scoring",
           "answerFeedback": "Answer feedback",
           "correctFeedback": "When the answer is correct",
           "incorrectFeedback": "When the answer is incorrect"
         },
         "placeholder": {
-          "title": "Provide lesson title...",
+          "title": "Provide content title...",
           "fileDescription": "Provide description about the {{type}}...",
           "option": "Option",
           "matchedWords": "Matched words",
@@ -3864,7 +3866,7 @@
           "enterURL": "Enter URL…",
           "sourceUrl": "Enter the source URL...",
           "allowFullscreen": "Allow fullscreen",
-          "aiMentorInstructions": "Describe how the AI Mentor should behave during the lesson...",
+          "aiMentorInstructions": "Describe how the AI Mentor should behave during the content item...",
           "taskDescription": "Describe the task the participant needs to complete...",
           "passThreshold": "e.g., 70%",
           "customTTSReference": "Enter custom TTS reference ID...",
@@ -4015,7 +4017,7 @@
           },
           "validation": {
             "required": "This field is required.",
-            "configurationRequired": "Configure AI Mentor behavior before saving the lesson."
+            "configurationRequired": "Configure AI Mentor behavior before saving the content item."
           }
         },
         "aiMentorGeneration": {
@@ -4105,7 +4107,7 @@
         "aiJudge": {
           "cardTitle": "Completion conditions",
           "configured": "Configured",
-          "emptyDescription": "Define how the learner's response will be assessed and when the lesson is passed.",
+          "emptyDescription": "Define how the learner's response will be assessed and when the content item is passed.",
           "baseLanguageRequired": "Create the assessment structure in the course base language before translating it.",
           "structureLockedTooltip": "Assessment structure can only be changed in the course base language.",
           "summary": "{{criteria}} criteria · {{score}} total points · {{threshold}}% to pass · {{blockingErrors}} blocking errors",
@@ -4317,16 +4319,16 @@
             "draftSummary": "{{criteria}} criteria · {{score}} total points · {{threshold}}% to pass · {{blockingErrors}} blocking errors",
             "review": {
               "completedTitle": "Draft passed the quality check",
-              "completedDescription": "Review the assessment before applying it to the lesson form.",
+              "completedDescription": "Review the assessment before applying it to the content item form.",
               "currentDraftTitle": "Current draft is ready for review",
-              "currentDraftDescription": "The quality feedback remains unapplied. Review the draft, edit it if needed, then apply it to the lesson form.",
+              "currentDraftDescription": "The quality feedback remains unapplied. Review the draft, edit it if needed, then apply it to the content item form.",
               "requiresReviewTitle": "Draft requires your decision",
               "notSaved": "Nothing has been saved or published automatically."
             },
             "reviewAssessment": "Review assessment"
           },
           "validation": {
-            "configurationRequired": "Configure completion conditions before saving this lesson",
+            "configurationRequired": "Configure completion conditions before saving this content item",
             "taskGoalRequired": "Task goal is required",
             "thresholdRange": "Passing threshold must be between 0 and 100",
             "titleRequired": "Criterion title is required",
@@ -4353,15 +4355,15 @@
           }
         },
         "other": {
-          "lessonNumber": "Number of lessons",
+          "lessonNumber": "Number of content items",
           "chooseType": "Choose a content type",
-          "chooseLessonTypeAriaLabel": "Choose {{type}} lesson type",
+          "chooseLessonTypeAriaLabel": "Choose {{type}} content type",
           "content": "Content",
           "quiz": "Quiz",
           "aiMentor": "AI Mentor",
           "embed": "Embed",
           "scorm": "SCORM",
-          "liveTraining": "Live Training",
+          "liveTraining": "Online class",
           "correct": "Correct",
           "true": "True",
           "false": "False",
@@ -4380,20 +4382,20 @@
           "contentLessonDescription": "Text with multimedia (images, videos, presentations).",
           "quizLessonDescription": "A set of questions to check knowledge.",
           "aiMentorLessonDescription": "Interactive conversation with a virtual AI mentor.",
-          "scormLessonDescription": "SCORM package lesson content.",
-          "liveTrainingLessonDescription": "Scheduled live session connected to this course.",
+          "scormLessonDescription": "SCORM package content.",
+          "liveTrainingLessonDescription": "Schedule a session, assign trainers and join from the course.",
           "fillInTheBlanksDescription": "This question contains a sentence; students must drag and drop the correct word into the blank.",
           "gapFillDescription": "This question will have sentence with missing words that students need to type in.",
           "embedLessonDescription": "External resource (e.g. Google Form, Canva presentation, or YouTube live stream).",
           "fillInTheBlanksSentenceTip": "Write a sentence and drop words in to it.",
           "fillInTheBlanksWordTip": "Create and drop the word into sentence.",
-          "leaveContentHeader": "Leave this lesson editor?",
+          "leaveContentHeader": "Leave this content item editor?",
           "leaveContentBody": "You have unsaved changes. If you leave now, they will be lost.",
           "leaveContentCancel": "Keep editing",
           "leaveContentDiscard": "Leave without saving",
           "dropOrClick": "Drop image here or click to upload",
           "allowedFormats": "PNG, JPG/JPEG, WEBP or SVG (max. {{maxSize}})",
-          "aiMentorInstructionsTooltip": "Describe how the AI Mentor should behave during the lesson. Include the context, role, or scenario that the AI should follow. This defines how the AI will guide the conversation.",
+          "aiMentorInstructionsTooltip": "Describe how the AI Mentor should behave during the content item. Include the context, role, or scenario that the AI should follow. This defines how the AI will guide the conversation.",
           "updateAiMentorAvatarDescription": "Upload a new image for the AI mentor or remove the current one.",
           "updateAiMentorAvatar": "Update AI mentor avatar",
           "aiMentorTypesTooltip": "Choose the AI Mentor type: Mentor guides you to answers, Teacher instructs directly, Roleplay simulates real scenarios (e.g. client and salesperson).",
@@ -4404,7 +4406,7 @@
           "voiceConfigCartesiaTooltip": "Voice audio uses Cartesia. Choose Male or Female to use the configured voice mapping, or choose Custom and enter a Cartesia voice ID.",
           "voiceConfigElevenLabsTooltip": "Voice audio uses ElevenLabs. Choose Male or Female to use the configured voice mapping, or choose Custom and enter a ElevenLabs voice ID.",
           "voiceConfigOpenAiCompatibleTooltip": "Voice audio uses an OpenAI-compatible text-to-speech endpoint. Male and Female use OpenAI voice presets. Choose Custom to enter another voice value supported by that endpoint.",
-          "aiMentorPersonaTooltip": "This defines the lesson's persona. You can select a name and avatar for the AI Mentor. The persona will identify itself by this name, and the selected avatar will be shown during lessons.",
+          "aiMentorPersonaTooltip": "This defines the content item's persona. You can select a name and avatar for the AI Mentor. The persona will identify itself by this name, and the selected avatar will be shown during content items.",
           "suggestedExamples": "Suggested examples",
           "charactersLeft": "characters left",
           "optional": "optional",
@@ -4570,14 +4572,15 @@
       "details": "Details",
       "filterByQuiz": "Filter by quiz",
       "allQuizzes": "All quizzes",
-      "filterByLesson": "Filter by lesson",
-      "allLessons": "All lessons",
+      "filterByLesson": "Filter by content item",
+      "allLessons": "All content items",
       "tabs": {
         "progress": "Progress",
         "quizResults": "Quiz Results",
         "aiMentorResults": "AI Mentor Results",
         "learningTime": "Learning Time",
-        "certificates": "Certificates"
+        "certificates": "Certificates",
+        "attendance": "Attendance"
       },
       "certificates": {
         "learner": "Learner",
@@ -4597,14 +4600,14 @@
       "field": {
         "studentName": "Student",
         "groupName": "Group",
-        "completedLessonsCount": "Completed lessons",
+        "completedLessonsCount": "Completed content items",
         "lastActivity": "Last activity",
-        "lastCompletedLesson": "Last completed lesson",
+        "lastCompletedLesson": "Last completed content item",
         "quizName": "Quiz",
         "quizScore": "Score",
         "attempts": "Attempts",
         "lastAttempt": "Last Attempt",
-        "lessonName": "Lesson",
+        "lessonName": "Content item",
         "lastSession": "Last Session",
         "score": "Score",
         "totalTime": "Total time"
@@ -4645,7 +4648,7 @@
       "description": "Are you sure you want to create a new language for this course?",
       "success": "Language created successfully",
       "alreadyExists": "This language already exists.",
-      "editConstraints": "In languages other than {{baseLanguage}}, you cannot create new lessons, chapters, or add new questions to quizzes."
+      "editConstraints": "In languages other than {{baseLanguage}}, you cannot create new content items, chapters, or add new questions to quizzes."
     },
     "deleteLanguage": {
       "title": "Delete language",
@@ -4672,18 +4675,18 @@
       "exportingButton": "Exporting...",
       "success": "SCORM package download started.",
       "warning": {
-        "title": "Unsupported lessons will be skipped",
-        "description": "This course contains {{count}} lesson that is not supported in SCORM packages. AI Mentor and Live Training lessons are skipped during export. Do you want to continue?",
-        "description_other": "This course contains {{count}} lessons that are not supported in SCORM packages. AI Mentor and Live Training lessons are skipped during export. Do you want to continue?",
+        "title": "Unsupported content items will be skipped",
+        "description": "This course contains {{count}} content item that is not supported in SCORM packages. AI Mentor and Live Training are skipped during export. Do you want to continue?",
+        "description_other": "This course contains {{count}} content items that are not supported in SCORM packages. AI Mentor and Live Training are skipped during export. Do you want to continue?",
         "confirm": "Export anyway"
       },
       "error": {
         "courseNotFound": "Course was not found.",
         "accessDenied": "You do not have permission to export this course.",
-        "noExportableLessons": "This course has no lessons that can be exported to SCORM.",
-        "unsupportedLessonType": "This course contains a lesson type that cannot be exported to SCORM.",
+        "noExportableLessons": "This course has no content items that can be exported to SCORM.",
+        "unsupportedLessonType": "This course contains a content type that cannot be exported to SCORM.",
         "missingAsset": "This course contains a file or resource that could not be resolved for export.",
-        "bunnyNotConfigured": "Video export is not configured. Configure Bunny Stream before exporting courses with video lessons.",
+        "bunnyNotConfigured": "Video export is not configured. Configure Bunny Stream before exporting courses with video content items.",
         "invalidSnapshot": "This course could not be prepared for SCORM export.",
         "fallback": "SCORM export failed."
       }
@@ -4734,16 +4737,16 @@
       "failed": "Failed"
     },
     "other": {
-      "lesson": "Lesson",
-      "lessons": "Lessons",
+      "lesson": "Content item",
+      "lessons": "Content items",
       "quiz": "Quiz",
       "quizzes": "Quizzes",
       "free": "Free",
       "public": "Public",
-      "editLesson": "Edit lesson {{title}}",
+      "editLesson": "Edit content item {{title}}",
       "questionCount_one": "{{count}} question",
       "questionCount_other": "{{count}} questions",
-      "statusLegend": "Lesson status legend"
+      "statusLegend": "Content item status legend"
     }
   },
   "forgotPasswordView": {
@@ -4842,7 +4845,7 @@
     "other": {
       "cannotFindCourses": "We could not find any courses",
       "changeSearchCriteria": "Please change the search criteria or try again later",
-      "freeLessons": "Free Lessons!",
+      "freeLessons": "Free Content items!",
       "successfullyEnrolledToCourse": "Successfully enrolled in the course"
     },
     "breadcrumbs": {
@@ -4900,8 +4903,8 @@
         "dialogDescription": "Pick the published course learners see first on the courses page.",
         "clickToChange": "Click to change"
       },
-      "lessonsCount_one": "{{count}} lesson",
-      "lessonsCount_other": "{{count}} lessons",
+      "lessonsCount_one": "{{count}} content item",
+      "lessonsCount_other": "{{count}} content items",
       "inlineEdit": {
         "addCourse": "Add course",
         "addCourseTo": "Add course to {{category}}",
@@ -4938,17 +4941,17 @@
   },
   "studentLessonView": {
     "error": {
-      "loginTitle": "Sign in to access the lesson",
-      "loginDescription": "Please sign in or create an account to continue to the lesson.",
-      "lessonIdNotFound": "Lesson ID not found",
+      "loginTitle": "Sign in to access the content item",
+      "loginDescription": "Please sign in or create an account to continue to the content item.",
+      "lessonIdNotFound": "Content item ID not found",
       "notAuthorizedTitle": "Not authorized",
-      "notAuthorizedDescription": "You're not authorized to access this lesson.",
+      "notAuthorizedDescription": "You're not authorized to access this content item.",
       "goBackToCourse": "Go back to course",
-      "quizNotCompleted": "Complete the quiz before finishing this lesson.",
-      "aiMentorDataRequired": "AI Mentor lesson results are required to complete this lesson."
+      "quizNotCompleted": "Complete the quiz before finishing this content item.",
+      "aiMentorDataRequired": "AI Mentor results are required to complete this content item."
     },
     "other": {
-      "lesson": "Lesson",
+      "lesson": "Content item",
       "chapter": "Chapter",
       "correctAnswers": "Correct answers:",
       "correctSentence": "Correct sentence:",
@@ -4989,19 +4992,19 @@
     },
     "aiMentor": {
       "title": "AI Mentor Session",
-      "description": "This is an AI-powered mentoring session. The AI will guide you through the lesson based on the instructor's guidelines."
+      "description": "This is an AI-powered mentoring session. The AI will guide you through the content item based on the instructor's guidelines."
     },
     "scorm": {
       "loading": "Loading SCORM content...",
       "launchFailed": "SCORM content could not be launched.",
       "launchFailedBody": "Please try again. If the problem continues, the SCORM package may need to be reuploaded.",
-      "contentAccessExpired": "Access to SCORM content could not be renewed. Reopen the lesson to continue.",
+      "contentAccessExpired": "Access to SCORM content could not be renewed. Reopen the content item to continue.",
       "saveFailed": "SCORM progress could not be saved.",
       "saving": "Saving progress",
       "previousSco": "Previous section",
       "nextSco": "Next section",
       "tryAgain": "Try again",
-      "lessonFinished": "SCORM lesson finished.",
+      "lessonFinished": "SCORM finished.",
       "progressReset": "SCORM progress reset.",
       "progressUpdated": "SCORM progress updated."
     },
@@ -5015,7 +5018,7 @@
       "inactiveLabel": "Live Training",
       "inactiveTitle": "No Live Training is active",
       "locationNotice": "Location",
-      "notAvailable": "Live Training is not available for this lesson."
+      "notAvailable": "Live Training is not available for this content item."
     },
     "videoProcessing": {
       "title": "Video is being processed",
@@ -5024,23 +5027,23 @@
     "videoProgress": {
       "label": "Video progress",
       "completedSummary": "{{completed}} of {{total}} completed",
-      "overviewAriaLabel": "Lesson video progress",
+      "overviewAriaLabel": "Content item video progress",
       "segmentAriaLabel": "Video {{index}} progress: {{progress}}% watched",
-      "requirementSingle": "Watch the entire video to complete this lesson.",
-      "requirementMultiple": "Watch all videos to complete this lesson.",
+      "requirementSingle": "Watch the entire video to complete this content item.",
+      "requirementMultiple": "Watch all videos to complete this content item.",
       "errors": {
-        "resourceNotFound": "Video progress could not be saved for this lesson.",
-        "unsupportedLessonType": "Video progress is only available for content lessons.",
+        "resourceNotFound": "Video progress could not be saved for this content item.",
+        "unsupportedLessonType": "Video progress is only available for content.",
         "unsupportedBucketSize": "Video progress uses an unsupported tracking interval.",
-        "invalidResourceType": "This resource cannot be tracked as a lesson video.",
+        "invalidResourceType": "This resource cannot be tracked as a content item video.",
         "trackingDisabled": "Video completion tracking is disabled for this course.",
-        "accessDenied": "You do not have access to update video progress for this lesson."
+        "accessDenied": "You do not have access to update video progress for this content item."
       }
     },
     "requiredVideoLeave": {
       "title": "Finish watching before leaving?",
-      "descriptionSingle": "This lesson requires the entire video to be watched before it can be completed.",
-      "descriptionMultiple": "This lesson requires all videos to be watched before it can be completed.",
+      "descriptionSingle": "This content item requires the entire video to be watched before it can be completed.",
+      "descriptionMultiple": "This content item requires all videos to be watched before it can be completed.",
       "exitAnyway": "Exit anyway",
       "continueWatching": "Continue watching",
       "remember": "Dismiss for this course"
@@ -5093,7 +5096,7 @@
       "unansweredQuestions": "It seems you haven't checked all the answers yet. Please review them and try again!",
       "unansweredQuestionsWithNames": "Please answer the missing questions: {{questionNames}}",
       "quizAlreadyAnswered": "You have already answered this quiz.",
-      "lessonAssignmentRequired": "You are not assigned to this lesson.",
+      "lessonAssignmentRequired": "You are not assigned to this content item.",
       "quizEvaluationFailed": "Quiz evaluation failed. Please try again.",
       "quizNotAnsweredYet": "You have not answered this quiz yet.",
       "courseEnrollmentRequired": "You are not enrolled in this course.",
@@ -5122,38 +5125,38 @@
     "audioProgress": {
       "label": "Audio progress",
       "completedSummary": "{{completed}} of {{total}} completed",
-      "overviewAriaLabel": "Lesson audio progress",
+      "overviewAriaLabel": "Content item audio progress",
       "segmentAriaLabel": "Audio {{index}} progress: {{progress}}% listened",
-      "requirementSingle": "Listen to the entire audio recording to complete this lesson.",
-      "requirementMultiple": "Listen to all audio recordings to complete this lesson.",
+      "requirementSingle": "Listen to the entire audio recording to complete this content item.",
+      "requirementMultiple": "Listen to all audio recordings to complete this content item.",
       "errors": {
-        "resourceNotFound": "Audio progress could not be saved for this lesson.",
-        "unsupportedLessonType": "Audio progress is only available for content lessons.",
+        "resourceNotFound": "Audio progress could not be saved for this content item.",
+        "unsupportedLessonType": "Audio progress is only available for content.",
         "unsupportedBucketSize": "Audio progress uses an unsupported tracking interval.",
-        "invalidResourceType": "This resource cannot be tracked as a lesson audio recording.",
-        "accessDenied": "You do not have access to update audio progress for this lesson."
+        "invalidResourceType": "This resource cannot be tracked as a content item audio recording.",
+        "accessDenied": "You do not have access to update audio progress for this content item."
       }
     },
     "requiredAudioLeave": {
       "title": "Finish listening before leaving?",
-      "descriptionSingle": "This lesson requires the entire audio recording to be listened to before it can be completed.",
-      "descriptionMultiple": "This lesson requires all audio recordings to be listened to before it can be completed.",
+      "descriptionSingle": "This content item requires the entire audio recording to be listened to before it can be completed.",
+      "descriptionMultiple": "This content item requires all audio recordings to be listened to before it can be completed.",
       "continueListening": "Continue listening"
     },
     "requiredMediaLeave": {
-      "title": "Finish the lesson media before leaving?",
-      "description": "This lesson requires all videos to be watched and all audio recordings to be listened to before it can be completed.",
+      "title": "Finish the content item media before leaving?",
+      "description": "This content item requires all videos to be watched and all audio recordings to be listened to before it can be completed.",
       "continue": "Continue"
     },
     "mediaProgress": {
-      "requirementSingle": "Watch the video and listen to the audio recording to complete this lesson.",
-      "requirementMultiple": "Watch all videos and listen to all audio recordings to complete this lesson.",
-      "label": "Lesson progress",
-      "overviewAriaLabel": "Lesson media progress"
+      "requirementSingle": "Watch the video and listen to the audio recording to complete this content item.",
+      "requirementMultiple": "Watch all videos and listen to all audio recordings to complete this content item.",
+      "label": "Content item progress",
+      "overviewAriaLabel": "Content item media progress"
     },
     "navigation": {
-      "previousLesson": "Previous lesson",
-      "nextLesson": "Next lesson"
+      "previousLesson": "Previous content item",
+      "nextLesson": "Next content item"
     }
   },
   "studentCourseView": {
@@ -5194,15 +5197,15 @@
         "stopVoiceRecording": "Stop voice recording",
         "taskDescription": "Task description",
         "taskButton": "Task description",
-        "taskDescriptionEmpty": "No task description has been added to this lesson.",
+        "taskDescriptionEmpty": "No task description has been added to this content item.",
         "resultButton": "Result",
-        "resultButtonDisabledTooltip": "Check the lesson first to see your result.",
+        "resultButtonDisabledTooltip": "Check the content item first to see your result.",
         "taskDescriptionExpand": "Click to expand",
         "taskDescriptionCollapse": "Click to collapse",
         "evaluation": {
-          "passedTitle": "Lesson passed",
-          "failedTitle": "Lesson not passed",
-          "passedDescription": "Your answer met the requirements for this lesson.",
+          "passedTitle": "Content item passed",
+          "failedTitle": "Content item not passed",
+          "passedDescription": "Your answer met the requirements for this content item.",
           "failedDescription": "Review the feedback and try again when you're ready.",
           "scoreLabel": "Score",
           "scoreValue": "{{score}}/{{maxScore}} conditions met ({{percentage}}%)",
@@ -5215,7 +5218,7 @@
           "noFeedbackTitle": "No detailed feedback available",
           "noFeedbackDescription": "This assessment has no scored criteria, and no blocking errors were detected in your attempt.",
           "loadingTitle": "Checking your attempt",
-          "loadingDescription": "Reviewing the conversation against the lesson criteria. This may take a moment.",
+          "loadingDescription": "Reviewing the conversation against the content item criteria. This may take a moment.",
           "openDetails": "Open evaluation details",
           "kicker": "AI Mentor review",
           "title": "Conversation summary",
@@ -5264,10 +5267,10 @@
             "default": "Response preview will appear here."
           }
         },
-        "retakeModalTitle": "Are you sure you want to retake the lesson?",
-        "retakeModalDescription": "This will reset your progress in this lesson. This action cannot be undone.",
+        "retakeModalTitle": "Are you sure you want to retake the content item?",
+        "retakeModalDescription": "This will reset your progress in this content item. This action cannot be undone.",
         "retakeLoadingTitle": "Setting up your next attempt",
-        "retakeAccessDenied": "You can retake this lesson only if you're enrolled in the course or you're the course author."
+        "retakeAccessDenied": "You can retake this content item only if you're enrolled in the course or you're the course author."
       }
     },
     "sideSection": {
@@ -5283,7 +5286,7 @@
         "remainingChapters": "Remaining chapters",
         "completedChapters": "Completed chapters",
         "noData": "No data",
-        "informationText": "Quickly pick up where you left off with your most recent lesson."
+        "informationText": "Quickly pick up where you left off with your most recent content item."
       },
       "button": {
         "shareCourse": "Share this course",
@@ -5291,7 +5294,7 @@
         "startLearning": "Start learning",
         "enrollCourse": "Enroll to the course",
         "goToContentCreatorPage": "Go to content creator page",
-        "repeatLessons": "Repeat lessons",
+        "repeatLessons": "Repeat content items",
         "enrollGroups": "Enroll groups"
       }
     },
@@ -5310,7 +5313,7 @@
       "enter": "Enter learning mode",
       "exit": "Exit learning mode",
       "bannerTitle": "You're taking this course in learning mode",
-      "bannerDescription": "Your learning progress is being tracked. Completed lessons count toward your personal completion and course statistics.",
+      "bannerDescription": "Your learning progress is being tracked. Completed content items count toward your personal completion and course statistics.",
       "exitBanner": "Exit learning mode",
       "learningModeRequired": "Learning mode is not active for this course.",
       "draftCourseTooltip": "This course is in draft status. You cannot enroll in it or continue learning."
@@ -5365,7 +5368,7 @@
     },
     "other": {
       "enrollmentRequired": "Enroll in the course to open.",
-      "purchaseRequired": "Unlock this lesson by purchasing the course."
+      "purchaseRequired": "Unlock this content item by purchasing the course."
     }
   },
   "settings": {
@@ -5426,7 +5429,7 @@
       "newUserNotifications": "New User Notifications",
       "newUserNotificationsDescription": "Receive notifications when a new user is created",
       "coursesVisibility": "Show courses to visitors",
-      "coursesVisibilityDescription": "Lets people who are not signed in browse the course list and open free lessons.",
+      "coursesVisibilityDescription": "Lets people who are not signed in browse the course list and open free content items.",
       "modernCourseList": "Use modern course list view",
       "modernCourseListDescription": "Enable the new course list design with hero and top courses sections",
       "courseListLayout": "Course list layout",
@@ -5456,8 +5459,8 @@
       "finishedCourseNotificationDescription": "Receive notifications when a user finishes a course",
       "studentsWithOverdueCourseNotification": "Students with overdue courses notifications",
       "studentsWithOverdueCourseNotificationDescription": "Receive notifications when students have overdue courses",
-      "publicCoursePreview": "View lessons before enrolling in a course",
-      "publicCoursePreviewDescription": "Lets signed-in users open lessons of free courses before they enroll. Quizzes and progress tracking still require enrolling.",
+      "publicCoursePreview": "View content items before enrolling in a course",
+      "publicCoursePreviewDescription": "Lets signed-in users open content items of free courses before they enroll. Quizzes and progress tracking still require enrolling.",
       "forum": "Enable forum",
       "forumDescription": "Let everyone in the organization start topics and reply. Enrolled users also see their course discussions there"
     },
@@ -5777,10 +5780,10 @@
     "preview": {
       "title": "Preview",
       "courseTitle": "Introduction to design",
-      "courseDetails": "12 lessons · 3 hours",
+      "courseDetails": "12 content items · 3 hours",
       "badge": "In progress",
       "overviewTab": "Overview",
-      "lessonsTab": "Lessons",
+      "lessonsTab": "Content items",
       "progress": "Progress",
       "primaryButton": "Continue learning",
       "outlineButton": "Save for later",
@@ -6016,14 +6019,14 @@
       "remove": "Remove audio",
       "loading": "Loading audio…",
       "error": "Audio could not be played. Try again or use a different browser.",
-      "invalidType": "Choose an MP3, M4A, WAV, Ogg or WebM audio file. Audio is supported in content lessons only.",
+      "invalidType": "Choose an MP3, M4A, WAV, Ogg or WebM audio file. Audio is supported in content only.",
       "tooLarge": "Audio must be no larger than {{maxMB}} MB.",
       "uploadFailed": "Audio upload failed. Please try again."
     },
     "dropVisibilityDialog": {
       "title": "Choose asset visibility",
       "description": "Choose the visibility for all {{count}} dropped assets.",
-      "privateInfo": "Private assets are visible only to you and administrators in the Asset Library, but remain available to students in lesson content."
+      "privateInfo": "Private assets are visible only to you and administrators in the Asset Library, but remain available to students in content."
     },
     "uploadDisplayModeDialog": {
       "title": "Choose how to display this file",
@@ -6133,7 +6136,7 @@
         "other": "Other"
       },
       "entities": {
-        "lesson": "Lesson",
+        "lesson": "Content item",
         "articles": "Article",
         "news": "News"
       },
@@ -6153,8 +6156,8 @@
     "providerInformation": "Provider Information",
     "courses": "Courses",
     "profile": "Profile",
-    "lesson": "Lesson",
-    "lessonPreview": "Lesson Preview",
+    "lesson": "Content item",
+    "lessonPreview": "Content item Preview",
     "register": "Register",
     "passwordRecovery": "Password Recovery",
     "login": "Login",
@@ -6978,7 +6981,7 @@
       "sourceCategoryNotFound": "Source course category not found",
       "courseNotFound": "Course not found",
       "chapterNotFound": "Chapter not found",
-      "lessonNotFound": "Lesson not found",
+      "lessonNotFound": "Content item not found",
       "noTargetTenants": "Select at least one target tenant",
       "sourceTenantMissing": "Source tenant not found",
       "exportedCourseCannotBeSource": "Exported course cannot be used as a source",
@@ -7087,7 +7090,7 @@
       "remove_email_template_language": "Email template language removed",
       "send_password_reset_email": "Password reset email sent",
       "resend_password_creation_email": "Password creation email resent",
-      "complete_lesson": "Lesson completed",
+      "complete_lesson": "Content item completed",
       "complete_course": "Course completed",
       "complete_chapter": "Chapter completed",
       "expire_certificate": "Certificate expired",
@@ -7105,7 +7108,7 @@
       "automation": "Automation",
       "course": "Course",
       "chapter": "Chapter",
-      "lesson": "Lesson",
+      "lesson": "Content item",
       "question": "Question",
       "news": "News",
       "article": "Article",
@@ -7139,8 +7142,8 @@
   "luma": {
     "errors": {
       "invalidBlankAnswerId": "The generated quiz contains an invalid blank answer id. Please retry course generation.",
-      "invalidAiMentorConfiguration": "The generated AI Mentor lesson contains an invalid mentor configuration. Please retry course generation.",
-      "invalidAiJudgeConfiguration": "The generated AI Mentor lesson contains an invalid assessment configuration. Please retry course generation."
+      "invalidAiMentorConfiguration": "The generated AI Mentor contains an invalid mentor configuration. Please retry course generation.",
+      "invalidAiJudgeConfiguration": "The generated AI Mentor contains an invalid assessment configuration. Please retry course generation."
     }
   },
   "liveTraining": {
@@ -7159,15 +7162,15 @@
       "hostMustHaveTrainerRole": "Assigned hosts must have the Trainer role.",
       "trainerAssignmentForbidden": "You do not have permission to assign trainers.",
       "linkNotCreated": "Live Training link could not be created.",
-      "lessonAlreadyLinked": "This lesson already has a Live Training linked.",
+      "lessonAlreadyLinked": "This content item already has a Live Training linked.",
       "invalidLessonLinkMode": "Choose whether to create a new Live Training or link an existing one.",
-      "onlyScheduledCanBeLinked": "Only scheduled Live Trainings can be linked to lessons.",
-      "trainingAlreadyLinkedToLesson": "This Live Training is already linked to a lesson in this course.",
-      "lessonOnlyTitleEditable": "Only the lesson title can be edited here. Open Live Training to change session details.",
+      "onlyScheduledCanBeLinked": "Only scheduled Live Trainings can be linked to content items.",
+      "trainingAlreadyLinkedToLesson": "This Live Training is already linked to a content item in this course.",
+      "lessonOnlyTitleEditable": "Only the content title can be edited here. Open Live Training to change session details.",
       "unsupportedLessonLanguage": "This course does not support the selected language.",
-      "baseLanguageAssignmentRequired": "Live Training lessons must be created in the course base language first.",
-      "invalidLessonType": "Only Live Training lessons can have Live Training assignments.",
-      "deleteAssignedToLesson": "This Live Training is linked to a lesson. Delete the lesson first before deleting the Live Training.",
+      "baseLanguageAssignmentRequired": "Live Training must be created in the course base language first.",
+      "invalidLessonType": "Only Live Training can have Live Training assignments.",
+      "deleteAssignedToLesson": "This Live Training is linked to a content item. Delete the content item first before deleting the Live Training.",
       "liveKitNotConfigured": "LiveKit is not configured.",
       "liveKitRoomNotAvailable": "The LiveKit room for this session is not available.",
       "activeSessionUpdateForbidden": "This Live Training cannot be changed while a session is in progress.",
@@ -7194,7 +7197,7 @@
     },
     "learningMode": {
       "title": "You're taking this course in learning mode",
-      "description": "Your learning progress is being tracked. Completed lessons count toward your personal completion and course statistics.",
+      "description": "Your learning progress is being tracked. Completed content items count toward your personal completion and course statistics.",
       "enter": "Enter learning mode",
       "exit": "Exit learning mode"
     },
@@ -7308,8 +7311,8 @@
       "missingTranslationsDescription": "Some course content is missing a translation in the selected language.",
       "completedChapters_one": "{{count}} completed chapter",
       "completedChapters_other": "{{count}} completed chapters",
-      "lessons_one": "{{count}} lesson",
-      "lessons_other": "{{count}} lessons",
+      "lessons_one": "{{count}} content item",
+      "lessons_other": "{{count}} content items",
       "showAllChapters": "Show all chapters ({{count}} more)",
       "courseStatistics": "Course statistics",
       "statisticsDescription": "Overview of student progress and engagement",
@@ -7323,7 +7326,7 @@
         "content": "Content",
         "quiz": "Quiz",
         "aiMentor": "AI Mentor",
-        "lesson": "Lesson"
+        "lesson": "Content item"
       },
       "about": "About"
     },
@@ -7338,7 +7341,7 @@
       "language": "Language",
       "category": "Category",
       "certificate": "Certificate",
-      "certificateDescription": "After completing all lessons",
+      "certificateDescription": "After completing all content items",
       "configure": "Configure",
       "deadline": "Completion deadline",
       "nearestDeadline": "Nearest deadline",
@@ -7384,12 +7387,12 @@
       },
       "outlineReady": {
         "status": "Ready to review",
-        "description": "Approve the structure first. AI then writes the lessons.",
+        "description": "Approve the structure first. AI then writes the content items.",
         "action": "Review outline"
       },
       "outlineApproved": {
         "status": "Approved",
-        "description": "AI is writing the lessons. They will appear here for review."
+        "description": "AI is writing the content items. They will appear here for review."
       },
       "approvedNotApplied": {
         "status": "Not applied yet",
@@ -7418,7 +7421,7 @@
       },
       "generating": {
         "status": "Finishing draft",
-        "description": "Wait until all lessons are ready before reviewing this version."
+        "description": "Wait until all content items are ready before reviewing this version."
       },
       "discarded": {
         "status": "Discarded",
@@ -7430,9 +7433,9 @@
       "retry": "Try again",
       "heading": "Proposed changes",
       "outlineHeading": "Course outline",
-      "lessonCount": "{{count}} lessons",
-      "lessonCount_one": "{{count}} lesson",
-      "lessonCount_other": "{{count}} lessons"
+      "lessonCount": "{{count}} content items",
+      "lessonCount_one": "{{count}} content item",
+      "lessonCount_other": "{{count}} content items"
     },
     "reviewMode": {
       "requestChanges": "Request changes",
@@ -7444,13 +7447,13 @@
       "previously": "Previously: {{value}}",
       "summaryLine_one": "{{count}} change · nothing is saved until you apply",
       "applyingToast": "Applying your changes. The curriculum updates in a moment.",
-      "outlineApprovedToast": "Outline approved. AI is writing the lessons.",
+      "outlineApprovedToast": "Outline approved. AI is writing the content items.",
       "discardedToast": "Changes discarded. Your course was not changed.",
-      "outlineLessonPending": "This lesson is written after you approve the outline.",
+      "outlineLessonPending": "This content item is written after you approve the outline.",
       "qualityNotes": "Quality notes: {{count}}",
       "summaryLine_other": "{{count}} changes · nothing is saved until you apply",
       "outlineTitle": "Review course outline",
-      "outlineHint": "Review the structure before lesson writing starts.",
+      "outlineHint": "Review the structure before content item writing starts.",
       "detailView": {
         "form": "Proposed version",
         "changes": "What changed"
@@ -7474,13 +7477,13 @@
       "pendingHint": "Undecided changes: {{count}}. They stay in the chat for later.",
       "courseDetails": "Course details",
       "chapterBreadcrumb": "Chapter {{number}}",
-      "lessonBreadcrumb": "Chapter {{chapter}} · Lesson {{lesson}}",
+      "lessonBreadcrumb": "Chapter {{chapter}} · Content item {{lesson}}",
       "movedFromChapter": "Moved from chapter {{number}}",
       "movedFromPosition": "Moves from chapter {{chapter}}, position {{position}}.",
       "chapterMovedFrom": "Moves from position {{position}}.",
-      "lessonRemovedNotice": "This lesson will be deleted. Its current content is shown below.",
-      "chapterRemovedNotice": "This chapter and its lessons ({{count}}) will be deleted.",
-      "noChanges": "No changes to this lesson.",
+      "lessonRemovedNotice": "This content item will be deleted. Its current content is shown below.",
+      "chapterRemovedNotice": "This chapter and its content items ({{count}}) will be deleted.",
+      "noChanges": "No changes to this content item.",
       "titleOnly": "Only the title changes.",
       "proposedVersion": "Proposed version",
       "courseTitle": "Course title",
@@ -7488,10 +7491,10 @@
       "sharedChanges": "This proposal also includes other changes ({{count}}); they are decided together.",
       "requiresOthers": "Accepting also includes required changes ({{count}}).",
       "undoDecision": "Undo",
-      "selectPrompt": "Select a chapter or lesson to see what changes.",
+      "selectPrompt": "Select a chapter or content item to see what changes.",
       "changedBlocks": "Changed blocks: {{count}}",
       "unchangedBlocks": "Unchanged blocks: {{count}}",
-      "noContent": "This lesson has no content.",
+      "noContent": "This content item has no content.",
       "viewMode": "Comparison view",
       "passScore": "Pass score",
       "attempts": "Attempts",
@@ -7546,7 +7549,7 @@
       "position": "{{level}}, {{position}} of {{total}}",
       "lowDescription": "Quick answers for small edits and simple questions.",
       "mediumDescription": "Balances speed and depth for most course changes.",
-      "highDescription": "Takes longer to plan complex restructures and rich lessons."
+      "highDescription": "Takes longer to plan complex restructures and rich content items."
     },
     "title": "AI course generation",
     "conversation": {
@@ -7601,8 +7604,8 @@
         "chapters": "Chapters in draft: {{count}}",
         "iteration": "Pass {{count}}"
       },
-      "planningLessons": "Planning the lessons…",
-      "writingLesson": "Writing a lesson…",
+      "planningLessons": "Planning the content items…",
+      "writingLesson": "Writing a content item…",
       "distinctTaskLabel": "{{label}} · {{number}}",
       "readingSources": "Reading your sources…",
       "creatingVisual": "Creating a visual…",
@@ -7701,13 +7704,13 @@
       "back": "Back"
     },
     "scope": {
-      "lessonCount": "Lessons: {{count}}",
+      "lessonCount": "Content items: {{count}}",
       "innerSelected": "Selected: {{count}}",
       "label": "Target",
       "entireCourse": "Entire course",
       "choose": "Choose what to change",
       "selected": "{{count}} selected",
-      "description": "Keep Entire course to work on the whole course, or pick the chapters and lessons to change.",
+      "description": "Keep Entire course to work on the whole course, or pick the chapters and content items to change.",
       "exactOutlineHint": "Exact outlines use the outline in Options instead of a course target.",
       "empty": "This course has no chapters yet.",
       "selectBlock": "Select block {{number}} from {{title}}",
@@ -7758,7 +7761,7 @@
       "economy": "Economy · quicker draft",
       "balanced": "Balanced · recommended",
       "exactHint": "AI fills the structure without changing its order.",
-      "outlineRequired": "Add a title to every chapter and lesson in the exact outline before sending."
+      "outlineRequired": "Add a title to every chapter and content item in the exact outline before sending."
     },
     "livePreview": {
       "label": "Live preview",
@@ -7769,7 +7772,7 @@
       "untitled": "Draft preview",
       "previewInCurriculum": "Preview in curriculum",
       "exitToChat": "Exit to chat",
-      "contentPending": "The content for this lesson hasn’t been generated yet.",
+      "contentPending": "This item hasn’t been generated yet.",
       "readOnly": "Draft preview is read-only until you apply it."
     },
     "openWorkspace": "Edit with AI",
@@ -7792,15 +7795,15 @@
       "planStepCount_one": "{{count}} step",
       "planStepCount_other": "{{count}} steps",
       "stepsComplete": "{{completed}} of {{total}} complete",
-      "lessonsProgress": "{{completed}} of {{total}} lessons complete",
-      "chapterPlanningProgress": "Planning lesson details · {{completed}} of {{total}} chapters planned",
-      "chapterLessonsProgress": "{{completed}} of {{total}} lessons complete in this chapter",
-      "chapterLessonCount": "{{count}} lessons",
-      "chapterLessonCount_one": "{{count}} lesson",
-      "chapterLessonCount_other": "{{count}} lessons",
+      "lessonsProgress": "{{completed}} of {{total}} content items complete",
+      "chapterPlanningProgress": "Planning content item details · {{completed}} of {{total}} chapters planned",
+      "chapterLessonsProgress": "{{completed}} of {{total}} content items complete in this chapter",
+      "chapterLessonCount": "{{count}} content items",
+      "chapterLessonCount_one": "{{count}} content item",
+      "chapterLessonCount_other": "{{count}} content items",
       "chapterContext": "Chapter: {{chapter}}",
       "chapterLessonContext": "{{chapter}} · {{lesson}}",
-      "moreLessonsRunning": "+{{count}} more lessons running",
+      "moreLessonsRunning": "+{{count}} more content items running",
       "moreToolUpdates": "+{{count}} more steps",
       "searchQueries": "Search queries",
       "moreSearchQueries": "+{{count}} more queries",
@@ -7814,11 +7817,11 @@
       "taskKind": {
         "searchingSources": "Searching sources…",
         "planningCourse": "Planning your course…",
-        "checkingLesson": "Checking lesson content…",
-        "checkingLessonPlan": "Checking the lesson plan…",
-        "generatingLesson": "Generating your lesson…",
-        "revisingLesson": "Checking and revising lesson content…",
-        "revisingLessonPlan": "Checking and revising the lesson plan…",
+        "checkingLesson": "Checking content…",
+        "checkingLessonPlan": "Checking the content item plan…",
+        "generatingLesson": "Generating your content item…",
+        "revisingLesson": "Checking and revising content…",
+        "revisingLessonPlan": "Checking and revising the content item plan…",
         "updatingCourse": "Updating your course…",
         "working": "Working on your request…"
       },
@@ -7889,7 +7892,7 @@
       "requiredScopeChange": "Required: scope change",
       "skipOptionalAsset": "Skip image",
       "omitFailedPodcast": "Omit podcast",
-      "podcastFailedTerminal": "This podcast couldn't be created. Omit it to apply the lesson without it, or ask the AI to change the proposal.",
+      "podcastFailedTerminal": "This podcast couldn't be created. Omit it to apply the content item without it, or ask the AI to change the proposal.",
       "requiredCannotSkip": "This media item is required and can't be skipped. If it can't be created, ask the AI to change the proposal so it isn't needed.",
       "applicationHistory": "Applied changes",
       "apply": "Apply {{id}}",
@@ -7912,16 +7915,16 @@
         "refreshed": "refreshed",
         "needs_mapping": "needs your choice"
       },
-      "completed": "Source {{oldId}} was replaced with {{replacementId}}. Lessons you didn't select stay as they were.",
+      "completed": "Source {{oldId}} was replaced with {{replacementId}}. Content items you didn't select stay as they were.",
       "mappingNeeded": "The new file is ready. Before continuing, match the sections you marked as required or excluded to sections in the new file.",
       "affectedTasks": "Affected steps",
       "affectedProposals": "Affected changes",
       "none": "None",
       "mappingInstruction": "For each section, pick the matching section in the new file or remove the rule. Nothing changes until every section is handled.",
-      "lessonTasks": "Lessons to rewrite",
-      "lessonTasksHint": "Selected lessons will be written again using the new source.",
-      "lessonNotEligible": "Match the sections first, then select this lesson.",
-      "lessonFallback": "Lesson {{taskId}}",
+      "lessonTasks": "Content items to rewrite",
+      "lessonTasksHint": "Selected content items will be written again using the new source.",
+      "lessonNotEligible": "Match the sections first, then select this content item.",
+      "lessonFallback": "Content item {{taskId}}",
       "mappingUnavailable": "The selected source or replacement is no longer available.",
       "mappingFor": "Section {{sectionId}}",
       "sectionKind": {
@@ -7949,24 +7952,24 @@
       "mediaInvalid": "The prepared media could not be attached to these changes. Refresh the review and check the affected item.",
       "assetTooLarge": "An image is too large to add to the course.",
       "baselineChanged": "The course changed since this draft was created. Review the latest version.",
-      "blockNotFound": "The part of the lesson you selected no longer exists.",
+      "blockNotFound": "The part of the content item you selected no longer exists.",
       "dependencyCycle": "These changes depend on each other and can't be applied. Ask the AI to revise them.",
       "duplicateOperation": "The same change is selected twice. Check your selection and try again.",
       "exportChanged": "The changes were updated. Review them again before applying.",
       "exportHashMismatch": "The changes couldn't be checked before applying. Try again.",
       "exportIdentityConflict": "These changes were already sent. Refresh to see the latest state.",
-      "invalidBlockTarget": "A suggested change no longer fits its lesson. Ask the AI to update it.",
+      "invalidBlockTarget": "A suggested change no longer fits its content item. Ask the AI to update it.",
       "invalidCommand": "That didn't work. The latest version of your chat has been restored.",
       "invalidExportValue": "Some changes contain values the course can't use. Ask the AI to update them.",
       "invalidFieldBaseline": "A field was edited after you reviewed it. Review the latest version.",
-      "invalidMentorMaterial": "Some material for the AI Mentor lesson is missing, or you no longer have access to it.",
+      "invalidMentorMaterial": "Some material for the AI Mentor is missing, or you no longer have access to it.",
       "invalidOperations": "Some suggested changes can't be applied. Ask the AI to update them.",
       "invalidReorder": "The suggested order doesn't match the current course. Ask the AI to update it.",
       "invalidServiceResponse": "The AI returned a result that can't be used. Try again.",
       "invalidSignatureType": "The proposed certificate signature type is not supported.",
-      "lessonTypeChangeUnsupported": "Changing an existing lesson to another type is not supported.",
-      "mentorJudgeRequired": "A new AI Mentor lesson needs grading criteria before it can be added.",
-      "mentorPreparationRequired": "The AI Mentor lesson is still being prepared. Try again in a moment.",
+      "lessonTypeChangeUnsupported": "Changing an existing content item to another type is not supported.",
+      "mentorJudgeRequired": "A new AI Mentor needs grading criteria before it can be added.",
+      "mentorPreparationRequired": "The AI Mentor is still being prepared. Try again in a moment.",
       "missingDependency": "Some selected changes need other changes to work. Select those too, then apply.",
       "outboxUnavailable": "The changes couldn't be saved. Try again.",
       "proposalNotReady": "Some changes are still being prepared. Wait a moment and try again.",
@@ -8014,8 +8017,8 @@
         "roleplay": "Roleplay"
       },
       "impacts": {
-        "lessonSequence": "Learners may need to complete lessons in a different order.",
-        "videoCompletion": "Video lessons may require 90% watch progress for completion.",
+        "lessonSequence": "Learners may need to complete content items in a different order.",
+        "videoCompletion": "Video content items may require 90% watch progress for completion.",
         "certificateValidity": "New certificates will use the proposed validity. Existing certificates change only when explicitly requested.",
         "existingCertificates": "Existing active certificates and course progress may be affected by the validity change."
       },
@@ -8035,23 +8038,23 @@
       "educationalConcernsBody": "I reviewed the concerns above and still want to approve this draft.",
       "proposedOutlineApproval": "Proposed outline · approval required",
       "editProposedTitle": "Edit proposed title",
-      "editProposedContent": "Edit proposed lesson content",
+      "editProposedContent": "Edit proposed content",
       "saveAsNewDraft": "Save as new draft",
       "operationTypes": {
-        "lessonCreate": "Create lesson",
-        "lessonUpdate": "Update lesson",
-        "lessonDelete": "Delete lesson",
-        "lessonReorder": "Reorder lessons",
+        "lessonCreate": "Create content item",
+        "lessonUpdate": "Update content item",
+        "lessonDelete": "Delete content item",
+        "lessonReorder": "Reorder content items",
         "chapterCreate": "Create chapter",
         "chapterUpdate": "Update chapter",
         "chapterDelete": "Delete chapter",
         "chapterReorder": "Reorder chapters",
         "metadataUpdate": "Update course details",
         "settingsUpdate": "Update course settings",
-        "blockReplace": "Replace lesson content"
+        "blockReplace": "Replace content"
       },
       "unknownChange": "Course change",
-      "visualAssets": "Lesson media",
+      "visualAssets": "Content item media",
       "visualAssetsDescription": "Check each image and podcast before applying. You can leave out optional media. Required media must be approved, or ask the AI to change the proposal.",
       "selected": "{{count}} selected",
       "ready": "Ready",
@@ -8062,7 +8065,7 @@
       "purposes": {
         "podcast": "Podcast",
         "thumbnail": "Thumbnail",
-        "lesson": "Lesson",
+        "lesson": "Content item",
         "diagram": "Diagram",
         "avatar": "Avatar",
         "signature": "Signature"
@@ -8072,7 +8075,7 @@
         "identified": "Identified",
         "unknown": "Unknown"
       },
-      "podcastNotReady": "The podcast must be ready before you can apply the lesson.",
+      "podcastNotReady": "The podcast must be ready before you can apply the content item.",
       "omitOptionalAsset": "Omit optional asset {{title}}",
       "omit": "Omit",
       "requiredAssetNotReady": "A required image or podcast isn't ready. Approve or retry it in the activity panel, or ask the AI to change the proposal.",
@@ -8130,7 +8133,7 @@
       "warningSummary": "Warnings ({{count}})",
       "targetFallback": "Target {{id}}",
       "targetChapter": "Chapter {{number}}: {{title}}",
-      "targetLesson": "Lesson {{chapter}}.{{lesson}}: {{title}}",
+      "targetLesson": "Content item {{chapter}}.{{lesson}}: {{title}}",
       "targetBlock": "{{lesson}} · Block {{number}}",
       "decisionSummary": {
         "accepted": "Accepted for application. The course is not updated until application succeeds.",
@@ -8151,7 +8154,7 @@
       "removeLearningOutcome": "Remove learning outcome",
       "preparedThumbnailRetained": "New thumbnail included",
       "remove": "Remove",
-      "requireLessonsInSequence": "Require lessons in sequence",
+      "requireLessonsInSequence": "Require content items in sequence",
       "showQuizFeedback": "Show quiz feedback",
       "requireVideoCompletion": "Require video completion",
       "applyValidityToExistingCertificates": "Apply validity to existing certificates",
@@ -8163,9 +8166,9 @@
       "preparedCertificateSignatureRetained": "New certificate signature included",
       "photoSingleChoice": "Photo question · single choice",
       "photoMultipleChoice": "Photo question · multiple choice",
-      "lessonTitle": "Lesson title",
-      "lessonDescription": "Lesson description",
-      "quizLessonDescription": "Quiz lesson description",
+      "lessonTitle": "Content title",
+      "lessonDescription": "Content item description",
+      "quizLessonDescription": "Quiz description",
       "passScore": "Pass score (%)",
       "attemptLimit": "Attempt limit",
       "cooldownHours": "Cooldown (hours)",
@@ -8233,10 +8236,10 @@
       "moveChapterUp": "Move chapter up",
       "moveChapterDown": "Move chapter down",
       "removeChapter": "Remove chapter",
-      "lessonTitle": "Lesson {{number}} title",
-      "lessonTitlePlaceholder": "Lesson title",
-      "lessonType": "Lesson type",
-      "removeLesson": "Remove lesson"
+      "lessonTitle": "Content item {{number}} title",
+      "lessonTitlePlaceholder": "Content title",
+      "lessonType": "Content type",
+      "removeLesson": "Remove content item"
     }
   },
   "phishing": {
@@ -8421,7 +8424,7 @@
       "apply": "Apply period",
       "period": "Popularity period: {{from}} - {{to}} (report timezone).",
       "definition": "Popularity counts each matching learner once per course. Inactivity uses the latest recorded learner activity across all dates, within the selected scope. Content edits are not learner activity. No automatic archiving.",
-      "limitation": "Recorded activity includes the latest course opening, course and lesson completions, and submitted quizzes (including previous learning cycles). Older openings are not retained, so past-period popularity may be understated. Drafts and archived courses are excluded. Unenrolled courses appear only without group, learner or learning filters. Period selection applies only to these charts; it is not saved or exported.",
+      "limitation": "Recorded activity includes the latest course opening, course and content item completions, and submitted quizzes (including previous learning cycles). Older openings are not retained, so past-period popularity may be understated. Drafts and archived courses are excluded. Unenrolled courses appear only without group, learner or learning filters. Period selection applies only to these charts; it is not saved or exported.",
       "periodLabel": "Popularity period",
       "custom": "Custom range",
       "lastDays_one": "Last {{count}} day",
@@ -9180,9 +9183,9 @@
       "live_training_content": "Live training message",
       "live_training_link": "Live training link",
       "create_password_link": "Create password link",
-      "lessonName": "Lesson name",
+      "lessonName": "Content item name",
       "quizScore": "Quiz score (%)",
-      "lessonUrl": "Lesson link",
+      "lessonUrl": "Content item link",
       "newAnswersCount": "New answers",
       "pendingAnswersCount": "Answers waiting for review",
       "gradingQueueUrl": "Grading queue link",
@@ -9488,14 +9491,14 @@
       "guidanceNotFound": "Evaluation guidance not found.",
       "blockingErrorNotFound": "Blocking error not found.",
       "configurationNotFound": "The completion conditions configuration was not found.",
-      "invalidLessonType": "Completion conditions are available only for AI Mentor lessons."
+      "invalidLessonType": "Completion conditions are available only for AI Mentor."
     }
   },
   "aiMentorConfiguration": {
     "errors": {
       "translationRequiresNonBaseLanguage": "Translations can only be edited in a language other than the course base language.",
       "configurationNotFound": "The AI Mentor configuration was not found.",
-      "invalidLessonType": "AI Mentor configuration is available only for AI Mentor lessons.",
+      "invalidLessonType": "AI Mentor configuration is available only for AI Mentor.",
       "invalidGraph": "The AI Mentor configuration is invalid."
     }
   },
@@ -9512,7 +9515,7 @@
     "openSource": "Open in Mentingo",
     "sourceTypes": {
       "course": "Course",
-      "lesson": "Lesson",
+      "lesson": "Content item",
       "user": "Person",
       "group": "Group",
       "category": "Category",
@@ -10325,7 +10328,7 @@
       "predefined": "Predefined",
       "events": {
         "login": "Login",
-        "lesson_completed": "Lesson completed",
+        "lesson_completed": "Content item completed",
         "course_completed": "Course completed",
         "quiz_completed": "Quiz completed"
       },
@@ -10459,19 +10462,19 @@
         "thresholdLabels": {
           "count": {
             "login": "Number of logins",
-            "lesson_completed": "Number of completed lessons",
+            "lesson_completed": "Number of completed content items",
             "course_completed": "Number of completed courses",
             "quiz_completed": "Number of completed quizzes"
           },
           "streak": {
             "login": "Days in a row with a login",
-            "lesson_completed": "Days in a row with a completed lesson",
+            "lesson_completed": "Days in a row with a completed content item",
             "course_completed": "Days in a row with a completed course",
             "quiz_completed": "Days in a row with a completed quiz"
           },
           "time_window": {
             "login": "Logins within the window",
-            "lesson_completed": "Lessons completed within the window",
+            "lesson_completed": "Content items completed within the window",
             "course_completed": "Courses completed within the window",
             "quiz_completed": "Quizzes completed within the window"
           }
@@ -10523,10 +10526,10 @@
     "filters": {
       "status": "Status",
       "course": "Course",
-      "lesson": "Lesson",
+      "lesson": "Content item",
       "student": "Student",
       "allCourses": "All courses",
-      "allLessons": "All lessons",
+      "allLessons": "All content items",
       "allStudents": "All students"
     },
     "status": {
@@ -10536,7 +10539,7 @@
     "columns": {
       "question": "Question",
       "course": "Course",
-      "lesson": "Lesson",
+      "lesson": "Content item",
       "student": "Student",
       "submittedAt": "Submitted",
       "status": "Status",
@@ -10725,7 +10728,7 @@
     "avatar": "Avatar",
     "avatarFor": "Avatar for {{name}}",
     "selectGroup": "Select group {{name}}",
-    "lessonWithTitle": "Lesson: {{title}}"
+    "lessonWithTitle": "Content item: {{title}}"
   },
   "discussionNotifications": {
     "preferences": {
@@ -11084,5 +11087,23 @@
       "private": "Private event",
       "untitled": "Untitled event"
     }
+  },
+  "classroom": {
+    "title": "Online class",
+    "enter": "Enter online class",
+    "attendance": "Attendance",
+    "count": "Number of content items",
+    "present": "Present",
+    "absent": "Absent",
+    "pending": "Pending",
+    "refresh": "Refresh",
+    "export": "Export Excel",
+    "warning": "Scheduling is available. Enable LiveKit or plugNmeet in Environment settings before starting the class.",
+    "empty": "No online session has started for this course.",
+    "error": "Unable to load the report. Try again.",
+    "scope": "Based on current enrollments. Excel includes all learners in the selected group and every visit.",
+    "trainer": "Class trainers",
+    "search": "Search trainers by name, mobile, national ID or email",
+    "none": "No matching trainer."
   }
 }

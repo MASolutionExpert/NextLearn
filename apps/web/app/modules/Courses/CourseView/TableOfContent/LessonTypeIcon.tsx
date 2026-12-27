@@ -1,5 +1,5 @@
 import { LESSON_TYPES } from "@repo/shared";
-import { HelpCircle, MonitorPlay, Play, Sparkles } from "lucide-react";
+import { Video, HelpCircle, MonitorPlay, Play, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 type LessonTypeIconProps = {
@@ -10,6 +10,10 @@ export default function LessonTypeIcon({ type }: LessonTypeIconProps) {
   const { t } = useTranslation();
 
   const iconMap = {
+    [LESSON_TYPES.LIVE_TRAINING]: {
+      icon: <Video className="size-5 text-primary-700" />,
+      label: t("classroom.title"),
+    },
     [LESSON_TYPES.CONTENT]: {
       icon: <MonitorPlay className="size-4 text-primary-700" />,
       label: t("modernCourseView.contents.lessonTypes.content"),

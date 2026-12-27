@@ -1,3 +1,8 @@
+import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
+import { useAllUsers } from "~/api/queries/useUsers";
+import { useDebounce } from "~/hooks/useDebounce";
+import { useParams } from "@remix-run/react";
+import { useBetaCourseById } from "~/api/queries/admin/useBetaCourse";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LIVE_TRAINING_DELIVERY_TYPES, LIVE_TRAINING_STATUSES, PERMISSIONS } from "@repo/shared";
 import { useEffect, useMemo, useState } from "react";
@@ -60,7 +65,20 @@ export function useLiveTrainingLessonForm({
   const { hasAccess: canCreateLiveTraining } = usePermissions({
     required: PERMISSIONS.LIVE_TRAINING_CREATE,
   });
-  const isOnlineDeliveryAvailable = Boolean(liveKitConfigured?.enabled);
+  const { id } = useParams();
+  const { data: course } = useBetaCourseById(id!, language);
+  const isOnlineDeliveryAvailable = true;
+  const engineMissing = liveKitConfigured?.enabled === false;
+  const [trainerSearch, setTrainerSearch] = useState("");
+  const [trainers, setTrainers] = useState<{ id: string; name: string }[]>([]);
+  const keyword = useDebounce(trainerSearch.trim(), 300);
+  const { hasAccess: directory } = usePermissions({ required: PERMISSIONS.USER_DIRECTORY_READ });
+  const { hasAccess: manageUsers } = usePermissions({ required: PERMISSIONS.USER_MANAGE });
+  const canSelectTrainer = canCreateLiveTraining && (directory || manageUsers);
+  const candidates = useAllUsers(
+    { role: SYSTEM_ROLE_SLUGS.TRAINER, keyword, archived: false, perPage: 10 },
+    { enabled: canSelectTrainer && keyword.length >= 2 },
+  );
   const [formMode, setFormMode] = useState<LiveTrainingLessonFormMode>(
     canCreateLiveTraining
       ? LIVE_TRAINING_LESSON_FORM_MODES.CREATE_NEW
@@ -68,7 +86,7 @@ export function useLiveTrainingLessonForm({
   );
   const [selectedLiveTrainingId, setSelectedLiveTrainingId] = useState<string | null>(null);
   const [liveTrainingFormState, setLiveTrainingFormState] = useState<LiveTrainingFormState>(() =>
-    buildInitialCalendarCreateLiveTrainingFormState(null, LIVE_TRAINING_DELIVERY_TYPES.OFFLINE),
+    buildInitialCalendarCreateLiveTrainingFormState(null, LIVE_TRAINING_DELIVERY_TYPES.ONLINE),
   );
   const [liveTrainingFormError, setLiveTrainingFormError] = useState<string | null>(null);
   const [liveTrainingFormFieldErrors, setLiveTrainingFormFieldErrors] =
@@ -79,7 +97,7 @@ export function useLiveTrainingLessonForm({
     resolver: zodResolver(liveTrainingLessonFormSchema(t)),
     mode: "onChange",
     defaultValues: {
-      title: lessonToEdit?.title ?? "",
+      title: lessonToEdit?.title ?? t("classroom.enter"),
     },
   });
 
@@ -107,7 +125,8 @@ export function useLiveTrainingLessonForm({
 
     const hasAssignmentDraft =
       shouldShowAssignmentFields &&
-      (isLiveTrainingFormDirty ||
+      (trainers.length > 0 ||
+        isLiveTrainingFormDirty ||
         formMode !== LIVE_TRAINING_LESSON_FORM_MODES.CREATE_NEW ||
         Boolean(selectedLiveTrainingId));
 
@@ -115,6 +134,7 @@ export function useLiveTrainingLessonForm({
   }, [
     canCreateLiveTraining,
     formMode,
+    trainers.length,
     isDirty,
     isLiveTrainingFormDirty,
     selectedLiveTrainingId,
@@ -123,26 +143,13 @@ export function useLiveTrainingLessonForm({
   ]);
 
   useEffect(() => {
-    reset({ title: lessonToEdit?.title ?? "" });
-  }, [lessonToEdit, reset]);
+    reset({ title: lessonToEdit?.title ?? t("classroom.enter") });
+  }, [lessonToEdit, reset, t]);
 
   useEffect(() => {
-    if (isOnlineDeliveryAvailable && !isLiveTrainingFormDirty) {
-      setLiveTrainingFormState((current) => ({
-        ...current,
-        deliveryType: LIVE_TRAINING_DELIVERY_TYPES.ONLINE,
-      }));
-      return;
-    }
-
-    if (isOnlineDeliveryAvailable) return;
-
-    setLiveTrainingFormState((current) => {
-      if (current.deliveryType === LIVE_TRAINING_DELIVERY_TYPES.OFFLINE) return current;
-
-      return { ...current, deliveryType: LIVE_TRAINING_DELIVERY_TYPES.OFFLINE };
-    });
-  }, [isLiveTrainingFormDirty, isOnlineDeliveryAvailable]);
+    if (course?.title && !isLiveTrainingFormDirty)
+      setLiveTrainingFormState((current) => ({ ...current, title: course.title }));
+  }, [course?.title, isLiveTrainingFormDirty]);
 
   const updateFormMode = (mode: LiveTrainingLessonFormMode) => {
     setFormMode(mode);
@@ -305,6 +312,7 @@ export function useLiveTrainingLessonForm({
         timezone,
         deliveryType: liveTrainingFormState.deliveryType,
         location: shouldSaveLocation ? location : null,
+        hostUserIds: trainers.map((t) => t.id),
         maxParticipants: liveTrainingFormState.maxParticipants,
         settings: {
           viewerPermissions: {
@@ -323,6 +331,16 @@ export function useLiveTrainingLessonForm({
     formMode,
     isPending: isPending || isUpdatingTitle || isAttachingLiveTraining,
     isLoadingScheduledLiveTrainings,
+    canSelectTrainer,
+    trainerSearch,
+    setTrainerSearch,
+    trainers,
+    setTrainers,
+    trainerResults:
+      keyword.length >= 2 && trainerSearch.trim() === keyword && !candidates.isFetching
+        ? candidates.data?.data
+        : undefined,
+    engineMissing,
     isOnlineDeliveryAvailable,
     liveTrainingFormFieldErrors,
     liveTrainingFormError,

@@ -1,5 +1,6 @@
 export const CourseAdminStatisticsTabs = {
   progress: "progress",
+  attendance: "attendance",
   quizResults: "quizResults",
   aiMentorResults: "aiMentorResults",
   learningTime: "learningTime",

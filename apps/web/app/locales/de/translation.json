@@ -47,7 +47,9 @@
     "missing": "No national ID on file. Enter the ten digits including leading zeros.",
     "file": "Include nationalId and phone. Email and password are optional. Protect files containing passwords. Missing leading zeros are restored during import."
   },
-  "directoryEdit": { "edit": "Edit user" },
+  "directoryEdit": {
+    "edit": "Edit user"
+  },
   "sms": {
     "title": "Kavenegar SMS",
     "description": "Connect Kavenegar for text messages and configure a verification template.",
@@ -286,7 +288,7 @@
     }
   },
   "courseRepetition": {
-    "lessonProgress": "Wiederholung: {{completed}} von {{total}} Lektionen",
+    "lessonProgress": "Wiederholung: {{completed}} von {{total}} Inhalte",
     "repeat": "Kurs wiederholen",
     "setting": "Kurswiederholung erlauben",
     "settingDescription": "Lernende können einen abgeschlossenen Kurs mit neuem Fortschritt wiederholen.",
@@ -332,7 +334,7 @@
     "title": "{{clientName}} mit Mentingo verbinden?",
     "description": "Dieser Assistent kann Mentingo mit Ihren aktuellen Berechtigungen nutzen.",
     "searchDescription": "Erlaube diesem Assistenten, zugängliche Kursinformationen, Wissensartikel, Neuigkeiten und Fragen und Antworten zu suchen und Links zu Mentingo zurückzugeben. Er kann keine Inhalte ändern, Unterrichtsinhalte abrufen oder Verwaltungswerkzeuge verwenden.",
-    "studentDescription": "Lernendenzugriff nur zum Lesen: Kurse und Lektionen suchen, Kapitel durchsuchen und Lektionstexte in kostenlosen öffentlichen Kursen oder in öffentlichen und privaten Kursen lesen, in die dieses Konto aktiv eingeschrieben ist. Informationen zu kostenpflichtigen öffentlichen Kursen bleiben sichtbar. Für Administratoren gelten dieselben Regeln. Keine Entwürfe, archivierten Kurse, Änderungen, Quizlösungen, KI-Prompts oder Datei-URLs. Veröffentlichte Artikel, Nachrichten und Fragen und Antworten sind ebenfalls verfügbar. Alle Slack-Nutzer teilen den Lernendenzugriff des verbundenen Kontos.",
+    "studentDescription": "Lernendenzugriff nur zum Lesen: Kurse und Inhalte suchen, Kapitel durchsuchen und Lektionstexte in kostenlosen öffentlichen Kursen oder in öffentlichen und privaten Kursen lesen, in die dieses Konto aktiv eingeschrieben ist. Informationen zu kostenpflichtigen öffentlichen Kursen bleiben sichtbar. Für Administratoren gelten dieselben Regeln. Keine Entwürfe, archivierten Kurse, Änderungen, Quizlösungen, KI-Prompts oder Datei-URLs. Veröffentlichte Artikel, Nachrichten und Fragen und Antworten sind ebenfalls verfügbar. Alle Slack-Nutzer teilen den Lernendenzugriff des verbundenen Kontos.",
     "accountDescription": "Erlaube diesem Assistenten, die für dein Konto verfügbaren Mentingo-Werkzeuge zu nutzen, einschließlich Lesen und Änderungen. Deine aktuellen Berechtigungen und Organisationseinstellungen gelten weiterhin. Prüfe das Konto und die Weiterleitungsadresse, bevor du Zugriff erlaubst.",
     "explicitDescription": "Prüfen Sie die angeforderten Berechtigungen unten. Sie begrenzen den Assistenten innerhalb Ihrer Kontoberechtigungen; Lesezugriff auf Verwaltungswerkzeuge kann Entwürfe und Verwaltungsdaten enthalten.",
     "requestedScopes": "Angeforderte Berechtigungen",
@@ -427,7 +429,7 @@
     "source": "Kurs",
     "view": "Gespräch ansehen",
     "title": "KI-Gespräche",
-    "description": "Übungssitzungen und KI-Mentor-Lektionen ansehen.",
+    "description": "Übungssitzungen und KI-Mentor-Inhalte ansehen.",
     "owner": "Benutzer",
     "loading": "Wird geladen…",
     "retry": "Erneut versuchen",
@@ -457,7 +459,7 @@
     "empty": "Noch keine Gespräche.",
     "types": {
       "practice": "Übungssitzung",
-      "ai-mentor": "KI-Mentor-Lektion",
+      "ai-mentor": "KI-Mentor-Inhalt",
       "assistant": "Assistent"
     },
     "statuses": {
@@ -819,7 +821,7 @@
         },
         "gamification": {
           "description": "Dein Level, deine XP und neuesten Erfolge",
-          "empty": "Schließe Lektionen und Kurse ab, um deinen ersten Erfolg zu erhalten.",
+          "empty": "Schließe Inhalte und Kurse ab, um deinen ersten Erfolg zu erhalten.",
           "recentRewards": "Neueste Erfolge"
         }
       },
@@ -1038,7 +1040,7 @@
       "globalSettingsNotFound": "Globale Einstellungen nicht gefunden",
       "somethingWentWrong": "Etwas ist schiefgelaufen...",
       "notFound": "Ressource nicht gefunden",
-      "lessonAccessDenied": "Sie haben keine Berechtigung, auf diese Lektion zuzugreifen.",
+      "lessonAccessDenied": "Sie haben keine Berechtigung, auf diese Inhalt zuzugreifen.",
       "tooManyRequests": "Zu viele Anfragen. Versuchen Sie es in {{seconds}} Sekunden erneut.",
       "invalidRequest": "Ungültige Anfrage.",
       "courseAccessDenied": "Sie haben keinen Zugriff auf diesen Kurs."
@@ -1071,7 +1073,7 @@
       "ai_mentor": "KI-Mentor",
       "embed": "Einbetten",
       "scorm": "SCORM",
-      "live_training": "Live-Schulung"
+      "live_training": "Online-Kursraum"
     },
     "error": {
       "somethingWentWrong": "Hoppla! Etwas ist schief gelaufen.",
@@ -1251,7 +1253,7 @@
     },
     "importFailure": {
       "courseDescription": "Der Kurs wurde entfernt, weil das SCORM-Paket nicht importiert werden konnte.",
-      "lessonDescription": "Die SCORM-Lektion oder das Paket wurde entfernt, weil das Paket nicht importiert werden konnte."
+      "lessonDescription": "Die SCORM-Inhalt oder das Paket wurde entfernt, weil das Paket nicht importiert werden konnte."
     },
     "importProcessing": {
       "description": "Das Paket wird noch importiert. Sie können weiterarbeiten, während der Import abgeschlossen wird."
@@ -1281,7 +1283,7 @@
       "uploadIncomplete": "Der SCORM-Upload ist unvollständig.",
       "uploadSessionNotFound": "Die SCORM-Upload-Sitzung wurde nicht gefunden.",
       "uploadForbidden": "Dieser SCORM-Upload gehört nicht zum aktuellen Benutzer.",
-      "packageAlreadyAttached": "Diese SCORM-Lektion hat bereits ein Paket für die ausgewählte Sprache.",
+      "packageAlreadyAttached": "Diese SCORM-Inhalt hat bereits ein Paket für die ausgewählte Sprache.",
       "invalidPackagePath": "SCORM-Paket enthält einen ungültigen Dateipfad.",
       "externalPackagePath": "SCORM-Paket enthält einen externen Dateipfad.",
       "importFailed": "SCORM-Paketimport fehlgeschlagen.",
@@ -1347,9 +1349,9 @@
     "lesson": {
       "packageSection": "SCORM-Paket",
       "packageAttached": "SCORM-Paket angehängt",
-      "packageLocked": "Dieses Paket kann nach dem Erstellen der Lektion nicht ersetzt werden.",
+      "packageLocked": "Dieses Paket kann nach dem Erstellen der Inhalt nicht ersetzt werden.",
       "importNotice": "Der Import großer SCORM-Pakete kann einige Minuten dauern. Lassen Sie diese Seite geöffnet, bis der Upload abgeschlossen ist.",
-      "replacePackageTooltip": "Wenn Sie ein anderes SCORM-Paket hinzufügen möchten, löschen Sie diese Lektion und erstellen Sie eine neue.",
+      "replacePackageTooltip": "Wenn Sie ein anderes SCORM-Paket hinzufügen möchten, löschen Sie diese Inhalt und erstellen Sie eine neue.",
       "languagePackageTooltip": "Laden Sie ein SCORM-Paket für die ausgewählte Sprache hoch. Vorhandene Sprachpakete können nicht ersetzt werden.",
       "validation": {
         "titleRequired": "Titel ist erforderlich",
@@ -1365,7 +1367,7 @@
     "subtitle": "Wählen Sie, wie Sie Ihren Kurs erstellen möchten.",
     "standard": {
       "title": "Standard",
-      "description": "Erstellen Sie einen Kurs mit integriertem Curriculum, Lektionen, Quizzen und Einstellungen."
+      "description": "Erstellen Sie einen Kurs mit integriertem Curriculum, Inhalte, Quizzen und Einstellungen."
     },
     "ai": {
       "title": "Mit KI erstellen",
@@ -1920,8 +1922,8 @@
     "deleteDialog": {
       "title": "Live-Schulung löschen?",
       "description": "Dadurch wird die Live-Schulung abgesagt und aus dem Kalender entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
-      "assignedToLessonsDescription": "Diese Live-Schulung ist mit {{count}} Lektion verknüpft. Löschen Sie zuerst die zugehörige Lektion, bevor Sie die Live-Schulung löschen.",
-      "assignedToLessonsDescription_plural": "Diese Live-Schulung ist mit {{count}} Lektionen verknüpft. Löschen Sie zuerst die zugehörigen Lektionen, bevor Sie die Live-Schulung löschen.",
+      "assignedToLessonsDescription": "Diese Live-Schulung ist mit {{count}} Inhalt verknüpft. Löschen Sie zuerst die zugehörige Inhalt, bevor Sie die Live-Schulung löschen.",
+      "assignedToLessonsDescription_plural": "Diese Live-Schulung ist mit {{count}} Inhalte verknüpft. Löschen Sie zuerst die zugehörigen Inhalte, bevor Sie die Live-Schulung löschen.",
       "toast": {
         "success": "Live-Schulung erfolgreich gelöscht."
       }
@@ -2015,7 +2017,7 @@
     "searchInDescriptionWithAi": "Geben Sie einen Titel ein, um direkt dorthin zu springen, oder beschreiben Sie Ihr Anliegen und suchen Sie mit KI.",
     "types": {
       "course": "Kurs",
-      "lesson": "Lektion",
+      "lesson": "Inhalt",
       "learningPath": "Entwicklungspfad",
       "news": "Neuigkeit",
       "article": "Artikel",
@@ -2387,7 +2389,7 @@
     "header": "Willkommen zurück,",
     "other": {
       "courseCompletionPercentage": "Prozentsatz der Kursabschlüsse",
-      "conversionsAfterFreemiumLesson": "Konvertierungen nach Freemium-Lektion",
+      "conversionsAfterFreemiumLesson": "Konvertierungen nach Freemium-Inhalt",
       "avgQuizScore": "Durchschn. Punkte in allen Tests",
       "purchasedCourse": "Gekaufter Kurs",
       "remainedOnFreemium": "Bin bei Freemium geblieben",
@@ -3354,7 +3356,7 @@
         "course": "Kurs nicht gefunden.",
         "category": "Kategorie nicht gefunden.",
         "chapter": "Kapitel nicht gefunden.",
-        "lesson": "Lektion nicht gefunden.",
+        "lesson": "Inhalt nicht gefunden.",
         "author": "Kursautor nicht gefunden."
       },
       "forbidden": {
@@ -3378,7 +3380,7 @@
       },
       "lesson": {
         "customTtsReferenceRequired": "Eine eigene TTS-Referenz ist im benutzerdefinierten Modus erforderlich.",
-        "aiMentorCreateFailed": "AI-Mentor-Lektion konnte nicht erstellt werden.",
+        "aiMentorCreateFailed": "AI-Mentor-Inhalt konnte nicht erstellt werden.",
         "questionsRequired": "Mindestens eine Frage ist erforderlich.",
         "quizCreateFailed": "Quizlektion konnte nicht erstellt werden.",
         "optionUpdateFailed": "Quizoption konnte nicht aktualisiert werden.",
@@ -3423,10 +3425,10 @@
       "exitDialogTitle": "Diese Seite verlassen?",
       "exitWarning": "Die Kurserstellung ist im Gange. Sind Sie sicher, dass Sie diese Seite verlassen möchten?",
       "finishedTitle": "Kursgenerierung abgeschlossen",
-      "finishedDescription": "Ihre Kapitel und Lektionen können jetzt überprüft werden.",
+      "finishedDescription": "Ihre Kapitel und Inhalte können jetzt überprüft werden.",
       "preparingStructure": "Kapitelstruktur wird vorbereitet...",
       "syncProcessingTitle": "Generierten Kurs finalisieren",
-      "syncProcessingDescription": "Wir speichern die generierten Kapitel, Lektionen, Quizze und Ressourcen. Sie können den Kurs überprüfen, sobald dies abgeschlossen ist.",
+      "syncProcessingDescription": "Wir speichern die generierten Kapitel, Inhalte, Quizze und Ressourcen. Sie können den Kurs überprüfen, sobald dies abgeschlossen ist.",
       "syncProcessingAction": "Wird verarbeitet...",
       "syncFailedTitle": "Synchronisierung des generierten Kurses fehlgeschlagen",
       "syncFailedDescription": "Beim Speichern des generierten Kurses ist ein Fehler aufgetreten.",
@@ -3528,13 +3530,13 @@
         "certificatePreviewStudentName": "Name des Studenten",
         "certificatePreviewCourseName": "Kursname",
         "enforceLessonSequence": "Unterrichtsreihenfolge erzwingen",
-        "requireSequentialLessons": "Fordern Sie die Schüler auf, die Lektionen der Reihe nach abzuschließen",
+        "requireSequentialLessons": "Fordern Sie die Schüler auf, die Inhalte der Reihe nach abzuschließen",
         "quizRetake": "Weitere Quizversuche erlauben",
         "quizRetakeHint": "Wenn deaktiviert, ist nur ein Versuch möglich. Sonst gelten die Limits und Wartezeiten des Quiz.",
         "enableQuizFeedback": "Quiz-Feedback",
         "enableQuizFeedbackDescription": "Nach dem Absenden des Quiz sieht der Schüler, welche Antworten richtig, falsch oder unbeantwortet waren.",
         "enableVideoCompletionTracking": "Video-Abschlussverfolgung",
-        "enableVideoCompletionTrackingDescription": "Lernende müssen mindestens 90% jedes Videos in einer Lektion ansehen, bevor sie als abgeschlossen markiert wird.",
+        "enableVideoCompletionTrackingDescription": "Lernende müssen mindestens 90% jedes Videos in einer Inhalt ansehen, bevor sie als abgeschlossen markiert wird.",
         "archiveCourseDescription": "Durch die Archivierung wird der Kurs aus dem Katalog ausgeblendet und neue Selbstanmeldungen werden verhindert. Bereits eingeschriebene Lernende behalten Zugriff.",
         "archiveCourseTitle": "Kurs archivieren",
         "archivedCourseTitle": "Kurs archiviert",
@@ -3543,7 +3545,7 @@
         "fallbackLanguageWarningDescription": "Einige Felder in dieser Sprachversion sind leer. An diesen Stellen sehen die Schüler Inhalte in der Standardsprache, bis Sie Übersetzungen hinzufügen.",
         "baseLanguageTooltip": "Sie können diese Sprache nicht ändern oder entfernen. Dies ist die Standardeinstellung und wird immer Teil des Kurses sein.",
         "enableAudioCompletionTracking": "Audio-Abschlussverfolgung",
-        "enableAudioCompletionTrackingDescription": "Lernende müssen mindestens 90% jeder Audioaufnahme in einer Lektion anhören, bevor sie als abgeschlossen markiert wird."
+        "enableAudioCompletionTrackingDescription": "Lernende müssen mindestens 90% jeder Audioaufnahme in einer Inhalt anhören, bevor sie als abgeschlossen markiert wird."
       },
       "validation": {
         "titleMinLength": "Der Titel muss mindestens 2 Zeichen lang sein.",
@@ -3579,9 +3581,9 @@
         "subHeader": "Verwenden Sie das Bedienfeld auf der linken Seite, um neue Kapitel zu erstellen oder vorhandene Kapitel zu aktualisieren"
       },
       "other": {
-        "lessonNumber": "Anzahl der Unterrichtsstunden",
+        "lessonNumber": "Anzahl der Inhalte",
         "chapter": "Kapitel",
-        "lesson": "Lektion",
+        "lesson": "Inhalt",
         "edit": "Bearbeiten",
         "create": "Erstellen",
         "resources": "Ressourcen",
@@ -3589,9 +3591,9 @@
         "removeContentBody": "Dadurch werden alle bereitgestellten Daten, einschließlich hochgeladener Medien, entfernt.",
         "removeContentLesson": "Sind Sie sicher, dass Sie diese Inhaltslektion aus dem Kapitel löschen möchten?",
         "removeQuizLesson": "Sind Sie sicher, dass Sie diese Quizlektion aus dem Kapitel löschen möchten?",
-        "removeAiMentorLesson": "Sind Sie sicher, dass Sie diese AI Mentor-Lektion aus dem Kapitel löschen möchten?",
+        "removeAiMentorLesson": "Sind Sie sicher, dass Sie diese AI Mentor-Inhalt aus dem Kapitel löschen möchten?",
         "removeEmbedLesson": "Sind Sie sicher, dass Sie diese Einbettungslektion aus dem Kapitel löschen möchten?",
-        "removeScormLesson": "Sind Sie sicher, dass Sie diese SCORM-Lektion aus dem Kapitel löschen möchten?",
+        "removeScormLesson": "Sind Sie sicher, dass Sie diese SCORM-Inhalt aus dem Kapitel löschen möchten?",
         "removeLiveTrainingLesson": "Sind Sie sicher, dass Sie diese Live-Schulungslektion aus dem Kapitel löschen möchten?",
         "removeChapter": "Sind Sie sicher, dass Sie dieses Kapitel löschen möchten?",
         "removeQuestion": "Sind Sie sicher, dass Sie die Frage löschen möchten?",
@@ -3636,7 +3638,7 @@
           "addResource": "Ressource hinzufügen",
           "removeResource": "Ressource entfernen",
           "uploadFiles": "Dateien hochladen",
-          "addLessonDisabledTooltip": "Um eine Lektion zu erstellen, müssen Sie sich in der Basissprache befinden."
+          "addLessonDisabledTooltip": "Um eine Inhalt zu erstellen, müssen Sie sich in der Basissprache befinden."
         },
         "breadcrumbs": {
           "back": "Zurück"
@@ -3713,27 +3715,27 @@
           "optionFeedbackMaxLength": "Das Feedback darf höchstens {{max}} Zeichen haben"
         },
         "toast": {
-          "lessonDisplayOrderUpdatedSuccessfully": "Die Anzeigereihenfolge der Lektionen wurde erfolgreich aktualisiert",
+          "lessonDisplayOrderUpdatedSuccessfully": "Die Anzeigereihenfolge der Inhalte wurde erfolgreich aktualisiert",
           "errorWhileUpdating": "Beim Aktualisieren ist ein Fehler aufgetreten.",
           "unexpectedError": "Es ist ein unerwarteter Fehler aufgetreten.",
-          "lessonCreatedSuccessfully": "Lektion erfolgreich erstellt",
+          "lessonCreatedSuccessfully": "Inhalt erstellt.",
           "fileLessonCreatedSuccessfully": "Dateielement erfolgreich erstellt",
           "contentLessonCreatedSuccessfully": "Inhaltslektion erfolgreich erstellt",
-          "scormLessonCreatedSuccessfully": "SCORM-Lektion erfolgreich erstellt",
+          "scormLessonCreatedSuccessfully": "SCORM-Inhalt erfolgreich erstellt",
           "scormLessonPackageAttachedSuccessfully": "SCORM-Paket erfolgreich angehängt",
           "quizLessonCreatedSuccessfully": "Quiz erfolgreich erstellt",
-          "aiMentorLessonCreatedSuccessfully": "AI-Mentor-Lektion erfolgreich erstellt",
-          "liveTrainingLessonCreated": "Live-Training-Lektion erfolgreich erstellt",
-          "liveTrainingLessonUpdated": "Live-Training-Lektion erfolgreich aktualisiert",
+          "aiMentorLessonCreatedSuccessfully": "AI-Mentor-Inhalt erfolgreich erstellt",
+          "liveTrainingLessonCreated": "Live-Training-Inhalt erfolgreich erstellt",
+          "liveTrainingLessonUpdated": "Live-Training-Inhalt erfolgreich aktualisiert",
           "liveTrainingLessonAttached": "Live-Schulungszuweisung erfolgreich verknüpft",
-          "aiMentorLessonUpdatedSuccessfully": "AI-Mentor-Lektion erfolgreich aktualisiert",
+          "aiMentorLessonUpdatedSuccessfully": "AI-Mentor-Inhalt erfolgreich aktualisiert",
           "aiMentorLessonFileAddedSuccessfully": "AI Mentor-Lektionsdateien wurden erfolgreich hochgeladen",
           "courseGenerationFileAddedToUploadQueue": "Datei zur Upload-Warteschlange hinzugefügt",
           "aiMentorLessonFileDeletedSuccessfully": "AI Mentor-Lektionsdateien erfolgreich gelöscht",
-          "lessonUpdatedSuccessfully": "Lektion erfolgreich aktualisiert",
-          "lessonDeletedSuccessfully": "Lektion erfolgreich gelöscht",
-          "lessonDeleteError": "Lektion konnte nicht gelöscht werden",
-          "contentLessonUpdatedSuccessfully": "Inhalt der Lektion erfolgreich aktualisiert",
+          "lessonUpdatedSuccessfully": "Inhalt aktualisiert.",
+          "lessonDeletedSuccessfully": "Inhalt gelöscht.",
+          "lessonDeleteError": "Inhalt konnte nicht gelöscht werden",
+          "contentLessonUpdatedSuccessfully": "Inhalt der Inhalt erfolgreich aktualisiert",
           "fileLessonUpdatedSuccessfully": "Dateielement erfolgreich aktualisiert",
           "questionOptionsUpdatedSuccessfully": "Die Frageoptionen wurden erfolgreich aktualisiert",
           "embedLessonCreatedSuccessfully": "Einbettungslektion erfolgreich erstellt",
@@ -3742,8 +3744,8 @@
           "embedLessonUpdateError": "Die Einbettungslektion konnte nicht aktualisiert werden. Bitte überprüfen Sie alle Felder und versuchen Sie es erneut."
         },
         "liveTraining": {
-          "createTitle": "Live-Training-Lektion erstellen",
-          "editTitle": "Live-Training-Lektion bearbeiten",
+          "createTitle": "Live-Training-Inhalt erstellen",
+          "editTitle": "Live-Training-Inhalt bearbeiten",
           "lessonTitle": "Lektionstitel",
           "lessonTitlePlaceholder": "Lektionstitel, der im Kurs angezeigt wird",
           "createNewTab": "Neu erstellen",
@@ -3755,7 +3757,7 @@
           "openLiveTraining": "Live-Schulung öffnen",
           "openBaseLiveTraining": "Basis-Live-Training öffnen",
           "languageMissingTitle": "Für diese Sprache ist kein Live-Schulung zugewiesen",
-          "languageMissingDescription": "Diese Lektion verwendet das Live-Schulung der Basissprache des Kurses. Erstelle oder verknüpfe ein geplantes Live-Schulung, um es für die ausgewählte Sprache zu überschreiben.",
+          "languageMissingDescription": "Diese Inhalt verwendet das Live-Schulung der Basissprache des Kurses. Erstelle oder verknüpfe ein geplantes Live-Schulung, um es für die ausgewählte Sprache zu überschreiben.",
           "validation": {
             "liveTrainingRequired": "Wähle ein geplantes Live-Schulung zum Verknüpfen aus."
           }
@@ -3785,7 +3787,7 @@
           "ttsPreset": "TTS-Voreinstellung",
           "customTTSReference": "Benutzerdefinierte TTS-Referenz",
           "includeFiles_one": "Hängen Sie bis zu 1 Datei mit weniger als {{maxSize}} an, um sie als Kontext im Unterricht zu verwenden",
-          "includeFiles_other": "Hängen Sie bis zu {{ count }} Dateien mit weniger als {{maxSize}} an, um sie als Kontext in Lektionen zu verwenden",
+          "includeFiles_other": "Hängen Sie bis zu {{ count }} Dateien mit weniger als {{maxSize}} an, um sie als Kontext in Inhalte zu verwenden",
           "matchingScoring": "Bewertung",
           "answerFeedback": "Feedback zur Antwort",
           "correctFeedback": "Wenn die Antwort richtig ist",
@@ -3953,7 +3955,7 @@
           },
           "validation": {
             "required": "Dieses Feld ist erforderlich.",
-            "configurationRequired": "Konfigurieren Sie das Verhalten des KI-Mentors, bevor Sie die Lektion speichern."
+            "configurationRequired": "Konfigurieren Sie das Verhalten des KI-Mentors, bevor Sie die Inhalt speichern."
           }
         },
         "aiMentorGeneration": {
@@ -4043,7 +4045,7 @@
         "aiJudge": {
           "cardTitle": "Abschlussbedingungen",
           "configured": "Konfiguriert",
-          "emptyDescription": "Legen Sie fest, wie die Antwort des Lernenden bewertet und wann die Lektion bestanden wird.",
+          "emptyDescription": "Legen Sie fest, wie die Antwort des Lernenden bewertet und wann die Inhalt bestanden wird.",
           "baseLanguageRequired": "Erstellen Sie die Bewertungsstruktur in der Basissprache des Kurses, bevor Sie sie übersetzen.",
           "structureLockedTooltip": "Die Bewertungsstruktur kann nur in der Basissprache des Kurses geändert werden.",
           "summary": "{{criteria}} Kriterien · {{score}} Punkte gesamt · {{threshold}}% zum Bestehen · {{blockingErrors}} Ausschlussfehler",
@@ -4264,7 +4266,7 @@
             "reviewAssessment": "Bewertung prüfen"
           },
           "validation": {
-            "configurationRequired": "Konfiguriere die Abschlussbedingungen, bevor du diese Lektion speicherst",
+            "configurationRequired": "Konfiguriere die Abschlussbedingungen, bevor du diese Inhalt speicherst",
             "taskGoalRequired": "Das Aufgabenziel ist erforderlich",
             "thresholdRange": "Die Bestehensschwelle muss zwischen 0 und 100 liegen",
             "titleRequired": "Der Kriteriumsname ist erforderlich",
@@ -4291,7 +4293,7 @@
           }
         },
         "other": {
-          "lessonNumber": "Anzahl der Unterrichtsstunden",
+          "lessonNumber": "Anzahl der Inhalte",
           "chooseType": "Inhaltstyp auswählen",
           "chooseLessonTypeAriaLabel": "Lektionstyp {{type}} auswählen",
           "content": "Inhalt",
@@ -4299,7 +4301,7 @@
           "aiMentor": "KI-Mentor",
           "embed": "Einbetten",
           "scorm": "SCORM",
-          "liveTraining": "Live-Schulung",
+          "liveTraining": "Online-Kursraum",
           "correct": "Richtig",
           "true": "WAHR",
           "false": "FALSCH",
@@ -4342,7 +4344,7 @@
           "voiceConfigCartesiaTooltip": "Die Sprachausgabe verwendet Cartesia. Wählen Sie Male oder Female, um die konfigurierte Stimmenzuordnung zu verwenden, oder wählen Sie Custom und geben Sie eine Cartesia-Voice-ID ein.",
           "voiceConfigElevenLabsTooltip": "Die Sprachausgabe verwendet ElevenLabs. Wählen Sie Male oder Female, um die konfigurierte Stimmenzuordnung zu verwenden, oder wählen Sie Custom und geben Sie eine ElevenLabs-Voice-ID ein.",
           "voiceConfigOpenAiCompatibleTooltip": "Die Sprachausgabe verwendet einen OpenAI-kompatiblen Text-to-Speech-Endpunkt. Male und Female verwenden OpenAI-Stimm-Presets. Wählen Sie Custom, um einen anderen von diesem Endpunkt unterstützten Stimmwert einzugeben.",
-          "aiMentorPersonaTooltip": "Dies definiert die Persona der Lektion. Sie können einen Namen und einen Avatar für den KI-Mentor auswählen. Mit diesem Namen identifiziert sich die Persona und der ausgewählte Avatar wird im Unterricht angezeigt.",
+          "aiMentorPersonaTooltip": "Dies definiert die Persona der Inhalt. Sie können einen Namen und einen Avatar für den KI-Mentor auswählen. Mit diesem Namen identifiziert sich die Persona und der ausgewählte Avatar wird im Unterricht angezeigt.",
           "suggestedExamples": "Empfohlene Beispiele",
           "charactersLeft": "Zeichen übrig",
           "optional": "optional",
@@ -4508,14 +4510,15 @@
       "details": "Details",
       "filterByQuiz": "Nach Quiz filtern",
       "allQuizzes": "Alle Quizze",
-      "filterByLesson": "Nach Lektion filtern",
-      "allLessons": "Alle Lektionen",
+      "filterByLesson": "Nach Inhalt filtern",
+      "allLessons": "Alle Inhalte",
       "tabs": {
         "progress": "Fortschritt",
         "quizResults": "Quizergebnisse",
         "aiMentorResults": "Ergebnisse des KI-Mentors",
         "learningTime": "Lernzeit",
-        "certificates": "Zertifikate"
+        "certificates": "Zertifikate",
+        "attendance": "Anwesenheit"
       },
       "certificates": {
         "learner": "Lernender",
@@ -4535,14 +4538,14 @@
       "field": {
         "studentName": "Student",
         "groupName": "Gruppe",
-        "completedLessonsCount": "Abgeschlossene Lektionen",
+        "completedLessonsCount": "Abgeschlossene Inhalte",
         "lastActivity": "Letzte Aktivität",
-        "lastCompletedLesson": "Letzte abgeschlossene Lektion",
+        "lastCompletedLesson": "Letzte abgeschlossene Inhalt",
         "quizName": "Quiz",
         "quizScore": "Punktzahl",
         "attempts": "Versuche",
         "lastAttempt": "Letzter Versuch",
-        "lessonName": "Lektion",
+        "lessonName": "Inhalt",
         "lastSession": "Letzte Sitzung",
         "score": "Punktzahl",
         "totalTime": "Gesamtzeit"
@@ -4583,7 +4586,7 @@
       "description": "Sind Sie sicher, dass Sie für diesen Kurs eine neue Sprache erstellen möchten?",
       "success": "Sprache erfolgreich erstellt",
       "alreadyExists": "Diese Sprache existiert bereits.",
-      "editConstraints": "In anderen Sprachen als {{baseLanguage}} können Sie keine neuen Lektionen oder Kapitel erstellen oder neue Fragen zu Tests hinzufügen."
+      "editConstraints": "In anderen Sprachen als {{baseLanguage}} können Sie keine neuen Inhalte oder Kapitel erstellen oder neue Fragen zu Tests hinzufügen."
     },
     "deleteLanguage": {
       "title": "Sprache löschen",
@@ -4610,15 +4613,15 @@
       "exportingButton": "Exportieren...",
       "success": "Der Download des SCORM-Pakets wurde gestartet.",
       "warning": {
-        "title": "Nicht unterstützte Lektionen werden übersprungen",
-        "description": "Dieser Kurs enthält {{count}} Lektion, die in SCORM-Paketen nicht unterstützt wird. AI Mentor- und Live-Schulungslektionen werden beim Export übersprungen. Möchten Sie fortfahren?",
-        "description_other": "Dieser Kurs enthält {{count}} Lektionen, die in SCORM-Paketen nicht unterstützt werden. AI Mentor- und Live-Schulungslektionen werden beim Export übersprungen. Möchten Sie fortfahren?",
+        "title": "Nicht unterstützte Inhalte werden übersprungen",
+        "description": "Dieser Kurs enthält {{count}} Inhalt, die in SCORM-Paketen nicht unterstützt wird. AI Mentor- und Live-Schulungslektionen werden beim Export übersprungen. Möchten Sie fortfahren?",
+        "description_other": "Dieser Kurs enthält {{count}} Inhalte, die in SCORM-Paketen nicht unterstützt werden. AI Mentor- und Live-Schulungslektionen werden beim Export übersprungen. Möchten Sie fortfahren?",
         "confirm": "Trotzdem exportieren"
       },
       "error": {
         "courseNotFound": "Der Kurs wurde nicht gefunden.",
         "accessDenied": "Sie haben keine Berechtigung, diesen Kurs zu exportieren.",
-        "noExportableLessons": "Dieser Kurs enthält keine Lektionen, die nach SCORM exportiert werden können.",
+        "noExportableLessons": "Dieser Kurs enthält keine Inhalte, die nach SCORM exportiert werden können.",
         "unsupportedLessonType": "Dieser Kurs enthält einen Lektionstyp, der nicht nach SCORM exportiert werden kann.",
         "missingAsset": "Dieser Kurs enthält eine Datei oder Ressource, die für den Export nicht aufgelöst werden konnte.",
         "bunnyNotConfigured": "Der Videoexport ist nicht konfiguriert. Konfigurieren Sie Bunny Stream, bevor Sie Kurse mit Videolektionen exportieren.",
@@ -4672,13 +4675,13 @@
       "failed": "Nicht bestanden"
     },
     "other": {
-      "lesson": "Lektion",
+      "lesson": "Inhalt",
       "lessons": "Unterricht",
       "quiz": "Quiz",
       "quizzes": "Quiz",
       "free": "Frei",
       "public": "Öffentlich",
-      "editLesson": "Lektion {{title}} bearbeiten",
+      "editLesson": "Inhalt {{title}} bearbeiten",
       "questionCount_one": "{{count}} Frage",
       "questionCount_other": "{{count}} Fragen",
       "statusLegend": "Legende der Lektionsstatus"
@@ -4780,7 +4783,7 @@
     "other": {
       "cannotFindCourses": "Wir konnten keine Kurse finden",
       "changeSearchCriteria": "Bitte ändern Sie die Suchkriterien oder versuchen Sie es später erneut",
-      "freeLessons": "Kostenlose Lektionen!",
+      "freeLessons": "Kostenlose Inhalte!",
       "successfullyEnrolledToCourse": "Erfolgreich für den Kurs angemeldet"
     },
     "breadcrumbs": {
@@ -4838,8 +4841,8 @@
         "dialogDescription": "Wähle den veröffentlichten Kurs, den Lernende zuerst auf der Kursseite sehen.",
         "clickToChange": "Zum Ändern klicken"
       },
-      "lessonsCount_one": "{{count}} Lektion",
-      "lessonsCount_other": "{{count}} Lektionen",
+      "lessonsCount_one": "{{count}} Inhalt",
+      "lessonsCount_other": "{{count}} Inhalte",
       "inlineEdit": {
         "addCourse": "Kurs hinzufügen",
         "addCourseTo": "Kurs zu {{category}} hinzufügen",
@@ -4876,17 +4879,17 @@
   },
   "studentLessonView": {
     "error": {
-      "loginTitle": "Melden Sie sich an, um zur Lektion zu gelangen",
-      "loginDescription": "Melden Sie sich an oder erstellen Sie ein Konto, um zur Lektion zu gelangen.",
+      "loginTitle": "Melden Sie sich an, um zur Inhalt zu gelangen",
+      "loginDescription": "Melden Sie sich an oder erstellen Sie ein Konto, um zur Inhalt zu gelangen.",
       "lessonIdNotFound": "Lektions-ID nicht gefunden",
       "notAuthorizedTitle": "Nicht autorisiert",
-      "notAuthorizedDescription": "Sie sind nicht berechtigt, auf diese Lektion zuzugreifen.",
+      "notAuthorizedDescription": "Sie sind nicht berechtigt, auf diese Inhalt zuzugreifen.",
       "goBackToCourse": "Gehen Sie zurück zum Kurs",
-      "quizNotCompleted": "Schließen Sie das Quiz ab, bevor Sie diese Lektion beenden.",
-      "aiMentorDataRequired": "Zum Abschließen dieser Lektion sind die Ergebnisse der KI-Mentor-Lektion erforderlich."
+      "quizNotCompleted": "Schließen Sie das Quiz ab, bevor Sie diese Inhalt beenden.",
+      "aiMentorDataRequired": "Zum Abschließen dieser Inhalt sind die Ergebnisse der KI-Mentor-Inhalt erforderlich."
     },
     "other": {
-      "lesson": "Lektion",
+      "lesson": "Inhalt",
       "chapter": "Kapitel",
       "correctAnswers": "Richtige Antworten:",
       "correctSentence": "Richtiger Satz:",
@@ -4927,19 +4930,19 @@
     },
     "aiMentor": {
       "title": "KI-Mentor-Sitzung",
-      "description": "Dies ist eine KI-gestützte Mentoring-Sitzung. Die KI führt Sie anhand der Richtlinien des Lehrers durch die Lektion."
+      "description": "Dies ist eine KI-gestützte Mentoring-Sitzung. Die KI führt Sie anhand der Richtlinien des Lehrers durch die Inhalt."
     },
     "scorm": {
       "loading": "SCORM-Inhalt wird geladen...",
       "launchFailed": "SCORM-Inhalt konnte nicht gestartet werden.",
       "launchFailedBody": "Bitte versuchen Sie es erneut. Wenn das Problem weiterhin besteht, muss das SCORM-Paket möglicherweise erneut hochgeladen werden.",
-      "contentAccessExpired": "Der Zugriff auf den SCORM-Inhalt konnte nicht erneuert werden. Öffnen Sie die Lektion erneut, um fortzufahren.",
+      "contentAccessExpired": "Der Zugriff auf den SCORM-Inhalt konnte nicht erneuert werden. Öffnen Sie die Inhalt erneut, um fortzufahren.",
       "saveFailed": "SCORM-Fortschritt konnte nicht gespeichert werden.",
       "saving": "Fortschritt wird gespeichert",
       "previousSco": "Vorheriger Abschnitt",
       "nextSco": "Nächster Abschnitt",
       "tryAgain": "Erneut versuchen",
-      "lessonFinished": "SCORM-Lektion abgeschlossen.",
+      "lessonFinished": "SCORM-Inhalt abgeschlossen.",
       "progressReset": "SCORM-Fortschritt wurde zurückgesetzt.",
       "progressUpdated": "SCORM-Fortschritt wurde aktualisiert."
     },
@@ -4953,7 +4956,7 @@
       "inactiveLabel": "Live-Schulung",
       "inactiveTitle": "Keine Live-Training-Sitzung ist aktiv",
       "locationNotice": "Ort",
-      "notAvailable": "Live-Schulung ist für diese Lektion nicht verfügbar."
+      "notAvailable": "Live-Schulung ist für diese Inhalt nicht verfügbar."
     },
     "videoProcessing": {
       "title": "Video wird verarbeitet",
@@ -4962,23 +4965,23 @@
     "videoProgress": {
       "label": "Video-Fortschritt",
       "completedSummary": "{{completed}} von {{total}} abgeschlossen",
-      "overviewAriaLabel": "Video-Fortschritt der Lektion",
+      "overviewAriaLabel": "Video-Fortschritt der Inhalt",
       "segmentAriaLabel": "Fortschritt von Video {{index}}: {{progress}} % angesehen",
-      "requirementSingle": "Sehen Sie das gesamte Video an, um diese Lektion abzuschließen.",
-      "requirementMultiple": "Sehen Sie alle Videos an, um diese Lektion abzuschließen.",
+      "requirementSingle": "Sehen Sie das gesamte Video an, um diese Inhalt abzuschließen.",
+      "requirementMultiple": "Sehen Sie alle Videos an, um diese Inhalt abzuschließen.",
       "errors": {
-        "resourceNotFound": "Der Videofortschritt konnte für diese Lektion nicht gespeichert werden.",
+        "resourceNotFound": "Der Videofortschritt konnte für diese Inhalt nicht gespeichert werden.",
         "unsupportedLessonType": "Videofortschritt ist nur für Inhaltslektionen verfügbar.",
         "unsupportedBucketSize": "Der Videofortschritt verwendet ein nicht unterstütztes Tracking-Intervall.",
         "invalidResourceType": "Diese Ressource kann nicht als Lektionsvideo verfolgt werden.",
         "trackingDisabled": "Video-Abschlussverfolgung ist für diesen Kurs deaktiviert.",
-        "accessDenied": "Sie haben keinen Zugriff, um den Videofortschritt für diese Lektion zu aktualisieren."
+        "accessDenied": "Sie haben keinen Zugriff, um den Videofortschritt für diese Inhalt zu aktualisieren."
       }
     },
     "requiredVideoLeave": {
       "title": "Vor dem Verlassen weitersehen?",
-      "descriptionSingle": "Das gesamte Video muss angesehen werden, bevor diese Lektion abgeschlossen werden kann.",
-      "descriptionMultiple": "Alle Videos müssen angesehen werden, bevor diese Lektion abgeschlossen werden kann.",
+      "descriptionSingle": "Das gesamte Video muss angesehen werden, bevor diese Inhalt abgeschlossen werden kann.",
+      "descriptionMultiple": "Alle Videos müssen angesehen werden, bevor diese Inhalt abgeschlossen werden kann.",
       "exitAnyway": "Trotzdem verlassen",
       "continueWatching": "Weitersehen",
       "remember": "Für diesen Kurs nicht mehr anzeigen"
@@ -5031,7 +5034,7 @@
       "unansweredQuestions": "Anscheinend haben Sie noch nicht alle Antworten überprüft. Bitte überprüfen Sie sie und versuchen Sie es erneut!",
       "unansweredQuestionsWithNames": "Bitte beantworten Sie die fehlenden Fragen: {{questionNames}}",
       "quizAlreadyAnswered": "Sie haben dieses Quiz bereits beantwortet.",
-      "lessonAssignmentRequired": "Sie sind dieser Lektion nicht zugewiesen.",
+      "lessonAssignmentRequired": "Sie sind dieser Inhalt nicht zugewiesen.",
       "quizEvaluationFailed": "Die Quizbewertung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
       "quizNotAnsweredYet": "Sie haben dieses Quiz noch nicht beantwortet.",
       "courseEnrollmentRequired": "Sie sind nicht in diesen Kurs eingeschrieben.",
@@ -5060,38 +5063,38 @@
     "audioProgress": {
       "label": "Audio-Fortschritt",
       "completedSummary": "{{completed}} von {{total}} abgeschlossen",
-      "overviewAriaLabel": "Audio-Fortschritt der Lektion",
+      "overviewAriaLabel": "Audio-Fortschritt der Inhalt",
       "segmentAriaLabel": "Fortschritt von Audio {{index}}: {{progress}}% angehört",
-      "requirementSingle": "Hören Sie die gesamte Audioaufnahme an, um diese Lektion abzuschließen.",
-      "requirementMultiple": "Hören Sie alle Audioaufnahmen an, um diese Lektion abzuschließen.",
+      "requirementSingle": "Hören Sie die gesamte Audioaufnahme an, um diese Inhalt abzuschließen.",
+      "requirementMultiple": "Hören Sie alle Audioaufnahmen an, um diese Inhalt abzuschließen.",
       "errors": {
-        "resourceNotFound": "Der Audio-Fortschritt konnte für diese Lektion nicht gespeichert werden.",
+        "resourceNotFound": "Der Audio-Fortschritt konnte für diese Inhalt nicht gespeichert werden.",
         "unsupportedLessonType": "Audio-Fortschritt ist nur für Inhaltslektionen verfügbar.",
         "unsupportedBucketSize": "Der Audio-Fortschritt verwendet ein nicht unterstütztes Erfassungsintervall.",
-        "invalidResourceType": "Diese Ressource kann nicht als Audioaufnahme der Lektion verfolgt werden.",
-        "accessDenied": "Sie haben keine Berechtigung, den Audio-Fortschritt dieser Lektion zu aktualisieren."
+        "invalidResourceType": "Diese Ressource kann nicht als Audioaufnahme der Inhalt verfolgt werden.",
+        "accessDenied": "Sie haben keine Berechtigung, den Audio-Fortschritt dieser Inhalt zu aktualisieren."
       }
     },
     "requiredAudioLeave": {
       "title": "Vor dem Verlassen fertig anhören?",
-      "descriptionSingle": "Für den Abschluss dieser Lektion muss die gesamte Audioaufnahme angehört werden.",
-      "descriptionMultiple": "Für den Abschluss dieser Lektion müssen alle Audioaufnahmen angehört werden.",
+      "descriptionSingle": "Für den Abschluss dieser Inhalt muss die gesamte Audioaufnahme angehört werden.",
+      "descriptionMultiple": "Für den Abschluss dieser Inhalt müssen alle Audioaufnahmen angehört werden.",
       "continueListening": "Weiter anhören"
     },
     "requiredMediaLeave": {
       "title": "Lektionsmedien vor dem Verlassen abschließen?",
-      "description": "Für den Abschluss dieser Lektion müssen alle Videos angesehen und alle Audioaufnahmen angehört werden.",
+      "description": "Für den Abschluss dieser Inhalt müssen alle Videos angesehen und alle Audioaufnahmen angehört werden.",
       "continue": "Fortfahren"
     },
     "mediaProgress": {
-      "requirementSingle": "Sehen Sie sich das Video an und hören Sie die Audioaufnahme an, um diese Lektion abzuschließen.",
-      "requirementMultiple": "Sehen Sie sich alle Videos an und hören Sie alle Audioaufnahmen an, um diese Lektion abzuschließen.",
+      "requirementSingle": "Sehen Sie sich das Video an und hören Sie die Audioaufnahme an, um diese Inhalt abzuschließen.",
+      "requirementMultiple": "Sehen Sie sich alle Videos an und hören Sie alle Audioaufnahmen an, um diese Inhalt abzuschließen.",
       "label": "Lektionsfortschritt",
       "overviewAriaLabel": "Fortschritt der Lektionsmedien"
     },
     "navigation": {
-      "previousLesson": "Vorherige Lektion",
-      "nextLesson": "Nächste Lektion"
+      "previousLesson": "Vorherige Inhalt",
+      "nextLesson": "Nächste Inhalt"
     }
   },
   "studentCourseView": {
@@ -5132,15 +5135,15 @@
         "stopVoiceRecording": "Stoppen Sie die Sprachaufzeichnung",
         "taskDescription": "Aufgabenbeschreibung",
         "taskButton": "Aufgabenbeschreibung",
-        "taskDescriptionEmpty": "Für diese Lektion wurde keine Aufgabenbeschreibung hinzugefügt.",
+        "taskDescriptionEmpty": "Für diese Inhalt wurde keine Aufgabenbeschreibung hinzugefügt.",
         "resultButton": "Ergebnis",
-        "resultButtonDisabledTooltip": "Prüfen Sie zuerst die Lektion, um Ihr Ergebnis zu sehen.",
+        "resultButtonDisabledTooltip": "Prüfen Sie zuerst die Inhalt, um Ihr Ergebnis zu sehen.",
         "taskDescriptionExpand": "Klicken Sie zum Erweitern",
         "taskDescriptionCollapse": "Zum Ausblenden klicken",
         "evaluation": {
-          "passedTitle": "Lektion bestanden",
-          "failedTitle": "Lektion nicht bestanden",
-          "passedDescription": "Ihre Antwort hat die Anforderungen dieser Lektion erfüllt.",
+          "passedTitle": "Inhalt bestanden",
+          "failedTitle": "Inhalt nicht bestanden",
+          "passedDescription": "Ihre Antwort hat die Anforderungen dieser Inhalt erfüllt.",
           "failedDescription": "Lesen Sie das Feedback und versuchen Sie es erneut, wenn Sie bereit sind.",
           "scoreLabel": "Punktzahl",
           "scoreValue": "{{score}}/{{maxScore}} Bedingungen erfüllt ({{percentage}}%)",
@@ -5153,7 +5156,7 @@
           "noFeedbackTitle": "Kein detailliertes Feedback verfügbar",
           "noFeedbackDescription": "Diese Bewertung enthält keine bewerteten Kriterien und in Ihrem Versuch wurden keine kritischen Fehler erkannt.",
           "loadingTitle": "Ihr Versuch wird geprüft",
-          "loadingDescription": "Das Gespräch wird mit den Kriterien der Lektion verglichen. Dies kann einen Moment dauern.",
+          "loadingDescription": "Das Gespräch wird mit den Kriterien der Inhalt verglichen. Dies kann einen Moment dauern.",
           "openDetails": "Bewertungsdetails öffnen",
           "kicker": "Bewertung durch den AI Mentor",
           "title": "Gesprächszusammenfassung",
@@ -5202,10 +5205,10 @@
             "default": "Hier wird eine Antwortvorschau angezeigt."
           }
         },
-        "retakeModalTitle": "Sind Sie sicher, dass Sie die Lektion wiederholen möchten?",
-        "retakeModalDescription": "Dadurch wird Ihr Fortschritt in dieser Lektion zurückgesetzt. Diese Aktion kann nicht rückgängig gemacht werden.",
+        "retakeModalTitle": "Sind Sie sicher, dass Sie die Inhalt wiederholen möchten?",
+        "retakeModalDescription": "Dadurch wird Ihr Fortschritt in dieser Inhalt zurückgesetzt. Diese Aktion kann nicht rückgängig gemacht werden.",
         "retakeLoadingTitle": "Dein nächster Versuch wird vorbereitet",
-        "retakeAccessDenied": "Sie können diese Lektion nur wiederholen, wenn Sie im Kurs eingeschrieben sind oder der Autor des Kurses sind."
+        "retakeAccessDenied": "Sie können diese Inhalt nur wiederholen, wenn Sie im Kurs eingeschrieben sind oder der Autor des Kurses sind."
       }
     },
     "sideSection": {
@@ -5221,7 +5224,7 @@
         "remainingChapters": "Verbleibende Kapitel",
         "completedChapters": "Abgeschlossene Kapitel",
         "noData": "Keine Daten",
-        "informationText": "Machen Sie schnell dort weiter, wo Sie mit Ihrer letzten Lektion aufgehört haben."
+        "informationText": "Machen Sie schnell dort weiter, wo Sie mit Ihrer letzten Inhalt aufgehört haben."
       },
       "button": {
         "shareCourse": "Teilen Sie diesen Kurs",
@@ -5229,7 +5232,7 @@
         "startLearning": "Fangen Sie an zu lernen",
         "enrollCourse": "Melden Sie sich für den Kurs an",
         "goToContentCreatorPage": "Gehen Sie zur Seite zum Erstellen von Inhalten",
-        "repeatLessons": "Wiederholen Sie die Lektionen",
+        "repeatLessons": "Wiederholen Sie die Inhalte",
         "enrollGroups": "Melden Sie Gruppen an"
       }
     },
@@ -5248,7 +5251,7 @@
       "enter": "Wechseln Sie in den Lernmodus",
       "exit": "Lernmodus verlassen",
       "bannerTitle": "Sie nehmen an diesem Kurs im Lernmodus teil",
-      "bannerDescription": "Ihr Lernfortschritt wird verfolgt. Abgeschlossene Lektionen zählen zu Ihrer persönlichen Abschluss- und Kursstatistik.",
+      "bannerDescription": "Ihr Lernfortschritt wird verfolgt. Abgeschlossene Inhalte zählen zu Ihrer persönlichen Abschluss- und Kursstatistik.",
       "exitBanner": "Lernmodus verlassen",
       "learningModeRequired": "Der Lernmodus ist für diesen Kurs nicht aktiv.",
       "draftCourseTooltip": "Dieser Kurs befindet sich im Entwurfsstatus. Sie können sich nicht anmelden oder weiter lernen."
@@ -5303,7 +5306,7 @@
     },
     "other": {
       "enrollmentRequired": "Melden Sie sich zum Eröffnungskurs an.",
-      "purchaseRequired": "Schalten Sie diese Lektion frei, indem Sie den Kurs kaufen."
+      "purchaseRequired": "Schalten Sie diese Inhalt frei, indem Sie den Kurs kaufen."
     }
   },
   "settings": {
@@ -5364,7 +5367,7 @@
       "newUserNotifications": "Benachrichtigungen für neue Benutzer",
       "newUserNotificationsDescription": "Erhalten Sie Benachrichtigungen, wenn ein neuer Benutzer erstellt wird",
       "coursesVisibility": "Zeigen Sie Besuchern Kurse",
-      "coursesVisibilityDescription": "Erlaubt nicht angemeldeten Personen, die Kursliste zu durchsuchen und kostenlose Lektionen zu öffnen.",
+      "coursesVisibilityDescription": "Erlaubt nicht angemeldeten Personen, die Kursliste zu durchsuchen und kostenlose Inhalte zu öffnen.",
       "modernCourseList": "Nutzen Sie die moderne Kurslistenansicht",
       "modernCourseListDescription": "Aktivieren Sie das neue Kurslistendesign mit den Abschnitten Hero und Top-Kurse.",
       "courseListLayout": "Kurslistenlayout",
@@ -5394,8 +5397,8 @@
       "finishedCourseNotificationDescription": "Erhalten Sie Benachrichtigungen, wenn ein Benutzer einen Kurs beendet",
       "studentsWithOverdueCourseNotification": "Studierende mit Benachrichtigungen über überfällige Kurse",
       "studentsWithOverdueCourseNotificationDescription": "Erhalten Sie Benachrichtigungen, wenn Studierende Kurse überfällig haben",
-      "publicCoursePreview": "Lektionen vor der Kurseinschreibung ansehen",
-      "publicCoursePreviewDescription": "Erlaubt angemeldeten Nutzern, Lektionen kostenloser Kurse vor der Einschreibung zu öffnen. Quizze und Fortschrittsverfolgung erfordern weiterhin eine Einschreibung.",
+      "publicCoursePreview": "Inhalte vor der Kurseinschreibung ansehen",
+      "publicCoursePreviewDescription": "Erlaubt angemeldeten Nutzern, Inhalte kostenloser Kurse vor der Einschreibung zu öffnen. Quizze und Fortschrittsverfolgung erfordern weiterhin eine Einschreibung.",
       "forum": "Forum aktivieren",
       "forumDescription": "Allen in der Organisation erlauben, Themen zu erstellen und zu antworten. Eingeschriebene Benutzer sehen dort auch die Diskussionen ihrer Kurse"
     },
@@ -5696,10 +5699,10 @@
     "preview": {
       "title": "Vorschau",
       "courseTitle": "Einführung in Design",
-      "courseDetails": "12 Lektionen · 3 Stunden",
+      "courseDetails": "12 Inhalte · 3 Stunden",
       "badge": "In Bearbeitung",
       "overviewTab": "Übersicht",
-      "lessonsTab": "Lektionen",
+      "lessonsTab": "Inhalte",
       "progress": "Fortschritt",
       "primaryButton": "Weiterlernen",
       "outlineButton": "Für später speichern",
@@ -6072,7 +6075,7 @@
     "providerInformation": "Anbieterinformationen",
     "courses": "Kurse",
     "profile": "Profil",
-    "lesson": "Lektion",
+    "lesson": "Inhalt",
     "lessonPreview": "Lektionsvorschau",
     "register": "Registrieren",
     "passwordRecovery": "Passwortwiederherstellung",
@@ -6155,7 +6158,7 @@
       "sourceCategoryNotFound": "Quellkurs-Kategorie nicht gefunden",
       "courseNotFound": "Kurs nicht gefunden",
       "chapterNotFound": "Kapitel nicht gefunden",
-      "lessonNotFound": "Lektion nicht gefunden",
+      "lessonNotFound": "Inhalt nicht gefunden",
       "noTargetTenants": "Waehlen Sie mindestens einen Ziel-Tenant aus",
       "sourceTenantMissing": "Quell-Tenant nicht gefunden",
       "exportedCourseCannotBeSource": "Ein exportierter Kurs kann nicht als Quelle verwendet werden",
@@ -6264,7 +6267,7 @@
       "remove_email_template_language": "Sprache aus E-Mail-Vorlage entfernt",
       "send_password_reset_email": "Passwort-Zurücksetzen-E-Mail gesendet",
       "resend_password_creation_email": "Passwort-Erstellungs-E-Mail erneut gesendet",
-      "complete_lesson": "Lektion abgeschlossen",
+      "complete_lesson": "Inhalt abgeschlossen",
       "complete_course": "Kurs abgeschlossen",
       "complete_chapter": "Kapitel abgeschlossen",
       "expire_certificate": "Zertifikat abgelaufen",
@@ -6282,7 +6285,7 @@
       "automation": "Automatisierung",
       "course": "Kurs",
       "chapter": "Kapitel",
-      "lesson": "Lektion",
+      "lesson": "Inhalt",
       "question": "Frage",
       "news": "Neuigkeiten",
       "article": "Artikel",
@@ -7056,8 +7059,8 @@
   "luma": {
     "errors": {
       "invalidBlankAnswerId": "Das generierte Quiz enthält eine ungültige Lückenantwort-ID. Versuche, den Kurs erneut zu generieren.",
-      "invalidAiMentorConfiguration": "Die generierte AI-Mentor-Lektion enthält eine ungültige Mentor-Konfiguration. Bitte generiere den Kurs erneut.",
-      "invalidAiJudgeConfiguration": "Die generierte AI-Mentor-Lektion enthält eine ungültige Bewertungskonfiguration. Bitte generiere den Kurs erneut."
+      "invalidAiMentorConfiguration": "Die generierte AI-Mentor-Inhalt enthält eine ungültige Mentor-Konfiguration. Bitte generiere den Kurs erneut.",
+      "invalidAiJudgeConfiguration": "Die generierte AI-Mentor-Inhalt enthält eine ungültige Bewertungskonfiguration. Bitte generiere den Kurs erneut."
     }
   },
   "liveTraining": {
@@ -7076,15 +7079,15 @@
       "hostMustHaveTrainerRole": "Zugewiesene Hosts müssen die Trainer-Rolle haben.",
       "trainerAssignmentForbidden": "Du hast keine Berechtigung, Trainer zuzuweisen.",
       "linkNotCreated": "Die Live-Training-Verknüpfung konnte nicht erstellt werden.",
-      "lessonAlreadyLinked": "Diese Lektion ist bereits mit einem Live-Schulung verknüpft.",
+      "lessonAlreadyLinked": "Diese Inhalt ist bereits mit einem Live-Schulung verknüpft.",
       "invalidLessonLinkMode": "Wähle, ob du ein neues Live-Schulung erstellen oder ein bestehendes verknüpfen möchtest.",
-      "onlyScheduledCanBeLinked": "Nur geplante Live-Schulungen können mit Lektionen verknüpft werden.",
-      "trainingAlreadyLinkedToLesson": "Dieses Live-Schulung ist in diesem Kurs bereits mit einer Lektion verknüpft.",
+      "onlyScheduledCanBeLinked": "Nur geplante Live-Schulungen können mit Inhalte verknüpft werden.",
+      "trainingAlreadyLinkedToLesson": "Dieses Live-Schulung ist in diesem Kurs bereits mit einer Inhalt verknüpft.",
       "lessonOnlyTitleEditable": "Hier kann nur der Lektionstitel bearbeitet werden. Öffne Live-Schulung, um Sitzungsdetails zu ändern.",
       "unsupportedLessonLanguage": "Dieser Kurs unterstützt die ausgewählte Sprache nicht.",
       "baseLanguageAssignmentRequired": "Live-Schulungslektionen müssen zuerst in der Basissprache des Kurses erstellt werden.",
       "invalidLessonType": "Live-Schulungszuweisungen können nur zu Live-Schulungslektionen hinzugefügt werden.",
-      "deleteAssignedToLesson": "Dieses Live-Schulung ist mit einer Lektion verknüpft. Lösche zuerst die Lektion, bevor du das Live-Schulung löschst.",
+      "deleteAssignedToLesson": "Dieses Live-Schulung ist mit einer Inhalt verknüpft. Lösche zuerst die Inhalt, bevor du das Live-Schulung löschst.",
       "liveKitNotConfigured": "LiveKit ist nicht konfiguriert.",
       "liveKitRoomNotAvailable": "Der LiveKit-Raum für diese Sitzung ist nicht verfügbar.",
       "activeSessionUpdateForbidden": "Dieses Live-Training kann während einer laufenden Sitzung nicht geändert werden.",
@@ -7111,7 +7114,7 @@
     },
     "learningMode": {
       "title": "Du absolvierst diesen Kurs im Lernmodus",
-      "description": "Dein Lernfortschritt wird erfasst. Abgeschlossene Lektionen zählen zu deinem Fortschritt und den Kursstatistiken.",
+      "description": "Dein Lernfortschritt wird erfasst. Abgeschlossene Inhalte zählen zu deinem Fortschritt und den Kursstatistiken.",
       "enter": "Lernmodus starten",
       "exit": "Lernmodus beenden"
     },
@@ -7225,8 +7228,8 @@
       "missingTranslationsDescription": "Einige Kursinhalte sind in der ausgewählten Sprache nicht übersetzt.",
       "completedChapters_one": "{{count}} abgeschlossenes Kapitel",
       "completedChapters_other": "{{count}} abgeschlossene Kapitel",
-      "lessons_one": "{{count}} Lektion",
-      "lessons_other": "{{count}} Lektionen",
+      "lessons_one": "{{count}} Inhalt",
+      "lessons_other": "{{count}} Inhalte",
       "showAllChapters": "Alle Kapitel anzeigen ({{count}} weitere)",
       "courseStatistics": "Kursstatistiken",
       "statisticsDescription": "Überblick über Fortschritt und Beteiligung",
@@ -7240,7 +7243,7 @@
         "content": "Inhalt",
         "quiz": "Quiz",
         "aiMentor": "KI-Mentor",
-        "lesson": "Lektion"
+        "lesson": "Inhalt"
       },
       "about": "Über den Kurs"
     },
@@ -7255,7 +7258,7 @@
       "language": "Sprache",
       "category": "Kategorie",
       "certificate": "Zertifikat",
-      "certificateDescription": "Nach Abschluss aller Lektionen",
+      "certificateDescription": "Nach Abschluss aller Inhalte",
       "configure": "Konfigurieren",
       "deadline": "Abschlussfrist",
       "nearestDeadline": "Nächste Frist",
@@ -7301,12 +7304,12 @@
       },
       "outlineReady": {
         "status": "Bereit zur Prüfung",
-        "description": "Bestätigen Sie zuerst die Struktur. Danach schreibt die KI die Lektionen.",
+        "description": "Bestätigen Sie zuerst die Struktur. Danach schreibt die KI die Inhalte.",
         "action": "Gliederung prüfen"
       },
       "outlineApproved": {
         "status": "Bestätigt",
-        "description": "Die KI schreibt die Lektionen. Sie erscheinen hier zur Prüfung."
+        "description": "Die KI schreibt die Inhalte. Sie erscheinen hier zur Prüfung."
       },
       "approvedNotApplied": {
         "status": "Noch nicht übernommen",
@@ -7335,7 +7338,7 @@
       },
       "generating": {
         "status": "Entwurf wird fertiggestellt",
-        "description": "Warten Sie, bis alle Lektionen fertig sind, bevor Sie diese Version prüfen."
+        "description": "Warten Sie, bis alle Inhalte fertig sind, bevor Sie diese Version prüfen."
       },
       "discarded": {
         "status": "Verworfen",
@@ -7347,9 +7350,9 @@
       "retry": "Erneut versuchen",
       "heading": "Vorgeschlagene Änderungen",
       "outlineHeading": "Kursgliederung",
-      "lessonCount": "{{count}} Lektionen",
-      "lessonCount_one": "{{count}} Lektion",
-      "lessonCount_other": "{{count}} Lektionen"
+      "lessonCount": "{{count}} Inhalte",
+      "lessonCount_one": "{{count}} Inhalt",
+      "lessonCount_other": "{{count}} Inhalte"
     },
     "reviewMode": {
       "requestChanges": "Änderungen anfordern",
@@ -7362,13 +7365,13 @@
       "summaryLine_other": "Änderungen: {{count}} · nichts wird gespeichert, bis Sie übernehmen",
       "previously": "Vorher: {{value}}",
       "applyingToast": "Änderungen werden übernommen. Der Lehrplan aktualisiert sich gleich.",
-      "outlineApprovedToast": "Gliederung bestätigt. Die KI schreibt die Lektionen.",
+      "outlineApprovedToast": "Gliederung bestätigt. Die KI schreibt die Inhalte.",
       "discardedToast": "Änderungen verworfen. Ihr Kurs wurde nicht geändert.",
-      "outlineLessonPending": "Diese Lektion wird geschrieben, nachdem Sie die Gliederung bestätigt haben.",
+      "outlineLessonPending": "Diese Inhalt wird geschrieben, nachdem Sie die Gliederung bestätigt haben.",
       "qualityNotes": "Qualitätshinweise: {{count}}",
       "summaryLine": "Änderungen: {{count}} · nichts wird gespeichert, bis Sie übernehmen",
       "outlineTitle": "Kursgliederung prüfen",
-      "outlineHint": "Prüfe die Struktur, bevor die Lektionen erstellt werden.",
+      "outlineHint": "Prüfe die Struktur, bevor die Inhalte erstellt werden.",
       "detailView": {
         "form": "Vorgeschlagene Version",
         "changes": "Was sich ändert"
@@ -7392,13 +7395,13 @@
       "pendingHint": "Offene Änderungen: {{count}}. Sie bleiben für später im Chat.",
       "courseDetails": "Kursdetails",
       "chapterBreadcrumb": "Kapitel {{number}}",
-      "lessonBreadcrumb": "Kapitel {{chapter}} · Lektion {{lesson}}",
+      "lessonBreadcrumb": "Kapitel {{chapter}} · Inhalt {{lesson}}",
       "movedFromChapter": "Verschoben aus Kapitel {{number}}",
       "movedFromPosition": "Wird aus Kapitel {{chapter}}, Position {{position}} verschoben.",
       "chapterMovedFrom": "Wird von Position {{position}} verschoben.",
-      "lessonRemovedNotice": "Diese Lektion wird gelöscht. Unten sehen Sie den aktuellen Inhalt.",
-      "chapterRemovedNotice": "Dieses Kapitel und seine Lektionen ({{count}}) werden gelöscht.",
-      "noChanges": "Keine Änderungen an dieser Lektion.",
+      "lessonRemovedNotice": "Diese Inhalt wird gelöscht. Unten sehen Sie den aktuellen Inhalt.",
+      "chapterRemovedNotice": "Dieses Kapitel und seine Inhalte ({{count}}) werden gelöscht.",
+      "noChanges": "Keine Änderungen an dieser Inhalt.",
       "titleOnly": "Nur der Titel ändert sich.",
       "proposedVersion": "Vorgeschlagene Version",
       "courseTitle": "Kurstitel",
@@ -7406,10 +7409,10 @@
       "sharedChanges": "Dieser Vorschlag enthält weitere Änderungen ({{count}}); sie werden gemeinsam entschieden.",
       "requiresOthers": "Beim Annehmen werden erforderliche Änderungen ({{count}}) einbezogen.",
       "undoDecision": "Rückgängig",
-      "selectPrompt": "Wählen Sie ein Kapitel oder eine Lektion, um die Änderungen zu sehen.",
+      "selectPrompt": "Wählen Sie ein Kapitel oder eine Inhalt, um die Änderungen zu sehen.",
       "changedBlocks": "Geänderte Blöcke: {{count}}",
       "unchangedBlocks": "Unveränderte Blöcke: {{count}}",
-      "noContent": "Diese Lektion hat keinen Inhalt.",
+      "noContent": "Diese Inhalt hat keinen Inhalt.",
       "viewMode": "Vergleichsansicht",
       "passScore": "Bestehensgrenze",
       "attempts": "Versuche",
@@ -7464,7 +7467,7 @@
       "position": "{{level}}, {{position}} von {{total}}",
       "lowDescription": "Schnelle Antworten für kleine Änderungen und einfache Fragen.",
       "mediumDescription": "Verbindet Tempo und Tiefe für die meisten Kursänderungen.",
-      "highDescription": "Nimmt sich mehr Zeit für komplexe Umstrukturierungen und umfangreiche Lektionen."
+      "highDescription": "Nimmt sich mehr Zeit für komplexe Umstrukturierungen und umfangreiche Inhalte."
     },
     "title": "KI-Kurserstellung",
     "conversation": {
@@ -7519,8 +7522,8 @@
         "chapters": "Kapitel im Entwurf: {{count}}",
         "iteration": "Durchgang {{count}}"
       },
-      "planningLessons": "Lektionen werden geplant…",
-      "writingLesson": "Lektion wird geschrieben…",
+      "planningLessons": "Inhalte werden geplant…",
+      "writingLesson": "Inhalt wird geschrieben…",
       "distinctTaskLabel": "{{label}} · {{number}}",
       "readingSources": "Quellen werden gelesen…",
       "creatingVisual": "Grafik wird erstellt…",
@@ -7619,13 +7622,13 @@
       "back": "Zurück"
     },
     "scope": {
-      "lessonCount": "Lektionen: {{count}}",
+      "lessonCount": "Inhalte: {{count}}",
       "innerSelected": "Ausgewählt: {{count}}",
       "label": "Ziel",
       "entireCourse": "Gesamter Kurs",
       "choose": "Änderungsbereich auswählen",
       "selected": "{{count}} ausgewählt",
-      "description": "Behalten Sie „Gesamter Kurs“ bei, um am ganzen Kurs zu arbeiten, oder wählen Sie die Kapitel und Lektionen, die geändert werden sollen.",
+      "description": "Behalten Sie „Gesamter Kurs“ bei, um am ganzen Kurs zu arbeiten, oder wählen Sie die Kapitel und Inhalte, die geändert werden sollen.",
       "exactOutlineHint": "Der genaue Plan unter Optionen ersetzt ein Kursziel.",
       "empty": "Dieser Kurs hat noch keine Kapitel.",
       "selectBlock": "Block {{number}} aus {{title}} auswählen",
@@ -7676,7 +7679,7 @@
       "economy": "Sparsam · schneller Entwurf",
       "balanced": "Ausgewogen · empfohlen",
       "exactHint": "Die KI füllt die Struktur aus, ohne ihre Reihenfolge zu ändern.",
-      "outlineRequired": "Gib jedem Kapitel und jeder Lektion im genauen Plan vor dem Senden einen Titel."
+      "outlineRequired": "Gib jedem Kapitel und jeder Inhalt im genauen Plan vor dem Senden einen Titel."
     },
     "livePreview": {
       "label": "Live-Vorschau",
@@ -7687,7 +7690,7 @@
       "untitled": "Entwurfsvorschau",
       "previewInCurriculum": "In der Kursübersicht anzeigen",
       "exitToChat": "Zurück zum Chat",
-      "contentPending": "Der Inhalt dieser Lektion wurde noch nicht generiert.",
+      "contentPending": "Der Inhalt dieser Inhalt wurde noch nicht generiert.",
       "readOnly": "Die Entwurfsvorschau ist bis zur Anwendung schreibgeschützt."
     },
     "openWorkspace": "Mit KI bearbeiten",
@@ -7710,15 +7713,15 @@
       "planStepCount_one": "{{count}} Schritt",
       "planStepCount_other": "{{count}} Schritte",
       "stepsComplete": "{{completed}} von {{total}} abgeschlossen",
-      "lessonsProgress": "{{completed}} von {{total}} Lektionen abgeschlossen",
+      "lessonsProgress": "{{completed}} von {{total}} Inhalte abgeschlossen",
       "chapterPlanningProgress": "Lektionsdetails planen · {{completed}} von {{total}} Kapiteln geplant",
-      "chapterLessonsProgress": "In diesem Kapitel {{completed}} von {{total}} Lektionen abgeschlossen",
-      "chapterLessonCount": "{{count}} Lektionen",
-      "chapterLessonCount_one": "{{count}} Lektion",
-      "chapterLessonCount_other": "{{count}} Lektionen",
+      "chapterLessonsProgress": "In diesem Kapitel {{completed}} von {{total}} Inhalte abgeschlossen",
+      "chapterLessonCount": "{{count}} Inhalte",
+      "chapterLessonCount_one": "{{count}} Inhalt",
+      "chapterLessonCount_other": "{{count}} Inhalte",
       "chapterContext": "Kapitel: {{chapter}}",
       "chapterLessonContext": "{{chapter}} · {{lesson}}",
-      "moreLessonsRunning": "+{{count}} weitere Lektionen in Bearbeitung",
+      "moreLessonsRunning": "+{{count}} weitere Inhalte in Bearbeitung",
       "moreToolUpdates": "+{{count}} weitere Schritte",
       "searchQueries": "Suchanfragen",
       "moreSearchQueries": "+{{count}} weitere Suchanfragen",
@@ -7734,7 +7737,7 @@
         "planningCourse": "Kurs wird geplant…",
         "checkingLesson": "Lektionsinhalt wird geprüft…",
         "checkingLessonPlan": "Lektionsplan wird geprüft…",
-        "generatingLesson": "Lektion wird erstellt…",
+        "generatingLesson": "Inhalt wird erstellt…",
         "revisingLesson": "Lektionsinhalt wird geprüft und überarbeitet…",
         "revisingLessonPlan": "Lektionsplan wird geprüft und überarbeitet…",
         "updatingCourse": "Kurs wird aktualisiert…",
@@ -7807,7 +7810,7 @@
       "requiredScopeChange": "Umfang muss geändert werden",
       "skipOptionalAsset": "Bild überspringen",
       "omitFailedPodcast": "Podcast weglassen",
-      "podcastFailedTerminal": "Dieser Podcast konnte nicht erstellt werden. Lassen Sie ihn weg, um die Lektion ohne ihn zu übernehmen, oder bitten Sie die KI, den Vorschlag zu ändern.",
+      "podcastFailedTerminal": "Dieser Podcast konnte nicht erstellt werden. Lassen Sie ihn weg, um die Inhalt ohne ihn zu übernehmen, oder bitten Sie die KI, den Vorschlag zu ändern.",
       "requiredCannotSkip": "Dieses Medium ist erforderlich und kann nicht übersprungen werden. Wenn es nicht erstellt werden kann, bitten Sie die KI, den Vorschlag so zu ändern, dass es nicht nötig ist.",
       "applicationHistory": "Übernommene Änderungen",
       "apply": "Übernahme {{id}}",
@@ -7830,16 +7833,16 @@
         "refreshed": "aktualisiert",
         "needs_mapping": "Ihre Auswahl nötig"
       },
-      "completed": "Quelle {{oldId}} wurde durch {{replacementId}} ersetzt. Nicht ausgewählte Lektionen bleiben unverändert.",
+      "completed": "Quelle {{oldId}} wurde durch {{replacementId}} ersetzt. Nicht ausgewählte Inhalte bleiben unverändert.",
       "mappingNeeded": "Die neue Datei ist bereit. Ordnen Sie vor dem Fortfahren die als erforderlich oder ausgeschlossen markierten Abschnitte den Abschnitten der neuen Datei zu.",
       "affectedTasks": "Betroffene Schritte",
       "affectedProposals": "Betroffene Änderungen",
       "none": "Keine",
       "mappingInstruction": "Wählen Sie für jeden Abschnitt den passenden Abschnitt in der neuen Datei oder entfernen Sie die Regel. Nichts ändert sich, bis alle Abschnitte erledigt sind.",
-      "lessonTasks": "Neu zu schreibende Lektionen",
-      "lessonTasksHint": "Ausgewählte Lektionen werden mit der neuen Quelle neu geschrieben.",
-      "lessonNotEligible": "Ordnen Sie zuerst die Abschnitte zu und wählen Sie dann diese Lektion.",
-      "lessonFallback": "Lektion {{taskId}}",
+      "lessonTasks": "Neu zu schreibende Inhalte",
+      "lessonTasksHint": "Ausgewählte Inhalte werden mit der neuen Quelle neu geschrieben.",
+      "lessonNotEligible": "Ordnen Sie zuerst die Abschnitte zu und wählen Sie dann diese Inhalt.",
+      "lessonFallback": "Inhalt {{taskId}}",
       "mappingUnavailable": "Die ausgewählte Quelle oder ihre Ersatzquelle ist nicht mehr verfügbar.",
       "mappingFor": "Abschnitt {{sectionId}}",
       "sectionKind": {
@@ -7867,13 +7870,13 @@
       "mediaInvalid": "Die vorbereiteten Medien konnten diesen Änderungen nicht hinzugefügt werden. Aktualisieren Sie die Änderungsübersicht und prüfen Sie das betroffene Medium.",
       "assetTooLarge": "Ein Bild ist zu groß, um es dem Kurs hinzuzufügen.",
       "baselineChanged": "Der Kurs wurde seit Erstellung dieses Entwurfs geändert. Prüfen Sie die aktuelle Version.",
-      "blockNotFound": "Der ausgewählte Teil der Lektion existiert nicht mehr.",
+      "blockNotFound": "Der ausgewählte Teil der Inhalt existiert nicht mehr.",
       "dependencyCycle": "Diese Änderungen hängen gegenseitig voneinander ab und können nicht übernommen werden. Bitten Sie die KI, sie zu überarbeiten.",
       "duplicateOperation": "Dieselbe Änderung ist doppelt ausgewählt. Prüfen Sie Ihre Auswahl und versuchen Sie es erneut.",
       "exportChanged": "Die Änderungen wurden aktualisiert. Prüfen Sie sie erneut, bevor Sie sie übernehmen.",
       "exportHashMismatch": "Die Änderungen konnten vor dem Übernehmen nicht geprüft werden. Versuchen Sie es erneut.",
       "exportIdentityConflict": "Diese Änderungen wurden bereits gesendet. Aktualisieren Sie die Seite, um den aktuellen Stand zu sehen.",
-      "invalidBlockTarget": "Eine vorgeschlagene Änderung passt nicht mehr zu ihrer Lektion. Bitten Sie die KI, sie zu aktualisieren.",
+      "invalidBlockTarget": "Eine vorgeschlagene Änderung passt nicht mehr zu ihrer Inhalt. Bitten Sie die KI, sie zu aktualisieren.",
       "invalidCommand": "Das hat nicht funktioniert. Die neueste Version Ihres Chats wurde wiederhergestellt.",
       "invalidExportValue": "Einige Änderungen enthalten Werte, die der Kurs nicht verwenden kann. Bitten Sie die KI, sie zu aktualisieren.",
       "invalidFieldBaseline": "Ein Feld wurde nach Ihrer Prüfung geändert. Prüfen Sie die aktuelle Version.",
@@ -7882,9 +7885,9 @@
       "invalidReorder": "Die vorgeschlagene Reihenfolge passt nicht zum aktuellen Kurs. Bitten Sie die KI, sie zu aktualisieren.",
       "invalidServiceResponse": "Die KI hat ein Ergebnis geliefert, das nicht verwendet werden kann. Versuchen Sie es erneut.",
       "invalidSignatureType": "Der vorgeschlagene Signaturtyp für das Zertifikat wird nicht unterstützt.",
-      "lessonTypeChangeUnsupported": "Der Typ einer bestehenden Lektion kann nicht geändert werden.",
-      "mentorJudgeRequired": "Eine neue AI-Mentor-Lektion braucht Bewertungskriterien, bevor sie hinzugefügt werden kann.",
-      "mentorPreparationRequired": "Die AI-Mentor-Lektion wird noch vorbereitet. Versuchen Sie es gleich erneut.",
+      "lessonTypeChangeUnsupported": "Der Typ einer bestehenden Inhalt kann nicht geändert werden.",
+      "mentorJudgeRequired": "Eine neue AI-Mentor-Inhalt braucht Bewertungskriterien, bevor sie hinzugefügt werden kann.",
+      "mentorPreparationRequired": "Die AI-Mentor-Inhalt wird noch vorbereitet. Versuchen Sie es gleich erneut.",
       "missingDependency": "Einige ausgewählte Änderungen benötigen weitere Änderungen. Wählen Sie diese ebenfalls aus und übernehmen Sie dann.",
       "outboxUnavailable": "Die Änderungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
       "proposalNotReady": "Einige Änderungen werden noch vorbereitet. Warten Sie einen Moment und versuchen Sie es erneut.",
@@ -7932,7 +7935,7 @@
         "roleplay": "Rollenspiel"
       },
       "impacts": {
-        "lessonSequence": "Lernende müssen die Lektionen möglicherweise in einer anderen Reihenfolge abschließen.",
+        "lessonSequence": "Lernende müssen die Inhalte möglicherweise in einer anderen Reihenfolge abschließen.",
         "videoCompletion": "Für den Abschluss von Videolektionen kann ein Wiedergabefortschritt von 90 % erforderlich sein.",
         "certificateValidity": "Neue Zertifikate verwenden die vorgeschlagene Gültigkeit. Bestehende Zertifikate ändern sich nur auf ausdrückliche Anfrage.",
         "existingCertificates": "Die Änderung der Gültigkeit kann aktive Zertifikate und den Kursfortschritt beeinflussen."
@@ -7956,10 +7959,10 @@
       "editProposedContent": "Vorgeschlagenen Lektionsinhalt bearbeiten",
       "saveAsNewDraft": "Als neuen Entwurf speichern",
       "operationTypes": {
-        "lessonCreate": "Lektion erstellen",
-        "lessonUpdate": "Lektion aktualisieren",
-        "lessonDelete": "Lektion löschen",
-        "lessonReorder": "Lektionen neu anordnen",
+        "lessonCreate": "Inhalt erstellen",
+        "lessonUpdate": "Inhalt aktualisieren",
+        "lessonDelete": "Inhalt löschen",
+        "lessonReorder": "Inhalte neu anordnen",
         "chapterCreate": "Kapitel erstellen",
         "chapterUpdate": "Kapitel aktualisieren",
         "chapterDelete": "Kapitel löschen",
@@ -7980,7 +7983,7 @@
       "purposes": {
         "podcast": "Podcast",
         "thumbnail": "Vorschaubild",
-        "lesson": "Lektion",
+        "lesson": "Inhalt",
         "diagram": "Diagramm",
         "avatar": "Avatar",
         "signature": "Signatur"
@@ -7990,7 +7993,7 @@
         "identified": "Identifiziert",
         "unknown": "Unbekannt"
       },
-      "podcastNotReady": "Der Podcast muss bereit sein, bevor du die Lektion übernehmen kannst.",
+      "podcastNotReady": "Der Podcast muss bereit sein, bevor du die Inhalt übernehmen kannst.",
       "omitOptionalAsset": "Optionales Material {{title}} auslassen",
       "omit": "Auslassen",
       "requiredAssetNotReady": "Ein erforderliches Bild oder ein erforderlicher Podcast ist nicht bereit. Bestätigen oder wiederholen Sie es im Aktivitätsbereich oder bitten Sie die KI, den Vorschlag zu ändern.",
@@ -8048,7 +8051,7 @@
       "warningSummary": "Warnungen ({{count}})",
       "targetFallback": "Ziel {{id}}",
       "targetChapter": "Kapitel {{number}}: {{title}}",
-      "targetLesson": "Lektion {{chapter}}.{{lesson}}: {{title}}",
+      "targetLesson": "Inhalt {{chapter}}.{{lesson}}: {{title}}",
       "targetBlock": "{{lesson}} · Block {{number}}",
       "decisionSummary": {
         "accepted": "Zur Anwendung angenommen. Der Kurs wird erst nach erfolgreicher Anwendung aktualisiert.",
@@ -8069,7 +8072,7 @@
       "removeLearningOutcome": "Lernergebnis entfernen",
       "preparedThumbnailRetained": "Neues Vorschaubild enthalten",
       "remove": "Entfernen",
-      "requireLessonsInSequence": "Lektionen in Reihenfolge verlangen",
+      "requireLessonsInSequence": "Inhalte in Reihenfolge verlangen",
       "showQuizFeedback": "Quizfeedback anzeigen",
       "requireVideoCompletion": "Videoabschluss verlangen",
       "applyValidityToExistingCertificates": "Gültigkeit auf bestehende Zertifikate anwenden",
@@ -8081,8 +8084,8 @@
       "preparedCertificateSignatureRetained": "Neue Zertifikatsunterschrift enthalten",
       "photoSingleChoice": "Fotofrage · eine Auswahl",
       "photoMultipleChoice": "Fotofrage · mehrere Auswahlen",
-      "lessonTitle": "Titel der Lektion",
-      "lessonDescription": "Beschreibung der Lektion",
+      "lessonTitle": "Titel der Inhalt",
+      "lessonDescription": "Beschreibung der Inhalt",
       "quizLessonDescription": "Beschreibung der Quizlektion",
       "passScore": "Bestehensgrenze (%)",
       "attemptLimit": "Versuchslimit",
@@ -8151,10 +8154,10 @@
       "moveChapterUp": "Kapitel nach oben verschieben",
       "moveChapterDown": "Kapitel nach unten verschieben",
       "removeChapter": "Kapitel entfernen",
-      "lessonTitle": "Titel der Lektion {{number}}",
+      "lessonTitle": "Titel der Inhalt {{number}}",
       "lessonTitlePlaceholder": "Lektionstitel",
       "lessonType": "Lektionstyp",
-      "removeLesson": "Lektion entfernen"
+      "removeLesson": "Inhalt entfernen"
     }
   },
   "phishing": {
@@ -9385,14 +9388,14 @@
       "guidanceNotFound": "Bewertungshinweis nicht gefunden.",
       "blockingErrorNotFound": "Blockierender Fehler nicht gefunden.",
       "configurationNotFound": "Die Konfiguration der Abschlussbedingungen wurde nicht gefunden.",
-      "invalidLessonType": "Abschlussbedingungen sind nur für KI-Mentor-Lektionen verfügbar."
+      "invalidLessonType": "Abschlussbedingungen sind nur für KI-Mentor-Inhalte verfügbar."
     }
   },
   "aiMentorConfiguration": {
     "errors": {
       "translationRequiresNonBaseLanguage": "Übersetzungen können nur in einer anderen Sprache als der Basissprache des Kurses bearbeitet werden.",
       "configurationNotFound": "Die Konfiguration des KI-Mentors wurde nicht gefunden.",
-      "invalidLessonType": "Die KI-Mentor-Konfiguration ist nur für KI-Mentor-Lektionen verfügbar.",
+      "invalidLessonType": "Die KI-Mentor-Konfiguration ist nur für KI-Mentor-Inhalte verfügbar.",
       "invalidGraph": "Die Konfiguration des KI-Mentors ist ungültig."
     }
   },
@@ -9409,7 +9412,7 @@
     "openSource": "In Mentingo öffnen",
     "sourceTypes": {
       "course": "Kurs",
-      "lesson": "Lektion",
+      "lesson": "Inhalt",
       "user": "Person",
       "group": "Gruppe",
       "category": "Kategorie",
@@ -10222,7 +10225,7 @@
       "predefined": "Vordefiniert",
       "events": {
         "login": "Anmeldung",
-        "lesson_completed": "Lektion abgeschlossen",
+        "lesson_completed": "Inhalt abgeschlossen",
         "course_completed": "Kurs abgeschlossen",
         "quiz_completed": "Quiz abgeschlossen"
       },
@@ -10356,19 +10359,19 @@
         "thresholdLabels": {
           "count": {
             "login": "Anzahl der Anmeldungen",
-            "lesson_completed": "Anzahl abgeschlossener Lektionen",
+            "lesson_completed": "Anzahl abgeschlossener Inhalte",
             "course_completed": "Anzahl abgeschlossener Kurse",
             "quiz_completed": "Anzahl abgeschlossener Quizze"
           },
           "streak": {
             "login": "Tage in Folge mit einer Anmeldung",
-            "lesson_completed": "Tage in Folge mit einer abgeschlossenen Lektion",
+            "lesson_completed": "Tage in Folge mit einer abgeschlossenen Inhalt",
             "course_completed": "Tage in Folge mit einem abgeschlossenen Kurs",
             "quiz_completed": "Tage in Folge mit einem abgeschlossenen Quiz"
           },
           "time_window": {
             "login": "Anmeldungen im Zeitfenster",
-            "lesson_completed": "Abgeschlossene Lektionen im Zeitfenster",
+            "lesson_completed": "Abgeschlossene Inhalte im Zeitfenster",
             "course_completed": "Abgeschlossene Kurse im Zeitfenster",
             "quiz_completed": "Abgeschlossene Quizze im Zeitfenster"
           }
@@ -10420,10 +10423,10 @@
     "filters": {
       "status": "Status",
       "course": "Kurs",
-      "lesson": "Lektion",
+      "lesson": "Inhalt",
       "student": "Lernende Person",
       "allCourses": "Alle Kurse",
-      "allLessons": "Alle Lektionen",
+      "allLessons": "Alle Inhalte",
       "allStudents": "Alle Lernenden"
     },
     "status": {
@@ -10433,7 +10436,7 @@
     "columns": {
       "question": "Frage",
       "course": "Kurs",
-      "lesson": "Lektion",
+      "lesson": "Inhalt",
       "student": "Lernende Person",
       "submittedAt": "Eingereicht",
       "status": "Status",
@@ -10622,7 +10625,7 @@
     "avatar": "Avatar",
     "avatarFor": "Avatar von {{name}}",
     "selectGroup": "Gruppe {{name}} auswählen",
-    "lessonWithTitle": "Lektion: {{title}}"
+    "lessonWithTitle": "Inhalt: {{title}}"
   },
   "discussionNotifications": {
     "preferences": {
@@ -10981,5 +10984,23 @@
       "private": "Privater Termin",
       "untitled": "Termin ohne Titel"
     }
+  },
+  "classroom": {
+    "title": "Online-Kursraum",
+    "enter": "Kursraum betreten",
+    "attendance": "Anwesenheit",
+    "count": "Anzahl der Inhalte",
+    "present": "Anwesend",
+    "absent": "Abwesend",
+    "pending": "Ausstehend",
+    "refresh": "Aktualisieren",
+    "export": "Excel-Export",
+    "warning": "Vor dem Start muss die Administration LiveKit oder plugNmeet aktivieren.",
+    "empty": "Noch keine Online-Sitzung gestartet.",
+    "error": "Bericht konnte nicht geladen werden.",
+    "scope": "Aktuelle Einschreibungen. Excel enthält alle Besuche der gewählten Gruppe.",
+    "trainer": "Lehrkräfte",
+    "search": "Lehrkraft suchen",
+    "none": "Keine Lehrkraft gefunden."
   }
 }

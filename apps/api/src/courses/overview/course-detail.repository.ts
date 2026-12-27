@@ -22,6 +22,9 @@ import {
   courses,
   groupCourses,
   lessons,
+  liveLessons,
+  liveTrainingMembers,
+  liveTrainings,
   studentChapterProgress,
   studentCourses,
   studentLessonProgress,
@@ -169,6 +172,7 @@ export class CourseDetailRepository {
     userId: UUIDType,
     language: SupportedLanguages,
     isEnrolled: boolean,
+    mayReadRooms = false,
   ) {
     return this.db
       .select({
@@ -228,6 +232,14 @@ export class CourseDetailRepository {
                     language,
                   )} AS title,
                   ${lessons.type} AS type,
+ CASE WHEN ${lessons.type}='live_training' THEN (
+ SELECT ${liveLessons.liveTrainingId} FROM ${liveLessons}
+ JOIN ${liveTrainings} ON ${liveTrainings.id}=${liveLessons.liveTrainingId}
+ WHERE ${liveLessons.lessonId}=${lessons.id} AND ${liveLessons.language} IN (${language},${courses.baseLanguage})
+ AND (${mayReadRooms}::boolean OR ${liveTrainings.authorId}=${userId} OR EXISTS (SELECT 1 FROM ${liveTrainingMembers} WHERE ${liveTrainingMembers.liveTrainingId}=${liveTrainings.id} AND ${liveTrainingMembers.userId}=${userId}))
+ AND ${liveTrainings.deliveryType}='online'  AND ${liveTrainings.deletedAt} IS NULL
+ ORDER BY CASE WHEN ${liveLessons.language}=${language} THEN 0 ELSE 1 END LIMIT 1
+ ) END AS "liveTrainingId",
                   ${lessons.displayOrder} AS "displayOrder",
                   ${lessons.isExternal} AS "isExternal",
                   CASE

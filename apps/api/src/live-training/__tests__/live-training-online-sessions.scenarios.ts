@@ -55,7 +55,7 @@ export const START_REJECTION_CASES = [
     title: "LiveKit is no longer configured",
     rejection: START_REJECTIONS.LIVEKIT_UNCONFIGURED,
     status: 400,
-    message: "liveTraining.errors.liveKitNotConfigured",
+    message: "conference.disabled",
   },
   {
     title: "the tenant already runs its maximum of parallel sessions",

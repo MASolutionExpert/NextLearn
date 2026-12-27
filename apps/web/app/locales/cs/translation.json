@@ -47,7 +47,9 @@
     "missing": "No national ID on file. Enter the ten digits including leading zeros.",
     "file": "Include nationalId and phone. Email and password are optional. Protect files containing passwords. Missing leading zeros are restored during import."
   },
-  "directoryEdit": { "edit": "Edit user" },
+  "directoryEdit": {
+    "edit": "Edit user"
+  },
   "sms": {
     "title": "Kavenegar SMS",
     "description": "Connect Kavenegar for text messages and configure a verification template.",
@@ -286,7 +288,7 @@
     }
   },
   "courseRepetition": {
-    "lessonProgress": "Opakování: {{completed}} z {{total}} lekcí",
+    "lessonProgress": "Opakování: {{completed}} z {{total}} položek",
     "repeat": "Opakovat kurz",
     "setting": "Povolit opakování kurzu",
     "settingDescription": "Účastníci mohou dokončený kurz opakovat s novým postupem.",
@@ -331,8 +333,8 @@
     "platformLogo": "Logo platformy",
     "title": "Připojit {{clientName}} k Mentingo?",
     "description": "Tento asistent může používat Mentingo podle vašich aktuálních oprávnění.",
-    "searchDescription": "Povolte tomuto asistentovi vyhledávat dostupné informace o kurzech, znalostní články, novinky a otázky a odpovědi a vracet odkazy do Mentingo. Nemůže měnit obsah, získávat obsah lekcí ani používat nástroje pro správu.",
-    "studentDescription": "Přístup studenta pouze pro čtení: vyhledávat kurzy a lekce, procházet kapitoly a číst texty lekcí v bezplatných veřejných kurzech nebo ve veřejných a soukromých kurzech, do kterých je tento účet aktivně zapsán. Informace o placených veřejných kurzech zůstávají viditelné. Pro správce platí stejná pravidla. Bez konceptů, archivovaných kurzů, změn, odpovědí na kvízy, instrukcí AI a URL souborů. K dispozici jsou také publikované články, novinky a otázky a odpovědi. Všichni uživatelé Slacku sdílejí přístup studenta připojeného účtu.",
+    "searchDescription": "Povolte tomuto asistentovi vyhledávat dostupné informace o kurzech, znalostní články, novinky a otázky a odpovědi a vracet odkazy do Mentingo. Nemůže měnit obsah, získávat obsah položek ani používat nástroje pro správu.",
+    "studentDescription": "Přístup studenta pouze pro čtení: vyhledávat kurzy a položka, procházet kapitoly a číst texty položek v bezplatných veřejných kurzech nebo ve veřejných a soukromých kurzech, do kterých je tento účet aktivně zapsán. Informace o placených veřejných kurzech zůstávají viditelné. Pro správce platí stejná pravidla. Bez konceptů, archivovaných kurzů, změn, odpovědí na kvízy, instrukcí AI a URL souborů. K dispozici jsou také publikované články, novinky a otázky a odpovědi. Všichni uživatelé Slacku sdílejí přístup studenta připojeného účtu.",
     "accountDescription": "Povolte tomuto asistentovi používat nástroje Mentingo dostupné pro váš účet, včetně čtení a provádění změn. Vždy platí vaše aktuální oprávnění a nastavení organizace. Před povolením přístupu zkontrolujte účet a adresu přesměrování.",
     "explicitDescription": "Zkontrolujte níže požadovaná oprávnění. Omezují asistenta v rámci oprávnění vašeho účtu; čtení v nástrojích správy může zahrnovat koncepty a administrativní data.",
     "requestedScopes": "Požadovaná oprávnění",
@@ -427,7 +429,7 @@
     "source": "Kurz",
     "view": "Zobrazit konverzaci",
     "title": "Konverzace s AI",
-    "description": "Prohlížejte cvičné relace a lekce s AI mentorem.",
+    "description": "Prohlížejte cvičné relace a položka s AI mentorem.",
     "owner": "Uživatel",
     "loading": "Načítání…",
     "retry": "Zkusit znovu",
@@ -457,7 +459,7 @@
     "empty": "Zatím žádné konverzace.",
     "types": {
       "practice": "Cvičná relace",
-      "ai-mentor": "Lekce s AI mentorem",
+      "ai-mentor": "Položka s AI mentorem",
       "assistant": "Asistent"
     },
     "statuses": {
@@ -824,7 +826,7 @@
         },
         "gamification": {
           "description": "Vaše úroveň, XP a nejnovější úspěchy",
-          "empty": "Dokončete lekce a kurzy a získejte svůj první úspěch.",
+          "empty": "Dokončete položka a kurzy a získejte svůj první úspěch.",
           "recentRewards": "Nejnovější úspěchy"
         }
       },
@@ -1044,7 +1046,7 @@
       "globalSettingsNotFound": "Globální nastavení nenalezeno",
       "somethingWentWrong": "Něco se pokazilo...",
       "notFound": "Zdroj nenalezen",
-      "lessonAccessDenied": "Nemáte oprávnění k přístupu k této lekci.",
+      "lessonAccessDenied": "Nemáte oprávnění k přístupu k této položku.",
       "tooManyRequests": "Příliš mnoho požadavků. Zkuste to znovu za {{seconds}} sekund.",
       "invalidRequest": "Neplatný požadavek.",
       "courseAccessDenied": "K tomuto kurzu nemáte přístup."
@@ -1077,7 +1079,7 @@
       "ai_mentor": "AI mentor",
       "embed": "Vložit",
       "scorm": "SCORM",
-      "live_training": "Živé školení"
+      "live_training": "Online výuka"
     },
     "error": {
       "somethingWentWrong": "Jejda! Něco se pokazilo.",
@@ -1143,8 +1145,8 @@
     }
   },
   "lessons": {
-    "sequenceUpdatedSuccessfully": "Pořadí lekcí bylo úspěšně aktualizováno",
-    "sequenceUpdateFailed": "Pořadí lekcí se nepodařilo aktualizovat",
+    "sequenceUpdatedSuccessfully": "Pořadí položek bylo úspěšně aktualizováno",
+    "sequenceUpdateFailed": "Pořadí položek se nepodařilo aktualizovat",
     "quizFeedbackUpdatedSuccessfully": "Možnost „Zpětná vazba kvízu“ byla úspěšně aktualizována",
     "quizFeedbackUpdateFailed": "Aktualizace možnosti „Zpětná vazba ke kvízu“ se nezdařila",
     "videoCompletionTrackingUpdatedSuccessfully": "Možnost „Sledování dokončení videa“ byla úspěšně aktualizována",
@@ -1257,7 +1259,7 @@
     },
     "importFailure": {
       "courseDescription": "Kurz byl odstraněn, protože balíček SCORM se nepodařilo importovat.",
-      "lessonDescription": "Lekce SCORM nebo balíček byly odstraněny, protože balíček se nepodařilo importovat."
+      "lessonDescription": "Položka SCORM nebo balíček byly odstraněny, protože balíček se nepodařilo importovat."
     },
     "importProcessing": {
       "description": "Balíček se stále importuje. Během dokončování importu můžete pokračovat v práci."
@@ -1287,7 +1289,7 @@
       "uploadIncomplete": "Nahrávání SCORM není dokončeno.",
       "uploadSessionNotFound": "Relace nahrávání SCORM nebyla nalezena.",
       "uploadForbidden": "Toto nahrávání SCORM nepatří aktuálnímu uživateli.",
-      "packageAlreadyAttached": "Tato lekce SCORM již má balíček pro vybraný jazyk.",
+      "packageAlreadyAttached": "Tato položka SCORM již má balíček pro vybraný jazyk.",
       "invalidPackagePath": "Balíček SCORM obsahuje neplatnou cestu k souboru.",
       "externalPackagePath": "Balíček SCORM obsahuje externí cestu k souboru.",
       "importFailed": "Import balíčku SCORM se nezdařil.",
@@ -1353,9 +1355,9 @@
     "lesson": {
       "packageSection": "Balíček SCORM",
       "packageAttached": "Balíček SCORM je připojen",
-      "packageLocked": "Tento balíček nelze po vytvoření lekce nahradit.",
+      "packageLocked": "Tento balíček nelze po vytvoření položka nahradit.",
       "importNotice": "Import velkých balíčků SCORM může trvat několik minut. Zůstaňte na této stránce, dokud se nahrávání nedokončí.",
-      "replacePackageTooltip": "Pokud chcete přidat jiný balíček SCORM, odstraňte tuto lekci a vytvořte novou.",
+      "replacePackageTooltip": "Pokud chcete přidat jiný balíček SCORM, odstraňte tuto položku a vytvořte novou.",
       "languagePackageTooltip": "Nahrajte balíček SCORM pro vybraný jazyk. Existující jazykové balíčky nelze nahradit.",
       "validation": {
         "titleRequired": "Název je povinný",
@@ -1926,8 +1928,8 @@
     "deleteDialog": {
       "title": "Smazat živé školení?",
       "description": "Tímto zrušíte živé školení a odstraníte ho z kalendáře. Tuto akci nelze vrátit zpět.",
-      "assignedToLessonsDescription": "Toto živé školení je propojeno s {{count}} lekcí. Před smazáním živého školení nejprve smažte související lekci.",
-      "assignedToLessonsDescription_plural": "Toto živé školení je propojeno s {{count}} lekcemi. Před smazáním živého školení nejprve smažte související lekce.",
+      "assignedToLessonsDescription": "Toto živé školení je propojeno s {{count}} položek. Před smazáním živého školení nejprve smažte související položku.",
+      "assignedToLessonsDescription_plural": "Toto živé školení je propojeno s {{count}} lekcemi. Před smazáním živého školení nejprve smažte související položka.",
       "toast": {
         "success": "Živé školení bylo úspěšně smazáno."
       }
@@ -2021,7 +2023,7 @@
     "searchInDescriptionWithAi": "Zadejte název a přejděte přímo na obsah, nebo popište, co potřebujete, a hledejte pomocí AI.",
     "types": {
       "course": "Kurz",
-      "lesson": "Lekce",
+      "lesson": "Položka",
       "learningPath": "Vzdělávací cesta",
       "news": "Novinka",
       "article": "Článek",
@@ -2040,7 +2042,7 @@
       "availableCourses": "Dostupné kurzy",
       "noSearchResults": "Žádné výsledky vyhledávání pro:",
       "announcements": "Oznámení",
-      "lessons": "Lekce",
+      "lessons": "Položka",
       "learningPaths": "Rozvojové cesty",
       "news": "Zprávy",
       "articles": "články",
@@ -2370,13 +2372,13 @@
       "avgQuizCompletionPercentage": "Prům. Procento soutěže kurzu",
       "noData": "Žádná data",
       "courses": "Kurzy",
-      "lessons": "Lekce",
+      "lessons": "Položka",
       "completed": "Dokončeno",
       "started": "Zahájeno",
       "noDataAvailable": "Nejsou k dispozici žádné údaje",
       "rates": "Sazby",
       "numberOf": "Počet",
-      "noLessonsToContinue": "Momentálně nejsou žádné lekce, na které by bylo možné pokračovat.",
+      "noLessonsToContinue": "Momentálně nejsou žádné položka, na které by bylo možné pokračovat.",
       "continueLearning": "Pokračujte v učení v:"
     }
   },
@@ -2393,7 +2395,7 @@
     "header": "vítej zpět,",
     "other": {
       "courseCompletionPercentage": "Procento dokončení kurzu",
-      "conversionsAfterFreemiumLesson": "Konverze po lekci Freemium",
+      "conversionsAfterFreemiumLesson": "Konverze po položku Freemium",
       "avgQuizScore": "Prům. Skóre ve všech kvízech",
       "purchasedCourse": "Zakoupený kurz",
       "remainedOnFreemium": "Zůstal na Freemium",
@@ -2507,7 +2509,7 @@
     },
     "other": {
       "selected": "Vybraný",
-      "noLessons": "Žádné lekce"
+      "noLessons": "Žádné položka"
     },
     "button": {
       "uploadScorm": "Nahrajte SCORM",
@@ -3351,7 +3353,7 @@
     "errors": {
       "featureUnavailable": {
         "curriculum": "Úprava osnovy není pro kurzy SCORM dostupná.",
-        "lessonSequence": "Vynucení pořadí lekcí není pro kurzy SCORM dostupné.",
+        "lessonSequence": "Vynucení pořadí položek není pro kurzy SCORM dostupné.",
         "quizFeedback": "Nastavení zpětné vazby kvízu není pro kurzy SCORM dostupné.",
         "videoCompletionTracking": "Sledování dokončení videa není pro kurzy SCORM dostupné.",
         "audioCompletionTracking": "Sledování dokončení zvuku není pro kurzy SCORM dostupné."
@@ -3360,7 +3362,7 @@
         "course": "Kurz nenalezen.",
         "category": "Kategorie nenalezena.",
         "chapter": "Kapitola nenalezena.",
-        "lesson": "Lekce nenalezena.",
+        "lesson": "Položka nenalezena.",
         "author": "Autor kurzu nebyl nalezen."
       },
       "forbidden": {
@@ -3384,12 +3386,12 @@
       },
       "lesson": {
         "customTtsReferenceRequired": "Vlastní reference TTS je v vlastním režimu povinná.",
-        "aiMentorCreateFailed": "Lekci AI Mentora se nepodařilo vytvořit.",
+        "aiMentorCreateFailed": "Položku AI Mentora se nepodařilo vytvořit.",
         "questionsRequired": "Je vyžadována alespoň jedna otázka.",
-        "quizCreateFailed": "Kvízovou lekci se nepodařilo vytvořit.",
+        "quizCreateFailed": "Kvízovou položku se nepodařilo vytvořit.",
         "optionUpdateFailed": "Možnost kvízu se nepodařilo aktualizovat.",
         "optionInsertFailed": "Možnost kvízu se nepodařilo přidat.",
-        "embedCreateFailed": "Vloženou lekci se nepodařilo vytvořit.",
+        "embedCreateFailed": "Vloženou položku se nepodařilo vytvořit.",
         "signedUrlDownloadFailed": "Soubor se nepodařilo stáhnout z podepsané adresy URL."
       },
       "update": {
@@ -3414,10 +3416,10 @@
       "RUNNING_CURRICULUM_DESIGN": "Návrh běžného učebního plánu...",
       "INITIALIZING_CURRICULUM_PLAN": "Inicializace plánu výuky...",
       "DESIGNING_CHAPTERS": "Navrhování kapitol...",
-      "DESIGNING_LESSON_BLUEPRINTS": "Navrhování plánů lekcí...",
+      "DESIGNING_LESSON_BLUEPRINTS": "Navrhování plánů položek...",
       "FINALIZING_COURSE_STRUCTURE": "Dokončování struktury kurzu...",
       "PREPARING_FINAL_COURSE_SHELL": "Příprava posledního kurzu...",
-      "FINALIZING_LESSON_PAYLOADS": "Dokončování obsahu lekcí...",
+      "FINALIZING_LESSON_PAYLOADS": "Dokončování obsahu položek...",
       "COURSE_FINISHED": "Ukládání vygenerovaného kurzu...",
       "WRITING_RESPONSE": "Psaní odpovědi...",
       "WAITING_FOR_CONFIRMATION": "Čekání na vaše potvrzení...",
@@ -3429,10 +3431,10 @@
       "exitDialogTitle": "Opustit tuto stránku?",
       "exitWarning": "Probíhá generování kurzu. Opravdu chcete opustit tuto stránku?",
       "finishedTitle": "Generování kurzu dokončeno",
-      "finishedDescription": "Vaše kapitoly a lekce jsou připraveny ke kontrole.",
+      "finishedDescription": "Vaše kapitoly a položka jsou připraveny ke kontrole.",
       "preparingStructure": "Příprava struktury kapitol...",
       "syncProcessingTitle": "Dokončování vygenerovaného kurzu",
-      "syncProcessingDescription": "Ukládáme vygenerované kapitoly, lekce, kvízy a zdroje. Kurz bude možné zkontrolovat po dokončení.",
+      "syncProcessingDescription": "Ukládáme vygenerované kapitoly, položka, kvízy a zdroje. Kurz bude možné zkontrolovat po dokončení.",
       "syncProcessingAction": "Zpracovává se...",
       "syncFailedTitle": "Synchronizace vygenerovaného kurzu selhala",
       "syncFailedDescription": "Při ukládání vygenerovaného kurzu se něco pokazilo.",
@@ -3533,14 +3535,14 @@
         "certificatePreviewButton": "Náhled",
         "certificatePreviewStudentName": "Jméno studenta",
         "certificatePreviewCourseName": "Název kurzu",
-        "enforceLessonSequence": "Vynutit pořadí lekcí",
-        "requireSequentialLessons": "Požadovat, aby studenti dokončili lekce v pořadí",
+        "enforceLessonSequence": "Vynutit pořadí položek",
+        "requireSequentialLessons": "Požadovat, aby studenti dokončili položka v pořadí",
         "quizRetake": "Povolit opakování kvízu",
         "quizRetakeHint": "Po vypnutí je povolen jediný pokus. Jinak platí limity a čekací doby kvízu.",
         "enableQuizFeedback": "Zpětná vazba kvízu",
         "enableQuizFeedbackDescription": "Po odeslání kvízu student uvidí, které odpovědi byly správné, nesprávné nebo nezodpovězené.",
         "enableVideoCompletionTracking": "Sledování dokončení videa",
-        "enableVideoCompletionTrackingDescription": "Účastník musí zhlédnout alespoň 90 % každého videa v lekci, aby byla lekce označena jako dokončená.",
+        "enableVideoCompletionTrackingDescription": "Účastník musí zhlédnout alespoň 90 % každého videa v položku, aby byla položka označena jako dokončená.",
         "archiveCourseDescription": "Archivace skryje kurz v katalogu a zabrání novým samostatným zápisům. Již zapsaní účastníci si zachovají přístup.",
         "archiveCourseTitle": "Archivovat kurz",
         "archivedCourseTitle": "Kurz je archivován",
@@ -3549,7 +3551,7 @@
         "fallbackLanguageWarningDescription": "Některá pole v této jazykové verzi jsou prázdná. Na těchto místech studenti uvidí obsah z výchozího jazyka, dokud nepřidáte překlady.",
         "baseLanguageTooltip": "Tento jazyk nemůžete změnit ani odebrat. Je výchozí a bude vždy součástí kurzu.",
         "enableAudioCompletionTracking": "Sledování dokončení zvuku",
-        "enableAudioCompletionTrackingDescription": "Účastník musí poslechnout alespoň 90 % každé zvukové nahrávky v lekci, aby byla lekce označena jako dokončená."
+        "enableAudioCompletionTrackingDescription": "Účastník musí poslechnout alespoň 90 % každé zvukové nahrávky v položku, aby byla položka označena jako dokončená."
       },
       "validation": {
         "titleMinLength": "Název musí mít alespoň 2 znaky.",
@@ -3585,20 +3587,20 @@
         "subHeader": "Pomocí panelu vlevo můžete vytvořit nové nebo aktualizovat stávající kapitoly"
       },
       "other": {
-        "lessonNumber": "Počet lekcí",
+        "lessonNumber": "Počet položek",
         "chapter": "Kapitola",
-        "lesson": "Lekce",
+        "lesson": "Položka",
         "edit": "Upravit",
         "create": "Vytvořit",
         "resources": "Zdroje",
         "removeContentQuestionBody": "Tím se otázka z kvízu odstraní",
         "removeContentBody": "Tím se odstraní všechna poskytnutá data včetně nahraných médií.",
-        "removeContentLesson": "Opravdu chcete smazat tuto lekci obsahu z kapitoly?",
-        "removeQuizLesson": "Opravdu chcete odstranit tuto kvízovou lekci z kapitoly?",
-        "removeAiMentorLesson": "Opravdu chcete smazat tuto lekci AI Mentor z kapitoly?",
-        "removeEmbedLesson": "Opravdu chcete smazat tuto vloženou lekci z kapitoly?",
-        "removeScormLesson": "Opravdu chcete smazat tuto lekci SCORM z kapitoly?",
-        "removeLiveTrainingLesson": "Opravdu chcete smazat tuto lekci Živé školení z kapitoly?",
+        "removeContentLesson": "Opravdu chcete smazat tuto položku obsahu z kapitoly?",
+        "removeQuizLesson": "Opravdu chcete odstranit tuto kvízovou položku z kapitoly?",
+        "removeAiMentorLesson": "Opravdu chcete smazat tuto položku AI Mentor z kapitoly?",
+        "removeEmbedLesson": "Opravdu chcete smazat tuto vloženou položku z kapitoly?",
+        "removeScormLesson": "Opravdu chcete smazat tuto položku SCORM z kapitoly?",
+        "removeLiveTrainingLesson": "Opravdu chcete smazat tuto položku Živé školení z kapitoly?",
         "removeChapter": "Opravdu chcete smazat tuto kapitolu?",
         "removeQuestion": "Opravdu chcete smazat otázku?",
         "removeContent": "Opravdu chcete smazat obsah?"
@@ -3642,7 +3644,7 @@
           "addResource": "Přidat zdroj",
           "removeResource": "Odebrat zdroj",
           "uploadFiles": "Nahrát soubory",
-          "addLessonDisabledTooltip": "Chcete-li vytvořit lekci, musíte být v základním jazyce."
+          "addLessonDisabledTooltip": "Chcete-li vytvořit položku, musíte být v základním jazyce."
         },
         "breadcrumbs": {
           "back": "Zadní"
@@ -3719,39 +3721,39 @@
           "optionFeedbackMaxLength": "Zpětná vazba může mít nejvýše {{max}} znaků"
         },
         "toast": {
-          "lessonDisplayOrderUpdatedSuccessfully": "Pořadí zobrazení lekce bylo úspěšně aktualizováno",
+          "lessonDisplayOrderUpdatedSuccessfully": "Pořadí zobrazení položka bylo úspěšně aktualizováno",
           "errorWhileUpdating": "Při aktualizaci došlo k chybě.",
           "unexpectedError": "Došlo k neočekávané chybě.",
-          "lessonCreatedSuccessfully": "Lekce byla úspěšně vytvořena",
+          "lessonCreatedSuccessfully": "Položka byla vytvořena.",
           "fileLessonCreatedSuccessfully": "Položka souboru byla úspěšně vytvořena",
-          "contentLessonCreatedSuccessfully": "Obsah lekce byl úspěšně vytvořen",
-          "scormLessonCreatedSuccessfully": "Lekce SCORM byla úspěšně vytvořena",
+          "contentLessonCreatedSuccessfully": "Obsah položka byl úspěšně vytvořen",
+          "scormLessonCreatedSuccessfully": "Položka SCORM byla úspěšně vytvořena",
           "scormLessonPackageAttachedSuccessfully": "Balíček SCORM byl úspěšně připojen",
           "quizLessonCreatedSuccessfully": "Kvíz byl úspěšně vytvořen",
-          "aiMentorLessonCreatedSuccessfully": "Lekce AI Mentor byla úspěšně vytvořena",
-          "liveTrainingLessonCreated": "Lekce Živé školení byla úspěšně vytvořena",
-          "liveTrainingLessonUpdated": "Lekce Živé školení byla úspěšně aktualizována",
+          "aiMentorLessonCreatedSuccessfully": "Položka AI Mentor byla úspěšně vytvořena",
+          "liveTrainingLessonCreated": "Položka Živé školení byla úspěšně vytvořena",
+          "liveTrainingLessonUpdated": "Položka Živé školení byla úspěšně aktualizována",
           "liveTrainingLessonAttached": "Přiřazení Živé školení bylo úspěšně připojeno",
-          "aiMentorLessonUpdatedSuccessfully": "Lekce AI Mentor byla úspěšně aktualizována",
-          "aiMentorLessonFileAddedSuccessfully": "Soubory lekcí AI Mentor byly úspěšně nahrány",
+          "aiMentorLessonUpdatedSuccessfully": "Položka AI Mentor byla úspěšně aktualizována",
+          "aiMentorLessonFileAddedSuccessfully": "Soubory položek AI Mentor byly úspěšně nahrány",
           "courseGenerationFileAddedToUploadQueue": "Soubor byl přidán do fronty nahrávání",
-          "aiMentorLessonFileDeletedSuccessfully": "Soubory lekcí AI Mentor byly úspěšně odstraněny",
-          "lessonUpdatedSuccessfully": "Lekce byla úspěšně aktualizována",
-          "lessonDeletedSuccessfully": "Lekce byla úspěšně odstraněna",
-          "lessonDeleteError": "Lekci se nepodařilo odstranit",
-          "contentLessonUpdatedSuccessfully": "Obsah lekce byl úspěšně aktualizován",
+          "aiMentorLessonFileDeletedSuccessfully": "Soubory položek AI Mentor byly úspěšně odstraněny",
+          "lessonUpdatedSuccessfully": "Položka byla upravena.",
+          "lessonDeletedSuccessfully": "Položka byla odstraněna.",
+          "lessonDeleteError": "Položku se nepodařilo odstranit",
+          "contentLessonUpdatedSuccessfully": "Obsah položka byl úspěšně aktualizován",
           "fileLessonUpdatedSuccessfully": "Položka souboru byla úspěšně aktualizována",
           "questionOptionsUpdatedSuccessfully": "Možnosti otázky byly úspěšně aktualizovány",
-          "embedLessonCreatedSuccessfully": "Vložení lekce bylo úspěšně vytvořeno",
-          "embedLessonUpdatedSuccessfully": "Vložená lekce byla úspěšně aktualizována",
-          "embedLessonCreateError": "Vytvoření vložené lekce se nezdařilo. Zkontrolujte prosím všechna pole a zkuste to znovu.",
-          "embedLessonUpdateError": "Aktualizace lekce vložení se nezdařila. Zkontrolujte prosím všechna pole a zkuste to znovu."
+          "embedLessonCreatedSuccessfully": "Vložení položka bylo úspěšně vytvořeno",
+          "embedLessonUpdatedSuccessfully": "Vložená položka byla úspěšně aktualizována",
+          "embedLessonCreateError": "Vytvoření vložené položka se nezdařilo. Zkontrolujte prosím všechna pole a zkuste to znovu.",
+          "embedLessonUpdateError": "Aktualizace položka vložení se nezdařila. Zkontrolujte prosím všechna pole a zkuste to znovu."
         },
         "liveTraining": {
-          "createTitle": "Vytvořit lekci Živé školení",
-          "editTitle": "Upravit lekci Živé školení",
-          "lessonTitle": "Název lekce",
-          "lessonTitlePlaceholder": "Název lekce zobrazený v kurzu",
+          "createTitle": "Vytvořit položku Živé školení",
+          "editTitle": "Upravit položku Živé školení",
+          "lessonTitle": "Název položka",
+          "lessonTitlePlaceholder": "Název položka zobrazený v kurzu",
           "createNewTab": "Vytvořit nový",
           "linkExistingTab": "Propojit existující",
           "linkExistingLoading": "Načítání naplánovaných Živé školení...",
@@ -3761,7 +3763,7 @@
           "openLiveTraining": "Otevřít Živé školení",
           "openBaseLiveTraining": "Otevřít základní Živé školení",
           "languageMissingTitle": "Pro tento jazyk není přiřazen Živé školení",
-          "languageMissingDescription": "Tato lekce používá Živé školení ze základního jazyka kurzu. Vytvořte nebo propojte naplánovaný Živé školení, pokud ho chcete pro vybraný jazyk změnit.",
+          "languageMissingDescription": "Tato položka používá Živé školení ze základního jazyka kurzu. Vytvořte nebo propojte naplánovaný Živé školení, pokud ho chcete pro vybraný jazyk změnit.",
           "validation": {
             "liveTrainingRequired": "Vyberte naplánovaný Živé školení k propojení."
           }
@@ -3798,7 +3800,7 @@
           "incorrectFeedback": "Když je odpověď nesprávná"
         },
         "placeholder": {
-          "title": "Uveďte název lekce...",
+          "title": "Uveďte název položka...",
           "fileDescription": "Uveďte popis {{type}}...",
           "option": "Volba",
           "matchedWords": "Shodná slova",
@@ -3808,7 +3810,7 @@
           "enterURL": "Zadejte URL…",
           "sourceUrl": "Zadejte zdrojovou URL...",
           "allowFullscreen": "Povolit celou obrazovku",
-          "aiMentorInstructions": "Popište, jak by se měl AI Mentor chovat během lekce...",
+          "aiMentorInstructions": "Popište, jak by se měl AI Mentor chovat během položka...",
           "taskDescription": "Popište úkol, který musí účastník splnit...",
           "passThreshold": "např. 70 %",
           "customTTSReference": "Zadejte vlastní referenční ID TTS...",
@@ -3959,7 +3961,7 @@
           },
           "validation": {
             "required": "Toto pole je povinné.",
-            "configurationRequired": "Před uložením lekce nastavte chování AI Mentora."
+            "configurationRequired": "Před uložením položka nastavte chování AI Mentora."
           }
         },
         "aiMentorGeneration": {
@@ -4049,7 +4051,7 @@
         "aiJudge": {
           "cardTitle": "Podmínky dokončení",
           "configured": "Nakonfigurováno",
-          "emptyDescription": "Určete, jak bude odpověď studenta hodnocena a kdy bude lekce splněna.",
+          "emptyDescription": "Určete, jak bude odpověď studenta hodnocena a kdy bude položka splněna.",
           "baseLanguageRequired": "Před překladem vytvořte strukturu hodnocení v základním jazyce kurzu.",
           "structureLockedTooltip": "Strukturu hodnocení lze měnit pouze v základním jazyce kurzu.",
           "summary": "{{criteria}} kritéria · celkem {{score}} bodů · {{threshold}} % pro splnění · {{blockingErrors}} blokující chyby",
@@ -4262,16 +4264,16 @@
             "draftSummary": "{{criteria}} kritérií · {{score}} bodů · {{threshold}}% pro splnění · {{blockingErrors}} blokujících chyb",
             "review": {
               "completedTitle": "Návrh prošel kontrolou kvality",
-              "completedDescription": "Před použitím ve formuláři lekce hodnocení zkontrolujte.",
+              "completedDescription": "Před použitím ve formuláři položka hodnocení zkontrolujte.",
               "currentDraftTitle": "Aktuální návrh je připraven ke kontrole",
-              "currentDraftDescription": "Zpětná vazba ke kvalitě nebyla použita. Návrh zkontrolujte, případně upravte a poté jej použijte v lekci.",
+              "currentDraftDescription": "Zpětná vazba ke kvalitě nebyla použita. Návrh zkontrolujte, případně upravte a poté jej použijte v položku.",
               "requiresReviewTitle": "Návrh vyžaduje vaše rozhodnutí",
               "notSaved": "Nic nebylo automaticky uloženo ani zveřejněno."
             },
             "reviewAssessment": "Zkontrolovat hodnocení"
           },
           "validation": {
-            "configurationRequired": "Před uložením této lekce nakonfigurujte podmínky dokončení",
+            "configurationRequired": "Před uložením této položka nakonfigurujte podmínky dokončení",
             "taskGoalRequired": "Cíl úkolu je povinný",
             "thresholdRange": "Práh pro splnění musí být mezi 0 a 100",
             "titleRequired": "Název kritéria je povinný",
@@ -4298,15 +4300,15 @@
           }
         },
         "other": {
-          "lessonNumber": "Počet lekcí",
+          "lessonNumber": "Počet položek",
           "chooseType": "Vyberte typ obsahu",
-          "chooseLessonTypeAriaLabel": "Vybrat typ lekce {{type}}",
+          "chooseLessonTypeAriaLabel": "Vybrat typ položka {{type}}",
           "content": "Obsah",
           "quiz": "Kvíz",
           "aiMentor": "AI mentor",
           "embed": "Vložit",
           "scorm": "SCORM",
-          "liveTraining": "Živé školení",
+          "liveTraining": "Online výuka",
           "correct": "Opravit",
           "true": "Věrný",
           "false": "Falešný",
@@ -4325,20 +4327,20 @@
           "contentLessonDescription": "Text s multimédii (obrázky, videa, prezentace).",
           "quizLessonDescription": "Sada otázek pro ověření znalostí.",
           "aiMentorLessonDescription": "Interaktivní rozhovor s virtuálním AI mentorem.",
-          "scormLessonDescription": "Obsah lekce v balíčku SCORM.",
+          "scormLessonDescription": "Obsah položka v balíčku SCORM.",
           "liveTrainingLessonDescription": "Naplánovaná živá relace propojená s tímto kurzem.",
           "fillInTheBlanksDescription": "Tato otázka obsahuje větu; studenti musí přetáhnout správné slovo do prázdného místa.",
           "gapFillDescription": "Tato otázka bude obsahovat větu s chybějícími slovy, která studenti musí zadat.",
           "embedLessonDescription": "Externí zdroj (např. formulář Google, prezentace Canva nebo živý přenos YouTube).",
           "fillInTheBlanksSentenceTip": "Napište větu a vložte do ní slova.",
           "fillInTheBlanksWordTip": "Vytvořte a vložte slovo do věty.",
-          "leaveContentHeader": "Opustit editor lekce?",
+          "leaveContentHeader": "Opustit editor položka?",
           "leaveContentBody": "Máte neuložené změny. Pokud nyní odejdete, budou ztraceny.",
           "leaveContentCancel": "Pokračovat v úpravách",
           "leaveContentDiscard": "Opustit bez uložení",
           "dropOrClick": "Přetáhněte obrázek sem nebo jej nahrajte kliknutím",
           "allowedFormats": "PNG, JPG/JPEG, WEBP nebo SVG (max. {{maxSize}})",
-          "aiMentorInstructionsTooltip": "Popište, jak by se měl AI Mentor chovat během lekce. Zahrňte kontext, roli nebo scénář, který by AI měla následovat. To určuje, jak bude AI vést konverzaci.",
+          "aiMentorInstructionsTooltip": "Popište, jak by se měl AI Mentor chovat během položka. Zahrňte kontext, roli nebo scénář, který by AI měla následovat. To určuje, jak bude AI vést konverzaci.",
           "updateAiMentorAvatarDescription": "Nahrajte nový obrázek pro AI mentora nebo odeberte aktuální.",
           "updateAiMentorAvatar": "Aktualizujte avatar AI mentora",
           "aiMentorTypesTooltip": "Vyberte typ AI Mentor: Mentor vás vede k odpovědím, Učitel dává pokyny přímo, Roleplay simuluje skutečné scénáře (např. klient a prodejce).",
@@ -4349,7 +4351,7 @@
           "voiceConfigCartesiaTooltip": "Hlasový výstup používá Cartesia. Vyberte Male nebo Female pro použití nakonfigurovaného mapování hlasů, nebo vyberte Custom a zadejte Cartesia voice ID.",
           "voiceConfigElevenLabsTooltip": "Hlasový výstup používá ElevenLabs. Vyberte Male nebo Female pro použití nakonfigurovaného mapování hlasů, nebo vyberte Custom a zadejte ElevenLabs voice ID.",
           "voiceConfigOpenAiCompatibleTooltip": "Hlasový výstup používá OpenAI kompatibilní endpoint pro převod textu na řeč. Male a Female používají presety hlasů OpenAI. Vyberte Custom, pokud chcete zadat jinou hodnotu hlasu podporovanou tímto endpointem.",
-          "aiMentorPersonaTooltip": "To definuje osobnost lekce. Můžete si vybrat jméno a avatar pro AI Mentora. Osoba se identifikuje tímto jménem a vybraný avatar se bude zobrazovat během lekcí.",
+          "aiMentorPersonaTooltip": "To definuje osobnost položka. Můžete si vybrat jméno a avatar pro AI Mentora. Osoba se identifikuje tímto jménem a vybraný avatar se bude zobrazovat během položek.",
           "suggestedExamples": "Doporučené příklady",
           "charactersLeft": "zbývajících znaků",
           "optional": "volitelný",
@@ -4515,14 +4517,15 @@
       "details": "Podrobnosti",
       "filterByQuiz": "Filtrujte podle kvízu",
       "allQuizzes": "Všechny kvízy",
-      "filterByLesson": "Filtrujte podle lekce",
-      "allLessons": "Všechny lekce",
+      "filterByLesson": "Filtrujte podle položka",
+      "allLessons": "Všechny položka",
       "tabs": {
         "progress": "Pokrok",
         "quizResults": "Výsledky kvízu",
         "aiMentorResults": "Výsledky AI Mentor",
         "learningTime": "Čas na učení",
-        "certificates": "Certifikáty"
+        "certificates": "Certifikáty",
+        "attendance": "Docházka"
       },
       "certificates": {
         "learner": "Účastník",
@@ -4542,14 +4545,14 @@
       "field": {
         "studentName": "Student",
         "groupName": "Skupina",
-        "completedLessonsCount": "Dokončené lekce",
+        "completedLessonsCount": "Dokončené položka",
         "lastActivity": "Poslední aktivita",
-        "lastCompletedLesson": "Poslední dokončená lekce",
+        "lastCompletedLesson": "Poslední dokončená položka",
         "quizName": "Kvíz",
         "quizScore": "Skóre",
         "attempts": "Pokusy",
         "lastAttempt": "Poslední pokus",
-        "lessonName": "Lekce",
+        "lessonName": "Položka",
         "lastSession": "Poslední relace",
         "score": "Skóre",
         "totalTime": "Celkový čas"
@@ -4590,7 +4593,7 @@
       "description": "Opravdu chcete pro tento kurz vytvořit nový jazyk?",
       "success": "Jazyk byl úspěšně vytvořen",
       "alreadyExists": "Tento jazyk již existuje.",
-      "editConstraints": "V jiných jazycích než {{baseLanguage}} nemůžete vytvářet nové lekce, kapitoly ani přidávat nové otázky do kvízů."
+      "editConstraints": "V jiných jazycích než {{baseLanguage}} nemůžete vytvářet nové položka, kapitoly ani přidávat nové otázky do kvízů."
     },
     "deleteLanguage": {
       "title": "Smazat jazyk",
@@ -4617,16 +4620,16 @@
       "exportingButton": "Exportování...",
       "success": "Stahování balíčku SCORM bylo zahájeno.",
       "warning": {
-        "title": "Nepodporované lekce budou přeskočeny",
-        "description": "Tento kurz obsahuje {{count}} lekci, která není v balíčcích SCORM podporována. Lekce AI Mentor a Živé školení se při exportu přeskočí. Chcete pokračovat?",
-        "description_other": "Tento kurz obsahuje {{count}} lekcí, které nejsou v balíčcích SCORM podporovány. Lekce AI Mentor a Živé školení se při exportu přeskočí. Chcete pokračovat?",
+        "title": "Nepodporované položka budou přeskočeny",
+        "description": "Tento kurz obsahuje {{count}} položku, která není v balíčcích SCORM podporována. Položka AI Mentor a Živé školení se při exportu přeskočí. Chcete pokračovat?",
+        "description_other": "Tento kurz obsahuje {{count}} položek, které nejsou v balíčcích SCORM podporovány. Položka AI Mentor a Živé školení se při exportu přeskočí. Chcete pokračovat?",
         "confirm": "Přesto exportovat"
       },
       "error": {
         "courseNotFound": "Kurz nebyl nalezen.",
         "accessDenied": "Nemáte oprávnění exportovat tento kurz.",
-        "noExportableLessons": "Tento kurz neobsahuje lekce, které lze exportovat do SCORM.",
-        "unsupportedLessonType": "Tento kurz obsahuje typ lekce, který nelze exportovat do SCORM.",
+        "noExportableLessons": "Tento kurz neobsahuje položka, které lze exportovat do SCORM.",
+        "unsupportedLessonType": "Tento kurz obsahuje typ položka, který nelze exportovat do SCORM.",
         "missingAsset": "Tento kurz obsahuje soubor nebo zdroj, který se nepodařilo připravit pro export.",
         "bunnyNotConfigured": "Export videa není nakonfigurován. Před exportem kurzů s video lekcemi nakonfigurujte Bunny Stream.",
         "invalidSnapshot": "Tento kurz se nepodařilo připravit pro export SCORM.",
@@ -4679,18 +4682,18 @@
       "failed": "Nesplněná"
     },
     "other": {
-      "lesson": "Lekce",
-      "lessons": "Lekce",
+      "lesson": "Položka",
+      "lessons": "Položka",
       "quiz": "Kvíz",
       "quizzes": "Kvízy",
       "free": "Uvolnit",
       "public": "Veřejné",
-      "editLesson": "Upravit lekci {{title}}",
+      "editLesson": "Upravit položku {{title}}",
       "questionCount_one": "{{count}} otázka",
       "questionCount_few": "{{count}} otázky",
       "questionCount_many": "{{count}} otázky",
       "questionCount_other": "{{count}} otázek",
-      "statusLegend": "Legenda stavů lekcí"
+      "statusLegend": "Legenda stavů položek"
     }
   },
   "forgotPasswordView": {
@@ -4789,7 +4792,7 @@
     "other": {
       "cannotFindCourses": "Nenašli jsme žádné kurzy",
       "changeSearchCriteria": "Změňte prosím kritéria vyhledávání nebo to zkuste znovu později",
-      "freeLessons": "Lekce zdarma!",
+      "freeLessons": "Položka zdarma!",
       "successfullyEnrolledToCourse": "Úspěšně zapsáni do kurzu"
     },
     "breadcrumbs": {
@@ -4847,8 +4850,8 @@
         "dialogDescription": "Vyberte publikovaný kurz, který studenti uvidí na stránce kurzů jako první.",
         "clickToChange": "Klikněte pro změnu"
       },
-      "lessonsCount_one": "{{count}} lekce",
-      "lessonsCount_other": "{{count}} lekcí",
+      "lessonsCount_one": "{{count}} položka",
+      "lessonsCount_other": "{{count}} položek",
       "inlineEdit": {
         "addCourse": "Přidat kurz",
         "addCourseTo": "Přidat kurz do {{category}}",
@@ -4885,17 +4888,17 @@
   },
   "studentLessonView": {
     "error": {
-      "loginTitle": "Přihlaste se a pokračujte k lekci",
-      "loginDescription": "Přihlaste se nebo si vytvořte účet a pokračujte k lekci.",
-      "lessonIdNotFound": "ID lekce nebylo nalezeno",
+      "loginTitle": "Přihlaste se a pokračujte k položku",
+      "loginDescription": "Přihlaste se nebo si vytvořte účet a pokračujte k položku.",
+      "lessonIdNotFound": "ID položka nebylo nalezeno",
       "notAuthorizedTitle": "Neoprávněný",
-      "notAuthorizedDescription": "Nemáte oprávnění k přístupu k této lekci.",
+      "notAuthorizedDescription": "Nemáte oprávnění k přístupu k této položku.",
       "goBackToCourse": "Vraťte se do kurzu",
-      "quizNotCompleted": "Před dokončením této lekce dokončete kvíz.",
-      "aiMentorDataRequired": "K dokončení této lekce jsou vyžadovány výsledky lekce s AI Mentorem."
+      "quizNotCompleted": "Před dokončením této položka dokončete kvíz.",
+      "aiMentorDataRequired": "K dokončení této položka jsou vyžadovány výsledky položka s AI Mentorem."
     },
     "other": {
-      "lesson": "Lekce",
+      "lesson": "Položka",
       "chapter": "Kapitola",
       "correctAnswers": "Správné odpovědi:",
       "correctSentence": "Správná věta:",
@@ -4936,19 +4939,19 @@
     },
     "aiMentor": {
       "title": "Sezení AI Mentor",
-      "description": "Toto je mentorské sezení založené na umělé inteligenci. Umělá inteligence vás provede lekcí na základě pokynů instruktora."
+      "description": "Toto je mentorské sezení založené na umělé inteligenci. Umělá inteligence vás provede položek na základě pokynů instruktora."
     },
     "scorm": {
       "loading": "Načítání obsahu SCORM...",
       "launchFailed": "Obsah SCORM se nepodařilo spustit.",
       "launchFailedBody": "Zkuste to znovu. Pokud problém přetrvává, může být potřeba balíček SCORM znovu nahrát.",
-      "contentAccessExpired": "Přístup k obsahu SCORM se nepodařilo obnovit. Chcete-li pokračovat, znovu otevřete lekci.",
+      "contentAccessExpired": "Přístup k obsahu SCORM se nepodařilo obnovit. Chcete-li pokračovat, znovu otevřete položku.",
       "saveFailed": "Postup SCORM se nepodařilo uložit.",
       "saving": "Ukládání postupu",
       "previousSco": "Předchozí část",
       "nextSco": "Další část",
       "tryAgain": "Zkuste to znovu",
-      "lessonFinished": "Lekce SCORM byla dokončena.",
+      "lessonFinished": "Položka SCORM byla dokončena.",
       "progressReset": "Postup SCORM byl resetován.",
       "progressUpdated": "Postup SCORM byl aktualizován."
     },
@@ -4962,7 +4965,7 @@
       "inactiveLabel": "Živé školení",
       "inactiveTitle": "Žádné Živé školení sezení není aktivní",
       "locationNotice": "Místo",
-      "notAvailable": "Živé školení není pro tuto lekci dostupný."
+      "notAvailable": "Živé školení není pro tuto položku dostupný."
     },
     "videoProcessing": {
       "title": "Video se zpracovává",
@@ -4971,23 +4974,23 @@
     "videoProgress": {
       "label": "Průběh videa",
       "completedSummary": "Dokončeno {{completed}} z {{total}}",
-      "overviewAriaLabel": "Průběh videí v lekci",
+      "overviewAriaLabel": "Průběh videí v položku",
       "segmentAriaLabel": "Průběh videa {{index}}: zhlédnuto {{progress}} %",
-      "requirementSingle": "Pro dokončení této lekce zhlédněte celé video.",
-      "requirementMultiple": "Pro dokončení této lekce zhlédněte všechna videa.",
+      "requirementSingle": "Pro dokončení této položka zhlédněte celé video.",
+      "requirementMultiple": "Pro dokončení této položka zhlédněte všechna videa.",
       "errors": {
-        "resourceNotFound": "Postup videa pro tuto lekci se nepodařilo uložit.",
-        "unsupportedLessonType": "Postup videa je dostupný pouze pro obsahové lekce.",
+        "resourceNotFound": "Postup videa pro tuto položku se nepodařilo uložit.",
+        "unsupportedLessonType": "Postup videa je dostupný pouze pro obsahové položka.",
         "unsupportedBucketSize": "Postup videa používá nepodporovaný interval sledování.",
-        "invalidResourceType": "Tento zdroj nelze sledovat jako video lekce.",
+        "invalidResourceType": "Tento zdroj nelze sledovat jako video položka.",
         "trackingDisabled": "Sledování dokončení videa je pro tento kurz vypnuto.",
-        "accessDenied": "Nemáte přístup k aktualizaci postupu videa pro tuto lekci."
+        "accessDenied": "Nemáte přístup k aktualizaci postupu videa pro tuto položku."
       }
     },
     "requiredVideoLeave": {
       "title": "Dokončit sledování před odchodem?",
-      "descriptionSingle": "Před dokončením této lekce je nutné zhlédnout celé video.",
-      "descriptionMultiple": "Před dokončením této lekce je nutné zhlédnout všechna videa.",
+      "descriptionSingle": "Před dokončením této položka je nutné zhlédnout celé video.",
+      "descriptionMultiple": "Před dokončením této položka je nutné zhlédnout všechna videa.",
       "exitAnyway": "Přesto odejít",
       "continueWatching": "Pokračovat ve sledování",
       "remember": "Skrýt pro tento kurz"
@@ -5040,7 +5043,7 @@
       "unansweredQuestions": "Zdá se, že jste ještě nezkontrolovali všechny odpovědi. Zkontrolujte je a zkuste to znovu!",
       "unansweredQuestionsWithNames": "Odpovězte na chybějící otázky: {{questionNames}}",
       "quizAlreadyAnswered": "Tento kvíz jste již vyplnili.",
-      "lessonAssignmentRequired": "K této lekci nejste přiřazeni.",
+      "lessonAssignmentRequired": "K této položku nejste přiřazeni.",
       "quizEvaluationFailed": "Vyhodnocení kvízu se nezdařilo. Zkuste to prosím znovu.",
       "quizNotAnsweredYet": "Tento kvíz jste ještě nevyplnili.",
       "courseEnrollmentRequired": "Nejste zapsáni do tohoto kurzu.",
@@ -5069,38 +5072,38 @@
     "audioProgress": {
       "label": "Průběh poslechu",
       "completedSummary": "Dokončeno {{completed}} z {{total}}",
-      "overviewAriaLabel": "Průběh poslechu zvukových nahrávek lekce",
+      "overviewAriaLabel": "Průběh poslechu zvukových nahrávek položka",
       "segmentAriaLabel": "Průběh nahrávky {{index}}: poslechnuto {{progress}} %",
-      "requirementSingle": "Pro dokončení lekce poslechněte celou zvukovou nahrávku.",
-      "requirementMultiple": "Pro dokončení lekce poslechněte všechny zvukové nahrávky.",
+      "requirementSingle": "Pro dokončení položka poslechněte celou zvukovou nahrávku.",
+      "requirementMultiple": "Pro dokončení položka poslechněte všechny zvukové nahrávky.",
       "errors": {
-        "resourceNotFound": "Průběh poslechu pro tuto lekci se nepodařilo uložit.",
-        "unsupportedLessonType": "Průběh poslechu je dostupný pouze pro obsahové lekce.",
+        "resourceNotFound": "Průběh poslechu pro tuto položku se nepodařilo uložit.",
+        "unsupportedLessonType": "Průběh poslechu je dostupný pouze pro obsahové položka.",
         "unsupportedBucketSize": "Průběh poslechu používá nepodporovaný interval sledování.",
-        "invalidResourceType": "Tento zdroj nelze sledovat jako zvukovou nahrávku lekce.",
-        "accessDenied": "Nemáte oprávnění aktualizovat průběh poslechu v této lekci."
+        "invalidResourceType": "Tento zdroj nelze sledovat jako zvukovou nahrávku položka.",
+        "accessDenied": "Nemáte oprávnění aktualizovat průběh poslechu v této položku."
       }
     },
     "requiredAudioLeave": {
       "title": "Dokončit poslech před odchodem?",
-      "descriptionSingle": "Tato lekce vyžaduje poslech celé zvukové nahrávky, aby mohla být dokončena.",
-      "descriptionMultiple": "Tato lekce vyžaduje poslech všech zvukových nahrávek, aby mohla být dokončena.",
+      "descriptionSingle": "Tato položka vyžaduje poslech celé zvukové nahrávky, aby mohla být dokončena.",
+      "descriptionMultiple": "Tato položka vyžaduje poslech všech zvukových nahrávek, aby mohla být dokončena.",
       "continueListening": "Pokračovat v poslechu"
     },
     "requiredMediaLeave": {
-      "title": "Dokončit média lekce před odchodem?",
-      "description": "Tato lekce vyžaduje zhlédnutí všech videí a poslech všech zvukových nahrávek, aby mohla být dokončena.",
+      "title": "Dokončit média položka před odchodem?",
+      "description": "Tato položka vyžaduje zhlédnutí všech videí a poslech všech zvukových nahrávek, aby mohla být dokončena.",
       "continue": "Pokračovat"
     },
     "mediaProgress": {
-      "requirementSingle": "Pro dokončení lekce zhlédněte video a poslechněte zvukovou nahrávku.",
-      "requirementMultiple": "Pro dokončení lekce zhlédněte všechna videa a poslechněte všechny zvukové nahrávky.",
-      "label": "Průběh lekce",
-      "overviewAriaLabel": "Průběh médií lekce"
+      "requirementSingle": "Pro dokončení položka zhlédněte video a poslechněte zvukovou nahrávku.",
+      "requirementMultiple": "Pro dokončení položka zhlédněte všechna videa a poslechněte všechny zvukové nahrávky.",
+      "label": "Průběh položka",
+      "overviewAriaLabel": "Průběh médií položka"
     },
     "navigation": {
-      "previousLesson": "Předchozí lekce",
-      "nextLesson": "Další lekce"
+      "previousLesson": "Předchozí položka",
+      "nextLesson": "Další položka"
     }
   },
   "studentCourseView": {
@@ -5141,15 +5144,15 @@
         "stopVoiceRecording": "Zastavit nahrávání hlasu",
         "taskDescription": "Popis úkolu",
         "taskButton": "Popis úkolu",
-        "taskDescriptionEmpty": "K této lekci nebyl přidán popis úkolu.",
+        "taskDescriptionEmpty": "K této položku nebyl přidán popis úkolu.",
         "resultButton": "Výsledek",
-        "resultButtonDisabledTooltip": "Nejprve zkontrolujte lekci, abyste viděli výsledek.",
+        "resultButtonDisabledTooltip": "Nejprve zkontrolujte položku, abyste viděli výsledek.",
         "taskDescriptionExpand": "Kliknutím rozbalíte",
         "taskDescriptionCollapse": "Kliknutím sbalíte",
         "evaluation": {
-          "passedTitle": "Lekce splněna",
-          "failedTitle": "Lekce nesplněna",
-          "passedDescription": "Vaše odpověď splnila požadavky této lekce.",
+          "passedTitle": "Položka splněna",
+          "failedTitle": "Položka nesplněna",
+          "passedDescription": "Vaše odpověď splnila požadavky této položka.",
           "failedDescription": "Projděte si zpětnou vazbu a zkuste to znovu, až budete připraveni.",
           "scoreLabel": "Skóre",
           "scoreValue": "Splněno {{score}}/{{maxScore}} podmínek ({{percentage}}%)",
@@ -5162,7 +5165,7 @@
           "noFeedbackTitle": "Podrobná zpětná vazba není k dispozici",
           "noFeedbackDescription": "Toto hodnocení neobsahuje bodovaná kritéria a ve vašem pokusu nebyly zjištěny žádné kritické chyby.",
           "loadingTitle": "Kontrolujeme váš pokus",
-          "loadingDescription": "Porovnáváme konverzaci s kritérii lekce. Může to chvíli trvat.",
+          "loadingDescription": "Porovnáváme konverzaci s kritérii položka. Může to chvíli trvat.",
           "openDetails": "Otevřít podrobnosti hodnocení",
           "kicker": "Hodnocení od AI Mentora",
           "title": "Shrnutí rozhovoru",
@@ -5211,10 +5214,10 @@
             "default": "Zde se zobrazí náhled odpovědi."
           }
         },
-        "retakeModalTitle": "Opravdu chcete lekci absolvovat znovu?",
-        "retakeModalDescription": "Tím resetujete svůj pokrok v této lekci. Tuto akci nelze vrátit zpět.",
+        "retakeModalTitle": "Opravdu chcete položku absolvovat znovu?",
+        "retakeModalDescription": "Tím resetujete svůj pokrok v této položku. Tuto akci nelze vrátit zpět.",
         "retakeLoadingTitle": "Připravujeme váš další pokus",
-        "retakeAccessDenied": "Tuto lekci můžete opakovat pouze tehdy, pokud jste do kurzu zapsáni nebo jste autorem kurzu."
+        "retakeAccessDenied": "Tuto položku můžete opakovat pouze tehdy, pokud jste do kurzu zapsáni nebo jste autorem kurzu."
       }
     },
     "sideSection": {
@@ -5230,7 +5233,7 @@
         "remainingChapters": "Zbývající kapitoly",
         "completedChapters": "Dokončené kapitoly",
         "noData": "Žádná data",
-        "informationText": "Rychle pokračujte tam, kde jste skončili s poslední lekcí."
+        "informationText": "Rychle pokračujte tam, kde jste skončili s poslední položek."
       },
       "button": {
         "shareCourse": "Sdílejte tento kurz",
@@ -5238,7 +5241,7 @@
         "startLearning": "Začněte se učit",
         "enrollCourse": "Přihlaste se do kurzu",
         "goToContentCreatorPage": "Přejděte na stránku tvůrce obsahu",
-        "repeatLessons": "Opakujte lekce",
+        "repeatLessons": "Opakujte položka",
         "enrollGroups": "Zaregistrujte skupiny"
       }
     },
@@ -5257,7 +5260,7 @@
       "enter": "Vstupte do režimu učení",
       "exit": "Ukončete režim učení",
       "bannerTitle": "Tento kurz absolvujete v režimu učení",
-      "bannerDescription": "Váš pokrok v učení je sledován. Dokončené lekce se započítávají do vašeho osobního dokončení a statistik kurzu.",
+      "bannerDescription": "Váš pokrok v učení je sledován. Dokončené položka se započítávají do vašeho osobního dokončení a statistik kurzu.",
       "exitBanner": "Ukončete režim učení",
       "learningModeRequired": "Učební režim není pro tento kurz aktivní.",
       "draftCourseTooltip": "Tento kurz je ve stavu konceptu. Nemůžete se do něj zapsat ani pokračovat ve studiu."
@@ -5314,7 +5317,7 @@
     },
     "other": {
       "enrollmentRequired": "Pro otevření se přihlaste do kurzu.",
-      "purchaseRequired": "Odemkněte tuto lekci zakoupením kurzu."
+      "purchaseRequired": "Odemkněte tuto položku zakoupením kurzu."
     }
   },
   "settings": {
@@ -5375,7 +5378,7 @@
       "newUserNotifications": "Oznámení nového uživatele",
       "newUserNotificationsDescription": "Dostávat upozornění, když je vytvořen nový uživatel",
       "coursesVisibility": "Ukažte kurzy návštěvníkům",
-      "coursesVisibilityDescription": "Umožňuje nepřihlášeným lidem procházet seznam kurzů a otevírat bezplatné lekce.",
+      "coursesVisibilityDescription": "Umožňuje nepřihlášeným lidem procházet seznam kurzů a otevírat bezplatné položka.",
       "modernCourseList": "Použijte moderní zobrazení seznamu kurzů",
       "modernCourseListDescription": "Povolte nový design seznamu kurzů se sekcemi hrdinů a nejlepších kurzů",
       "courseListLayout": "Rozvržení seznamu kurzů",
@@ -5405,8 +5408,8 @@
       "finishedCourseNotificationDescription": "Dostávat upozornění, když uživatel dokončí kurz",
       "studentsWithOverdueCourseNotification": "Studenti s oznámeními o pozdních kurzech",
       "studentsWithOverdueCourseNotificationDescription": "Dostávat upozornění, když mají studenti zpožděné kurzy",
-      "publicCoursePreview": "Náhled lekcí před zápisem do kurzu",
-      "publicCoursePreviewDescription": "Umožňuje přihlášeným uživatelům otevírat lekce bezplatných kurzů před zápisem. Kvízy a sledování postupu stále vyžadují zápis.",
+      "publicCoursePreview": "Náhled položek před zápisem do kurzu",
+      "publicCoursePreviewDescription": "Umožňuje přihlášeným uživatelům otevírat položka bezplatných kurzů před zápisem. Kvízy a sledování postupu stále vyžadují zápis.",
       "forum": "Povolit fórum",
       "forumDescription": "Umožnit všem v organizaci zakládat témata a odpovídat. Zapsaní uživatelé zde uvidí i diskuse ze svých kurzů"
     },
@@ -5707,10 +5710,10 @@
     "preview": {
       "title": "Náhled",
       "courseTitle": "Úvod do designu",
-      "courseDetails": "12 lekcí · 3 hodiny",
+      "courseDetails": "12 položek · 3 hodiny",
       "badge": "Probíhá",
       "overviewTab": "Přehled",
-      "lessonsTab": "Lekce",
+      "lessonsTab": "Položka",
       "progress": "Pokrok",
       "primaryButton": "Pokračovat ve studiu",
       "outlineButton": "Uložit na později",
@@ -5953,7 +5956,7 @@
     "dropVisibilityDialog": {
       "title": "Zvolte viditelnost zdrojů",
       "description": "Zvolte viditelnost pro všech {{count}} přetažených zdrojů.",
-      "privateInfo": "Soukromé zdroje jsou v knihovně zdrojů viditelné pouze vám a správcům, ale zůstávají dostupné studentům v obsahu lekce."
+      "privateInfo": "Soukromé zdroje jsou v knihovně zdrojů viditelné pouze vám a správcům, ale zůstávají dostupné studentům v obsahu položka."
     },
     "uploadDisplayModeDialog": {
       "title": "Vyberte způsob zobrazení tohoto souboru",
@@ -6083,8 +6086,8 @@
     "providerInformation": "Informace o poskytovateli",
     "courses": "Kurzy",
     "profile": "Profil",
-    "lesson": "Lekce",
-    "lessonPreview": "Náhled lekce",
+    "lesson": "Položka",
+    "lessonPreview": "Náhled položka",
     "register": "Rejstřík",
     "passwordRecovery": "Obnova hesla",
     "login": "Přihlášení",
@@ -6166,7 +6169,7 @@
       "sourceCategoryNotFound": "Kategorie zdrojoveho kurzu nebyla nalezena",
       "courseNotFound": "Kurz nebyl nalezen",
       "chapterNotFound": "Kapitola nebyla nalezena",
-      "lessonNotFound": "Lekce nebyla nalezena",
+      "lessonNotFound": "Položka nebyla nalezena",
       "noTargetTenants": "Vyberte alespon jednoho ciloveho tenanta",
       "sourceTenantMissing": "Zdrojovy tenant nebyl nalezen",
       "exportedCourseCannotBeSource": "Exportovany kurz nelze pouzit jako zdroj",
@@ -6275,7 +6278,7 @@
       "remove_email_template_language": "Odebrán jazyk e-mailové šablony",
       "send_password_reset_email": "E-mail pro reset hesla odeslán",
       "resend_password_creation_email": "E-mail pro vytvoření hesla znovu odeslán",
-      "complete_lesson": "Lekce dokončena",
+      "complete_lesson": "Položka dokončena",
       "complete_course": "Kurz dokončen",
       "complete_chapter": "Kapitola dokončena",
       "expire_certificate": "Certifikát vypršel",
@@ -6293,7 +6296,7 @@
       "automation": "Automatizace",
       "course": "Kurz",
       "chapter": "Kapitola",
-      "lesson": "Lekce",
+      "lesson": "Položka",
       "question": "Otázka",
       "news": "Novinky",
       "article": "Článek",
@@ -7071,8 +7074,8 @@
   "luma": {
     "errors": {
       "invalidBlankAnswerId": "Vygenerovaný kvíz obsahuje neplatné ID odpovědi do mezery. Zkuste kurz vygenerovat znovu.",
-      "invalidAiMentorConfiguration": "Vygenerovaná lekce AI Mentora obsahuje neplatnou konfiguraci mentora. Zkuste kurz vygenerovat znovu.",
-      "invalidAiJudgeConfiguration": "Vygenerovaná lekce AI Mentora obsahuje neplatnou konfiguraci hodnocení. Zkuste kurz vygenerovat znovu."
+      "invalidAiMentorConfiguration": "Vygenerovaná položka AI Mentora obsahuje neplatnou konfiguraci mentora. Zkuste kurz vygenerovat znovu.",
+      "invalidAiJudgeConfiguration": "Vygenerovaná položka AI Mentora obsahuje neplatnou konfiguraci hodnocení. Zkuste kurz vygenerovat znovu."
     }
   },
   "liveTraining": {
@@ -7091,15 +7094,15 @@
       "hostMustHaveTrainerRole": "Přiřazení hostitelé musí mít roli Trainer.",
       "trainerAssignmentForbidden": "Nemáte oprávnění přiřazovat trenéry.",
       "linkNotCreated": "Propojení Živé školení se nepodařilo vytvořit.",
-      "lessonAlreadyLinked": "Tato lekce již má propojený Živé školení.",
+      "lessonAlreadyLinked": "Tato položka již má propojený Živé školení.",
       "invalidLessonLinkMode": "Vyberte, zda chcete vytvořit nový Živé školení, nebo propojit existující.",
       "onlyScheduledCanBeLinked": "K lekcím lze propojit pouze naplánované Živé školení.",
-      "trainingAlreadyLinkedToLesson": "Tento Živé školení je v tomto kurzu již propojen s lekcí.",
-      "lessonOnlyTitleEditable": "Zde lze upravit pouze název lekce. Pro změnu detailů relace otevřete Živé školení.",
+      "trainingAlreadyLinkedToLesson": "Tento Živé školení je v tomto kurzu již propojen s položek.",
+      "lessonOnlyTitleEditable": "Zde lze upravit pouze název položka. Pro změnu detailů relace otevřete Živé školení.",
       "unsupportedLessonLanguage": "Tento kurz nepodporuje vybraný jazyk.",
-      "baseLanguageAssignmentRequired": "Lekce Živé školení musí být nejprve vytvořena v základním jazyce kurzu.",
+      "baseLanguageAssignmentRequired": "Položka Živé školení musí být nejprve vytvořena v základním jazyce kurzu.",
       "invalidLessonType": "Přiřazení Živé školení lze přidat pouze k lekcím Živé školení.",
-      "deleteAssignedToLesson": "Tento Živé školení je propojen s lekcí. Nejdříve smažte lekci a až potom Živé školení.",
+      "deleteAssignedToLesson": "Tento Živé školení je propojen s položek. Nejdříve smažte položku a až potom Živé školení.",
       "liveKitNotConfigured": "LiveKit není nakonfigurován.",
       "liveKitRoomNotAvailable": "Místnost LiveKit pro tuto relaci není dostupná.",
       "activeSessionUpdateForbidden": "Toto živé školení nelze během probíhající relace měnit.",
@@ -7126,7 +7129,7 @@
     },
     "learningMode": {
       "title": "Tento kurz absolvujete ve výukovém režimu",
-      "description": "Váš pokrok je sledován. Dokončené lekce se započítávají do vašeho pokroku a statistik kurzu.",
+      "description": "Váš pokrok je sledován. Dokončené položka se započítávají do vašeho pokroku a statistik kurzu.",
       "enter": "Spustit výukový režim",
       "exit": "Ukončit výukový režim"
     },
@@ -7244,9 +7247,9 @@
       "completedChapters_one": "{{count}} dokončená kapitola",
       "completedChapters_few": "{{count}} dokončené kapitoly",
       "completedChapters_other": "{{count}} dokončených kapitol",
-      "lessons_one": "{{count}} lekce",
-      "lessons_few": "{{count}} lekce",
-      "lessons_other": "{{count}} lekcí",
+      "lessons_one": "{{count}} položka",
+      "lessons_few": "{{count}} položka",
+      "lessons_other": "{{count}} položek",
       "showAllChapters": "Zobrazit všechny kapitoly (dalších {{count}})",
       "courseStatistics": "Statistiky kurzu",
       "statisticsDescription": "Přehled pokroku a zapojení účastníků",
@@ -7260,7 +7263,7 @@
         "content": "Obsah",
         "quiz": "Kvíz",
         "aiMentor": "AI mentor",
-        "lesson": "Lekce"
+        "lesson": "Položka"
       },
       "about": "O kurzu"
     },
@@ -7275,7 +7278,7 @@
       "language": "Jazyk",
       "category": "Kategorie",
       "certificate": "Certifikát",
-      "certificateDescription": "Po dokončení všech lekcí",
+      "certificateDescription": "Po dokončení všech položek",
       "configure": "Nastavit",
       "deadline": "Termín dokončení",
       "nearestDeadline": "Nejbližší termín",
@@ -7321,12 +7324,12 @@
       },
       "outlineReady": {
         "status": "Ke kontrole",
-        "description": "Nejprve schvalte strukturu. Potom AI napíše lekce.",
+        "description": "Nejprve schvalte strukturu. Potom AI napíše položka.",
         "action": "Zkontrolovat osnovu"
       },
       "outlineApproved": {
         "status": "Schváleno",
-        "description": "AI píše lekce. Objeví se zde ke kontrole."
+        "description": "AI píše položka. Objeví se zde ke kontrole."
       },
       "approvedNotApplied": {
         "status": "Zatím nepoužito",
@@ -7355,7 +7358,7 @@
       },
       "generating": {
         "status": "Dokončování návrhu",
-        "description": "Než tuto verzi zkontrolujete, počkejte, až budou hotové všechny lekce."
+        "description": "Než tuto verzi zkontrolujete, počkejte, až budou hotové všechny položka."
       },
       "discarded": {
         "status": "Zahozeno",
@@ -7367,9 +7370,9 @@
       "retry": "Zkusit znovu",
       "heading": "Navrhované změny",
       "outlineHeading": "Osnova kurzu",
-      "lessonCount": "Lekce: {{count}}",
-      "lessonCount_one": "Lekce: {{count}}",
-      "lessonCount_other": "Lekce: {{count}}"
+      "lessonCount": "Položka: {{count}}",
+      "lessonCount_one": "Položka: {{count}}",
+      "lessonCount_other": "Položka: {{count}}"
     },
     "reviewMode": {
       "requestChanges": "Požádat o změny",
@@ -7382,13 +7385,13 @@
       "summaryLine_other": "Změny: {{count}} · nic se neuloží, dokud změny nepoužijete",
       "previously": "Dříve: {{value}}",
       "applyingToast": "Změny se používají. Osnova se za chvíli aktualizuje.",
-      "outlineApprovedToast": "Osnova schválena. AI píše lekce.",
+      "outlineApprovedToast": "Osnova schválena. AI píše položka.",
       "discardedToast": "Změny zahozeny. Kurz nebyl změněn.",
-      "outlineLessonPending": "Tato lekce bude napsána po schválení osnovy.",
+      "outlineLessonPending": "Tato položka bude napsána po schválení osnovy.",
       "qualityNotes": "Poznámky ke kvalitě: {{count}}",
       "summaryLine": "Změny: {{count}} · nic se neuloží, dokud změny nepoužijete",
       "outlineTitle": "Zkontrolovat osnovu kurzu",
-      "outlineHint": "Před tvorbou lekcí zkontrolujte strukturu.",
+      "outlineHint": "Před tvorbou položek zkontrolujte strukturu.",
       "detailView": {
         "form": "Navrhovaná verze",
         "changes": "Co se změnilo"
@@ -7412,13 +7415,13 @@
       "pendingHint": "Nerozhodnuté změny: {{count}}. Zůstanou v chatu na později.",
       "courseDetails": "Podrobnosti kurzu",
       "chapterBreadcrumb": "Kapitola {{number}}",
-      "lessonBreadcrumb": "Kapitola {{chapter}} · Lekce {{lesson}}",
+      "lessonBreadcrumb": "Kapitola {{chapter}} · Položka {{lesson}}",
       "movedFromChapter": "Přesunuto z kapitoly {{number}}",
       "movedFromPosition": "Přesouvá se z kapitoly {{chapter}}, pozice {{position}}.",
       "chapterMovedFrom": "Přesouvá se z pozice {{position}}.",
-      "lessonRemovedNotice": "Tato lekce bude smazána. Níže je její aktuální obsah.",
-      "chapterRemovedNotice": "Tato kapitola a její lekce ({{count}}) budou smazány.",
-      "noChanges": "Tato lekce nemá žádné změny.",
+      "lessonRemovedNotice": "Tato položka bude smazána. Níže je její aktuální obsah.",
+      "chapterRemovedNotice": "Tato kapitola a její položka ({{count}}) budou smazány.",
+      "noChanges": "Tato položka nemá žádné změny.",
       "titleOnly": "Mění se pouze název.",
       "proposedVersion": "Navrhovaná verze",
       "courseTitle": "Název kurzu",
@@ -7426,10 +7429,10 @@
       "sharedChanges": "Tento návrh obsahuje i další změny ({{count}}); rozhoduje se o nich společně.",
       "requiresOthers": "Přijetí zahrne i požadované změny ({{count}}).",
       "undoDecision": "Vrátit",
-      "selectPrompt": "Vyberte kapitolu nebo lekci a zobrazte změny.",
+      "selectPrompt": "Vyberte kapitolu nebo položku a zobrazte změny.",
       "changedBlocks": "Změněné bloky: {{count}}",
       "unchangedBlocks": "Nezměněné bloky: {{count}}",
-      "noContent": "Tato lekce nemá obsah.",
+      "noContent": "Tato položka nemá obsah.",
       "viewMode": "Zobrazení porovnání",
       "passScore": "Hranice úspěšnosti",
       "attempts": "Pokusy",
@@ -7539,8 +7542,8 @@
         "chapters": "Kapitoly v návrhu: {{count}}",
         "iteration": "Průchod {{count}}"
       },
-      "planningLessons": "Plánování lekcí…",
-      "writingLesson": "Psaní lekce…",
+      "planningLessons": "Plánování položek…",
+      "writingLesson": "Psaní položka…",
       "distinctTaskLabel": "{{label}} · {{number}}",
       "readingSources": "Čtení vašich zdrojů…",
       "creatingVisual": "Vytváření obrázku…",
@@ -7639,13 +7642,13 @@
       "back": "Zpět"
     },
     "scope": {
-      "lessonCount": "Lekce: {{count}}",
+      "lessonCount": "Položka: {{count}}",
       "innerSelected": "Vybráno: {{count}}",
       "label": "Cíl",
       "entireCourse": "Celý kurz",
       "choose": "Vyberte, co změnit",
       "selected": "Vybráno: {{count}}",
-      "description": "Ponechte „Celý kurz“ pro práci s celým kurzem, nebo vyberte kapitoly a lekce, které chcete změnit.",
+      "description": "Ponechte „Celý kurz“ pro práci s celým kurzem, nebo vyberte kapitoly a položka, které chcete změnit.",
       "exactOutlineHint": "Přesná osnova v Možnostech nahradí cíl kurzu.",
       "empty": "Tento kurz zatím nemá kapitoly.",
       "selectBlock": "Vybrat blok {{number}} z {{title}}",
@@ -7696,7 +7699,7 @@
       "economy": "Úsporná · rychlejší koncept",
       "balanced": "Vyvážená · doporučená",
       "exactHint": "AI vyplní strukturu bez změny jejího pořadí.",
-      "outlineRequired": "Před odesláním přidejte název každé kapitole a lekci v přesné osnově."
+      "outlineRequired": "Před odesláním přidejte název každé kapitole a položku v přesné osnově."
     },
     "livePreview": {
       "label": "Živý náhled",
@@ -7707,7 +7710,7 @@
       "untitled": "Náhled konceptu",
       "previewInCurriculum": "Náhled v osnově kurzu",
       "exitToChat": "Zpět do chatu",
-      "contentPending": "Obsah této lekce ještě nebyl vygenerován.",
+      "contentPending": "Obsah této položka ještě nebyl vygenerován.",
       "readOnly": "Náhled konceptu je do použití pouze pro čtení."
     },
     "openWorkspace": "Upravit pomocí AI",
@@ -7730,16 +7733,16 @@
       "planStepCount_one": "Krok: {{count}}",
       "planStepCount_other": "Kroky: {{count}}",
       "stepsComplete": "Dokončeno {{completed}} z {{total}}",
-      "lessonsProgress": "Dokončeno {{completed}} z {{total}} lekcí",
-      "chapterPlanningProgress": "Plánování podrobností lekcí · naplánováno {{completed}} z {{total}} kapitol",
-      "chapterLessonsProgress": "V této kapitole dokončeno {{completed}} z {{total}} lekcí",
-      "chapterLessonCount": "{{count}} lekcí",
-      "chapterLessonCount_one": "{{count}} lekce",
-      "chapterLessonCount_few": "{{count}} lekce",
-      "chapterLessonCount_other": "{{count}} lekcí",
+      "lessonsProgress": "Dokončeno {{completed}} z {{total}} položek",
+      "chapterPlanningProgress": "Plánování podrobností položek · naplánováno {{completed}} z {{total}} kapitol",
+      "chapterLessonsProgress": "V této kapitole dokončeno {{completed}} z {{total}} položek",
+      "chapterLessonCount": "{{count}} položek",
+      "chapterLessonCount_one": "{{count}} položka",
+      "chapterLessonCount_few": "{{count}} položka",
+      "chapterLessonCount_other": "{{count}} položek",
       "chapterContext": "Kapitola: {{chapter}}",
       "chapterLessonContext": "{{chapter}} · {{lesson}}",
-      "moreLessonsRunning": "+{{count}} dalších lekcí se vytváří",
+      "moreLessonsRunning": "+{{count}} dalších položek se vytváří",
       "moreToolUpdates": "+{{count}} dalších kroků",
       "searchQueries": "Vyhledávací dotazy",
       "moreSearchQueries": "+{{count}} dalších dotazů",
@@ -7753,11 +7756,11 @@
       "taskKind": {
         "searchingSources": "Vyhledávání zdrojů…",
         "planningCourse": "Plánování kurzu…",
-        "checkingLesson": "Kontrola obsahu lekce…",
-        "checkingLessonPlan": "Kontrola plánu lekce…",
-        "generatingLesson": "Vytváření lekce…",
-        "revisingLesson": "Kontrola a úprava obsahu lekce…",
-        "revisingLessonPlan": "Kontrola a úprava plánu lekce…",
+        "checkingLesson": "Kontrola obsahu položka…",
+        "checkingLessonPlan": "Kontrola plánu položka…",
+        "generatingLesson": "Vytváření položka…",
+        "revisingLesson": "Kontrola a úprava obsahu položka…",
+        "revisingLessonPlan": "Kontrola a úprava plánu položka…",
         "updatingCourse": "Aktualizace kurzu…",
         "working": "Zpracování požadavku…"
       },
@@ -7828,7 +7831,7 @@
       "requiredScopeChange": "Povinné: změna rozsahu",
       "skipOptionalAsset": "Přeskočit obrázek",
       "omitFailedPodcast": "Vynechat podcast",
-      "podcastFailedTerminal": "Tento podcast se nepodařilo vytvořit. Vynechte ho a použijte lekci bez něj, nebo požádejte AI o úpravu návrhu.",
+      "podcastFailedTerminal": "Tento podcast se nepodařilo vytvořit. Vynechte ho a použijte položku bez něj, nebo požádejte AI o úpravu návrhu.",
       "requiredCannotSkip": "Toto médium je povinné a nelze ho přeskočit. Pokud ho nelze vytvořit, požádejte AI o úpravu návrhu, aby nebylo potřeba.",
       "applicationHistory": "Použité změny",
       "apply": "Použít {{id}}",
@@ -7851,16 +7854,16 @@
         "refreshed": "obnoveno",
         "needs_mapping": "vyžaduje váš výběr"
       },
-      "completed": "Zdroj {{oldId}} byl nahrazen zdrojem {{replacementId}}. Nevybrané lekce zůstaly beze změny.",
+      "completed": "Zdroj {{oldId}} byl nahrazen zdrojem {{replacementId}}. Nevybrané položka zůstaly beze změny.",
       "mappingNeeded": "Nový soubor je připravený. Než budete pokračovat, přiřaďte oddíly označené jako povinné nebo vyloučené k oddílům v novém souboru.",
       "affectedTasks": "Dotčené kroky",
       "affectedProposals": "Dotčené změny",
       "none": "Žádné",
       "mappingInstruction": "U každého oddílu vyberte odpovídající oddíl v novém souboru, nebo pravidlo odeberte. Dokud nevyřešíte všechny oddíly, nic se nezmění.",
-      "lessonTasks": "Lekce k přepsání",
-      "lessonTasksHint": "Vybrané lekce budou znovu napsány podle nového zdroje.",
-      "lessonNotEligible": "Nejdřív přiřaďte oddíly, pak vyberte tuto lekci.",
-      "lessonFallback": "Lekce {{taskId}}",
+      "lessonTasks": "Položka k přepsání",
+      "lessonTasksHint": "Vybrané položka budou znovu napsány podle nového zdroje.",
+      "lessonNotEligible": "Nejdřív přiřaďte oddíly, pak vyberte tuto položku.",
+      "lessonFallback": "Položka {{taskId}}",
       "mappingUnavailable": "Vybraný zdroj nebo náhrada již není dostupná.",
       "mappingFor": "Část {{sectionId}}",
       "sectionKind": {
@@ -7888,13 +7891,13 @@
       "mediaInvalid": "Připravená média se nepodařilo připojit k těmto změnám. Obnovte přehled změn a zkontrolujte dotčené médium.",
       "assetTooLarge": "Obrázek je příliš velký, aby šel přidat do kurzu.",
       "baselineChanged": "Kurz se od vytvoření tohoto návrhu změnil. Zkontrolujte nejnovější verzi.",
-      "blockNotFound": "Vybraná část lekce už neexistuje.",
+      "blockNotFound": "Vybraná část položka už neexistuje.",
       "dependencyCycle": "Tyto změny na sobě navzájem závisí a nelze je použít. Požádejte AI o jejich úpravu.",
       "duplicateOperation": "Stejná změna je vybraná dvakrát. Zkontrolujte výběr a zkuste to znovu.",
       "exportChanged": "Změny byly aktualizovány. Před použitím je znovu zkontrolujte.",
       "exportHashMismatch": "Změny se před použitím nepodařilo ověřit. Zkuste to znovu.",
       "exportIdentityConflict": "Tyto změny už byly odeslány. Obnovte stránku a uvidíte aktuální stav.",
-      "invalidBlockTarget": "Navržená změna už neodpovídá své lekci. Požádejte AI o aktualizaci.",
+      "invalidBlockTarget": "Navržená změna už neodpovídá své položku. Požádejte AI o aktualizaci.",
       "invalidCommand": "To se nepovedlo. Byla obnovena nejnovější verze chatu.",
       "invalidExportValue": "Některé změny obsahují hodnoty, které kurz nemůže použít. Požádejte AI o jejich aktualizaci.",
       "invalidFieldBaseline": "Pole bylo po vaší kontrole upraveno. Zkontrolujte nejnovější verzi.",
@@ -7903,9 +7906,9 @@
       "invalidReorder": "Navržené pořadí neodpovídá aktuálnímu kurzu. Požádejte AI o aktualizaci.",
       "invalidServiceResponse": "AI vrátila výsledek, který nelze použít. Zkuste to znovu.",
       "invalidSignatureType": "Navržený typ podpisu certifikátu není podporován.",
-      "lessonTypeChangeUnsupported": "Změna existující lekce na jiný typ není podporována.",
-      "mentorJudgeRequired": "Nová lekce s AI mentorem potřebuje před přidáním kritéria hodnocení.",
-      "mentorPreparationRequired": "Lekce s AI mentorem se ještě připravuje. Zkuste to za chvíli znovu.",
+      "lessonTypeChangeUnsupported": "Změna existující položka na jiný typ není podporována.",
+      "mentorJudgeRequired": "Nová položka s AI mentorem potřebuje před přidáním kritéria hodnocení.",
+      "mentorPreparationRequired": "Položka s AI mentorem se ještě připravuje. Zkuste to za chvíli znovu.",
       "missingDependency": "Některé vybrané změny potřebují další změny. Vyberte i ty a pak změny použijte.",
       "outboxUnavailable": "Změny se nepodařilo uložit. Zkuste to znovu.",
       "proposalNotReady": "Některé změny se ještě připravují. Chvíli počkejte a zkuste to znovu.",
@@ -7953,8 +7956,8 @@
         "roleplay": "Hraní role"
       },
       "impacts": {
-        "lessonSequence": "Studenti možná budou muset dokončit lekce v jiném pořadí.",
-        "videoCompletion": "Pro dokončení lekcí s videem může být vyžadováno 90 % zhlédnutí.",
+        "lessonSequence": "Studenti možná budou muset dokončit položka v jiném pořadí.",
+        "videoCompletion": "Pro dokončení položek s videem může být vyžadováno 90 % zhlédnutí.",
         "certificateValidity": "Nové certifikáty použijí navrženou platnost. Stávající certifikáty se změní jen na výslovnou žádost.",
         "existingCertificates": "Změna platnosti může ovlivnit aktivní certifikáty a průběh kurzu."
       },
@@ -7974,23 +7977,23 @@
       "educationalConcernsBody": "Přečetl(a) jsem výše uvedené obavy a přesto chci tento návrh schválit.",
       "proposedOutlineApproval": "Navržená osnova · vyžaduje schválení",
       "editProposedTitle": "Upravit navržený název",
-      "editProposedContent": "Upravit navržený obsah lekce",
+      "editProposedContent": "Upravit navržený obsah položka",
       "saveAsNewDraft": "Uložit jako nový návrh",
       "operationTypes": {
-        "lessonCreate": "Vytvořit lekci",
-        "lessonUpdate": "Upravit lekci",
-        "lessonDelete": "Smazat lekci",
-        "lessonReorder": "Přeuspořádat lekce",
+        "lessonCreate": "Vytvořit položku",
+        "lessonUpdate": "Upravit položku",
+        "lessonDelete": "Smazat položku",
+        "lessonReorder": "Přeuspořádat položka",
         "chapterCreate": "Vytvořit kapitolu",
         "chapterUpdate": "Upravit kapitolu",
         "chapterDelete": "Smazat kapitolu",
         "chapterReorder": "Přeuspořádat kapitoly",
         "metadataUpdate": "Upravit podrobnosti kurzu",
         "settingsUpdate": "Upravit nastavení kurzu",
-        "blockReplace": "Nahradit obsah lekce"
+        "blockReplace": "Nahradit obsah položka"
       },
       "unknownChange": "Změna kurzu",
-      "visualAssets": "Média lekce",
+      "visualAssets": "Média položka",
       "visualAssetsDescription": "Před použitím zkontrolujte každý obrázek a podcast. Volitelná média můžete vynechat. Povinná média je třeba schválit, případně požádejte AI o úpravu návrhu.",
       "selected": "Vybráno: {{count}}",
       "ready": "Připraveno",
@@ -8001,7 +8004,7 @@
       "purposes": {
         "podcast": "Podcast",
         "thumbnail": "Náhled",
-        "lesson": "Lekce",
+        "lesson": "Položka",
         "diagram": "Schéma",
         "avatar": "Avatar",
         "signature": "Podpis"
@@ -8011,7 +8014,7 @@
         "identified": "Identifikováno",
         "unknown": "Neznámé"
       },
-      "podcastNotReady": "Před použitím lekce musí být podcast připraven.",
+      "podcastNotReady": "Před použitím položka musí být podcast připraven.",
       "omitOptionalAsset": "Vynechat volitelný prvek {{title}}",
       "omit": "Vynechat",
       "requiredAssetNotReady": "Povinný obrázek nebo podcast není připravený. Schvalte ho nebo zopakujte v panelu aktivity, případně požádejte AI o úpravu návrhu.",
@@ -8069,7 +8072,7 @@
       "warningSummary": "Upozornění ({{count}})",
       "targetFallback": "Cíl {{id}}",
       "targetChapter": "Kapitola {{number}}: {{title}}",
-      "targetLesson": "Lekce {{chapter}}.{{lesson}}: {{title}}",
+      "targetLesson": "Položka {{chapter}}.{{lesson}}: {{title}}",
       "targetBlock": "{{lesson}} · Blok {{number}}",
       "decisionSummary": {
         "accepted": "Přijato k použití. Kurz se aktualizuje až po úspěšném použití změn.",
@@ -8090,7 +8093,7 @@
       "removeLearningOutcome": "Odebrat výsledek učení",
       "preparedThumbnailRetained": "Obsahuje novou miniaturu",
       "remove": "Odebrat",
-      "requireLessonsInSequence": "Vyžadovat lekce v pořadí",
+      "requireLessonsInSequence": "Vyžadovat položka v pořadí",
       "showQuizFeedback": "Zobrazit zpětnou vazbu kvízu",
       "requireVideoCompletion": "Vyžadovat dokončení videa",
       "applyValidityToExistingCertificates": "Použít platnost na stávající certifikáty",
@@ -8102,9 +8105,9 @@
       "preparedCertificateSignatureRetained": "Obsahuje nový podpis certifikátu",
       "photoSingleChoice": "Fotografická otázka · jedna volba",
       "photoMultipleChoice": "Fotografická otázka · více voleb",
-      "lessonTitle": "Název lekce",
-      "lessonDescription": "Popis lekce",
-      "quizLessonDescription": "Popis kvízové lekce",
+      "lessonTitle": "Název položka",
+      "lessonDescription": "Popis položka",
+      "quizLessonDescription": "Popis kvízové položka",
       "passScore": "Procento úspěšnosti (%)",
       "attemptLimit": "Limit pokusů",
       "cooldownHours": "Čekání (hodiny)",
@@ -8172,10 +8175,10 @@
       "moveChapterUp": "Přesunout kapitolu nahoru",
       "moveChapterDown": "Přesunout kapitolu dolů",
       "removeChapter": "Odebrat kapitolu",
-      "lessonTitle": "Název lekce {{number}}",
-      "lessonTitlePlaceholder": "Název lekce",
-      "lessonType": "Typ lekce",
-      "removeLesson": "Odebrat lekci"
+      "lessonTitle": "Název položka {{number}}",
+      "lessonTitlePlaceholder": "Název položka",
+      "lessonType": "Typ položka",
+      "removeLesson": "Odebrat položku"
     }
   },
   "phishing": {
@@ -8362,7 +8365,7 @@
       "apply": "Použít období",
       "period": "Období oblíbenosti: {{from}} - {{to}} (časové pásmo reportu).",
       "definition": "Oblíbenost počítá každého odpovídajícího účastníka jednou na kurz. Neaktivita vychází z poslední zaznamenané aktivity bez omezení data ve zvoleném rozsahu. Úpravy obsahu nejsou aktivitou účastníka. Bez automatické archivace.",
-      "limitation": "Aktivita zahrnuje poslední otevření kurzu, dokončení kurzů a lekcí a odeslané kvízy (i předchozí cykly učení). Starší otevření se neuchovávají, takže historická oblíbenost může být podhodnocena. Koncepty a archivované kurzy jsou vyloučeny. Kurzy bez zápisů se zobrazují pouze bez filtrů skupin, účastníků a učení. Období platí pouze pro tyto grafy; neukládá se ani neexportuje.",
+      "limitation": "Aktivita zahrnuje poslední otevření kurzu, dokončení kurzů a položek a odeslané kvízy (i předchozí cykly učení). Starší otevření se neuchovávají, takže historická oblíbenost může být podhodnocena. Koncepty a archivované kurzy jsou vyloučeny. Kurzy bez zápisů se zobrazují pouze bez filtrů skupin, účastníků a učení. Období platí pouze pro tyto grafy; neukládá se ani neexportuje.",
       "periodLabel": "Období oblíbenosti",
       "custom": "Vlastní rozsah",
       "lastDays_one": "Poslední {{count}} den",
@@ -9123,9 +9126,9 @@
       "live_training_content": "Zpráva k živému školení",
       "live_training_link": "Odkaz na živé školení",
       "create_password_link": "Odkaz pro vytvoření hesla",
-      "lessonName": "Název lekce",
+      "lessonName": "Název položka",
       "quizScore": "Výsledek kvízu (%)",
-      "lessonUrl": "Odkaz na lekci",
+      "lessonUrl": "Odkaz na položku",
       "newAnswersCount": "Nové odpovědi",
       "pendingAnswersCount": "Odpovědi čekající na hodnocení",
       "gradingQueueUrl": "Odkaz na frontu hodnocení",
@@ -9415,14 +9418,14 @@
       "guidanceNotFound": "Pokyn k hodnocení nebyl nalezen.",
       "blockingErrorNotFound": "Blokující chyba nebyla nalezena.",
       "configurationNotFound": "Konfigurace podmínek dokončení nebyla nalezena.",
-      "invalidLessonType": "Podmínky dokončení jsou dostupné pouze pro lekce s AI Mentorem."
+      "invalidLessonType": "Podmínky dokončení jsou dostupné pouze pro položka s AI Mentorem."
     }
   },
   "aiMentorConfiguration": {
     "errors": {
       "translationRequiresNonBaseLanguage": "Překlady lze upravovat pouze v jiném jazyce, než je základní jazyk kurzu.",
       "configurationNotFound": "Konfigurace AI Mentora nebyla nalezena.",
-      "invalidLessonType": "Konfigurace AI Mentora je dostupná pouze pro lekce s AI Mentorem.",
+      "invalidLessonType": "Konfigurace AI Mentora je dostupná pouze pro položka s AI Mentorem.",
       "invalidGraph": "Konfigurace AI Mentora je neplatná."
     }
   },
@@ -9439,7 +9442,7 @@
     "openSource": "Otevřít v Mentingo",
     "sourceTypes": {
       "course": "Kurz",
-      "lesson": "Lekce",
+      "lesson": "Položka",
       "user": "Uživatel",
       "group": "Skupina",
       "category": "Kategorie",
@@ -10298,7 +10301,7 @@
       "predefined": "Předdefinovaný",
       "events": {
         "login": "Přihlášení",
-        "lesson_completed": "Dokončená lekce",
+        "lesson_completed": "Dokončená položka",
         "course_completed": "Dokončený kurz",
         "quiz_completed": "Dokončený kvíz"
       },
@@ -10432,19 +10435,19 @@
         "thresholdLabels": {
           "count": {
             "login": "Počet přihlášení",
-            "lesson_completed": "Počet dokončených lekcí",
+            "lesson_completed": "Počet dokončených položek",
             "course_completed": "Počet dokončených kurzů",
             "quiz_completed": "Počet dokončených kvízů"
           },
           "streak": {
             "login": "Dny v řadě s přihlášením",
-            "lesson_completed": "Dny v řadě s dokončenou lekcí",
+            "lesson_completed": "Dny v řadě s dokončenou položek",
             "course_completed": "Dny v řadě s dokončeným kurzem",
             "quiz_completed": "Dny v řadě s dokončeným kvízem"
           },
           "time_window": {
             "login": "Přihlášení v časovém okně",
-            "lesson_completed": "Lekce dokončené v časovém okně",
+            "lesson_completed": "Položka dokončené v časovém okně",
             "course_completed": "Kurzy dokončené v časovém okně",
             "quiz_completed": "Kvízy dokončené v časovém okně"
           }
@@ -10496,10 +10499,10 @@
     "filters": {
       "status": "Stav",
       "course": "Kurz",
-      "lesson": "Lekce",
+      "lesson": "Položka",
       "student": "Student",
       "allCourses": "Všechny kurzy",
-      "allLessons": "Všechny lekce",
+      "allLessons": "Všechny položka",
       "allStudents": "Všichni studenti"
     },
     "status": {
@@ -10509,7 +10512,7 @@
     "columns": {
       "question": "Otázka",
       "course": "Kurz",
-      "lesson": "Lekce",
+      "lesson": "Položka",
       "student": "Student",
       "submittedAt": "Odesláno",
       "status": "Stav",
@@ -10702,7 +10705,7 @@
     "avatar": "Avatar",
     "avatarFor": "Avatar: {{name}}",
     "selectGroup": "Vybrat skupinu {{name}}",
-    "lessonWithTitle": "Lekce: {{title}}"
+    "lessonWithTitle": "Položka: {{title}}"
   },
   "discussionNotifications": {
     "preferences": {
@@ -11061,5 +11064,23 @@
       "private": "Soukromá událost",
       "untitled": "Událost bez názvu"
     }
+  },
+  "classroom": {
+    "title": "Online výuka",
+    "enter": "Vstoupit do třídy",
+    "attendance": "Docházka",
+    "count": "Počet položek",
+    "present": "Přítomní",
+    "absent": "Nepřítomní",
+    "pending": "Čekající",
+    "refresh": "Obnovit",
+    "export": "Export Excel",
+    "warning": "Před zahájením musí správce aktivovat LiveKit nebo plugNmeet.",
+    "empty": "Zatím neproběhla žádná online výuka.",
+    "error": "Přehled se nepodařilo načíst.",
+    "scope": "Aktuálně zapsaní účastníci. Excel obsahuje všechny návštěvy vybrané skupiny.",
+    "trainer": "Lektoři",
+    "search": "Hledat lektora",
+    "none": "Žádný lektor nenalezen."
   }
 }

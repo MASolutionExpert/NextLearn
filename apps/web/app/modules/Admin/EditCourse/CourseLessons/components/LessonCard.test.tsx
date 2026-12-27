@@ -36,7 +36,7 @@ describe("LessonCard read-only curriculum preview", () => {
     const onClickLessonCard = vi.fn();
     renderLesson(true, onClickLessonCard);
 
-    await user.click(screen.getByRole("button", { name: "Lesson: Draft lesson" }));
+    await user.click(screen.getByRole("button", { name: "Content item: Draft lesson" }));
     await user.keyboard("{Enter}");
 
     expect(onClickLessonCard).toHaveBeenCalledTimes(2);
@@ -47,7 +47,7 @@ describe("LessonCard read-only curriculum preview", () => {
     const onClickLessonCard = vi.fn();
     renderLesson(false, onClickLessonCard);
     const card = screen.getByTestId("curriculum-lesson-card-lesson-1");
-    const tooltipTrigger = screen.getByLabelText(/content for this lesson|treść tej lekcji/i);
+    const tooltipTrigger = screen.getByLabelText(/This item hasn’t been generated|Ten materiał/i);
 
     await user.click(card);
     card.focus();
@@ -57,13 +57,13 @@ describe("LessonCard read-only curriculum preview", () => {
     expect(card).toHaveAttribute("aria-disabled", "true");
     expect(onClickLessonCard).not.toHaveBeenCalled();
     expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      /content for this lesson|treść tej lekcji/i,
+      /This item hasn’t been generated|Ten materiał/i,
     );
 
     await user.unhover(tooltipTrigger);
     tooltipTrigger.focus();
     expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      /content for this lesson|treść tej lekcji/i,
+      /This item hasn’t been generated|Ten materiał/i,
     );
   });
 });

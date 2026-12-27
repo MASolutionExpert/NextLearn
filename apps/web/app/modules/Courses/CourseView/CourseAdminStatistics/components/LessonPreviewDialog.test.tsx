@@ -61,7 +61,7 @@ describe("statistics task description", () => {
     expect(button).toBeEnabled();
     await userEvent.click(button);
     expect(
-      screen.getByText("No task description has been added to this lesson."),
+      screen.getByText("No task description has been added to this content item."),
     ).toBeInTheDocument();
   });
 

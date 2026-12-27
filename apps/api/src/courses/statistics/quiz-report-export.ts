@@ -17,7 +17,11 @@ body{font:12px "DejaVu Sans",sans-serif;color:#142d42}h1{font-size:19px}h2{font-
 table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px solid #d6e1ea;padding:6px;overflow-wrap:anywhere;white-space:pre-wrap;text-align:start}thead{background:#e5f1f3}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f6fafb}
 </style><h1>${escape(report.title)}</h1>${report.sections.map((s) => `<h2>${escape(s.title)}</h2><table><thead><tr>${s.columns.map((c) => `<th>${escape(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((r) => `<tr>${r.map((v) => `<td><bdi>${escape(v)}</bdi></td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}</html>`;
 }
-export async function exportQuizReport(report: Report, format: "xlsx" | "pdf") {
+export async function exportQuizReport(
+  report: Report,
+  format: "xlsx" | "pdf",
+  filename: "quiz-report" | "attendance" = "quiz-report",
+) {
   if (format === "xlsx") {
     const sheets: SheetData[] = report.sections.map((s) => [
       [{ value: report.title, type: String, fontWeight: "bold" }],
@@ -37,7 +41,7 @@ export async function exportQuizReport(report: Report, format: "xlsx" | "pdf") {
     });
     return new StreamableFile(buffer, {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      disposition: 'attachment; filename="quiz-report.xlsx"',
+      disposition: `attachment; filename="${filename}.xlsx"`,
     });
   }
   const browser = await puppeteer.launch({

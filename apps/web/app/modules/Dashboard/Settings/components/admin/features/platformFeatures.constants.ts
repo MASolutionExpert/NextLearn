@@ -92,7 +92,6 @@ export const PLATFORM_FEATURES: PlatformFeatureDefinition[] = [
     descriptionKey: "adminPreferences.field.liveTrainingDescription",
     tooltipKey: "adminPreferences.field.liveTrainingTooltip",
     iconName: "Calendar",
-    requiredIntegration: { envGroupId: "liveTraining", service: "livekit" },
     switchTestId: SETTINGS_PAGE_HANDLES.LIVE_TRAINING_SWITCH,
   },
   {

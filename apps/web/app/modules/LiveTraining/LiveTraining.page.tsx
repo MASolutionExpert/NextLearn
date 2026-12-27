@@ -120,7 +120,7 @@ function LiveTrainingContent({ id }: { id: string }) {
     id,
     language,
   );
-  const { data: liveKitConfigured } = useLiveKitConfigured();
+  const { data: liveKitConfigured, isPending: checkingProvider } = useLiveKitConfigured();
   const isOnlineDeliveryAvailable = Boolean(liveKitConfigured?.enabled);
   const { mutateAsync: deleteLiveTraining, isPending: isDeleting } = useDeleteLiveTraining();
   const { mutateAsync: updateLiveTraining, isPending: isUpdating } = useUpdateLiveTraining();
@@ -330,7 +330,7 @@ function LiveTrainingContent({ id }: { id: string }) {
   }, [handleRemoteSessionEnded, id]);
 
   useEffect(() => {
-    if (!isRoomRoute || hasAttemptedRoomJoin || meetingCredentials) return;
+    if (checkingProvider || !isRoomRoute || hasAttemptedRoomJoin || meetingCredentials) return;
     if (!id || !liveTraining || !visibleActions) return;
 
     if (!visibleActions.canShowJoin) {
@@ -343,6 +343,7 @@ function LiveTrainingContent({ id }: { id: string }) {
       .then(setMeetingCredentials)
       .catch(() => navigate(`/live-training/${id}`, { replace: true }));
   }, [
+    checkingProvider,
     hasAttemptedRoomJoin,
     id,
     isRoomRoute,

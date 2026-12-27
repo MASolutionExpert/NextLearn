@@ -88,6 +88,28 @@ describe("LessonItem", () => {
     accessState.isPreviewMode = false;
   });
 
+  it("opens the authenticated room without embedding credentials", () => {
+    renderLesson({
+      lesson: createLesson({
+        type: LESSON_TYPES.LIVE_TRAINING,
+        liveTrainingId: "session-training",
+      }),
+    });
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "href",
+      "/live-training/session-training/room",
+    );
+  });
+  it("keeps a locked classroom inaccessible", () => {
+    renderLesson({
+      lesson: createLesson({
+        type: LESSON_TYPES.LIVE_TRAINING,
+        liveTrainingId: "session-training",
+        hasAccess: false,
+      }),
+    });
+    expectLessonToBeBlocked();
+  });
   it("links an accessible lesson for an enrolled learner", () => {
     renderLesson();
 

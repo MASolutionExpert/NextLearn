@@ -67,6 +67,10 @@ export const CourseChapter = ({ chapter }: CourseChapterProps) => {
   const lessons = useMemo(() => chapter?.lessons || [], [chapter?.lessons]);
 
   const navigate = useNavigate();
+  const roomPath = (item?: Lesson) =>
+    currentUser && item?.type === "live_training" && item.liveTrainingId
+      ? "/live-training/" + item.liveTrainingId + "/room"
+      : null;
 
   const hasPublicVisitorLessonAccess = (lesson: Lesson) =>
     Boolean(isPublicVisitor && chapter.isFreemium && lesson.type === "content");
@@ -93,7 +97,9 @@ export const CourseChapter = ({ chapter }: CourseChapterProps) => {
 
     const lessonToPlay = firstInProgressLesson ?? firstNotStartedLesson ?? accessibleLessons[0].id;
 
-    return navigate(`lesson/${lessonToPlay}`);
+    return navigate(
+      roomPath(accessibleLessons.find((x) => x.id === lessonToPlay)) ?? `lesson/${lessonToPlay}`,
+    );
   };
 
   const chapterNumber = formatNumberToTwoDigits(chapter.displayOrder);
@@ -116,7 +122,7 @@ export const CourseChapter = ({ chapter }: CourseChapterProps) => {
             />
           </span>
           <span className="flex min-w-0 flex-1 flex-col gap-y-mds-4">
-            <span className="font-mds-display text-base font-semibold text-mds-text md:text-xl">
+            <span className="font-mds-display [overflow-wrap:anywhere] text-base font-semibold text-mds-text md:text-xl">
               {chapterNumber} · {chapter.title}
             </span>
             {chapterSummary && (
@@ -141,10 +147,14 @@ export const CourseChapter = ({ chapter }: CourseChapterProps) => {
             {lessons?.map((lesson: Lesson) => {
               if (!lesson) return null;
 
+              const room = roomPath(lesson);
+              const hostAccess = Boolean(room && (isAdminExperience || !enrolled));
               const publicVisitorLessonAccess = hasPublicVisitorLessonAccess(lesson);
               const lessonWithPublicAccess = {
                 ...lesson,
-                hasAccess: isPublicVisitor ? publicVisitorLessonAccess : Boolean(lesson.hasAccess),
+                hasAccess: isPublicVisitor
+                  ? publicVisitorLessonAccess
+                  : hostAccess || Boolean(lesson.hasAccess),
               };
 
               const hasCourseLearningAccess =
@@ -152,11 +162,15 @@ export const CourseChapter = ({ chapter }: CourseChapterProps) => {
                 (!isPublicVisitor && (chapter.isFreemium || enrolled || isCourseStudentModeActive));
 
               const canOpenLesson =
+                hostAccess ||
                 (isPreviewMode && !isPublicVisitor) ||
                 (hasCourseLearningAccess && lessonWithPublicAccess.hasAccess);
 
               const lessonRow = canOpenLesson ? (
-                <Link to={`/course/${courseSlug}/lesson/${lesson.id}`} className="min-w-0 flex-1">
+                <Link
+                  to={room ?? `/course/${courseSlug}/lesson/${lesson.id}`}
+                  className="min-w-0 flex-1"
+                >
                   <CourseChapterLesson
                     lesson={lessonWithPublicAccess}
                     allowPreviewAccess={!isPublicVisitor}

@@ -448,6 +448,12 @@ export class CourseService {
     return this.courseStatisticsService.getStudentsProgress(query, currentUser);
   }
 
+  async attendance(
+    opts: import("src/courses/statistics/attendance").AttendanceOptions,
+    user: CurrentUserType,
+  ) {
+    return this.courseStatisticsService.attendance(opts, user);
+  }
   async quizReport(
     opts: import("src/courses/statistics/quiz-report").ReportOptions,
     user: CurrentUserType,

@@ -213,6 +213,37 @@ export class CourseStatisticsController {
     return new PaginatedResponse(studentsProgression);
   }
 
+  @Get(":courseId/statistics/attendance")
+  @Header("Cache-Control", "private, no-store")
+  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @Validate({
+    request: [
+      { type: "param", name: "courseId", schema: UUIDSchema },
+      { type: "query", name: "sessionId", schema: Type.Optional(UUIDSchema) },
+      { type: "query", name: "language", schema: supportedLanguagesSchema },
+      { type: "query", name: "groupId", schema: Type.Optional(UUIDSchema) },
+      {
+        type: "query",
+        name: "format",
+        schema: Type.Optional(Type.Literal("xlsx")),
+      },
+    ],
+  })
+  async attendance(
+    @Param("courseId") courseId: UUIDType,
+    @Query("sessionId") sessionId: UUIDType | undefined,
+    @Query("language") language: SupportedLanguages,
+    @Query("groupId") groupId: UUIDType | undefined,
+    @Query("format") format: "xlsx" | undefined,
+    @CurrentUser() user: CurrentUserType,
+  ) {
+    const report = await this.courseService.attendance(
+      { courseId, sessionId, language, groupId },
+      user,
+    );
+    if (format && report.sections.length) return exportQuizReport(report, format, "attendance");
+    return new BaseResponse(report);
+  }
   @Get(":courseId/statistics/quiz-report/:lessonId")
   @Header("Cache-Control", "private, no-store")
   @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)

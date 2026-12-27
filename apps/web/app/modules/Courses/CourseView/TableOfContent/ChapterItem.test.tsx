@@ -81,7 +81,7 @@ describe("ChapterItem", () => {
 
     expect(screen.getByText("Statistical Analysis")).toBeInTheDocument();
     expect(screen.getByText("1 h 30 min")).toBeInTheDocument();
-    expect(screen.getByText("3 lessons")).toBeInTheDocument();
+    expect(screen.getByText("3 content items")).toBeInTheDocument();
     expect(screen.getByText("2/3")).toBeInTheDocument();
     expect(container.querySelectorAll(".bg-primary-700")).toHaveLength(3);
     expect(container.querySelectorAll(".bg-primary-100")).toHaveLength(1);
