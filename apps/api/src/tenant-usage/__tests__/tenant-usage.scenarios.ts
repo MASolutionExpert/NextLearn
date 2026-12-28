@@ -65,7 +65,6 @@ export const FEATURE_USAGE_KINDS = {
   LOGIN: "login",
   ACTIVITY: "activity",
   PLUGIN_SECRET: "pluginSecret",
-  MARKETPLACE_COURSES: "marketplaceCourses",
 } as const;
 
 export const FEATURE_USAGE_SCENARIOS = [
@@ -189,26 +188,6 @@ export const FEATURE_USAGE_SCENARIOS = [
       usageCount: 0,
       isInUse: false,
       isAvailable: false,
-    },
-  },
-  {
-    behaviour: "counts courses added from a connected content marketplace",
-    usage: { kind: FEATURE_USAGE_KINDS.MARKETPLACE_COURSES, courseCount: 2 },
-    expectedFeature: {
-      feature: TENANT_USAGE_FEATURES.CONTENT_MARKETPLACE_PLUGIN,
-      usageCount: 2,
-      isInUse: true,
-      isAvailable: true,
-    },
-  },
-  {
-    behaviour: "shows a connected content marketplace without new courses as unused",
-    usage: { kind: FEATURE_USAGE_KINDS.PLUGIN_SECRET, secretName: "CONTENT_MARKETPLACE_API_KEY" },
-    expectedFeature: {
-      feature: TENANT_USAGE_FEATURES.CONTENT_MARKETPLACE_PLUGIN,
-      usageCount: 0,
-      isInUse: false,
-      isAvailable: true,
     },
   },
 ];

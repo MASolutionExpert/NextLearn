@@ -65,5 +65,4 @@ export type TenantUsageSources = {
   enabledAutomations: CountLookup;
   liveTrainingSessions: CountLookup;
   pluginSecrets: LabeledCountLookup;
-  marketplaceCoursesAdded: CountLookup;
 };

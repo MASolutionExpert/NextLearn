@@ -22,7 +22,7 @@ import type { SupportedLanguages } from "@repo/shared";
 import type { Pagination } from "src/common";
 import type { CurrentUserType } from "src/common/types/current-user.type";
 
-/** Lists the selected tenant's courses, and their outlines, for external catalogs such as the content marketplace. */
+/** Lists the selected tenant's courses, and their outlines, for external catalogs. */
 @Injectable()
 export class IntegrationCourseCatalogService {
   constructor(

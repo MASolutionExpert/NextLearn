@@ -45,7 +45,6 @@ export const LEGACY_FLAT_OUTBOX_PAYLOAD_FIELDS: Readonly<Record<string, string>>
   NotificationEvent: "notificationData",
   AutomationEmailDeliveryRequestedEvent: "emailDeliveryRequestData",
   NativeArchiveImportFinishedEvent: "importFinishedData",
-  ContentMarketplaceCourseCopiedEvent: "courseCopiedData",
   CourseDuplicatedEvent: "courseDuplicatedData",
   CourseTransferRequestedEvent: "transferRequestData",
   CourseTransferVideoMetadataRequestedEvent: "videoMetadataRequestData",

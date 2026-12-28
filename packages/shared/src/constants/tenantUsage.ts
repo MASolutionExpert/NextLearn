@@ -30,7 +30,6 @@ export const TENANT_USAGE_FEATURES = {
   LEARNING_PATHS: "learning_paths",
   PHISHING_PLUGIN: "phishing_plugin",
   COMPETENCIES_PLUGIN: "competencies_plugin",
-  CONTENT_MARKETPLACE_PLUGIN: "content_marketplace_plugin",
 } as const;
 
 export type TenantUsageFeature = (typeof TENANT_USAGE_FEATURES)[keyof typeof TENANT_USAGE_FEATURES];
@@ -39,7 +38,6 @@ export type TenantUsageFeature = (typeof TENANT_USAGE_FEATURES)[keyof typeof TEN
 export const TENANT_USAGE_PLUGIN_FEATURES = [
   TENANT_USAGE_FEATURES.PHISHING_PLUGIN,
   TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN,
-  TENANT_USAGE_FEATURES.CONTENT_MARKETPLACE_PLUGIN,
 ] as const satisfies TenantUsageFeature[];
 
 export type TenantUsagePluginFeature = (typeof TENANT_USAGE_PLUGIN_FEATURES)[number];

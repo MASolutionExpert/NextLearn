@@ -104,7 +104,6 @@ export const routeAccessConfig = createRouteConfig({
   phishing: { anyOf: [PERMISSIONS.PHISHING_MANAGE, PERMISSIONS.PHISHING_REPORT_READ] },
   "phishing/new": { allOf: [PERMISSIONS.PHISHING_MANAGE, PERMISSIONS.COURSE_ENROLLMENT] },
   "phishing/:id": { allOf: [PERMISSIONS.PHISHING_REPORT_READ] },
-  "content-marketplace": { allOf: [PERMISSIONS.CONTENT_MARKETPLACE_BROWSE] },
   "quiz-grading": QUIZ_GRADING_ACCESS,
   "quiz-grading/:answerId": QUIZ_GRADING_ACCESS,
   "auth/login": PUBLIC,

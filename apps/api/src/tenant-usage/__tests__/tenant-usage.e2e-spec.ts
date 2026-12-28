@@ -3,7 +3,6 @@ import { inArray } from "drizzle-orm";
 import request from "supertest";
 import { match } from "ts-pattern";
 
-import { CONTENT_MARKETPLACE_ENV } from "src/content-marketplace/content-marketplace.constants";
 import { EnvService } from "src/env/services/env.service";
 import { McpToolUsageRepository } from "src/mcp/mcp-tool-usage.repository";
 import { DB, DB_ADMIN } from "src/storage/db/db.providers";
@@ -12,8 +11,6 @@ import { tenants } from "src/storage/schema";
 import { createE2ETest } from "../../../test/create-e2e-test";
 import { createActivityLogFactory } from "../../../test/factory/activity-log.factory";
 import { createAssistantConversationFactory } from "../../../test/factory/assistant-conversation.factory";
-import { createContentMarketplaceLineageFactory } from "../../../test/factory/content-marketplace-lineage.factory";
-import { createCourseFactory } from "../../../test/factory/course.factory";
 import { createMcpToolUsageDayFactory } from "../../../test/factory/mcp-tool-usage.factory";
 import { createSecretFactory } from "../../../test/factory/secret.factory";
 import { issueIntegrationKey } from "../../../test/helpers/integration-keys";
@@ -114,18 +111,6 @@ describe("Tenant usage (e2e)", () => {
         .with({ kind: FEATURE_USAGE_KINDS.PLUGIN_SECRET }, ({ secretName }) =>
           createSecretFactory(app.get(EnvService)).create({ name: secretName }),
         )
-        .with({ kind: FEATURE_USAGE_KINDS.MARKETPLACE_COURSES }, async ({ courseCount }) => {
-          await createSecretFactory(app.get(EnvService)).create({
-            name: CONTENT_MARKETPLACE_ENV.API_KEY,
-          });
-
-          for (let courseIndex = 0; courseIndex < courseCount; courseIndex++) {
-            const course = await createCourseFactory(context.db).create({ authorId: user.id });
-            await createContentMarketplaceLineageFactory(context.db).create({
-              courseId: course.id,
-            });
-          }
-        })
         .exhaustive(),
     );
   };

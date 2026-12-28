@@ -22,7 +22,6 @@ export const ANNOUNCEMENT_SOURCE_TYPES = {
   FORUM: "forum",
   VOICE_USAGE: "voice_usage",
   TENANT_USER_CAPACITY: "tenant_user_capacity",
-  CONTENT_MARKETPLACE_COURSE_UPDATE: "content_marketplace_course_update",
 } as const;
 
 export type AnnouncementSourceType =

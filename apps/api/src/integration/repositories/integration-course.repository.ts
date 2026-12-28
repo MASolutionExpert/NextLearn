@@ -11,7 +11,7 @@ import { categories, chapters, courses, lessons } from "src/storage/schema";
 import type { IntegrationCoursesQuery } from "../integration-course.types";
 import type { LessonTypes, SupportedLanguages } from "@repo/shared";
 
-/** Reads the courses of the tenant selected by the integration key, for catalogs such as the content marketplace. */
+/** Reads the courses of the tenant selected by the integration key, for catalogs. */
 @Injectable()
 export class IntegrationCourseRepository {
   constructor(

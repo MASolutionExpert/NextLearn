@@ -22,11 +22,11 @@ export const FOREIGN_TENANT_JOB_CASES: Array<{ endpoint: JobEndpoint }> = [
 ];
 
 export const ARCHIVED_COURSE = {
-  title: "Marketplace Algebra",
-  description: "Course published to the content marketplace",
+  title: "Integration Algebra",
+  description: "Course for archive transfer",
   thumbnailS3Key: null,
 } as const;
 
-export const ARCHIVED_COURSE_DOWNLOAD_FILENAME = "marketplace-algebra.zip";
+export const ARCHIVED_COURSE_DOWNLOAD_FILENAME = "integration-algebra.zip";
 
 export const UNKNOWN_JOB_ID = "999999999";

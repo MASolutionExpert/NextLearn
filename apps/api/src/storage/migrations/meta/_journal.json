@@ -2066,6 +2066,13 @@
       "when": 1798282908432,
       "tag": "0294_quiz_grade_revisions",
       "breakpoints": true
+    },
+    {
+      "idx": 295,
+      "version": "7",
+      "when": 1798431278000,
+      "tag": "0295_retire_course_catalog",
+      "breakpoints": true
     }
   ]
 }

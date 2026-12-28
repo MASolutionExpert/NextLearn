@@ -23,7 +23,6 @@ import { PageWrapper } from "~/components/PageWrapper/PageWrapper";
 import { CreateCourseWithAiLink } from "~/modules/Admin/AddCourse/components/CreateCourseWithAiLink";
 import { ADD_COURSE_PATH } from "~/modules/Admin/AddCourse/utils/addCourseOrigin";
 import { CourseBulkActions } from "~/modules/Admin/Courses/components/CourseBulkActions";
-import { ContentMarketplaceLink } from "~/modules/ContentMarketplace/components/ContentMarketplaceLink";
 import {
   COURSES_VIEW_ACTIONS_CLASS_NAME,
   CoursesViewToggle,
@@ -137,7 +136,6 @@ const CoursesTableView = () => {
           headingTestId={COURSES_PAGE_HANDLES.HEADING}
           actions={
             <>
-              <ContentMarketplaceLink />
               <div className={COURSES_VIEW_ACTIONS_CLASS_NAME}>
                 <CoursesViewToggle active={COURSES_VIEWS.TABLE} className="bg-white shadow-none" />
                 {aiAvailable && <CreateCourseWithAiLink />}

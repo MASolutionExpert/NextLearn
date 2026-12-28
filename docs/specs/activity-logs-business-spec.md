@@ -27,7 +27,7 @@ The main workflow is investigation: an admin opens Activity Logs, identifies the
 - Record successful single-course and bulk-course deletions, including enough course context to investigate hard-deleted courses later.
 - Track who created, edited, published, archived, restored, or deleted an email template, and when a translation language was added or removed.
 - Audit automation creation (including workflow templates), draft saves and edits, publication/application, activation, deactivation, duplication, archiving, deletion, and simulation.
-- Track who exported or imported a course or learning path as a NextLearn package, including integration exports and content-marketplace imports.
+- Track who exported or imported a course or learning path as a NextLearn package, including integration exports.
 - Preserve actor identity, actor role, timestamp, action type, resource type, and resource reference where the source event provides it.
 
 ## End-User Value
@@ -48,7 +48,7 @@ When supported domain events happen elsewhere in NextLearn, the activity-log han
 
 Email-template changes appear with the administrator, template name, and action. Editing details show before and after values for changed localized names, subjects, and content, alongside the affected fields and languages. Publishing one template also records the automatic archive of the previously active template. Administrators can add translations in supported languages and remove a saved non-base translation; removal clears that language's name, subject, and content after confirmation.
 
-Package export and import entries are recorded only after the background job succeeds: an export once the package is built and stored, an import once its content is saved. Failed or abandoned jobs are not logged. The entry points at the exported or imported course or learning path, and its details show only what the resource itself does not: exports note when an integration key pre-authorized them, and imports show the import mode (copy or sync), plus the archive's source (such as the content marketplace), that the content already existed, and the created or reused courses of a learning path, each only when it applies.
+Package export and import entries are recorded only after the background job succeeds: an export once the package is built and stored, an import once its content is saved. Failed or abandoned jobs are not logged. The entry points at the exported or imported course or learning path, and its details show only what the resource itself does not: exports note when an integration key pre-authorized them, and imports show the import mode (copy or sync), plus the archive's source, that the content already existed, and the created or reused courses of a learning path, each only when it applies.
 
 Automation entries preserve the workflow name at the time of the action, including after deletion. Draft saves show actual changes to metadata and workflow definitions, while publication/application and activation retain the applied definition and execution-version changes. Changes saved as part of Apply are included in its single publication/application entry; only an explicit Save draft action produces a draft-save entry. Template-based creation and duplication retain their source context. Simulation entries summarize outcomes, issue codes, and counts without recording sample inputs or rendered emails; unsaved simulations have no resource ID. Automatic execution and delivery outcomes are available in automation run history.
 

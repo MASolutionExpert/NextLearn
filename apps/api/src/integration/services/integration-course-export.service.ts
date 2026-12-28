@@ -19,8 +19,8 @@ import type {
 } from "src/native-archive/native-archive.types";
 
 /**
- * Exports courses of the tenant selected by X-Tenant-Id as native archives, for external catalogs
- * such as the content marketplace. The key owner lives in the managing tenant, so access is checked
+ * Exports courses of the tenant selected by X-Tenant-Id as native archives, for external catalogs.
+ * The key owner lives in the managing tenant, so access is checked
  * here against the key instead of against the owner's roles in the selected tenant.
  */
 @Injectable()

@@ -15006,10 +15006,6 @@
                   "type": "string"
                 },
                 {
-                  "const": "content_marketplace_course_update",
-                  "type": "string"
-                },
-                {
                   "const": "new_public_course",
                   "type": "string"
                 }
@@ -15178,10 +15174,6 @@
                 },
                 {
                   "const": "tenant_user_capacity",
-                  "type": "string"
-                },
-                {
-                  "const": "content_marketplace_course_update",
                   "type": "string"
                 },
                 {
@@ -16170,10 +16162,6 @@
                 },
                 {
                   "const": "tenant_user_capacity",
-                  "type": "string"
-                },
-                {
-                  "const": "content_marketplace_course_update",
                   "type": "string"
                 },
                 {
@@ -25936,153 +25924,6 @@
         ]
       }
     },
-    "/api/integration/tenants/{tenantId}/plugins/content-marketplace": {
-      "put": {
-        "operationId": "IntegrationContentMarketplaceController_saveContentMarketplaceConnection",
-        "summary": "Connect a tenant to the content marketplace",
-        "description": "Atomically saves the content marketplace plugin origin and API key, encrypted for the path tenant. Retrying with the same values is safe. Requires a managing tenant key with tenant management permission.",
-        "parameters": [
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "description": "Integration API key used to authenticate every integration request.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tenantId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SaveContentMarketplaceConnectionBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SaveContentMarketplaceConnectionResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid integration API key."
-          },
-          "403": {
-            "description": "Authenticated integration key owner is not authorized."
-          }
-        },
-        "tags": [
-          "Integration"
-        ]
-      },
-      "delete": {
-        "operationId": "IntegrationContentMarketplaceController_clearContentMarketplaceConnection",
-        "summary": "Disconnect a tenant from the content marketplace",
-        "description": "Removes the content marketplace plugin values saved for the path tenant. Values that are not set are ignored, so retrying is safe. Requires a managing tenant key with tenant management permission.",
-        "parameters": [
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "description": "Integration API key used to authenticate every integration request.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tenantId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClearContentMarketplaceConnectionResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid integration API key."
-          },
-          "403": {
-            "description": "Authenticated integration key owner is not authorized."
-          }
-        },
-        "tags": [
-          "Integration"
-        ]
-      },
-      "get": {
-        "operationId": "IntegrationContentMarketplaceController_checkContentMarketplaceConnection",
-        "summary": "Verify tenant content marketplace connectivity",
-        "description": "Checks that NextLearn can authenticate to the configured content marketplace plugin and reports whether the marketplace is enabled for the tenant. Requires a managing tenant key with tenant management permission. No credentials are returned.",
-        "parameters": [
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "description": "Integration API key used to authenticate every integration request.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tenantId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CheckContentMarketplaceConnectionResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid integration API key."
-          },
-          "403": {
-            "description": "Authenticated integration key owner is not authorized."
-          }
-        },
-        "tags": [
-          "Integration"
-        ]
-      }
-    },
     "/api/integration/keys": {
       "get": {
         "operationId": "IntegrationAdminController_getKeys",
@@ -26963,293 +26804,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetLeaderboardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/content-marketplace/configuration": {
-      "get": {
-        "operationId": "ContentMarketplaceController_getContentMarketplaceAvailability",
-        "summary": "Check whether the content marketplace is available",
-        "description": "Reports whether the current tenant is connected to the content marketplace and has it enabled. Never fails because the marketplace is unreachable.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetContentMarketplaceAvailabilityResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/content-marketplace/filter-options": {
-      "get": {
-        "operationId": "ContentMarketplaceController_getContentMarketplaceFilterOptions",
-        "summary": "List content marketplace filter options",
-        "description": "Returns the categories of the published courses, for the catalog filters.",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetContentMarketplaceFilterOptionsResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/content-marketplace/listings": {
-      "get": {
-        "operationId": "ContentMarketplaceController_listContentMarketplaceListings",
-        "summary": "Browse content marketplace courses",
-        "description": "Search, filter and sort published courses and return one page with its total count. Each listing says which course the tenant copied it into, if any, and whether a newer version is available.",
-        "parameters": [
-          {
-            "name": "keyword",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "maxLength": 200,
-              "type": "string"
-            }
-          },
-          {
-            "name": "category",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minLength": 1,
-              "maxLength": 500,
-              "type": "string"
-            }
-          },
-          {
-            "name": "duration",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "anyOf": [
-                {
-                  "const": "short",
-                  "type": "string"
-                },
-                {
-                  "const": "medium",
-                  "type": "string"
-                },
-                {
-                  "const": "long",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          {
-            "name": "sortBy",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "anyOf": [
-                {
-                  "const": "recent",
-                  "type": "string"
-                },
-                {
-                  "const": "title",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 1000000,
-              "type": "integer"
-            }
-          },
-          {
-            "name": "perPage",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListContentMarketplaceListingsResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/content-marketplace/listings/{listingId}": {
-      "get": {
-        "operationId": "ContentMarketplaceController_getContentMarketplaceListing",
-        "summary": "Get a content marketplace course",
-        "description": "Returns one published content marketplace listing, with the tenant's copy of it, if any.",
-        "parameters": [
-          {
-            "name": "listingId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetContentMarketplaceListingResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/content-marketplace/listings/{listingId}/outline": {
-      "get": {
-        "operationId": "ContentMarketplaceController_getContentMarketplaceListingOutline",
-        "summary": "Preview a content marketplace course's content",
-        "description": "Returns the chapters, lessons and learning outcomes of the listing's current version, the one a copy would get. They are in the given language when the listing has it, otherwise in the course's base language. Lesson content is not included.",
-        "parameters": [
-          {
-            "name": "listingId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          },
-          {
-            "name": "language",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "default": "en",
-              "anyOf": [
-                {
-                  "const": "en",
-                  "type": "string"
-                },
-                {
-                  "const": "pl",
-                  "type": "string"
-                },
-                {
-                  "const": "de",
-                  "type": "string"
-                },
-                {
-                  "const": "lt",
-                  "type": "string"
-                },
-                {
-                  "const": "cs",
-                  "type": "string"
-                },
-                {
-                  "const": "es",
-                  "type": "string"
-                },
-                {
-                  "const": "fr",
-                  "type": "string"
-                },
-                {
-                  "const": "fa",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetContentMarketplaceListingOutlineResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/content-marketplace/listings/{listingId}/thumbnail": {
-      "get": {
-        "operationId": "ContentMarketplaceController_streamContentMarketplaceThumbnail",
-        "summary": "Get a content marketplace course thumbnail",
-        "description": "Streams the listing's thumbnail image.",
-        "parameters": [
-          {
-            "name": "listingId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        }
-      }
-    },
-    "/api/content-marketplace/listings/{listingId}/copy": {
-      "post": {
-        "operationId": "ContentMarketplaceController_copyContentMarketplaceListing",
-        "summary": "Copy a content marketplace course into the tenant",
-        "description": "Queues a native archive import that downloads the listing's current version into the current tenant, authored by the caller. Poll GET /native-archives/jobs/:jobId for the result. Copying the same listing again updates the existing copy. Also requires the course create permission.",
-        "parameters": [
-          {
-            "name": "listingId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CopyContentMarketplaceListingResponse"
                 }
               }
             }
@@ -31337,10 +30891,6 @@
                     },
                     {
                       "const": "phishing.report_read",
-                      "type": "string"
-                    },
-                    {
-                      "const": "content_marketplace.browse",
                       "type": "string"
                     },
                     {
@@ -83529,10 +83079,6 @@
                       "type": "string"
                     },
                     {
-                      "const": "content_marketplace_course_update",
-                      "type": "string"
-                    },
-                    {
                       "const": "new_public_course",
                       "type": "string"
                     }
@@ -88456,10 +88002,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -88612,10 +88154,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -93365,10 +92903,6 @@
                           "type": "string"
                         },
                         {
-                          "const": "content_marketplace_course_update",
-                          "type": "string"
-                        },
-                        {
                           "const": "new_public_course",
                           "type": "string"
                         }
@@ -93521,10 +93055,6 @@
                         },
                         {
                           "const": "tenant_user_capacity",
-                          "type": "string"
-                        },
-                        {
-                          "const": "content_marketplace_course_update",
                           "type": "string"
                         },
                         {
@@ -98299,10 +97829,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -98455,10 +97981,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -103206,10 +102728,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -103362,10 +102880,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -108113,10 +107627,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -108269,10 +107779,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -112911,10 +112417,6 @@
                 "type": "string"
               },
               {
-                "const": "content_marketplace_course_update",
-                "type": "string"
-              },
-              {
                 "const": "new_public_course",
                 "type": "string"
               }
@@ -117495,10 +116997,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -117651,10 +117149,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -122295,10 +121789,6 @@
                     "type": "string"
                   },
                   {
-                    "const": "content_marketplace_course_update",
-                    "type": "string"
-                  },
-                  {
                     "const": "new_public_course",
                     "type": "string"
                   }
@@ -126840,10 +126330,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -126996,10 +126482,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -131793,10 +131275,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -131949,10 +131427,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -136750,10 +136224,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -136906,10 +136376,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -141657,10 +141123,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -141813,10 +141275,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -146575,10 +146033,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -146731,10 +146185,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -151482,10 +150932,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -151638,10 +151084,6 @@
                       },
                       {
                         "const": "tenant_user_capacity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "content_marketplace_course_update",
                         "type": "string"
                       },
                       {
@@ -160633,10 +160075,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -160963,10 +160401,6 @@
                                             "type": "string"
                                           },
                                           {
-                                            "const": "content_marketplace_course_update",
-                                            "type": "string"
-                                          },
-                                          {
                                             "const": "new_public_course",
                                             "type": "string"
                                           }
@@ -161175,10 +160609,6 @@
                                                   },
                                                   {
                                                     "const": "tenant_user_capacity",
-                                                    "type": "string"
-                                                  },
-                                                  {
-                                                    "const": "content_marketplace_course_update",
                                                     "type": "string"
                                                   },
                                                   {
@@ -161678,10 +161108,6 @@
                                                     "type": "string"
                                                   },
                                                   {
-                                                    "const": "content_marketplace_course_update",
-                                                    "type": "string"
-                                                  },
-                                                  {
                                                     "const": "new_public_course",
                                                     "type": "string"
                                                   }
@@ -161890,10 +161316,6 @@
                                                           },
                                                           {
                                                             "const": "tenant_user_capacity",
-                                                            "type": "string"
-                                                          },
-                                                          {
-                                                            "const": "content_marketplace_course_update",
                                                             "type": "string"
                                                           },
                                                           {
@@ -162365,10 +161787,6 @@
                       "type": "string"
                     },
                     {
-                      "const": "content_marketplace_course_update",
-                      "type": "string"
-                    },
-                    {
                       "const": "new_public_course",
                       "type": "string"
                     }
@@ -162792,10 +162210,6 @@
                               "type": "string"
                             },
                             {
-                              "const": "content_marketplace_course_update",
-                              "type": "string"
-                            },
-                            {
                               "const": "new_public_course",
                               "type": "string"
                             }
@@ -163115,10 +162529,6 @@
                       "type": "string"
                     },
                     {
-                      "const": "content_marketplace_course_update",
-                      "type": "string"
-                    },
-                    {
                       "const": "new_public_course",
                       "type": "string"
                     }
@@ -163369,10 +162779,6 @@
                                                 "type": "string"
                                               },
                                               {
-                                                "const": "content_marketplace_course_update",
-                                                "type": "string"
-                                              },
-                                              {
                                                 "const": "new_public_course",
                                                 "type": "string"
                                               }
@@ -163581,10 +162987,6 @@
                                                       },
                                                       {
                                                         "const": "tenant_user_capacity",
-                                                        "type": "string"
-                                                      },
-                                                      {
-                                                        "const": "content_marketplace_course_update",
                                                         "type": "string"
                                                       },
                                                       {
@@ -164066,10 +163468,6 @@
                                       "type": "string"
                                     },
                                     {
-                                      "const": "content_marketplace_course_update",
-                                      "type": "string"
-                                    },
-                                    {
                                       "const": "new_public_course",
                                       "type": "string"
                                     }
@@ -164278,10 +163676,6 @@
                                             },
                                             {
                                               "const": "tenant_user_capacity",
-                                              "type": "string"
-                                            },
-                                            {
-                                              "const": "content_marketplace_course_update",
                                               "type": "string"
                                             },
                                             {
@@ -165028,10 +164422,6 @@
                                   "type": "string"
                                 },
                                 {
-                                  "const": "content_marketplace_course_update",
-                                  "type": "string"
-                                },
-                                {
                                   "const": "new_public_course",
                                   "type": "string"
                                 }
@@ -165375,10 +164765,6 @@
                                       "type": "string"
                                     },
                                     {
-                                      "const": "content_marketplace_course_update",
-                                      "type": "string"
-                                    },
-                                    {
                                       "const": "new_public_course",
                                       "type": "string"
                                     }
@@ -165587,10 +164973,6 @@
                                             },
                                             {
                                               "const": "tenant_user_capacity",
-                                              "type": "string"
-                                            },
-                                            {
-                                              "const": "content_marketplace_course_update",
                                               "type": "string"
                                             },
                                             {
@@ -166068,10 +165450,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -166280,10 +165658,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -166783,10 +166157,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -166995,10 +166365,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -167506,10 +166872,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -167718,10 +167080,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -168221,10 +167579,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -168433,10 +167787,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -168944,10 +168294,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -169156,10 +168502,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -169659,10 +169001,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -169871,10 +169209,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -170379,10 +169713,6 @@
                                       "type": "string"
                                     },
                                     {
-                                      "const": "content_marketplace_course_update",
-                                      "type": "string"
-                                    },
-                                    {
                                       "const": "new_public_course",
                                       "type": "string"
                                     }
@@ -170591,10 +169921,6 @@
                                             },
                                             {
                                               "const": "tenant_user_capacity",
-                                              "type": "string"
-                                            },
-                                            {
-                                              "const": "content_marketplace_course_update",
                                               "type": "string"
                                             },
                                             {
@@ -171068,10 +170394,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -171280,10 +170602,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -171783,10 +171101,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -171995,10 +171309,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -172527,10 +171837,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -172739,10 +172045,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -173242,10 +172544,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -173454,10 +172752,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -173966,10 +173260,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -174178,10 +173468,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -174661,10 +173947,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -174873,10 +174155,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -175376,10 +174654,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -175588,10 +174862,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -176099,10 +175369,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -176311,10 +175577,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -176814,10 +176076,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -177026,10 +176284,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -177537,10 +176791,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -177749,10 +176999,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -178252,10 +177498,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -178464,10 +177706,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -178975,10 +178213,6 @@
                                           "type": "string"
                                         },
                                         {
-                                          "const": "content_marketplace_course_update",
-                                          "type": "string"
-                                        },
-                                        {
                                           "const": "new_public_course",
                                           "type": "string"
                                         }
@@ -179187,10 +178421,6 @@
                                                 },
                                                 {
                                                   "const": "tenant_user_capacity",
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "const": "content_marketplace_course_update",
                                                   "type": "string"
                                                 },
                                                 {
@@ -179690,10 +178920,6 @@
                                                   "type": "string"
                                                 },
                                                 {
-                                                  "const": "content_marketplace_course_update",
-                                                  "type": "string"
-                                                },
-                                                {
                                                   "const": "new_public_course",
                                                   "type": "string"
                                                 }
@@ -179902,10 +179128,6 @@
                                                         },
                                                         {
                                                           "const": "tenant_user_capacity",
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "const": "content_marketplace_course_update",
                                                           "type": "string"
                                                         },
                                                         {
@@ -180383,10 +179605,6 @@
                       "type": "string"
                     },
                     {
-                      "const": "content_marketplace_course_update",
-                      "type": "string"
-                    },
-                    {
                       "const": "new_public_course",
                       "type": "string"
                     }
@@ -180712,10 +179930,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "content_marketplace_course_update",
-                        "type": "string"
-                      },
-                      {
                         "const": "new_public_course",
                         "type": "string"
                       }
@@ -180966,10 +180180,6 @@
                                 },
                                 {
                                   "const": "tenant_user_capacity",
-                                  "type": "string"
-                                },
-                                {
-                                  "const": "content_marketplace_course_update",
                                   "type": "string"
                                 },
                                 {
@@ -202063,10 +201273,6 @@
                               {
                                 "const": "competencies_plugin",
                                 "type": "string"
-                              },
-                              {
-                                "const": "content_marketplace_plugin",
-                                "type": "string"
                               }
                             ]
                           },
@@ -203842,95 +203048,6 @@
             "required": [
               "url",
               "expiresInSeconds"
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "SaveContentMarketplaceConnectionBody": {
-        "additionalProperties": false,
-        "type": "object",
-        "properties": {
-          "baseUrl": {
-            "minLength": 1,
-            "maxLength": 2000,
-            "type": "string"
-          },
-          "apiKey": {
-            "minLength": 32,
-            "maxLength": 256,
-            "writeOnly": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "baseUrl",
-          "apiKey"
-        ]
-      },
-      "SaveContentMarketplaceConnectionResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "tenantId": {
-                "format": "uuid",
-                "type": "string"
-              }
-            },
-            "required": [
-              "tenantId"
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "ClearContentMarketplaceConnectionResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "tenantId": {
-                "format": "uuid",
-                "type": "string"
-              }
-            },
-            "required": [
-              "tenantId"
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "CheckContentMarketplaceConnectionResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "tenantId": {
-                "format": "uuid",
-                "type": "string"
-              },
-              "reachable": {
-                "type": "boolean"
-              },
-              "enabled": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "tenantId",
-              "reachable",
-              "enabled"
             ]
           }
         },
@@ -207963,402 +207080,6 @@
               "entries",
               "currentUser",
               "nearby"
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "GetContentMarketplaceAvailabilityResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "enabled": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "enabled"
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "GetContentMarketplaceFilterOptionsResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "categories": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": [
-              "categories"
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "ListContentMarketplaceListingsResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "allOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "format": "uuid",
-                      "type": "string"
-                    },
-                    "title": {
-                      "type": "string"
-                    },
-                    "description": {
-                      "type": "string"
-                    },
-                    "locales": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "hasThumbnail": {
-                      "type": "boolean"
-                    },
-                    "versionId": {
-                      "format": "uuid",
-                      "type": "string"
-                    },
-                    "metadata": {
-                      "type": "object",
-                      "properties": {
-                        "category": {
-                          "anyOf": [
-                            {
-                              "minLength": 1,
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "durationMinutes": {
-                          "anyOf": [
-                            {
-                              "minimum": 1,
-                              "type": "integer"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "lessonCount": {
-                          "minimum": 0,
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "category",
-                        "durationMinutes",
-                        "lessonCount"
-                      ]
-                    },
-                    "updatedAt": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "title",
-                    "description",
-                    "locales",
-                    "hasThumbnail",
-                    "versionId",
-                    "metadata",
-                    "updatedAt"
-                  ]
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "copiedCourse": {
-                      "anyOf": [
-                        {
-                          "type": "object",
-                          "properties": {
-                            "id": {
-                              "format": "uuid",
-                              "type": "string"
-                            },
-                            "isOutdated": {
-                              "type": "boolean"
-                            }
-                          },
-                          "required": [
-                            "id",
-                            "isOutdated"
-                          ]
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "copiedCourse"
-                  ]
-                }
-              ]
-            }
-          },
-          "pagination": {
-            "type": "object",
-            "properties": {
-              "totalItems": {
-                "type": "number"
-              },
-              "page": {
-                "type": "number"
-              },
-              "perPage": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "totalItems",
-              "page",
-              "perPage"
-            ]
-          },
-          "appliedFilters": {
-            "type": "object",
-            "patternProperties": {
-              "^(.*)$": {}
-            }
-          }
-        },
-        "required": [
-          "data",
-          "pagination"
-        ]
-      },
-      "GetContentMarketplaceListingResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "allOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "format": "uuid",
-                    "type": "string"
-                  },
-                  "title": {
-                    "type": "string"
-                  },
-                  "description": {
-                    "type": "string"
-                  },
-                  "locales": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "hasThumbnail": {
-                    "type": "boolean"
-                  },
-                  "versionId": {
-                    "format": "uuid",
-                    "type": "string"
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "properties": {
-                      "category": {
-                        "anyOf": [
-                          {
-                            "minLength": 1,
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "durationMinutes": {
-                        "anyOf": [
-                          {
-                            "minimum": 1,
-                            "type": "integer"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "lessonCount": {
-                        "minimum": 0,
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "category",
-                      "durationMinutes",
-                      "lessonCount"
-                    ]
-                  },
-                  "updatedAt": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "title",
-                  "description",
-                  "locales",
-                  "hasThumbnail",
-                  "versionId",
-                  "metadata",
-                  "updatedAt"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "copiedCourse": {
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "format": "uuid",
-                            "type": "string"
-                          },
-                          "isOutdated": {
-                            "type": "boolean"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "isOutdated"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "copiedCourse"
-                ]
-              }
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "GetContentMarketplaceListingOutlineResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "language": {
-                "type": "string"
-              },
-              "learningOutcomes": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "chapters": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "title": {
-                      "type": "string"
-                    },
-                    "lessons": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "title": {
-                            "type": "string"
-                          },
-                          "type": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "title",
-                          "type"
-                        ]
-                      }
-                    }
-                  },
-                  "required": [
-                    "title",
-                    "lessons"
-                  ]
-                }
-              }
-            },
-            "required": [
-              "language",
-              "learningOutcomes",
-              "chapters"
-            ]
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "CopyContentMarketplaceListingResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "jobId": {
-                "type": "string"
-              },
-              "acquisitionId": {
-                "format": "uuid",
-                "type": "string"
-              }
-            },
-            "required": [
-              "jobId",
-              "acquisitionId"
             ]
           }
         },

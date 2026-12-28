@@ -85,7 +85,7 @@ export class NativeArchiveJobFulfillmentService {
   ) {}
 
   /**
-   * Lets a feature that queues imports from its own source, such as the content marketplace,
+   * Lets a feature that queues imports from its own source
    * supply the archive inside the import job instead of the HTTP request that queued it.
    */
   registerSourceArchiveDownloader(

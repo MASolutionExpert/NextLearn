@@ -384,7 +384,7 @@
       "videoStillProcessing": "Un vídeo de este curso todavía se está procesando. Inténtalo de nuevo en unos minutos.",
       "videoEncodingFailed": "No se pudo procesar un vídeo de este curso. Vuelve a subirlo e inténtalo de nuevo.",
       "videoMp4Unavailable": "Un vídeo de este curso no tiene una versión MP4 descargable. Activa MP4 fallback en la configuración de la biblioteca de vídeos y vuelve a codificar el vídeo.",
-      "courseNotSyncable": "Este curso se añadió como una copia editable y no se puede sincronizar. Elimínalo y vuelve a añadirlo desde el marketplace.",
+      "courseNotSyncable": "Esta copia editable no se puede sincronizar.",
       "pathNotFound": "No se encontró la ruta de desarrollo que se va a exportar.",
       "accessDenied": "No tienes permiso para exportar este contenido.",
       "liveTrainingIncomplete": "Una formación en vivo vinculada a este curso está incompleta y no se puede exportar.",
@@ -650,7 +650,6 @@
       "forum_mention": "Usuario mencionado en un tema del foro",
       "discussion_reply": "Nuevas respuestas en una discusión (agrupadas)",
       "tenant_user_capacity": "Alerta de capacidad de usuarios",
-      "content_marketplace_course_update": "Actualización de curso del marketplace",
       "admin_course_due_dates_at_risk": "Fechas límite de cursos en riesgo"
     },
     "errors": {
@@ -2179,7 +2178,6 @@
         "google_authorization": "Google OAuth",
         "microsoft_authorization": "Microsoft OAuth",
         "microsoft_calendar": "Calendario de Microsoft",
-        "contentMarketplace": "Marketplace de contenidos",
         "slack_authorization": "Slack OAuth",
         "openAI": "OpenAI",
         "luma": "Luma",
@@ -2192,7 +2190,6 @@
         "google_authorization": "Permitir que los usuarios inicien sesión con su cuenta Google",
         "microsoft_authorization": "Permitir que los usuarios inicien sesión con su cuenta Microsoft",
         "microsoft_calendar": "Sincroniza las formaciones en directo con los calendarios de Microsoft Outlook.",
-        "contentMarketplace": "Descubre e importa cursos listos desde el marketplace de contenidos.",
         "slack_authorization": "Permitir que los usuarios inicien sesión con su cuenta Slack",
         "openAI": "Habilitar las funciones de AI Mentor",
         "luma": "Habilite las funciones de generación de cursos de IA",
@@ -2744,7 +2741,6 @@
         "ai_thread": "conversaciones de IA",
         "automation": "automatizaciones",
         "automation_log": "registros de automatización",
-        "content_marketplace": "mercado de contenidos",
         "dashboard": "panel",
         "email_template": "plantillas de correo",
         "managed_group_results": "resultados de grupos gestionados",
@@ -2755,7 +2751,6 @@
       "descriptions": {
         "phishing_manage": "Crear y gestionar simulaciones de phishing.",
         "phishing_report_read": "Ver informes de simulaciones de phishing.",
-        "content_marketplace_browse": "Explorar el marketplace de contenidos y copiar sus cursos (copiar también requiere crear cursos).",
         "account_read_self": "Ver los detalles de su propia cuenta.",
         "account_update_self": "Editar los detalles de su propia cuenta.",
         "user_read_self": "Ver su propio perfil de usuario.",
@@ -8770,7 +8765,6 @@
         "forum_mention": "Los usuarios mencionados en la publicación del foro.",
         "discussion_reply": "Participantes del hilo o tema que no han leído las respuestas en la aplicación.",
         "tenant_user_capacity": "Administradores activos de la organización.",
-        "content_marketplace_course_update": "Administradores activos de la organización.",
         "admin_course_due_dates_at_risk": "Usuarios que pueden gestionar las inscripciones a cursos y tienen activadas las notificaciones de cursos vencidos."
       }
     },
@@ -8875,7 +8869,6 @@
       "forumUserMentioned": "Mención en el foro",
       "discussionReply": "Nuevas respuestas en una discusión",
       "tenantUserCapacity": "Alerta de capacidad de usuarios",
-      "contentMarketplaceCourseUpdate": "Actualización de curso del marketplace",
       "newPublicCourse": "Nuevo curso público",
       "courseDueDatesAtRisk": "Fechas límite de cursos en riesgo"
     },
@@ -9055,7 +9048,6 @@
       "maxUsers": "Usuarios del plan",
       "allowedUsersCount": "Usuarios permitidos (con exceso)",
       "usersUrl": "Enlace a la página de usuarios",
-      "marketplaceUrl": "Enlace al marketplace",
       "coursesWithNewVersion": "Cursos con una nueva versión",
       "allCoursesWithNewVersion": "Todos los cursos con una nueva versión",
       "coursesWithNewVersionCount": "Número de cursos con una nueva versión",
@@ -9257,65 +9249,6 @@
       "automation_disable": "El envío se detuvo porque cambió la automatización.",
       "automation_archive": "El envío se detuvo porque cambió la automatización.",
       "automation_deleted": "El envío se detuvo porque cambió la automatización."
-    }
-  },
-  "contentMarketplace": {
-    "category": "Categoría / tema",
-    "allCategories": "Todas las categorías",
-    "duration": "Duración",
-    "anyDuration": "Cualquier duración",
-    "clearFilters": "Borrar filtros",
-    "durations": {
-      "short": "Menos de 1 hora",
-      "medium": "1–3 horas",
-      "long": "Más de 3 horas"
-    },
-    "discover": "Descubre cursos para desarrollar habilidades en tu organización.",
-    "search": "Buscar cursos, temas o habilidades…",
-    "clearSearch": "Borrar búsqueda",
-    "recentTitle": "Actualizados recientemente",
-    "recentDescription": "Explora las últimas actualizaciones de cursos del catálogo.",
-    "recentBadge": "Actualizado recientemente",
-    "allCourses": "Todos los cursos",
-    "results": "Cursos encontrados: {{count}}",
-    "sortBy": "Ordenar por",
-    "sortRecent": "Actualizados recientemente",
-    "sortTitle": "Título (A–Z)",
-    "noResults": "No hay cursos que coincidan con tu búsqueda. Prueba otra palabra clave.",
-    "addToCourses": "Añadir a cursos",
-    "title": "Marketplace de contenidos",
-    "browseAll": "Ver todo",
-    "description": "Explora cursos seleccionados y cópialos en tu organización.",
-    "loading": "Cargando…",
-    "retry": "Intentar de nuevo",
-    "unavailable": "El marketplace de contenidos no está habilitado para esta organización. Contacta con tu administrador.",
-    "serviceError": "El marketplace de contenidos no está disponible. Inténtalo de nuevo.",
-    "empty": "Todavía no hay cursos disponibles en el marketplace.",
-    "updated": "Actualizado el {{date}}",
-    "copying": "Copiando el curso…",
-    "copyNotice": "El curso se añade como un curso compartido que no se puede editar. Sincronizar lo actualiza a la última versión y conserva el progreso de los alumnos.",
-    "copyComplete": "El curso se copió en tu organización.",
-    "copyUpdated": "Tu copia de este curso se actualizó.",
-    "copyFailed": "No se pudo copiar el curso. Inténtalo de nuevo.",
-    "openCourse": "Abrir curso",
-    "sync": "Sincronizar",
-    "syncing": "Sincronizando…",
-    "syncNotice": "Actualiza tu copia a la última versión de este curso.",
-    "firstPage": "Volver a la primera página",
-    "error": {
-      "invalidQuery": "Parámetros de búsqueda o paginación del catálogo no válidos.",
-      "unavailable": "El marketplace de contenidos no está disponible para esta organización.",
-      "listingNotFound": "No se encontró este curso del marketplace.",
-      "thumbnailNotFound": "Este curso del marketplace no tiene miniatura.",
-      "serviceError": "El marketplace de contenidos no pudo completar la solicitud. Inténtalo de nuevo más tarde.",
-      "outlineNotFound": "La vista previa del contenido de este curso aún no está disponible."
-    },
-    "preview": {
-      "open": "Ver contenido",
-      "noChapters": "Este curso aún no tiene capítulos.",
-      "chaptersCount_one": "{{count}} capítulo",
-      "chaptersCount_many": "{{count}} capítulos",
-      "chaptersCount_other": "{{count}} capítulos"
     }
   },
   "aiJudgeConfiguration": {

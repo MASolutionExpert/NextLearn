@@ -8,7 +8,8 @@ export default registerAs("helpdesk", () => {
     throw new Error("HELPDESK_ENABLED must be true or false");
   }
 
-  const baseURL = env.HELPDESK_API_URL?.trim() || "https://help.mentingo.com";
+  const baseURL = env.HELPDESK_API_URL?.trim();
+  if (!baseURL) return { enabled: false, baseURL: "" };
   let url: URL;
   try {
     url = new URL(baseURL);

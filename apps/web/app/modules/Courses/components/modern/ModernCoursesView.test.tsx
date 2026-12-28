@@ -70,9 +70,6 @@ vi.mock("~/modules/Dashboard/Settings/Language/LanguageStore", () => ({
 vi.mock("~/components/PageWrapper", () => ({
   PageWrapper: ({ children }: { children: ReactNode }) => <main>{children}</main>,
 }));
-vi.mock("~/modules/ContentMarketplace/components/ContentMarketplaceCoursesRow", () => ({
-  ContentMarketplaceCoursesRow: () => <section aria-label="Course catalog" />,
-}));
 vi.mock("~/modules/Courses/components/CoursesViewToggle", () => ({
   CoursesViewToggle: () => null,
 }));
@@ -98,32 +95,28 @@ describe("ModernCoursesView catalog placement", () => {
     state.continueLearningCourses = [];
   });
 
-  it("renders the catalog after the add-category control for category managers", () => {
+  it("places the add-category control after categories for category managers", () => {
     render(<ModernCoursesView />);
 
     const category = screen.getByRole("region", { name: "Category" });
     const addCategory = screen.getByRole("button", { name: "+ Dodaj kategorię" });
-    const catalog = screen.getByRole("region", { name: "Course catalog" });
 
     expect(
       category.compareDocumentPosition(addCategory) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(
-      addCategory.compareDocumentPosition(catalog) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
   });
 
-  it("keeps the catalog available without category-management permission", () => {
+  it("keeps categories available without category-management permission", () => {
     state.canManageCategories = false;
 
     render(<ModernCoursesView />);
 
-    expect(screen.getByRole("region", { name: "Course catalog" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Category" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "+ Dodaj kategorię" })).not.toBeInTheDocument();
   });
 
   it.each([true, false])(
-    "waits for categories before showing the catalog (category manager: %s)",
+    "waits for categories before showing category rows (category manager: %s)",
     (canManageCategories) => {
       state.canManageCategories = canManageCategories;
       state.isCategoriesLoading = true;
@@ -132,14 +125,14 @@ describe("ModernCoursesView catalog placement", () => {
 
       // The hero is ready: this exercises the category guard, not the full-page loader.
       expect(screen.getByRole("region", { name: "Featured course" })).toBeInTheDocument();
-      expect(screen.queryByRole("region", { name: "Course catalog" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("region", { name: "Category" })).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "+ Dodaj kategorię" })).not.toBeInTheDocument();
       expect(screen.getAllByText("Loading courses")).toHaveLength(4);
 
       state.isCategoriesLoading = false;
       rerender(<ModernCoursesView />);
 
-      expect(screen.getByRole("region", { name: "Course catalog" })).toBeInTheDocument();
+      expect(screen.getByRole("region", { name: "Category" })).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "+ Dodaj kategorię" }) !== null).toBe(
         canManageCategories,
       );
@@ -163,7 +156,6 @@ describe("ModernCoursesView catalog placement", () => {
         screen.queryByText("studentCoursesView.modernView.topCourses"),
       ).not.toBeInTheDocument(),
     );
-    expect(screen.queryByRole("region", { name: "Course catalog" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "+ Dodaj kategorię" })).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Category" })).toBeInTheDocument();
   });
@@ -190,7 +182,7 @@ describe("ModernCoursesView catalog placement", () => {
 
     render(<ModernCoursesView />);
 
-    const catalog = screen.getByRole("region", { name: "Course catalog" });
+    const catalog = screen.getByRole("region", { name: "Category" });
     const completed = screen.getByRole("region", {
       name: "studentCoursesView.modernView.completedCourses",
     });

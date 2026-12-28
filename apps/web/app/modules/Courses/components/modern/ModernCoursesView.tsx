@@ -23,7 +23,6 @@ import { useDebounce } from "~/hooks/useDebounce";
 import { usePermissions } from "~/hooks/usePermissions";
 import { cn } from "~/lib/utils";
 import { ADD_COURSE_FROM_CATALOGUE_PATH } from "~/modules/Admin/AddCourse/utils/addCourseOrigin";
-import { ContentMarketplaceCoursesRow } from "~/modules/ContentMarketplace/components/ContentMarketplaceCoursesRow";
 import {
   COURSES_VIEW_ACTIONS_CLASS_NAME,
   COURSES_VIEW_TOGGLE_CORNER_CLASS_NAME,
@@ -675,7 +674,6 @@ const ModernCoursesView = () => {
             </div>
           )}
 
-          {!isCategoriesLoading && !isSearching && <ContentMarketplaceCoursesRow />}
 
           {!isSearching && completedCourses.length > 0 && (
             <ModernCourseCarousel

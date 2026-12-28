@@ -284,16 +284,6 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     es: "Alerta de capacidad de usuarios",
     fr: "Alerte de capacité d'utilisateurs",
   },
-  CONTENT_MARKETPLACE_COURSE_UPDATE: {
-    fa: "به‌روزرسانی دورهٔ بازار محتوا",
-    en: "Marketplace course update",
-    pl: "Aktualizacja kursu z katalogu kursów",
-    de: "Kursaktualisierung im Marketplace",
-    lt: "Kurso atnaujinimas marketplace",
-    cs: "Aktualizace kurzu z marketplace",
-    es: "Actualización de curso del marketplace",
-    fr: "Mise à jour de cours du marketplace",
-  },
   NEW_PUBLIC_COURSE: {
     fa: "دورهٔ عمومی جدید",
     en: "New public course",

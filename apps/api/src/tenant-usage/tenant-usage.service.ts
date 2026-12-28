@@ -67,7 +67,6 @@ export class TenantUsageService {
       enabledAutomations,
       liveTrainingSessions,
       pluginSecrets,
-      marketplaceCoursesAdded,
     ] = await Promise.all([
       this.tenantUsageRepository.findTenants(),
       this.tenantUsageRepository.countUsersByTenant(),
@@ -90,7 +89,6 @@ export class TenantUsageService {
       this.tenantUsageRepository.countSecretsByTenantAndName(
         Object.values(PLUGIN_CONNECTION_SECRET_NAMES),
       ),
-      this.tenantUsageRepository.countMarketplaceCoursesAddedByTenant(periods.current),
     ]);
 
     const lastActivityByTenant = new Map(
@@ -119,7 +117,6 @@ export class TenantUsageService {
       enabledAutomations: this.toCountLookup(enabledAutomations),
       liveTrainingSessions: this.toCountLookup(liveTrainingSessions),
       pluginSecrets: this.toLabeledCountLookup(pluginSecrets),
-      marketplaceCoursesAdded: this.toCountLookup(marketplaceCoursesAdded),
     };
 
     return tenantRecords.map((tenant) => this.buildTenantUsageItem(tenant, sources, periods.days));
@@ -197,7 +194,6 @@ export class TenantUsageService {
       [TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN]: Number(
         isPluginConnected(TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN),
       ),
-      [TENANT_USAGE_FEATURES.CONTENT_MARKETPLACE_PLUGIN]: sources.marketplaceCoursesAdded(tenantId),
     };
 
     return TENANT_USAGE_FEATURE_ORDER.map((feature) => {

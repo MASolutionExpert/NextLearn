@@ -6,9 +6,6 @@ import { SessionModule } from "src/auth/session/session.module";
 import { CacheModule } from "src/cache/cache.module";
 import { getAppConfigLoaders } from "src/common/configuration/app-config-loaders";
 import { jwtModuleOptions } from "src/common/configuration/jwt-module-options";
-import { ContentMarketplaceLineageRepository } from "src/content-marketplace/repositories/content-marketplace-lineage.repository";
-import { ContentMarketplaceClientService } from "src/content-marketplace/services/content-marketplace-client.service";
-import { ContentMarketplaceService } from "src/content-marketplace/services/content-marketplace.service";
 import { EnvModule } from "src/env/env.module";
 import { OutboxModule } from "src/outbox/outbox.module";
 import { QueueModule } from "src/queue/queue.module";
@@ -18,9 +15,7 @@ import { DbModule } from "src/storage/db/db.module";
 import { NativeArchiveModule } from "./native-archive.module";
 
 /**
- * The Nest context of the native-archive queue sandbox: only what fulfilling an archive job needs,
- * without HTTP, sockets, crons, or other queues' workers. The content marketplace service is
- * included because it registers the downloader that marketplace imports fetch their archive with.
+ * The Nest context of the native-archive queue sandbox: only what fulfilling an archive job needs.
  */
 @Module({
   imports: [
@@ -34,11 +29,6 @@ import { NativeArchiveModule } from "./native-archive.module";
     QueueModule,
     OutboxModule,
     NativeArchiveModule,
-  ],
-  providers: [
-    ContentMarketplaceClientService,
-    ContentMarketplaceLineageRepository,
-    ContentMarketplaceService,
   ],
 })
 export class NativeArchiveSandboxModule {}

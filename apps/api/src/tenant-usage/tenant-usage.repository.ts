@@ -30,7 +30,6 @@ import {
   assistantMessages,
   assistantThreads,
   automations,
-  contentMarketplaceCourseLineages,
   courses,
   directorySyncConnections,
   integrationApiKeys,
@@ -246,22 +245,6 @@ export class TenantUsageRepository {
         and(gte(liveTrainingSessions.startedAt, since), lt(liveTrainingSessions.startedAt, until)),
       )
       .groupBy(liveTrainingSessions.tenantId);
-  }
-
-  async countMarketplaceCoursesAddedByTenant({
-    since,
-    until,
-  }: TenantUsagePeriod): Promise<TenantCountRow[]> {
-    return this.db
-      .select({ tenantId: contentMarketplaceCourseLineages.tenantId, count: count() })
-      .from(contentMarketplaceCourseLineages)
-      .where(
-        and(
-          gte(contentMarketplaceCourseLineages.createdAt, since),
-          lt(contentMarketplaceCourseLineages.createdAt, until),
-        ),
-      )
-      .groupBy(contentMarketplaceCourseLineages.tenantId);
   }
 
   async countSecretsByTenantAndName(secretNames: string[]): Promise<TenantLabeledCountRow[]> {

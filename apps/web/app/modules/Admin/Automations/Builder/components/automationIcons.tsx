@@ -22,7 +22,6 @@ import {
   Mail,
   Megaphone,
   MessagesSquare,
-  PackageCheck,
   Sparkles,
   UserCheck,
   UserPlus,
@@ -65,7 +64,6 @@ const TRIGGER_ICONS: Record<AutomationEventKind, LucideIcon> = {
   [AUTOMATION_EVENT_KINDS.FORUM_MENTION]: AtSign,
   [AUTOMATION_EVENT_KINDS.DISCUSSION_REPLY]: MessagesSquare,
   [AUTOMATION_EVENT_KINDS.TENANT_USER_CAPACITY]: UsersRound,
-  [AUTOMATION_EVENT_KINDS.CONTENT_MARKETPLACE_COURSE_UPDATE]: PackageCheck,
   [AUTOMATION_EVENT_KINDS.NEW_PUBLIC_COURSE]: Sparkles,
 };
 

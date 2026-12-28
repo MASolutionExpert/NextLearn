@@ -38,8 +38,9 @@ describe("Helpdesk read-only configuration", () => {
     }
   });
 
-  it("defaults to the public HTTPS service with explicit opt-out", () => {
-    expect(readHelpdeskConfig({})).toEqual({ enabled: true, baseURL: "https://help.mentingo.com" });
+  it("requires an explicit origin and respects opt-out", () => {
+    expect(readHelpdeskConfig({})).toEqual({ enabled: false, baseURL: "" });
+    expect(readHelpdeskConfig({ HELPDESK_ENABLED: "true" }).enabled).toBe(false);
     expect(readHelpdeskConfig({ HELPDESK_ENABLED: "false" }).enabled).toBe(false);
     expect(
       readHelpdeskConfig({
@@ -54,10 +55,10 @@ describe("Helpdesk read-only configuration", () => {
   });
 
   it.each([
-    "https://user:secret@help.mentingo.com",
-    "https://help.mentingo.com/private",
-    "https://help.mentingo.com?key=secret",
-    "https://help.mentingo.com#secret",
+    "https://user:secret@help.example.test",
+    "https://help.example.test/private",
+    "https://help.example.test?key=secret",
+    "https://help.example.test#secret",
     "http://example.com",
     "not-an-origin",
   ])("rejects unsafe origins without echoing their values", (value) => {
@@ -88,13 +89,14 @@ describe("Helpdesk read-only configuration", () => {
     expect(
       createHelpdeskSdkClient(
         readHelpdeskConfig({
+          HELPDESK_API_URL: "https://help.example.test",
           GUIDE_PUBLISH_API_KEY: "private-key",
           HELPDESK_API_KEY: "another-private-key",
         }),
       ),
     ).toEqual({ search, tutorials });
     expect(createGuideClient).toHaveBeenCalledWith({
-      baseURL: "https://help.mentingo.com",
+      baseURL: "https://help.example.test",
       timeoutMs: 5_000,
     });
     expect(search.query).not.toHaveBeenCalled();

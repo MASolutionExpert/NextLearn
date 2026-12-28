@@ -1,7 +1,5 @@
 import { ACTIVITY_LOG_ACTION_TYPES, TENANT_USAGE_FEATURES } from "@repo/shared";
 
-import { CONTENT_MARKETPLACE_ENV } from "src/content-marketplace/content-marketplace.constants";
-
 import type {
   ActivityLogActionType,
   TenantUsageFeature,
@@ -18,7 +16,6 @@ export const PLUGIN_CONNECTION_SECRET_NAMES = {
     "PHISHING_API_KEY" satisfies (typeof PHISHING_PLUGIN_ENV_NAMES)[number],
   [TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN]:
     "COMPETENCIES_API_KEY" satisfies (typeof COMPETENCIES_PLUGIN_ENV_NAMES)[number],
-  [TENANT_USAGE_FEATURES.CONTENT_MARKETPLACE_PLUGIN]: CONTENT_MARKETPLACE_ENV.API_KEY,
 } as const satisfies Record<TenantUsagePluginFeature, string>;
 
 /** Order in which features are listed in responses. */

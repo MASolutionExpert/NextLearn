@@ -134,15 +134,6 @@ importers:
       '@langfuse/vercel-ai-sdk':
         specifier: 5.10.1
         version: 5.10.1(@opentelemetry/api@1.9.0)(ai@7.0.148(zod@4.6.6))(zod@4.6.6)
-      '@mentingo/competencies-sdk':
-        specifier: 0.3.0
-        version: 0.3.0
-      '@mentingo/content-marketplace-sdk':
-        specifier: 0.2.0
-        version: 0.2.0
-      '@mentingo/guide-sdk':
-        specifier: 0.2.0
-        version: 0.2.0
       '@mentingo/luma-sdk':
         specifier: 0.9.0
         version: 0.9.0
@@ -456,6 +447,12 @@ importers:
       '@aws-sdk/types':
         specifier: 3.696.0
         version: 3.696.0
+      '@mentingo/competencies-sdk':
+        specifier: 0.3.0
+        version: 0.3.0
+      '@mentingo/guide-sdk':
+        specifier: 0.2.0
+        version: 0.2.0
       '@nestjs/cli':
         specifier: 10.0.0
         version: 10.0.0(@swc/cli@0.8.0(@swc/core@1.15.3(@swc/helpers@0.5.23))(bare-buffer@3.7.3)(chokidar@3.5.3))(@swc/core@1.15.3(@swc/helpers@0.5.23))(esbuild@0.19.12)
@@ -2273,6 +2270,7 @@ packages:
 
   '@browserbasehq/stagehand@1.14.0':
     resolution: {integrity: sha512-Hi/EzgMFWz+FKyepxHTrqfTPjpsuBS4zRy3e9sbMpBgLPv+9c0R+YZEvS7Bw4mTS66QtvvURRT6zgDGFotthVQ==}
+    deprecated: This version is no longer maintained. Please upgrade to the latest version of @browserbasehq/stagehand.
     peerDependencies:
       '@playwright/test': ^1.42.1
       deepmerge: ^4.3.1
@@ -4646,10 +4644,6 @@ packages:
 
   '@mentingo/competencies-sdk@0.3.0':
     resolution: {integrity: sha512-x34+GdD1TlxScNUfsXVByn8AuM5B0E2PZ1WLum4etj6Y5w8JK/Pf3ZFj1pMfHSCUI5s198fUu9jLlKzNIK1aoA==}
-    engines: {node: '>=22.15.0'}
-
-  '@mentingo/content-marketplace-sdk@0.2.0':
-    resolution: {integrity: sha512-TN0ufpvmJrEua3hapG4J2h2121Mpa/bXL2RkjwawBrKGNn00RuN8HeVEaDVsdTiIBrHVD7nro0AMOa9ifc6B9w==}
     engines: {node: '>=22.15.0'}
 
   '@mentingo/guide-sdk@0.2.0':
@@ -22237,8 +22231,6 @@ snapshots:
       - supports-color
 
   '@mentingo/competencies-sdk@0.3.0': {}
-
-  '@mentingo/content-marketplace-sdk@0.2.0': {}
 
   '@mentingo/guide-sdk@0.2.0':
     dependencies:

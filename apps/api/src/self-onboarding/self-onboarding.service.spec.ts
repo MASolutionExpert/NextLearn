@@ -23,7 +23,7 @@ describe("HelpdeskService compatibility and privacy", () => {
     return new HelpdeskService(
       client as unknown as HelpdeskClientService,
       settings as unknown as SettingsService,
-      { enabled: true, baseURL: "https://help.mentingo.com", appVersion: "v4.20.1", ...config },
+      { enabled: true, baseURL: "https://help.example.test", appVersion: "v4.20.1", ...config },
     );
   }
 

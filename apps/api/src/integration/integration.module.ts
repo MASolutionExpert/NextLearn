@@ -1,6 +1,5 @@
 import { Module } from "@nestjs/common";
 
-import { ContentMarketplaceModule } from "src/content-marketplace/content-marketplace.module";
 import { CourseModule } from "src/courses/course.module";
 import { CourseDurationModule } from "src/courses/duration/course-duration.module";
 import { FileModule } from "src/file/files.module";
@@ -15,7 +14,6 @@ import { UserModule } from "src/user/user.module";
 import { IntegrationApiKeyGuard } from "./guards/integration-api-key.guard";
 import { IntegrationAdminController } from "./integration-admin.controller";
 import { IntegrationAssistantAnalyticsController } from "./integration-assistant-analytics.controller";
-import { IntegrationContentMarketplaceController } from "./integration-content-marketplace.controller";
 import { IntegrationCoursesController } from "./integration-courses.controller";
 import { IntegrationNativeArchiveController } from "./integration-native-archive.controller";
 import { IntegrationController } from "./integration.controller";
@@ -24,7 +22,6 @@ import { IntegrationService } from "./integration.service";
 import { IntegrationAssistantAnalyticsRepository } from "./repositories/integration-assistant-analytics.repository";
 import { IntegrationCourseRepository } from "./repositories/integration-course.repository";
 import { LearningFactsRepository } from "./repositories/learning-facts.repository";
-import { IntegrationContentMarketplaceConnectionService } from "./services/integration-content-marketplace-connection.service";
 import { IntegrationCourseCatalogService } from "./services/integration-course-catalog.service";
 import { IntegrationCourseExportService } from "./services/integration-course-export.service";
 
@@ -40,14 +37,12 @@ import { IntegrationCourseExportService } from "./services/integration-course-ex
     TenantUsageModule,
     FileModule,
     NativeArchiveModule,
-    ContentMarketplaceModule,
   ],
   controllers: [
     IntegrationController,
     IntegrationAssistantAnalyticsController,
     IntegrationCoursesController,
     IntegrationNativeArchiveController,
-    IntegrationContentMarketplaceController,
     IntegrationAdminController,
   ],
   providers: [
@@ -57,7 +52,6 @@ import { IntegrationCourseExportService } from "./services/integration-course-ex
     IntegrationCourseRepository,
     IntegrationCourseCatalogService,
     IntegrationCourseExportService,
-    IntegrationContentMarketplaceConnectionService,
     IntegrationApiKeyGuard,
     LearningFactsRepository,
   ],

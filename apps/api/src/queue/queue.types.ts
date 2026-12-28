@@ -30,8 +30,6 @@ export const QUEUE_NAMES = {
   AI_MENTOR_PRACTICE: "ai-mentor-practice",
   VIDEO_METADATA: "video-metadata",
   REPORT_EXPORT: "report-export",
-  CONTENT_MARKETPLACE_EVENTS: "content-marketplace-events",
-  CONTENT_MARKETPLACE_UPDATE_CHECKS: "content-marketplace-update-checks",
   GAMIFICATION: "gamification",
   QUIZ_ATTEMPT_EXPIRATION: "quiz-attempt-expiration",
   COURSE_PROGRESS_RECOUNT: "course-progress-recount",

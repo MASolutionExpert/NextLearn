@@ -31,13 +31,11 @@ Deploying to a server: [docs/deployment.md](docs/deployment.md) (worked example 
 
 ### Deploy on AWS
 
-Do not want to build anything? NextLearn is listed on the [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-dgkpxqyvmyxbw) as a container image with a CloudFormation template that provisions ECS, RDS and ElastiCache for you.
 
 - **No software charge.** The listing is free with no end date - you pay only for the AWS resources the stack creates.
 - **Runs in your own AWS account**, in the region you choose. Learner data never leaves it.
 - Subscribe, launch the stack, point a domain at it.
 
-<!-- ETAP 5: listing na Marketplace stoi na v4.9.0, repo jest na v4.18.0 - zaktualizować obraz kontenera przed promowaniem tego linku -->
 
 ---
 

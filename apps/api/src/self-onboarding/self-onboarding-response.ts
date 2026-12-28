@@ -28,7 +28,7 @@ function playbackUrl(value: string, path: RegExp): URL {
   const url = new URL(value);
   if (
     url.protocol !== "https:" ||
-    !CDN_HOST.test(url.hostname) ||
+    (!CDN_HOST.test(url.hostname) && url.origin !== process.env.HELPDESK_MEDIA_ORIGIN?.trim()) ||
     url.port ||
     url.username ||
     url.password ||
@@ -40,7 +40,7 @@ function playbackUrl(value: string, path: RegExp): URL {
   return url;
 }
 
-/** Treat generated SDK answers as untrusted JSON, then project only public product guidance. */
+/** Treat tutorial service answers as untrusted JSON, then project only public product guidance. */
 export function readHelpdeskTutorial(data: unknown): HelpdeskTutorialResponse {
   if (!tutorialValidator.Check(data)) invalidResponse();
   const video = playbackUrl(data.videoUrl, videoPath);

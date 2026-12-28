@@ -3864,24 +3864,6 @@ export const reportsExports = pgTable(
   })),
 );
 
-export const contentMarketplaceCourseLineages = pgTable(
-  "content_marketplace_course_lineages",
-  {
-    ...id,
-    ...timestamps,
-    courseId: uuid("course_id")
-      .references(() => courses.id, { onDelete: "cascade" })
-      .unique()
-      .notNull(),
-    listingId: uuid("listing_id").notNull(),
-    versionId: uuid("version_id").notNull(),
-    acquisitionId: uuid("acquisition_id").notNull(),
-    notifiedUpdateVersionId: uuid("notified_update_version_id"),
-    tenantId,
-  },
-  withTenantIdIndex("content_marketplace_course_lineages"),
-);
-
 export const nativeArchiveEntityMap = pgTable(
   "native_archive_entity_map",
   {

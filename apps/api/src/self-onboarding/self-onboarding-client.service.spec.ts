@@ -1,4 +1,9 @@
-import { createGuideClient, GuideApiError, SearchMode, SearchQueryMode } from "../integrations/providers/guide";
+import {
+  createGuideClient,
+  GuideApiError,
+  SearchMode,
+  SearchQueryMode,
+} from "../integrations/providers/guide";
 import { NotFoundException, ServiceUnavailableException } from "@nestjs/common";
 import { CanceledError } from "axios";
 
@@ -53,15 +58,15 @@ function adapterFixture(responses: unknown[]) {
     return { data: responses.shift(), status: 200, statusText: "OK", headers: {}, config };
   };
   const client = createGuideClient({
-    baseURL: "https://help.mentingo.com",
+    baseURL: "https://help.example.test",
     timeoutMs: 5_000,
     adapter,
   });
   return { service: new HelpdeskClientService(client), requests };
 }
 
-describe("Helpdesk generated SDK adapter", () => {
-  it("uses public generated routes with no credentials, bounded timeout and cancellation", async () => {
+describe("Helpdesk HTTP client", () => {
+  it("uses public routes with no credentials, bounded timeout and cancellation", async () => {
     const { service, requests } = adapterFixture([
       {
         mode: SearchMode.Hybrid,
@@ -114,7 +119,7 @@ describe("Helpdesk generated SDK adapter", () => {
     }
   });
 
-  it("accepts explicit keyword results and sends the strategy through the real SDK", async () => {
+  it("accepts explicit keyword results and sends the strategy over HTTP", async () => {
     const { service, requests } = adapterFixture([{ mode: SearchMode.Keyword, results: [] }]);
     const result = await service.search({
       query: "editor",
@@ -238,14 +243,7 @@ describe("Helpdesk generated SDK adapter", () => {
   });
 
   it("maps safe retry information and hides upstream messages, IDs, and raw bodies", async () => {
-    const privateError = new GuideApiError(
-      "private provider message",
-      429,
-      "private-request",
-      "120",
-      undefined,
-      true,
-    );
+    const privateError = new GuideApiError(429, "120");
     const client = { tutorials: { domains: jest.fn().mockRejectedValue(privateError) } };
     const service = new HelpdeskClientService(
       client as unknown as ConstructorParameters<typeof HelpdeskClientService>[0],
@@ -265,7 +263,7 @@ describe("Helpdesk generated SDK adapter", () => {
   });
 
   it("preserves safe not-found semantics only for tutorial detail", async () => {
-    const error = new GuideApiError("private missing tutorial", 404, undefined, undefined);
+    const error = new GuideApiError(404);
     const client = {
       tutorials: {
         get: jest.fn().mockRejectedValue(error),
@@ -296,7 +294,7 @@ describe("Helpdesk generated SDK adapter", () => {
           );
         });
       const sdk = createGuideClient({
-        baseURL: "https://help.mentingo.com",
+        baseURL: "https://help.example.test",
         timeoutMs: 5_000,
         adapter,
       });
@@ -328,5 +326,38 @@ describe("Helpdesk generated SDK adapter", () => {
     await expect(new HelpdeskClientService(null).getDomains()).rejects.toMatchObject({
       response: { message: "helpdesk.errors.disabled", retryable: false },
     });
+  });
+});
+
+describe("Self-hosted help", () => {
+  it("accepts only the explicitly configured HTTPS media origin or a legacy CDN", async () => {
+    const original = process.env.HELPDESK_MEDIA_ORIGIN;
+    try {
+      process.env.HELPDESK_MEDIA_ORIGIN = "https://media.example.test";
+      const hosted = {
+        ...tutorial,
+        videoUrl: `https://media.example.test/${VIDEO_ID}/playlist.m3u8`,
+        posterUrl: `https://media.example.test/${VIDEO_ID}/thumbnail.jpg`,
+      };
+      const { service } = adapterFixture([
+        hosted,
+        {
+          ...hosted,
+          videoUrl: hosted.videoUrl.replace("media.example.test", "media.example.test.other.test"),
+          posterUrl: hosted.posterUrl.replace(
+            "media.example.test",
+            "media.example.test.other.test",
+          ),
+        },
+      ]);
+      const query = { language: "en", appVersion: "4.20.1" };
+      await expect(service.getTutorial("edit-course", query)).resolves.toEqual(hosted);
+      await expect(service.getTutorial("edit-course", query)).rejects.toBeInstanceOf(
+        ServiceUnavailableException,
+      );
+    } finally {
+      if (original === undefined) delete process.env.HELPDESK_MEDIA_ORIGIN;
+      else process.env.HELPDESK_MEDIA_ORIGIN = original;
+    }
   });
 });

@@ -12,9 +12,8 @@ Keep the stored assistant source value, workflow job prefix and deterministic ru
 
 | Package | Pinned version | Boundary for a future replacement |
 | --- | --- | --- |
-| @mentingo/competencies-sdk | 0.3.0 | API competency synchronization and payloads |
-| @mentingo/content-marketplace-sdk | 0.2.0 | API marketplace catalog and import |
-| @mentingo/guide-sdk | 0.2.0 | API help search and tutorials. HELPDESK_ENABLED=false disables the remote catalog. Configure HELPDESK_API_URL before re-enabling it |
+| @mentingo/competencies-sdk | 0.3.0 | Development only, TypeScript protocol checks |
+| @mentingo/guide-sdk | 0.2.0 | Development only, optional tutorial publisher |
 | @mentingo/luma-sdk | 0.9.0 | API and shared types for authoring, voice and AI capabilities |
 | @mentingo/phishing-simulation-sdk | 0.2.0 | API simulation provider, callback verification and reports |
 | @mentingo/voice | 0.3.0 | Browser audio transport |

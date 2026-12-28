@@ -38,7 +38,7 @@ type NativeArchiveJobProgressProps = {
   className?: string;
 };
 
-/** Shows what a running export, import, or marketplace copy is doing and how far it is. */
+/** Shows what a running export or import is doing and how far it is. */
 export function NativeArchiveJobProgress({ progress, className }: NativeArchiveJobProgressProps) {
   const { t } = useTranslation();
 

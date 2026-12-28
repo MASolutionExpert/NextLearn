@@ -182,17 +182,6 @@
       ]
     },
     {
-      "key": "content-marketplace",
-      "title": "Content marketplace",
-      "specPaths": ["docs/specs/content-marketplace-business-spec.md"],
-      "routes": [
-        {
-          "prefix": "/content-marketplace",
-          "pageKey": "content-marketplace"
-        }
-      ]
-    },
-    {
       "key": "notifications",
       "title": "Announcements and notifications",
       "specPaths": ["docs/specs/announcements-notifications-business-spec.md"],

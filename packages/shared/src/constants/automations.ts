@@ -43,7 +43,6 @@ export const AUTOMATION_EVENT_KINDS = {
   FORUM_MENTION: "forum_mention",
   DISCUSSION_REPLY: "discussion_reply",
   TENANT_USER_CAPACITY: "tenant_user_capacity",
-  CONTENT_MARKETPLACE_COURSE_UPDATE: "content_marketplace_course_update",
   NEW_PUBLIC_COURSE: "new_public_course",
 } as const;
 
@@ -84,7 +83,6 @@ export const BUILT_IN_EMAIL_TEMPLATE_KEYS = {
   FORUM_MENTION: "forum_mention",
   DISCUSSION_REPLY: "discussion_reply",
   TENANT_USER_CAPACITY: "tenant_user_capacity",
-  CONTENT_MARKETPLACE_COURSE_UPDATE: "content_marketplace_course_update",
   NEW_PUBLIC_COURSE: "new_public_course",
 } as const;
 

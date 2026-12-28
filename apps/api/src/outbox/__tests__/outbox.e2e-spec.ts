@@ -29,7 +29,7 @@ import {
   RETRY_DELAY_ELAPSED_SECONDS,
   INVALID_IMPORT_OUTCOME,
   LONGEST_RETRY_DELAY_ELAPSED_SECONDS,
-  NON_MARKETPLACE_IMPORT_SOURCE,
+  OUTBOX_TEST_IMPORT_SOURCE,
   OUTBOX_PAYLOAD_RETENTIONS,
   OUTBOX_TABLES,
   PUBLICATION_CASES,
@@ -183,7 +183,7 @@ describe("Outbox (e2e)", () => {
       outcome: outcome as never,
       courseId: null,
       failureCode: null,
-      importSource: NON_MARKETPLACE_IMPORT_SOURCE,
+      importSource: OUTBOX_TEST_IMPORT_SOURCE,
       finishedAt: new Date().toISOString(),
     });
 
