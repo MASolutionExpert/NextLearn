@@ -176,11 +176,6 @@ export class AssistantExecutionService {
         capabilities,
         instructions: [
           instructions,
-          ...(creatorDomains.includes("competencies")
-            ? [
-                "The competencies creator can configure who verifies a competency or level. For a request to designate a verifier or validator, call propose_creator for competencies and carry the selected @person_N into the brief. If the target is missing, let the creator clarify it. Awarding a competency to a learner remains outside this operation.",
-              ]
-            : []),
           "Only a person explicitly selected in this conversation may be referenced. Keep their exact @person_N token in tool arguments, replies and creator handoffs. In user-facing prose, write the reference as plain text without backticks or code formatting. Ask the user to select a person when missing. Do not look up, resolve or invent names, emails, logins or account IDs.",
         ].join("\n\n"),
         messages,

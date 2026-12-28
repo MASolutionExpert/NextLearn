@@ -28,16 +28,6 @@ export const TENANT_USAGE_FEATURES = {
   SCORM: "scorm",
   LIVE_TRAINING: "live_training",
   LEARNING_PATHS: "learning_paths",
-  PHISHING_PLUGIN: "phishing_plugin",
-  COMPETENCIES_PLUGIN: "competencies_plugin",
 } as const;
 
 export type TenantUsageFeature = (typeof TENANT_USAGE_FEATURES)[keyof typeof TENANT_USAGE_FEATURES];
-
-/** Paid plugins; an organization only has them once they are connected. */
-export const TENANT_USAGE_PLUGIN_FEATURES = [
-  TENANT_USAGE_FEATURES.PHISHING_PLUGIN,
-  TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN,
-] as const satisfies TenantUsageFeature[];
-
-export type TenantUsagePluginFeature = (typeof TENANT_USAGE_PLUGIN_FEATURES)[number];

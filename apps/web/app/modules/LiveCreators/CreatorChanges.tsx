@@ -51,12 +51,9 @@ export function CreatorChanges({ change }: { change: z.infer<typeof changesSchem
   const format = (value: unknown) =>
     value === null || value === undefined ? "—" : display(String(value));
   const fields: Record<string, string> = {
-    name: "competencies.name",
-    description: "competencies.description",
+    name: "liveCreator.fieldName",
+    description: "liveCreator.fieldDescription",
     subject: "emailTemplates.ui.subject",
-    levels: "competencies.levels",
-    requirements: "competencies.requiredCompetencies",
-    categoryId: "competencies.category",
   };
   return (
     <details className="group mb-2 ml-8">

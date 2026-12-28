@@ -1,7 +1,5 @@
 import { randomBytes, createHmac, timingSafeEqual } from "node:crypto";
 
-import { createCompetenciesClient } from "../integrations/providers/competencies";
-import { createPhishingClient } from "../integrations/providers/phishing-simulation";
 import {
   ForbiddenException,
   Inject,
@@ -31,13 +29,8 @@ import { TenantsService } from "src/super-admin/tenants.service";
 import { TenantUsageService } from "src/tenant-usage/tenant-usage.service";
 import { UserLimitRepository } from "src/user/repositories/user-limit.repository";
 
-import {
-  COMPETENCIES_PLUGIN_ENV_NAMES,
-  INTEGRATION_KEY_ROLE_SLUG,
-  PHISHING_PLUGIN_ENV_NAMES,
-} from "./integration.constants";
+import { INTEGRATION_KEY_ROLE_SLUG } from "./integration.constants";
 import { IntegrationRepository } from "./integration.repository";
-import { isAllowedPluginOrigin, toPluginOrigin } from "./utils/integration-plugin-origin.utils";
 import { assertCanManageTenants } from "./utils/integration-tenant-access.utils";
 import { withIsoAccessEndsAt } from "./utils/integration-tenant-response.utils";
 
@@ -50,13 +43,7 @@ import type {
   CreateIntegrationKeyResponse,
   IntegrationKeysResponse,
 } from "./schemas/integration-key.schema";
-import type {
-  IntegrationCompetenciesConnection,
-  IntegrationPluginDiscovery,
-  IntegrationPhishingConnection,
-  IntegrationPluginConfigured,
-  IntegrationPluginStatus,
-} from "./schemas/integration-plugin-connection.schema";
+import type { IntegrationPluginDiscovery } from "./schemas/integration-plugin-connection.schema";
 import type {
   IntegrationUpdateTenantApiKeysBody,
   IntegrationUpdateTenantApiKeysResponse,
@@ -364,140 +351,11 @@ export class IntegrationService {
     };
   }
 
-  async configurePhishingConnection(
-    tenantId: string,
-    input: IntegrationPhishingConnection,
-    actor: CurrentUserType,
-    keyTenant: IntegrationKeyTenantContext,
-  ): Promise<IntegrationPluginConfigured> {
-    assertCanManageTenants(actor, keyTenant);
-    const tenant = await this.integrationRepository.getTenantById(tenantId);
-    if (!tenant) throw new NotFoundException("superAdminTenants.error.notFound");
-    const origin = await toPluginOrigin(input.baseUrl);
-    const values = await this.envService.prepareEnvValues([
-      { name: "PHISHING_BASE_URL", value: origin },
-      { name: "PHISHING_API_KEY", value: input.apiKey },
-      { name: "PHISHING_WEBHOOK_SECRET", value: input.webhookSecret },
-    ]);
-    await this.tenantDbRunner.runWithTenantTransaction(tenantId, () =>
-      this.envService.persistEnvValues(values, { ...actor, tenantId }),
-    );
-    return { tenantId };
-  }
-
-  async clearPhishingConnection(
-    tenantId: string,
-    actor: CurrentUserType,
-    keyTenant: IntegrationKeyTenantContext,
-  ): Promise<IntegrationPluginConfigured> {
-    await this.assertCanManageExistingTenant(tenantId, actor, keyTenant);
-    await this.tenantDbRunner.runWithTenantTransaction(tenantId, () =>
-      this.envService.removeEnvValues([...PHISHING_PLUGIN_ENV_NAMES], { ...actor, tenantId }),
-    );
-    return { tenantId };
-  }
-
-  async phishingConnectionStatus(
-    tenantId: string,
-    actor: CurrentUserType,
-    keyTenant: IntegrationKeyTenantContext,
-  ): Promise<IntegrationPluginStatus> {
-    assertCanManageTenants(actor, keyTenant);
-    if (!(await this.integrationRepository.getTenantById(tenantId)))
-      throw new NotFoundException("superAdminTenants.error.notFound");
-    return this.tenantDbRunner.runWithTenant(tenantId, async () => {
-      try {
-        const [baseUrl, apiKey, webhookSecret] = await Promise.all(
-          ["PHISHING_BASE_URL", "PHISHING_API_KEY", "PHISHING_WEBHOOK_SECRET"].map((name) =>
-            this.envService.getEnv(name),
-          ),
-        );
-        if (webhookSecret.value.length < 32) return { tenantId, reachable: false, enabled: false };
-        const config = await createPhishingClient({
-          tenantId,
-          baseURL: baseUrl.value,
-          apiKey: apiKey.value,
-        }).configuration.get();
-        return {
-          tenantId,
-          reachable: true,
-          enabled: config.capabilities.phishingSimulation.enabled,
-        };
-      } catch {
-        return { tenantId, reachable: false, enabled: false };
-      }
-    });
-  }
-
   async getTrainingResults(
     actor: CurrentUserType,
     query: IntegrationTrainingResultsQuery,
   ): Promise<IntegrationTrainingResultsData> {
     return this.integrationRepository.getTrainingResults(actor.tenantId, query);
-  }
-
-  async configureCompetenciesConnection(
-    tenantId: string,
-    input: IntegrationCompetenciesConnection,
-    actor: CurrentUserType,
-    keyTenant: IntegrationKeyTenantContext,
-  ): Promise<IntegrationPluginConfigured> {
-    assertCanManageTenants(actor, keyTenant);
-    if (!(await this.integrationRepository.getTenantById(tenantId)))
-      throw new NotFoundException("superAdminTenants.error.notFound");
-    const values = await this.envService.prepareEnvValues([
-      { name: "COMPETENCIES_BASE_URL", value: input.baseUrl },
-      { name: "COMPETENCIES_API_KEY", value: input.apiKey },
-    ]);
-    await this.tenantDbRunner.runWithTenantTransaction(tenantId, () =>
-      this.envService.persistEnvValues(values, { ...actor, tenantId }),
-    );
-    return { tenantId };
-  }
-
-  async clearCompetenciesConnection(
-    tenantId: string,
-    actor: CurrentUserType,
-    keyTenant: IntegrationKeyTenantContext,
-  ): Promise<IntegrationPluginConfigured> {
-    await this.assertCanManageExistingTenant(tenantId, actor, keyTenant);
-    await this.tenantDbRunner.runWithTenantTransaction(tenantId, () =>
-      this.envService.removeEnvValues([...COMPETENCIES_PLUGIN_ENV_NAMES], { ...actor, tenantId }),
-    );
-    return { tenantId };
-  }
-
-  async competenciesConnectionStatus(
-    tenantId: string,
-    actor: CurrentUserType,
-    keyTenant: IntegrationKeyTenantContext,
-  ): Promise<IntegrationPluginStatus> {
-    assertCanManageTenants(actor, keyTenant);
-    if (!(await this.integrationRepository.getTenantById(tenantId)))
-      throw new NotFoundException("superAdminTenants.error.notFound");
-    return this.tenantDbRunner.runWithTenant(tenantId, async () => {
-      try {
-        const [baseUrl, apiKey] = await Promise.all(
-          ["COMPETENCIES_BASE_URL", "COMPETENCIES_API_KEY"].map((name) =>
-            this.envService.getEnv(name),
-          ),
-        );
-        if (!(await isAllowedPluginOrigin(baseUrl.value)))
-          return { tenantId, reachable: false, enabled: false };
-        const configuration = await createCompetenciesClient({
-          tenantId,
-          baseURL: baseUrl.value,
-          apiKey: apiKey.value,
-        }).configuration();
-        return {
-          tenantId,
-          reachable: true,
-          enabled: configuration.capabilities.competencies.enabled,
-        };
-      } catch {
-        return { tenantId, reachable: false, enabled: false };
-      }
-    });
   }
 
   private async assertCanManageExistingTenant(

@@ -7,7 +7,6 @@ import type { PermissionKey } from "@repo/shared";
 export const personSurface = Type.Union([
   Type.Literal("assistant"),
   Type.Literal("courses"),
-  Type.Literal("competencies"),
   Type.Literal("automations"),
 ]);
 export type PersonSurface = Static<typeof personSurface>;

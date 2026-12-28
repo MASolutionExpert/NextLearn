@@ -5,9 +5,7 @@ import {
   Clapperboard,
   Mail,
   MessageSquareText,
-  Milestone,
   Presentation,
-  ShieldCheck,
   WalletCards,
 } from "lucide-react";
 
@@ -107,26 +105,6 @@ export const SECRET_METADATA = {
   },
   ENTRA_ID_CLIENT_SECRET: {
     labelKey: "adminEnvsView.form.ENTRA_ID_CLIENT_SECRET.label",
-    placeholderKey: "adminEnvsView.form.placeholder",
-  },
-  PHISHING_API_KEY: {
-    labelKey: "phishing.PHISHING_API_KEY",
-    placeholderKey: "adminEnvsView.form.placeholder",
-  },
-  PHISHING_BASE_URL: {
-    labelKey: "phishing.PHISHING_BASE_URL",
-    placeholderKey: "adminEnvsView.form.placeholder",
-  },
-  PHISHING_WEBHOOK_SECRET: {
-    labelKey: "phishing.PHISHING_WEBHOOK_SECRET",
-    placeholderKey: "adminEnvsView.form.placeholder",
-  },
-  COMPETENCIES_BASE_URL: {
-    labelKey: "adminEnvsView.form.COMPETENCIES_BASE_URL.label",
-    placeholderKey: "adminEnvsView.form.placeholder",
-  },
-  COMPETENCIES_API_KEY: {
-    labelKey: "adminEnvsView.form.COMPETENCIES_API_KEY.label",
     placeholderKey: "adminEnvsView.form.placeholder",
   },
   LUMA_API_KEY: {
@@ -239,18 +217,6 @@ export const ENV_GROUPS = [
     descriptionKey: "mailSettings.description",
     secretNames: [],
   },
-  {
-    id: "phishingSimulations",
-    titleKey: "adminEnvsView.groups.phishingSimulations.title",
-    descriptionKey: "adminEnvsView.groups.phishingSimulations.description",
-    secretNames: ["PHISHING_API_KEY", "PHISHING_BASE_URL", "PHISHING_WEBHOOK_SECRET"],
-  },
-  {
-    id: "competencies",
-    titleKey: "adminEnvsView.groups.competencies.title",
-    descriptionKey: "adminEnvsView.groups.competencies.description",
-    secretNames: ["COMPETENCIES_BASE_URL", "COMPETENCIES_API_KEY"],
-  },
 ] as const satisfies ReadonlyArray<{
   id: string;
   titleKey: string;
@@ -293,6 +259,4 @@ export const ENV_GROUP_PRESENTATION = {
   sms: { icon: MessageSquareText, category: "sms", services: [] },
   mail: { icon: Mail, category: "mail", services: [] },
   liveTraining: { icon: Presentation, category: "liveTraining", services: ["livekit"] },
-  phishingSimulations: { icon: ShieldCheck, category: "security", services: ["phishing"] },
-  competencies: { icon: Milestone, category: "learning", services: ["competencies"] },
 } as const;

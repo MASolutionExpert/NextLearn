@@ -35,7 +35,7 @@ type E2ETestOptions = {
 
 const TEST_APP_ROLE = "lms_test_app_user";
 /** Webhooks verify signatures over the exact request bytes. */
-const RAW_BODY_PATHS = ["/api/phishing/webhook", "/api/file/bunny/webhook"];
+const RAW_BODY_PATHS = ["/api/file/bunny/webhook"];
 const TEST_APP_ROLE_PASSWORD = "replace_with_strong_password";
 
 const getAppDatabaseUrl = (databaseUrl: string) => {

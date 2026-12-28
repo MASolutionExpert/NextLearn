@@ -37,7 +37,7 @@ describe("OutboxDispatcherService", () => {
     const outboxEventHandlerRegistry = {
       findEventSubscription: jest.fn().mockReturnValue({
         eventClass: LessonProgressChangedEvent,
-        handlers: [{ name: "CompetenciesLearningHandler", handleOutboxEvent }],
+        handlers: [{ name: "CourseLearningHandler", handleOutboxEvent }],
       }),
       getEventOptions: jest.fn().mockReturnValue({}),
     };
@@ -57,7 +57,7 @@ describe("OutboxDispatcherService", () => {
     expect(outboxRepository.recordFailedAttempt).toHaveBeenCalledWith(event, {
       status: "failed",
       attemptCount: 1,
-      lastError: "CompetenciesLearningHandler: Redis unavailable",
+      lastError: "CourseLearningHandler: Redis unavailable",
     });
     expect(outboxRepository.refreshClaim).toHaveBeenCalledWith(event);
     expect(outboxRepository.markPublished).toHaveBeenCalledWith(

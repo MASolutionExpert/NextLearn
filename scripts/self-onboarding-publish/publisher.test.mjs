@@ -664,7 +664,7 @@ test("fresh resource attempt is bounded and no media is reuploaded after finaliz
   }
 });
 
-test("real published Guide SDK emits authenticated JSON controls and exact edit/idempotency headers", async (t) => {
+test("NextLearn Guide adapter emits authenticated JSON controls and exact edit/idempotency headers", async (t) => {
   const f = fixture(t);
   const key = "publisher-test-key-not-a-real-secret-123456";
   const wire = [];

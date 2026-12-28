@@ -143,7 +143,7 @@ function CourseHandoffDraft({
     return (
       <div role="alert" className="space-y-2 p-4">
         {t("liveCreator.failed")}{" "}
-        <Button onClick={() => void history.refetch()}>{t("competencies.retry")}</Button>
+        <Button onClick={() => void history.refetch()}>{t("liveCreator.retryAction")}</Button>
       </div>
     );
   if (!history.data) return <p role="status">{t("automations.loading")}</p>;

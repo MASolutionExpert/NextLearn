@@ -86,8 +86,8 @@ describe("UploadTooLargeFilter", () => {
   });
 
   it("keeps 413 responses that already carry their own message", () => {
-    expect(catchWith(new PayloadTooLargeException("competencies.invalidRequest"))).toBe(
-      "competencies.invalidRequest",
+    expect(catchWith(new PayloadTooLargeException("courses.invalidRequest"))).toBe(
+      "courses.invalidRequest",
     );
   });
 });

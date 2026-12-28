@@ -72,7 +72,7 @@ export function CreatorThreadBrowser({
           {t("liveCreator.entry.error")}{" "}
           {history.isError && (
             <button type="button" onClick={() => void history.refetch()}>
-              {t("competencies.retry")}
+              {t("liveCreator.retryAction")}
             </button>
           )}
         </div>

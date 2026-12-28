@@ -12,7 +12,7 @@ if [[ ${NL_USE_LOCAL_RUNTIME:-0} != 1 ]]; then
   docker build -t nextlearn-runtime:24 -f ops/api-runtime.Dockerfile "$work/base"
 fi
 pnpm --filter=api deploy --legacy --prod "${NL_DEPLOY_MODE:---prefer-offline}" "$work/deps"
-for sdk in content-marketplace-sdk guide-sdk competencies-sdk; do
+for sdk in content-marketplace-sdk guide-sdk competencies-sdk phishing-simulation-sdk; do
   if [[ -e "$work/deps/node_modules/@mentingo/$sdk" ]]; then
     echo "Unexpected runtime dependency: $sdk" >&2
     exit 1

@@ -10,14 +10,12 @@ import { useCreatorCommand } from "~/api/mutations/liveCreators/useCreatorComman
 import { usePreviewLiveCreator } from "~/api/mutations/liveCreators/usePreviewLiveCreator";
 import { sourcesKey } from "~/api/queries/liveCreators/keys";
 import { useCreatorSources } from "~/api/queries/liveCreators/useCreatorSources";
-import { useCompetencyOptions } from "~/api/queries/useCompetencyOptions";
 import { getTranslatedApiErrorMessage } from "~/api/utils/getTranslatedApiErrorMessage";
 import { Button } from "~/components/ui/button";
 import { PersonMessageText } from "~/modules/AiPeople/PersonMessageText";
 import { AuthoringAssistantMessages } from "~/modules/CourseAuthoring/components/AuthoringAssistantMessages";
 import { CourseGenerationInteraction } from "~/modules/CourseAuthoring/components/CourseGenerationInteraction";
 import ChatMessage from "~/modules/Courses/Lesson/AiMentorLesson/components/ChatMessage";
-import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 
 import { CreatorComposer } from "./CreatorComposer";
 import { CreatorDrawer } from "./CreatorDrawer";
@@ -104,8 +102,6 @@ function SessionControls({
       setReviewOpen(false);
     }
   }
-  const language = useLanguageStore((state) => state.language);
-  const options = useCompetencyOptions({ language }, domain === "competencies");
   const files = useCreatorSources(snapshot);
   const { mutate: send, isPending: sending } = useCreatorCommand(domain, sessionId);
   const { mutateAsync: preview } = usePreviewLiveCreator(domain, sessionId);
@@ -241,7 +237,7 @@ function SessionControls({
             }
           >
             <RotateCcw className="size-3" />
-            {t("competencies.retry")}
+            {t("liveCreator.retryAction")}
           </Button>
         )}
       </div>
@@ -313,9 +309,6 @@ function SessionControls({
             {notice}
             <CreatorReview
               key={revision}
-              labelForVerifier={(id) =>
-                options.data?.people.find((person) => person.id === id)?.name ?? id
-              }
               onRevise={(instruction) => {
                 setText((draft) => [draft.trim(), instruction].filter(Boolean).join("\n\n"));
                 setReviewOpen(false);
@@ -328,12 +321,7 @@ function SessionControls({
               apply={(input) =>
                 reviewAction(async () => {
                   const result = await apply({ ...input, expectedRevision: revision });
-                  navigate(
-                    domain === "competencies"
-                      ? "/competencies?tab=setup&section=competencies"
-                      : "/admin/automations/" + (result.targetId ?? ""),
-                    { replace: true },
-                  );
+                  navigate("/admin/automations/" + (result.targetId ?? ""), { replace: true });
                 })
               }
             />

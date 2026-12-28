@@ -125,7 +125,7 @@ export function CreatorSessionProvider({
         >
           {failed.message}
           <Button variant="outline" size="sm" onClick={failed.retry}>
-            {t("competencies.retry")}
+            {t("liveCreator.retryAction")}
           </Button>
         </div>
       )}

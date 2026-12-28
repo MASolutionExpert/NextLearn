@@ -5,7 +5,7 @@ import { sql } from "drizzle-orm";
 import { DatabasePg } from "src/common";
 import { DB } from "src/storage/db/db.providers";
 
-import type { LearningFact } from "../../integrations/providers/competencies";
+import type { LearningFact } from "../schemas/learning-fact.schema";
 
 @Injectable()
 export class LearningFactsRepository {

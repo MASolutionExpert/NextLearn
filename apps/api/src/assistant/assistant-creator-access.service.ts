@@ -6,7 +6,6 @@ import {
   type AssistantCreatorDomain,
 } from "@repo/shared";
 
-import { CompetenciesClientService } from "src/competencies/competencies-client.service";
 import { EnvService } from "src/env/services/env.service";
 import { PermissionsService } from "src/permissions/permissions.service";
 
@@ -19,7 +18,6 @@ export const courseCreatorPermissions = [
 export class AssistantCreatorAccessService {
   constructor(
     private readonly permissions: PermissionsService,
-    private readonly competencies: CompetenciesClientService,
     private readonly env: EnvService,
   ) {}
 
@@ -37,17 +35,6 @@ export class AssistantCreatorAccessService {
     const domains: AssistantCreatorDomain[] = [];
     if (hasAllPermissions(permissions, courseCreatorPermissions)) domains.push("courses");
     if (permissions.includes(PERMISSIONS.AUTOMATION_MANAGE)) domains.push("automations");
-    if (
-      hasAllPermissions(permissions, [
-        PERMISSIONS.COMPETENCIES_USE,
-        PERMISSIONS.COMPETENCIES_MANAGE,
-      ])
-    ) {
-      const configured = await this.competencies
-        .requestWithClient((client) => client.configuration())
-        .catch(() => undefined);
-      if (configured?.capabilities.competencies.enabled) domains.push("competencies");
-    }
     return domains;
   }
 }

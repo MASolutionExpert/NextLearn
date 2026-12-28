@@ -40,7 +40,7 @@ Core selects the installed release and enabled feature keys on the server. The H
 
 ## Key Technical Context
 
-- The signed-in browser uses generated Core API methods for search, tutorial lookup and domain metadata. `apps/api/src/self-onboarding` uses the read-only surface of `@mentingo/guide-sdk`; the same domain service is injected into MCP and the native assistant tool registry.
+- The signed-in browser uses generated Core API methods for search, tutorial lookup and domain metadata. `apps/api/src/self-onboarding` uses the internal NextLearn HTTP adapter; the same domain service is injected into MCP and the native assistant tool registry.
 - Public guidance needs an authenticated Core session or valid MCP actor, without course-edit permissions. Existing tenant-content permission and OAuth scope checks remain authoritative for other tools. Helpdesk tools do not enable writes or expand access to tenant data.
 - Only explicit search text, supported language, safe page/domain metadata, installed version and enabled feature keys leave Core. Core forwards no session cookies, authorization headers, actor identities or tenant records. The assistant is instructed to formulate short product queries rather than include private course text or conversation history.
 - Core validates upstream payloads and Bunny CDN references before exposing them to the UI or tools. Assistant citations require an actual Helpdesk tool result, a product-guidance marker and a canonical same-tenant tutorial link.

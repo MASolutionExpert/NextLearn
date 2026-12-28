@@ -137,9 +137,6 @@ importers:
       '@mentingo/luma-sdk':
         specifier: 0.9.0
         version: 0.9.0
-      '@mentingo/phishing-simulation-sdk':
-        specifier: 0.2.0
-        version: 0.2.0
       '@microsoft/microsoft-graph-client':
         specifier: 3.0.7
         version: 3.0.7
@@ -447,12 +444,6 @@ importers:
       '@aws-sdk/types':
         specifier: 3.696.0
         version: 3.696.0
-      '@mentingo/competencies-sdk':
-        specifier: 0.3.0
-        version: 0.3.0
-      '@mentingo/guide-sdk':
-        specifier: 0.2.0
-        version: 0.2.0
       '@nestjs/cli':
         specifier: 10.0.0
         version: 10.0.0(@swc/cli@0.8.0(@swc/core@1.15.3(@swc/helpers@0.5.23))(bare-buffer@3.7.3)(chokidar@3.5.3))(@swc/core@1.15.3(@swc/helpers@0.5.23))(esbuild@0.19.12)
@@ -4642,20 +4633,8 @@ packages:
   '@mdx-js/mdx@2.3.0':
     resolution: {integrity: sha512-jLuwRlz8DQfQNiUCJR50Y09CGPq3fLtmtUQfVrj79E0JWu3dvsVcxVIcfhR5h0iXu+/z++zDrYeiJqifRynJkA==}
 
-  '@mentingo/competencies-sdk@0.3.0':
-    resolution: {integrity: sha512-x34+GdD1TlxScNUfsXVByn8AuM5B0E2PZ1WLum4etj6Y5w8JK/Pf3ZFj1pMfHSCUI5s198fUu9jLlKzNIK1aoA==}
-    engines: {node: '>=22.15.0'}
-
-  '@mentingo/guide-sdk@0.2.0':
-    resolution: {integrity: sha512-z0fhW4b0TdEwSEW0bpc812WoYc+mZ+X9G6DN8Q6CqzMAsgnW4jJ0B9kgzdYm464+0N2cpKtxTbgYBe9rECPCnA==}
-    engines: {node: '>=22.15.0'}
-
   '@mentingo/luma-sdk@0.9.0':
     resolution: {integrity: sha512-1G4E4uXu4C7G6EqUY0NRhrMig1ER8wMvNtuJInDYPG+veIFHN07me4m4xjkqVmsDtVDowr9zUYRKjdA4nku1GQ==}
-
-  '@mentingo/phishing-simulation-sdk@0.2.0':
-    resolution: {integrity: sha512-/M+m1N9mLxzp0td7fx7rSEMzsf+McYgfkCiCB34PIrP5qJ/sgc7CFJpc6oMfmuVQSqWErpzkcqGMTh4hH9X9rQ==}
-    engines: {node: '>=22.15.0'}
 
   '@mentingo/voice@0.3.0':
     resolution: {integrity: sha512-2IjyA7Y4GYN1ZDALPbBIJL/sRdaRp7yp7whecNRcDpX1lMUiySpJTzZ1L4aYOb2OF1bjxCwN5RkUbUISbNkaiA==}
@@ -22230,15 +22209,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mentingo/competencies-sdk@0.3.0': {}
-
-  '@mentingo/guide-sdk@0.2.0':
-    dependencies:
-      axios: 1.21.1(debug@4.4.3)
-    transitivePeerDependencies:
-      - debug
-      - supports-color
-
   '@mentingo/luma-sdk@0.9.0':
     dependencies:
       axios: 1.20.0
@@ -22248,8 +22218,6 @@ snapshots:
       - debug
       - supports-color
       - utf-8-validate
-
-  '@mentingo/phishing-simulation-sdk@0.2.0': {}
 
   '@mentingo/voice@0.3.0(@emotion/is-prop-valid@1.2.2)(@types/react-dom@18.3.1)(@types/react@18.3.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:

@@ -108,9 +108,6 @@ describe("Tenant usage (e2e)", () => {
             .occurredDaysAgo(daysAgo)
             .create({ actionType, metadata: { operation: actionType } }),
         )
-        .with({ kind: FEATURE_USAGE_KINDS.PLUGIN_SECRET }, ({ secretName }) =>
-          createSecretFactory(app.get(EnvService)).create({ name: secretName }),
-        )
         .exhaustive(),
     );
   };

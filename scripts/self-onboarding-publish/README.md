@@ -1,7 +1,7 @@
 # Helpdesk bundle publisher
 
 This trusted publishing step consumes the reviewed tutorial bundle. It uses the
-published `@mentingo/guide-sdk` pinned by Core for all Helpdesk JSON/control requests and
+local NextLearn HTTP adapter for all Helpdesk JSON/control requests and
 the existing `tus-js-client` for direct, streamed Bunny uploads. It installs no
 additional dependencies and has no separate package or lockfile.
 

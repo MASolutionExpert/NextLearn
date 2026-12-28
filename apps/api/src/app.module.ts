@@ -48,7 +48,6 @@ import { JwtAuthGuard } from "./common/guards/jwt-auth.guard";
 import { PasswordChangeRequiredGuard } from "./common/guards/password-change-required.guard";
 import { PermissionsGuard } from "./common/guards/permissions.guard";
 import { StagingGuard } from "./common/guards/staging.guard";
-import { CompetenciesModule } from "./competencies/competencies.module";
 import { CourseChatModule } from "./course-chat/course-chat.module";
 import { CourseModule } from "./courses/course.module";
 import { DevToolsModule, isDevToolsEnabled } from "./dev-tools/dev-tools.module";
@@ -76,7 +75,6 @@ import { NativeArchiveModule } from "./native-archive/native-archive.module";
 import { NewsModule } from "./news/news.module";
 import { OutboxModule } from "./outbox/outbox.module";
 import { PermissionsModule } from "./permissions/permissions.module";
-import { PhishingModule } from "./phishing/phishing.module";
 import { QuizModule } from "./quiz/quiz.module";
 import { QuizGradingModule } from "./quiz-grading/quiz-grading.module";
 import { AppThrottlerGuard } from "./rate-limit/app-throttler.guard";
@@ -189,8 +187,6 @@ import type { RedisClient } from "src/redis";
     OutboxModule,
     AudioModule,
     LumaModule,
-    PhishingModule,
-    CompetenciesModule,
     McpModule,
     LiveTrainingModule,
     CalendarModule,

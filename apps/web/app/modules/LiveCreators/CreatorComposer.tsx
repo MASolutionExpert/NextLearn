@@ -128,7 +128,7 @@ export function CreatorComposer({
         <div role="alert" className="mt-2 flex items-center gap-2 text-xs text-error-700">
           {t("liveCreator.workspace.sourcesFailed")}
           <Button size="sm" variant="outline" onClick={() => void files.refetch()}>
-            {t("competencies.retry")}
+            {t("liveCreator.retryAction")}
           </Button>
         </div>
       )}

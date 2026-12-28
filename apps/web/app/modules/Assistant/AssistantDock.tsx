@@ -33,7 +33,7 @@ export function AssistantDock({ actor }: { actor: CurrentUserResponse["data"] })
     drawerOpen ||
     pathname === AI_COURSE_CREATION_PATH ||
     /^\/admin\/beta-courses\/[^/]+\/authoring\/?$/.test(pathname) ||
-    ((pathname.startsWith("/admin/automations/") || pathname === "/competencies") &&
+    (pathname.startsWith("/admin/automations/") &&
       Boolean(new URLSearchParams(search).get("creatorSessionId")));
   const key = assistantSessionKey(
     actor,

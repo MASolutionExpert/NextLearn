@@ -25,12 +25,6 @@ export function excludedOperations(items: LiveCreatorItem[], skipped: readonly s
     items.map((item) => {
       const ids = new Set(item.dependencies ?? []);
       const value = item.value;
-      if (item.kind === "competency" && typeof value.categoryId === "string")
-        ids.add(value.categoryId);
-      if (item.kind === "profile" && Array.isArray(value.requirements)) {
-        for (const row of value.requirements)
-          if (typeof row?.competencyId === "string") ids.add(row.competencyId);
-      }
       if (item.kind === "step") {
         if (headerId) ids.add(headerId);
         if (typeof value.parentId === "string") ids.add(value.parentId);

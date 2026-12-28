@@ -14,7 +14,6 @@ import {
   createLumaClient,
   type PublicConfigurationResponse,
 } from "../../integrations/providers/luma";
-import { createPhishingClient } from "../../integrations/providers/phishing-simulation";
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { DIRECTORY_SYNC_ERROR_KEYS, LOGIN_METHOD_ERROR_KEYS, requireDefined } from "@repo/shared";
@@ -33,7 +32,6 @@ import { entraDirectoryIdSchema } from "src/env/env.schema";
 import { EnvRepository } from "src/env/repositories/env.repository";
 import { resolveVoiceTtsProvider } from "src/env/voice-tts-provider";
 import { UpdateEnvEvent } from "src/events";
-import { toPluginOrigin } from "src/integration/utils/integration-plugin-origin.utils";
 import { OutboxPublisher } from "src/outbox/outbox.publisher";
 import { dbAls } from "src/storage/db/db-als.store";
 
@@ -83,11 +81,7 @@ export class EnvService {
       ) {
         throw new BadRequestException(DIRECTORY_SYNC_ERROR_KEYS.INVALID_SERVICE_ACCOUNT_KEY);
       }
-      const value =
-        env.name === "COMPETENCIES_BASE_URL" && env.value
-          ? await toPluginOrigin(env.value)
-          : env.value;
-      validatedEnvs.push({ ...env, value });
+      validatedEnvs.push(env);
     }
     return this.encryptEnvValues(validatedEnvs);
   }
@@ -342,26 +336,6 @@ export class EnvService {
     return { enabled: !!(await this.selectedConference()).provider };
   }
 
-  async getPhishingConfigured() {
-    const tenantId = dbAls.getStore()?.tenantId;
-    if (!tenantId) return { enabled: false };
-    const [apiKey, baseURL, webhookSecret] = await Promise.all(
-      ["PHISHING_API_KEY", "PHISHING_BASE_URL", "PHISHING_WEBHOOK_SECRET"].map((key) =>
-        this.getEnv(key)
-          .then(({ value }) => value)
-          .catch(() => process.env[key]),
-      ),
-    );
-    if (!apiKey || !baseURL || !webhookSecret || webhookSecret.length < 32)
-      return { enabled: false };
-    try {
-      const config = await createPhishingClient({ apiKey, baseURL, tenantId }).configuration.get();
-      return { enabled: config.capabilities.phishingSimulation.enabled === true };
-    } catch {
-      return { enabled: false };
-    }
-  }
-
   async getEnvSetup(userId: string) {
     const allKeys = Object.values(SERVICE_GROUPS).flat();
 
@@ -410,10 +384,6 @@ export class EnvService {
         partiallyConfigured.length > 0 ||
         notConfigured.some(({ service }) => service === "livekit"),
       aiCapabilities: [
-        {
-          key: "phishing",
-          status: this.toCapabilityStatus((await this.getPhishingConfigured()).enabled),
-        },
         {
           key: "aiMentor",
           status: this.toCapabilityStatus(aiMentorEnabled),

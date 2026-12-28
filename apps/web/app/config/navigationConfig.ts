@@ -48,9 +48,7 @@ export const getNavigationConfig = (
   isStripeConfigured = false,
   isLearningPathsEnabled = false,
   shouldShowLearningPaths = false,
-  isPhishingEnabled = false,
   _roleSlugs: readonly string[] = [],
-  isCompetenciesEnabled = false,
   isLeaderboardsEnabled = false,
   isGamificationEnabled = false,
   isForumEnabled = false,
@@ -121,16 +119,6 @@ export const getNavigationConfig = (
                 testId: NAVIGATION_HANDLES.LEARNING_PATHS_LINK,
               },
             ] as NavigationItem[])
-          : []),
-        ...(isCompetenciesEnabled
-          ? ([
-              {
-                label: t("competencies.title"),
-                path: "competencies",
-                iconName: "Milestone",
-                accessRequirement: routeAccessConfig.competencies,
-              },
-            ] satisfies NavigationItem[])
           : []),
         ...(isLeaderboardsEnabled
           ? ([
@@ -306,23 +294,6 @@ export const getNavigationConfig = (
         },
       ],
     },
-    ...(isPhishingEnabled
-      ? ([
-          {
-            title: t("phishing.title"),
-            isExpandable: false,
-            restrictedAccessRequirement: routeAccessConfig.phishing,
-            items: [
-              {
-                label: t("phishing.title"),
-                path: "phishing",
-                iconName: "ShieldCheck",
-                accessRequirement: routeAccessConfig.phishing,
-              },
-            ],
-          },
-        ] as NavigationGroups[])
-      : []),
   ];
 };
 

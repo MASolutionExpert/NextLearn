@@ -2,9 +2,6 @@ import { matchesRequirement, PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useCompetenciesConfiguration } from "~/api/queries/useCompetenciesConfiguration";
-import { usePhishingConfiguration } from "~/api/queries/usePhishingConfiguration";
-
 import { MobileMenuToggle } from "./MobileMenuToggle";
 import { Navigation } from "./Navigation";
 import { useNavigationStore } from "./stores/navigationStore";
@@ -26,12 +23,6 @@ vi.mock("~/api/queries/admin/useConfigurationState", () => ({
 vi.mock("~/api/queries/useGlobalSettings", () => ({ useGlobalSettings: () => ({}) }));
 vi.mock("~/api/queries/useLearningPaths", () => ({ useLearningPaths: () => ({}) }));
 vi.mock("~/api/queries/useStripeConfigured", () => ({ useStripeConfigured: () => ({}) }));
-vi.mock("~/api/queries/usePhishingConfiguration", () => ({
-  usePhishingConfiguration: vi.fn(() => ({ data: { enabled: false }, isError: false })),
-}));
-vi.mock("~/api/queries/useCompetenciesConfiguration", () => ({
-  useCompetenciesConfiguration: vi.fn(),
-}));
 vi.mock("~/hooks/usePermissions", () => ({
   usePermissions: () => ({ hasAccess: false, permissions: state.permissions }),
 }));
@@ -88,80 +79,9 @@ vi.mock("./NavigationMenu", () => ({
   ),
 }));
 
-beforeEach(() => {
-  vi.mocked(useCompetenciesConfiguration).mockReturnValue({
-    data: { enabled: false },
-    isError: false,
-  } as ReturnType<typeof useCompetenciesConfiguration>);
-});
-
-describe("Phishing navigation availability", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    state.permissions = [PERMISSIONS.PHISHING_MANAGE];
-    state.roleSlugs = [];
-  });
-
-  it.each([
-    [
-      "missing connection settings or disabled capability",
-      { data: { enabled: false }, isError: false },
-    ],
-    ["configuration still loading", { data: undefined, isError: false }],
-    [
-      "configuration request failed with previously enabled data",
-      { data: { enabled: true }, isError: true },
-    ],
-  ])("hides phishing when %s", (_name, configuration) => {
-    vi.mocked(usePhishingConfiguration).mockReturnValue(
-      configuration as ReturnType<typeof usePhishingConfiguration>,
-    );
-
-    render(<Navigation />);
-
-    expect(screen.queryByRole("link", { name: "phishing.title" })).not.toBeInTheDocument();
-  });
-
-  it.each([PERMISSIONS.PHISHING_MANAGE, PERMISSIONS.PHISHING_REPORT_READ])(
-    "shows enabled phishing for users with %s",
-    (permission) => {
-      state.permissions = [permission];
-      vi.mocked(usePhishingConfiguration).mockReturnValue({
-        data: { enabled: true },
-        isError: false,
-      } as ReturnType<typeof usePhishingConfiguration>);
-
-      render(<Navigation />);
-
-      expect(screen.getByRole("link", { name: "phishing.title" })).toHaveAttribute(
-        "href",
-        "/phishing",
-      );
-      expect(usePhishingConfiguration).toHaveBeenCalledWith(true);
-    },
-  );
-
-  it("does not request configuration or show phishing without permission", () => {
-    state.permissions = [];
-    vi.mocked(usePhishingConfiguration).mockReturnValue({
-      data: { enabled: true },
-      isError: false,
-    } as ReturnType<typeof usePhishingConfiguration>);
-
-    render(<Navigation />);
-
-    expect(usePhishingConfiguration).toHaveBeenCalledWith(false);
-    expect(screen.queryByRole("link", { name: "phishing.title" })).not.toBeInTheDocument();
-  });
-});
-
 describe("shared Assistant navigation presentation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(usePhishingConfiguration).mockReturnValue({
-      data: { enabled: false },
-      isError: false,
-    } as ReturnType<typeof usePhishingConfiguration>);
   });
 
   const personas = [
@@ -247,12 +167,7 @@ describe("shared Assistant navigation presentation", () => {
 });
 
 describe("global search mounting", () => {
-  beforeEach(() => {
-    vi.mocked(usePhishingConfiguration).mockReturnValue({
-      data: { enabled: false },
-      isError: false,
-    } as ReturnType<typeof usePhishingConfiguration>);
-  });
+  beforeEach(() => {});
 
   afterEach(() => {
     vi.restoreAllMocks();

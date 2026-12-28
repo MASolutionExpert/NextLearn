@@ -39,18 +39,6 @@ export function CreatorTools({
     >
       <div className="max-h-[min(50dvh,var(--radix-popover-content-available-height))] overflow-auto p-1.5">
         <CreatorSources snapshot={snapshot} disabled={disabled} mutation={mutation} />
-        {snapshot.domain === "competencies" && (
-          <AuthoringToolGroup label={t("courseAuthoring.tools.aiSection")}>
-            <ToggleRow
-              icon={<Globe2 className="size-4" aria-hidden="true" />}
-              label={t("courseAuthoring.tools.webSearch")}
-              help={t("courseAuthoring.tools.webSearchHelp")}
-              checked={research}
-              disabled={disabled}
-              onToggle={() => onResearchChange(!research)}
-            />
-          </AuthoringToolGroup>
-        )}
       </div>
     </AuthoringToolsMenu>
   );

@@ -64,5 +64,4 @@ export type TenantUsageSources = {
   integrationKeysUsed: CountLookup;
   enabledAutomations: CountLookup;
   liveTrainingSessions: CountLookup;
-  pluginSecrets: LabeledCountLookup;
 };

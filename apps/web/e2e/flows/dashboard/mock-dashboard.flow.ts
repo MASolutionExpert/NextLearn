@@ -62,8 +62,6 @@ const REAL_BACKEND_PATHS = [
   /^\/api\/env\//,
   /^\/api\/settings\/(global|company-information|platform-logo|platform-simple-logo)$/,
   /^\/api\/announcements\/unread$/,
-  /^\/api\/competencies\/configuration$/,
-  /^\/api\/phishing\/configuration$/,
   /^\/api\/gamification\/users\//,
   /^\/api\/dev\/users$/,
   /^\/api\/calendar\/(events|microsoft\/connection)$/,

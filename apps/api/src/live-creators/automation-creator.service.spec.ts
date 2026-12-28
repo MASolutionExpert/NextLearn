@@ -180,9 +180,14 @@ describe("automation creator review", () => {
     expect(() =>
       selectedItems(items, { expectedRevision: 1, operationIds: [action.id] }, [], "automations"),
     ).toThrow("creator.missingDependency");
-    expect(() => selectedItems(items, { expectedRevision: 1 }, [], "competencies")).toThrow(
-      "creator.invalidItems",
-    );
+    expect(() =>
+      selectedItems(
+        [{ ...header, kind: "unknown" as never }],
+        { expectedRevision: 1 },
+        [],
+        "automations",
+      ),
+    ).toThrow("creator.invalidItems");
     const oldHeader = { ...header, value: { ...header.value, name: "Previous name" } };
     const selected = selectedItems(
       items,

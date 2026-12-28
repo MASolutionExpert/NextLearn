@@ -151,7 +151,7 @@ export function CreatorSources({
               else void files.refetch();
             }}
           >
-            {t("competencies.retry")}
+            {t("liveCreator.retryAction")}
           </Button>
         </div>
       )}

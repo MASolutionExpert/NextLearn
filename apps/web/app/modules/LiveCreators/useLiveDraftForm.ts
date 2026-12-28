@@ -6,7 +6,7 @@ export function mergeLiveForm(base: unknown, local: unknown, remote: unknown): u
   if (isEqual(local, base)) return remote;
   if (isEqual(remote, base)) return local;
   if (Array.isArray(base) && Array.isArray(local) && Array.isArray(remote)) {
-    const keyOf = (entry: Record<string, unknown>) => entry?.id ?? entry?.competencyId;
+    const keyOf = (entry: Record<string, unknown>) => entry?.id;
     if ([...base, ...local, ...remote].every((entry) => typeof keyOf(entry) === "string")) {
       const byId = (entries: Record<string, unknown>[]) =>
         new Map(entries.map((entry) => [keyOf(entry), entry]));

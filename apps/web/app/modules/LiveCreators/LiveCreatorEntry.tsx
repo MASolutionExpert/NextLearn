@@ -6,7 +6,6 @@ import {
   LoaderCircle,
   MessagesSquare,
   Paperclip,
-  Signpost,
   Sparkles,
   Workflow,
 } from "lucide-react";
@@ -138,7 +137,6 @@ function CreatorHandoff({
   const busy = Boolean(pendingAction);
   const DomainIcon = match(domain)
     .with("courses", () => BookOpen)
-    .with("competencies", () => Signpost)
     .with("automations", () => Workflow)
     .exhaustive();
   const title = t(`liveCreator.entry.handoff.${domain}`);

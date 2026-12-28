@@ -7,13 +7,12 @@ import subprocess
 root = Path(__file__).resolve().parents[1]
 allowed = {
     f"apps/api/src/integrations/providers/{name}.ts": name + "-sdk"
-    for name in ("competencies", "luma", "phishing-simulation")
+    for name in ("luma",)
 }
 allowed.update({
     "apps/web/app/integrations/providers/voice.ts": "voice",
     "apps/web/app/integrations/providers/voice-core.ts": "voice/core",
     "packages/shared/src/integrations/providers/luma-contracts.ts": "luma-sdk/contracts",
-    "scripts/self-onboarding-publish/providers/guide.mjs": "guide-sdk",
     "apps/web/tailwind.config.ts": "voice/dist/**/*.js",
 })
 paths = subprocess.check_output(
@@ -21,13 +20,13 @@ paths = subprocess.check_output(
 ).decode().split("\0")
 errors = []
 manifest = json.loads((root / "apps/api/package.json").read_text())
-for name in manifest["dependencies"]:
-    if name.endswith(("/guide-sdk", "/competencies-sdk", "/content-marketplace-sdk")):
+for name in manifest["dependencies"] | manifest["devDependencies"]:
+    if name.endswith(("/phishing-simulation-sdk", "/guide-sdk", "/competencies-sdk", "/content-marketplace-sdk")):
         errors.append(f"{name} must not ship in the production API")
 for file in ("apps/api/src/swagger/api-schema.json", "apps/api/src/swagger/integration-api-schema.json",
              "apps/web/routes.ts", "apps/web/app/api/generated-api.ts", "pnpm-lock.yaml"):
-    if re.search("content[-_]?marketplace", (root / file).read_text(), re.I):
-        errors.append(f"{file} still includes the retired course catalog")
+    if re.search(r"content[-_]?marketplace|competenc(?:ies|y)|phishing|learning-?sources?", (root / file).read_text(), re.I):
+        errors.append(f"{file} still includes a retired feature")
 for name in paths:
     path = root / name
     if not re.search(r"\.[mc]?[jt]sx?$", name) or not path.is_file() or path.is_symlink():

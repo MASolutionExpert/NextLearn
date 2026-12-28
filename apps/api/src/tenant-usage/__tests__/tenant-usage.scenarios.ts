@@ -64,7 +64,6 @@ export const FEATURE_USAGE_KINDS = {
   ASSISTANT_MESSAGES: "assistantMessages",
   LOGIN: "login",
   ACTIVITY: "activity",
-  PLUGIN_SECRET: "pluginSecret",
 } as const;
 
 export const FEATURE_USAGE_SCENARIOS = [
@@ -168,26 +167,6 @@ export const FEATURE_USAGE_SCENARIOS = [
       usageCount: 0,
       isInUse: false,
       isAvailable: true,
-    },
-  },
-  {
-    behaviour: "marks a connected phishing plugin as used",
-    usage: { kind: FEATURE_USAGE_KINDS.PLUGIN_SECRET, secretName: "PHISHING_API_KEY" },
-    expectedFeature: {
-      feature: TENANT_USAGE_FEATURES.PHISHING_PLUGIN,
-      usageCount: 1,
-      isInUse: true,
-      isAvailable: true,
-    },
-  },
-  {
-    behaviour: "leaves out plugins the organization has not connected",
-    usage: { kind: FEATURE_USAGE_KINDS.PLUGIN_SECRET, secretName: "PHISHING_API_KEY" },
-    expectedFeature: {
-      feature: TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN,
-      usageCount: 0,
-      isInUse: false,
-      isAvailable: false,
     },
   },
 ];

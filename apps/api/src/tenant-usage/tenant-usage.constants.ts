@@ -1,22 +1,6 @@
 import { ACTIVITY_LOG_ACTION_TYPES, TENANT_USAGE_FEATURES } from "@repo/shared";
 
-import type {
-  ActivityLogActionType,
-  TenantUsageFeature,
-  TenantUsagePluginFeature,
-} from "@repo/shared";
-import type {
-  COMPETENCIES_PLUGIN_ENV_NAMES,
-  PHISHING_PLUGIN_ENV_NAMES,
-} from "src/integration/integration.constants";
-
-/** The stored secret that shows a plugin is connected for an organization. */
-export const PLUGIN_CONNECTION_SECRET_NAMES = {
-  [TENANT_USAGE_FEATURES.PHISHING_PLUGIN]:
-    "PHISHING_API_KEY" satisfies (typeof PHISHING_PLUGIN_ENV_NAMES)[number],
-  [TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN]:
-    "COMPETENCIES_API_KEY" satisfies (typeof COMPETENCIES_PLUGIN_ENV_NAMES)[number],
-} as const satisfies Record<TenantUsagePluginFeature, string>;
+import type { ActivityLogActionType, TenantUsageFeature } from "@repo/shared";
 
 /** Order in which features are listed in responses. */
 export const TENANT_USAGE_FEATURE_ORDER: TenantUsageFeature[] =

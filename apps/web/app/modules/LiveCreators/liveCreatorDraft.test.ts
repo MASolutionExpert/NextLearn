@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { editAutomationDraft, projectAutomationDraft } from "./automationDraft";
-import {
-  editCompetencyCommand,
-  projectCatalogPage,
-  projectCompetencyDraft,
-} from "./competencyDraft";
 import { excludedOperations, replayCreatorEvents } from "./liveCreatorDraft";
 import { mergeLiveForm } from "./useLiveDraftForm";
 
@@ -15,7 +10,7 @@ import type { AutomationDefinition } from "@repo/shared";
 const snapshot: LiveCreatorSnapshot = {
   sessionId: "session",
   actorId: "actor",
-  domain: "competencies",
+  domain: "automations",
   revision: 0,
   sequence: 0,
   status: "generating",
@@ -24,7 +19,7 @@ const snapshot: LiveCreatorSnapshot = {
   items: [],
 };
 const capability = (id: string): LiveCreatorItem => ({
-  kind: "competency",
+  kind: "automation",
   id,
   value: { name: id, levels: [] },
 });
@@ -35,58 +30,6 @@ const emptyAutomation: AutomationDefinition = {
 };
 
 describe("live draft projection", () => {
-  it("exposes three competencies before the job profile arrives without mutating domain records", () => {
-    const entries = ["First", "Second", "Third"].map(capability);
-    const live = replayCreatorEvents(
-      snapshot,
-      entries.map((item, index) => ({
-        type: "item.upserted",
-        sequence: index + 1,
-        revision: index + 1,
-        item,
-        fieldPath: ["name"],
-      })),
-    );
-    expect(live?.status).toBe("generating");
-    const catalog = { data: [], pagination: { totalItems: 0 } };
-    expect(
-      projectCatalogPage(catalog, "competency", live?.items ?? [], {}, (item) =>
-        projectCompetencyDraft(item, []),
-      ).data.map((row) => row.name),
-    ).toEqual(["First", "Second", "Third"]);
-    expect(catalog.data).toHaveLength(0);
-    expect(live?.activeField).toEqual({ itemId: "Third", path: ["name"] });
-    const profile: LiveCreatorItem = {
-      kind: "profile",
-      id: "profile",
-      value: { name: "Operator" },
-    };
-    if (!live) throw Error("missing snapshot");
-    expect(
-      replayCreatorEvents(live, [
-        { sequence: 4, revision: 4, type: "item.upserted", item: profile },
-      ])?.items,
-    ).toEqual([...entries, profile]);
-  });
-
-  it("counts draft profiles requiring a new competency once across its levels", () => {
-    const item = capability("dock");
-    const profile: LiveCreatorItem = {
-      id: "inspector",
-      kind: "profile",
-      value: {
-        requirements: [
-          { competencyId: "dock", levelId: "basic" },
-          { competencyId: "dock", levelId: "advanced" },
-        ],
-      },
-    };
-    expect(
-      projectCompetencyDraft(item, [profile, { ...profile, id: "removed", operation: "delete" }])
-        ?.trackCount,
-    ).toBe(1);
-  });
-
   it("deduplicates old events, restores from a snapshot on a gap or terminal event", () => {
     const live = { ...snapshot, sequence: 2, items: [capability("A")] };
     expect(
@@ -133,23 +76,6 @@ describe("live draft projection", () => {
       capability("unrelated"),
     ];
     expect([...excludedOperations(list, ["cat"])]).toEqual(["cat", "skill", "job"]);
-  });
-
-  it("removes a new item privately and refuses person-level commands", () => {
-    expect(
-      editCompetencyCommand(
-        { operation: "delete_competency", id: "A", revision: 0 },
-        [capability("A")],
-        () => "ignored",
-      ).edit,
-    ).toEqual({ items: [], removeIds: ["A"] });
-    expect(() =>
-      editCompetencyCommand(
-        { operation: "assign_tracks", trackIds: ["job"], subjectId: "person" },
-        [],
-        () => "ignored",
-      ),
-    ).toThrow();
   });
 
   it("renders a partial native workflow and emits only changed steps on manual edit", () => {

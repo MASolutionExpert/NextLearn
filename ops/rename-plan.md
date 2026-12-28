@@ -12,10 +12,7 @@ Keep the stored assistant source value, workflow job prefix and deterministic ru
 
 | Package | Pinned version | Boundary for a future replacement |
 | --- | --- | --- |
-| @mentingo/competencies-sdk | 0.3.0 | Development only, TypeScript protocol checks |
-| @mentingo/guide-sdk | 0.2.0 | Development only, optional tutorial publisher |
 | @mentingo/luma-sdk | 0.9.0 | API and shared types for authoring, voice and AI capabilities |
-| @mentingo/phishing-simulation-sdk | 0.2.0 | API simulation provider, callback verification and reports |
 | @mentingo/voice | 0.3.0 | Browser audio transport |
 
 Keep import and registry coordinates valid until replacement adapters pass contract tests. A package alias alone still fetches the upstream dependency. The performance test workspace has a separate local package name. Verify package licenses before redistributing any code. Preserve original MIT attribution.

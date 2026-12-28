@@ -9,7 +9,7 @@ const revision = Type.Integer({ minimum: 0 });
 const text = Type.String({ maxLength: 32000 });
 const ids = Type.Array(UUIDSchema, { maxItems: 2000, uniqueItems: true });
 const closed = { additionalProperties: false };
-export const domainSchema = Type.Union([Type.Literal("competencies"), Type.Literal("automations")]);
+export const domainSchema = Type.Literal("automations");
 export type CreatorDomain = Static<typeof domainSchema>;
 
 export const sessionHistorySchema = Type.Object({
@@ -29,10 +29,6 @@ export const itemSchema = Type.Object(
   {
     id: UUIDSchema,
     kind: Type.Union([
-      Type.Literal("category"),
-      Type.Literal("competency"),
-      Type.Literal("profile"),
-      Type.Literal("settings"),
       Type.Literal("automation"),
       Type.Literal("step"),
       Type.Literal("emailTemplate"),

@@ -1,15 +1,8 @@
-export type LiveCreatorDomain = "competencies" | "automations";
+export type LiveCreatorDomain = "automations";
 
 export type LiveCreatorItem = {
   id: string;
-  kind:
-    | "category"
-    | "competency"
-    | "profile"
-    | "settings"
-    | "automation"
-    | "step"
-    | "emailTemplate";
+  kind: "automation" | "step" | "emailTemplate";
   value: Record<string, unknown>;
   operation?: "upsert" | "delete";
   baseRevision?: number;

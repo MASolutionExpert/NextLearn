@@ -1,3 +1,5 @@
+> Archiwum. W NextLearn usunięto moduł kompetencji. Aktualne zależności opisano w ops/provider-boundaries.md.
+
 # Kreatory AI Kompetencji i Automatyzacji · plan wdrożenia
 
 Status: plan do przeglądu produktowego i technicznego. Zakres zaakceptowany w rozmowie. Układ ekranów i część decyzji infrastrukturalnych pozostają otwarte.
@@ -82,7 +84,7 @@ Roboczy kontrakt API obejmuje otwarcie lub wznowienie sesji, snapshot, historię
 
 Core i Web uruchamia się z gałęzi `jh_feat_live_ai_creators` opartej na `staging`. Luma i jej worker wymagają migracji Alembic `e2210live`. Plugin Kompetencji musi obsługiwać podgląd, zapis zestawu operacji i odczyt potwierdzenia zapisu. Organizacja testowa potrzebuje skonfigurowanego połączenia z Lumą, profilu modelu i aktywnej integracji Kompetencji. Administrator wchodzi przez **Kompetencje → Konfiguracja**, edytor Automatyzacji lub akcję w Asystencie. Załącznik dodaje się w kreatorze.
 
-Core pobiera z rejestru npm pakiety `@mentingo/competencies-sdk@0.3.0` i `@mentingo/luma-sdk@0.7.0` przez `pnpm install --frozen-lockfile`.
+Core pobiera z rejestru npm pakiet `@mentingo/luma-sdk@0.7.0` przez `pnpm install --frozen-lockfile`.
 
 ### Przebieg weryfikacji
 

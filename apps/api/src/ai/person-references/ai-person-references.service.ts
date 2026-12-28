@@ -11,7 +11,6 @@ import { PERMISSIONS, type PermissionKey } from "@repo/shared";
 import { and, asc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
-import { CompetenciesClientService } from "src/competencies/competencies-client.service";
 import { DB } from "src/storage/db/db.providers";
 import { aiPersonReferenceScopes as scopes, users } from "src/storage/schema";
 
@@ -39,37 +38,21 @@ function whereScope(actor: Actor, surface: PersonSurface, scopeId: string) {
 }
 @Injectable()
 export class AiPersonReferencesService {
-  constructor(
-    @Inject(DB) private readonly db: DatabasePg,
-    private readonly competenciesClientService: CompetenciesClientService,
-  ) {}
+  constructor(@Inject(DB) private readonly db: DatabasePg) {}
 
   private async eligibility(actor: Actor, surface: PersonSurface) {
     const has = (permission: PermissionKey) => actor.permissions.includes(permission);
     const automations = has(PERMISSIONS.AUTOMATION_MANAGE);
-    const competencies = has(PERMISSIONS.COMPETENCIES_MANAGE) && has(PERMISSIONS.COMPETENCIES_USE);
-    const useCompetencies =
-      competencies &&
-      (surface === "competencies" ||
-        (surface === "assistant" && !automations && !has(PERMISSIONS.USER_MANAGE)));
-    const enabled =
-      useCompetencies &&
-      (await this.competenciesClientService
-        .requestWithClient((client) => client.configuration())
-        .then((config) => config.capabilities.competencies.enabled)
-        .catch(() => false));
     const allowed = {
       assistant: has(PERMISSIONS.USER_READ_SELF) || has(PERMISSIONS.AI_USE),
       courses: has(PERMISSIONS.COURSE_AI_GENERATION),
       automations,
-      competencies: enabled,
     };
     if (!allowed[surface]) throw new ForbiddenException("auth.error.missingPermission");
     const directory =
       has(PERMISSIONS.USER_MANAGE) ||
-      surface === "competencies" ||
       surface === "automations" ||
-      (surface === "assistant" && (enabled || automations));
+      (surface === "assistant" && automations);
     return and(
       eq(users.tenantId, actor.tenantId),
       eq(users.archived, false),

@@ -25,8 +25,8 @@ it("requires a fresh preview and explicit confirmations when the selection chang
   render(
     <CreatorReview
       items={[
-        { id: "first", kind: "competency", value: { name: "First" } },
-        { id: "other", kind: "competency", value: { name: "Second" } },
+        { id: "first", kind: "automation", value: { name: "First" } },
+        { id: "other", kind: "automation", value: { name: "Second" } },
       ]}
       pending={false}
       preview={preview}

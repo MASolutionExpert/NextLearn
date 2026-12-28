@@ -12,10 +12,11 @@ import type { NavigationItem, NavigationGroups } from "../navigationConfig";
 import type { TFunction } from "i18next";
 
 describe("findMatchingRoute", () => {
-  it("does not require role permissions for authenticated Assistant routes", () => {
+  it("requires AI access for both Assistant routes", () => {
     for (const path of ["assistant", "assistant/thread-id"]) {
-      expect(findMatchingRoute(path)).toEqual({});
-      expect(matchesRequirement([], findMatchingRoute(path))).toBe(true);
+      expect(findMatchingRoute(path)).toEqual({ allOf: [PERMISSIONS.AI_USE] });
+      expect(matchesRequirement([], findMatchingRoute(path))).toBe(false);
+      expect(matchesRequirement([PERMISSIONS.AI_USE], findMatchingRoute(path))).toBe(true);
     }
   });
   it("protects both AI conversation routes", () => {
@@ -214,9 +215,7 @@ describe("getNavigationConfig", () => {
       true,
       false,
       false,
-      false,
       [],
-      false,
       false,
       true,
       false,
@@ -238,9 +237,7 @@ describe("getNavigationConfig", () => {
       false,
       false,
       false,
-      false,
       [],
-      false,
       false,
       true,
     ).find((group) => group.title === "navigationSideBar.oversight");
@@ -272,8 +269,22 @@ describe("getNavigationConfig", () => {
     }
   });
 
-  const forRoles = (roleSlugs: string[]) =>
-    getNavigationConfig(t, false, false, false, false, false, false, false, roleSlugs);
+  const forRoles = (roleSlugs: string[], canUseAi = false) =>
+    getNavigationConfig(
+      t,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      roleSlugs,
+      false,
+      false,
+      false,
+      false,
+      canUseAi,
+    );
 
   it("keeps all menu paths and their order identical for every role", () => {
     const paths = (slug: string) =>
@@ -288,7 +299,7 @@ describe("getNavigationConfig", () => {
     expect(defaults[0][defaults[0].indexOf("courses") + 1]).toBe("admin/quizzes");
   });
   it("groups both AI destinations under one expandable section for admins", () => {
-    const groups = forRoles([SYSTEM_ROLE_SLUGS.ADMIN]);
+    const groups = forRoles([SYSTEM_ROLE_SLUGS.ADMIN], true);
     const aiGroups = groups.filter((group) =>
       group.items.some((item) => ["assistant", "admin/ai-conversations"].includes(item.path)),
     );
@@ -306,28 +317,27 @@ describe("getNavigationConfig", () => {
   });
 
   it.each<{ permissions: PermissionKey[]; visiblePaths: string[] }>([
-    { permissions: [], visiblePaths: ["assistant"] },
-    { permissions: [PERMISSIONS.COURSE_READ], visiblePaths: ["assistant"] },
-    { permissions: [PERMISSIONS.USER_MANAGE], visiblePaths: ["assistant"] },
+    { permissions: [], visiblePaths: [] },
+    { permissions: [PERMISSIONS.COURSE_READ], visiblePaths: [] },
+    { permissions: [PERMISSIONS.USER_MANAGE], visiblePaths: [] },
+    { permissions: [PERMISSIONS.AI_THREAD_READ], visiblePaths: [] },
+    { permissions: [PERMISSIONS.AI_USE], visiblePaths: ["assistant"] },
     {
-      permissions: [PERMISSIONS.AI_THREAD_READ],
+      permissions: [PERMISSIONS.AI_USE, PERMISSIONS.AI_THREAD_READ],
       visiblePaths: ["assistant", "admin/ai-conversations"],
     },
   ])(
-    "shows Assistant to every authenticated permission set while preserving history oversight: $visiblePaths",
+    "restricts AI tools and history independently for $permissions",
     ({ permissions, visiblePaths }) => {
-      const aiGroup = requireDefined(
-        mapNavigationItems(forRoles([SYSTEM_ROLE_SLUGS.ADMIN])).find(
-          (group) => group.title === "navigationSideBar.ai",
-        ),
-        "AI navigation group not found",
-      );
-      const groupVisible = matchesRequirement(permissions, aiGroup.restrictedAccessRequirement);
-      expect(groupVisible).toBe(visiblePaths.length > 0);
-      const visibleItems = groupVisible
-        ? aiGroup.items.filter((item) => matchesRequirement(permissions, item.accessRequirement))
-        : [];
-      expect(visibleItems.map((item) => item.path)).toEqual(visiblePaths);
+      const group = mapNavigationItems(
+        forRoles([SYSTEM_ROLE_SLUGS.ADMIN], permissions.includes(PERMISSIONS.AI_USE)),
+      ).find((g) => g.title === "navigationSideBar.ai");
+      expect(Boolean(group)).toBe(permissions.includes(PERMISSIONS.AI_USE));
+      expect(
+        (group?.items ?? [])
+          .filter((i) => matchesRequirement(permissions, i.accessRequirement))
+          .map((i) => i.path),
+      ).toEqual(visiblePaths);
     },
   );
 
@@ -344,13 +354,13 @@ describe("getNavigationConfig", () => {
 
   it("groups multi-role admins while keeping Conversations independently permission-gated", () => {
     const group = requireDefined(
-      forRoles([SYSTEM_ROLE_SLUGS.STUDENT, SYSTEM_ROLE_SLUGS.ADMIN]).find(
+      forRoles([SYSTEM_ROLE_SLUGS.STUDENT, SYSTEM_ROLE_SLUGS.ADMIN], true).find(
         (item) => item.title === "navigationSideBar.ai",
       ),
       "AI navigation group not found",
     );
     expect(group.isExpandable).toBe(true);
-    expect(matchesRequirement([], group.items[0].accessRequirement)).toBe(true);
+    expect(matchesRequirement([], group.items[0].accessRequirement)).toBe(false);
     expect(matchesRequirement([], group.items[1].accessRequirement)).toBe(false);
     expect(matchesRequirement([PERMISSIONS.AI_THREAD_READ], group.items[1].accessRequirement)).toBe(
       true,
@@ -369,40 +379,10 @@ describe("getNavigationConfig", () => {
     });
   });
 
-  it("should hide phishing until the tenant capability is enabled", () => {
-    const groups = getNavigationConfig(t);
-
-    expect(groups.flatMap((group) => group.items).some((item) => item.path === "phishing")).toBe(
-      false,
-    );
-  });
-
-  it("should show enabled phishing with its permission requirements", () => {
-    const groups = getNavigationConfig(t, false, false, false, false, false, false, true);
-    const phishing = groups.find((group) => group.items.some((item) => item.path === "phishing"));
-
-    expect(phishing?.restrictedAccessRequirement).toEqual({
-      anyOf: [PERMISSIONS.PHISHING_MANAGE, PERMISSIONS.PHISHING_REPORT_READ],
-    });
-    expect(phishing?.items[0].accessRequirement).toEqual(phishing?.restrictedAccessRequirement);
-  });
-
   it("shows leaderboards only when enabled and gates them by the leaderboard permission", () => {
     const leaderboardsItem = (isLeaderboardsEnabled: boolean) =>
       mapNavigationItems(
-        getNavigationConfig(
-          t,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          [],
-          false,
-          isLeaderboardsEnabled,
-        ),
+        getNavigationConfig(t, false, false, false, false, false, false, [], isLeaderboardsEnabled),
       )
         .flatMap((group) => group.items)
         .find((item) => item.path === "leaderboards");
@@ -424,9 +404,7 @@ describe("getNavigationConfig", () => {
           false,
           false,
           false,
-          false,
           [],
-          false,
           false,
           false,
           isForumEnabled,

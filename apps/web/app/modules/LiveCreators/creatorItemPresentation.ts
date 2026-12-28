@@ -1,14 +1,4 @@
-import {
-  BriefcaseBusiness,
-  GitBranch,
-  Mail,
-  Send,
-  Settings2,
-  Signpost,
-  Tags,
-  Workflow,
-  Zap,
-} from "lucide-react";
+import { GitBranch, Mail, Send, Workflow, Zap } from "lucide-react";
 
 import type { LiveCreatorItem } from "./liveCreator.types";
 import type { TFunction } from "i18next";
@@ -25,14 +15,6 @@ export function creatorItemPresentation(item: LiveCreatorItem) {
       return { order: 3, icon: Send, caption: "automationBuilder.simulation.errors.actionLabel" };
     case "emailTemplate":
       return { order: 4, icon: Mail, caption: "liveCreator.kind.emailTemplate" };
-    case "category":
-      return { order: 0, icon: Tags, caption: "liveCreator.kind.category" };
-    case "competency":
-      return { order: 1, icon: Signpost, caption: "liveCreator.kind.competency" };
-    case "profile":
-      return { order: 2, icon: BriefcaseBusiness, caption: "liveCreator.kind.profile" };
-    case "settings":
-      return { order: 3, icon: Settings2, caption: "liveCreator.kind.settings" };
   }
 }
 

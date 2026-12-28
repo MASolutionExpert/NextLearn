@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useCurrentUser } from "~/api/queries";
-import { useCompetenciesConfiguration } from "~/api/queries/useCompetenciesConfiguration";
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
 import { useLearningPaths } from "~/api/queries/useLearningPaths";
-import { usePhishingConfiguration } from "~/api/queries/usePhishingConfiguration";
 import { useStripeConfigured } from "~/api/queries/useStripeConfigured";
 import { matchesRequirement } from "~/common/permissions/permission.utils";
 import { Icon } from "~/components/Icon";
@@ -63,10 +61,6 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
   // Read the viewport on the first render so the desktop sidebar is never briefly inert.
   const [is2xlBreakpoint, setIs2xlBreakpoint] = useState(isDesktopViewport);
   const { data: isStripeConfigured } = useStripeConfigured();
-  const { data: phishingConfiguration, isError: isPhishingConfigurationError } =
-    usePhishingConfiguration(matchesRequirement(permissions, routeAccessConfig.phishing));
-  const { data: competenciesConfiguration, isError: isCompetenciesConfigurationError } =
-    useCompetenciesConfiguration(matchesRequirement(permissions, routeAccessConfig.competencies));
 
   const { data: globalSettings } = useGlobalSettings();
 
@@ -156,9 +150,7 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
         isStripeConfigured?.enabled,
         isLearningPathsEnabled,
         shouldShowLearningPaths,
-        phishingConfiguration?.enabled === true && !isPhishingConfigurationError,
         user?.roleSlugs ?? [],
-        competenciesConfiguration?.enabled === true && !isCompetenciesConfigurationError,
         areLeaderboardsEnabled(globalSettings),
         globalSettings?.gamificationEnabled === true,
         globalSettings?.forumEnabled === true,

@@ -47,7 +47,7 @@ export async function assistantWorkflow(input: AssistantWorkflowInput) {
     if (context.creatorDomains?.length) {
       creatorTools.propose_creator = tool({
         description:
-          "Offer a dedicated creator for a user request to create or edit its configuration. Choosing who may verify a competency is configuration. Offer the competencies creator even when the competency or level still needs to be chosen. Keep that choice open in the brief. Granting a learner a competency or approving their evidence is outside this creator. Provide a concise editable brief in the user's language and a short reply inviting them to open the creator. This tool finishes the reply and performs no edits.",
+          "Offer a dedicated creator for a user request to create or edit its configuration. Provide a concise editable brief in the user's language and a short reply inviting them to open the creator. This tool finishes the reply and performs no edits.",
         inputSchema: jsonSchema<AssistantCreatorAction & { text: string }>({
           type: "object",
           properties: {

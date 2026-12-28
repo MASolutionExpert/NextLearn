@@ -11,23 +11,6 @@ const actor = {
   permissions: [PERMISSIONS.AUTOMATION_MANAGE],
 };
 describe("person reference boundary", () => {
-  it("does not offer a verifier directory while the tenant competency plugin is unavailable", async () => {
-    const refs = new AiPersonReferencesService(
-      {} as never,
-      {
-        requestWithClient: jest
-          .fn()
-          .mockResolvedValue({ capabilities: { competencies: { enabled: false } } }),
-      } as never,
-    );
-    await expect(
-      refs.search(
-        { ...actor, permissions: [PERMISSIONS.COMPETENCIES_MANAGE, PERMISSIONS.COMPETENCIES_USE] },
-        "competencies",
-        "Any person",
-      ),
-    ).rejects.toBeInstanceOf(ForbiddenException);
-  });
   it("extracts complete opaque tokens from multilingual input, leaving prose untouched", () => {
     expect(personTokens("Sprawdź @person_12, @person_2. Again: @person_12")).toEqual([
       "@person_12",
@@ -35,7 +18,7 @@ describe("person reference boundary", () => {
     ]);
   });
   it("rejects foreign, revoked and malformed references even adjacent to valid tokens", async () => {
-    const refs = new AiPersonReferencesService({} as never, {} as never);
+    const refs = new AiPersonReferencesService({} as never);
     jest
       .spyOn(refs, "list")
       .mockResolvedValue([{ ref: "@person_3", displayName: "Selected", description: "example" }]);
@@ -51,7 +34,7 @@ describe("person reference boundary", () => {
     );
   });
   it("inherits only aliases occurring in the authorized handoff transcript", async () => {
-    const refs = new AiPersonReferencesService({} as never, {} as never);
+    const refs = new AiPersonReferencesService({} as never);
     const list = jest.spyOn(refs, "list").mockResolvedValue([]);
     await expect(
       refs.inherit(actor, "automations", "dest", "thread", "No selected people"),

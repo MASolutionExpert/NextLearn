@@ -78,9 +78,6 @@ export function configureMcpHttpEnvironment(): void {
     LANGFUSE_PUBLIC_KEY: "",
     LANGFUSE_SECRET_KEY: "",
     SENTRY_DSN: "",
-    PHISHING_BASE_URL: "http://127.0.0.1:9",
-    PHISHING_API_KEY: "",
-    PHISHING_WEBHOOK_SECRET: "",
     ANALYTICS_SECRET: "test-only",
   });
 }

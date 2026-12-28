@@ -17,9 +17,6 @@ vi.mock("~/api/mutations/liveCreators/useCreatorCommand", () => ({
 vi.mock("~/api/queries/liveCreators/useCreatorSources", () => ({
   useCreatorSources: () => ({ data: [], isPending: false, isError: false }),
 }));
-vi.mock("~/api/queries/useCompetencyOptions", () => ({
-  useCompetencyOptions: () => ({ data: undefined }),
-}));
 vi.mock("~/api/queries", () => ({
   useCurrentUserSuspense: () => ({ data: { firstName: "Test", lastName: "User" } }),
 }));
@@ -27,11 +24,11 @@ vi.mock("~/api/queries", () => ({
 const initial: LiveCreatorSnapshot = {
   sessionId: "session",
   actorId: "actor",
-  domain: "competencies",
+  domain: "automations",
   revision: 0,
   sequence: 0,
   status: "idle",
-  brief: "Create a lead profile",
+  brief: "Create a workflow",
   items: [],
   turns: [],
 };
@@ -98,17 +95,14 @@ it("minimizes the course conversation after sending, preserves typed follow-up a
   );
   expect(screen.getByTestId("live-creator-prompt")).toHaveValue("A follow-up I am drafting");
 });
-it("enables public research without separate inputs and sends the inline link in the prompt", async () => {
+it("keeps the automation prompt intact without exposing research controls", async () => {
   renderWith({ withQuery: true }).render(<Harness />);
-  const instruction = "Create a lead profile using https://example.org/framework";
+  const instruction = "Create a workflow using https://example.org/framework";
   fireEvent.change(await screen.findByTestId("live-creator-prompt"), {
     target: { value: instruction },
   });
   fireEvent.click(screen.getByTestId("live-creator-tools"));
-  const toggle = await screen.findByRole("button", { name: "Web search" });
-  fireEvent.click(toggle);
-  expect(toggle).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getAllByRole("button", { name: "Web search" })).toHaveLength(1);
+  expect(screen.queryByRole("button", { name: "Web search" })).not.toBeInTheDocument();
   expect(screen.queryByText("Public research topic (sent to search)")).not.toBeInTheDocument();
   expect(screen.queryByText("Public URLs (optional)")).not.toBeInTheDocument();
   fireEvent.click(screen.getByTestId("live-creator-send"));
@@ -116,7 +110,6 @@ it("enables public research without separate inputs and sends the inline link in
     expect.objectContaining({
       type: "generate",
       text: instruction,
-      research: { query: "", urls: [] },
     }),
     expect.any(Object),
   );

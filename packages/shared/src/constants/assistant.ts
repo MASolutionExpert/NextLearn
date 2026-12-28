@@ -99,7 +99,7 @@ export const ASSISTANT_SOCKET_EVENTS = {
   TRANSCRIPT_UPDATED: "assistant:transcript-updated",
 } as const;
 
-export const ASSISTANT_CREATOR_DOMAINS = ["competencies", "automations", "courses"] as const;
+export const ASSISTANT_CREATOR_DOMAINS = ["automations", "courses"] as const;
 export type AssistantCreatorDomain = (typeof ASSISTANT_CREATOR_DOMAINS)[number];
 export type AssistantCreatorAction = { domain: AssistantCreatorDomain; brief: string };
 

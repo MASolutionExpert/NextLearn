@@ -210,10 +210,6 @@ export interface CurrentUserResponse {
     profilePictureUrl: string | null;
     roleSlugs: string[];
     permissions: (
-      | "competencies.use"
-      | "competencies.manage"
-      | "phishing.manage"
-      | "phishing.report_read"
       | "account.read_self"
       | "account.update_self"
       | "user.read_self"
@@ -8853,7 +8849,7 @@ export interface GetAdminAiThreadMessagesResponse {
     content: string;
     participantId?: string | null;
     participantName?: string | null;
-    openedCreator?: "competencies" | "automations" | "courses" | null;
+    openedCreator?: "automations" | "courses" | null;
     status?: "pending" | "running" | "complete" | "failed" | "cancelled";
     createdAt: string;
   }[];
@@ -9772,7 +9768,7 @@ export interface GetIsConfigSetupResponse {
       missingKeys: string[];
     }[];
     aiCapabilities: {
-      key: "phishing" | "aiMentor" | "voiceMentor" | "courseGeneration" | "assetGeneration";
+      key: "aiMentor" | "voiceMentor" | "courseGeneration" | "assetGeneration";
       status: "enabled" | "disabled";
     }[];
     hasIssues: boolean;
@@ -36955,7 +36951,7 @@ export interface ListMessagesResponse {
       }[];
       creatorAction?: {
         opened?: boolean;
-        domain: "competencies" | "automations" | "courses";
+        domain: "automations" | "courses";
         /**
          * @minLength 1
          * @maxLength 8000
@@ -37033,7 +37029,7 @@ export interface SendMessageResponse {
       }[];
       creatorAction?: {
         opened?: boolean;
-        domain: "competencies" | "automations" | "courses";
+        domain: "automations" | "courses";
         /**
          * @minLength 1
          * @maxLength 8000
@@ -37076,7 +37072,7 @@ export interface SendMessageResponse {
       }[];
       creatorAction?: {
         opened?: boolean;
-        domain: "competencies" | "automations" | "courses";
+        domain: "automations" | "courses";
         /**
          * @minLength 1
          * @maxLength 8000
@@ -37113,766 +37109,6 @@ export interface CancelRunResponse {
     errorCode: string | null;
     createdAt: string;
     updatedAt: string;
-  };
-}
-
-export interface GetCompetenciesConfigurationResponse {
-  data: {
-    enabled: boolean;
-    canManage: boolean;
-    canPlan: boolean;
-    maxTracksPerPerson: number;
-  };
-}
-
-export interface GetCompetenciesSummaryResponse {
-  data: {
-    warningDays: number | null;
-    isVerifier: boolean;
-    pendingReviewCount: number;
-    setup: {
-      competencies: number;
-      tracks: number;
-      assignedPeople: number;
-    };
-  };
-}
-
-export interface GetCompetencyCategoriesResponse {
-  data: {
-    data: {
-      /** @format uuid */
-      id: string;
-      name: string;
-      revision: number;
-      competencyCount: number;
-    }[];
-    pagination: {
-      totalItems: number;
-      page: number;
-      perPage: number;
-    };
-  };
-}
-
-export interface GetCompetencyCatalogResponse {
-  data: {
-    data: {
-      /** @format uuid */
-      id: string;
-      revision: number;
-      archived: boolean;
-      name: string;
-      description: string;
-      categoryId: string | null;
-      levels: {
-        /**
-         * @minLength 1
-         * @maxLength 100
-         */
-        id: string;
-        /**
-         * @minLength 1
-         * @maxLength 200
-         */
-        name: string;
-        conditions: {
-          /**
-           * @minLength 1
-           * @maxLength 100
-           */
-          id: string;
-          kind: "course" | "document" | "observation";
-          /**
-           * @minLength 1
-           * @maxLength 2000
-           */
-          description: string;
-          /** @format uuid */
-          resourceId?: string;
-          verifierIds?: string[];
-        }[];
-      }[];
-      categoryName: string | null;
-      trackCount: number;
-    }[];
-    pagination: {
-      totalItems: number;
-      page: number;
-      perPage: number;
-    };
-  };
-}
-
-export interface GetCompetencyTracksResponse {
-  data: {
-    data: {
-      /** @format uuid */
-      id: string;
-      revision: number;
-      name: string;
-      description: string;
-      requirements: {
-        /** @format uuid */
-        competencyId: string;
-        /**
-         * @minLength 1
-         * @maxLength 100
-         */
-        levelId: string;
-      }[];
-      assignedPeopleCount: number;
-    }[];
-    pagination: {
-      totalItems: number;
-      page: number;
-      perPage: number;
-    };
-  };
-}
-
-export interface GetCompetencyPeopleResponse {
-  data: {
-    data: {
-      /** @format uuid */
-      id: string;
-      name: string;
-      tracks: {
-        /** @format uuid */
-        id: string;
-        name: string;
-      }[];
-      profilePictureUrl: string | null;
-      metCount: number;
-      requirementCount: number;
-      readiness: "no_track" | "missing" | "expiring" | "met";
-    }[];
-    pagination: {
-      totalItems: number;
-      page: number;
-      perPage: number;
-    };
-    counts: {
-      all: number;
-      no_track: number;
-      missing: number;
-      expiring: number;
-      met: number;
-    };
-  };
-}
-
-export interface GetCompetencyMatrixResponse {
-  data: {
-    data: {
-      person: {
-        /** @format uuid */
-        id: string;
-        name: string;
-      };
-      cells: {
-        /** @format uuid */
-        competencyId: string;
-        requiredLevelId: string;
-        currentLevelId: string | null;
-        met: boolean;
-        expiring: boolean;
-        metUntil: string | null;
-      }[];
-    }[];
-    pagination: {
-      totalItems: number;
-      page: number;
-      perPage: number;
-    };
-    track: {
-      /** @format uuid */
-      id: string;
-      revision: number;
-      name: string;
-      description: string;
-      requirements: {
-        /** @format uuid */
-        competencyId: string;
-        /**
-         * @minLength 1
-         * @maxLength 100
-         */
-        levelId: string;
-      }[];
-    };
-    competencies: {
-      /** @format uuid */
-      id: string;
-      revision: number;
-      archived: boolean;
-      name: string;
-      description: string;
-      categoryId: string | null;
-      levels: {
-        /**
-         * @minLength 1
-         * @maxLength 100
-         */
-        id: string;
-        /**
-         * @minLength 1
-         * @maxLength 200
-         */
-        name: string;
-        conditions: {
-          /**
-           * @minLength 1
-           * @maxLength 100
-           */
-          id: string;
-          kind: "course" | "document" | "observation";
-          /**
-           * @minLength 1
-           * @maxLength 2000
-           */
-          description: string;
-          /** @format uuid */
-          resourceId?: string;
-          verifierIds?: string[];
-        }[];
-      }[];
-      categoryName: string | null;
-    }[];
-  };
-}
-
-export interface GetCompetencyReviewsResponse {
-  data: {
-    data: {
-      /** @format uuid */
-      requestId: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @format uuid */
-      competencyId: string;
-      /** @minItems 1 */
-      conditionIds: string[];
-      kind: "observation" | "document" | "recognition";
-      /** @format date-time */
-      occurredAt: string;
-      validUntil: string | null;
-      /**
-       * @minLength 1
-       * @maxLength 10000
-       */
-      note: string;
-      /** @format uuid */
-      attachmentId?: string;
-      /** @format uuid */
-      id: string;
-      version: number;
-      conditionRevisions: object;
-      status: "pending" | "approved" | "rejected" | "revoked";
-      /** @format uuid */
-      createdBy: string;
-      reviewedBy: string | null;
-      reviewedAt: string | null;
-      reason: string | null;
-      subjectName: string | null;
-      subjectProfilePictureUrl: string | null;
-      competencyName: string;
-      conditions: {
-        id: string;
-        kind: "course" | "document" | "observation";
-        description: string;
-        levelId: string;
-        levelName: string;
-        levelNumber: number;
-      }[];
-    }[];
-    pagination: {
-      totalItems: number;
-      page: number;
-      perPage: number;
-    };
-    counts: {
-      pending: number;
-      approved: number;
-      rejected: number;
-      revoked: number;
-    };
-  };
-}
-
-export interface GetCompetencyOptionsResponse {
-  data: {
-    courses: {
-      /** @format uuid */
-      id: string;
-      name: string;
-    }[];
-    people: {
-      /** @format uuid */
-      id: string;
-      name: string;
-    }[];
-  };
-}
-
-export interface GetCompetencySubjectResponse {
-  data: {
-    asOf: string;
-    warningDays: number | null;
-    person: {
-      /** @format uuid */
-      id: string;
-      name: string;
-      profilePictureUrl: string | null;
-    } | null;
-    tracks: {
-      /** @format uuid */
-      id: string;
-      revision: number;
-      name: string;
-      description: string;
-      requirements: {
-        /** @format uuid */
-        competencyId: string;
-        /**
-         * @minLength 1
-         * @maxLength 100
-         */
-        levelId: string;
-      }[];
-    }[];
-    assessment: {
-      /** @format uuid */
-      subjectId: string;
-      tracks: {
-        /** @format uuid */
-        id: string;
-        revision: number;
-      }[];
-      asOf: string;
-      coverage: number | null;
-      metCount: number;
-      requirementCount: number;
-      readiness: "no_track" | "missing" | "expiring" | "met";
-      requirements: {
-        requirement: {
-          /** @format uuid */
-          competencyId: string;
-          /**
-           * @minLength 1
-           * @maxLength 100
-           */
-          levelId: string;
-        };
-        trackIds: string[];
-        met: boolean;
-        expiring: boolean;
-        standing: {
-          /** @format uuid */
-          competencyId: string;
-          attainedLevelId: string | null;
-          attainedLevelName: string | null;
-          currentLevelId: string | null;
-          effectiveFrom: string | null;
-          effectiveUntil: string | null;
-          expiring: boolean;
-          levels: {
-            levelId: string;
-            met: boolean;
-            metUntil: string | null;
-            conditions: {
-              conditionId: string;
-              met: boolean;
-              reason: ("missing" | "pending" | "expired" | "revoked" | "insufficient") | null;
-              evidenceIds: string[];
-              effectiveFrom: string | null;
-              effectiveUntil: string | null;
-            }[];
-          }[];
-        };
-      }[];
-    } | null;
-    competencies: {
-      /** @format uuid */
-      id: string;
-      revision: number;
-      archived: boolean;
-      name: string;
-      description: string;
-      categoryId: string | null;
-      levels: {
-        /**
-         * @minLength 1
-         * @maxLength 100
-         */
-        id: string;
-        /**
-         * @minLength 1
-         * @maxLength 200
-         */
-        name: string;
-        conditions: {
-          /**
-           * @minLength 1
-           * @maxLength 100
-           */
-          id: string;
-          kind: "course" | "document" | "observation";
-          /**
-           * @minLength 1
-           * @maxLength 2000
-           */
-          description: string;
-          /** @format uuid */
-          resourceId?: string;
-          verifierIds?: string[];
-        }[];
-      }[];
-      categoryName: string | null;
-    }[];
-    standings: {
-      /** @format uuid */
-      competencyId: string;
-      attainedLevelId: string | null;
-      attainedLevelName: string | null;
-      currentLevelId: string | null;
-      effectiveFrom: string | null;
-      effectiveUntil: string | null;
-      expiring: boolean;
-      levels: {
-        levelId: string;
-        met: boolean;
-        metUntil: string | null;
-        conditions: {
-          conditionId: string;
-          met: boolean;
-          reason: ("missing" | "pending" | "expired" | "revoked" | "insufficient") | null;
-          evidenceIds: string[];
-          effectiveFrom: string | null;
-          effectiveUntil: string | null;
-        }[];
-      }[];
-    }[];
-    evidence: {
-      /** @format uuid */
-      requestId: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @format uuid */
-      competencyId: string;
-      /** @minItems 1 */
-      conditionIds: string[];
-      kind: "observation" | "document" | "recognition";
-      /** @format date-time */
-      occurredAt: string;
-      validUntil: string | null;
-      /**
-       * @minLength 1
-       * @maxLength 10000
-       */
-      note: string;
-      /** @format uuid */
-      attachmentId?: string;
-      /** @format uuid */
-      id: string;
-      version: number;
-      conditionRevisions: object;
-      status: "pending" | "approved" | "rejected" | "revoked";
-      /** @format uuid */
-      createdBy: string;
-      reviewedBy: string | null;
-      reviewedAt: string | null;
-      reason: string | null;
-    }[];
-    overrides: {
-      /** @format uuid */
-      id: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @format uuid */
-      competencyId: string;
-      competencyRevision: number;
-      conditionId: string;
-      conditionRevision: string;
-      status: "met" | "automatic";
-      comment: string;
-      createdAt: string;
-      /** @format uuid */
-      createdBy: string;
-      isCurrent: boolean;
-    }[];
-    revocations: {
-      /** @format uuid */
-      id: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @format uuid */
-      competencyId: string;
-      conditionIds: string[];
-      reason: string;
-      revokedAt: string;
-      /** @format uuid */
-      revokedBy: string;
-    }[];
-    canPlan: boolean;
-    people: {
-      /** @format uuid */
-      id: string;
-      name: string;
-    }[];
-  };
-}
-
-export interface GetCompetencySubjectDocumentsResponse {
-  data: {
-    data: {
-      /** @format uuid */
-      requestId: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @format uuid */
-      competencyId: string;
-      /** @minItems 1 */
-      conditionIds: string[];
-      kind: "observation" | "document" | "recognition";
-      /** @format date-time */
-      occurredAt: string;
-      validUntil: string | null;
-      /**
-       * @minLength 1
-       * @maxLength 10000
-       */
-      note: string;
-      /** @format uuid */
-      attachmentId?: string;
-      /** @format uuid */
-      id: string;
-      version: number;
-      conditionRevisions: object;
-      status: "pending" | "approved" | "rejected" | "revoked";
-      /** @format uuid */
-      createdBy: string;
-      reviewedBy: string | null;
-      reviewedAt: string | null;
-      reason: string | null;
-    }[];
-    pagination: {
-      totalItems: number;
-      page: number;
-      perPage: number;
-    };
-  };
-}
-
-export type ExecuteCompetenciesCommandBody =
-  | {
-      operation: "save_category";
-      /** @format uuid */
-      id?: string;
-      /** @min 1 */
-      revision?: number;
-      /**
-       * @minLength 1
-       * @maxLength 200
-       * @pattern \S
-       */
-      name: string;
-    }
-  | {
-      operation: "delete_category";
-      /** @format uuid */
-      id: string;
-      /** @min 1 */
-      revision: number;
-    }
-  | {
-      operation: "save_competency";
-      /** @format uuid */
-      id?: string;
-      /** @min 1 */
-      revision?: number;
-      value: {
-        /**
-         * @minLength 1
-         * @maxLength 200
-         */
-        name: string;
-        /** @maxLength 10000 */
-        description: string;
-        categoryId: string | null;
-        levels: {
-          /**
-           * @minLength 1
-           * @maxLength 100
-           */
-          id: string;
-          /**
-           * @minLength 1
-           * @maxLength 200
-           */
-          name: string;
-          conditions: {
-            /**
-             * @minLength 1
-             * @maxLength 100
-             */
-            id: string;
-            kind: "course" | "document" | "observation";
-            /**
-             * @minLength 1
-             * @maxLength 2000
-             */
-            description: string;
-            /** @format uuid */
-            resourceId?: string;
-            verifierIds?: string[];
-          }[];
-        }[];
-      };
-    }
-  | {
-      operation: "delete_competency";
-      /** @format uuid */
-      id: string;
-      /** @min 1 */
-      revision: number;
-    }
-  | {
-      operation: "save_track";
-      /** @format uuid */
-      id?: string;
-      /** @min 1 */
-      revision?: number;
-      value: {
-        /**
-         * @minLength 1
-         * @maxLength 200
-         */
-        name: string;
-        /** @maxLength 10000 */
-        description: string;
-        requirements: {
-          /** @format uuid */
-          competencyId: string;
-          /**
-           * @minLength 1
-           * @maxLength 100
-           */
-          levelId: string;
-        }[];
-      };
-    }
-  | {
-      operation: "delete_track";
-      /** @format uuid */
-      id: string;
-      /** @min 1 */
-      revision: number;
-    }
-  | {
-      operation: "assign_tracks";
-      /** @format uuid */
-      subjectId: string;
-      /**
-       * @maxItems 5
-       * @uniqueItems true
-       */
-      trackIds: string[];
-    }
-  | {
-      operation: "submit_evidence";
-      value: {
-        /** @format uuid */
-        requestId: string;
-        /** @format uuid */
-        subjectId: string;
-        /** @format uuid */
-        competencyId: string;
-        /** @minItems 1 */
-        conditionIds: string[];
-        kind: "observation" | "document" | "recognition";
-        /** @format date-time */
-        occurredAt: string;
-        validUntil: string | null;
-        /**
-         * @minLength 1
-         * @maxLength 10000
-         */
-        note: string;
-        /** @format uuid */
-        attachmentId?: string;
-      };
-    }
-  | {
-      operation: "review_evidence";
-      /** @format uuid */
-      id: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @min 1 */
-      version: number;
-      decision: "approved" | "rejected" | "revoked";
-      /**
-       * @minLength 1
-       * @maxLength 10000
-       * @pattern \S
-       */
-      reason: string;
-      /** @format uuid */
-      requestId: string;
-    }
-  | {
-      operation: "revoke_confirmation";
-      /** @format uuid */
-      requestId: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @format uuid */
-      competencyId: string;
-      /** @min 1 */
-      revision: number;
-      /** @minItems 1 */
-      conditionIds: string[];
-      /**
-       * @minLength 1
-       * @maxLength 10000
-       * @pattern \S
-       */
-      reason: string;
-    }
-  | {
-      operation: "set_condition_override";
-      /** @format uuid */
-      requestId: string;
-      /** @format uuid */
-      subjectId: string;
-      /** @format uuid */
-      competencyId: string;
-      /** @min 1 */
-      revision: number;
-      conditionId: string;
-      status: "met" | "automatic";
-      /**
-       * @minLength 1
-       * @maxLength 10000
-       * @pattern \S
-       */
-      comment: string;
-    }
-  | {
-      operation: "settings";
-      warningDays: number | null;
-    };
-
-export interface ExecuteCompetenciesCommandResponse {
-  data: {
-    id: string;
-  };
-}
-
-export interface UploadCompetenciesAttachmentResponse {
-  data: {
-    id: string;
   };
 }
 
@@ -38803,7 +38039,7 @@ export interface SearchPersonReferencesResponse {
 }
 
 export interface BindPersonReferenceBody {
-  surface: "assistant" | "courses" | "competencies" | "automations";
+  surface: "assistant" | "courses" | "automations";
   /** @format uuid */
   scopeId: string;
   /** @format uuid */
@@ -38844,83 +38080,6 @@ export interface DiscoverPluginConnectionResponse {
       maxUsersOverflowPercentage: number;
     }[];
     canConfigurePlugins: boolean;
-  };
-}
-
-export interface ConfigurePhishingConnectionBody {
-  /**
-   * @minLength 1
-   * @maxLength 2000
-   */
-  baseUrl: string;
-  /**
-   * @minLength 32
-   * @maxLength 256
-   */
-  apiKey: string;
-  /**
-   * @minLength 32
-   * @maxLength 256
-   */
-  webhookSecret: string;
-}
-
-export interface ConfigurePhishingConnectionResponse {
-  data: {
-    /** @format uuid */
-    tenantId: string;
-  };
-}
-
-export interface ClearPhishingConnectionResponse {
-  data: {
-    /** @format uuid */
-    tenantId: string;
-  };
-}
-
-export interface PhishingConnectionStatusResponse {
-  data: {
-    /** @format uuid */
-    tenantId: string;
-    reachable: boolean;
-    enabled: boolean;
-  };
-}
-
-export interface ConfigureCompetenciesConnectionBody {
-  /**
-   * @minLength 1
-   * @maxLength 2000
-   */
-  baseUrl: string;
-  /**
-   * @minLength 32
-   * @maxLength 256
-   */
-  apiKey: string;
-}
-
-export interface ConfigureCompetenciesConnectionResponse {
-  data: {
-    /** @format uuid */
-    tenantId: string;
-  };
-}
-
-export interface ClearCompetenciesConnectionResponse {
-  data: {
-    /** @format uuid */
-    tenantId: string;
-  };
-}
-
-export interface CompetenciesConnectionStatusResponse {
-  data: {
-    /** @format uuid */
-    tenantId: string;
-    reachable: boolean;
-    enabled: boolean;
   };
 }
 
@@ -39158,9 +38317,7 @@ export interface GetTenantUsageSnapshotResponse {
           | "automations"
           | "scorm"
           | "live_training"
-          | "learning_paths"
-          | "phishing_plugin"
-          | "competencies_plugin";
+          | "learning_paths";
         /** @min 0 */
         usageCount: number;
         isInUse: boolean;
@@ -39172,11 +38329,6 @@ export interface GetTenantUsageSnapshotResponse {
 
 export interface UpdateTenantApiKeysBody {
   name:
-    | "COMPETENCIES_API_KEY"
-    | "COMPETENCIES_BASE_URL"
-    | "PHISHING_API_KEY"
-    | "PHISHING_BASE_URL"
-    | "PHISHING_WEBHOOK_SECRET"
     | "MICROSOFT_CLIENT_ID"
     | "MICROSOFT_CLIENT_SECRET"
     | "MICROSOFT_CALENDAR_CLIENT_ID"
@@ -39216,11 +38368,6 @@ export interface UpdateTenantApiKeysResponse {
     /** @format uuid */
     tenantId: string;
     updatedKeys: (
-      | "COMPETENCIES_API_KEY"
-      | "COMPETENCIES_BASE_URL"
-      | "PHISHING_API_KEY"
-      | "PHISHING_BASE_URL"
-      | "PHISHING_WEBHOOK_SECRET"
       | "MICROSOFT_CLIENT_ID"
       | "MICROSOFT_CLIENT_SECRET"
       | "MICROSOFT_CALENDAR_CLIENT_ID"
@@ -42801,235 +41948,6 @@ export interface GetAuthoringLinkPreviewResponse {
   };
 }
 
-export interface GetPhishingConfigurationResponse {
-  data: {
-    enabled: boolean;
-  };
-}
-
-export interface ListPhishingScenariosResponse {
-  data: {
-    id: string;
-    name: string;
-    description: string;
-    action: "clicked" | "submitted";
-  }[];
-}
-
-export interface GetPhishingOptionsResponse {
-  data: {
-    users: {
-      /** @format uuid */
-      id: string;
-      label: string;
-    }[];
-    groups: {
-      /** @format uuid */
-      id: string;
-      label: string;
-      userIds: string[];
-    }[];
-    courses: {
-      /** @format uuid */
-      id: string;
-      label: string;
-    }[];
-  };
-}
-
-export interface SearchPhishingOptionsResponse {
-  data: {
-    items: {
-      /** @format uuid */
-      id: string;
-      label: string;
-    }[];
-    hasNextPage: boolean;
-  };
-}
-
-export interface CountPhishingAudienceBody {
-  /**
-   * @maxItems 10000
-   * @uniqueItems true
-   */
-  userIds: string[];
-  /**
-   * @maxItems 1000
-   * @uniqueItems true
-   */
-  groupIds: string[];
-}
-
-export interface CountPhishingAudienceResponse {
-  data: {
-    count: number;
-  };
-}
-
-export interface ListPhishingCampaignsResponse {
-  data: {
-    /** @format uuid */
-    id: string;
-    name: string;
-    scenarioId: string;
-    /** @format uuid */
-    courseId: string;
-    /** @format uuid */
-    createdBy: string;
-    createdAt: string;
-    status: "scheduled" | "completed" | "cancelled";
-    sendWindow: {
-      start: string;
-      end: string;
-    };
-  }[];
-}
-
-export interface CreatePhishingCampaignBody {
-  /** @format uuid */
-  requestId: string;
-  /**
-   * @minLength 1
-   * @maxLength 150
-   */
-  name: string;
-  /**
-   * @minLength 1
-   * @maxLength 100
-   */
-  scenarioId: string;
-  /** @format uuid */
-  courseId: string;
-  /**
-   * @maxItems 10000
-   * @uniqueItems true
-   */
-  userIds: string[];
-  /**
-   * @maxItems 1000
-   * @uniqueItems true
-   */
-  groupIds: string[];
-  sendWindow: {
-    /** @format date-time */
-    start: string;
-    /** @format date-time */
-    end: string;
-  };
-}
-
-export interface CreatePhishingCampaignResponse {
-  data: {
-    /** @format uuid */
-    id: string;
-    name: string;
-    scenarioId: string;
-    /** @format uuid */
-    courseId: string;
-    /** @format uuid */
-    createdBy: string;
-    createdAt: string;
-    status: "scheduled" | "completed" | "cancelled";
-    sendWindow: {
-      start: string;
-      end: string;
-    };
-  };
-}
-
-export interface CancelPhishingCampaignResponse {
-  data: {
-    /** @format uuid */
-    id: string;
-    name: string;
-    scenarioId: string;
-    /** @format uuid */
-    courseId: string;
-    /** @format uuid */
-    createdBy: string;
-    createdAt: string;
-    status: "scheduled" | "completed" | "cancelled";
-    sendWindow: {
-      start: string;
-      end: string;
-    };
-  };
-}
-
-export interface GetPhishingReportResponse {
-  data: {
-    campaign: {
-      /** @format uuid */
-      id: string;
-      name: string;
-      scenarioId: string;
-      /** @format uuid */
-      courseId: string;
-      /** @format uuid */
-      createdBy: string;
-      createdAt: string;
-      status: "scheduled" | "completed" | "cancelled";
-      sendWindow: {
-        start: string;
-        end: string;
-      };
-    };
-    riskyAction: "clicked" | "submitted";
-    totals: {
-      recipients: number;
-      sent: number;
-      clicked: number;
-      submitted: number;
-      risky: number;
-      riskRate: number;
-    };
-    groups: {
-      /** @format uuid */
-      id: string;
-      name: string;
-      totals: {
-        recipients: number;
-        sent: number;
-        clicked: number;
-        submitted: number;
-        risky: number;
-        riskRate: number;
-      };
-    }[];
-    activity: {
-      /** @format uuid */
-      userId: string;
-      firstName: string;
-      lastName: string;
-      action: "clicked" | "submitted";
-      at: string;
-    }[];
-  };
-}
-
-export interface GetPhishingReportRecipientsResponse {
-  data: {
-    /** @format uuid */
-    userId: string;
-    email: string;
-    firstName: string;
-    lastName: string;
-    groupIds: string[];
-    sentAt: string | null;
-    clickedAt: string | null;
-    submittedAt: string | null;
-    failed: boolean;
-    courseStatus: string;
-  }[];
-  pagination: {
-    totalItems: number;
-    page: number;
-    perPage: number;
-  };
-  appliedFilters?: object;
-}
-
 export interface ConnectionProbeBody {
   /** @format uuid */
   tenantId: string;
@@ -43569,7 +42487,7 @@ export interface OpenCreatorSessionResponse {
     sessionId: string;
     /** @format uuid */
     actorId: string;
-    domain: "competencies" | "automations";
+    domain: "automations";
     /** @min 0 */
     revision: number;
     /** @min 0 */
@@ -43579,14 +42497,7 @@ export interface OpenCreatorSessionResponse {
     items: {
       /** @format uuid */
       id: string;
-      kind:
-        | "category"
-        | "competency"
-        | "profile"
-        | "settings"
-        | "automation"
-        | "step"
-        | "emailTemplate";
+      kind: "automation" | "step" | "emailTemplate";
       value: object;
       operation?: "upsert" | "delete";
       /** @min 0 */
@@ -43626,7 +42537,7 @@ export interface GetCreatorSessionResponse {
     sessionId: string;
     /** @format uuid */
     actorId: string;
-    domain: "competencies" | "automations";
+    domain: "automations";
     /** @min 0 */
     revision: number;
     /** @min 0 */
@@ -43636,14 +42547,7 @@ export interface GetCreatorSessionResponse {
     items: {
       /** @format uuid */
       id: string;
-      kind:
-        | "category"
-        | "competency"
-        | "profile"
-        | "settings"
-        | "automation"
-        | "step"
-        | "emailTemplate";
+      kind: "automation" | "step" | "emailTemplate";
       value: object;
       operation?: "upsert" | "delete";
       /** @min 0 */
@@ -43688,14 +42592,7 @@ export interface GetCreatorEventsResponse {
       item?: {
         /** @format uuid */
         id: string;
-        kind:
-          | "category"
-          | "competency"
-          | "profile"
-          | "settings"
-          | "automation"
-          | "step"
-          | "emailTemplate";
+        kind: "automation" | "step" | "emailTemplate";
         value: object;
         operation?: "upsert" | "delete";
         /** @min 0 */
@@ -43733,14 +42630,7 @@ export interface SendCreatorCommandBody {
   items?: {
     /** @format uuid */
     id: string;
-    kind:
-      | "category"
-      | "competency"
-      | "profile"
-      | "settings"
-      | "automation"
-      | "step"
-      | "emailTemplate";
+    kind: "automation" | "step" | "emailTemplate";
     value: object;
     operation?: "upsert" | "delete";
     /** @min 0 */
@@ -43772,7 +42662,7 @@ export interface SendCreatorCommandResponse {
     sessionId: string;
     /** @format uuid */
     actorId: string;
-    domain: "competencies" | "automations";
+    domain: "automations";
     /** @min 0 */
     revision: number;
     /** @min 0 */
@@ -43782,14 +42672,7 @@ export interface SendCreatorCommandResponse {
     items: {
       /** @format uuid */
       id: string;
-      kind:
-        | "category"
-        | "competency"
-        | "profile"
-        | "settings"
-        | "automation"
-        | "step"
-        | "emailTemplate";
+      kind: "automation" | "step" | "emailTemplate";
       value: object;
       operation?: "upsert" | "delete";
       /** @min 0 */
@@ -43970,39 +42853,6 @@ export interface QuizReportResponse {
       title: string;
       columns: string[];
       rows: (string | number)[][];
-    }[];
-  };
-}
-
-export interface LearningSourcesResponse {
-  data: {
-    moodle: {
-      address: string;
-      identifier: string;
-    } | null;
-    defender: {
-      address: string;
-      identifier: string;
-    } | null;
-  };
-}
-
-export interface UpdateLearningSourceBody {
-  provider: "moodle" | "defender";
-  action: "connect" | "refresh" | "disconnect";
-  /** @maxLength 1024 */
-  address?: string;
-  /** @maxLength 1024 */
-  identifier?: string;
-  /** @maxLength 4096 */
-  secret?: string;
-}
-
-export interface UpdateLearningSourceResponse {
-  data: {
-    items: {
-      title: string;
-      detail: string;
     }[];
   };
 }
@@ -53521,382 +52371,6 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @name CompetenciesControllerGetCompetenciesConfiguration
-     * @request GET:/api/competencies/configuration
-     */
-    competenciesControllerGetCompetenciesConfiguration: (params: RequestParams = {}) =>
-      this.request<GetCompetenciesConfigurationResponse, any>({
-        path: `/api/competencies/configuration`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetenciesSummary
-     * @request GET:/api/competencies/summary
-     */
-    competenciesControllerGetCompetenciesSummary: (params: RequestParams = {}) =>
-      this.request<GetCompetenciesSummaryResponse, any>({
-        path: `/api/competencies/summary`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencyCategories
-     * @request GET:/api/competencies/categories
-     */
-    competenciesControllerGetCompetencyCategories: (
-      query?: {
-        /**
-         * @min 1
-         * @max 1000000
-         */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-        /** @maxLength 200 */
-        search?: string;
-        /**
-         * @maxItems 100
-         * @uniqueItems true
-         */
-        ids?: string[];
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencyCategoriesResponse, any>({
-        path: `/api/competencies/categories`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencyCatalog
-     * @request GET:/api/competencies/catalog
-     */
-    competenciesControllerGetCompetencyCatalog: (
-      query?: {
-        /**
-         * @min 1
-         * @max 1000000
-         */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-        /** @maxLength 200 */
-        search?: string;
-        categoryId?: string | "none";
-        archived?: "true" | "false";
-        /**
-         * @maxItems 100
-         * @uniqueItems true
-         */
-        ids?: string[];
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencyCatalogResponse, any>({
-        path: `/api/competencies/catalog`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencyTracks
-     * @request GET:/api/competencies/tracks
-     */
-    competenciesControllerGetCompetencyTracks: (
-      query?: {
-        /**
-         * @min 1
-         * @max 1000000
-         */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-        /** @maxLength 200 */
-        search?: string;
-        /** @format uuid */
-        competencyId?: string;
-        /**
-         * @maxItems 100
-         * @uniqueItems true
-         */
-        ids?: string[];
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencyTracksResponse, any>({
-        path: `/api/competencies/tracks`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencyPeople
-     * @request GET:/api/competencies/people
-     */
-    competenciesControllerGetCompetencyPeople: (
-      query?: {
-        /**
-         * @min 1
-         * @max 1000000
-         */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-        /** @maxLength 200 */
-        search?: string;
-        /** @format uuid */
-        trackId?: string;
-        readiness?: "no_track" | "missing" | "expiring" | "met";
-        teamOnly?: "true" | "false";
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencyPeopleResponse, any>({
-        path: `/api/competencies/people`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencyMatrix
-     * @request GET:/api/competencies/matrix
-     */
-    competenciesControllerGetCompetencyMatrix: (
-      query?: {
-        /** @format uuid */
-        trackId?: string;
-        /**
-         * @min 1
-         * @max 1000000
-         */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-        /** @maxLength 200 */
-        search?: string;
-        teamOnly?: "true" | "false";
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencyMatrixResponse, any>({
-        path: `/api/competencies/matrix`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencyReviews
-     * @request GET:/api/competencies/reviews
-     */
-    competenciesControllerGetCompetencyReviews: (
-      query?: {
-        /**
-         * @min 1
-         * @max 1000000
-         */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-        /** @maxLength 200 */
-        search?: string;
-        status?: "pending" | "approved" | "rejected" | "revoked";
-        /** @format uuid */
-        competencyId?: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencyReviewsResponse, any>({
-        path: `/api/competencies/reviews`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencyOptions
-     * @request GET:/api/competencies/options
-     */
-    competenciesControllerGetCompetencyOptions: (
-      query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencyOptionsResponse, any>({
-        path: `/api/competencies/options`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencySubject
-     * @request GET:/api/competencies/subjects/{subjectId}
-     */
-    competenciesControllerGetCompetencySubject: (
-      subjectId: string,
-      query?: {
-        /** @format uuid */
-        trackId?: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencySubjectResponse, any>({
-        path: `/api/competencies/subjects/${subjectId}`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerGetCompetencySubjectDocuments
-     * @request GET:/api/competencies/subjects/{subjectId}/documents
-     */
-    competenciesControllerGetCompetencySubjectDocuments: (
-      subjectId: string,
-      query?: {
-        /**
-         * @min 1
-         * @max 1000000
-         */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetCompetencySubjectDocumentsResponse, any>({
-        path: `/api/competencies/subjects/${subjectId}/documents`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerExecuteCompetenciesCommand
-     * @request POST:/api/competencies/commands
-     */
-    competenciesControllerExecuteCompetenciesCommand: (
-      data: ExecuteCompetenciesCommandBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<ExecuteCompetenciesCommandResponse, any>({
-        path: `/api/competencies/commands`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerUploadCompetenciesAttachment
-     * @request POST:/api/competencies/attachments
-     */
-    competenciesControllerUploadCompetenciesAttachment: (
-      data: {
-        /** @format binary */
-        file: File;
-        /** @format uuid */
-        subjectId: string;
-        /** @format uuid */
-        competencyId: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<UploadCompetenciesAttachmentResponse, any>({
-        path: `/api/competencies/attachments`,
-        method: "POST",
-        body: data,
-        type: ContentType.FormData,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CompetenciesControllerDownloadCompetenciesAttachment
-     * @request GET:/api/competencies/attachments/{id}
-     */
-    competenciesControllerDownloadCompetenciesAttachment: (
-      id: string,
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/api/competencies/attachments/${id}`,
-        method: "GET",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
      * @name McpConsentControllerGetConsent
      * @request GET:/api/oauth/consent/{consent}
      */
@@ -54941,7 +53415,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      */
     aiPersonReferencesControllerSearchPersonReferences: (
       query?: {
-        surface?: "assistant" | "courses" | "competencies" | "automations";
+        surface?: "assistant" | "courses" | "automations";
         /**
          * @minLength 1
          * @maxLength 100
@@ -54985,7 +53459,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      */
     aiPersonReferencesControllerListPersonReferences: (
       query?: {
-        surface?: "assistant" | "courses" | "competencies" | "automations";
+        surface?: "assistant" | "courses" | "automations";
         /** @format uuid */
         scopeId?: string;
       },
@@ -55010,118 +53484,6 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     integrationControllerDiscoverPluginConnection: (params: RequestParams = {}) =>
       this.request<DiscoverPluginConnectionResponse, void>({
         path: `/api/integration/plugins/connection`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * @description Atomically saves the plugin origin, API key and webhook secret, encrypted for the path tenant. Retrying with the same values is safe. Requires a managing tenant key with tenant management permission.
-     *
-     * @tags Integration
-     * @name IntegrationControllerConfigurePhishingConnection
-     * @summary Connect a tenant to the phishing platform
-     * @request PUT:/api/integration/tenants/{tenantId}/plugins/phishing
-     */
-    integrationControllerConfigurePhishingConnection: (
-      tenantId: string,
-      data: ConfigurePhishingConnectionBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<ConfigurePhishingConnectionResponse, void>({
-        path: `/api/integration/tenants/${tenantId}/plugins/phishing`,
-        method: "PUT",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * @description Removes the phishing platform plugin values saved for the path tenant. Values that are not set are ignored, so retrying is safe. Requires a managing tenant key with tenant management permission.
-     *
-     * @tags Integration
-     * @name IntegrationControllerClearPhishingConnection
-     * @summary Disconnect a tenant from the phishing platform
-     * @request DELETE:/api/integration/tenants/{tenantId}/plugins/phishing
-     */
-    integrationControllerClearPhishingConnection: (tenantId: string, params: RequestParams = {}) =>
-      this.request<ClearPhishingConnectionResponse, void>({
-        path: `/api/integration/tenants/${tenantId}/plugins/phishing`,
-        method: "DELETE",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * @description Checks that NextLearn can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.
-     *
-     * @tags Integration
-     * @name IntegrationControllerPhishingConnectionStatus
-     * @summary Verify tenant phishing connectivity
-     * @request GET:/api/integration/tenants/{tenantId}/plugins/phishing
-     */
-    integrationControllerPhishingConnectionStatus: (tenantId: string, params: RequestParams = {}) =>
-      this.request<PhishingConnectionStatusResponse, void>({
-        path: `/api/integration/tenants/${tenantId}/plugins/phishing`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Integration
-     * @name IntegrationControllerConfigureCompetenciesConnection
-     * @request PUT:/api/integration/tenants/{tenantId}/plugins/competencies
-     */
-    integrationControllerConfigureCompetenciesConnection: (
-      tenantId: string,
-      data: ConfigureCompetenciesConnectionBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<ConfigureCompetenciesConnectionResponse, void>({
-        path: `/api/integration/tenants/${tenantId}/plugins/competencies`,
-        method: "PUT",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * @description Removes the competencies platform plugin values saved for the path tenant. Values that are not set are ignored, so retrying is safe. Requires a managing tenant key with tenant management permission.
-     *
-     * @tags Integration
-     * @name IntegrationControllerClearCompetenciesConnection
-     * @summary Disconnect a tenant from the competencies platform
-     * @request DELETE:/api/integration/tenants/{tenantId}/plugins/competencies
-     */
-    integrationControllerClearCompetenciesConnection: (
-      tenantId: string,
-      params: RequestParams = {},
-    ) =>
-      this.request<ClearCompetenciesConnectionResponse, void>({
-        path: `/api/integration/tenants/${tenantId}/plugins/competencies`,
-        method: "DELETE",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Integration
-     * @name IntegrationControllerCompetenciesConnectionStatus
-     * @request GET:/api/integration/tenants/{tenantId}/plugins/competencies
-     */
-    integrationControllerCompetenciesConnectionStatus: (
-      tenantId: string,
-      params: RequestParams = {},
-    ) =>
-      this.request<CompetenciesConnectionStatusResponse, void>({
-        path: `/api/integration/tenants/${tenantId}/plugins/competencies`,
         method: "GET",
         format: "json",
         ...params,
@@ -56628,239 +54990,6 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @name PhishingControllerGetPhishingConfiguration
-     * @request GET:/api/phishing/configuration
-     */
-    phishingControllerGetPhishingConfiguration: (params: RequestParams = {}) =>
-      this.request<GetPhishingConfigurationResponse, any>({
-        path: `/api/phishing/configuration`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerListPhishingScenarios
-     * @request GET:/api/phishing/scenarios
-     */
-    phishingControllerListPhishingScenarios: (params: RequestParams = {}) =>
-      this.request<ListPhishingScenariosResponse, any>({
-        path: `/api/phishing/scenarios`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerGetPhishingOptions
-     * @request GET:/api/phishing/options
-     */
-    phishingControllerGetPhishingOptions: (
-      query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetPhishingOptionsResponse, any>({
-        path: `/api/phishing/options`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerSearchPhishingOptions
-     * @request GET:/api/phishing/options/search
-     */
-    phishingControllerSearchPhishingOptions: (
-      query: {
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-        /** @min 1 */
-        page: number;
-        /** @maxLength 200 */
-        search?: string;
-        kind: "users" | "groups" | "courses";
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<SearchPhishingOptionsResponse, any>({
-        path: `/api/phishing/options/search`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerCountPhishingAudience
-     * @request POST:/api/phishing/audience/count
-     */
-    phishingControllerCountPhishingAudience: (
-      data: CountPhishingAudienceBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<CountPhishingAudienceResponse, any>({
-        path: `/api/phishing/audience/count`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerListPhishingCampaigns
-     * @request GET:/api/phishing/campaigns
-     */
-    phishingControllerListPhishingCampaigns: (params: RequestParams = {}) =>
-      this.request<ListPhishingCampaignsResponse, any>({
-        path: `/api/phishing/campaigns`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerCreatePhishingCampaign
-     * @request POST:/api/phishing/campaigns
-     */
-    phishingControllerCreatePhishingCampaign: (
-      data: CreatePhishingCampaignBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<CreatePhishingCampaignResponse, any>({
-        path: `/api/phishing/campaigns`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerCancelPhishingCampaign
-     * @request POST:/api/phishing/campaigns/{id}/cancel
-     */
-    phishingControllerCancelPhishingCampaign: (id: string, params: RequestParams = {}) =>
-      this.request<CancelPhishingCampaignResponse, any>({
-        path: `/api/phishing/campaigns/${id}/cancel`,
-        method: "POST",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerGetPhishingReport
-     * @request GET:/api/phishing/campaigns/{id}/report
-     */
-    phishingControllerGetPhishingReport: (
-      id: string,
-      query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetPhishingReportResponse, any>({
-        path: `/api/phishing/campaigns/${id}/report`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingControllerGetPhishingReportRecipients
-     * @request GET:/api/phishing/campaigns/{id}/report/recipients
-     */
-    phishingControllerGetPhishingReportRecipients: (
-      id: string,
-      query?: {
-        /** @maxLength 200 */
-        search?: string;
-        /** @format uuid */
-        groupId?: string;
-        filter?: "all" | "atRisk";
-        sort?:
-          | "name"
-          | "-name"
-          | "sentAt"
-          | "-sentAt"
-          | "clickedAt"
-          | "-clickedAt"
-          | "submittedAt"
-          | "-submittedAt";
-        /** @min 1 */
-        page?: number;
-        /**
-         * @min 1
-         * @max 100
-         */
-        perPage?: number;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<GetPhishingReportRecipientsResponse, any>({
-        path: `/api/phishing/campaigns/${id}/report/recipients`,
-        method: "GET",
-        query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingWebhookControllerConnectionProbe
-     * @request POST:/api/phishing/webhook/probe
-     */
-    phishingWebhookControllerConnectionProbe: (
-      data: ConnectionProbeBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<ConnectionProbeResponse, any>({
-        path: `/api/phishing/webhook/probe`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name PhishingWebhookControllerWebhook
-     * @request POST:/api/phishing/webhook
-     */
-    phishingWebhookControllerWebhook: (params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/api/phishing/webhook`,
-        method: "POST",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
      * @name CalendarControllerGetEvents
      * @request GET:/api/calendar/events
      */
@@ -57394,7 +55523,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request GET:/api/live-creators/{domain}/sessions
      */
     liveCreatorsControllerListCreatorSessions: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       query?: {
         /** @maxLength 200 */
         search?: string;
@@ -57418,7 +55547,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request POST:/api/live-creators/{domain}/sessions
      */
     liveCreatorsControllerOpenCreatorSession: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       data: OpenCreatorSessionBody,
       params: RequestParams = {},
     ) =>
@@ -57438,7 +55567,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request GET:/api/live-creators/{domain}/sessions/{sessionId}
      */
     liveCreatorsControllerGetCreatorSession: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       params: RequestParams = {},
     ) =>
@@ -57456,7 +55585,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request GET:/api/live-creators/{domain}/sessions/{sessionId}/events
      */
     liveCreatorsControllerGetCreatorEvents: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       query?: {
         /** @min 0 */
@@ -57479,7 +55608,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/commands
      */
     liveCreatorsControllerSendCreatorCommand: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       data: SendCreatorCommandBody,
       params: RequestParams = {},
@@ -57500,7 +55629,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/preview
      */
     liveCreatorsControllerPreviewCreatorChanges: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       data: PreviewCreatorChangesBody,
       params: RequestParams = {},
@@ -57521,7 +55650,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/apply
      */
     liveCreatorsControllerApplyCreatorChanges: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       data: ApplyCreatorChangesBody,
       params: RequestParams = {},
@@ -57542,7 +55671,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/sources
      */
     liveCreatorsControllerUploadCreatorSource: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       data: {
         /** @format uuid */
@@ -57568,7 +55697,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request GET:/api/live-creators/{domain}/sessions/{sessionId}/sources
      */
     liveCreatorsControllerListCreatorSources: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       params: RequestParams = {},
     ) =>
@@ -57586,7 +55715,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request PUT:/api/live-creators/{domain}/sessions/{sessionId}/sources/{sourceId}/mapping
      */
     liveCreatorsControllerMapCreatorSource: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       sourceId: string,
       data: MapCreatorSourceBody,
@@ -57608,7 +55737,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @request DELETE:/api/live-creators/{domain}/sessions/{sessionId}/sources/{sourceId}
      */
     liveCreatorsControllerRemoveCreatorSource: (
-      domain: "competencies" | "automations",
+      domain: "automations",
       sessionId: string,
       sourceId: string,
       params: RequestParams = {},
@@ -57663,39 +55792,6 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/api/course/${courseId}/statistics/quiz-report/${lessonId}`,
         method: "GET",
         query: query,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name EnvControllerLearningSources
-     * @request GET:/api/env/learning-sources
-     */
-    envControllerLearningSources: (params: RequestParams = {}) =>
-      this.request<LearningSourcesResponse, any>({
-        path: `/api/env/learning-sources`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name EnvControllerUpdateLearningSource
-     * @request POST:/api/env/learning-sources
-     */
-    envControllerUpdateLearningSource: (
-      data: UpdateLearningSourceBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<UpdateLearningSourceResponse, any>({
-        path: `/api/env/learning-sources`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
         format: "json",
         ...params,
       }),

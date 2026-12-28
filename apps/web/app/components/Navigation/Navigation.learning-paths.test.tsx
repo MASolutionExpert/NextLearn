@@ -36,10 +36,6 @@ vi.mock("~/api/queries/useLearningPaths", () => ({
   },
 }));
 vi.mock("~/api/queries/admin/useConfigurationState", () => ({ useConfigurationState: () => ({}) }));
-vi.mock("~/api/queries/useCompetenciesConfiguration", () => ({
-  useCompetenciesConfiguration: () => ({}),
-}));
-vi.mock("~/api/queries/usePhishingConfiguration", () => ({ usePhishingConfiguration: () => ({}) }));
 vi.mock("~/api/queries/useStripeConfigured", () => ({ useStripeConfigured: () => ({}) }));
 vi.mock("~/modules/Admin/Admin.layout", () => ({ shouldHideTopbarAndSidebar: () => false }));
 vi.mock("~/modules/Dashboard/Settings/Language/LanguageStore", () => ({

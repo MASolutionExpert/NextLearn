@@ -160,17 +160,6 @@
       ]
     },
     {
-      "key": "phishing",
-      "title": "Phishing simulations",
-      "specPaths": ["docs/specs/phishing-simulation-business-spec.md"],
-      "routes": [
-        {
-          "prefix": "/phishing",
-          "pageKey": "phishing"
-        }
-      ]
-    },
-    {
       "key": "quiz-grading",
       "title": "Grading open quiz answers",
       "specPaths": ["docs/specs/quiz-assessment-engine-business-spec.md"],
@@ -402,17 +391,6 @@
         {
           "prefix": "/super-admin/tenants",
           "pageKey": "tenants"
-        }
-      ]
-    },
-    {
-      "key": "competencies",
-      "title": "Competencies",
-      "specPaths": ["docs/specs/competencies-business-spec.md"],
-      "routes": [
-        {
-          "prefix": "/competencies",
-          "pageKey": "competencies"
         }
       ]
     },

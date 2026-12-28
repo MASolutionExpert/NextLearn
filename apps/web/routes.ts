@@ -66,15 +66,11 @@ export const routes: (
             "modules/SelfOnboarding/SelfOnboardingTutorial.page.tsx",
           );
           route("ai-mentor/practice/:id", "modules/AiMentorPractice/AiMentorPractice.page.tsx");
-          route("competencies", "modules/Competencies/Competencies.page.tsx");
           route("leaderboards", "modules/Gamification/Leaderboard/Leaderboard.page.tsx");
           route("forum", "modules/Forum/ForumTopics.page.tsx");
           route("forum/topics/:topicId", "modules/Forum/ForumTopic.page.tsx");
           route("forum/courses", "modules/Forum/ForumCourseDiscussionList.page.tsx");
           route("forum/courses/:courseId", "modules/Forum/ForumCourseDiscussion.page.tsx");
-          route("phishing", "modules/Phishing/Phishing.page.tsx");
-          route("phishing/new", "modules/Phishing/CreatePhishing.page.tsx");
-          route("phishing/:id", "modules/Phishing/PhishingReport.page.tsx");
           route("quiz-grading", "modules/QuizGrading/QuizGradingQueue.page.tsx");
           route("quiz-grading/:answerId", "modules/QuizGrading/QuizGradingAnswer.page.tsx");
           route("notifications", "modules/Notifications/Notifications.page.tsx");

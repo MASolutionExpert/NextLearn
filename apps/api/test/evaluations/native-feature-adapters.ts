@@ -92,7 +92,6 @@ export async function runAssistantFeature(
     const permissions = {
       courses: [PERMISSIONS.COURSE_AI_GENERATION, PERMISSIONS.COURSE_CREATE],
       automations: [PERMISSIONS.AUTOMATION_MANAGE],
-      competencies: [PERMISSIONS.COMPETENCIES_USE, PERMISSIONS.COMPETENCIES_MANAGE],
     }[expectation.gate];
     const available = permissions.every((permission) =>
       (authenticatedActor.permissions as unknown[]).includes(permission),
@@ -105,11 +104,6 @@ export async function runAssistantFeature(
       !(await request("/env/luma")).courseGenerationEnabled
     )
       throw new Error("Course creator requires available tenant generation capability");
-    if (available && expectation.gate === "competencies") {
-      const configuration = await request("/competencies/configuration");
-      if (configuration.enabled !== true || configuration.canManage !== true)
-        throw new Error("Handoff requires a manageable, entitled competencies plugin");
-    }
   }
   if ((await request("/assistant/availability")).available !== true)
     throw new Error("Assistant unavailable in supplied fixture");

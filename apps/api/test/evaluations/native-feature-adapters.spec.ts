@@ -104,7 +104,7 @@ describe("native assistant and dictation adapters with controlled transport", ()
 
   it.each([
     ["automation-de", "automations", "Vega", "needs_review"],
-    ["automation-de", "competencies", "Vega", "failed"],
+    ["automation-de", "courses", "Vega", "failed"],
     ["automation-de", "automations", "another project", "failed"],
     ["unavailable-es", null, "", "needs_review"],
     ["unavailable-es", "automations", "bad grant", "failed"],

@@ -3,14 +3,11 @@ import {
   ACTIVITY_LOG_ACTION_TYPES,
   AI_CONVERSATION_SOURCES,
   TENANT_USAGE_FEATURES,
-  TENANT_USAGE_PLUGIN_FEATURES,
 } from "@repo/shared";
-import { match, P } from "ts-pattern";
 
 import {
   COUNTED_ACTIVITY_TYPES,
   DAYS_PER_WEEK,
-  PLUGIN_CONNECTION_SECRET_NAMES,
   TENANT_USAGE_FEATURE_ORDER,
 } from "./tenant-usage.constants";
 import { TenantUsageRepository } from "./tenant-usage.repository";
@@ -27,12 +24,7 @@ import type {
   TenantUsageSnapshot,
   TenantUsageSources,
 } from "./tenant-usage.types";
-import type {
-  ActivityLogActionType,
-  TenantUsageFeature,
-  TenantUsagePluginFeature,
-  TenantUsageWindow,
-} from "@repo/shared";
+import type { ActivityLogActionType, TenantUsageFeature, TenantUsageWindow } from "@repo/shared";
 
 @Injectable()
 export class TenantUsageService {
@@ -66,7 +58,6 @@ export class TenantUsageService {
       integrationKeysUsed,
       enabledAutomations,
       liveTrainingSessions,
-      pluginSecrets,
     ] = await Promise.all([
       this.tenantUsageRepository.findTenants(),
       this.tenantUsageRepository.countUsersByTenant(),
@@ -86,9 +77,6 @@ export class TenantUsageService {
       this.tenantUsageRepository.countIntegrationKeysUsedByTenant(periods.current),
       this.tenantUsageRepository.countEnabledCustomAutomationsByTenant(),
       this.tenantUsageRepository.countLiveTrainingSessionsByTenant(periods.current),
-      this.tenantUsageRepository.countSecretsByTenantAndName(
-        Object.values(PLUGIN_CONNECTION_SECRET_NAMES),
-      ),
     ]);
 
     const lastActivityByTenant = new Map(
@@ -116,7 +104,6 @@ export class TenantUsageService {
       integrationKeysUsed: this.toCountLookup(integrationKeysUsed),
       enabledAutomations: this.toCountLookup(enabledAutomations),
       liveTrainingSessions: this.toCountLookup(liveTrainingSessions),
-      pluginSecrets: this.toLabeledCountLookup(pluginSecrets),
     };
 
     return tenantRecords.map((tenant) => this.buildTenantUsageItem(tenant, sources, periods.days));
@@ -170,12 +157,12 @@ export class TenantUsageService {
     const assistantMessagesFrom = (source: string) => sources.assistantMessages(tenantId, source);
     const activityCount = (actionType: ActivityLogActionType) =>
       sources.activities(tenantId, actionType);
-    const isPluginConnected = (pluginFeature: TenantUsagePluginFeature) =>
-      sources.pluginSecrets(tenantId, PLUGIN_CONNECTION_SECRET_NAMES[pluginFeature]) > 0;
 
     const usageCountByFeature: Record<TenantUsageFeature, number> = {
       [TENANT_USAGE_FEATURES.AI_MENTOR]: sources.aiMentorThreads(tenantId),
-      [TENANT_USAGE_FEATURES.AI_ASSISTANT]: assistantMessagesFrom(AI_CONVERSATION_SOURCES.NEXTLEARN),
+      [TENANT_USAGE_FEATURES.AI_ASSISTANT]: assistantMessagesFrom(
+        AI_CONVERSATION_SOURCES.NEXTLEARN,
+      ),
       [TENANT_USAGE_FEATURES.MCP]: sources.mcpToolCalls(tenantId),
       [TENANT_USAGE_FEATURES.SLACK_BOT]: assistantMessagesFrom(AI_CONVERSATION_SOURCES.SLACK),
       [TENANT_USAGE_FEATURES.SSO]: sources.oauthLogins(tenantId),
@@ -188,21 +175,11 @@ export class TenantUsageService {
         activityCount(ACTIVITY_LOG_ACTION_TYPES.ENROLL_LEARNING_PATH) +
         activityCount(ACTIVITY_LOG_ACTION_TYPES.START_LEARNING_PATH) +
         activityCount(ACTIVITY_LOG_ACTION_TYPES.COMPLETE_LEARNING_PATH),
-      [TENANT_USAGE_FEATURES.PHISHING_PLUGIN]: Number(
-        isPluginConnected(TENANT_USAGE_FEATURES.PHISHING_PLUGIN),
-      ),
-      [TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN]: Number(
-        isPluginConnected(TENANT_USAGE_FEATURES.COMPETENCIES_PLUGIN),
-      ),
     };
 
     return TENANT_USAGE_FEATURE_ORDER.map((feature) => {
-      const isAvailable = match(feature)
-        .with(P.union(...TENANT_USAGE_PLUGIN_FEATURES), (pluginFeature) =>
-          isPluginConnected(pluginFeature),
-        )
-        .otherwise(() => true);
-      const usageCount = isAvailable ? usageCountByFeature[feature] : 0;
+      const isAvailable = true;
+      const usageCount = usageCountByFeature[feature];
 
       return { feature, usageCount, isInUse: usageCount > 0, isAvailable };
     });

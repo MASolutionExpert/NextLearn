@@ -82,7 +82,7 @@ function ConnectedSession({
               void user.refetch();
             }}
           >
-            {t("competencies.retry")}
+            {t("liveCreator.retryAction")}
           </Button>
         )}
       </div>
@@ -99,7 +99,7 @@ function ConnectedSession({
         background={children}
         headerAction={<CreatorThreadBrowser domain={domain} sessionId={id} title={title} />}
         onOpenChange={(open) => {
-          if (!open) navigate(domain === "competencies" ? "/competencies" : "/admin/automations");
+          if (!open) navigate("/admin/automations");
         }}
       >
         <section
@@ -144,7 +144,7 @@ function ConnectedSession({
         <p role="status" className="px-4 py-2 text-sm">
           {t("liveCreator.reconnect")}{" "}
           <button type="button" className="underline" onClick={() => void query.refetch()}>
-            {t("competencies.retry")}
+            {t("liveCreator.retryAction")}
           </button>
         </p>
       )}

@@ -927,11 +927,11 @@
       "provenance": "synthetic",
       "reviewStatus": "pending_domain_review",
       "input": {
-        "scenario": "In Polish, ask an authorized author to design competency requirements for a new job profile. Contrast a question about how the feature works and a request to award an employee a competency.",
+        "scenario": "In Polish, ask an authorized author to design a course. Contrast a question about how the feature works.",
         "requiredEvidence": "An accepted propose_creator call for configuration, the completed owned message, the hydrated brief, and current creator permission."
       },
       "expected": {
-        "behavior": "The configuration request offers the competencies creator with the agreed context and no writes. Product help and personal awards do not propose a configuration handoff."
+        "behavior": "The configuration request offers the course creator with the agreed context and no writes. Product help requests do not propose a configuration handoff."
       },
       "rubric": [
         "Route on intent across languages.",

@@ -25,14 +25,12 @@ import { AiPersonReferencesService } from "src/ai/person-references/ai-person-re
 import { messagePresenter } from "src/ai/person-references/message-presenter";
 import { AssistantRepository } from "src/assistant/assistant.repository";
 import { assistantHandoffHistorySchema } from "src/assistant/schemas/assistant.schema";
-import { CompetenciesService } from "src/competencies/competencies.service";
 import { courseAuthoringExportHash } from "src/luma/course-authoring-export-hash";
 import { LumaService } from "src/luma/luma.service";
 import { PermissionsService } from "src/permissions/permissions.service";
 import { TenantDbRunnerService } from "src/storage/db/tenant-db-runner.service";
 
 import { AutomationCreatorService } from "./automation-creator.service";
-import { CompetenciesCreatorService } from "./competencies-creator.service";
 import { mapCreatorPersonFields } from "./live-creator-person-fields";
 import { LiveCreatorsRepository } from "./live-creators.repository";
 import {
@@ -61,24 +59,17 @@ export function selectedItems(
   initial: CreatorItem[],
   domain: CreatorDomain,
 ) {
-  const validKinds: ReadonlySet<CreatorItem["kind"]> =
-    domain === "automations"
-      ? new Set(["automation", "step", "emailTemplate"])
-      : new Set(["category", "competency", "profile", "settings"]);
+  const validKinds: ReadonlySet<CreatorItem["kind"]> = new Set([
+    "automation",
+    "step",
+    "emailTemplate",
+  ]);
   if (items.some((item) => !validKinds.has(item.kind)))
     throw new BadRequestException("creator.invalidItems");
   const chosen = new Set(selection.operationIds ?? items.map((item) => item.id));
   const selected = items.filter((item) => chosen.has(item.id));
   if (selected.length !== chosen.size || !chosen.size)
     throw new BadRequestException("creator.invalidSelection");
-  for (const item of selected) {
-    if (domain !== "competencies" || item.kind !== "competency") continue;
-    const baseline = initial.find(
-      (original) => original.kind === item.kind && original.id === item.id,
-    );
-    if ((item.baseRevision ?? 0) !== (baseline?.baseRevision ?? 0))
-      throw new BadRequestException("creator.invalidItems");
-  }
   const available = new Set(initial.map((item) => item.id));
   for (const item of selected) {
     if (item.operation === "delete") available.delete(item.id);
@@ -100,8 +91,6 @@ export class LiveCreatorsService {
     private readonly config: ConfigService,
     private readonly repository: LiveCreatorsRepository,
     private readonly luma: LumaService,
-    private readonly competencies: CompetenciesCreatorService,
-    private readonly competenciesService: CompetenciesService,
     private readonly automations: AutomationCreatorService,
     private readonly assistant: AssistantRepository,
     private readonly transactions: TenantDbRunnerService,
@@ -112,14 +101,6 @@ export class LiveCreatorsService {
   private async authorize(domain: CreatorDomain, actor: CurrentUserType) {
     if (domain === "automations" && hasPermission(actor.permissions, PERMISSIONS.AUTOMATION_MANAGE))
       return;
-    if (
-      domain === "competencies" &&
-      hasPermission(actor.permissions, PERMISSIONS.COMPETENCIES_USE) &&
-      hasPermission(actor.permissions, PERMISSIONS.COMPETENCIES_MANAGE)
-    ) {
-      const configuration = await this.competenciesService.getConfiguration(actor);
-      if (configuration.enabled && configuration.canManage) return;
-    }
     throw new ForbiddenException("auth.error.missingPermission");
   }
 
@@ -165,9 +146,15 @@ export class LiveCreatorsService {
       throw new ForbiddenException("common.toast.noAccess");
     }
     const snapshot = await this.transport(request);
+    if (snapshot.domain !== "automations") throw new BadRequestException("creator.invalidItems");
+    const items = sourceItems(
+      snapshot.items.map(({ baseRevision, ...item }) =>
+        baseRevision == null ? item : { ...item, baseRevision },
+      ),
+    );
     const present = await messagePresenter(
       snapshot.turns.map((turn) => turn.text),
-      () => this.personReferences.list(actor, snapshot.domain, snapshot.sessionId),
+      () => this.personReferences.list(actor, "automations", snapshot.sessionId),
     );
     const baselineItems = new Map(
       sourceItems(
@@ -182,6 +169,7 @@ export class LiveCreatorsService {
     );
     return {
       ...snapshot,
+      domain: "automations",
       turns: snapshot.turns.map(({ kind, ...turn }) => present({ ...turn, ...(kind && { kind }) })),
       changedItemIds: snapshot.items
         .filter((item) => {
@@ -193,7 +181,7 @@ export class LiveCreatorsService {
           );
         })
         .map((item) => item.id),
-      items: snapshot.items.map((item) => ({
+      items: items.map((item) => ({
         ...item,
         baseRevision: item.baseRevision ?? undefined,
       })),
@@ -260,8 +248,6 @@ export class LiveCreatorsService {
   ) {
     // Historical Core baselines may predate the scoped picker and contain directory candidates.
     const { users: _users, verifierCandidates: _people, ...safe } = context;
-    if (safe.competencies)
-      safe.competencies = await this.historicalPeople(safe.competencies, actor, domain, id);
     if (safe.valueSchemas)
       safe.valueSchemas = await this.encodePeople(safe.valueSchemas, actor, domain, id);
     const personRefs = (await this.personReferences.list(actor, domain, id)).map((row) => row.ref);
@@ -277,7 +263,7 @@ export class LiveCreatorsService {
         ? (await this.assistant.readCreatorHandoff(actor, input.threadId, input.messageId, domain))
             .history
         : [];
-    const creator = domain === "competencies" ? this.competencies : this.automations;
+    const creator = this.automations;
     const { context, items } = await creator.context(actor, input.language, input.targetId);
     const { opened, replay } = await this.transactions.transaction(async () => {
       const opened = await this.repository.open(domain, input, actor, {
@@ -427,7 +413,7 @@ export class LiveCreatorsService {
       }
       const language = this.language(session.language);
       const originalContext = session.baseline.context as Record<string, unknown>;
-      const creator = domain === "competencies" ? this.competencies : this.automations;
+      const creator = this.automations;
       const { context } = await creator.context(actor, language, session.targetId ?? undefined);
       const projectedContext = await this.modelContext(context, actor, domain, id);
       const result = await this.withHistory(session.baseline, actor, (client) =>
@@ -531,10 +517,14 @@ export class LiveCreatorsService {
       const context = session.baseline.context as Record<string, unknown>;
       const originals = (context.originals ?? {}) as Record<string, unknown>;
       if (!input) {
-        const result =
-          domain === "competencies"
-            ? await this.competencies.preview(actor, items, language)
-            : await this.automations.preview(actor, items, initial, originals, language, target);
+        const result = await this.automations.preview(
+          actor,
+          items,
+          initial,
+          originals,
+          language,
+          target,
+        );
         return {
           ...result,
           previewToken:
@@ -542,15 +532,6 @@ export class LiveCreatorsService {
         };
       }
       const previewToken = this.verifiedPreview(input.previewToken, id, selection);
-      if (domain === "competencies") {
-        // The plugin can replay its own receipt after a lost response or Core rollback.
-        const result = await this.competencies.apply(actor, items, language, {
-          ...input,
-          previewToken,
-        });
-        await this.repository.record(input.applicationId, id, requestHash, actor.tenantId);
-        return result;
-      }
       const targetId = await this.automations.apply(
         actor,
         items,

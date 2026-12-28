@@ -49,7 +49,7 @@ async function run() {
     !cookie ||
     !fixture.actorUserId ||
     !fixture.instructions?.length ||
-    !["automations", "competencies"].includes(fixture.domain)
+    !["automations"].includes(fixture.domain)
   ) {
     throw new Error(
       "Expected a loopback disposable fixture, domain, instructions and authenticated actor.",

@@ -36,7 +36,7 @@ import { RequirePermission } from "src/common/decorators/require-permission.deco
 import { CurrentUser } from "src/common/decorators/user.decorator";
 import { PermissionsGuard } from "src/common/guards/permissions.guard";
 import { CurrentUserType } from "src/common/types/current-user.type";
-import { learningFactSchema } from "src/competencies/schemas/competencies.schema";
+import { learningFactSchema } from "./schemas/learning-fact.schema";
 import { CourseService } from "src/courses/course.service";
 import { enrolledCourseGroupsPayload } from "src/courses/schemas/course.schema";
 import { createCoursesEnrollmentSchema } from "src/courses/schemas/createCoursesEnrollment";
@@ -119,16 +119,8 @@ import { USER_CREATION_FLOW_TYPE } from "src/user/user.types";
 
 import { LearningFactsRepository } from "./repositories/learning-facts.repository";
 import {
-  integrationCompetenciesConnectionSchema,
-  type IntegrationCompetenciesConnection,
   integrationPluginDiscoverySchema,
-  integrationPhishingConnectionSchema,
-  integrationPluginConfiguredSchema,
-  integrationPluginStatusSchema,
   type IntegrationPluginDiscovery,
-  type IntegrationPhishingConnection,
-  type IntegrationPluginConfigured,
-  type IntegrationPluginStatus,
 } from "./schemas/integration-plugin-connection.schema";
 import { assertCanManageTenants } from "./utils/integration-tenant-access.utils";
 import {
@@ -181,141 +173,6 @@ export class IntegrationController {
   ): Promise<BaseResponse<IntegrationPluginDiscovery>> {
     return new BaseResponse(
       await this.integrationService.discoverPluginConnection(actor, keyTenant),
-    );
-  }
-
-  @ApiEndpointDocs({
-    summary: "Connect a tenant to the phishing platform",
-    description:
-      "Atomically saves the plugin origin, API key and webhook secret, encrypted for the path tenant. Retrying with the same values is safe. Requires a managing tenant key with tenant management permission.",
-  })
-  @Put("tenants/:tenantId/plugins/phishing")
-  @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)
-  @IntegrationTenantOptional()
-  @Validate({
-    request: [
-      { type: "param", name: "tenantId", schema: UUIDSchema },
-      { type: "body", schema: integrationPhishingConnectionSchema },
-    ],
-    response: baseResponse(integrationPluginConfiguredSchema),
-  })
-  async configurePhishingConnection(
-    @Param("tenantId") tenantId: UUIDType,
-    @Body() body: IntegrationPhishingConnection,
-    @CurrentUser() actor: CurrentUserType,
-    @IntegrationKeyTenant() keyTenant: IntegrationKeyTenantContext,
-  ): Promise<BaseResponse<IntegrationPluginConfigured>> {
-    return new BaseResponse(
-      await this.integrationService.configurePhishingConnection(tenantId, body, actor, keyTenant),
-    );
-  }
-
-  @ApiEndpointDocs({
-    summary: "Disconnect a tenant from the phishing platform",
-    description:
-      "Removes the phishing platform plugin values saved for the path tenant. Values that are not set are ignored, so retrying is safe. Requires a managing tenant key with tenant management permission.",
-  })
-  @Delete("tenants/:tenantId/plugins/phishing")
-  @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)
-  @IntegrationTenantOptional()
-  @Validate({
-    request: [{ type: "param", name: "tenantId", schema: UUIDSchema }],
-    response: baseResponse(integrationPluginConfiguredSchema),
-  })
-  async clearPhishingConnection(
-    @Param("tenantId") tenantId: UUIDType,
-    @CurrentUser() actor: CurrentUserType,
-    @IntegrationKeyTenant() keyTenant: IntegrationKeyTenantContext,
-  ): Promise<BaseResponse<IntegrationPluginConfigured>> {
-    return new BaseResponse(
-      await this.integrationService.clearPhishingConnection(tenantId, actor, keyTenant),
-    );
-  }
-
-  @ApiEndpointDocs({
-    summary: "Verify tenant phishing connectivity",
-    description:
-      "Checks that NextLearn can authenticate to the configured plugin and reports its enabled state. Requires a managing tenant key with tenant management permission. No credentials are returned.",
-  })
-  @Get("tenants/:tenantId/plugins/phishing")
-  @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)
-  @IntegrationTenantOptional()
-  @Validate({
-    request: [{ type: "param", name: "tenantId", schema: UUIDSchema }],
-    response: baseResponse(integrationPluginStatusSchema),
-  })
-  async phishingConnectionStatus(
-    @Param("tenantId") tenantId: UUIDType,
-    @CurrentUser() actor: CurrentUserType,
-    @IntegrationKeyTenant() keyTenant: IntegrationKeyTenantContext,
-  ): Promise<BaseResponse<IntegrationPluginStatus>> {
-    return new BaseResponse(
-      await this.integrationService.phishingConnectionStatus(tenantId, actor, keyTenant),
-    );
-  }
-
-  @Put("tenants/:tenantId/plugins/competencies")
-  @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)
-  @IntegrationTenantOptional()
-  @Validate({
-    request: [
-      { type: "param", name: "tenantId", schema: UUIDSchema },
-      { type: "body", schema: integrationCompetenciesConnectionSchema },
-    ],
-    response: baseResponse(integrationPluginConfiguredSchema),
-  })
-  async configureCompetenciesConnection(
-    @Param("tenantId") tenantId: UUIDType,
-    @Body() body: IntegrationCompetenciesConnection,
-    @CurrentUser() actor: CurrentUserType,
-    @IntegrationKeyTenant() keyTenant: IntegrationKeyTenantContext,
-  ): Promise<BaseResponse<IntegrationPluginConfigured>> {
-    return new BaseResponse(
-      await this.integrationService.configureCompetenciesConnection(
-        tenantId,
-        body,
-        actor,
-        keyTenant,
-      ),
-    );
-  }
-
-  @ApiEndpointDocs({
-    summary: "Disconnect a tenant from the competencies platform",
-    description:
-      "Removes the competencies platform plugin values saved for the path tenant. Values that are not set are ignored, so retrying is safe. Requires a managing tenant key with tenant management permission.",
-  })
-  @Delete("tenants/:tenantId/plugins/competencies")
-  @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)
-  @IntegrationTenantOptional()
-  @Validate({
-    request: [{ type: "param", name: "tenantId", schema: UUIDSchema }],
-    response: baseResponse(integrationPluginConfiguredSchema),
-  })
-  async clearCompetenciesConnection(
-    @Param("tenantId") tenantId: UUIDType,
-    @CurrentUser() actor: CurrentUserType,
-    @IntegrationKeyTenant() keyTenant: IntegrationKeyTenantContext,
-  ): Promise<BaseResponse<IntegrationPluginConfigured>> {
-    return new BaseResponse(
-      await this.integrationService.clearCompetenciesConnection(tenantId, actor, keyTenant),
-    );
-  }
-
-  @Get("tenants/:tenantId/plugins/competencies")
-  @RequirePermission(PERMISSIONS.INTEGRATION_API_USE)
-  @IntegrationTenantOptional()
-  @Validate({
-    request: [{ type: "param", name: "tenantId", schema: UUIDSchema }],
-    response: baseResponse(integrationPluginStatusSchema),
-  })
-  async competenciesConnectionStatus(
-    @Param("tenantId") tenantId: UUIDType,
-    @CurrentUser() actor: CurrentUserType,
-    @IntegrationKeyTenant() keyTenant: IntegrationKeyTenantContext,
-  ): Promise<BaseResponse<IntegrationPluginStatus>> {
-    return new BaseResponse(
-      await this.integrationService.competenciesConnectionStatus(tenantId, actor, keyTenant),
     );
   }
 
