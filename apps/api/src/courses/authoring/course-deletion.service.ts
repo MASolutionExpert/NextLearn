@@ -8,7 +8,7 @@ import {
 import { PERMISSIONS } from "@repo/shared";
 
 import { hasPermission } from "src/common/permissions/permission.utils";
-import { DeleteCourseEvent, DeleteScormEvent } from "src/events";
+import { DeleteLiveTrainingEvent, DeleteCourseEvent, DeleteScormEvent } from "src/events";
 import { SEARCH_ENTITY_TYPES } from "src/global-search/global-search.constants";
 import { SearchIndexService } from "src/global-search/search-index.service";
 import { OutboxPublisher } from "src/outbox/outbox.publisher";
@@ -30,7 +30,7 @@ export class CourseDeletionService {
     private readonly outboxPublisher: OutboxPublisher,
   ) {}
 
-  async deleteCourse(id: UUIDType, currentUser: CurrentUserType) {
+  async deleteCourse(id: UUIDType, currentUser: CurrentUserType, cancelClasses = false) {
     const [course] = await this.courseDeletionRepository.findCoursesWithTitle([id]);
 
     if (!course) {
@@ -52,13 +52,14 @@ export class CourseDeletionService {
         "adminCoursesView.toast.deleteCourseFailed",
         currentUser,
         trx,
+        cancelClasses,
       ),
     );
 
     return null;
   }
 
-  async deleteManyCourses(ids: UUIDType[], currentUser: CurrentUserType) {
+  async deleteManyCourses(ids: UUIDType[], currentUser: CurrentUserType, cancelClasses = false) {
     if (!ids.length) {
       throw new BadRequestException("adminCoursesView.toast.noCoursesSelected");
     }
@@ -82,6 +83,7 @@ export class CourseDeletionService {
         "adminCoursesView.toast.deleteCoursesFailed",
         currentUser,
         trx,
+        cancelClasses,
       ),
     );
 
@@ -98,6 +100,7 @@ export class CourseDeletionService {
     nothingDeletedMessage: string,
     currentUser: CurrentUserType,
     trx: DatabasePg,
+    cancelClasses: boolean,
   ) {
     const scormPackageIds = await this.courseDeletionRepository.deleteScormPackagesForCourses(
       courseIds,
@@ -114,6 +117,22 @@ export class CourseDeletionService {
       throw new ConflictException(nothingDeletedMessage);
     }
 
+    const cancelled = await this.courseDeletionRepository.detachCourseClasses(
+      deletedCourses.map((course) => course.id),
+      currentUser,
+      cancelClasses,
+      trx,
+    );
+    for (const training of cancelled) {
+      await this.outboxPublisher.publish(
+        new DeleteLiveTrainingEvent({
+          liveTrainingId: training.id,
+          actor: currentUser,
+          language: training.baseLanguage,
+        }),
+        trx,
+      );
+    }
     for (const courseId of courseIds) {
       await this.searchIndexService.deleteEntityDocuments({
         entityType: SEARCH_ENTITY_TYPES.COURSE,

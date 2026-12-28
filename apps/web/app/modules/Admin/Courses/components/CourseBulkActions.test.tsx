@@ -1,3 +1,4 @@
+import { PERMISSIONS } from "@repo/shared";
 import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -10,9 +11,14 @@ import { CourseBulkActions } from "./CourseBulkActions";
 
 const mocks = vi.hoisted(() => ({
   archive: vi.fn(),
+  permissions: [] as string[],
+  deleted: vi.fn(),
   complete: vi.fn(),
 }));
 
+vi.mock("~/api/queries/useCurrentUser", () => ({
+  useCurrentUser: () => ({ data: { permissions: mocks.permissions } }),
+}));
 vi.mock("~/api/mutations/admin/useBulkArchiveCourse", () => ({
   useBulkArchiveCourse: () => ({ mutateAsync: mocks.archive, isPending: false }),
 }));
@@ -23,10 +29,12 @@ vi.mock("~/api/mutations/admin/useBulkUpdateCourseStatus", () => ({
   useBulkUpdateCourseStatus: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 vi.mock("~/api/mutations/admin/useDeleteCourse", () => ({
-  useDeleteCourse: () => ({ mutate: vi.fn() }),
+  useDeleteCourse: (cancel: boolean) => ({ mutate: (id: string) => mocks.deleted(id, cancel) }),
 }));
 vi.mock("~/api/mutations/admin/useDeleteManyCourses", () => ({
-  useDeleteManyCourses: () => ({ mutate: vi.fn() }),
+  useDeleteManyCourses: (cancel: boolean) => ({
+    mutate: (ids: string[]) => mocks.deleted(ids, cancel),
+  }),
 }));
 
 const renderActions = (selectedArchivedStates: boolean[]) =>
@@ -103,5 +111,33 @@ describe("CourseBulkActions archive actions", () => {
       isArchived: false,
     });
     expect(mocks.complete).toHaveBeenCalledOnce();
+  });
+});
+
+describe("Course deletion and linked classes", () => {
+  it.each([1, 2])("allows keeping scheduled classes for %i courses", async (count) => {
+    mocks.permissions = [PERMISSIONS.LIVE_TRAINING_DELETE_OWN];
+    const user = userEvent.setup();
+    renderActions(Array(count).fill(false));
+    await user.click(screen.getByTestId(COURSES_PAGE_HANDLES.BULK_EDIT_TRIGGER));
+    await user.click(screen.getByTestId(COURSES_PAGE_HANDLES.BULK_EDIT_DELETE_ACTION));
+    const choice = screen.getByTestId("cancel-exclusive-classes");
+    expect(choice).toBeChecked();
+    await user.click(choice);
+    await user.click(screen.getByTestId(COURSES_PAGE_HANDLES.DELETE_DIALOG_CONFIRM_BUTTON));
+    expect(mocks.deleted).toHaveBeenLastCalledWith(
+      count === 1 ? "course-1" : ["course-1", "course-2"],
+      false,
+    );
+  });
+  it("does not offer class cancellation without permission", async () => {
+    mocks.permissions = [];
+    const user = userEvent.setup();
+    renderActions([false]);
+    await user.click(screen.getByTestId(COURSES_PAGE_HANDLES.BULK_EDIT_TRIGGER));
+    await user.click(screen.getByTestId(COURSES_PAGE_HANDLES.BULK_EDIT_DELETE_ACTION));
+    expect(screen.queryByTestId("cancel-exclusive-classes")).not.toBeInTheDocument();
+    await user.click(screen.getByTestId(COURSES_PAGE_HANDLES.DELETE_DIALOG_CONFIRM_BUTTON));
+    expect(mocks.deleted).toHaveBeenLastCalledWith("course-1", false);
   });
 });

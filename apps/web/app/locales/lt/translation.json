@@ -2510,6 +2510,8 @@
       "delete": "Ištrinti"
     },
     "deleteModal": {
+      "cancelClasses": "Atšaukti tik šiems kursams skirtas nuotolines pamokas",
+      "classPolicy": "Atšaukiamos tik suplanuotos pamokos be kitų kursų, kurias galite ištrinti. Bendros ir vykstančios pamokos bei lankomumas išsaugomi.",
       "titleSingle": "Ištrinti kursą",
       "titleMultiple": "Ištrinti kursus",
       "descriptionSingle": "Ar tikrai norite ištrinti šį kursą? Šio veiksmo anuliuoti negalima.",
@@ -5284,6 +5286,8 @@
     }
   },
   "settings": {
+    "scrollPrevious": "Ankstesnės kortelės",
+    "scrollNext": "Kitos kortelės",
     "title": "Nustatymai",
     "supportModeNoAvailable": "Šiam naudotojui palaikymo režimu nustatymai nepasiekiami.",
     "buttons": {

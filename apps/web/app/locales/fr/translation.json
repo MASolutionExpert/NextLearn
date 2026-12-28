@@ -2505,6 +2505,8 @@
       "delete": "Supprimer"
     },
     "deleteModal": {
+      "cancelClasses": "Annuler les cours en ligne exclusifs",
+      "classPolicy": "Seules les séances prévues sans autre cours et que vous pouvez supprimer sont annulées. Les séances partagées ou en cours et les présences sont conservées.",
       "titleSingle": "Supprimer le cours",
       "titleMultiple": "Supprimer des cours",
       "descriptionSingle": "Êtes-vous sûr de vouloir supprimer ce cours ? Cette action ne peut pas être annulée.",
@@ -5004,6 +5006,8 @@
     }
   },
   "settings": {
+    "scrollPrevious": "Onglets précédents",
+    "scrollNext": "Onglets suivants",
     "title": "Paramètres",
     "supportModeNoAvailable": "Aucun paramètre n'est disponible pour cet utilisateur en mode assistance.",
     "buttons": {

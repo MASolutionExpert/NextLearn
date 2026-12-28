@@ -2503,6 +2503,8 @@
       "delete": "Eliminar"
     },
     "deleteModal": {
+      "cancelClasses": "Cancelar las clases en línea exclusivas",
+      "classPolicy": "Solo se cancelan clases programadas sin otros cursos que puedas eliminar. Se conservan las sesiones compartidas o abiertas y la asistencia.",
       "titleSingle": "Eliminar curso",
       "titleMultiple": "Eliminar cursos",
       "descriptionSingle": "¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.",
@@ -5200,6 +5202,8 @@
     }
   },
   "settings": {
+    "scrollPrevious": "Pestañas anteriores",
+    "scrollNext": "Pestañas siguientes",
     "title": "Configuración",
     "supportModeNoAvailable": "No hay configuraciones disponibles para este usuario en el modo de soporte.",
     "buttons": {

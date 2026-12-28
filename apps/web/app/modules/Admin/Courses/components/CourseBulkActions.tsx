@@ -1,4 +1,6 @@
-import { COURSE_STATUSES } from "@repo/shared";
+import { useCurrentUser } from "~/api/queries/useCurrentUser";
+import { Checkbox } from "~/components/ui/checkbox";
+import { PERMISSIONS, COURSE_STATUSES } from "@repo/shared";
 import { isEmpty } from "lodash-es";
 import { Archive, ArchiveRestore, CopyPlus, FilePenLine, Tags, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -87,11 +89,18 @@ export const CourseBulkActions = ({
   className,
 }: CourseBulkActionsProps) => {
   const [selectedBulkAction, setSelectedBulkAction] = useState<BulkCourseAction | null>(null);
+  const { data: actor } = useCurrentUser();
+  const canCancel =
+    actor?.permissions?.some(
+      (key) =>
+        key === PERMISSIONS.LIVE_TRAINING_DELETE || key === PERMISSIONS.LIVE_TRAINING_DELETE_OWN,
+    ) ?? false;
+  const [cancelClasses, setCancelClasses] = useState(true);
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<CourseStatus>(COURSE_STATUSES.DRAFT);
   const { t } = useTranslation();
-  const { mutate: deleteCourse } = useDeleteCourse();
-  const { mutate: deleteManyCourses } = useDeleteManyCourses();
+  const { mutate: deleteCourse } = useDeleteCourse(canCancel && cancelClasses);
+  const { mutate: deleteManyCourses } = useDeleteManyCourses(canCancel && cancelClasses);
   const { mutateAsync: bulkUpdateCourseCategory, isPending: isBulkCategoryUpdatePending } =
     useBulkUpdateCourseCategory();
   const { mutateAsync: bulkUpdateCourseStatus, isPending: isBulkStatusUpdatePending } =
@@ -101,6 +110,7 @@ export const CourseBulkActions = ({
     isBulkCategoryUpdatePending || isBulkStatusUpdatePending || isArchivePending;
 
   const resetBulkActionState = () => {
+    setCancelClasses(true);
     setSelectedBulkAction(null);
     setSelectedCategoryId("");
     setSelectedStatus(COURSE_STATUSES.DRAFT);
@@ -436,12 +446,28 @@ export const CourseBulkActions = ({
             }
           >
             <div className="px-6 pb-4 pt-6">
-              <DialogTitle className="pr-8 text-xl font-semibold text-neutral-950">
+              <DialogTitle className="pe-8 text-xl font-semibold text-neutral-950">
                 {getBulkActionModalTitle()}
               </DialogTitle>
               <DialogDescription className="mt-2 max-w-[28rem] text-sm leading-6 text-neutral-600">
                 {getBulkActionModalDescription()}
               </DialogDescription>
+              {selectedBulkAction === BULK_COURSE_ACTION.DELETE && canCancel && (
+                <label className="mt-4 flex cursor-pointer items-start gap-2 rounded-lg border p-3 text-start text-sm">
+                  <Checkbox
+                    data-testid="cancel-exclusive-classes"
+                    className="mt-1 shrink-0"
+                    checked={cancelClasses}
+                    onCheckedChange={(v) => setCancelClasses(v === true)}
+                  />
+                  <span>
+                    {t("adminCoursesView.deleteModal.cancelClasses")}
+                    <span className="mt-1 block text-xs leading-5 text-neutral-600">
+                      {t("adminCoursesView.deleteModal.classPolicy")}
+                    </span>
+                  </span>
+                </label>
+              )}
             </div>
             {selectedBulkAction === BULK_COURSE_ACTION.CHANGE_CATEGORY && (
               <div className="border-y border-neutral-100 bg-neutral-50/70 px-6 py-5">

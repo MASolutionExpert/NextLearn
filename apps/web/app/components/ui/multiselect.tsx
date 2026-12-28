@@ -494,13 +494,13 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
             inputRef?.current?.focus();
           }}
         >
-          <div className="flex flex-wrap gap-1">
+          <div className="flex min-w-0 max-w-full flex-1 flex-wrap gap-1">
             {visibleSelected.map((option) => {
               return (
                 <Badge
                   key={option.value}
                   className={cn(
-                    "animate-fadeIn relative inline-flex h-7 cursor-default items-center rounded-md border bg-background ps-2 pe-7 pl-2 text-xs font-medium text-secondary-foreground transition-all hover:bg-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pe-2",
+                    "animate-fadeIn relative inline-flex h-7 cursor-default items-center rounded-md border bg-background min-w-0 max-w-full gap-1 ps-2 pe-0 text-xs font-medium text-secondary-foreground transition-all hover:bg-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pe-2",
                     badgeClassName,
                   )}
                   data-fixed={option.fixed}
@@ -513,19 +513,19 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                       className="h-5 w-7 shrink-0 rounded object-cover"
                     />
                   )}
-                  <span className="truncate">{option.label}</span>
+                  <span className="min-w-0 truncate">{option.label}</span>
                   <button
-                    className="absolute -inset-y-px -end-px flex size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        handleUnselect(option);
-                      }
-                    }}
+                    className="inline-flex shrink-0 size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    hidden={option.fixed}
+                    disabled={disabled || option.fixed}
                     onMouseDown={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                     }}
-                    onClick={() => handleUnselect(option)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (!option.fixed && !disabled) handleUnselect(option);
+                    }}
                     type="button"
                     aria-label={getRemoveLabel?.(option) ?? t("a11y.remove")}
                   >
@@ -552,7 +552,7 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                         <div
                           key={option.value}
                           className={cn(
-                            "animate-fadeIn relative inline-flex h-7 cursor-default items-center rounded-md border bg-background ps-2 pe-7 pl-2 text-xs font-medium text-secondary-foreground transition-all hover:bg-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pe-2",
+                            "animate-fadeIn relative inline-flex h-7 cursor-default items-center rounded-md border bg-background min-w-0 max-w-full gap-1 ps-2 pe-0 text-xs font-medium text-secondary-foreground transition-all hover:bg-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pe-2",
                             badgeClassName,
                           )}
                           data-fixed={option.fixed}
@@ -565,19 +565,19 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                               className="h-5 w-7 shrink-0 rounded object-cover"
                             />
                           )}
-                          <span className="truncate max-w-[160px]">{option.label}</span>
+                          <span className="min-w-0 truncate max-w-[160px]">{option.label}</span>
                           <button
-                            className="absolute -inset-y-px -end-px flex size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                handleUnselect(option);
-                              }
-                            }}
+                            className="inline-flex shrink-0 size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            hidden={option.fixed}
+                            disabled={disabled || option.fixed}
                             onMouseDown={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
                             }}
-                            onClick={() => handleUnselect(option)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (!option.fixed && !disabled) handleUnselect(option);
+                            }}
                             type="button"
                             aria-label={getRemoveLabel?.(option) ?? t("a11y.remove")}
                           >
@@ -667,7 +667,7 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                 }}
                 className={cn(
                   "absolute top-1/2 -translate-y-1/2 flex size-8 items-center justify-center rounded-md text-muted-foreground transition-transform hover:text-foreground",
-                  showClearButton ? "right-10" : "right-2",
+                  showClearButton ? "end-10" : "end-2",
                   disabled && "cursor-not-allowed opacity-50",
                 )}
               >

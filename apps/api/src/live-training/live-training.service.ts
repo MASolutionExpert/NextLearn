@@ -272,6 +272,12 @@ export class LiveTrainingService {
   ): Promise<CreateCourseLinkedLiveTrainingResult> {
     await this.assertCanLinkCourses([courseId], currentUser);
 
+    // Recheck availability after a concurrent course removal has released the lock.
+    await dbInstance
+      .select({ id: liveTrainings.id })
+      .from(liveTrainings)
+      .where(eq(liveTrainings.id, liveTrainingId))
+      .for("update");
     const row = await this.liveTrainingRepository.getLiveTrainingBaseRow(
       liveTrainingId,
       language,

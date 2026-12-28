@@ -407,12 +407,12 @@ export class CourseService {
     return this.courseStudentModeService.isCourseStudentModeEnabled(courseId, userId, dbInstance);
   }
 
-  async deleteCourse(id: UUIDType, currentUser: CurrentUserType) {
-    return this.courseDeletionService.deleteCourse(id, currentUser);
+  async deleteCourse(id: UUIDType, currentUser: CurrentUserType, cancelClasses = false) {
+    return this.courseDeletionService.deleteCourse(id, currentUser, cancelClasses);
   }
 
-  async deleteManyCourses(ids: UUIDType[], currentUser: CurrentUserType) {
-    return this.courseDeletionService.deleteManyCourses(ids, currentUser);
+  async deleteManyCourses(ids: UUIDType[], currentUser: CurrentUserType, cancelClasses = false) {
+    return this.courseDeletionService.deleteManyCourses(ids, currentUser, cancelClasses);
   }
 
   async getCourseStatistics(

@@ -2516,6 +2516,8 @@
       "delete": "Smazat"
     },
     "deleteModal": {
+      "cancelClasses": "Zrušit výhradní online lekce",
+      "classPolicy": "Zruší se pouze plánované lekce bez dalšího kurzu, které smíte smazat. Sdílené a probíhající lekce i docházka zůstanou zachovány.",
       "titleSingle": "Smazat kurz",
       "titleMultiple": "Smazat kurzy",
       "descriptionSingle": "Opravdu chcete tento kurz smazat? Tuto akci nelze vrátit zpět.",
@@ -5289,6 +5291,8 @@
     }
   },
   "settings": {
+    "scrollPrevious": "Předchozí karty",
+    "scrollNext": "Další karty",
     "title": "Nastavení",
     "supportModeNoAvailable": "V režimu podpory nejsou pro tohoto uživatele dostupná žádná nastavení.",
     "buttons": {

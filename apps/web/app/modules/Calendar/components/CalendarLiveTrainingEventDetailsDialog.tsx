@@ -1,3 +1,4 @@
+import { UnlinkedTrainingDelete } from "~/modules/LiveTraining/components/UnlinkedTrainingDelete";
 import { Link } from "@remix-run/react";
 import { LIVE_TRAINING_DELIVERY_TYPES } from "@repo/shared";
 import { BookOpen, CalendarClock, MapPin, Radio, Users } from "lucide-react";
@@ -156,16 +157,23 @@ export function CalendarLiveTrainingEventDetailsDialog({
           />
         </div>
 
-        <div className="border-t border-neutral-200 pt-4">
+        <div className="flex flex-wrap items-center gap-2 border-t border-neutral-200 pt-4">
           <Button
             asChild
-            className="w-full gap-2"
+            className="flex-1 gap-2"
             data-testid={CALENDAR_HANDLES.EVENT_DETAILS_GO_TO_LIVE_TRAINING}
           >
             <Link to={`/live-training/${eventDetails.sourceId}`}>
               {t("calendarView.details.action.goToLiveTraining")}
             </Link>
           </Button>
+          {!linkedCourses.length && liveTraining.status !== "active" && (
+            <UnlinkedTrainingDelete
+              id={eventDetails.sourceId}
+              authorId={liveTraining.author.id}
+              onDeleted={() => onOpenChange?.(false)}
+            />
+          )}
         </div>
       </div>
     </>

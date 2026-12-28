@@ -1,3 +1,4 @@
+import { UnlinkedTrainingDelete } from "~/modules/LiveTraining/components/UnlinkedTrainingDelete";
 import { CalendarClock, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -14,7 +15,7 @@ type ScheduledLiveTrainingListProps = {
   isLoading: boolean;
   liveTrainings: ScheduledLiveTraining[];
   selectedLiveTrainingId: string | null;
-  onSelect: (liveTrainingId: string) => void;
+  onSelect: (liveTrainingId: string | null) => void;
 };
 
 export function ScheduledLiveTrainingList({
@@ -45,33 +46,43 @@ export function ScheduledLiveTrainingList({
 
   return (
     <div className="grid gap-2">
-      <div className="grid max-h-96 gap-2 overflow-y-auto pr-1">
+      <div className="grid max-h-96 gap-2 overflow-y-auto pe-1">
         {liveTrainings.map((liveTraining) => {
           const isSelected = liveTraining.id === selectedLiveTrainingId;
 
           return (
-            <button
-              key={liveTraining.id}
-              type="button"
-              className={cn(
-                "grid gap-2 rounded-md border bg-white p-3 text-start transition hover:border-primary-400 hover:bg-primary-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
-                {
-                  "border-primary-500 bg-primary-50": isSelected,
-                  "border-neutral-200": !isSelected,
-                },
+            <div key={liveTraining.id} className="flex min-w-0 flex-wrap items-center gap-1">
+              <button
+                type="button"
+                className={cn(
+                  "grid min-w-0 flex-1 basis-44 gap-2 rounded-md border bg-white p-3 text-start transition hover:border-primary-400 hover:bg-primary-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+                  {
+                    "border-primary-500 bg-primary-50": isSelected,
+                    "border-neutral-200": !isSelected,
+                  },
+                )}
+                onClick={() => onSelect(liveTraining.id)}
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-neutral-950">
+                    {liveTraining.title}
+                  </p>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
+                    <CalendarClock className="size-3.5 shrink-0" />
+                    {formatScheduledLiveTrainingDateRange(liveTraining, i18n?.language)}
+                  </p>
+                </div>
+              </button>
+              {liveTraining.linkedCourseIds?.length === 0 && (
+                <UnlinkedTrainingDelete
+                  id={liveTraining.id}
+                  authorId={liveTraining.authorId}
+                  onDeleted={() => {
+                    if (isSelected) onSelect(null);
+                  }}
+                />
               )}
-              onClick={() => onSelect(liveTraining.id)}
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-neutral-950">
-                  {liveTraining.title}
-                </p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
-                  <CalendarClock className="size-3.5 shrink-0" />
-                  {formatScheduledLiveTrainingDateRange(liveTraining, i18n?.language)}
-                </p>
-              </div>
-            </button>
+            </div>
           );
         })}
       </div>

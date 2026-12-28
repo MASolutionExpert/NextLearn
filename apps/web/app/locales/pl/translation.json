@@ -2759,6 +2759,8 @@
       "delete": "Usuń"
     },
     "deleteModal": {
+      "cancelClasses": "Odwołaj zajęcia online przypisane tylko do tych kursów",
+      "classPolicy": "Odwołane zostaną tylko zaplanowane zajęcia bez innych kursów, które możesz usunąć. Wspólne i trwające zajęcia oraz historia obecności pozostaną bez zmian.",
       "titleSingle": "Usuń kurs",
       "titleMultiple": "Usuń kursy",
       "descriptionSingle": "Czy na pewno chcesz usunąć ten kurs? Ta operacja nie może zostać cofnięta.",
@@ -5552,6 +5554,8 @@
     }
   },
   "settings": {
+    "scrollPrevious": "Poprzednie karty",
+    "scrollNext": "Następne karty",
     "title": "Ustawienia",
     "supportModeNoAvailable": "W trybie wsparcia dla tego użytkownika nie są dostępne żadne ustawienia.",
     "buttons": {

@@ -51,6 +51,7 @@ export async function invalidateLiveTrainingData({
   const refetches = [queryClient.refetchQueries({ queryKey: LIVE_TRAINING_QUERY_KEY })];
 
   if (includeCalendar) {
+    invalidations.push(queryClient.invalidateQueries({ queryKey: ["calendar/dashboard/events"] }));
     invalidations.push(
       queryClient.invalidateQueries({ queryKey: CALENDAR_EVENTS_QUERY_KEY }),
       queryClient.invalidateQueries({ queryKey: CALENDAR_EVENT_DETAILS_QUERY_KEY }),

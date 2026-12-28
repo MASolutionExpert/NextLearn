@@ -38,9 +38,9 @@ export function LiveTrainingDeleteDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         data-testid={LIVE_TRAINING_HANDLES.DELETE_DIALOG}
-        className="max-w-md rounded-md"
+        className="z-[110] max-w-md rounded-md"
       >
-        <DialogHeader className="text-left">
+        <DialogHeader className="text-start">
           <DialogTitle className="text-base font-semibold text-neutral-950">
             {t("liveTrainingView.deleteDialog.title")}
           </DialogTitle>

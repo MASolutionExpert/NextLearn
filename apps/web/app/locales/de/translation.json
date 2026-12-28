@@ -2510,6 +2510,8 @@
       "delete": "Löschen"
     },
     "deleteModal": {
+      "cancelClasses": "Exklusive Online-Termine absagen",
+      "classPolicy": "Nur geplante Termine ohne weiteren Kurs und mit Löschberechtigung werden abgesagt. Gemeinsame und laufende Termine sowie Anwesenheitsdaten bleiben erhalten.",
       "titleSingle": "Kurs löschen",
       "titleMultiple": "Kurse löschen",
       "descriptionSingle": "Möchten Sie diesen Kurs wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -5278,6 +5280,8 @@
     }
   },
   "settings": {
+    "scrollPrevious": "Vorherige Tabs",
+    "scrollNext": "Weitere Tabs",
     "title": "Einstellungen",
     "supportModeNoAvailable": "Für diesen Benutzer sind im Supportmodus keine Einstellungen verfügbar.",
     "buttons": {

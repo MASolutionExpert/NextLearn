@@ -1,5 +1,5 @@
-import { Body, Controller, Delete, Param, UsePipes } from "@nestjs/common";
-import { ApiOperation } from "@nestjs/swagger";
+import { Body, Controller, Delete, Headers, Param, UsePipes } from "@nestjs/common";
+import { ApiHeader, ApiOperation } from "@nestjs/swagger";
 import { PERMISSIONS } from "@repo/shared";
 import { Type } from "@sinclair/typebox";
 import { Validate } from "nestjs-typebox";
@@ -22,12 +22,18 @@ export class CourseDeletionController {
     request: [{ type: "param", name: "id", schema: UUIDSchema }],
     response: nullResponse(),
   })
+  @ApiHeader({
+    name: "X-Cancel-Course-Classes",
+    required: false,
+    description: "Set to 1 to cancel eligible exclusive online classes.",
+  })
   @ApiOperation({ operationId: "CourseController_deleteCourse" })
   async deleteCourse(
     @Param("id") id: UUIDType,
     @CurrentUser() currentUser: CurrentUserType,
+    @Headers("x-cancel-course-classes") cancel?: string,
   ): Promise<null> {
-    await this.courseService.deleteCourse(id, currentUser);
+    await this.courseService.deleteCourse(id, currentUser, cancel === "1");
 
     return null;
   }
@@ -38,11 +44,17 @@ export class CourseDeletionController {
     request: [{ type: "body", schema: Type.Object({ ids: Type.Array(UUIDSchema) }) }],
     response: nullResponse(),
   })
+  @ApiHeader({
+    name: "X-Cancel-Course-Classes",
+    required: false,
+    description: "Set to 1 to cancel eligible exclusive online classes.",
+  })
   @ApiOperation({ operationId: "CourseController_deleteManyCourses" })
   async deleteManyCourses(
     @Body() body: { ids: UUIDType[] },
     @CurrentUser() currentUser: CurrentUserType,
+    @Headers("x-cancel-course-classes") cancel?: string,
   ) {
-    return await this.courseService.deleteManyCourses(body.ids, currentUser);
+    return await this.courseService.deleteManyCourses(body.ids, currentUser, cancel === "1");
   }
 }
