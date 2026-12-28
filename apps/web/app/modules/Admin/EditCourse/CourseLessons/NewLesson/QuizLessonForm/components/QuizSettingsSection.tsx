@@ -1,4 +1,4 @@
-import * as Switch from "@radix-ui/react-switch";
+import { Switch } from "~/components/ui/switch";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -85,15 +85,13 @@ const QuizSettingsSection = ({
             render={({ field }) => (
               <FormItem className="flex items-center justify-between">
                 <Label htmlFor={name}>{t(`quizFlow.${name}`)}</Label>
-                <Switch.Root
+                <Switch
                   id={name}
                   disabled={readOnly || isStructureLocked}
                   checked={field.value}
                   onCheckedChange={field.onChange}
-                  className="relative h-6 w-11 rounded-full bg-neutral-400 data-[state=checked]:bg-primary-500"
-                >
-                  <Switch.Thumb className="block size-5 rounded-full bg-white translate-x-0.5 data-[state=checked]:translate-x-[22px] rtl:-translate-x-0.5 rtl:data-[state=checked]:-translate-x-[22px]" />
-                </Switch.Root>
+                  className="data-[state=unchecked]:bg-neutral-400 data-[state=checked]:bg-primary-500"
+                />
               </FormItem>
             )}
           />
@@ -195,23 +193,17 @@ const QuizSettingsSection = ({
             />
 
             <InfoTooltip message={t("adminCourseView.curriculum.lesson.tooltip.switch")}>
-              <Switch.Root
+              <Switch
                 checked={isAttemptsLimitEnabled}
                 onCheckedChange={onSwitchChange}
-                className={cn("relative h-6 w-11 rounded-full transition-colors", {
-                  "bg-primary-500": isAttemptsLimitEnabled,
-                  "bg-gray-200": !isAttemptsLimitEnabled,
-                })}
-              >
-                <Switch.Thumb
-                  className={cn(
-                    "block size-4 transform rounded-full bg-white transition-transform",
-                    isAttemptsLimitEnabled
-                      ? "translate-x-6 rtl:-translate-x-6"
-                      : "translate-x-1 rtl:-translate-x-1",
-                  )}
-                />
-              </Switch.Root>
+                className={cn(
+                  "data-[state=checked]:bg-primary-500 data-[state=unchecked]:bg-gray-200",
+                  {
+                    "bg-primary-500": isAttemptsLimitEnabled,
+                    "bg-gray-200": !isAttemptsLimitEnabled,
+                  },
+                )}
+              />
             </InfoTooltip>
           </div>
 

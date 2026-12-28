@@ -268,7 +268,7 @@
     "blockedHeading": "قبل از درخواست",
     "revise": "بازگشت در چت",
     "fixBrief": "به‌روزرسانی این پیش‌نویس برای حل موارد زیر:",
-    "selectedCount": "{{selected}} از {{total}} انتخاب انتخاب شده",
+    "selectedCount": "{{selected}} از {{total}} انتخاب شده",
     "dependencySkipped": "نیاز به تغییری که از دست داده اید.",
     "changes": "تغییر تغییرات",
     "changesSaved": "تغییرات ذخیره شده",
@@ -323,7 +323,7 @@
     "apply": "اعمال تغییرات انتخاب شده",
     "fileHint": "PDF، DOCX، XLSX، TXT، MD · 8 MB",
     "mapping": "توضیح دهید که چگونه این ستون‌ها را نقشه برداری کنیم",
-    "conversation": "گفتگو مکالمه مکالمه",
+    "conversation": "گفت‌وگو",
     "you": "شما",
     "review": "تغییرات",
     "failed": "درخواست شکست خورد. پیش‌نویس خود را بررسی کنید و دوباره امتحان کنید.",
@@ -337,8 +337,8 @@
       "category": "دسته‌بندی",
       "profile": "پروفایل شغلی",
       "settings": "تنظیمات",
-      "automation": "اتوماسیون اتوماسیون اتوماسیون اتوماسیون",
-      "step": "گام گام گام گام",
+      "automation": "اتوماسیون",
+      "step": "گام",
       "emailTemplate": "قالب ایمیل"
     },
     "fieldName": "نام",
@@ -475,14 +475,14 @@
     "integration": "ادغام",
     "integrationId": "یکپارچه سازی ID",
     "externalParticipant": "شرکت کنندگان خارجی",
-    "session": "جلسه جلسه",
+    "session": "جلسه",
     "context": "Field",
     "activity": "فعالیت",
     "filters": "فیلترها",
     "details": "جزئیات",
     "selectConversation": "یک مکالمه را انتخاب کنید",
     "pageSize": "گفتگو در هر صفحه",
-    "conversation": "گفتگو مکالمه مکالمه",
+    "conversation": "گفت‌وگو",
     "source": "دوره",
     "view": "مشاهده گفتگو",
     "title": "گفتگوهای AI",
@@ -517,7 +517,7 @@
     "types": {
       "practice": "تمرین جلسه تمرین",
       "ai-mentor": "مربی هوش مصنوعی",
-      "assistant": "دستیار دستیار"
+      "assistant": "دستیار"
     },
     "statuses": {
       "active": "در حال یادگیری",
@@ -539,7 +539,7 @@
       "placeholdersHelp": {
         "title": "برچسب‌ها چیست؟",
         "description": "برچسب‌ها نشان دهنده بخش‌هایی از ایمیل است که تغییر می‌کند. مانند نام شخص یا عنوان دوره. هنگامی که ایمیل ارسال می‌شود، آنها با جزئیات واقعی جایگزین می‌شوند.",
-        "nameExample": "سلام سلام {{token}}! سلام الکس!",
+        "nameExample": "سلام {{token}}! ← سلام الکس!",
         "courseExample": "دوره: {{token}} دوره: اصول رهبری",
         "setup": "یک برچسب را اینجا اضافه کنید، سپس نام خود را در بریس‌های دوگانه به موضوع ایمیل یا بدن وارد کنید. در مرحله ایمیل ارسال خودکار، انتخاب کنید که چه چیزی آن را پر می‌کند: جزئیات از رویداد یا متن که وارد می‌کنید.",
         "preview": "پیش نمایش‌ها و ایمیل‌های آزمایشی از داده‌های نمونه به طور خودکار تولید شده استفاده می‌کنند. ایمیل‌های واقعی از جزئیات ارائه شده توسط اتوماسیون استفاده می‌کنند."
@@ -571,7 +571,7 @@
       "status": "وضعیت",
       "languages": "زبان‌های کامل",
       "actions": "عملیات",
-      "system": "سیستم سیستم",
+      "system": "سیستم",
       "draft": "پیش‌نویس",
       "published": "منتشرشده",
       "archived": "بایگانی شده",
@@ -593,7 +593,7 @@
       "language": "ویرایش زبان",
       "baseLanguage": "زبان اصلی",
       "setBaseLanguage": "استفاده به عنوان زبان پایه",
-      "subject": "موضوع موضوع موضوع",
+      "subject": "موضوع",
       "content": "محتوای ایمیل",
       "translations": "ترجمه‌ها",
       "complete": "تکمیل کامل",
@@ -653,7 +653,7 @@
         "header": "سربرگ",
         "heading": "سر زدن",
         "text": "متن",
-        "button": "دکمه دکمه دکمه",
+        "button": "دکمه",
         "image": "تصویر",
         "divider": "تقسیم بندی",
         "spacer": "فاصله‌گذار",
@@ -1289,7 +1289,7 @@
       "setUpStatus": "تنظیم وضعیت برای دوره",
       "noDescription": "هنوز توضیحی ثبت نشده است.",
       "untitled": "بدون عنوان",
-      "free": "آزاد آزاد آزاد",
+      "free": "رایگان",
       "paidCourse": "دوره پرداخت",
       "freeCourseBody": "دانشجویان بدون پرداخت هزینه ثبت‌نام می‌کنند و به محتوای دوره دسترسی دارند.",
       "paidCourseBody": "دانشجو پس از خرید به محتوای دوره دسترسی دارد. با انتخاب این گزینه می‌توانید مبلغ و واحد پول را مشخص کنید.",
@@ -1806,7 +1806,7 @@
       "expired": "تأیید شده"
     },
     "deliveryType": {
-      "online": "آنلاین آنلاین",
+      "online": "آنلاین",
       "offline": "حضوری"
     },
     "visibility": {
@@ -1826,7 +1826,7 @@
       "waitingTitle": "جلسه منتظر است",
       "runtimeDeferred": "جلسه زمان در یک برش بعدی متصل خواهد شد. دستگاه‌های رسانه ای از این پیش نمایش شروع نمی‌شوند.",
       "activeBadge": "فعال",
-      "waitingBadge": "انتظار انتظار",
+      "waitingBadge": "در انتظار",
       "participants": "شرکت کنندگان",
       "viewerMic": "میکروفون Viewer",
       "viewerCamera": "دوربین Viewer",
@@ -1845,7 +1845,7 @@
       "peak": "قله اوج",
       "people": "مردم",
       "author": "نویسنده",
-      "host": "میزبان میزبان",
+      "host": "میزبان",
       "hosts": "گروگان‌ها",
       "noHosts": "هیچ میزبانی ندارد",
       "trainer": "استاد",
@@ -1900,8 +1900,8 @@
       "roomTitle": "اتاق نشیمن",
       "participants_one": "{{count}} شرکت کنندگان",
       "participants_other": "{{count}} شرکت کنندگان",
-      "microphone": "میکروفون میکروفون",
-      "camera": "دوربین دوربین",
+      "microphone": "میکروفون",
+      "camera": "دوربین",
       "screenShare": "اشتراک‌گذاری صفحه",
       "screen": "صفحه نمایش Screen",
       "presentOnStage": "معرفی مرحله",
@@ -1938,13 +1938,13 @@
       "endReason": "پایان دادن به",
       "noEndReason": "هیچ دلیل پایانی ندارد",
       "status": {
-        "waiting": "انتظار انتظار",
+        "waiting": "در انتظار",
         "active": "فعال",
         "ended": "پایان",
         "failed": "شکست خورده"
       },
       "roles": {
-        "host": "میزبان میزبان",
+        "host": "میزبان",
         "co_trainer": "استاد همکار",
         "moderator": "اصلاح کننده",
         "observer": "مشاهده کننده",
@@ -2040,7 +2040,7 @@
       "imageRequired": "تصویر مورد نیاز است",
       "statusRequired": "وضعیت مورد نیاز است"
     },
-    "editor": "ویرایشگر ویرایشگر ویرایشگر",
+    "editor": "ویرایشگر",
     "preview": "پیش‌نمایش",
     "isPublicDescription": "این خبر را برای کاربران غیر رسمی به اشتراک بگذارید.",
     "language": {
@@ -2096,7 +2096,7 @@
       "lessons": "محتواها",
       "learningPaths": "مسیرهای یادگیری",
       "news": "اخبار",
-      "articles": "مقالات مقالات",
+      "articles": "مقالات",
       "qa": "پرسش و پاسخ"
     }
   },
@@ -2168,7 +2168,7 @@
     "header": "کاربران ایمیل محرک",
     "subHeader": "مدیریت اعلان‌های ایمیل خودکار ارسال شده به کاربران",
     "settings": {
-      "userFirstLogin": "اولین ورود ورود",
+      "userFirstLogin": "اولین ورود",
       "userFirstLoginDescription": "ارسال ایمیل به کاربر پس از اولین ورود به سیستم.",
       "userCourseAssignment": "دوره ثبت‌نام",
       "userCourseAssignmentDescription": "ارسال ایمیل به کاربر پس از ثبت‌نام در یک دوره توسط یک مدیر.",
@@ -2328,7 +2328,7 @@
   },
   "contentCreatorView": {
     "button": {
-      "collapse": "سقوط سقوط",
+      "collapse": "جمع کردن",
       "showMore": "نمایش بیشتر",
       "edit": "ویرایش",
       "share": "اشتراک‌گذاری نمایه",
@@ -2404,7 +2404,7 @@
       "enroll": "ثبت‌نام",
       "searchCourses": "دوره‌های جست‌وجو",
       "continue": "ادامه",
-      "start": "شروع شروع کار",
+      "start": "شروع کار",
       "readMore": "بیشتر بخوانید",
       "tryAgain": "تلاش دوباره",
       "view": "مشاهده"
@@ -2474,12 +2474,12 @@
       "usageLimitReached": "محدودیت استفاده"
     },
     "field": {
-      "code": "کد کد",
+      "code": "کد",
       "status": "وضعیت",
       "uses": "استفاده از شمارش",
       "associatedCourses": "دوره‌های آموزشی",
       "discountType": "نوع تخفیف",
-      "discountTypePercent": "درصد درصد",
+      "discountTypePercent": "درصد",
       "discountTypeFixed": "ثابت",
       "discountValue": "تخفیف ارزش تخفیف",
       "maxRedemptions": "حداکثر دفعات استفاده",
@@ -2489,7 +2489,7 @@
       "associateCourse": {
         "checkAll": "درخواست برای همه دوره‌ها"
       },
-      "discount": "تخفیف تخفیف تخفیف تخفیف",
+      "discount": "تخفیف",
       "createdAt": "تاریخ ایجاد"
     },
     "breadcrumbs": {
@@ -2981,7 +2981,7 @@
       "sampleFile": {
         "filename": "User-import-sample.cs",
         "row": {
-          "firstName": "نمونه نمونه نمونه",
+          "firstName": "نمونه",
           "lastName": "دانشجو",
           "email": "نمونه: Student@example.com",
           "groupOne": "گروه 1",
@@ -3507,8 +3507,8 @@
         "trailer": "ویدئوی معرفی دوره",
         "baseLanguage": "زبان اصلی",
         "validityType": "نوع اعتبار",
-        "validityValue": "ارزش ارزش",
-        "validityUnit": "واحد واحد واحد",
+        "validityValue": "مقدار",
+        "validityUnit": "واحد",
         "validUntil": "معتبر تا"
       },
       "placeholder": {
@@ -3532,7 +3532,7 @@
         "noActiveCertificatesValidityDescription": "در حال حاضر هیچ گواهینامه فعال برای به‌روزرسانی وجود ندارد. گواهینامه‌های آینده از این تنظیمات اعتبار استفاده خواهند کرد.",
         "activeCertificatesStat": "گواهینامه‌های معتبر",
         "immediatelyExpiringStat": "بلافاصله پس انداز",
-        "validityPeriod": "دوره دوره دوره دوره",
+        "validityPeriod": "مدت اعتبار",
         "validityFixedDate": "تاریخ ثابت",
         "days": "روزهای روز",
         "months": "ماه‌های ماه",
@@ -3598,7 +3598,7 @@
         "description": "انتقال این دوره به کاربر دیگر. آنها به مالک جدید تبدیل می‌شوند و کنترل کامل در این دوره دارند.",
         "label": "انتخاب مالک جدید",
         "placeholder": "انتخاب کاربر…",
-        "button": "انتقال انتقال",
+        "button": "انتقال",
         "dialog": {
           "title": "تأیید انتقال",
           "description": "شما در حال انتقال این دوره به {{user}}. این عمل را نمی‌توان انجام داد.",
@@ -3648,15 +3648,15 @@
           "title": "عنوان"
         },
         "errors": {
-          "freemiumRequiresContentLessons": "فقط فصل‌هایی با متن و رسانه می‌توانند آزاد یا عمومی شوند.",
-          "publicRequiresCourseAccess": "امکان دسترسی دوره به بازدید کنندگان در تنظیمات پلت فرم برای ایجاد فصول رایگان دوره عمومی."
+          "freemiumRequiresContentLessons": "فقط فصل‌هایی که صرفاً شامل متن و رسانه هستند می‌توانند رایگان یا عمومی باشند.",
+          "publicRequiresCourseAccess": "برای عمومی کردن این فصل، ابتدا دسترسی مهمانان به دوره‌ها را در تنظیمات سامانه فعال کنید."
         },
         "other": {
           "freemium": "فصل رایگان",
-          "freemiumToolTip": "دانشجویان می‌توانند بدون ثبت‌نام در دوره به فصل‌های آزاد دسترسی داشته باشند.",
-          "public": "عمومی عمومی عمومی",
-          "publicToolTip": "این فصل برای همه در دسترس خواهد بود.",
-          "freemiumDisabledLockedTooltip": "این سوئیچ غیرفعال است در حالی که نسل دوره در حال پیشرفت است."
+          "freemiumToolTip": "دانشجویان می‌توانند بدون ثبت‌نام در دوره به فصل‌های رایگان دسترسی داشته باشند.",
+          "public": "عمومی",
+          "publicToolTip": "همه، حتی کاربران مهمان، می‌توانند این فصل را ببینند.",
+          "freemiumDisabledLockedTooltip": "تا پایان ساخت دوره، تغییر این گزینه امکان‌پذیر نیست."
         }
       },
       "lesson": {
@@ -3866,7 +3866,7 @@
           "mode": {
             "label": "حالت مربی",
             "teacher": {
-              "label": "معلم معلم",
+              "label": "معلم",
               "description": "توضیح مفاهیم و راهنمایی عمل."
             },
             "roleplay": {
@@ -3912,7 +3912,7 @@
             "placeholder": "معلم باید به یادگیرنده کمک کند تا درک یا تمرین کند؟"
           },
           "expertise": {
-            "label": "تخصص تخصص",
+            "label": "تخصص",
             "placeholder": "به عنوان مثال: آموزش انطباق GDPR"
           },
           "contentScope": {
@@ -3935,11 +3935,11 @@
             }
           },
           "feedbackGuidance": {
-            "label": "راهنمایی راهنمایی راهنمایی",
+            "label": "راهنمایی",
             "placeholder": "معلم چگونه باید یادگیرنده را اصلاح کند یا تقویت کند؟"
           },
           "scenario": {
-            "label": "سناریو سناریو",
+            "label": "سناریو",
             "placeholder": "وضعیت را توصیف کنید که یادگیرنده تمرین خواهد کرد."
           },
           "aiRole": {
@@ -3957,7 +3957,7 @@
           "difficulty": {
             "label": "دشواری",
             "cooperative": {
-              "label": "تعاونی تعاونی تعاونی",
+              "label": "تعاونی",
               "description": "کمک کننده و مایل به حرکت مکالمه به جلو."
             },
             "realistic": {
@@ -4246,7 +4246,7 @@
             "target": {
               "assessment": "شرایط مقدماتی",
               "criterion": "انتقاد",
-              "scoreGuidance": "هدایت هدایت هدایت",
+              "scoreGuidance": "راهنمای نمره‌دهی",
               "blockingError": "مسدود کردن خطا"
             },
             "deterministicValidation": {
@@ -4375,7 +4375,7 @@
           "passThresholdTooltip": "حداقل درصد (1 تا 100 درصد) مورد نیاز برای عبور را تعیین کنید. خالی را برای هیچ آستانه ای نگذارید.",
           "voiceConfigCartesiaTooltip": "صدای صوتی از Cartesia استفاده می‌کند. مرد یا زن را برای استفاده از نقشه برداری صوتی پیکربندی شده انتخاب کنید یا سفارشی انتخاب کنید و وارد یک کارتزیا صدا ID شوید.",
           "voiceConfigElevenLabsTooltip": "صدای صوتی از 11Labs استفاده می‌کند. مرد یا زن را انتخاب کنید تا از نقشه برداری صوتی پیکربندی شده استفاده کنید یا سفارشی انتخاب کنید و وارد یک شناسه صوتی 11Labs شوید.",
-          "voiceConfigOpenAiCompatibleTooltip": "صدای صوتی از یک متن متن سازگار با OpenAI به نقطه پایانی استفاده می‌کند. مردان و زنان از پیش‌فرض‌های صوتی OpenAI استفاده می‌کنند. انتخاب سفارشی برای وارد کردن یک ارزش صوتی دیگر پشتیبانی شده توسط آن نقطه پایانی.",
+          "voiceConfigOpenAiCompatibleTooltip": "برای تبدیل متن به گفتار از سرویس سازگار با OpenAI استفاده می‌شود. گزینه‌های مرد و زن از صداهای پیش‌فرض OpenAI استفاده می‌کنند. برای انتخاب صدای دیگری که سرویس پشتیبانی می‌کند، شناسهٔ آن را در بخش سفارشی وارد کنید.",
           "aiMentorPersonaTooltip": "این تعریف شخصیت محتوا است. شما می‌توانید یک نام و آواتار را برای منتور AI انتخاب کنید. فردا خود را با این نام شناسایی می‌کند و آواتار انتخاب شده در طول محتواها نشان داده می‌شود.",
           "suggestedExamples": "مثال‌های پیشنهادی",
           "charactersLeft": "شخصیت‌های چپ",
@@ -4387,9 +4387,9 @@
           "creativeTask": "وظایف خلاقانه",
           "knowledgeSharing": "اشتراک‌گذاری دانش",
           "voiceModePreset": "پیش‌تنظیم",
-          "voiceModeCustom": "سفارشی سفارشی",
-          "voicePresetMale": "مرد مرد",
-          "voicePresetFemale": "زن زن",
+          "voiceModeCustom": "سفارشی",
+          "voicePresetMale": "مرد",
+          "voicePresetFemale": "زن",
           "emoji": {
             "search": "جست‌وجو",
             "loading": "در حال دریافت اطلاعات…"
@@ -4469,7 +4469,7 @@
     "pricing": {
       "header": "قیمت‌گذاری",
       "subHeader": "تعیین هزینهٔ دوره",
-      "freeCourseHeader": "آزاد آزاد آزاد",
+      "freeCourseHeader": "رایگان",
       "freeCourseBody": "دانشجویان بدون پرداخت هزینه ثبت‌نام می‌کنند و به محتوای دوره دسترسی دارند.",
       "paidCourseHeader": "دوره پرداخت",
       "paidCourseBody": "دانشجو پس از خرید به محتوای دوره دسترسی دارد. با انتخاب این گزینه می‌توانید مبلغ و واحد پول را مشخص کنید.",
@@ -4630,7 +4630,7 @@
       "badgeExportedTooltip": "این دوره به طور مرکزی مدیریت می‌شود. شما می‌توانید آن را منتشر کنید و شرکت کنندگان را اختصاص دهید، اما نمی‌توانید محتوای آن را ویرایش کنید.",
       "exportedNoticeTitle": "این دوره به این سازمان صادر شد.",
       "exportedNoticeDescription": "محتوا در سازمان منبع مدیریت می‌شود و تنها در این سازمان خوانده می‌شود.",
-      "exportsTitle": "اشتراک اشتراک‌گذاری",
+      "exportsTitle": "اشتراک‌گذاری",
       "exportsDescription": "این دوره را با سازمان‌های منتخب به اشتراک بگذارید.",
       "selectTenants": "انتخاب سازمان‌ها",
       "selectedCount": "انتخاب:",
@@ -4673,7 +4673,7 @@
       "birthday": "تاریخ تولد",
       "birthdayPlaceholder": "انتخاب تاریخ",
       "requiredBadge": "نیاز ضروری",
-      "optionalBadge": "اختیاری اختیاری"
+      "optionalBadge": "اختیاری"
     },
     "other": {
       "alreadyHaveAccount": "حالا حساب دارید؟",
@@ -4711,9 +4711,9 @@
       "lessons": "محتواها",
       "quiz": "آزمون",
       "quizzes": "آزمون‌ها",
-      "free": "آزاد آزاد آزاد",
-      "public": "عمومی عمومی عمومی",
-      "editLesson": "محتوا مقدماتی {{title}}",
+      "free": "رایگان",
+      "public": "عمومی",
+      "editLesson": "ویرایش محتوای «{{title}}»",
       "questionCount_one": "{{count}} پرسش",
       "questionCount_other": "{{count}} پرسش‌ها",
       "statusLegend": "افسانه وضعیت محتوا"
@@ -4857,7 +4857,7 @@
       "downloadCertificates": "دریافت گواهینامه‌ها",
       "topCourses": "5 محبوب ترین دوره‌ها",
       "hero": {
-        "start": "شروع شروع کار",
+        "start": "شروع کار",
         "moreInfo": "اطلاعات بیشتر",
         "info": "اطلاعات"
       },
@@ -4893,7 +4893,7 @@
         "noResults": "هیچ دوره ای مطابقت ندارد \"{{query}}”.",
         "previousCategories": "دسته بندی‌های قبلی",
         "nextCategories": "دسته بندی‌های بعدی",
-        "moreCategories": "+{{count}} بیشتر بیشتر",
+        "moreCategories": "+{{count}} بیشتر",
         "fewerCategories": "نمایش کمتر"
       }
     }
@@ -5104,7 +5104,7 @@
         "unsupportedLessonType": "پیشرفت صوتی فقط برای متن و رسانه در دسترس است.",
         "unsupportedBucketSize": "پیشرفت صوتی از یک فاصله ردیابی بدون پشتیبانی استفاده می‌کند.",
         "invalidResourceType": "این منبع را نمی‌توان به عنوان یک ضبط صوتی محتوا ردیابی کرد.",
-        "accessDenied": "شما دسترسی به به به‌روزرسانی پیشرفت صوتی برای این محتوا ندارید."
+        "accessDenied": "اجازهٔ ثبت میزان پیشرفت پخش صوت این محتوا را ندارید."
       }
     },
     "requiredAudioLeave": {
@@ -5152,8 +5152,8 @@
       "aiMentorLesson": {
         "sendMessage": "یک پیام بنویسید …",
         "messageLabel": "پیام شما",
-        "conversationLabel": "گفتگو مکالمه مکالمه",
-        "check": "چک چک چک",
+        "conversationLabel": "گفت‌وگو",
+        "check": "بررسی",
         "aiMentorName": "مربی هوش مصنوعی",
         "retake": "بازگشت",
         "userName": "کاربر",
@@ -5250,7 +5250,7 @@
         "author": "نویسنده",
         "title": "عنوان",
         "about": "درباره",
-        "collapse": "سقوط سقوط",
+        "collapse": "جمع کردن",
         "courseProgress": "پیشرفت دوره‌ها",
         "options": "گزینه‌ها",
         "remainingChapters": "فصل‌های باقی مانده",
@@ -5303,20 +5303,20 @@
       "emptyThreads": "هنوز بحثی نیست. اول را شروع کنید.",
       "emptyMessages": "هنوز پیام‌ها نیست.",
       "replyPlaceholder": "یک پاسخ بنویسید …",
-      "reply": "پاسخ پاسخ",
+      "reply": "پاسخ",
       "reactWith": "React با {{reaction}}",
       "deleteMessage": "پیام حذف پیام",
       "deleteMessageConfirmationTitle": "پیام حذفی؟",
       "deleteMessageConfirmationDescription": "این پیام از بحث حذف خواهد شد. پاسخ‌ها ممکن است یک سهامدار حذف شده را حفظ کنند، بنابراین مکالمه قابل خواندن است.",
       "deletedMessage": "این پیام حذف شد.",
-      "repliesCount_one": "{{countLabel}} پاسخ پاسخ",
+      "repliesCount_one": "{{countLabel}} پاسخ",
       "repliesCount_other": "{{countLabel}} پاسخ‌ها",
       "loadMoreReplies": "پاسخ‌های بیشتر",
       "send": "ارسال",
       "selectThread": "یک رشته برای خواندن پیام‌ها انتخاب کنید.",
       "users": "کاربران",
-      "onlineCount": "{{online}}/{{total}} آنلاین آنلاین",
-      "online": "آنلاین آنلاین",
+      "onlineCount": "{{online}}/{{total}} آنلاین",
+      "online": "آنلاین",
       "offline": "آفلاین",
       "emptyUsers": "هنوز کاربران ثبت‌نام نکرده اند.",
       "mentionedToast": "کسی در بحث و گفتگو به شما اشاره کرد.",
@@ -5406,8 +5406,8 @@
       "modernCourseListDescription": "امکان طراحی لیست دوره جدید با قهرمانان و بخش‌های برتر",
       "courseListLayout": "لیست مقدماتی",
       "courseListLayoutDescription": "چگونه دوره‌ها برای همه کاربران در پلت فرم نمایش داده می‌شوند",
-      "courseListLayoutClassic": "کلاسیک کلاسیک کلاسیک",
-      "courseListLayoutModern": "مدرن مدرن",
+      "courseListLayoutClassic": "کلاسیک",
+      "courseListLayoutModern": "مدرن",
       "courseListLayoutClassicDescription": "طرح‌های شبکه‌های سنتی",
       "courseListLayoutModernDescription": "بخش Hero با دوره‌های برجسته و جزئیات بیشتر، مانند زمان یادگیری تخمین زده شده",
       "courseListLayoutRecommended": "توصیه‌های توصیه شده",
@@ -5478,7 +5478,7 @@
       "required": "چک باکس مورد نیاز",
       "requiredDescription": "کاربران باید قبل از ایجاد یک حساب، این جعبه را بررسی کنند.",
       "requiredBadge": "نیاز ضروری",
-      "optionalBadge": "اختیاری اختیاری",
+      "optionalBadge": "اختیاری",
       "archivedBadge": "بایگانی شده",
       "languageLabel": "برچسب در {{language}}",
       "languageDescription": "این محتوا به کاربرانی که در این زبان ثبت‌نام می‌کنند، نشان داده می‌شود.",
@@ -5497,7 +5497,7 @@
       "manualEntry": "اگر نمی‌توانید اسکن کنید، به صورت دستی در برنامه خود وارد راز شوید.",
       "enterCode": "کد 6 رقمی را از برنامه خود در زیر وارد کنید و روی گزینه “Verify and Enable MFA” کلیک کنید.",
       "loadingQr": "کد QR خود را آپلود کنید …",
-      "secretLabel": "راز راز راز",
+      "secretLabel": "کلید محرمانه",
       "tokenLabel": "توکن MFA",
       "verifyButton": "بررسی و فعال کردن MFA"
     },
@@ -5604,7 +5604,7 @@
         "content": "محتوا",
         "group": "گروه",
         "language": "زبان",
-        "everyone": "همه همه",
+        "everyone": "همه",
         "schedule": "اعلان برنامه زمانبندی",
         "scheduledAt": "انتشار در",
         "sendEmail": "ارسال ایمیل"
@@ -5662,7 +5662,7 @@
     "tabs": {
       "all": "همه",
       "adminAnnouncements": "اعلامیه‌های مدیریتی",
-      "system": "سیستم سیستم"
+      "system": "سیستم"
     },
     "actions": {
       "refresh": "بازسازی",
@@ -5829,7 +5829,7 @@
         "sign": " ⁇ "
       },
       "eur": {
-        "label": "یورو یورو",
+        "label": "یورو",
         "sign": "€"
       },
       "usd": {
@@ -5982,7 +5982,7 @@
       "play": "بازی Play",
       "pause": "استفاده از Pause",
       "seek": "جست‌وجو برای",
-      "volume": "جلد جلد جلد جلد",
+      "volume": "بلندی صدا",
       "mute": "قطع صدا",
       "unmute": "وصل صدا",
       "playbackSpeed": "سرعت بازی Playback",
@@ -6077,17 +6077,17 @@
         "asset": "دارایی"
       },
       "visibility": {
-        "public": "عمومی عمومی عمومی",
+        "public": "عمومی",
         "private": "خصوصی",
-        "toggle": "ویژگی‌های Privacy",
-        "select": "انتخاب دارایی",
+        "toggle": "تغییر سطح دسترسی",
+        "select": "انتخاب فایل",
         "selectAll": "انتخاب همه",
-        "deselectAll": "انتخاب همه",
-        "new": "جدید جدید",
-        "selected": "{{count}} انتخاب انتخاب شده",
-        "makePublic": "ایجاد عمومی",
-        "makePrivate": "خصوصی سازی کنید",
-        "confirmationTitle": "دارایی را خصوصی کنید؟",
+        "deselectAll": "لغو انتخاب همه",
+        "new": "جدید",
+        "selected": "{{count}} انتخاب شده",
+        "makePublic": "عمومی کردن",
+        "makePrivate": "خصوصی کردن",
+        "confirmationTitle": "فایل خصوصی شود؟",
         "usedWarning": "این دارایی در محتوا استفاده می‌شود. در آن جا در دسترس خواهد بود، اما از کتابخانه‌های دیگر سازندگان و دسترسی‌های مستقل پنهان خواهد شد. ادامه دهید؟",
         "bulkUsedWarning": "{{count}} دارایی‌های انتخاب شده در محتوا استفاده می‌شود. آنها در دسترس خواهند بود، اما از کتابخانه‌های دیگر سازندگان و دسترسی‌های مستقل پنهان خواهند شد. ادامه دهید؟",
         "bulkSkipped": "برخی از دارایی‌ها در حال حاضر دارای دید انتخاب شده و از بین رفته اند."
@@ -6104,8 +6104,8 @@
         "video": "ویدئو",
         "pdf": "PDF",
         "presentation": "ارائه",
-        "document": "مستند مستند",
-        "other": "دیگر دیگر"
+        "document": "مستند",
+        "other": "دیگر"
       },
       "entities": {
         "lesson": "محتوای آموزشی",
@@ -6242,7 +6242,7 @@
           "searchByKeyword": "جست‌وجو…"
         }
       },
-      "enrollSelected": "انتخاب انتخاب شده",
+      "enrollSelected": "ثبت‌نام افراد انتخاب‌شده",
       "unenrollSelected": "Unenroll انتخاب شد",
       "enrollGroups": "ثبت‌نام گروه‌ها",
       "unenrollGroups": "لغو ثبت‌نام گروه‌ها",
@@ -6398,7 +6398,7 @@
       "exportButton": "اشتراک‌گذاری",
       "exportSuccess": "مسیر توسعه صادر شد",
       "exportsDescription": "این مسیر توسعه را با سازمان‌های منتخب به اشتراک بگذارید.",
-      "exportsTitle": "اشتراک اشتراک‌گذاری",
+      "exportsTitle": "اشتراک‌گذاری",
       "exportingButton": "اشتراک‌گذاری …",
       "selectTenants": "انتخاب سازمان‌ها",
       "selectedCount": "انتخاب:"
@@ -6574,7 +6574,7 @@
       "title": "دانشنامه",
       "actions": {
         "add": "افزودن",
-        "newLabel": "جدید جدید",
+        "newLabel": "جدید",
         "newSection": "بخش جدید",
         "newArticle": "ورود پایگاه دانش جدید"
       }
@@ -6582,7 +6582,7 @@
     "dialog": {
       "createArticle": {
         "title": "ایجاد دانش پایه ورود",
-        "sectionLabel": "بخش بخش",
+        "sectionLabel": "بخش",
         "sectionPlaceholder": "یک بخش را انتخاب کنید",
         "create": "ایجاد"
       }
@@ -6635,11 +6635,11 @@
       "saveButton": "ذخیره",
       "fields": {
         "title": "عنوان",
-        "summary": "مقدمه مقدماتی",
+        "summary": "خلاصه",
         "content": "محتوا",
         "status": "وضعیت",
-        "isPublic": "عمومی عمومی عمومی",
-        "cover": "تصویر پنهان"
+        "isPublic": "عمومی",
+        "cover": "تصویر جلد"
       },
       "placeholders": {
         "title": "عنوان را وارد کنید",
@@ -6651,7 +6651,7 @@
       },
       "isPublicDescription": "قابل مشاهده برای همه کاربران",
       "preview": "پیش‌نمایش",
-      "editor": "ویرایشگر ویرایشگر ویرایشگر"
+      "editor": "ویرایشگر"
     }
   },
   "articlesView": {
@@ -6708,7 +6708,7 @@
       },
       "organization": "سازمان",
       "accessEndsAt": "پایان دسترسی",
-      "unlimitedAccess": "نامحدود نامحدود",
+      "unlimitedAccess": "دسترسی نامحدود",
       "userCapacity": "ظرفیت کاربر",
       "userCapacityValue": "{{used}} / {{allowed}}",
       "userCapacityUnlimitedValue": "{{used}} / ∞",
@@ -6924,7 +6924,7 @@
   },
   "tenantSharing": {
     "selectAllOnPage": "همه سازمان‌ها را در این صفحه انتخاب کنید",
-    "selectOrganization": "انتخاب انتخاب انتخاب {{name}}",
+    "selectOrganization": "انتخاب {{name}}",
     "columns": {
       "organization": "سازمان",
       "status": "وضعیت"
@@ -7025,7 +7025,7 @@
       "noMetadata": "هیچ ابرداده موجود نیست."
     },
     "fallbacks": {
-      "unknown": "ناشناخته ناشناخته",
+      "unknown": "ناشناخته",
       "nameUnavailable": "نام در دسترس نیست",
       "notAvailable": "N/A"
     },
@@ -7077,7 +7077,7 @@
       "import": "ثبت‌شده"
     },
     "entity": {
-      "automation": "اتوماسیون اتوماسیون اتوماسیون اتوماسیون",
+      "automation": "اتوماسیون",
       "course": "دوره",
       "chapter": "فصل",
       "lesson": "محتوای آموزشی",
@@ -7363,7 +7363,7 @@
         "action": "طرح مقدماتی"
       },
       "outlineApproved": {
-        "status": "تأیید تأیید تأیید",
+        "status": "تأیید شد",
         "description": "هوش مصنوعی محتواها را می نویسد. در اینجا برای بررسی ظاهر خواهد شد."
       },
       "approvedNotApplied": {
@@ -7376,7 +7376,7 @@
         "description": "این یک لحظه طول می کشد. شما می‌توانید کار خود را ادامه دهید."
       },
       "applied": {
-        "status": "کاربردی کاربردی",
+        "status": "اعمال شد",
         "description": "برنامه درسی در حال حاضر شامل این تغییرات."
       },
       "failed": {
@@ -7399,7 +7399,7 @@
         "status": "بازی Discarded",
         "description": "هیچ چیز در دوره شما تغییر نکرده است."
       },
-      "more": "+{{count}} بیشتر بیشتر",
+      "more": "+{{count}} بیشتر",
       "readySoFar": "{{count}} آماده تا کنون",
       "discard": "صرف‌نظر",
       "retry": "تلاش دوباره",
@@ -7476,7 +7476,7 @@
       "showUnchangedQuestions": "سوالات بدون تغییر را نشان دهید ({{count}})",
       "hideUnchangedQuestions": "پرسش‌های بدون تغییر (Dot Unstop Questions){{count}})",
       "kind": {
-        "added": "جدید جدید",
+        "added": "افزوده شد",
         "edited": "ویرایش شده",
         "removed": "حذف",
         "moved": "منتقل شد"
@@ -7490,7 +7490,7 @@
       "blockStatus": {
         "added": "اضافه شده اضافه شده",
         "removed": "حذف",
-        "modified": "تغییر تغییر تغییر",
+        "modified": "تغییر کرد",
         "unchanged": "عدم تغییر"
       },
       "view": {
@@ -7514,7 +7514,7 @@
     },
     "reasoning": {
       "title": "تلاش برای تفکر",
-      "low": "سریع سریع",
+      "low": "سریع",
       "medium": "تعادل",
       "high": "جامع",
       "control": "تلاش برای تفکر: {{level}}",
@@ -7560,8 +7560,8 @@
       "emptyEdit": "دوست دارید چه چیزی را تغییر دهید؟",
       "intro": "آنچه را که نیاز دارید توصیف کنید. تغییرات را قبل از استفاده از آنها بررسی کنید.",
       "you": "شما",
-      "assistant": "دستیار دستیار",
-      "request": "درخواست درخواست درخواست",
+      "assistant": "دستیار",
+      "request": "درخواست",
       "details": "فعالیت",
       "working": "کار بر روی درخواست شما …",
       "preparingResponse": "آماده سازی پاسخ شما …",
@@ -7596,11 +7596,11 @@
       "controls": "کنترل نسل",
       "pause": "استفاده از Pause",
       "resume": "Next post",
-      "stop": "توقف توقف",
+      "stop": "توقف",
       "stopGenerating": "تولید را متوقف کنید",
       "close": "بستن",
-      "expand": "گسترش گسترش",
-      "collapse": "سقوط سقوط",
+      "expand": "گسترش",
+      "collapse": "جمع کردن",
       "drawerDescription": "نسل زمانی ادامه می یابد که شما این کشو را ببندید.",
       "discard": "صرف‌نظر",
       "legacy": "ادامه نسل قبلی",
@@ -7681,7 +7681,7 @@
       "label": "هدف",
       "entireCourse": "کل دوره",
       "choose": "انتخاب کنید که چه چیزی را تغییر دهید",
-      "selected": "{{count}} انتخاب انتخاب شده",
+      "selected": "{{count}} انتخاب شده",
       "description": "تمام دوره را برای کار بر روی کل دوره نگه دارید یا فصل‌ها و محتواها را برای تغییر انتخاب کنید.",
       "exactOutlineHint": "طرح‌های دقیق از طرح در گزینه‌ها به جای یک هدف دوره استفاده می‌کنند.",
       "empty": "این دوره هنوز فصل ندارد.",
@@ -7698,7 +7698,7 @@
       "label": "منابع",
       "selectedAuthority": "اداره: {{value}}",
       "empty": "یک منبع را انتخاب کنید یا اجازه دهید تا قبل از ارسال، وب عمومی یا دانش عمومی را انتخاب کنید.",
-      "selected": "{{count}} انتخاب انتخاب شده",
+      "selected": "{{count}} انتخاب شده",
       "web": "وب سایت عمومی",
       "general": "دانش عمومی",
       "upload": "منبع",
@@ -7715,11 +7715,11 @@
       "unsupportedFile": "یک فایل PDF، DOCX، متن، Markdown، PNG، JPEG یا WebP را انتخاب کنید.",
       "status": {
         "queued": "در صف",
-        "processing": "پردازش پردازش",
+        "processing": "پردازش",
         "ready": "آمادگی آماده",
         "partial": "پردازش ناقص",
         "failed": "شکست خورده",
-        "unknown": "ناشناخته ناشناخته"
+        "unknown": "ناشناخته"
       }
     },
     "options": {
@@ -7764,7 +7764,7 @@
       "repairProgress": "بهبود نتیجه ({{attempt}} از {{limit}})",
       "plan": "برنامه",
       "planStepCount": "{{count}} گام‌های گام",
-      "planStepCount_one": "{{count}} گام گام گام گام",
+      "planStepCount_one": "{{count}} گام",
       "planStepCount_other": "{{count}} گام‌های گام",
       "stepsComplete": "{{completed}} از {{total}} تکمیل کامل",
       "lessonsProgress": "{{completed}} از {{total}} محتواهای کامل",
@@ -7781,7 +7781,7 @@
       "moreSearchQueries": "+{{count}} سوالات بیشتر",
       "chapterStatus": {
         "failed": "شکست خورده",
-        "pending": "انتظار انتظار",
+        "pending": "انتظار",
         "running": "پیشرفت در پیشرفت",
         "complete": "برنامه ریزی شده"
       },
@@ -7804,7 +7804,7 @@
         "live": "زندگی زنده",
         "offline": "Offline",
         "recovering": "اتصال مجدد",
-        "connecting": "اتصال اتصال"
+        "connecting": "اتصال"
       },
       "taskProgress": "{{completed}} از {{total}} وظایف حل شده",
       "progress": "{{value}}%",
@@ -7819,25 +7819,25 @@
         "complete": "تکمیل کامل",
         "succeeded": "موفقیت",
         "failed": "شکست خورده",
-        "superseded": "جایگزین جایگزین جایگزین",
+        "superseded": "جایگزین شده",
         "stopped": "توقف",
-        "unknown": "ناشناخته ناشناخته"
+        "unknown": "ناشناخته"
       },
       "retry": "تلاش دوباره",
       "stopRequest": "درخواست توقف",
       "discardRequest": "درخواست Discard",
       "sourceUploaded": "منبع آپلود شده آماده استفاده در یک لحظه خواهد بود.",
       "complete": "تکمیل کامل",
-      "partial": "جزئی جزئی",
+      "partial": "جزئی",
       "needsInput": "نیاز به ورودی شما",
-      "request": "درخواست درخواست درخواست {{id}}",
+      "request": "درخواست {{id}}",
       "yourAnswer": "پاسخ شما",
       "send": "ارسال",
       "assetDecisions": "تصاویر برای بررسی",
       "podcastDecisions": "پادکست‌ها برای بررسی",
       "assetGuidance": "ارسال یک نمودار دیگر را فقط اگر می‌خواهید دوباره امتحان کنید. تصاویر اختیاری را می‌توان از بین برد.",
       "required": "نیاز ضروری",
-      "optional": "اختیاری اختیاری",
+      "optional": "اختیاری",
       "assetDecisionFallback": "تصمیم بگیرید که قبل از اعمال تغییرات با این تصویر چه کار کنید.",
       "generatedVisualTitle": "تصاویر بصری",
       "restoreAsset": "لغو رد کردن",
@@ -7852,11 +7852,11 @@
         "paused": "استفاده از",
         "succeeded": "موفقیت",
         "failed": "شکست خورده",
-        "superseded": "جایگزین جایگزین جایگزین",
+        "superseded": "جایگزین شده",
         "stopped": "توقف",
-        "unknown": "ناشناخته ناشناخته"
+        "unknown": "ناشناخته"
       },
-      "unknown": "ناشناخته ناشناخته",
+      "unknown": "ناشناخته",
       "generatedVisual": "تصویرسازی: {{content}}",
       "approveRetry": "تلاش دوباره برای بارگذاری تصویر",
       "retryPodcast": "Retry پادکست",
@@ -7869,7 +7869,7 @@
       "applicationHistory": "تغییرات کاربردی",
       "apply": "درخواست {{id}}",
       "applicationStatus": {
-        "applied": "کاربردی کاربردی",
+        "applied": "اعمال شد",
         "conflict": "نیاز به بروزرسانی",
         "failed": "شکست خورده",
         "pending": " ⁇ "
@@ -7881,13 +7881,13 @@
     "sourceRefresh": {
       "replaceSource": "جایگزین منبع",
       "chooseReplacement": "جایگزین پردازش شده را انتخاب کنید",
-      "replace": "جایگزین جایگزین",
+      "replace": "جایگزین",
       "title": "جایگزین یک منبع",
       "status": {
         "refreshed": "تازه تجدید شده",
         "needs_mapping": "نیاز به انتخاب شما"
       },
-      "completed": "منبع منبع منبع {{oldId}} جایگزین شده با {{replacementId}}. محتواهایی که انتخاب نکرده اید، همان طور که بودند باقی مانده اند.",
+      "completed": "منبع {{oldId}} با {{replacementId}} جایگزین شد. محتوای انتخاب‌نشده تغییری نکرد.",
       "mappingNeeded": "فایل جدید آماده است. قبل از ادامه، با بخش‌هایی که به عنوان مورد نیاز یا غیر مجاز به بخش در فایل جدید مشخص کرده اید، مطابقت داشته باشید.",
       "affectedTasks": "گام‌های تحت تاثیر",
       "affectedProposals": "تغییرات موثر",
@@ -7898,7 +7898,7 @@
       "lessonNotEligible": "ابتدا بخش‌ها را بررسی کنید، سپس این محتوا را انتخاب کنید.",
       "lessonFallback": "محتوا {{taskId}}",
       "mappingUnavailable": "منبع انتخاب شده یا جایگزینی دیگر در دسترس نیست.",
-      "mappingFor": "بخش بخش {{sectionId}}",
+      "mappingFor": "بخش {{sectionId}}",
       "sectionKind": {
         "required": "نیاز ضروری",
         "excluded": "حذف نشده"
@@ -7981,11 +7981,11 @@
       "mode": "حالت",
       "task": "کار",
       "configuredScenario": "سناریوی گیج کننده",
-      "assessment": "ارزیابی ارزیابی",
+      "assessment": "ارزیابی",
       "criteria": "{{count}} معیارهای",
       "needsJudgeConfiguration": "نیاز به قضاوت در پیکربندی",
       "mentorModes": {
-        "teacher": "معلم معلم",
+        "teacher": "معلم",
         "roleplay": "نقش آفرینی"
       },
       "impacts": {
@@ -7994,11 +7994,11 @@
         "certificateValidity": "گواهینامه‌های جدید از اعتبار پیشنهادی استفاده خواهند کرد. گواهینامه‌های موجود تنها زمانی تغییر می‌کنند که به طور واضح درخواست شده باشند.",
         "existingCertificates": "گواهینامه‌های فعال موجود و پیشرفت دوره ممکن است تحت تاثیر تغییر اعتبار قرار گیرد."
       },
-      "selectProposal": "انتخاب انتخاب انتخاب {{title}}",
+      "selectProposal": "انتخاب {{title}}",
       "structuredChangesReady": "{{count}} تغییرات آماده برای بررسی",
       "decision": {
         "accepted": "پذیرش پذیرفته شده",
-        "applied": "کاربردی کاربردی",
+        "applied": "اعمال شد",
         "rejected": "انکار",
         "pending": " ⁇ "
       },
@@ -8010,7 +8010,7 @@
       "educationalConcernsBody": "نگرانی‌های بالا را بررسی کردم و هنوز هم می‌خواهم این پیش‌نویس را تأیید کنم.",
       "proposedOutlineApproval": "طرح پیشنهادی · تصویب مورد نیاز",
       "editProposedTitle": "عنوان پیشنهادی",
-      "editProposedContent": "دانلود متن متن متن آموزشی Udemy Writing Tale",
+      "editProposedContent": "ویرایش محتوای پیشنهادی",
       "saveAsNewDraft": "ذخیره‌سازی به عنوان پیش‌نویس جدید",
       "operationTypes": {
         "lessonCreate": "ایجاد محتوا",
@@ -8028,10 +8028,10 @@
       "unknownChange": "تغییر دوره",
       "visualAssets": "محتوا رسانه‌ها",
       "visualAssetsDescription": "هر تصویر و پادکست را قبل از درخواست بررسی کنید. شما می‌توانید رسانه‌های اختیاری را ترک کنید. رسانه‌های مورد نیاز باید تأیید شوند یا از AI بخواهند که این پیشنهاد را تغییر دهد.",
-      "selected": "{{count}} انتخاب انتخاب شده",
+      "selected": "{{count}} انتخاب شده",
       "ready": "آمادگی آماده",
       "omitted": " ⁇ ",
-      "waiting": "انتظار انتظار",
+      "waiting": "انتظار",
       "purpose": "هدف: {{value}}",
       "unknownPurpose": "نامشخص",
       "purposes": {
@@ -8045,7 +8045,7 @@
       "license": "مجوز: {{name}} ({{status}})",
       "licenseStatus": {
         "identified": "شناسایی شده",
-        "unknown": "ناشناخته ناشناخته"
+        "unknown": "ناشناخته"
       },
       "podcastNotReady": "پادکست باید قبل از اینکه بتوانید محتوا را اعمال کنید، آماده باشد.",
       "omitOptionalAsset": "پرداخت دارایی اختیاری {{title}}",
@@ -8067,7 +8067,7 @@
         "preparing": "آماده سازی",
         "synchronizing": "پس انداز تغییرات قبلی",
         "applying": "درخواست",
-        "applied": "کاربردی کاربردی",
+        "applied": "اعمال شد",
         "conflict": "نیاز به بروزرسانی",
         "failed": "شکست خورده"
       },
@@ -8117,9 +8117,9 @@
       }
     },
     "editors": {
-      "scenario": "سناریو سناریو",
+      "scenario": "سناریو",
       "courseDescription": "شرح دوره",
-      "editCourseDescription": "معرفی مقدماتی مقدماتی",
+      "editCourseDescription": "ویرایش توضیحات پیشنهادی دوره",
       "learningOutcomes": "یادگیری نتایج",
       "addOutcome": "اضافه کردن نتیجه",
       "learningOutcome": "یادگیری نتیجه {{number}}",
@@ -8153,9 +8153,9 @@
       "title": "عنوان",
       "points": "امتیازات امتیاز",
       "grading": "نمره‌دهی",
-      "automatic": "خودکار خودکار خودکار خودکار اتوماتیک",
+      "automatic": "خودکار",
       "manual": "دستی",
-      "participation": "مشارکت مشارکت",
+      "participation": "مشارکت",
       "questionPrompt": "پرسش فوری",
       "questionPromptAria": "پرسش {{number}} سریع",
       "explanationOrReviewerContext": "توضیح یا بررسی متن",
@@ -8174,7 +8174,7 @@
       "false": "نادرست",
       "removeStatement": "حذف بیانیه",
       "scaleValue": "مقیاس ارزش",
-      "label": "برچسب برچسب برچسب برچسب",
+      "label": "برچسب",
       "minimumCharacters": "حداقل شخصیت‌ها",
       "maximumCharacters": "حداکثر شخصیت‌ها",
       "reviewerGuidance": "راهنمای هدایت",
@@ -8633,7 +8633,7 @@
     "table": {
       "name": "نام اتوماسیون",
       "status": "وضعیت",
-      "trigger": "محرک محرک",
+      "trigger": "محرک",
       "actions": "عملیات",
       "updatedAt": "به‌روزرسانی",
       "menu": "منو",
@@ -8718,7 +8718,7 @@
       "user": "انتخاب کاربر",
       "group": "اعضای یک گروه انتخاب شده",
       "role": "کاربران با یک نقش انتخاب شده",
-      "everyone": "همه همه",
+      "everyone": "همه",
       "selectUser": "انتخاب یک کاربر",
       "selectGroup": "یک گروه را انتخاب کنید",
       "selectRole": "انتخاب یک نقش",
@@ -8765,14 +8765,14 @@
       "title": "ایمیل فیلد",
       "description": "ایمیل را با جزئیات این رویداد، مانند نام کاربر، یا وارد متن خود کنید.",
       "required": "نیاز ضروری",
-      "optional": "اختیاری اختیاری",
+      "optional": "اختیاری",
       "chooseValue": "یک ارزش را انتخاب کنید …",
       "fromTrigger": "از ماشه",
       "customValue": "ارزش خود شما",
       "fixedValue": "استفاده از یک مقدار ثابت",
       "unavailable": "این ارزش دیگر در دسترس نیست. منبع دیگری را انتخاب کنید.",
       "triggerHelp": "به طور خودکار از رویدادی که این اتوماسیون را شروع می‌کند پر کنید.",
-      "example": "مثال مثال",
+      "example": "مثال",
       "fixedHelp": "این مقدار هر بار که این اقدام یک ایمیل ارسال می‌کند، یکسان باقی می‌ماند."
     },
     "creation": {
@@ -8948,7 +8948,7 @@
         "defaultEmail": "ایمیل‌های پیش‌فرض",
         "userInvite": "دعوت کاربر",
         "welcome": "خوش آمدید",
-        "userFirstLogin": "اولین ورود ورود",
+        "userFirstLogin": "اولین ورود",
         "userAssignedToCourse": "User Ass به Course",
         "userShortInactivity": "عدم فعالیت کوتاه",
         "userLongInactivity": "عدم فعالیت طولانی مدت",
@@ -9008,7 +9008,7 @@
       "userName": "نام کامل",
       "magicLink": "لینک‌های Sign-in",
       "overdueCoursesSummary": "دوره‌های آموزشی Overdue",
-      "has_deadline": "یک مهلت مهلت",
+      "has_deadline": "دارای مهلت",
       "has_course": "مرتبط با یک دوره",
       "was_manually_reset": "تنظیم مجدد توسط یک مدیر",
       "is_due_today": "امروز به دلیل",
@@ -9053,7 +9053,7 @@
     },
     "simulation": {
       "title": "نتایج شبیه سازی",
-      "statusSuccess": "موفقیت موفقیت",
+      "statusSuccess": "موفقیت",
       "statusFailed": "شکست خورده",
       "errorTitle": "خطای شبیه سازی",
       "retry": "شبیه سازی Retry",
@@ -9070,7 +9070,7 @@
       "noEventData": "بدون داده‌های رویداد – یک نوع ماشه را انتخاب کنید.",
       "availableVariables": "برچسب‌های موجود Event",
       "variableName": "Tag Tag",
-      "variableLabel": "برچسب برچسب برچسب برچسب",
+      "variableLabel": "برچسب",
       "variableType": "نوع",
       "placeholder": "Tag Tag",
       "mappedTo": "نقشه برداری برای",
@@ -9089,7 +9089,7 @@
       },
       "preview": {
         "subject": "به شما داده شده است به دوره: {{courseName}}",
-        "greeting": "سلام سلام {{name}}!",
+        "greeting": "سلام {{name}}!",
         "assignedToCourse": "شما به یک دوره جدید اختصاص داده شده اید: <strong>{{courseName}}</strong>.",
         "goToCourse": "رفتن به دوره",
         "unavailable": "پیش‌نمایش در دسترس نیست",
@@ -9100,7 +9100,7 @@
         "platformName": "سامانهٔ آموزشی NextLearn"
       },
       "sampleData": {
-        "firstName": "جان جان",
+        "firstName": "جان",
         "lastName": "اسمیت",
         "fullName": "جان اسمیت",
         "email": "John.smith@example.com",
@@ -9185,7 +9185,7 @@
     "description": "نگاهی به تاریخ اعدام همه اتوماسیون‌ها روی یک ورودی کلیک کنید تا جزئیات کامل را ببینید.",
     "backToAutomations": "بازگشت به اتوماسیون",
     "status": {
-      "success": "موفقیت موفقیت",
+      "success": "موفقیت",
       "sent": "سن",
       "skipped": "ردشده",
       "failed": "شکست خورده"
@@ -9193,13 +9193,13 @@
     "filters": {
       "searchPlaceholder": "جست‌وجو با نام، رویداد یا دریافت کننده …",
       "all": "همهٔ وضعیت‌ها",
-      "success": "موفقیت موفقیت",
+      "success": "موفقیت",
       "sent": "سن",
       "skipped": "ردشده",
       "failed": "شکست خورده"
     },
     "table": {
-      "automation": "اتوماسیون اتوماسیون اتوماسیون اتوماسیون",
+      "automation": "اتوماسیون",
       "status": "وضعیت",
       "emails": "ایمیل‌ها",
       "recipients": "انضباطی",
@@ -9215,9 +9215,9 @@
       "description": "اطلاعات کامل در مورد این اتوماسیون اجرا می‌شود.",
       "ranAt": "زمان اجرا",
       "triggerEvent": "رویداد محرک",
-      "automation": "اتوماسیون اتوماسیون اتوماسیون اتوماسیون",
+      "automation": "اتوماسیون",
       "status": "وضعیت",
-      "error": "خطای خطای خطای خطای Error",
+      "error": "خطا",
       "noEmails": "هیچ دریافت کننده ایمیل",
       "duration": "مدت‌زمان",
       "recipient": "انضباطی",
@@ -9302,10 +9302,10 @@
       "qa": "پرسش و پاسخ",
       "development_path": "یادگیری مسیر",
       "resource": "منبع منابع",
-      "reference": "مرجع مرجع",
+      "reference": "مرجع",
       "helpdesk": "کمک به آموزش"
     },
-    "title": "دستیار دستیار",
+    "title": "دستیار",
     "eyebrow": "فضای کاری شما، متصل",
     "welcome": "چگونه می‌توانم به شما کمک کنم؟",
     "intro": "منابع یادگیری مناسب را پیدا کنید، سوال بپرسید و منابع را دنبال کنید. همه چیز در دسترس شما",
@@ -9412,7 +9412,7 @@
     "domains": {
       "authoring": "دوره ویرایش",
       "paths": "مسیرهای یادگیری",
-      "learning": "یادگیری یادگیری"
+      "learning": "یادگیری"
     },
     "keywordFallback": "نشان دادن بازی‌های کلمه کلیدی در حالی که جست‌وجوی AI در دسترس نیست.",
     "languageFallback": "ویدئو موجود در {{language}}",
@@ -9446,11 +9446,11 @@
     }
   },
   "gamification": {
-    "level": "سطح سطح سطح {{level}}",
+    "level": "سطح {{level}}",
     "xp": "{{xp}} XP",
     "xpGain": "+{{xp}} XP",
     "xpToNextLevel": "{{xp}} XP به سطح {{level}}",
-    "levelOf": "سطح سطح سطح {{level}} از {{total}}",
+    "levelOf": "سطح {{level}} از {{total}}",
     "progress": "{{value}} / {{threshold}}",
     "earnedOn": "درآمد {{date}}",
     "achievements": "موفقیت‌ها",
@@ -9467,7 +9467,7 @@
       "scope": "رهبری",
       "organization": "کل سازمان",
       "metricLabel": "رتبه بندی رتبه بندی",
-      "periodLabel": "دوره دوره دوره دوره",
+      "periodLabel": "دوره",
       "metric": {
         "xp": "XP",
         "achievements": "موفقیت‌ها"
@@ -9480,7 +9480,7 @@
       },
       "from": "از",
       "to": "برای",
-      "rank": "رتبه رتبه رتبه",
+      "rank": "رتبه",
       "user": "دانشجو",
       "yourPosition": "موقعیت شما",
       "empty": "هنوز هیچ زبان آموز رتبه بندی نمی‌کند.",
@@ -9505,7 +9505,7 @@
             "description": "یادگیرها تنها رهبران گروه‌هایی را که متعلق به آن‌ها هستند، می‌بینند."
           },
           "public": {
-            "label": "عمومی عمومی عمومی",
+            "label": "عمومی",
             "description": "همچنین یادگیران، مدیر کل سازمان را می‌بینند."
           }
         }
@@ -9543,34 +9543,34 @@
       },
       "icons": {
         "trophy": "جام",
-        "star": "ستاره ستاره ستاره",
-        "flame": "شعله شعله شعله شعله",
+        "star": "ستاره",
+        "flame": "شعله",
         "zap": "رعد برق",
         "target": "هدف",
-        "award": "جایزه جایزه",
-        "medal": "مدال مدال",
-        "crown": "تاج تاج",
+        "award": "جایزه",
+        "medal": "مدال",
+        "crown": "تاج",
         "rocket": "موشک راکت",
-        "book_open": "کتاب کتاب کتاب",
+        "book_open": "کتاب",
         "graduation_cap": "درجه بندی کلاه",
         "log_in": "ورود",
         "door_open": "درب باز",
         "calendar_check": "تقویم",
-        "clock": "ساعت ساعت",
-        "brain": "مغز مغز مغز",
+        "clock": "ساعت",
+        "brain": "مغز",
         "lightbulb": "لامپ نور",
         "puzzle": "پازل Puzzle",
         "message_circle": "حباب گفتار",
-        "heart": "قلب قلب",
+        "heart": "قلب",
         "thumbs_up": "انگشت بالا",
         "sparkles": "اسپارک",
         "circle_check": "علامت گذاری Check",
         "gem": "جواهرات",
-        "diamond": "الماس الماس",
+        "diamond": "الماس",
         "shield_check": "شیلد",
         "badge_check": "برچسب‌های معتبر",
-        "flag": "پرچم پرچم",
-        "mountain": "کوه کوه کوه",
+        "flag": "پرچم",
+        "mountain": "کوه",
         "footprints": "ردپا",
         "gauge": "اتلاف",
         "timer": "زمان سنج",
@@ -9579,39 +9579,39 @@
         "calendar_days": "تقویم",
         "sunrise": "طلوع آفتاب طلوع آفتاب",
         "sun": "یکشنبه",
-        "moon": "ماه ماه ماه",
-        "coffee": "قهوه قهوه",
-        "book": "کتاب کتاب کتاب",
-        "library": "کتابخانه کتابخانه",
+        "moon": "ماه",
+        "coffee": "قهوه",
+        "book": "کتاب",
+        "library": "کتابخانه",
         "notebook_pen": "دفترچه یادداشت",
         "pencil": "قلم",
         "clipboard_check": "چک لیست",
         "list_checks": "فهرست وظایف",
         "check_check": "چک دوگانه",
-        "glasses": "عینک عینک عینک",
+        "glasses": "عینک",
         "microscope": "میکروسکوپ",
         "flask_conical": "بالن آزمایشگاهی",
         "atom": "Atom Atom",
         "calculator": "ماشین حساب",
-        "languages": "زبان زبان زبان زبان",
+        "languages": "زبان",
         "globe": "# Globe",
         "compass": "Compass Compass",
-        "map": "نقشه نقشه",
+        "map": "نقشه",
         "route": "مسیر جاده ای",
-        "telescope": "تلسکوپ تلسکوپ",
+        "telescope": "تلسکوپ",
         "headphones": "هدفون",
-        "mic": "میکروفون میکروفون",
+        "mic": "میکروفون",
         "palette": "پالت",
         "users": "مردم",
         "handshake": "دست دادن",
-        "smile": "لبخند لبخند",
-        "party_popper": "جشن جشن",
-        "gift": "هدیه هدیه",
+        "smile": "لبخند",
+        "party_popper": "جشن",
+        "gift": "هدیه",
         "sprout": "جوانه",
         "leaf": "← →",
         "infinity": "بی نهایت",
-        "repeat": "تکرار تکرار تکرار تکرار",
-        "trending_up": "رشد رشد",
+        "repeat": "تکرار",
+        "trending_up": "رشد",
         "activity": "فعالیت",
         "dumbbell": "دمبل",
         "gamepad_2": "بازی Gamepad",
@@ -9627,7 +9627,7 @@
       },
       "requirements": {
         "first_time": "اولین بار",
-        "count": "شمارش شمارش شمارش",
+        "count": "شمارش",
         "streak": "خط روزانه",
         "time_window": "در یک پنجره زمانی"
       },
@@ -9802,7 +9802,7 @@
     "disable": {
       "title": "خاموش کردن \"{{feature}}\"?",
       "description": "کاربران دیگر آن را نخواهند دید. داده‌های شما ذخیره می‌شوند و هنگامی که دوباره آن را روشن می‌کنید، به شما باز می گردند.",
-      "confirm": "خاموش کردن خاموش خاموش"
+      "confirm": "خاموش کردن"
     },
     "items": {
       "learningPaths": {
@@ -9846,7 +9846,7 @@
     "courseDiscussions": {
       "title": "بحث‌های دوره",
       "heading": "بحث: {{course}}",
-      "messages_one": "{{count}} پیام پیام",
+      "messages_one": "{{count}} پیام",
       "messages_other": "{{count}} پیام‌های پیام",
       "viewAll": "همه بحث‌های دوره ای ({{count}})",
       "searchPlaceholder": "دوره‌های جست‌وجو",
@@ -9861,7 +9861,7 @@
     },
     "empty": "هنوز موضوعات نیست. اول را شروع کنید.",
     "noResults": "هیچ موضوعی با فیلترهای شما مطابقت ندارد.",
-    "replies_one": "{{count}} پاسخ پاسخ",
+    "replies_one": "{{count}} پاسخ",
     "replies_other": "{{count}} پاسخ‌ها",
     "lastActivity": "آخرین فعالیت {{time}}",
     "deletedPost": "این پست حذف شد.",
@@ -9870,7 +9870,7 @@
       "title": "موضوع جدید",
       "titleLabel": "عنوان",
       "titlePlaceholder": "موضوع شما در مورد چیست؟",
-      "contentLabel": "پیام پیام",
+      "contentLabel": "پیام",
       "contentPlaceholder": "اولین پست را بنویسید",
       "submit": "ایجاد موضوع"
     },
@@ -9878,7 +9878,7 @@
       "backToForum": "بازگشت به انجمن",
       "noReplies": "هنوز پاسخی نداده اند.",
       "replyPlaceholder": "یک پاسخ بنویسید",
-      "replySubmit": "پاسخ پاسخ",
+      "replySubmit": "پاسخ",
       "closed": "پاسخ‌ها بسته می‌شوند زیرا اولین پست حذف شده است."
     },
     "deleteDialog": {
@@ -9914,9 +9914,9 @@
     "videoPlayer": "پخش کننده ویدئو",
     "videoQuality": "کیفیت ویدئو",
     "breadcrumb": "مسیر صفحه",
-    "more": "بیشتر بیشتر",
+    "more": "بیشتر",
     "carousel": "ماشین ظرفشویی",
-    "slide": "اسلاید اسلاید",
+    "slide": "اسلاید",
     "previousSlide": "اسلاید قبلی",
     "nextSlide": "اسلاید بعدی",
     "remove": "حذف",
@@ -10053,7 +10053,7 @@
       "title": "تاریخچهٔ همگام‌سازی",
       "empty": "هنوز همگام‌سازی نشده است.",
       "startedAt": "شروع کار",
-      "trigger": "محرک محرک",
+      "trigger": "محرک",
       "status": "وضعیت",
       "changes": "تغییر تغییرات",
       "noChanges": "هیچ تغییری ندارد",
@@ -10160,7 +10160,7 @@
       "administrator": "مدیر اجرایی",
       "lastSuccessfulSync": "آخرین همگام‌سازی موفق",
       "latestRun": "آخرین اجرا",
-      "never": "هنوز هنوز نه"
+      "never": "هنوز نه"
     },
     "connect": {
       "grantAccessTitle": "دسترسی به Google Workspace",
@@ -10170,7 +10170,7 @@
     "tabs": {
       "settings": "تنظیمات",
       "groups": "گروه‌های Google",
-      "history": "تاریخ تاریخ تاریخ"
+      "history": "تاریخ"
     },
     "groups": {
       "description": "به اعضای یک گروه گوگل نقشی ایفا کنید. آنها را به گروه NextLearn یا هر دو همگام کنید. اگر کسی در چند گروه باشد، فرد بالاتر نقش خود را تعیین می‌کند.",
@@ -10197,7 +10197,7 @@
   },
   "topBar": {
     "notificationsUnread": "اعلان‌ها، بدون خواندن: {{count}}",
-    "helpMenu": "کمک به کمک کمک"
+    "helpMenu": "راهنما"
   },
   "calendarSubscription": {
     "sidebar": {
@@ -10232,7 +10232,7 @@
       "defaultColor": "رنگ‌های پیش‌فرض",
       "visibility": {
         "label": "چه کسی می‌تواند آن را ببیند",
-        "everyone": "همه همه",
+        "everyone": "همه",
         "groups": "گروه‌ها",
         "users": "افراد خاص"
       },

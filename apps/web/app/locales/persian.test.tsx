@@ -23,6 +23,11 @@ function tokens(value: unknown): unknown {
 }
 
 describe("Persian interface", () => {
+  it("rejects duplicated Persian words in interface labels", () => {
+    const repeated = /(?<![آ-ی‌])([آ-ی‌]{2,})(?: +\1)+(?![آ-ی‌])/gu;
+    expect(JSON.stringify(fa).match(repeated) ?? []).toEqual([]);
+  });
+
   it("preserves translation keys, markup and interpolation variables", () => {
     expect(tokens(fa)).toEqual(tokens(en));
     expect(fa.common.languages.fa).toBe("فارسی");

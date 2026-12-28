@@ -75,8 +75,8 @@ export const ToggleRow = ({
       >
         <span
           className={cn(
-            "absolute top-0.5 size-3.5 rounded-full bg-white shadow-sm transition-transform",
-            checked ? "translate-x-4" : "translate-x-0.5",
+            "absolute top-0.5 size-3.5 rounded-full bg-white shadow-sm transition-[inset-inline-start]",
+            checked ? "start-4" : "start-0.5",
           )}
         />
       </span>

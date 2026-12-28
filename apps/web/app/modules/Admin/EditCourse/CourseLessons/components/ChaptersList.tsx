@@ -1,5 +1,5 @@
 import { Pencil } from "lucide-react";
-import * as Switch from "@radix-ui/react-switch";
+import { Switch } from "~/components/ui/switch";
 import { useParams } from "@remix-run/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -433,26 +433,22 @@ const ChapterCard = ({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <span className="inline-flex">
-                        <Switch.Root
+                        <Switch
                           data-testid={CURRICULUM_HANDLES.chapterFreemiumSwitch(chapter.id)}
-                          className={cn("relative h-6 w-11 rounded-full transition-colors", {
-                            "bg-primary-500": chapter.isFree,
-                            "bg-gray-200": !chapter.isFree,
-                            "cursor-not-allowed opacity-60": isFreemiumSwitchDisabled,
-                            "cursor-pointer": !isFreemiumSwitchDisabled,
-                          })}
-                          id="freemiumToggle"
+                          className={cn(
+                            "data-[state=checked]:bg-primary-500 data-[state=unchecked]:bg-gray-200",
+                            {
+                              "bg-primary-500": chapter.isFree,
+                              "bg-gray-200": !chapter.isFree,
+                              "cursor-not-allowed opacity-60": isFreemiumSwitchDisabled,
+                              "cursor-pointer": !isFreemiumSwitchDisabled,
+                            },
+                          )}
+                          aria-label={freemiumSwitchLabel}
                           onClick={onSwitchClick}
                           checked={chapter.isFree}
                           disabled={isFreemiumSwitchDisabled}
-                        >
-                          <Switch.Thumb
-                            className={cn(
-                              "block size-4 translate-x-1 transform rounded-full bg-white transition-transform",
-                              chapter.isFree ? "translate-x-6" : "",
-                            )}
-                          />
-                        </Switch.Root>
+                        />
                       </span>
                     </TooltipTrigger>
                     {disabledFreemiumTooltip && (

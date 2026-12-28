@@ -52,10 +52,10 @@ describe("CourseSettingsSwitches", () => {
     });
   });
 
-  it("renders both switches", () => {
+  it("renders the course setting switches", () => {
     renderWith({ withQuery: true }).render(<CourseSettingsSwitches courseId="test-course-id" />);
 
-    expect(screen.getByLabelText(/enforce lesson sequence/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/enforce content item sequence/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/quiz feedback/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/video completion tracking/i)).toBeInTheDocument();
   });
@@ -202,12 +202,12 @@ describe("CourseSettingsSwitches", () => {
     });
   });
 
-  it("lists the settings as rows with the switch on the right", () => {
+  it("lists the settings as rows with the switch at the inline end", () => {
     renderWith({ withQuery: true }).render(
       <CourseSettingsSwitches courseId="test-course-id" variant="rows" />,
     );
 
-    const lessonSequenceRow = screen.getByLabelText(/enforce lesson sequence/i).parentElement;
+    const lessonSequenceRow = screen.getByLabelText(/enforce content item sequence/i).parentElement;
 
     expect(lessonSequenceRow).toHaveClass("flex-row-reverse", "justify-between");
     expect(lessonSequenceRow).not.toHaveClass("rounded-lg");
