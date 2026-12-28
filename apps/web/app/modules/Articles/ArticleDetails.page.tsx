@@ -1,6 +1,7 @@
+import { LocalizedDate } from "~/components/LocalizedDate";
 import { useNavigate, useParams } from "@remix-run/react";
 import { ACCESS_GUARD, PERMISSIONS } from "@repo/shared";
-import { format } from "date-fns";
+
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -135,7 +136,11 @@ export default function ArticleDetailsPage() {
               <div className="flex items-center gap-2 px-3 py-1">
                 <Icon name="Calendar" className="text-neutral-600 size-4" />
                 <p className="text-neutral-800">
-                  {publishedDate ? format(publishedDate, "d MMMM yyyy") : "-"}
+                  {publishedDate ? (
+                    <LocalizedDate date={publishedDate} pattern="d MMMM yyyy" />
+                  ) : (
+                    "-"
+                  )}
                 </p>
               </div>
             </div>

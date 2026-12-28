@@ -1,5 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck - react-day-picker untyped library
+import { PersianMonth } from "./PersianMonth";
 import { Direction } from "radix-ui";
 import { faIR } from "date-fns/locale";
 import { format, getDate } from "date-fns";
@@ -72,6 +73,15 @@ function Calendar({
   ...props
 }: CalendarProps) {
   const direction = Direction.useDirection(props.dir);
+  if (props.mode === "single" && (direction === "rtl" || props.locale?.code === "fa-IR"))
+    return (
+      <PersianMonth
+        {...props}
+        className={className}
+        getDayTestId={getDayTestId}
+        showOutsideDays={showOutsideDays}
+      />
+    );
   const baseClassNames = match(variant)
     .with("streak", () => ({
       table: "flex flex-col items-center",

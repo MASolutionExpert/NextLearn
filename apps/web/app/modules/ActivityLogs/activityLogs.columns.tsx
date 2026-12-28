@@ -1,4 +1,5 @@
-import { format } from "date-fns";
+import { LocalizedDate } from "~/components/LocalizedDate";
+
 import { ChevronDown } from "lucide-react";
 
 import { Badge } from "~/components/ui/badge";
@@ -72,9 +73,11 @@ export const getActivityLogsColumns = (
       return (
         <div className="flex min-w-0 flex-col leading-none whitespace-nowrap">
           <span className="text-sm font-semibold text-neutral-950">
-            {format(createdAt, "HH:mm:ss")}
+            {<LocalizedDate date={createdAt} pattern="HH:mm:ss" />}
           </span>
-          <span className="mt-1 text-sm text-neutral-500">{format(createdAt, "MMM d, yyyy")}</span>
+          <span className="mt-1 text-sm text-neutral-500">
+            {<LocalizedDate date={createdAt} pattern="MMM d, yyyy" />}
+          </span>
         </div>
       );
     },

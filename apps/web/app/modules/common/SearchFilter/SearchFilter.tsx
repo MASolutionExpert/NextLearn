@@ -1,5 +1,6 @@
+import { displayDate } from "~/utils/persianCalendar";
 import { format, isAfter, isBefore, parseISO } from "date-fns";
-import { enUS, pl } from "date-fns/locale";
+import { getDateLocale } from "~/utils/getDateLocale";
 import { debounce } from "lodash-es";
 import { CalendarDays, Search } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
@@ -112,7 +113,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { t, i18n } = useTranslation();
-  const calendarLocale = i18n.language.startsWith("pl") ? pl : enUS;
+  const calendarLocale = getDateLocale(i18n.language);
 
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
@@ -247,7 +248,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
                   />
                   <span className="grow truncate text-left">
                     {selectedDate && !Number.isNaN(selectedDate.getTime())
-                      ? format(selectedDate, "PPP", { locale: calendarLocale })
+                      ? displayDate(selectedDate, "PPP", { locale: calendarLocale })
                       : filter?.placeholder ||
                         t("common.other.selectDate", { defaultValue: "Select date" })}
                   </span>

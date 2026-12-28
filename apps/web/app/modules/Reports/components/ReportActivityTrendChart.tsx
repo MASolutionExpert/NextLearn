@@ -15,11 +15,27 @@ type ReportActivityTrendChartProps = {
   trend: ReportLearningInsights["activityTrend"];
 };
 
-const formatMonth = (month: string, language: string, monthStyle: "short" | "long") =>
-  new Intl.DateTimeFormat(language, { month: monthStyle, year: "numeric", timeZone: "UTC" }).format(
-    new Date(`${month}-01T00:00:00Z`),
-  );
-
+const formatMonth = (month: string, language: string, monthStyle: "short" | "long") => {
+  // API buckets are Gregorian months. Show the real solar interval, never relabel a bucket.
+  if (language === "fa") {
+    const start = new Date(month + "-01T00:00:00Z");
+    const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0));
+    const fmt = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      timeZone: "UTC",
+      month: "short",
+      day: "numeric",
+      ...(monthStyle === "long" ? { year: "numeric" } : {}),
+    });
+    return monthStyle === "short"
+      ? fmt.format(start)
+      : fmt.format(start) + " تا " + fmt.format(end);
+  }
+  return new Intl.DateTimeFormat(language, {
+    month: monthStyle,
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${month}-01T00:00:00Z`));
+};
 export function ReportActivityTrendChart({ trend }: ReportActivityTrendChartProps) {
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
@@ -58,7 +74,11 @@ export function ReportActivityTrendChart({ trend }: ReportActivityTrendChartProp
             axisLine={false}
             tickLine={false}
             fontSize={12}
-            tickFormatter={(month: string) => formatMonth(month, language, "short").split(" ")[0]}
+            tickFormatter={(month: string) =>
+              language === "fa"
+                ? formatMonth(month, language, "short")
+                : formatMonth(month, language, "short").split(" ")[0]
+            }
           />
           <ChartTooltip
             cursor={{ fill: "var(--neutral-50)" }}

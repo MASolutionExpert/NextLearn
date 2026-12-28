@@ -1,5 +1,6 @@
+import { LocalizedDate } from "~/components/LocalizedDate";
 import { COURSE_ORIGIN_TYPES, COURSE_TYPE } from "@repo/shared";
-import { format } from "date-fns";
+
 import { BookOpen } from "lucide-react";
 
 import { createSelectColumn, type RowRangeSelection } from "~/components/DataTable";
@@ -190,7 +191,9 @@ const buildManagementColumns = ({
     ),
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-neutral-800">
-        {row.original.createdAt && format(new Date(row.original.createdAt), "PP")}
+        {row.original.createdAt && (
+          <LocalizedDate date={new Date(row.original.createdAt)} pattern="PP" />
+        )}
       </span>
     ),
   };

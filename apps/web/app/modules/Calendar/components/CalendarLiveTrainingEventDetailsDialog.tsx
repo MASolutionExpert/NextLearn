@@ -34,7 +34,7 @@ export function CalendarLiveTrainingEventDetailsDialog({
   onOpenChange,
   insideDialog = false,
 }: CalendarLiveTrainingEventDetailsDialogProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const liveTraining = eventDetails.payload.liveTraining;
   const linkedCourses = liveTraining.linkedCourses;
   const hosts = liveTraining.hosts;
@@ -83,6 +83,7 @@ export function CalendarLiveTrainingEventDetailsDialog({
                     eventDetails.startsAt,
                     eventDetails.endsAt,
                     eventDetails.allDay,
+                    i18n?.language,
                   )}
                 </span>
                 <span className="text-xs text-neutral-500">{eventDetails.timezone}</span>

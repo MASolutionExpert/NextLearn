@@ -1,5 +1,6 @@
+import { displayDate } from "~/utils/persianCalendar";
 import { format, parseISO } from "date-fns";
-import { enUS, pl } from "date-fns/locale";
+import { getDateLocale } from "~/utils/getDateLocale";
 import { CalendarDays } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -55,7 +56,7 @@ export function CalendarDateTimeField({
 }: CalendarDateTimeFieldProps) {
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
-  const calendarLocale = language === "pl" ? pl : enUS;
+  const calendarLocale = getDateLocale(language);
   const selectedDate = parseDateInputValue(date);
 
   return (
@@ -79,7 +80,7 @@ export function CalendarDateTimeField({
               <CalendarDays className="size-4 shrink-0 text-mds-text-muted" aria-hidden="true" />
               <span className="truncate text-left">
                 {selectedDate
-                  ? format(selectedDate, "PPP", { locale: calendarLocale })
+                  ? displayDate(selectedDate, "PPP", { locale: calendarLocale })
                   : t("common.other.selectDate", { defaultValue: "Select date" })}
               </span>
             </Button>

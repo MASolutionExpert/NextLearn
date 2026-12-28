@@ -32,7 +32,7 @@ export function CalendarCourseDueDateEventDetailsDialog({
   onOpenChange,
   insideDialog = false,
 }: CalendarCourseDueDateEventDetailsDialogProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const courseDueDate = eventDetails.payload.courseDueDate;
 
   const content = (
@@ -79,6 +79,7 @@ export function CalendarCourseDueDateEventDetailsDialog({
                     eventDetails.startsAt,
                     eventDetails.endsAt,
                     eventDetails.allDay,
+                    i18n?.language,
                   )}
                 </span>
                 <span className="text-xs text-neutral-500">{eventDetails.timezone}</span>

@@ -33,7 +33,7 @@ export function CalendarOutlookEventDetailsDialog({
   onOpenChange,
   insideDialog = false,
 }: CalendarOutlookEventDetailsDialogProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const outlook = eventDetails.payload.outlookCalendar;
 
   const content = (
@@ -78,6 +78,7 @@ export function CalendarOutlookEventDetailsDialog({
                     eventDetails.startsAt,
                     eventDetails.endsAt,
                     eventDetails.allDay,
+                    i18n?.language,
                   )}
                 </span>
                 <span className="text-xs text-neutral-500">{eventDetails.timezone}</span>

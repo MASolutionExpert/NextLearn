@@ -1,3 +1,4 @@
+import { DatePicker } from "~/components/DatePicker";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@remix-run/react";
 import { trim } from "lodash-es";
@@ -79,7 +80,7 @@ type FormData = z.infer<typeof formSchema>;
 
 const CreatePromotionCode = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: courses } = useCoursesSuspense();
   const { mutateAsync: createCoupon } = useCreatePromotionCode();
 
@@ -235,13 +236,24 @@ const CreatePromotionCode = () => {
                   {t("adminPromotionCodesView.field.expiresAt")}
                 </Label>
                 <div className="relative">
-                  <Input
-                    id="expiresAt"
-                    {...field}
-                    type="date"
-                    min={new Date().toISOString()}
-                    value={field.value}
-                  />
+                  {i18n?.language === "fa" ? (
+                    <DatePicker
+                      id="expiresAt"
+                      label={t("adminPromotionCodesView.field.expiresAt")}
+                      placeholder={t("reports.filters.selectDate")}
+                      toYear={new Date().getFullYear() + 30}
+                      value={field.value}
+                      onChange={field.onChange}
+                    />
+                  ) : (
+                    <Input
+                      id="expiresAt"
+                      {...field}
+                      type="date"
+                      min={new Date().toISOString()}
+                      value={field.value}
+                    />
+                  )}
                 </div>
               </FormItem>
             )}

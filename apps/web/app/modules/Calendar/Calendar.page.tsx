@@ -1,3 +1,5 @@
+import { solarView } from "./solarView";
+import { solarNext, solarPrevious } from "~/utils/persianCalendar";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import FullCalendar from "@fullcalendar/react";
@@ -140,14 +142,31 @@ function CalendarContent() {
   const calendarRef = useRef<FullCalendar>(null);
 
   const language = useLanguageStore((state) => state.language);
+  const persian = language === "fa";
+  const monthLabel = t("calendarView.view.monthShort");
+  const views = useMemo(
+    () => ({ solarMonth: { ...solarView, buttonText: monthLabel } }),
+    [monthLabel],
+  );
+  function move(direction: 1 | -1) {
+    const api = calendarRef.current?.getApi();
+    if (!api) return;
+    if (api.view.type === "solarMonth")
+      api.gotoDate(direction === 1 ? solarNext(api.getDate()) : solarPrevious(api.getDate()));
+    else if (direction === 1) api.next();
+    else api.prev();
+  }
   const { view: calendarView, setView: setCalendarView } = useCalendarViewStore();
   const hiddenSourceTypes = useCalendarViewStore((state) => state.hiddenSourceTypes);
 
   useEffect(() => {
     const api = calendarRef.current?.getApi();
-    const nextView = getFullCalendarView(calendarView);
+    const nextView =
+      persian && calendarView === CALENDAR_VIEWS.MONTH
+        ? "solarMonth"
+        : getFullCalendarView(calendarView);
     if (api && api.view.type !== nextView) api.changeView(nextView);
-  }, [calendarView]);
+  }, [calendarView, persian]);
   const { data: globalSettings } = useGlobalSettings();
   const { data: microsoftConnection } = useMicrosoftCalendarConnection();
   const { mutateAsync: syncCalendar, isPending: isSyncPending } = useSyncMicrosoftCalendar();
@@ -240,7 +259,9 @@ function CalendarContent() {
   );
 
   const handleDatesSet = (dateInfo: DatesSetArg) => {
-    setCalendarView(getCalendarView(dateInfo.view.type));
+    const view = getCalendarView(dateInfo.view.type);
+    if (view !== calendarView) setCalendarView(view);
+    if (visibleRange?.start === dateInfo.startStr && visibleRange?.end === dateInfo.endStr) return;
     dispatchCalendarAction({
       type: CALENDAR_ACTION_TYPES.VISIBLE_RANGE_CHANGED,
       range: getVisibleRangeFromDatesSet(dateInfo),
@@ -413,7 +434,17 @@ function CalendarContent() {
             <FullCalendar
               ref={calendarRef}
               plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-              initialView={getFullCalendarView(calendarView)}
+              initialView={
+                persian && calendarView === CALENDAR_VIEWS.MONTH
+                  ? "solarMonth"
+                  : getFullCalendarView(calendarView)
+              }
+              direction={persian ? "rtl" : "ltr"}
+              views={views}
+              customButtons={{
+                solarPrev: { text: "قبلی", click: () => move(-1) },
+                solarNext: { text: "بعدی", click: () => move(1) },
+              }}
               events={calendarEvents}
               datesSet={handleDatesSet}
               dateClick={handleDateClick}
@@ -428,16 +459,18 @@ function CalendarContent() {
               height="100%"
               expandRows
               fixedWeekCount={false}
-              firstDay={1}
+              firstDay={persian ? 6 : 1}
               locale={language}
               timeZone="local"
               nowIndicator
               dayMaxEvents={3}
               displayEventTime={false}
               headerToolbar={{
-                left: "prev,next today",
+                start: persian ? "solarPrev,solarNext today" : "prev,next today",
                 center: "title",
-                right: "dayGridMonth,timeGridWeek,timeGridDay",
+                end: persian
+                  ? "solarMonth,timeGridWeek,timeGridDay"
+                  : "dayGridMonth,timeGridWeek,timeGridDay",
               }}
               buttonText={{
                 today: t("calendarView.today"),

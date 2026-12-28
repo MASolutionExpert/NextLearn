@@ -32,7 +32,7 @@ const Breadcrumb = ({
           <Button
             variant="outline"
             onClick={() => navigate(backTo)}
-            className="mr-2 w-min gap-2"
+            className="me-2 w-fit shrink-0 gap-2 whitespace-nowrap"
             data-testid={backButtonTestId}
           >
             <ArrowLeft className="size-4 shrink-0" aria-hidden />

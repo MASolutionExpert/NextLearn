@@ -1,10 +1,18 @@
-import { format } from "date-fns";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
+import { format as formatOriginal } from "date-fns";
 
 import type { GetLiveTrainingsResponse } from "~/api/generated-api";
 
 type ScheduledLiveTraining = GetLiveTrainingsResponse["data"][number];
 
-export const formatScheduledLiveTrainingDateRange = (liveTraining: ScheduledLiveTraining) => {
+export const formatScheduledLiveTrainingDateRange = (
+  liveTraining: ScheduledLiveTraining,
+  language = "en",
+) => {
+  const format = (date: Date, pattern: string) =>
+    language === "fa"
+      ? formatLocalizedDate(language, date, pattern)
+      : formatOriginal(date, pattern);
   const startsAt = new Date(liveTraining.startsAt);
   const endsAt = new Date(liveTraining.endsAt);
 

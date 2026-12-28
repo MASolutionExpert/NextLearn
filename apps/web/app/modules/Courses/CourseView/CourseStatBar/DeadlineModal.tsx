@@ -1,3 +1,4 @@
+import { displayDate } from "~/utils/persianCalendar";
 import { format, isValid, parseISO } from "date-fns";
 import { CalendarDays, Check, X } from "lucide-react";
 import { useState } from "react";
@@ -61,7 +62,9 @@ function DeadlineDatePicker({ deadline, onChange, placeholder }: DeadlineDatePic
         >
           <CalendarDays className="size-4 shrink-0 text-mds-text-muted" aria-hidden="true" />
           <span className="truncate text-left">
-            {selectedDate ? format(selectedDate, "P", { locale: calendarLocale }) : placeholder}
+            {selectedDate
+              ? displayDate(selectedDate, "P", { locale: calendarLocale })
+              : placeholder}
           </span>
         </Button>
       </PopoverTrigger>

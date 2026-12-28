@@ -24,7 +24,7 @@ export function ScheduledLiveTrainingList({
   selectedLiveTrainingId,
   onSelect,
 }: ScheduledLiveTrainingListProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   if (isLoading) {
     return (
@@ -68,7 +68,7 @@ export function ScheduledLiveTrainingList({
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
                   <CalendarClock className="size-3.5 shrink-0" />
-                  {formatScheduledLiveTrainingDateRange(liveTraining)}
+                  {formatScheduledLiveTrainingDateRange(liveTraining, i18n?.language)}
                 </p>
               </div>
             </button>

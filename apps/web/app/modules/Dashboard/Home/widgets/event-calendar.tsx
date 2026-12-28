@@ -1,3 +1,4 @@
+import { solarGrid } from "~/utils/persianCalendar";
 import { Link } from "@remix-run/react";
 import {
   CALENDAR_EVENT_SOURCE_TYPES,
@@ -137,7 +138,7 @@ function CalendarEventList({
 export function WidgetEventCalendar() {
   const { t, i18n } = useTranslation();
 
-  const [month, setMonth] = useState(startOfMonth(new Date()));
+  const [month, setMonth] = useState(() => new Date());
   const [selectedDay, setSelectedDay] = useState(new Date());
   const [eventDialogOpen, setEventDialogOpen] = useState<boolean>(false);
   const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
@@ -145,8 +146,9 @@ export function WidgetEventCalendar() {
   const language = useLanguageStore((state) => state.language);
 
   const currentYear = new Date().getFullYear();
-  const rangeStart = startOfWeek(startOfMonth(month), { weekStartsOn: 1 });
-  const rangeEnd = endOfWeek(endOfMonth(month), { weekStartsOn: 1 });
+  const solar = language === "fa" ? solarGrid(month) : null;
+  const rangeStart = solar?.start ?? startOfWeek(startOfMonth(month), { weekStartsOn: 1 });
+  const rangeEnd = solar?.end ?? endOfWeek(endOfMonth(month), { weekStartsOn: 1 });
 
   const {
     data: events = [],
@@ -264,7 +266,7 @@ export function WidgetEventCalendar() {
                 fromYear={currentYear - 5}
                 toYear={currentYear + 5}
                 month={month}
-                onMonthChange={(nextMonth) => setMonth(startOfMonth(nextMonth))}
+                onMonthChange={(nextMonth) => setMonth(nextMonth)}
                 selected={selectedDay}
                 onSelect={(day) => {
                   if (day) setSelectedDay(day);
@@ -284,7 +286,7 @@ export function WidgetEventCalendar() {
                   labelMonthDropdown: () => t("dashboardHome.widgets.event_calendar.selectMonth"),
                   labelYearDropdown: () => t("dashboardHome.widgets.event_calendar.selectYear"),
                 }}
-                className="mx-auto h-64 min-w-0 shrink-0 !w-full max-w-md overflow-hidden p-2"
+                className="mx-auto h-64 rtl:h-auto rtl:min-h-64 min-w-0 shrink-0 !w-full max-w-md overflow-hidden p-2"
                 classNames={{
                   months: "h-full w-full",
                   month:

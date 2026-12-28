@@ -1,6 +1,16 @@
-import { format } from "date-fns";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
+import { format as formatOriginal } from "date-fns";
 
-export const formatEventDateRange = (startsAt: string, endsAt: string, allDay: boolean) => {
+export const formatEventDateRange = (
+  startsAt: string,
+  endsAt: string,
+  allDay: boolean,
+  language = "en",
+) => {
+  const format = (date: Date, pattern: string) =>
+    language === "fa"
+      ? formatLocalizedDate(language, date, pattern)
+      : formatOriginal(date, pattern);
   const start = new Date(startsAt);
   const end = new Date(endsAt);
 

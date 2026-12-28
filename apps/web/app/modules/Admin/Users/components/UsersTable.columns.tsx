@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { LocalizedDate } from "~/components/LocalizedDate";
 
 import { createSelectColumn, type RowRangeSelection } from "~/components/DataTable";
 import SortButton from "~/components/TableSortButton/TableSortButton";
@@ -167,7 +167,9 @@ export const getUsersTableColumns = ({
     header: sortableHeader(t("adminUsersView.field.createdAt"), USERS_PAGE_HANDLES.SORT_CREATED_AT),
     cell: ({ row }) => (
       <span className="whitespace-nowrap">
-        {row.original.createdAt && format(new Date(row.original.createdAt), "PPpp")}
+        {row.original.createdAt && (
+          <LocalizedDate date={new Date(row.original.createdAt)} pattern="PPpp" />
+        )}
       </span>
     ),
   },

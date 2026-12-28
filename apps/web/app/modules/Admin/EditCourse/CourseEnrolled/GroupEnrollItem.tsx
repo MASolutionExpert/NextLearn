@@ -1,10 +1,10 @@
+import { displayDate } from "~/utils/persianCalendar";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { format, isValid, parseISO } from "date-fns";
-import { enUS, pl } from "date-fns/locale";
+import { getDateLocale } from "~/utils/getDateLocale";
 import { useMemo, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { match } from "ts-pattern";
 
 import { cn } from "~/lib/utils";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
@@ -53,9 +53,7 @@ export const GroupEnrollItem = ({ index, id, name, usersCount, isGroupEnrolled }
   const { currentYear, calendarLocale } = useMemo(() => {
     const year = new Date().getFullYear();
 
-    const locale = match(language)
-      .with("pl", () => pl)
-      .otherwise(() => enUS);
+    const locale = getDateLocale(language);
 
     return { currentYear: year, calendarLocale: locale };
   }, [language]);
@@ -105,7 +103,7 @@ export const GroupEnrollItem = ({ index, id, name, usersCount, isGroupEnrolled }
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-color-black text-sm font-semibold whitespace-normal leading-snug">
-              <span className="break-all">{name}</span>
+              <span className="min-w-0 break-words">{name}</span>
             </p>
             {isGroupEnrolled && (
               <Badge
@@ -212,7 +210,7 @@ export const GroupEnrollItem = ({ index, id, name, usersCount, isGroupEnrolled }
                               <Icon name="Calendar" className="size-4 text-neutral-500" />
                               <span className="grow text-start">
                                 {field.value && isValid(parseISO(field.value))
-                                  ? format(parseISO(field.value), "PPP", {
+                                  ? displayDate(parseISO(field.value), "PPP", {
                                       locale: calendarLocale,
                                     })
                                   : t("adminCourseView.selectDate")}

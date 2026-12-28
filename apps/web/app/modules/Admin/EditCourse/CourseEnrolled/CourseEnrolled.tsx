@@ -1,6 +1,7 @@
 import { useParams } from "@remix-run/react";
 import { COURSE_ENROLLMENT, type SupportedLanguages } from "@repo/shared";
 import { useReactTable, flexRender, getCoreRowModel } from "@tanstack/react-table";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { format } from "date-fns";
 import { Minus, User, Users } from "lucide-react";
 import React, { startTransition, useEffect, useMemo, useState } from "react";
@@ -78,7 +79,7 @@ export const CourseEnrolled = ({
   courseId: explicitCourseId,
   language,
 }: CourseEnrolledProps): ReactElement => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id: routeCourseId } = useParams();
   const courseId = explicitCourseId ?? routeCourseId;
 
@@ -279,7 +280,11 @@ export const CourseEnrolled = ({
         </SortButton>
       ),
       cell: ({ row }) => {
-        return row.original.enrolledAt ? format(new Date(row.original.enrolledAt), "PPpp") : null;
+        return row.original.enrolledAt
+          ? i18n?.language === "fa"
+            ? formatLocalizedDate("fa", row.original.enrolledAt, "PPpp")
+            : format(new Date(row.original.enrolledAt), "PPpp")
+          : null;
       },
     },
   ];

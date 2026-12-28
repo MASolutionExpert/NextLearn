@@ -18,7 +18,7 @@ type CalendarSubscribedEventDetailsDialogProps = {
 export function CalendarSubscribedEventDetailsDialog({
   eventDetails,
 }: CalendarSubscribedEventDetailsDialogProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const subscribedCalendar = eventDetails.payload.subscribedCalendar;
 
   return (
@@ -61,6 +61,7 @@ export function CalendarSubscribedEventDetailsDialog({
                     eventDetails.startsAt,
                     eventDetails.endsAt,
                     eventDetails.allDay,
+                    i18n?.language,
                   )}
                 </span>
                 <span className="text-xs text-neutral-500">{eventDetails.timezone}</span>

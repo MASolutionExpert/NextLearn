@@ -1,3 +1,4 @@
+import { displayDate } from "~/utils/persianCalendar";
 import { format, parse, startOfToday } from "date-fns";
 import { CalendarDays, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -42,7 +43,7 @@ export function AccessEndDatePicker({ id, value, onChange }: AccessEndDatePicker
             <CalendarDays className="size-4 shrink-0 text-mds-text-muted" aria-hidden />
             <span className="truncate">
               {selectedDate
-                ? format(selectedDate, "PPP", { locale })
+                ? displayDate(selectedDate, "PPP", { locale })
                 : t("superAdminTenantsView.form.accessEndsAtPlaceholder")}
             </span>
           </Button>

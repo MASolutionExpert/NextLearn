@@ -1,3 +1,4 @@
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { format } from "date-fns";
 import { ChevronDown } from "lucide-react";
 import { useMemo } from "react";
@@ -18,13 +19,19 @@ type ActivityLogTimelineItemProps = {
 };
 
 export const ActivityLogTimelineItem = ({ item }: ActivityLogTimelineItemProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const createdAt = useMemo(() => new Date(item.createdAt), [item.createdAt]);
   const actionConfig = getActivityLogActionConfig(item.actionType);
   const ActionIcon = actionConfig.icon;
 
-  const time = format(createdAt, "HH:mm:ss");
-  const date = format(createdAt, "dd.MM.yyyy");
+  const time =
+    i18n?.language === "fa"
+      ? formatLocalizedDate("fa", createdAt, "HH:mm:ss")
+      : format(createdAt, "HH:mm:ss");
+  const date =
+    i18n?.language === "fa"
+      ? formatLocalizedDate("fa", createdAt, "dd.MM.yyyy")
+      : format(createdAt, "dd.MM.yyyy");
 
   return (
     <AccordionItem value={item.id} className="group border-0">

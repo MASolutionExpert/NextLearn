@@ -10,11 +10,7 @@ import { LESSON_PROGRESS_STATUSES } from "~/modules/Courses/Lesson/types";
 import LessonStatusIcon from "./LessonStatusIcon";
 import LessonTypeIcon from "./LessonTypeIcon";
 
-import type { GetCourseResponse } from "~/api/generated-api";
-
-type CourseLesson = GetCourseResponse["data"]["chapters"][number]["lessons"][number] & {
-  hasAccess: boolean;
-};
+import type { Lesson as CourseLesson } from "../CourseChapter";
 
 type LessonItemProps = {
   courseSlug: string;

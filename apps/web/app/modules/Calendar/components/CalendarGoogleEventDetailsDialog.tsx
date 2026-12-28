@@ -33,7 +33,7 @@ export function CalendarGoogleEventDetailsDialog({
   onOpenChange,
   insideDialog = false,
 }: CalendarGoogleEventDetailsDialogProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const googleCalendar = eventDetails.payload.googleCalendar;
 
   const content = (
@@ -78,6 +78,7 @@ export function CalendarGoogleEventDetailsDialog({
                     eventDetails.startsAt,
                     eventDetails.endsAt,
                     eventDetails.allDay,
+                    i18n?.language,
                   )}
                 </span>
                 <span className="text-xs text-neutral-500">{eventDetails.timezone}</span>

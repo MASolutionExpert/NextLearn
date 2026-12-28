@@ -1,7 +1,8 @@
+import { displayDate } from "~/utils/persianCalendar";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, Navigate, useLocation } from "@remix-run/react";
 import { format, startOfDay, subYears } from "date-fns";
-import { enUS, pl } from "date-fns/locale";
+import { getDateLocale } from "~/utils/getDateLocale";
 import { useEffect, useMemo } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -134,7 +135,7 @@ export default function RegisterPage() {
      * We need to remove birthday from register data because we don't process personal data
      */
     const { birthday: _birthday, ...registerData } = data;
-    registerUser({data:registerData});
+    registerUser({ data: registerData });
   };
 
   const maxBirthdayDate = useMemo(() => {
@@ -145,7 +146,7 @@ export default function RegisterPage() {
     return today;
   }, [globalSettings?.ageLimit]);
 
-  const calendarLocale = i18n.language.startsWith("pl") ? pl : enUS;
+  const calendarLocale = getDateLocale(i18n.language);
 
   if (inviteOnlyRegistration) {
     return (
@@ -245,7 +246,7 @@ export default function RegisterPage() {
                                   />
                                   <span className="grow text-left">
                                     {selectedDate
-                                      ? format(selectedDate, "PPP", { locale: calendarLocale })
+                                      ? displayDate(selectedDate, "PPP", { locale: calendarLocale })
                                       : t("registerView.field.birthdayPlaceholder")}
                                   </span>
                                 </Button>
@@ -299,7 +300,8 @@ export default function RegisterPage() {
                   <div className="grid gap-2">
                     <Label htmlFor="phone">{t("accessPhone.phone")}</Label>
                     <Input
-                      id="phone" required
+                      id="phone"
+                      required
                       type="tel"
                       dir="ltr"
                       className="text-left"

@@ -1,4 +1,5 @@
-import { format, parseISO } from "date-fns";
+import { displayDate } from "~/utils/persianCalendar";
+import { parseISO } from "date-fns";
 
 import type { ActivityLogActionType } from "@repo/shared";
 import type { Locale } from "date-fns";
@@ -37,5 +38,5 @@ export const getDateLabel = (value: string | undefined, placeholder: string, loc
 
   if (Number.isNaN(selectedDate.getTime())) return placeholder;
 
-  return format(selectedDate, "PPP", { locale });
+  return displayDate(selectedDate, "PPP", { locale });
 };

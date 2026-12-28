@@ -1,3 +1,4 @@
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Navigate, useParams } from "@remix-run/react";
 import { MAX_USER_NAME_LENGTH, OnboardingPages, PERMISSIONS } from "@repo/shared";
@@ -177,15 +178,20 @@ function ProfilePageContent({ currentUser }: ProfilePageContentProps) {
     if (!raw) return "";
 
     // If already formatted as dd.MM.yyyy, use as-is
-    if (/^\d{2}\.\d{2}\.\d{4}$/.test(raw)) return raw;
+    if (/^\d{2}\.\d{2}\.\d{4}$/.test(raw))
+      return language === "fa"
+        ? formatLocalizedDate(language, raw.split(".").reverse().join("-"), "P")
+        : raw;
 
     const parsed = new Date(raw);
     if (!isNaN(parsed.getTime())) {
-      return format(parsed, "dd.MM.yyyy");
+      return language === "fa"
+        ? formatLocalizedDate(language, raw, "P")
+        : format(parsed, "dd.MM.yyyy");
     }
 
     return raw;
-  }, [certificatePreview.completionDate]);
+  }, [certificatePreview.completionDate, language]);
 
   const handleOpenCertificatePreview = (data: {
     completionDate: string;

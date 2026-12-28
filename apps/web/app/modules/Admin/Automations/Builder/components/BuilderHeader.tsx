@@ -81,11 +81,11 @@ export function BuilderHeader(props: BuilderHeaderProps) {
   return (
     <header className="shrink-0 border-b bg-white px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2 rtl:basis-52">
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 shrink-0"
+            className="size-8 shrink-0 rtl:me-1 rtl:border rtl:rounded-lg"
             onClick={props.onBack}
             aria-label={t("automationBuilder.header.back")}
           >
@@ -130,7 +130,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
             </button>
           )}
         </div>
-        <div className="ms-auto flex max-w-full flex-wrap items-center justify-end gap-3">
+        <div className="ms-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-3">
           {props.creatorEntry}
           {!props.live && (props.hasUnsavedChanges || props.hasUnappliedChanges) && (
             <span
@@ -176,7 +176,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
               </Button>
               <div
                 ref={applyControlsRef}
-                className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center"
+                className="grid shrink-0 max-w-full grid-cols-[minmax(0,1fr)_auto] items-center"
               >
                 <span
                   aria-hidden="true"
@@ -187,9 +187,12 @@ export function BuilderHeader(props: BuilderHeaderProps) {
                 </span>
                 <Button
                   variant="primary"
-                  className={cn("col-start-1 row-start-1 whitespace-nowrap rounded-r-none", {
-                    "rounded-bl-none": isSaveMenuOpen,
-                  })}
+                  className={cn(
+                    "col-start-1 row-start-1 whitespace-nowrap rounded-e-none rtl:min-w-0",
+                    {
+                      "rounded-es-none": isSaveMenuOpen,
+                    },
+                  )}
                   disabled={!canApply}
                   onClick={props.onApply}
                 >
@@ -208,8 +211,8 @@ export function BuilderHeader(props: BuilderHeaderProps) {
                     <Button
                       variant="primary"
                       className={cn(
-                        "col-start-2 row-start-1 rounded-l-none border-l border-white/25 px-2",
-                        { "rounded-br-none": isSaveMenuOpen },
+                        "col-start-2 row-start-1 rounded-s-none border-s border-white/25 px-2",
+                        { "rounded-ee-none": isSaveMenuOpen },
                       )}
                       disabled={!canSaveDraft}
                       aria-label={t("automationBuilder.header.saveOptions")}
@@ -226,7 +229,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
                     className="min-w-0 rounded-t-none rounded-b-lg border-0 bg-transparent p-0 shadow-none"
                   >
                     <DropdownMenuItem
-                      className="flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-t-none rounded-b-lg border border-input bg-background px-3 text-sm font-medium text-primary-800 outline-none transition-colors hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                      className="flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rtl:whitespace-normal rtl:h-auto rtl:min-h-9 rounded-t-none rounded-b-lg border border-input bg-background px-3 text-sm font-medium text-primary-800 outline-none transition-colors hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
                       disabled={!canSaveDraft}
                       onSelect={props.onSave}
                     >
@@ -276,7 +279,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
           )}
         </div>
       </div>
-      <div className="ml-10 w-[calc(100%-2.5rem)] sm:w-[33vw]">
+      <div className="ms-10 w-[calc(100%-2.5rem)] sm:w-[33vw]">
         {isEditingDescription ? (
           <>
             <Label className="sr-only" htmlFor="automation-description">

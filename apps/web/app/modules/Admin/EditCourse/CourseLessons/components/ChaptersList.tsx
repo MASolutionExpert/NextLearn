@@ -332,7 +332,7 @@ const ChapterCard = ({
               {dragTrigger}
               <hgroup className="flex min-w-0 flex-1 flex-col-reverse">
                 <h3
-                  className={cn("body-base-md break-all", {
+                  className={cn("body-base-md min-w-0 break-words", {
                     "text-neutral-500": isUsingBaseLanguageTitle || isRemovedInReview,
                     "text-neutral-950": !isUsingBaseLanguageTitle && !isRemovedInReview,
                     "line-through": isRemovedInReview,

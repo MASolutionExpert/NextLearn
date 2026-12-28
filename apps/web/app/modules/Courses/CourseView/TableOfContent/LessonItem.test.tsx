@@ -7,11 +7,7 @@ import { renderWith } from "~/utils/testUtils";
 
 import LessonItem from "./LessonItem";
 
-import type { GetCourseResponse } from "~/api/generated-api";
-
-type CourseLesson = GetCourseResponse["data"]["chapters"][number]["lessons"][number] & {
-  hasAccess: boolean;
-};
+import type { Lesson as CourseLesson } from "../CourseChapter";
 
 const { accessState, authState } = vi.hoisted(() => ({
   accessState: {

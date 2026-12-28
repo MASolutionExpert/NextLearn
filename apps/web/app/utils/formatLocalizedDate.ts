@@ -13,5 +13,13 @@ export function formatLocalizedDate(
 
   if (!isValid(parsedDate)) return "—";
 
+  if (language?.split("-")[0] === "fa") {
+    const withTime = /[Hh]|p/.test(pattern);
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      ...(/^HH:mm/.test(pattern) ? {} : { year: "numeric", month: "long", day: "numeric" }),
+      ...(withTime ? { hour: "2-digit", minute: "2-digit", hourCycle: "h23" } : {}),
+      ...(pattern.includes("ss") || pattern.includes("pp") ? { second: "2-digit" } : {}),
+    }).format(parsedDate);
+  }
   return format(parsedDate, pattern, { locale: getDateLocale(language) });
 }

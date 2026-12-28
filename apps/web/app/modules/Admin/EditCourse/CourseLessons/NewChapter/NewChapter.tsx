@@ -69,7 +69,7 @@ const NewChapter = ({
               <span className="text-neutral-600">
                 {t("adminCourseView.curriculum.other.edit")}:{" "}
               </span>
-              <span className="font-bold break-all">{chapter.title}</span>
+              <span className="font-bold min-w-0 break-words">{chapter.title}</span>
             </>
           ) : (
             t("adminCourseView.curriculum.other.create")

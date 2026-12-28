@@ -1,3 +1,4 @@
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { format, formatDistanceToNow } from "date-fns";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -86,7 +87,11 @@ export function ChatMessage({
             <span className="text-sm font-bold text-mds-text">{authorName}</span>
             <span
               className="text-xs text-mds-text-muted"
-              title={format(new Date(message.createdAt), "dd.MM.yyyy HH:mm")}
+              title={
+                i18n?.language === "fa"
+                  ? formatLocalizedDate("fa", new Date(message.createdAt), "dd.MM.yyyy HH:mm")
+                  : format(new Date(message.createdAt), "dd.MM.yyyy HH:mm")
+              }
             >
               {relativeCreatedAt}
             </span>

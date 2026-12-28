@@ -29,6 +29,7 @@ import type { GetCourseResponse } from "~/api/generated-api";
 
 export type Lesson = GetCourseResponse["data"]["chapters"][0]["lessons"][0] & {
   hasAccess: boolean;
+  liveTrainingId?: string | null;
 };
 type Chapter = GetCourseResponse["data"]["chapters"][0] & { lessons: Lesson[] };
 type CourseChapterProps = {

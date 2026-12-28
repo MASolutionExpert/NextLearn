@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { LocalizedDate } from "~/components/LocalizedDate";
 
 import { createSelectColumn, type RowRangeSelection } from "~/components/DataTable";
 import SortButton from "~/components/TableSortButton/TableSortButton";
@@ -57,7 +57,9 @@ export const getCategoriesColumns = ({
       ),
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-neutral-800">
-          {row.original.createdAt && format(new Date(row.original.createdAt), "PP")}
+          {row.original.createdAt && (
+            <LocalizedDate date={new Date(row.original.createdAt)} pattern="PP" />
+          )}
         </span>
       ),
     },

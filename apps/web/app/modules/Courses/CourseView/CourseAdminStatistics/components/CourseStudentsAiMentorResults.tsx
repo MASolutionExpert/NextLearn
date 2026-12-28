@@ -1,4 +1,5 @@
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { format } from "date-fns";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -54,7 +55,7 @@ export function CourseStudentsAiMentorResultsTable({
   onFilterChange,
   course,
 }: CourseStudentsAiMentorResultsTableProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const { hasAccess: canViewStatistics } = usePermissions({
     required: COURSE_STATISTICS_VIEW_PERMISSIONS,
@@ -141,7 +142,9 @@ export function CourseStudentsAiMentorResultsTable({
         ),
         cell: ({ row }) =>
           row.original.lastSession
-            ? format(new Date(row.original.lastSession), "MMM dd, yyyy")
+            ? i18n?.language === "fa"
+              ? formatLocalizedDate("fa", row.original.lastSession, "MMM dd, yyyy")
+              : format(new Date(row.original.lastSession), "MMM dd, yyyy")
             : null,
       },
       {

@@ -1,4 +1,5 @@
-import { format } from "date-fns";
+import { LocalizedDate } from "~/components/LocalizedDate";
+
 import { CheckCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -98,7 +99,9 @@ export function LearningPathEnrollmentTable({
               )}
             </TableCell>
             <TableCell>
-              {user.enrolledAt ? format(new Date(user.enrolledAt), "dd MMM yyyy") : null}
+              {user.enrolledAt ? (
+                <LocalizedDate date={new Date(user.enrolledAt)} pattern="dd MMM yyyy" />
+              ) : null}
             </TableCell>
           </TableRow>
         ))}

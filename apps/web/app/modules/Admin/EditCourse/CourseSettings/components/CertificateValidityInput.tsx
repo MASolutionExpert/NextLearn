@@ -1,3 +1,4 @@
+import { displayDate } from "~/utils/persianCalendar";
 import {
   CERTIFICATE_VALIDITY_TYPES,
   CERTIFICATE_VALIDITY_UNITS,
@@ -130,7 +131,7 @@ export function CertificateValidityInput({
                 <Icon name="Calendar" className="size-4 shrink-0 text-mds-text-muted" />
                 <span className="grow text-start">
                   {isSelectedValidityDateValid
-                    ? format(selectedValidityDate, "PPP", { locale: calendarLocale })
+                    ? displayDate(selectedValidityDate, "PPP", { locale: calendarLocale })
                     : t("adminCourseView.selectDate")}
                 </span>
               </Button>

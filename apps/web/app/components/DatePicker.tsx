@@ -1,3 +1,4 @@
+import { displayDate } from "~/utils/persianCalendar";
 import { format, isValid, parseISO } from "date-fns";
 import { CalendarDays } from "lucide-react";
 import { useState } from "react";
@@ -15,6 +16,8 @@ const DATE_FORMAT = "yyyy-MM-dd";
 
 type DatePickerProps = {
   label: string;
+  id?: string;
+  toYear?: number;
   placeholder: string;
   /** Selected day as `yyyy-MM-dd`. */
   value: string | undefined;
@@ -28,6 +31,8 @@ type DatePickerProps = {
 
 export function DatePicker({
   label,
+  id,
+  toYear,
   placeholder,
   value,
   minDate,
@@ -54,13 +59,16 @@ export function DatePicker({
         <Button
           type="button"
           variant="field"
+          id={id}
           aria-label={label}
           data-testid={testId}
           className={cn("min-w-0", { "text-mds-text-placeholder": !selectedDate }, className)}
         >
           <CalendarDays className="size-4 shrink-0 text-mds-text-muted" aria-hidden="true" />
           <span className="truncate">
-            {selectedDate ? format(selectedDate, "PPP", { locale: calendarLocale }) : placeholder}
+            {selectedDate
+              ? displayDate(selectedDate, "PPP", { locale: calendarLocale })
+              : placeholder}
           </span>
         </Button>
       </PopoverTrigger>
@@ -77,7 +85,7 @@ export function DatePicker({
           }}
           disabled={isOutsideRange}
           fromYear={2000}
-          toYear={new Date().getFullYear() + 1}
+          toYear={toYear ?? new Date().getFullYear() + 1}
           initialFocus
           weekStartsOn={1}
           locale={calendarLocale}

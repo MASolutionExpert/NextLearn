@@ -22,7 +22,7 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, React.ComponentPropsWi
     <ol
       ref={ref}
       className={cn(
-        "flex flex-wrap items-center break-words text-xs font-medium leading-5 text-muted-foreground sm:gap-1",
+        "flex flex-wrap items-center break-words rtl:gap-x-2 rtl:gap-y-2 rtl:text-sm rtl:text-start text-xs font-medium leading-5 text-muted-foreground sm:gap-1",
         className,
       )}
       {...props}
@@ -33,7 +33,14 @@ BreadcrumbList.displayName = "BreadcrumbList";
 
 const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWithoutRef<"li">>(
   ({ className, ...props }, ref) => (
-    <li ref={ref} className={cn("inline-flex items-center gap-1.5", className)} {...props} />
+    <li
+      ref={ref}
+      className={cn(
+        "inline-flex items-center gap-1.5 rtl:max-w-full rtl:first:shrink-0",
+        className,
+      )}
+      {...props}
+    />
   ),
 );
 BreadcrumbItem.displayName = "BreadcrumbItem";

@@ -1,3 +1,4 @@
+import { DatePicker } from "~/components/DatePicker";
 /** Edits the supported course metadata and settings operation payloads. */
 import { Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -27,7 +28,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 
 /** Renders only the supported course metadata and settings fields. */
 export const ProposalCourseFieldsEditor = ({ type, payload, onChange }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   if (type === "course.metadata.update") {
     const outcomes = Array.isArray(payload.learningOutcomes)
       ? payload.learningOutcomes.filter((item): item is string => typeof item === "string")
@@ -215,18 +216,29 @@ export const ProposalCourseFieldsEditor = ({ type, payload, onChange }: Props) =
               </Select>
             </div>
           )}
-          {validity?.type === "fixed_date" && (
-            <Input
-              type="date"
-              value={typeof validity.date === "string" ? validity.date : ""}
-              onChange={(event) =>
-                onChange({
-                  ...payload,
-                  certificateValidity: { ...validity, date: event.target.value },
-                })
-              }
-            />
-          )}
+          {validity?.type === "fixed_date" &&
+            (i18n?.language === "fa" ? (
+              <DatePicker
+                label={t("courseAuthoring.editors.certificateValidity")}
+                placeholder={t("reports.filters.selectDate")}
+                toYear={new Date().getFullYear() + 30}
+                value={typeof validity.date === "string" ? validity.date : ""}
+                onChange={(date) =>
+                  onChange({ ...payload, certificateValidity: { ...validity, date: date ?? "" } })
+                }
+              />
+            ) : (
+              <Input
+                type="date"
+                value={typeof validity.date === "string" ? validity.date : ""}
+                onChange={(event) =>
+                  onChange({
+                    ...payload,
+                    certificateValidity: { ...validity, date: event.target.value },
+                  })
+                }
+              />
+            ))}
         </div>
       )}
       {typeof payload.certificateSignatureAssetId === "string" && (

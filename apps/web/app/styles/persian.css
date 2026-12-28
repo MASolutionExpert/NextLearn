@@ -91,7 +91,7 @@ html:lang(fa)[dir="rtl"]
     th,
     td
   ) {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 html:lang(fa)[dir="rtl"] :is([role="listbox"], [role="menu"]) {
   max-inline-size: calc(100vw - 1.5rem);
@@ -119,4 +119,41 @@ html:lang(fa)[dir="rtl"] [data-mobile-tab-bar] a > span:last-child {
 }
 html:lang(fa)[dir="rtl"] :is([role="dialog"], [role="alertdialog"]) :is(h2, h3) {
   overflow-wrap: anywhere;
+}
+
+/* Keep controls readable without forcing a long identifier to widen the page. */
+html:lang(fa)[dir="rtl"] :is([role="menuitem"], [role="option"], [role="tab"], label, th, td) {
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+html:lang(fa)[dir="rtl"]
+  :is(th, td):not([colspan]):not(:has([role="checkbox"], button:only-child)) {
+  min-inline-size: 5rem;
+}
+html:lang(fa)[dir="rtl"] th {
+  white-space: nowrap;
+}
+html:lang(fa)[dir="rtl"] :is([role="menuitem"], [role="option"], button) > svg {
+  flex-shrink: 0;
+}
+html:lang(fa)[dir="rtl"] :is(button, a):has(> .lucide-arrow-left) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+html:lang(fa)[dir="rtl"] :is(button, a) > .lucide-arrow-left,
+html:lang(fa)[dir="rtl"] ol > li[role="presentation"] > .lucide-chevron-right {
+  scale: -1 1;
+}
+html:lang(fa)[dir="rtl"] .calendar-shell .fc .fc-toolbar-title {
+  font-family: var(--mds-font-text);
+}
+html:lang(fa)[dir="rtl"] .calendar-shell .fc .fc-toolbar-chunk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+html:lang(fa) .calendar-shell .solar-outside .fc-daygrid-day-number {
+  color: var(--neutral-500);
 }
