@@ -52,12 +52,12 @@ const CourseCardPreview = ({
               )}
             </CardHeader>
             <CardContent className="flex flex-col justify-between p-3">
-              <h1 className="break-words text-left font-bold">
+              <h1 className="break-words text-start font-bold">
                 {title || t("adminCourseView.settings.sideSection.other.untitled")}
               </h1>
               <UserProfile data={data} />
               <CourseDescriptionSummary
-                className="description line-clamp-3 break-words text-left text-gray-500"
+                className="description line-clamp-3 break-words text-start text-gray-500"
                 content={
                   description || t("adminCourseView.settings.sideSection.other.noDescription")
                 }

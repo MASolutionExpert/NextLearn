@@ -1,3 +1,6 @@
+import { Direction } from "radix-ui";
+import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { Select, SelectTrigger } from "~/components/ui/select";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -46,4 +49,20 @@ describe("Persian interface", () => {
       "rtl",
     ]);
   });
+});
+it.each(["rtl", "ltr"] as const)("propagates %s to tab and select primitives", (dir) => {
+  const { container } = render(
+    <Direction.Provider dir={dir}>
+      <Tabs defaultValue="one">
+        <TabsList>
+          <TabsTrigger value="one">One</TabsTrigger>
+        </TabsList>
+      </Tabs>
+      <Select>
+        <SelectTrigger>Choose</SelectTrigger>
+      </Select>
+    </Direction.Provider>,
+  );
+  expect(container.firstElementChild?.getAttribute("dir")).toBe(dir);
+  expect(container.querySelector('[role="combobox"]')?.getAttribute("dir")).toBe(dir);
 });

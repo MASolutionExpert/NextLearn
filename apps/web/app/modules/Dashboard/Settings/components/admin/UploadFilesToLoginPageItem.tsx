@@ -35,7 +35,7 @@ export const UploadFilesToLoginPageItem = ({
           <button
             type="button"
             onClick={() => onPreview(resource)}
-            className="body-base-md block w-full truncate text-left text-neutral-900 underline-offset-2 hover:underline"
+            className="body-base-md block w-full truncate text-start text-neutral-900 underline-offset-2 hover:underline"
             data-testid={SETTINGS_PAGE_HANDLES.loginPageFilePreview(resource.name)}
           >
             {resource.name}

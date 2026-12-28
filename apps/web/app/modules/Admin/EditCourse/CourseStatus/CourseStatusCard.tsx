@@ -32,7 +32,7 @@ const CourseStatusCard = ({
     <button
       data-testid={COURSE_STATUS_HANDLES.statusCard(id)}
       className={cn(
-        "flex w-full cursor-pointer items-start gap-x-4 rounded-md border px-6 py-4 text-left",
+        "flex w-full cursor-pointer items-start gap-x-4 rounded-md border px-6 py-4 text-start",
         {
           "items-center gap-3 rounded-lg border-neutral-300 p-4 transition-colors hover:border-primary-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500":
             isSettingsVariant,

@@ -222,7 +222,7 @@ export function UserCreationForm({
                       autoComplete="off"
                       maxLength={10}
                       required
-                      className="text-left"
+                      className="text-start"
                       {...field}
                     />
                   </FormControl>
@@ -244,7 +244,7 @@ export function UserCreationForm({
                       <Input
                         id={name}
                         dir="ltr"
-                        className="text-left"
+                        className="text-start"
                         type={name === "phone" ? "tel" : "password"}
                         autoComplete={name === "phone" ? "tel" : "new-password"}
                         required={name === "phone"}

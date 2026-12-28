@@ -58,7 +58,15 @@ export const Pagination = ({
   onItemsPerPageChange,
   testIds,
 }: PaginationProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const fa = i18n?.language?.split("-")[0] === "fa";
+  const display = (n: number) => (fa ? n.toLocaleString("fa-IR") : n);
+  const summary = () =>
+    t("pagination.showing", {
+      startItem: display(startItem),
+      endItem: display(endItem),
+      totalItems: display(totalItems),
+    });
 
   const totalPages = overrideTotalPages ?? Math.ceil(totalItems / itemsPerPage);
   const startItem = startItemOverride ?? (currentPage - 1) * itemsPerPage + 1;
@@ -161,9 +169,7 @@ export const Pagination = ({
   if (variant === PAGINATION_VARIANTS.COMPACT) {
     return (
       <div className={cn("flex items-center justify-between gap-2", className)}>
-        <div className="body-sm text-neutral-800">
-          {t("pagination.showing", { startItem, endItem, totalItems })}
-        </div>
+        <div className="body-sm text-neutral-800">{summary()}</div>
         <div className="flex items-center gap-1">
           <Button
             data-testid={testIds?.previous}
@@ -174,7 +180,7 @@ export const Pagination = ({
             disabled={currentPage <= 1}
             aria-label={t("pagination.previous")}
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-4 rtl:rotate-180" />
           </Button>
           <Button
             data-testid={testIds?.next}
@@ -185,7 +191,7 @@ export const Pagination = ({
             disabled={currentPage >= totalPages}
             aria-label={t("pagination.next")}
           >
-            <ChevronRight className="size-4" />
+            <ChevronRight className="size-4 rtl:rotate-180" />
           </Button>
         </div>
       </div>
@@ -193,11 +199,14 @@ export const Pagination = ({
   }
 
   return (
-    <div className={cn("px-4 py-2.5 flex items-center justify-between", className)}>
+    <div
+      className={cn(
+        "px-4 py-2.5 flex items-center justify-between rtl:flex-wrap rtl:gap-y-2 rtl:gap-x-3",
+        className,
+      )}
+    >
       <div className="flex items-center gap-2">
-        <div className="body-sm text-neutral-800">
-          {t("pagination.showing", { startItem, endItem, totalItems })}
-        </div>
+        <div className="body-sm text-neutral-800">{summary()}</div>
         {canChangeItemsPerPage && (
           <Select value={String(itemsPerPage)} onValueChange={handleItemsPerPageChange}>
             <SelectTrigger
@@ -209,18 +218,18 @@ export const Pagination = ({
             <SelectContent>
               {itemsPerPageOptions.map((option) => (
                 <SelectItem
-                  key={option}
+                  key={display(option)}
                   value={String(option)}
                   data-testid={testIds?.itemsPerPageOption?.(option)}
                 >
-                  {option}
+                  {display(option)}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         )}
       </div>
-      <div className="flex items-center space-x-2">
+      <div className="flex items-center gap-2 rtl:flex-wrap rtl:gap-1">
         <Button
           data-testid={testIds?.previous}
           variant="ghost"

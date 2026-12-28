@@ -1,3 +1,4 @@
+import { Direction } from "radix-ui";
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
 import { cn } from "~/lib/utils";
 
@@ -28,6 +29,7 @@ export function NavigationMenuButton({
   hideLabel = false,
   showTooltip = false,
 }: NavigationMenuButtonProps) {
+  const direction = Direction.useDirection();
   return (
     <li key={item.label} className={wrapperClassName}>
       <Tooltip>
@@ -48,7 +50,7 @@ export function NavigationMenuButton({
           </button>
         </TooltipTrigger>
         <TooltipContent
-          side="right"
+          side={direction === "rtl" ? "left" : "right"}
           className={cn("bg-neutral-950 capitalize text-white", {
             hidden: !showTooltip,
           })}

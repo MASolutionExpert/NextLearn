@@ -45,7 +45,7 @@ export function DirectorySyncConnectionDetails({
         value="connection-details"
         className="overflow-hidden rounded-lg border border-neutral-200"
       >
-        <AccordionTrigger className="gap-3 px-4 py-3 text-left hover:no-underline">
+        <AccordionTrigger className="gap-3 px-4 py-3 text-start hover:no-underline">
           <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-neutral-900">
             <CheckCircle2 className="size-4 shrink-0 text-success-700" aria-hidden="true" />
             <span className="truncate">

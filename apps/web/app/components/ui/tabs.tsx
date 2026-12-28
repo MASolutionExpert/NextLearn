@@ -1,11 +1,20 @@
 "use client";
 
+import { Direction } from "radix-ui";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import * as React from "react";
 
 import { cn } from "~/lib/utils";
 
-const Tabs = TabsPrimitive.Root;
+// Bridge the app direction to primitives using a different Radix context.
+const Tabs = React.forwardRef<
+  React.ElementRef<typeof TabsPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>
+>(({ dir, ...props }, ref) => {
+  const direction = Direction.useDirection(dir);
+  return <TabsPrimitive.Root {...props} dir={direction} ref={ref} />;
+});
+Tabs.displayName = TabsPrimitive.Root.displayName;
 
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,

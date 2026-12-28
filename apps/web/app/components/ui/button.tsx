@@ -68,7 +68,7 @@ const buttonVariantStyles = cva(
         // Looks like a text field: date pickers and other popover triggers that hold a value.
         field: cn(
           designSystemFieldClassName,
-          "justify-start gap-mds-8 text-left font-mds-text font-normal",
+          "justify-start gap-mds-8 text-start font-mds-text font-normal",
         ),
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",

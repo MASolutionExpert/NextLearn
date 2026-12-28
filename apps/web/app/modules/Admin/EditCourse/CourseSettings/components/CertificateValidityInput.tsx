@@ -128,7 +128,7 @@ export function CertificateValidityInput({
                 })}
               >
                 <Icon name="Calendar" className="size-4 shrink-0 text-mds-text-muted" />
-                <span className="grow text-left">
+                <span className="grow text-start">
                   {isSelectedValidityDateValid
                     ? format(selectedValidityDate, "PPP", { locale: calendarLocale })
                     : t("adminCourseView.selectDate")}

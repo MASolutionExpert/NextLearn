@@ -56,7 +56,7 @@ export const InviteOnlyRegistration = ({
             onCheckedChange={toggleSwitch}
             data-testid={SETTINGS_PAGE_HANDLES.INVITE_ONLY_REGISTRATION_SWITCH}
           />
-          <span className="flex-1 text-left details">
+          <span className="flex-1 text-start details">
             {t("inviteOnlyRegistrationView.switch.enabled")}
           </span>
         </div>

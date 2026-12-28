@@ -1,5 +1,7 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck - react-day-picker untyped library
+import { Direction } from "radix-ui";
+import { faIR } from "date-fns/locale";
 import { format, getDate } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { createContext, useContext } from "react";
@@ -69,6 +71,7 @@ function Calendar({
   getDayTestId,
   ...props
 }: CalendarProps) {
+  const direction = Direction.useDirection(props.dir);
   const baseClassNames = match(variant)
     .with("streak", () => ({
       table: "flex flex-col items-center",
@@ -89,13 +92,13 @@ function Calendar({
       button_next: cn(
         buttonVariants({
           variant: "outline",
-          className: "absolute right-0 size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+          className: "absolute end-0 size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
         }),
       ),
       button_previous: cn(
         buttonVariants({
           variant: "outline",
-          className: "absolute left-0 size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+          className: "absolute start-0 size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
         }),
       ),
       nav: "flex items-start justify-between absolute w-full",
@@ -125,7 +128,7 @@ function Calendar({
       caption_dropdowns:
         "order-2 flex items-center justify-center gap-mds-8 [&_label]:sr-only [&_span]:sr-only",
       dropdown:
-        "h-9 cursor-pointer appearance-none rounded-mds-field border border-mds-border-strong bg-mds-bg-field bg-mds-select-chevron bg-[length:16px] bg-[position:right_10px_center] bg-no-repeat pl-mds-12 pr-mds-32 text-sm font-semibold text-mds-text transition-colors hover:border-mds-text-body focus:border-mds-focus-ring focus:outline-none focus:ring-1 focus:ring-mds-focus-ring",
+        "h-9 cursor-pointer appearance-none rounded-mds-field border border-mds-border-strong bg-mds-bg-field bg-mds-select-chevron bg-[length:16px] bg-[position:right_10px_center] bg-no-repeat ps-mds-12 pe-mds-32 rtl:bg-[position:left_10px_center] text-sm font-semibold text-mds-text transition-colors hover:border-mds-text-body focus:border-mds-focus-ring focus:outline-none focus:ring-1 focus:ring-mds-focus-ring",
       dropdown_month: "order-2 w-auto",
       dropdown_year: "order-1 w-auto",
       dropdown_icon: "hidden",
@@ -140,7 +143,6 @@ function Calendar({
       nav_button_previous: "order-1",
       nav_button_next: "order-3",
       table: "w-full border-collapse",
-      head_row: "flex",
       head_row: "flex pb-mds-8",
       head_cell:
         "flex-1 text-center font-mds-display text-xs font-semibold uppercase tracking-[var(--mds-text-label-tracking)] text-mds-text-muted",
@@ -177,6 +179,7 @@ function Calendar({
   return (
     <DayTestIdContext.Provider value={getDayTestId}>
       <DayPicker
+        {...(direction === "rtl" ? { dir: direction, locale: faIR, weekStartsOn: 6 } : {})}
         showOutsideDays={showOutsideDays}
         className={cn("w-min max-w-[320px] md:w-full", className)}
         classNames={{

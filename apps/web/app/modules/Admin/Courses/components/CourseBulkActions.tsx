@@ -371,7 +371,7 @@ export const CourseBulkActions = ({
   return (
     <div
       className={cn(
-        "ml-auto flex items-center gap-x-2 px-4 py-2",
+        "ms-auto flex items-center gap-x-2 px-4 py-2",
         {
           "flex items-center justify-end gap-2 p-0 text-right": rowAction,
         },

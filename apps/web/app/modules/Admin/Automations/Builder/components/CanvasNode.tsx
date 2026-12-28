@@ -136,7 +136,7 @@ export function CanvasNode(props: CanvasNodeProps) {
             <div ref={setNodeRef} className="flex items-center gap-2 pr-3">
               <button
                 type="button"
-                className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                 onClick={() => onSelect(node.id)}
               >
                 <span

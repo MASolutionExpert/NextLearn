@@ -97,7 +97,7 @@ export const AiJudgeCriterionEditor = ({
       <div className="relative hover:bg-neutral-50">
         <AccordionTrigger
           data-testid={`curriculum-ai-mentor-judge-criterion-${criterionIndex}-toggle`}
-          className="group w-full min-w-0 gap-3 py-3 pl-4 pr-3 text-left"
+          className="group w-full min-w-0 gap-3 py-3 pl-4 pr-3 text-start"
         >
           <span className="flex min-w-0 flex-1 items-center gap-3 pr-16">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-semibold text-primary-700">
@@ -122,7 +122,7 @@ export const AiJudgeCriterionEditor = ({
                 : t("adminCourseView.curriculum.lesson.aiJudge.needsDetails")}
             </span>
           </span>
-          <ChevronDown className="ml-auto size-4 shrink-0 text-neutral-500 transition-transform group-data-[state=open]:rotate-180" />
+          <ChevronDown className="ms-auto size-4 shrink-0 text-neutral-500 transition-transform group-data-[state=open]:rotate-180" />
         </AccordionTrigger>
         <Tooltip>
           <TooltipTrigger asChild>

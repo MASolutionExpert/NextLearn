@@ -334,7 +334,7 @@ const User = () => {
                           <Input
                             id={field}
                             dir="ltr"
-                            className="text-left"
+                            className="text-start"
                             type={
                               field === "password" ? "password" : field === "phone" ? "tel" : "text"
                             }

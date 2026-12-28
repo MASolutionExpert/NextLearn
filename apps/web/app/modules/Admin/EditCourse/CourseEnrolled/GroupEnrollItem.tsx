@@ -210,7 +210,7 @@ export const GroupEnrollItem = ({ index, id, name, usersCount, isGroupEnrolled }
                               disabled={isGroupEnrolled}
                             >
                               <Icon name="Calendar" className="size-4 text-neutral-500" />
-                              <span className="grow text-left">
+                              <span className="grow text-start">
                                 {field.value && isValid(parseISO(field.value))
                                   ? format(parseISO(field.value), "PPP", {
                                       locale: calendarLocale,

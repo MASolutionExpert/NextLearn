@@ -1,3 +1,4 @@
+import { Direction } from "radix-ui";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import * as React from "react";
@@ -7,7 +8,11 @@ import { cn } from "~/lib/utils";
 
 import type { FieldSize } from "~/components/ui/input";
 
-const Select = SelectPrimitive.Root;
+// Bridge the app direction to primitives using a different Radix context.
+const Select = ({ dir, ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) => {
+  const direction = Direction.useDirection(dir);
+  return <SelectPrimitive.Root {...props} dir={direction} />;
+};
 
 const SelectGroup = SelectPrimitive.Group;
 

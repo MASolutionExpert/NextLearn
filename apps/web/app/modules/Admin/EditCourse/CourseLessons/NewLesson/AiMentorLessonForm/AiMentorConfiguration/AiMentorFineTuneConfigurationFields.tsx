@@ -39,7 +39,7 @@ export const AiMentorFineTuneConfigurationFields = ({
         aria-expanded={isOpen}
         aria-controls={contentId}
         onClick={() => onOpenChange(!isOpen)}
-        className="flex w-full cursor-pointer items-center justify-between rounded-lg px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        className="flex w-full cursor-pointer items-center justify-between rounded-lg px-4 py-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
       >
         <span className="flex items-center gap-3">
           <SlidersHorizontal className="size-4 text-neutral-500" />

@@ -50,7 +50,7 @@ export const AiJudgeConfigurationDialogFooter = ({
             >
               <Icon name="WandSparkles" className="size-4 text-primary-700" />
               {t("adminCourseView.curriculum.lesson.aiJudge.aiAssistance")}
-              <ChevronDown className="ml-auto size-4 text-neutral-500 sm:ml-1" aria-hidden />
+              <ChevronDown className="ms-auto size-4 text-neutral-500 sm:ml-1" aria-hidden />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-64 rounded-lg bg-white p-1.5">

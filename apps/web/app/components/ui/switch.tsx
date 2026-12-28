@@ -25,8 +25,10 @@ const Switch = React.forwardRef<
       className={cn(
         "pointer-events-none block rounded-full bg-background ring-0 transition-transform data-[state=unchecked]:translate-x-0",
         {
-          "size-5 shadow-lg data-[state=checked]:translate-x-5": size === "default",
-          "size-3.5 shadow-sm data-[state=checked]:translate-x-4": size === "sm",
+          "size-5 shadow-lg data-[state=checked]:translate-x-5 rtl:data-[state=checked]:-translate-x-5":
+            size === "default",
+          "size-3.5 shadow-sm data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4":
+            size === "sm",
         },
       )}
     />

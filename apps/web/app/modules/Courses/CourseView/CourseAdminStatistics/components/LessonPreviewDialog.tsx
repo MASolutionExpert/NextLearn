@@ -134,7 +134,7 @@ export default function LessonPreviewDialog({
       {isAiMentorLesson && (
         <Dialog open={showTaskDialog} onOpenChange={setShowTaskDialog}>
           <DialogContent className="flex max-h-[82vh] max-w-2xl flex-col gap-0 overflow-hidden p-0">
-            <DialogHeader className="border-b border-neutral-100 px-6 py-4 text-left">
+            <DialogHeader className="border-b border-neutral-100 px-6 py-4 text-start">
               <DialogTitle className="text-lg font-semibold text-neutral-950">
                 {t("studentCourseView.lesson.aiMentorLesson.taskButton")}
               </DialogTitle>
@@ -143,7 +143,7 @@ export default function LessonPreviewDialog({
               </DialogDescription>
             </DialogHeader>
             <div className="min-h-0 px-6 py-5">
-              <div className="max-h-[62vh] overflow-y-auto pr-2 text-left text-sm leading-relaxed text-neutral-800">
+              <div className="max-h-[62vh] overflow-y-auto pr-2 text-start text-sm leading-relaxed text-neutral-800">
                 {hasTaskDescription ? (
                   <Viewer content={lesson.description ?? ""} style="prose" />
                 ) : (

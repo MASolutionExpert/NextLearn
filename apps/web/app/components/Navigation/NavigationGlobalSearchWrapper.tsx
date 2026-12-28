@@ -177,20 +177,20 @@ export const NavigationGlobalSearchWrapper = ({
           className={cn(
             "grid size-mds-40 place-items-center rounded-mds-highlight border border-mds-border bg-mds-bg-surface text-mds-text-secondary transition-colors hover:text-mds-text",
             // At 2xl this is the top bar search: the design system field look.
-            "2xl:flex 2xl:h-mds-control-height-sm 2xl:w-full 2xl:items-center 2xl:justify-start 2xl:rounded-mds-highlight 2xl:border 2xl:border-mds-border 2xl:bg-mds-bg-field 2xl:py-0 2xl:pl-10 2xl:pr-16 2xl:text-mds-text-placeholder 2xl:hover:border-mds-border-strong 2xl:hover:text-mds-text-placeholder",
+            "2xl:flex 2xl:h-mds-control-height-sm 2xl:w-full 2xl:items-center 2xl:justify-start 2xl:rounded-mds-highlight 2xl:border 2xl:border-mds-border 2xl:bg-mds-bg-field 2xl:py-0 2xl:ps-10 2xl:pe-16 2xl:text-mds-text-placeholder 2xl:hover:border-mds-border-strong 2xl:hover:text-mds-text-placeholder",
           )}
         >
           <Search
             strokeWidth={2}
-            className="size-mds-icon-md transition-colors 2xl:absolute 2xl:left-mds-12 2xl:top-1/2 2xl:size-mds-icon-sm 2xl:-translate-y-1/2 2xl:transform 2xl:text-mds-text-muted"
+            className="size-mds-icon-md transition-colors 2xl:absolute 2xl:start-mds-12 2xl:top-1/2 2xl:size-mds-icon-sm 2xl:-translate-y-1/2 2xl:transform 2xl:text-mds-text-muted"
           />
           <span className="hidden w-full truncate text-start text-mds-body-sm text-current transition-colors 2xl:inline-block">
             {t("globalSearch.search")}
           </span>
           {isMac ? (
-            <GlobalSearchMac className="absolute right-mds-8 top-1/2 hidden -translate-y-1/2 transform 2xl:block" />
+            <GlobalSearchMac className="absolute end-mds-8 top-1/2 hidden -translate-y-1/2 transform 2xl:block" />
           ) : (
-            <GlobalSearchWin className="absolute right-mds-8 top-1/2 hidden -translate-y-1/2 transform 2xl:block" />
+            <GlobalSearchWin className="absolute end-mds-8 top-1/2 hidden -translate-y-1/2 transform 2xl:block" />
           )}
         </button>
       )}
@@ -220,7 +220,7 @@ export const NavigationGlobalSearchWrapper = ({
               leadingIcon={
                 isAiMode ? (
                   <Sparkles
-                    className="absolute left-2 top-1/2 size-5 -translate-y-1/2 text-primary-600"
+                    className="absolute start-2 top-1/2 size-5 -translate-y-1/2 text-primary-600"
                     strokeWidth={1.75}
                     aria-hidden
                   />
@@ -244,7 +244,7 @@ export const NavigationGlobalSearchWrapper = ({
               }
               wrapperClassName="w-full max-w-none"
               className={cn(
-                "!max-w-none pr-10",
+                "!max-w-none pe-10",
                 isAiMode && "border-primary-200 focus:border-primary-500",
               )}
             />

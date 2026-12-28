@@ -206,7 +206,7 @@ const CourseCertificateSetting = ({
               type="button"
               variant="outline"
               size="sm"
-              className="ml-auto"
+              className="ms-auto"
               disabled={isCertificateControlsDisabled}
               onClick={() => setIsPreviewOpen(true)}
             >

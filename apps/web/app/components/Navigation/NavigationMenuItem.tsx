@@ -1,3 +1,4 @@
+import { Direction } from "radix-ui";
 import { NavLink } from "@remix-run/react";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
@@ -26,6 +27,7 @@ export function NavigationMenuItem({
   showLabel = true,
   showTooltip = false,
 }: NavigationMenuItemProps) {
+  const direction = Direction.useDirection();
   if (item.disabled) return null;
   return (
     <li key={item.label} className={className}>
@@ -64,7 +66,7 @@ export function NavigationMenuItem({
           </div>
         </TooltipTrigger>
         <TooltipContent
-          side="right"
+          side={direction === "rtl" ? "left" : "right"}
           className={cn("bg-neutral-950 capitalize text-white", {
             hidden: !showTooltip,
           })}

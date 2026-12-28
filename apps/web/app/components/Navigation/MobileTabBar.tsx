@@ -141,7 +141,7 @@ export function MobileTabBar() {
                     {Boolean(badgeCount) && (
                       <span
                         data-testid={NAVIGATION_HANDLES.TAB_BAR_ALERTS_BADGE}
-                        className="absolute -top-mds-4 right-mds-4 min-w-mds-16 rounded-full bg-error-500 px-mds-4 text-center text-mds-button-sm font-semibold leading-4 text-white"
+                        className="absolute -top-mds-4 end-mds-4 min-w-mds-16 rounded-full bg-error-500 px-mds-4 text-center text-mds-button-sm font-semibold leading-4 text-white"
                       >
                         {Math.min(badgeCount ?? 0, MAX_BADGE_COUNT)}
                       </span>

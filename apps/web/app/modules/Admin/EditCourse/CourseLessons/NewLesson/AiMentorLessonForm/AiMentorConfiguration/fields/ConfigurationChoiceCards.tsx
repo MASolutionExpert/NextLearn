@@ -97,7 +97,7 @@ export const ConfigurationChoiceCards = <TValue extends string>({
                         choice.value,
                       )}
                       value={choice.value}
-                      className="ml-auto mt-0.5 shrink-0"
+                      className="ms-auto mt-0.5 shrink-0"
                     />
                   </label>
                 );

@@ -102,7 +102,7 @@ export default function RoleBasedMFAEnforcementSwitch({
                   onCheckedChange={() => toggleRoleSwitch(role)}
                   data-testid={SETTINGS_PAGE_HANDLES.mfaRoleSwitch(role)}
                 />
-                <span className="flex-1 text-left details">
+                <span className="flex-1 text-start details">
                   {t("MFAEnforcementView.switch.enabled")}
                 </span>
               </div>

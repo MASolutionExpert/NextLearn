@@ -61,7 +61,7 @@ export const GlobalSearchResultRow = ({
           <span className="flex min-w-0 max-w-[45%] items-center justify-end gap-1.5 overflow-hidden whitespace-nowrap details text-neutral-800">
             {meta && (
               <>
-                <span className="min-w-0 truncate [&>svg]:mr-1 [&>svg]:inline [&>svg]:align-[-2px]">
+                <span className="min-w-0 truncate [&>svg]:me-1 [&>svg]:inline [&>svg]:align-[-2px]">
                   {meta}
                 </span>
                 {typeLabel && (

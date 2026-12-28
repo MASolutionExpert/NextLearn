@@ -1,10 +1,18 @@
+import { Direction } from "radix-ui";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "~/lib/utils";
 
-const DropdownMenu = DropdownMenuPrimitive.Root;
+// Bridge the app direction to primitives using a different Radix context.
+const DropdownMenu = ({
+  dir,
+  ...props
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) => {
+  const direction = Direction.useDirection(dir);
+  return <DropdownMenuPrimitive.Root {...props} dir={direction} />;
+};
 
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 

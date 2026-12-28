@@ -231,7 +231,7 @@ export const GlobalSearchContent = ({
           <div key={titleWidth} className="flex items-center gap-2.5 px-2.5 py-2">
             <Skeleton className="size-5 shrink-0 rounded" />
             <Skeleton className={cn("h-3.5 rounded-full", titleWidth)} />
-            <Skeleton className={cn("ml-auto h-3 rounded-full", SKELETON_META_WIDTHS[index])} />
+            <Skeleton className={cn("ms-auto h-3 rounded-full", SKELETON_META_WIDTHS[index])} />
           </div>
         ))}
       </div>
@@ -270,7 +270,7 @@ export const GlobalSearchContent = ({
           key={key}
           data-search-index={index}
           // Children hang off a guide line aligned with the course icon.
-          className={cn(depth === 1 && "ml-5 border-l border-neutral-200 pl-1.5")}
+          className={cn(depth === 1 && "ms-5 border-s border-neutral-200 ps-1.5")}
         >
           <div className={cn("rounded-md", isActive && "bg-primary-50")}>{render(isActive)}</div>
         </li>

@@ -118,7 +118,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
               disabled={props.readonly}
               onClick={() => setIsEditingName(true)}
               aria-label={t("automations.name")}
-              className="group flex h-8 min-w-0 w-full max-w-full items-center gap-2 rounded border border-transparent px-2 sm:w-[33vw] text-left text-base font-semibold hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
+              className="group flex h-8 min-w-0 w-full max-w-full items-center gap-2 rounded border border-transparent px-2 sm:w-[33vw] text-start text-base font-semibold hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
             >
               <span className="truncate">{props.name || t("automations.name")}</span>
               {!props.readonly && (
@@ -130,7 +130,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
             </button>
           )}
         </div>
-        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-3">
+        <div className="ms-auto flex max-w-full flex-wrap items-center justify-end gap-3">
           {props.creatorEntry}
           {!props.live && (props.hasUnsavedChanges || props.hasUnappliedChanges) && (
             <span
@@ -304,7 +304,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
             disabled={props.readonly}
             onClick={() => setIsEditingDescription(true)}
             aria-label={t("automations.descriptionLabel")}
-            className="group flex h-5 w-full items-center gap-2 rounded border border-transparent px-2 text-left text-xs leading-none text-neutral-500 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
+            className="group flex h-5 w-full items-center gap-2 rounded border border-transparent px-2 text-start text-xs leading-none text-neutral-500 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
           >
             <span className="truncate">
               {props.description || t("automations.descriptionLabel")}

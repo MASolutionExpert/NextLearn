@@ -43,7 +43,7 @@ export function BranchVariables({
             type="button"
             aria-label={label}
             className={cn(
-              "flex w-full min-h-8 min-w-0 text-left items-center gap-2 bg-transparent px-4 py-2 outline-none hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-ring",
+              "flex w-full min-h-8 min-w-0 text-start items-center gap-2 bg-transparent px-4 py-2 outline-none hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-ring",
               { "text-neutral-500": unavailable },
             )}
           >
@@ -82,7 +82,7 @@ export function BranchVariables({
             <TableRow className="border-y bg-neutral-50 hover:bg-neutral-50">
               <th
                 scope="rowgroup"
-                className="px-4 py-2 text-left text-xs font-medium text-neutral-500"
+                className="px-4 py-2 text-start text-xs font-medium text-neutral-500"
               >
                 {t(`automationBuilder.branchVariables.${group.key}`)}
               </th>

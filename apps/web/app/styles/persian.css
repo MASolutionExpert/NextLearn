@@ -53,3 +53,70 @@ html[dir="rtl"]
   :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-arrow-left, .lucide-arrow-right) {
   scale: -1 1;
 }
+
+/* Persian joining and diacritics need natural spacing, including in portals. */
+html:lang(fa)[dir="rtl"]
+  :where(
+    nav,
+    aside,
+    [role="menu"],
+    [role="dialog"],
+    [role="listbox"],
+    [role="tablist"],
+    table,
+    button,
+    label,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+  ),
+html:lang(fa)[dir="rtl"] :is([class*="tracking-"], [class*="font-mds-"]) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+html:lang(fa)[dir="rtl"]
+  :where([role="menuitem"], [role="option"], [role="tab"], th, label, [role="dialog"] p) {
+  line-height: 1.75;
+}
+html:lang(fa)[dir="rtl"]
+  :where(
+    [role="menuitem"],
+    [role="option"],
+    [role="dialog"] p,
+    [role="alert"],
+    [role="status"],
+    th,
+    td
+  ) {
+  overflow-wrap: anywhere;
+}
+html:lang(fa)[dir="rtl"] :is([role="listbox"], [role="menu"]) {
+  max-inline-size: calc(100vw - 1.5rem);
+}
+html:lang(fa)[dir="rtl"] [role="tablist"][aria-orientation="horizontal"]:not(.grid) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 0.5rem;
+  scrollbar-width: thin;
+}
+html:lang(fa)[dir="rtl"] [role="tab"] {
+  flex-shrink: 0;
+}
+html:lang(fa)[dir="rtl"] :is(input, textarea):placeholder-shown:not([dir="ltr"]) {
+  direction: rtl;
+  text-align: start;
+}
+html:lang(fa)[dir="rtl"] :is(input, textarea)[dir="ltr"]::placeholder {
+  unicode-bidi: plaintext;
+}
+html:lang(fa)[dir="rtl"] [data-mobile-tab-bar] a > span:last-child {
+  font-size: clamp(0.6875rem, 3vw, 0.8125rem);
+  line-height: 1.65;
+}
+html:lang(fa)[dir="rtl"] :is([role="dialog"], [role="alertdialog"]) :is(h2, h3) {
+  overflow-wrap: anywhere;
+}

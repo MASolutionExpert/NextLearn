@@ -159,12 +159,13 @@ export function CertificateResetDialog({
           {resetScope === CERTIFICATE_RESET_SCOPES.USERS && (
             <div className="space-y-5 pt-2 pb-1">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" />
+                <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" />
                 <Input
                   value={usersSearch}
                   onChange={(event) => onUsersSearchChange(event.target.value)}
                   placeholder={t("adminCourseView.settings.other.resetUsersSearchPlaceholder")}
-                  className="pl-9"
+                  dir={undefined}
+                  className="ps-9"
                 />
               </div>
 

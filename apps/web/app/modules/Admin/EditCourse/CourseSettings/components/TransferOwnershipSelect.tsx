@@ -46,7 +46,7 @@ const TransferOwnershipSelect = ({
             value={user.id}
             key={user.id}
           >
-            <div className="flex flex-col items-start text-left">
+            <div className="flex flex-col items-start text-start">
               <span className="font-medium">{user.name}</span>
               <span className="text-xs text-neutral-500">{user.email}</span>
             </div>

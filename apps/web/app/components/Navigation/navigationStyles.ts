@@ -28,7 +28,7 @@ export const navigationItemIconClassName = (isActive = false) =>
 
 // Section names: a static heading, or the accordion toggle of a collapsible section.
 export const navigationSectionHeadingClassName = cn(
-  "flex h-mds-24 w-full items-center justify-between rounded-mds-highlight px-mds-16 mt-mds-16 mb-mds-4 text-left",
+  "flex h-mds-24 w-full items-center justify-between rounded-mds-highlight px-mds-16 mt-mds-16 mb-mds-4 text-start",
   "font-mds-display text-mds-button-sm font-semibold uppercase tracking-[var(--mds-text-label-tracking)]",
   "text-mds-text-muted",
 );

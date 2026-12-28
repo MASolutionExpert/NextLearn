@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { cn } from "~/lib/utils";
 
 import { Button } from "../ui/button";
@@ -17,9 +18,11 @@ export const PaginationButton = ({
   text,
   testId,
 }: PaginationButtonProps) => {
+  const { i18n } = useTranslation();
   return (
     <Button
       key={page}
+      aria-current={page === currentPage ? "page" : undefined}
       data-testid={testId}
       variant="ghost"
       size="sm"
@@ -32,7 +35,7 @@ export const PaginationButton = ({
       )}
       onClick={() => onPageChange(page)}
     >
-      {text ?? page}
+      {text ?? (i18n?.language?.split("-")[0] === "fa" ? page.toLocaleString("fa-IR") : page)}
     </Button>
   );
 };

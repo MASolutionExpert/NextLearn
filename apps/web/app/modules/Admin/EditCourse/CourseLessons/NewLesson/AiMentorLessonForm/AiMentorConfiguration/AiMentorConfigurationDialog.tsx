@@ -237,7 +237,7 @@ export const AiMentorConfigurationDialog = ({
           overlayClassName="z-[60] bg-neutral-950 opacity-40"
           className="z-[70] !max-w-md"
         >
-          <AlertDialogHeader className="text-left">
+          <AlertDialogHeader className="text-start">
             <AlertDialogTitle>
               {t("adminCourseView.curriculum.lesson.aiMentorConfiguration.typeChange.title")}
             </AlertDialogTitle>
