@@ -43974,6 +43974,39 @@ export interface QuizReportResponse {
   };
 }
 
+export interface LearningSourcesResponse {
+  data: {
+    moodle: {
+      address: string;
+      identifier: string;
+    } | null;
+    defender: {
+      address: string;
+      identifier: string;
+    } | null;
+  };
+}
+
+export interface UpdateLearningSourceBody {
+  provider: "moodle" | "defender";
+  action: "connect" | "refresh" | "disconnect";
+  /** @maxLength 1024 */
+  address?: string;
+  /** @maxLength 1024 */
+  identifier?: string;
+  /** @maxLength 4096 */
+  secret?: string;
+}
+
+export interface UpdateLearningSourceResponse {
+  data: {
+    items: {
+      title: string;
+      detail: string;
+    }[];
+  };
+}
+
 import type {
   AxiosInstance,
   AxiosRequestConfig,
@@ -57630,6 +57663,39 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/api/course/${courseId}/statistics/quiz-report/${lessonId}`,
         method: "GET",
         query: query,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerLearningSources
+     * @request GET:/api/env/learning-sources
+     */
+    envControllerLearningSources: (params: RequestParams = {}) =>
+      this.request<LearningSourcesResponse, any>({
+        path: `/api/env/learning-sources`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name EnvControllerUpdateLearningSource
+     * @request POST:/api/env/learning-sources
+     */
+    envControllerUpdateLearningSource: (
+      data: UpdateLearningSourceBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<UpdateLearningSourceResponse, any>({
+        path: `/api/env/learning-sources`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

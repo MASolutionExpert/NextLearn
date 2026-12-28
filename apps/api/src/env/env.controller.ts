@@ -45,6 +45,14 @@ import { LoginMethodsService } from "src/env/services/login-methods.service";
 import { CONFERENCE_KEY, conferenceInput, conferenceView, type Conference } from "./conference";
 import { MailSettingsService } from "./services/mail-settings.service";
 import { mailInput, mailView, mailResult, type MailInput } from "./mail.schema";
+import {
+  sourceView,
+  sourceInput,
+  sourceResult,
+  sourceSettings,
+  updateSource,
+  type SourceInput,
+} from "./learning-sources";
 @Controller("env")
 @UseGuards(PermissionsGuard)
 export class EnvController {
@@ -246,6 +254,23 @@ export class EnvController {
     return new BaseResponse(await this.mail.test(data));
   }
 
+  @Get("learning-sources")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({ response: baseResponse(sourceView) })
+  async learningSources() {
+    return new BaseResponse(await sourceSettings(this.envService));
+  }
+
+  @Post("learning-sources")
+  @RequirePermission(PERMISSIONS.ENV_MANAGE)
+  @Validate({
+    request: [{ type: "body", schema: sourceInput }],
+    response: baseResponse(sourceResult),
+  })
+  async updateLearningSource(@Body() input: SourceInput, @CurrentUser() actor: CurrentUserType) {
+    return new BaseResponse(await updateSource(this.envService, input, actor));
+  }
+
   @Get(":envName")
   @RequirePermission(PERMISSIONS.ENV_MANAGE)
   @Validate({
@@ -253,7 +278,13 @@ export class EnvController {
     response: baseResponse(getEnvResponseSchema),
   })
   async getEnvKey(@Param("envName") envName: string) {
-    if (envName === SMS_KEY || envName === CONFERENCE_KEY || envName === "TENANT_MAIL_TRANSPORT")
+    if (
+      envName === "TENANT_MOODLE_SOURCE" ||
+      envName === "TENANT_DEFENDER_SOURCE" ||
+      envName === SMS_KEY ||
+      envName === CONFERENCE_KEY ||
+      envName === "TENANT_MAIL_TRANSPORT"
+    )
       throw new NotFoundException();
     return new BaseResponse(await this.envService.getEnv(envName));
   }

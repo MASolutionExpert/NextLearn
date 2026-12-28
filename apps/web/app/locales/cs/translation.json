@@ -3009,6 +3009,21 @@
     }
   },
   "adminEnvsView": {
+    "sources": {
+      "url": "Public HTTPS site URL",
+      "framework": "Competency framework ID",
+      "token": "Web service token",
+      "save": "Test and save",
+      "read": "Read saved connection",
+      "remove": "Disconnect",
+      "confirm": "Remove the saved connection and its credentials?",
+      "error": "Unable to verify the service. Check the address, credentials and permissions.",
+      "preview": "Connection verified. Showing up to 25 records.",
+      "empty": "Connection verified. No records returned.",
+      "custom": "Separate custom integration",
+      "moodle": "Read a framework via Moodle REST with core_competency_list_competencies access.",
+      "defender": "Read training names and statuses via Microsoft Graph. Requires AttackSimulation.Read.All application permission and admin consent."
+    },
     "overview": {
       "show": "Zobrazit klíč",
       "hide": "Skrýt klíč",

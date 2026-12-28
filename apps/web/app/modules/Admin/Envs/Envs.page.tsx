@@ -1,3 +1,4 @@
+import { LearningSourceSettings, useLearningSources } from "./LearningSourceSettings";
 import { SmsSettings } from "./SmsSettings";
 import { useSmsSettings } from "~/api/queries/admin/useSmsSettings";
 import { ConfigurationStatus } from "~/modules/Dashboard/Settings/components/admin/ConfigurationStatus";
@@ -272,6 +273,9 @@ const GroupEditor = ({ group, status, missingKeys, active, onClose }: GroupEdito
           </p>
         </div>
       )}
+      {active && (group.id === "competencies" || group.id === "phishingSimulations") && (
+        <LearningSourceSettings provider={group.id === "competencies" ? "moodle" : "defender"} />
+      )}
       {group.id === "sms" ? (
         <SmsSettings />
       ) : group.id === "mail" ? (
@@ -333,6 +337,7 @@ const Envs = () => {
   const { data: mail } = useMailSettings();
   const { data: sms } = useSmsSettings();
   const { data: conference } = useConferenceSettings();
+  const { data: sources } = useLearningSources();
   const groups = ENV_GROUPS.map((group) => {
     const services: readonly string[] = ENV_GROUP_PRESENTATION[group.id].services;
     const knownServices = configuration && [
@@ -347,6 +352,17 @@ const Envs = () => {
       .filter(({ service }) => services.includes(service))
       .flatMap(({ missingKeys }) => missingKeys)
       .filter((key) => (group.secretNames as readonly string[]).includes(key));
+    if (
+      (group.id === "competencies" && sources?.moodle) ||
+      (group.id === "phishingSimulations" && sources?.defender)
+    )
+      return {
+        group,
+        missingKeys: [],
+        configuredCount: 0,
+        caption: group.id === "competencies" ? "Moodle" : "Microsoft Defender",
+        status: ENV_STATUS.CONFIGURED,
+      };
     if (group.id === "sms")
       return {
         group,

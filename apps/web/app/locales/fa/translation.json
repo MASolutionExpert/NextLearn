@@ -1515,20 +1515,20 @@
     "forum": "انجمن"
   },
   "microsoftCalendar": {
-    "title": "Microsoft Calendar",
-    "description": "تقویم چشم انداز اولیه خود را به NextLearn ببرید. چشم انداز منبع حقیقت است.",
+    "title": "تقویم مایکروسافت",
+    "description": "رویدادهای تقویم اصلی Outlook را در NextLearn ببینید. تغییرات را در Outlook انجام دهید.",
     "account": "حساب های متصل",
-    "lastSync": "آخرین همگام سازی موفق",
+    "lastSync": "آخرین همگام‌سازی موفق",
     "status": {
       "disconnected": "عدم اتصال",
-      "syncing": "Syncing",
+      "syncing": "در حال همگام‌سازی",
       "connected": "اتصال",
       "error": "نیاز به توجه",
       "reconnect_required": "Reconnect مورد نیاز"
     },
     "action": {
       "connect": "اتصال Microsoft Calendar",
-      "sync": "Sync در حال حاضر",
+      "sync": "همگام‌سازی اکنون",
       "reconnect": "Reconnect",
       "replace": "استفاده از حساب کاربری دیگر",
       "disconnect": "عدم اتصال",
@@ -1543,18 +1543,18 @@
     },
     "adminApproval": {
       "title": "تایید Microsoft Administrator مورد نیاز",
-      "description": "سازمان شما باید دسترسی تقویمی را قبل از NextLearn تایید کند که می تواند رویدادهای چشم انداز را هماهنگ کند."
+      "description": "برای همگام‌سازی رویدادهای Outlook، ابتدا مدیر سازمان باید دسترسی به تقویم را تأیید کند."
     },
     "disconnect": {
       "title": "تقویم Microsoft را قطع کنید؟",
-      "description": "این امر حوادث چشم انداز وارداتی از NextLearn را حذف می کند. تقویم چشم انداز شما تغییر نمی کند."
+      "description": "رویدادهای واردشده از Outlook از NextLearn حذف می‌شوند. تقویم Outlook شما تغییری نمی‌کند."
     },
     "replace": {
       "title": "یک حساب Microsoft متفاوت را به هم متصل کنید؟",
       "description": "ارتباط برای {{email}} و رویدادهای وارداتی آن قبل از همگام سازی حساب جدید حذف خواهد شد."
     },
     "outbound": {
-      "title": "Sync NextLearn Events",
+      "title": "همگام‌سازی رویدادهای NextLearn",
       "description": "صادرات آموزش های زنده و دوره به دلیل یک تقویم جداگانه NextLearn در Outlook.",
       "reauthorize": "این امر نیازمند مجوز مایکروسافت برای نوشتن رویدادهای تقویمی است.",
       "enable": "امکان صادرات",
@@ -1577,21 +1577,21 @@
     }
   },
   "googleCalendar": {
-    "title": "Google Calendar",
+    "title": "تقویم گوگل",
     "description": "تقویم اولیه Google خود را به NextLearn ببرید. تقویم گوگل همچنان منبع حقیقت است.",
     "account": "حساب های متصل",
-    "lastSync": "آخرین همگام سازی موفق",
+    "lastSync": "آخرین همگام‌سازی موفق",
     "status": {
       "disconnected": "عدم اتصال",
-      "syncing": "Syncing",
+      "syncing": "در حال همگام‌سازی",
       "connected": "اتصال",
       "error": "نیاز به توجه",
       "reconnect_required": "Reconnect مورد نیاز"
     },
     "action": {
-      "connect": "Google Calendar",
-      "sync": "Sync در حال حاضر",
-      "syncCalendar": "Sync Google Calendar",
+      "connect": "تقویم گوگل",
+      "sync": "همگام‌سازی اکنون",
+      "syncCalendar": "همگام‌سازی تقویم گوگل",
       "reconnect": "Reconnect",
       "replace": "استفاده از حساب کاربری دیگر",
       "disconnect": "عدم اتصال",
@@ -1619,7 +1619,7 @@
       "description": "ارتباط برای {{email}} و رویدادهای وارداتی آن قبل از همگام سازی حساب جدید حذف خواهد شد."
     },
     "outbound": {
-      "title": "Sync NextLearn Events",
+      "title": "همگام‌سازی رویدادهای NextLearn",
       "description": "صادرات آموزش های زنده و دوره به دلیل تاریخ جداگانه NextLearn در تقویم گوگل.",
       "calendarDeleted": "تقویم NextLearn در تقویم گوگل حذف شد. دوباره صادرات کنید تا دوباره آن را بازسازی کنید."
     },
@@ -1654,7 +1654,7 @@
       "horizonNotice": "رویدادهای تقویم گوگل از 30 روز قبل تا 6 ماه قبل وارد می شوند، بنابراین این محدوده ممکن است ناقص باشد."
     },
     "externalCalendars": {
-      "horizonNotice": "رویدادهای چشم انداز و تقویم گوگل از 30 روز قبل تا 6 ماه قبل وارد می شوند، بنابراین این محدوده ممکن است ناقص باشد."
+      "horizonNotice": "فقط رویدادهای ۳۰ روز گذشته تا ۶ ماه آینده از Outlook و تقویم گوگل دریافت می‌شوند. ممکن است برخی رویدادهای بازهٔ انتخابی نمایش داده نشوند."
     },
     "view": {
       "month": "ماه ماه ماه ماه",
@@ -1747,7 +1747,7 @@
         "liveTraining": "آموزش زنده",
         "courseDueDate": "دوره تاریخ",
         "microsoftOutlook": "Microsoft Outlook",
-        "googleCalendar": "Google Calendar"
+        "googleCalendar": "تقویم گوگل"
       },
       "field": {
         "time": "زمان",
@@ -1778,7 +1778,7 @@
         "out_of_office": "خارج از دفتر",
         "working_elsewhere": "کار در جای دیگر"
       },
-      "privateEvent": "جزئیات برای این رویداد چشم انداز خصوصی پنهان شده است.",
+      "privateEvent": "جزئیات این رویداد خصوصی Outlook نمایش داده نمی‌شود.",
       "role": {
         "admin": "مدیر",
         "author": "نویسنده نویسنده",
@@ -1790,7 +1790,7 @@
     "errors": {
       "courseDueDateRequired": "تاریخ برای ایجاد رویداد تقویم دوره لازم است.",
       "courseTitleRequired": "عنوان دوره برای ایجاد رویداد تقویم دوره لازم است.",
-      "courseDueDateCalendarSyncFailed": "شکست خورده به همگام سازی تاریخ با تقویم."
+      "courseDueDateCalendarSyncFailed": "مهلت پایان دوره با تقویم همگام نشد."
     },
     "sidebar": {
       "myCalendars": "تقویم های من"
@@ -2245,7 +2245,7 @@
         "bunny": "هتل بانی (Brian CDN)",
         "google_authorization": "Google OAuth",
         "microsoft_authorization": "Microsoft OAuth",
-        "microsoft_calendar": "Microsoft Calendar",
+        "microsoft_calendar": "تقویم مایکروسافت",
         "slack_authorization": "Slack OAuth",
         "openAI": "OpenAI",
         "luma": "Luma",
@@ -2254,10 +2254,10 @@
       "serviceDescriptions": {
         "phishing": "تمرین‌های کنترل‌شده برگزار کنید و برای کاربرانی که رفتار پرخطر دارند دورهٔ آموزشی تعیین کنید.",
         "stripe": "پرداخت های دوره پردازش و مدیریت اشتراک",
-        "bunny": "جریان ویدئو و ارائه محتوا به طور موثر",
+        "bunny": "پخش ویدئو و ارائه محتوا به طور موثر",
         "google_authorization": "اجازه دهید کاربران با حساب Google خود ثبت نام کنند",
         "microsoft_authorization": "اجازه دهید کاربران با حساب Microsoft خود وارد شوند",
-        "microsoft_calendar": "Sync جلسات آموزشی زنده به تقویم های چشم انداز مایکروسافت",
+        "microsoft_calendar": "همگام‌سازی کلاس‌های آنلاین با تقویم Outlook",
         "slack_authorization": "اجازه دهید کاربران با حساب Slack خود وارد شوند",
         "openAI": "قابلیت های AI Mentor",
         "luma": "قابلیت های AI Course Generation",
@@ -3065,6 +3065,21 @@
     }
   },
   "adminEnvsView": {
+    "sources": {
+      "url": "نشانی عمومی مودل با HTTPS",
+      "framework": "شناسهٔ چارچوب شایستگی",
+      "token": "توکن وب‌سرویس",
+      "save": "بررسی و ذخیره",
+      "read": "دریافت از اتصال ذخیره‌شده",
+      "remove": "قطع اتصال",
+      "confirm": "اتصال و اطلاعات دسترسی ذخیره‌شده حذف شوند؟",
+      "error": "بررسی اتصال انجام نشد. نشانی، اطلاعات ورود و مجوزها را بررسی کنید.",
+      "preview": "اتصال برقرار شد. حداکثر ۲۵ مورد نمایش داده می‌شود.",
+      "empty": "اتصال برقرار شد. موردی برای نمایش وجود ندارد.",
+      "custom": "اتصال جداگانه به سرویس سفارشی",
+      "moodle": "برای مشاهدهٔ شایستگی‌های یک چارچوب، دسترسی به تابع core_competency_list_competencies را در وب‌سرویس REST مودل فعال کنید.",
+      "defender": "برای مشاهدهٔ نام و وضعیت شبیه‌سازی‌های آموزشی، برنامه باید با تأیید مدیر سازمان مجوز AttackSimulation.Read.All را در Microsoft Graph داشته باشد."
+    },
     "overview": {
       "show": "نمایش مقدار",
       "hide": "پنهان کردن مقدار",
@@ -3102,36 +3117,36 @@
     },
     "groups": {
       "googleSignIn": {
-        "title": "Google Sign-In",
+        "title": "ورود با گوگل",
         "description": "اجازه دهید کاربران با حساب Google خود وارد شوند."
       },
       "microsoftSignIn": {
-        "title": "Microsoft Sign-In",
+        "title": "ورود با مایکروسافت",
         "description": "اجازه دهید کاربران با حساب Microsoft خود وارد شوند."
       },
       "slackSignIn": {
-        "title": "Slack Sign-In",
+        "title": "ورود با Slack",
         "description": "اجازه دهید کاربران با حساب Slack خود وارد شوند."
       },
       "entraIdSignIn": {
-        "title": "ثبت نام در Entra ID",
-        "description": "اجازه دهید کاربران تنها با حساب های دایرکتوری Microsoft Entra ID شرکت شما ثبت نام کنند."
+        "title": "ورود با Entra ID",
+        "description": "فقط کاربران دارای حساب Microsoft Entra ID سازمان شما می‌توانند وارد شوند."
       },
       "microsoftCalendar": {
-        "title": "Microsoft Calendar",
-        "description": "Sync جلسات آموزشی زنده به تقویم های چشم انداز مایکروسافت"
+        "title": "تقویم مایکروسافت",
+        "description": "همگام‌سازی کلاس‌های آنلاین با تقویم Outlook"
       },
       "googleCalendar": {
-        "title": "Google Calendar",
-        "description": "تقویم های گوگل همگام سازی و صادرات آموزش های زنده و دوره به دلیل تاریخ های تقویم گوگل."
+        "title": "تقویم گوگل",
+        "description": "همگام‌سازی کلاس‌های آنلاین و مهلت پایان دوره‌ها با تقویم گوگل."
       },
       "payments": {
         "title": "پرداخت",
-        "description": "کلید های Stripe برای فروش دوره ها و تأیید وب سایت های پرداخت."
+        "description": "کلیدهای Stripe برای فروش دوره‌ها و اعتبارسنجی وب‌هوک‌های پرداخت."
       },
       "videoStreaming": {
-        "title": "جریان ویدئو",
-        "description": "کتابخانه Stream Bunny برای آپلود، کدگذاری و پخش فیلم ها استفاده می شد."
+        "title": "پخش ویدئو",
+        "description": "از Bunny Stream برای بارگذاری، تبدیل و پخش ویدئو استفاده می‌شود."
       },
       "artificialIntelligence": {
         "title": "هوش مصنوعی",
@@ -3142,16 +3157,16 @@
         "description": "تنظیم موتور کلاس و وبینار با LiveKit و plugNmeet."
       },
       "competencies": {
-        "title": "صلاحیت",
-        "description": "ارتباط با خدمات صلاحیت"
+        "title": "شایستگی‌ها",
+        "description": "مشاهدهٔ شایستگی‌های مودل یا اتصال به سرویس سفارشی"
       },
       "phishingSimulations": {
         "title": "شبیه‌سازی فیشینگ",
-        "description": "ارتباط با سرویس شبیه سازی فیشینگ"
+        "description": "مشاهدهٔ وضعیت آموزش‌های امنیتی در Microsoft Defender یا اتصال به سرویس سفارشی"
       },
       "googleWorkspaceDirectorySync": {
         "title": "Google Workspace directory",
-        "description": "حساب خدمات برای خواندن کاربران و گروه ها از Google Workspace استفاده می شود."
+        "description": "برای دریافت فهرست کاربران و گروه‌های Google Workspace از حساب سرویس استفاده می‌شود."
       }
     },
     "name": "متغیرهای محیطی",
@@ -3191,7 +3206,7 @@
       },
       "BUNNY_STREAM_READ_ONLY_API_KEY": {
         "label": "کلید فقط‌خواندنی API سرویس Bunny Stream",
-        "description": "فقط خواندن کتاب کلید کتابخانه Stream برای تأیید رجیوار وب سایت Bunny استفاده می شود."
+        "description": "کلید فقط‌خواندنی کتابخانهٔ ویدئو برای بررسی ثبت وب‌هوک Bunny به کار می‌رود."
       },
       "BUNNY_STREAM_LIBRARY_ID": {
         "label": "شناسهٔ کتابخانهٔ Bunny Stream"
@@ -8346,8 +8361,8 @@
       "in_progress": "پیشرفت در پیشرفت",
       "completed": "تکمیل‌شده"
     },
-    "PHISHING_API_KEY": "فیشینگ API Key",
-    "PHISHING_BASE_URL": "فیشینگ Base URL",
+    "PHISHING_API_KEY": "کلید API سرویس شبیه‌سازی فیشینگ",
+    "PHISHING_BASE_URL": "نشانی پایهٔ سرویس شبیه‌سازی فیشینگ",
     "PHISHING_WEBHOOK_SECRET": "کلید محرمانهٔ وب‌هوک فیشینگ",
     "searchPeople": "جستجو با نام یا ایمیل",
     "filters": {
@@ -10716,7 +10731,7 @@
   "directorySync": {
     "title": "Google Workspace directory",
     "description": "ایجاد، به روز رسانی و بایگانی کاربران به طور خودکار بر اساس دایرکتوری Google Workspace شما.",
-    "lastSuccessfulSync": "آخرین همگام سازی موفق: {{date}}",
+    "lastSuccessfulSync": "آخرین همگام‌سازی موفق: {{date}}",
     "statuses": {
       "pending_verification": "انتظار برای تایید",
       "active": "فعال",
@@ -10761,7 +10776,7 @@
     },
     "actions": {
       "verify": "بررسی اتصال",
-      "syncNow": "Sync در حال حاضر",
+      "syncNow": "همگام‌سازی اکنون",
       "disconnect": "عدم اتصال",
       "more": "اقدامات بیشتر"
     },
@@ -10779,7 +10794,7 @@
       "remove": "حذف"
     },
     "runs": {
-      "title": "تاریخ Sync",
+      "title": "تاریخچهٔ همگام‌سازی",
       "empty": "هنوز همگام سازی نشده است.",
       "startedAt": "شروع کار",
       "trigger": "محرک محرک",
@@ -10887,7 +10902,7 @@
     "firstSyncTitle": "آماده برای اولین همگام سازی",
     "overview": {
       "administrator": "مدیر اجرایی",
-      "lastSuccessfulSync": "آخرین همگام سازی موفق",
+      "lastSuccessfulSync": "آخرین همگام‌سازی موفق",
       "latestRun": "آخرین اجرا",
       "never": "هنوز هنوز نه"
     },
@@ -10940,7 +10955,7 @@
       "save": "تغییرات Save changes",
       "edit": "تقویم ویرایش",
       "delete": "حذف تقویم",
-      "sync": "Sync در حال حاضر",
+      "sync": "همگام‌سازی اکنون",
       "resetColor": "استفاده از رنگ های پیش فرض",
       "manage": "مدیریت تقویم های مشترک"
     },

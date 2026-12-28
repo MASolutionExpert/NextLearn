@@ -30066,6 +30066,48 @@
           }
         }
       }
+    },
+    "/api/env/learning-sources": {
+      "get": {
+        "operationId": "EnvController_learningSources",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningSourcesResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "EnvController_updateLearningSource",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLearningSourceBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateLearningSourceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "info": {
@@ -224441,6 +224483,151 @@
               "title",
               "fa",
               "sections"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LearningSourcesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "moodle": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string"
+                      },
+                      "identifier": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "identifier"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "defender": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string"
+                      },
+                      "identifier": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "identifier"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "moodle",
+              "defender"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "UpdateLearningSourceBody": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "provider": {
+            "anyOf": [
+              {
+                "const": "moodle",
+                "type": "string"
+              },
+              {
+                "const": "defender",
+                "type": "string"
+              }
+            ]
+          },
+          "action": {
+            "anyOf": [
+              {
+                "const": "connect",
+                "type": "string"
+              },
+              {
+                "const": "refresh",
+                "type": "string"
+              },
+              {
+                "const": "disconnect",
+                "type": "string"
+              }
+            ]
+          },
+          "address": {
+            "maxLength": 1024,
+            "type": "string"
+          },
+          "identifier": {
+            "maxLength": 1024,
+            "type": "string"
+          },
+          "secret": {
+            "maxLength": 4096,
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "action"
+        ]
+      },
+      "UpdateLearningSourceResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "detail"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "items"
             ]
           }
         },

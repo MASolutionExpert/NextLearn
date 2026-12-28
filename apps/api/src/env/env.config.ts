@@ -55,6 +55,8 @@ export const ALLOWED_SECRETS = [
  * the last-usable-method check. The env API never accepts them.
  */
 export const INTERNAL_SECRETS = [
+  "TENANT_MOODLE_SOURCE",
+  "TENANT_DEFENDER_SOURCE",
   "TENANT_CONFERENCE",
   "TENANT_KAVENEGAR",
   "TENANT_MAIL_TRANSPORT",
