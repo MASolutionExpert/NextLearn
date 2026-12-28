@@ -1,5 +1,5 @@
 import type { PhishingReportRecipient } from "../schemas/phishing.schema";
-import type { createPhishingClient } from "@mentingo/phishing-simulation-sdk";
+import type { createPhishingClient } from "../../integrations/providers/phishing-simulation";
 import type { RawBodyRequest } from "@nestjs/common";
 import type { Request } from "express";
 import type { Pagination } from "src/common";

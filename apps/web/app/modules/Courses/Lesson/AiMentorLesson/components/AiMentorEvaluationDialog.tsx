@@ -1,4 +1,4 @@
-import { VoiceJudgeResultDialog, type VoiceJudgeLabels } from "@mentingo/voice";
+import { VoiceJudgeResultDialog, type VoiceJudgeLabels } from "../../../../../integrations/providers/voice";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 

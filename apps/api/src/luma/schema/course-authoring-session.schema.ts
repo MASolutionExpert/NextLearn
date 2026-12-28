@@ -6,7 +6,7 @@ import {
   TurnPartKind,
   TurnPartStatus,
   TurnStatus,
-} from "@mentingo/luma-sdk";
+} from "../../integrations/providers/luma";
 import { COURSE_AUTHORING_EXECUTION_MODES } from "@repo/shared";
 import { Type, type Static } from "@sinclair/typebox";
 

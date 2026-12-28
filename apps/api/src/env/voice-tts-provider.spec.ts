@@ -1,4 +1,4 @@
-import { AiCapabilityProvider } from "@mentingo/luma-sdk";
+import { AiCapabilityProvider } from "../integrations/providers/luma";
 import { Value } from "@sinclair/typebox/value";
 
 import { voiceTtsProviderSchema } from "./env.schema";

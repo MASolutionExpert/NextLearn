@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createVoiceMentorSocketHandlers } from "./voiceMentorSocketHandlers";
 import { createVoiceMentorTurnState } from "./voiceMentorTurnState";
 
-import type { RealtimePCMPlayer } from "@mentingo/voice/core";
+import type { RealtimePCMPlayer } from "../../../integrations/providers/voice-core";
 import type { MutableRefObject } from "react";
 
 describe("createVoiceMentorSocketHandlers", () => {

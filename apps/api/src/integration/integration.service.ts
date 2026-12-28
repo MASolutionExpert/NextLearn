@@ -1,7 +1,7 @@
 import { randomBytes, createHmac, timingSafeEqual } from "node:crypto";
 
-import { createCompetenciesClient } from "@mentingo/competencies-sdk";
-import { createPhishingClient } from "@mentingo/phishing-simulation-sdk";
+import { createCompetenciesClient } from "../integrations/providers/competencies";
+import { createPhishingClient } from "../integrations/providers/phishing-simulation";
 import {
   ForbiddenException,
   Inject,

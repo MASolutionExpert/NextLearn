@@ -1,4 +1,4 @@
-import { VOICE_JUDGE_TEST_IDS } from "@mentingo/voice";
+import { VOICE_JUDGE_TEST_IDS } from "../../../app/integrations/providers/voice";
 
 export const AI_MENTOR_PRACTICE_HANDLES = {
   FORM: "ai-mentor-practice-form",

@@ -1,4 +1,4 @@
-import { CONDITION_KINDS, type CompetencySubjectWorkspace } from "@mentingo/competencies-sdk";
+import { CONDITION_KINDS, type CompetencySubjectWorkspace } from "../../integrations/providers/competencies";
 
 export function hasCourseConditions(workspace: CompetencySubjectWorkspace): boolean {
   for (const competency of workspace.competencies) {

@@ -24,7 +24,7 @@ vi.mock("../audio-stream", () => ({
     cancel = mocks.cancel;
   },
 }));
-vi.mock("@mentingo/voice/core", () => ({
+vi.mock("../../../integrations/providers/voice-core", () => ({
   RealtimePCMPlayer: class {
     start = vi.fn();
     reset = mocks.reset;

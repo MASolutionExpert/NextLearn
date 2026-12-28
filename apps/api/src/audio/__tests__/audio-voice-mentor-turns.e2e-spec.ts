@@ -5,7 +5,7 @@ import {
   LUMA_MENTOR_STREAM_EVENT_TYPES,
   LUMA_SOCKET_EMIT_EVENTS,
   LUMA_SOCKET_LISTEN_EVENTS,
-} from "@mentingo/luma-sdk";
+} from "../../integrations/providers/luma";
 import { VOICE_SOCKET_EVENT } from "@repo/shared";
 import { and, eq } from "drizzle-orm";
 import { match } from "ts-pattern";
@@ -42,7 +42,7 @@ import {
   MENTOR_TURN_FAILURES,
 } from "./audio-voice-mentor-turns.scenarios";
 
-import type { LearnerTranscriptStatus, LearnerTranscriptionPayload } from "@mentingo/luma-sdk";
+import type { LearnerTranscriptStatus, LearnerTranscriptionPayload } from "../../integrations/providers/luma";
 import type { INestApplication } from "@nestjs/common";
 import type { AiRuntimeSource } from "src/ai/ai-runtime.types";
 import type { DatabasePg, UUIDType } from "src/common";

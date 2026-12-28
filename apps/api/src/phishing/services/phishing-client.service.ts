@@ -1,4 +1,4 @@
-import { createPhishingClient, PhishingApiError } from "@mentingo/phishing-simulation-sdk";
+import { createPhishingClient, PhishingApiError } from "../../integrations/providers/phishing-simulation";
 import {
   BadGatewayException,
   ConflictException,

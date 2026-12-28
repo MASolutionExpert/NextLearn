@@ -1,4 +1,4 @@
-import { AiCapabilityProvider, type AiCapabilityStatus } from "@mentingo/luma-sdk";
+import { AiCapabilityProvider, type AiCapabilityStatus } from "../integrations/providers/luma";
 
 import type { VoiceTtsProvider } from "./env.schema";
 

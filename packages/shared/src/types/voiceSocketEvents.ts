@@ -7,9 +7,9 @@ export type {
   AudioReconnectPayload,
   AudioRecoveryPayload,
   AudioStartedPayload,
-} from "@mentingo/luma-sdk/contracts";
+} from "../integrations/providers/luma-contracts";
 
-import type { LearnerTranscriptStatus, SpeechAlignmentWord } from "@mentingo/luma-sdk/contracts";
+import type { LearnerTranscriptStatus, SpeechAlignmentWord } from "../integrations/providers/luma-contracts";
 
 export type AudioRecoveryStartedPayload = {
   attempt: number;
@@ -56,8 +56,8 @@ export type AudioOutputAlignmentEventPayload = {
   words: SpeechAlignmentWord[];
 };
 
-export type { LearnerTranscriptStatus, SpeechAlignmentWord } from "@mentingo/luma-sdk/contracts";
-export { LEARNER_TRANSCRIPT_STATUSES } from "@mentingo/luma-sdk/contracts";
+export type { LearnerTranscriptStatus, SpeechAlignmentWord } from "../integrations/providers/luma-contracts";
+export { LEARNER_TRANSCRIPT_STATUSES } from "../integrations/providers/luma-contracts";
 
 export type MentorResponseDeltaEventPayload = {
   text: string;

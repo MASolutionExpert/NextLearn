@@ -11,7 +11,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createRequire } from "node:module";
+import { createGuideClient } from "./providers/guide.mjs";
 import { test } from "node:test";
 import {
   bundlePath,
@@ -666,8 +666,6 @@ test("fresh resource attempt is bounded and no media is reuploaded after finaliz
 
 test("real published Guide SDK emits authenticated JSON controls and exact edit/idempotency headers", async (t) => {
   const f = fixture(t);
-  const apiRequire = createRequire(new URL("../../apps/api/package.json", import.meta.url));
-  const { createGuideClient } = apiRequire("@mentingo/guide-sdk");
   const key = "publisher-test-key-not-a-real-secret-123456";
   const wire = [];
   const adapter = async (config) => {

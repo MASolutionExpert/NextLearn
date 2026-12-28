@@ -1,4 +1,4 @@
-import { VoiceLevelBars } from "@mentingo/voice";
+import { VoiceLevelBars } from "../../../integrations/providers/voice";
 import { ArrowUp, LoaderCircle, Mic, Square, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

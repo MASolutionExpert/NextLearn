@@ -1,4 +1,4 @@
-import { createLumaClient } from "@mentingo/luma-sdk";
+import { createLumaClient } from "../integrations/providers/luma";
 import { BadRequestException, Injectable } from "@nestjs/common";
 
 import { EnvService } from "src/env/services/env.service";

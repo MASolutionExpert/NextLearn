@@ -2,7 +2,7 @@ import { match } from "ts-pattern";
 
 import { COMPETENCIES_COMMAND_OPERATIONS } from "../competencies.constants";
 
-import type { CompetenciesCommand } from "@mentingo/competencies-sdk";
+import type { CompetenciesCommand } from "../../integrations/providers/competencies";
 
 /** People a command refers to; each must be an active user of this tenant. */
 export const getCommandSubjectIds = (command: CompetenciesCommand) =>

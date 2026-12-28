@@ -46,7 +46,7 @@ import {
   type CreatorSelection,
 } from "./live-creators.schema";
 
-import type { LumaCreatorsClient } from "@mentingo/luma-sdk";
+import type { LumaCreatorsClient } from "../integrations/providers/luma";
 import type { CurrentUserType } from "src/common/types/current-user.type";
 
 function sourceItems(value: unknown): CreatorItem[] {

@@ -1,6 +1,6 @@
 import { createPublicKey, verify, randomUUID } from "node:crypto";
 
-import { LUMA_SOCKET_EMIT_EVENTS, LUMA_SOCKET_LISTEN_EVENTS } from "@mentingo/luma-sdk";
+import { LUMA_SOCKET_EMIT_EVENTS, LUMA_SOCKET_LISTEN_EVENTS } from "../../integrations/providers/luma";
 import { SUPPORTED_LANGUAGES, VOICE_ACTION, VOICE_SOCKET_EVENT } from "@repo/shared";
 import { match } from "ts-pattern";
 

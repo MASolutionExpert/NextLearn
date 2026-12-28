@@ -13,8 +13,8 @@ import {
   AiCapability,
   createLumaClient,
   type PublicConfigurationResponse,
-} from "@mentingo/luma-sdk";
-import { createPhishingClient } from "@mentingo/phishing-simulation-sdk";
+} from "../../integrations/providers/luma";
+import { createPhishingClient } from "../../integrations/providers/phishing-simulation";
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { DIRECTORY_SYNC_ERROR_KEYS, LOGIN_METHOD_ERROR_KEYS, requireDefined } from "@repo/shared";

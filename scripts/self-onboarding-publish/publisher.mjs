@@ -14,6 +14,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
+import { createGuideClient } from "./providers/guide.mjs";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { setTimeout as sleepTimer } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -897,9 +898,7 @@ async function main() {
     process.env.GUIDE_API_URL && process.env.GUIDE_PUBLISH_API_KEY,
     "GUIDE_API_URL and GUIDE_PUBLISH_API_KEY are required.",
   );
-  const apiRequire = createRequire(resolve(ROOT, "apps/api/package.json"));
   const webRequire = createRequire(resolve(ROOT, "apps/web/package.json"));
-  const { createGuideClient } = apiRequire("@mentingo/guide-sdk");
   const { Upload } = webRequire("tus-js-client");
   const client = createGuideClient({
     baseURL: process.env.GUIDE_API_URL,

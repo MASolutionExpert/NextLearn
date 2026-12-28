@@ -1,6 +1,6 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
-import { PERMISSIONS, requireDefined } from "@repo/shared";
+import { PERMISSIONS, SUPPORTED_LANGUAGES, requireDefined } from "@repo/shared";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
@@ -125,7 +125,7 @@ describe("Phishing design system", () => {
     fixtures.gate.data.enabled = true;
     Element.prototype.scrollTo = vi.fn();
   });
-  it.each(readdirSync("app/locales"))("localizes the audience removal action in %s", (locale) => {
+  it.each(Object.values(SUPPORTED_LANGUAGES))("localizes the audience removal action in %s", (locale) => {
     const { phishing } = JSON.parse(readFileSync(`app/locales/${locale}/translation.json`, "utf8"));
     expect(phishing.removeSelection).toContain("{{label}}");
     expect(phishing.noOptions).toBeTruthy();

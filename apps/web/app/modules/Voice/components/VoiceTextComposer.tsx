@@ -1,4 +1,4 @@
-import { VoiceLevelBars } from "@mentingo/voice";
+import { VoiceLevelBars } from "../../../integrations/providers/voice";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLayoutEffect, useRef } from "react";
 

@@ -1,4 +1,4 @@
-import { VoiceLevelBars } from "@mentingo/voice";
+import { VoiceLevelBars } from "../../../../../integrations/providers/voice";
 import { AnimatePresence, motion } from "motion/react";
 
 import { AutosizeTextarea } from "~/components/ui/autosize-textarea";

@@ -1,4 +1,4 @@
-import type { createCompetenciesClient, LearningFactScopes } from "@mentingo/competencies-sdk";
+import type { createCompetenciesClient, LearningFactScopes } from "../integrations/providers/competencies";
 import type { LearningSourceWithdrawnEvent } from "src/events/learning/learning-source-withdrawn.event";
 import type { LessonCompletedEvent } from "src/events/lesson/lesson-completed.event";
 import type { LessonProgressChangedEvent } from "src/events/lesson/lesson-progress-changed.event";

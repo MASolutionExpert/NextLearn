@@ -4,7 +4,7 @@ import {
   LUMA_MENTOR_STREAM_EVENT_TYPES,
   LUMA_SOCKET_MESSAGE_TYPES,
   TRANSCRIPTION_MODES,
-} from "@mentingo/luma-sdk";
+} from "../integrations/providers/luma";
 import { PERMISSIONS, SUPPORTED_LANGUAGES, VOICE_ACTION, VOICE_SOCKET_EVENT } from "@repo/shared";
 
 import { streamVoiceSentenceMarkup } from "src/ai/utils/voice-delivery";
@@ -20,13 +20,13 @@ import type {
   AudioOutputInterruptedPayload,
   AudioStartedPayload,
   LumaSocket,
-} from "@mentingo/luma-sdk";
+} from "../integrations/providers/luma";
 import type { StartAudioBody } from "src/audio/types/audio.types";
 import type { ExternalAudioSession } from "src/audio/types/external-audio-session.types";
 import type { WsUser } from "src/websocket/websocket.types";
 
-jest.mock("@mentingo/luma-sdk", () => ({
-  ...jest.requireActual("@mentingo/luma-sdk"),
+jest.mock("../integrations/providers/luma", () => ({
+  ...jest.requireActual("../integrations/providers/luma"),
   createLumaSocket: jest.fn(),
 }));
 

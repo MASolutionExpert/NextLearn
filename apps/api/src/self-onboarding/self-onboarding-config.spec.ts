@@ -1,4 +1,4 @@
-import { createGuideClient } from "@mentingo/guide-sdk";
+import { createGuideClient } from "../integrations/providers/guide";
 import { ConfigModule } from "@nestjs/config";
 import { Test } from "@nestjs/testing";
 
@@ -6,8 +6,8 @@ import helpdeskConfig from "src/common/configuration/self-onboarding";
 
 import { createHelpdeskSdkClient } from "./self-onboarding-client.provider";
 
-jest.mock("@mentingo/guide-sdk", () => ({
-  ...jest.requireActual("@mentingo/guide-sdk"),
+jest.mock("../integrations/providers/guide", () => ({
+  ...jest.requireActual("../integrations/providers/guide"),
   createGuideClient: jest.fn(),
 }));
 

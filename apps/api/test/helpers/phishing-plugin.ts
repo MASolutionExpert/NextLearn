@@ -10,7 +10,7 @@ import type {
   RecipientResult,
   ReportActivity,
   Scenario,
-} from "@mentingo/phishing-simulation-sdk";
+} from "../../src/integrations/providers/phishing-simulation";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 export const FAKE_PHISHING_SCENARIOS: Scenario[] = [

@@ -1,7 +1,7 @@
 import {
   createContentMarketplaceClient,
   type FileDownload,
-} from "@mentingo/content-marketplace-sdk";
+} from "../../integrations/providers/content-marketplace";
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import { Value } from "@sinclair/typebox/value";
 

@@ -39,7 +39,7 @@ import type {
   PhishingScenarios,
 } from "../schemas/phishing.schema";
 import type { PhishingGroupScope, PhishingReportRecipientsPage } from "../types/phishing.types";
-import type { Recipient } from "@mentingo/phishing-simulation-sdk";
+import type { Recipient } from "../../integrations/providers/phishing-simulation";
 import type { CurrentUserType } from "src/common/types/current-user.type";
 
 @Injectable()

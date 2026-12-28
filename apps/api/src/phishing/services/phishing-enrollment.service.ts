@@ -10,7 +10,7 @@ import { PhishingRepository } from "../repositories/phishing.repository";
 
 import { PhishingClientService } from "./phishing-client.service";
 
-import type { RecipientResult, RiskyActionEvent } from "@mentingo/phishing-simulation-sdk";
+import type { RecipientResult, RiskyActionEvent } from "../../integrations/providers/phishing-simulation";
 
 @Injectable()
 export class PhishingEnrollmentService {

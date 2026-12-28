@@ -1,6 +1,6 @@
 import { lookup } from "node:dns/promises";
 
-import { CompetenciesApiError } from "@mentingo/competencies-sdk";
+import { CompetenciesApiError } from "../integrations/providers/competencies";
 import { ForbiddenException, NotFoundException, PayloadTooLargeException } from "@nestjs/common";
 
 import { dbAls } from "src/storage/db/db-als.store";

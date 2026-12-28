@@ -53,7 +53,7 @@ test("admin browses paginated saved history and evaluation without conversation 
     const score = String(AI_CONVERSATION_EVALUATION.score);
     await expect(page.getByTestId(HANDLES.SCORE)).toHaveText(score);
     await page.getByTestId(HANDLES.RESULT).click();
-    // The dialog comes from @mentingo/voice, which exposes no handle on the score itself.
+    // The dialog comes from the voice provider, which exposes no handle on the score itself.
     await expect(page.getByTestId(AI_MENTOR_PRACTICE_HANDLES.FEEDBACK_DIALOG)).toContainText(score);
     await page.keyboard.press("Escape");
     await page.setViewportSize({ width: 390, height: 844 });

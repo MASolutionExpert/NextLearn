@@ -8,7 +8,7 @@ import {
   EVIDENCE_STATUSES,
   LEARNING_FACT_OUTCOMES,
   REVIEW_DECISIONS,
-} from "@mentingo/competencies-sdk";
+} from "../../integrations/providers/competencies";
 import { SUPPORTED_LANGUAGES } from "@repo/shared";
 import { Type, type Static } from "@sinclair/typebox";
 

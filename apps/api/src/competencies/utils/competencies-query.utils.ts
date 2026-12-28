@@ -5,7 +5,7 @@ import {
   COMPETENCIES_DEFAULT_PAGE_SIZE,
 } from "../schemas/competencies.schema";
 
-import type { CompetencyPageQuery } from "@mentingo/competencies-sdk";
+import type { CompetencyPageQuery } from "../../integrations/providers/competencies";
 
 export const normalizePageQuery = (
   query: Partial<Pick<CompetencyPageQuery, "page" | "perPage" | "search">>,

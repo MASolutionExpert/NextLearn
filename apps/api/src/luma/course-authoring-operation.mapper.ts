@@ -2,7 +2,7 @@
 import { BadRequestException } from "@nestjs/common";
 
 import type { ManualAuthoringOperation } from "./schema/course-authoring-operations.schema";
-import type { AuthoringOperation as WireOperation } from "@mentingo/luma-sdk";
+import type { AuthoringOperation as WireOperation } from "../integrations/providers/luma";
 
 /** Preserve the operation discriminant when converting the grouped TypeBox union. */
 /** Maps validated Core operation payloads to the generated client wire contract. */

@@ -1,4 +1,4 @@
-import { RealtimePCMPlayer } from "@mentingo/voice/core";
+import { RealtimePCMPlayer } from "../../../integrations/providers/voice-core";
 import { VOICE_ACTION, VOICE_SOCKET_EVENT } from "@repo/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

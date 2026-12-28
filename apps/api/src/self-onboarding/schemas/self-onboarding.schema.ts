@@ -1,4 +1,4 @@
-import { SearchMode, SearchQueryMode } from "@mentingo/guide-sdk";
+import { SearchMode, SearchQueryMode } from "../../integrations/providers/guide";
 import { SELF_ONBOARDING_KEY_PATTERN, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { Type, type Static } from "@sinclair/typebox";
 

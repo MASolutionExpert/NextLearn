@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { createServer } from "node:http";
 
-import { createLumaSocket } from "@mentingo/luma-sdk";
+import { createLumaSocket } from "../integrations/providers/luma";
 import { Test } from "@nestjs/testing";
 import { Server } from "socket.io";
 

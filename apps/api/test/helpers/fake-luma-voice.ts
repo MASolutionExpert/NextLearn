@@ -5,12 +5,12 @@ import {
   LUMA_SOCKET_LISTEN_EVENTS,
   LUMA_SOCKET_MESSAGE_TYPES,
   TRANSCRIPTION_MODES,
-} from "@mentingo/luma-sdk";
+} from "../../src/integrations/providers/luma";
 import { Server } from "socket.io";
 
 import { waitForValue } from "./voice-sockets";
 
-import type { AudioRecoveryPayload, AudioStartedPayload } from "@mentingo/luma-sdk";
+import type { AudioRecoveryPayload, AudioStartedPayload } from "../../src/integrations/providers/luma";
 import type { Socket } from "socket.io";
 
 const FAKE_LUMA_API_KEY = "test-luma-voice-key";

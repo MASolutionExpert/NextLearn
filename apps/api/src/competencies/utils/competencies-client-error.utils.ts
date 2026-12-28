@@ -1,4 +1,4 @@
-import { CompetenciesApiError } from "@mentingo/competencies-sdk";
+import { CompetenciesApiError } from "../../integrations/providers/competencies";
 import {
   BadGatewayException,
   BadRequestException,

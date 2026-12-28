@@ -1,4 +1,4 @@
-import { AiCapability } from "@mentingo/luma-sdk";
+import { AiCapability } from "../../integrations/providers/luma";
 
 import { AI_RUNTIME_SOURCES } from "src/ai/ai-runtime.types";
 import { AiRuntimeService } from "src/ai/services/ai-runtime.service";

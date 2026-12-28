@@ -3,7 +3,7 @@ import {
   VoiceMentorModeOverlay as VoiceSessionOverlay,
   type VoiceSessionLabelsInput,
   type VoiceTranscriptMessage,
-} from "@mentingo/voice";
+} from "../../../../../integrations/providers/voice";
 import {
   getUiMessageText,
   MESSAGE_ROLE,

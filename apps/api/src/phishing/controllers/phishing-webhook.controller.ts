@@ -1,4 +1,4 @@
-import { isPhishingRiskyActionEvent } from "@mentingo/phishing-simulation-sdk";
+import { isPhishingRiskyActionEvent } from "../../integrations/providers/phishing-simulation";
 import { Body, Controller, Post, RawBodyRequest, Req, UnauthorizedException } from "@nestjs/common";
 import { Value } from "@sinclair/typebox/value";
 import { Validate } from "nestjs-typebox";

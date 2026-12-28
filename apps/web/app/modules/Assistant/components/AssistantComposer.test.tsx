@@ -22,7 +22,7 @@ vi.mock("~/modules/Voice/hooks/useTranscription", () => ({
     return voice;
   },
 }));
-vi.mock("@mentingo/voice", () => ({
+vi.mock("../../../integrations/providers/voice", () => ({
   VoiceLevelBars: () => <span data-testid="voice-levels" />,
 }));
 

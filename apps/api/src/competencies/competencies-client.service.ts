@@ -1,4 +1,4 @@
-import { createCompetenciesClient } from "@mentingo/competencies-sdk";
+import { createCompetenciesClient } from "../integrations/providers/competencies";
 import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 
 import { COMPETENCIES_SECRETS } from "src/env/env.config";

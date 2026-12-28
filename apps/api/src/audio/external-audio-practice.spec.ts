@@ -1,4 +1,4 @@
-import { createLumaSocket, LEARNER_TRANSCRIPT_STATUSES } from "@mentingo/luma-sdk";
+import { createLumaSocket, LEARNER_TRANSCRIPT_STATUSES } from "../integrations/providers/luma";
 import {
   AI_MENTOR_PRACTICE_STATUSES,
   AI_MENTOR_TTS_PRESET,
@@ -15,12 +15,12 @@ import { ExternalAudioService } from "src/audio/external-audio.service";
 
 import { createUnregisteredVoiceSigner } from "../../test/helpers/voice-session-signing";
 
-import type { LearnerTranscriptionPayload, LumaSocket } from "@mentingo/luma-sdk";
+import type { LearnerTranscriptionPayload, LumaSocket } from "../integrations/providers/luma";
 import type { StartAudioBody } from "src/audio/types/audio.types";
 import type { WsUser } from "src/websocket/websocket.types";
 
-jest.mock("@mentingo/luma-sdk", () => ({
-  ...jest.requireActual("@mentingo/luma-sdk"),
+jest.mock("../integrations/providers/luma", () => ({
+  ...jest.requireActual("../integrations/providers/luma"),
   createLumaSocket: jest.fn(),
 }));
 

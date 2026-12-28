@@ -1,6 +1,6 @@
 import { Readable } from "node:stream";
 
-import { ContentMarketplaceApiError } from "@mentingo/content-marketplace-sdk";
+import { ContentMarketplaceApiError } from "../../integrations/providers/content-marketplace";
 import {
   BadGatewayException,
   ForbiddenException,

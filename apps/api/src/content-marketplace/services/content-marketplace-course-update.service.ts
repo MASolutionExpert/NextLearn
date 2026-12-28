@@ -1,4 +1,4 @@
-import { ContentMarketplaceApiError } from "@mentingo/content-marketplace-sdk";
+import { ContentMarketplaceApiError } from "../../integrations/providers/content-marketplace";
 import { HttpStatus, Injectable } from "@nestjs/common";
 import { compact } from "lodash";
 

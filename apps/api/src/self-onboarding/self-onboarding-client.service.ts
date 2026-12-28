@@ -1,4 +1,4 @@
-import { GuideApiError } from "@mentingo/guide-sdk";
+import { GuideApiError } from "../integrations/providers/guide";
 import { Inject, Injectable, NotFoundException, ServiceUnavailableException } from "@nestjs/common";
 
 import {
@@ -15,7 +15,7 @@ import type {
   HelpdeskTutorialResponse,
 } from "./schemas/self-onboarding.schema";
 import type { HelpdeskSdkClient } from "./self-onboarding.types";
-import type { GuideTutorialQuery, SearchRequest } from "@mentingo/guide-sdk";
+import type { GuideTutorialQuery, SearchRequest } from "../integrations/providers/guide";
 
 @Injectable()
 export class HelpdeskClientService {

@@ -1,4 +1,4 @@
-import { LUMA_SOCKET_EMIT_EVENTS } from "@mentingo/luma-sdk";
+import { LUMA_SOCKET_EMIT_EVENTS } from "../../src/integrations/providers/luma";
 import { LESSON_TYPES, VOICE_ACTION, VOICE_SOCKET_EVENT } from "@repo/shared";
 import { and, eq } from "drizzle-orm";
 

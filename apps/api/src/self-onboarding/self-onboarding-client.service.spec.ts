@@ -1,10 +1,10 @@
-import { createGuideClient, GuideApiError, SearchMode, SearchQueryMode } from "@mentingo/guide-sdk";
+import { createGuideClient, GuideApiError, SearchMode, SearchQueryMode } from "../integrations/providers/guide";
 import { NotFoundException, ServiceUnavailableException } from "@nestjs/common";
 import { CanceledError } from "axios";
 
 import { HelpdeskClientService } from "./self-onboarding-client.service";
 
-import type { GuideClientOptions, PublicTutorial } from "@mentingo/guide-sdk";
+import type { GuideClientOptions, PublicTutorial } from "../integrations/providers/guide";
 
 const VIDEO_ID = "94ae6718-a5f9-4c5a-9c16-7e84fde8ad38";
 const tutorial: PublicTutorial = {

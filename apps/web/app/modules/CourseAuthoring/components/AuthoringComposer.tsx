@@ -1,5 +1,5 @@
 /** Provides the default text-first entry point for an AI course generation request. */
-import { VoiceLevelBars } from "@mentingo/voice";
+import { VoiceLevelBars } from "../../../integrations/providers/voice";
 import { ArrowUp, LoaderCircle, Mic, Square, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {

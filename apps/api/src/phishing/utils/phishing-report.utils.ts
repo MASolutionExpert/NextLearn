@@ -1,5 +1,5 @@
 import type { PhishingGroupScope } from "../types/phishing.types";
-import type { RecipientResult, ReportTotals } from "@mentingo/phishing-simulation-sdk";
+import type { RecipientResult, ReportTotals } from "../../integrations/providers/phishing-simulation";
 
 export function withRiskRate(totals: ReportTotals) {
   return {

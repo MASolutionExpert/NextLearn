@@ -1,4 +1,4 @@
-import { createGuideClient } from "@mentingo/guide-sdk";
+import { createGuideClient } from "../integrations/providers/guide";
 
 import { HELPDESK_TIMEOUT_MS } from "./self-onboarding.types";
 

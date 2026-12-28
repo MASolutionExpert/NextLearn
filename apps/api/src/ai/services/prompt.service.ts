@@ -1,6 +1,6 @@
 import { LangfuseClient } from "@langfuse/client";
 import { observe } from "@langfuse/tracing";
-import { LUMA_VOICE_TIMING_PRECISION, type LumaVoiceTimingPrecision } from "@mentingo/luma-sdk";
+import { LUMA_VOICE_TIMING_PRECISION, type LumaVoiceTimingPrecision } from "../../integrations/providers/luma";
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { PROMPT_MAP, promptTemplates } from "@repo/prompts";
 import { AI_MENTOR_TYPE, type AiMentorType, type SupportedLanguages } from "@repo/shared";

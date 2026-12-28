@@ -1,4 +1,4 @@
-import type { createGuideClient } from "@mentingo/guide-sdk";
+import type { createGuideClient } from "../integrations/providers/guide";
 import type { ConfigType } from "@nestjs/config";
 import type helpdeskConfig from "src/common/configuration/self-onboarding";
 

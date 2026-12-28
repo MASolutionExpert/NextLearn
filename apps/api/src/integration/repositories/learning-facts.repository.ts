@@ -5,7 +5,7 @@ import { sql } from "drizzle-orm";
 import { DatabasePg } from "src/common";
 import { DB } from "src/storage/db/db.providers";
 
-import type { LearningFact } from "@mentingo/competencies-sdk";
+import type { LearningFact } from "../../integrations/providers/competencies";
 
 @Injectable()
 export class LearningFactsRepository {

@@ -1,4 +1,4 @@
-import { SearchQueryMode } from "@mentingo/guide-sdk";
+import { SearchQueryMode } from "../integrations/providers/guide";
 import { BadRequestException, ServiceUnavailableException } from "@nestjs/common";
 import { FEATURES, FEATURE_SETTINGS_KEYS, SUPPORTED_LANGUAGES } from "@repo/shared";
 

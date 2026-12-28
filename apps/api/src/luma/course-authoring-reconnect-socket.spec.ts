@@ -14,7 +14,7 @@ import { CourseAuthoringSessionService } from "./course-authoring-session.servic
 import { CourseAuthoringGateway } from "./course-authoring.gateway";
 import { LumaService } from "./luma.service";
 
-import type { SubscribeAuthoringEventsOptions } from "@mentingo/luma-sdk";
+import type { SubscribeAuthoringEventsOptions } from "../integrations/providers/luma";
 import type { Socket } from "socket.io-client";
 
 jest.mock("src/auth/session/session.service", () => ({ SessionService: class {} }));

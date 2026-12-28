@@ -28,7 +28,7 @@ import {
   LEARNER_TRANSCRIPT_STATUSES,
   type StartAudioPayload,
   TRANSCRIPTION_MODES,
-} from "@mentingo/luma-sdk";
+} from "../integrations/providers/luma";
 import { Inject, Injectable, Logger, NotFoundException } from "@nestjs/common";
 import {
   AI_MENTOR_PRACTICE_STATUSES,

@@ -40,7 +40,7 @@ import {
 import type { CampaignRecipientState, SignedRequestKind } from "./phishing-webhooks.scenarios";
 import type { CourseTest } from "../../../test/factory/course.factory";
 import type { FakePhishingPlugin } from "../../../test/helpers/phishing-plugin";
-import type { RiskyActionEvent } from "@mentingo/phishing-simulation-sdk";
+import type { RiskyActionEvent } from "../../integrations/providers/phishing-simulation";
 import type { INestApplication } from "@nestjs/common";
 import type { DatabasePg } from "src/common";
 

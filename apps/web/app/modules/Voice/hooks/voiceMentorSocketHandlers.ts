@@ -7,7 +7,7 @@ import {
 } from "./voiceMentorTurnState";
 
 import type { VoiceMentorTurnState } from "./voiceMentorTurnState";
-import type { RealtimePCMPlayer } from "@mentingo/voice/core";
+import type { RealtimePCMPlayer } from "../../../integrations/providers/voice-core";
 import type {
   AudioOutputLifecycleEventPayload,
   AudioOutputAlignmentEventPayload,

@@ -1,4 +1,4 @@
-import { COMPETENCIES_MAX_SCOPE_SUBJECTS } from "@mentingo/competencies-sdk";
+import { COMPETENCIES_MAX_SCOPE_SUBJECTS } from "../integrations/providers/competencies";
 
 import { QUEUE_NAMES } from "src/queue";
 

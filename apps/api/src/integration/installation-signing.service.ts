@@ -16,7 +16,7 @@ import { InstallationSettingsRepository } from "src/storage/db/installation-sett
 
 import { toPluginOrigin } from "./utils/integration-plugin-origin.utils";
 
-import type { VoiceSessionAuth } from "@mentingo/luma-sdk";
+import type { VoiceSessionAuth } from "../integrations/providers/luma";
 
 // Keep the encryption context stable independently of how the key is stored.
 const INSTALLATION_SIGNING_KEY_AAD = Buffer.from("voice-installation:v1");

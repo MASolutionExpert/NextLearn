@@ -6,7 +6,7 @@ import {
   type ActorContext,
   type CompetenciesCommand,
   type CompetencySubjectWorkspace,
-} from "@mentingo/competencies-sdk";
+} from "../integrations/providers/competencies";
 import { BadRequestException, ForbiddenException, Injectable } from "@nestjs/common";
 import { PERMISSIONS, SUPPORTED_LANGUAGES, type SupportedLanguages } from "@repo/shared";
 

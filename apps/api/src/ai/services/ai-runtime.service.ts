@@ -16,7 +16,7 @@ import {
   type TranscribeDictationResponse,
   type ValidateAiJudgeConfigurationOptions,
   type ValidateAiMentorConfigurationOptions,
-} from "@mentingo/luma-sdk";
+} from "../../integrations/providers/luma";
 import { Injectable, Logger } from "@nestjs/common";
 import { AI_MENTOR_TYPE } from "@repo/shared";
 import { Value } from "@sinclair/typebox/value";

@@ -3,7 +3,7 @@ import type {
   AuthoringContextFailure,
   AuthoringContextFailureReceipt,
   AuthoringContextResponse,
-} from "@mentingo/luma-sdk";
+} from "../integrations/providers/luma";
 import type { SupportedLanguages } from "@repo/shared";
 import type { UUIDType } from "src/common";
 

@@ -1,6 +1,6 @@
 import { Readable } from "node:stream";
 
-import { COMPETENCIES_MAX_ATTACHMENT_BYTES } from "@mentingo/competencies-sdk";
+import { COMPETENCIES_MAX_ATTACHMENT_BYTES } from "../integrations/providers/competencies";
 import {
   Body,
   Controller,

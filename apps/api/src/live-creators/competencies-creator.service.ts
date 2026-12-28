@@ -21,7 +21,7 @@ import type {
   ConfigurationCommand,
   ConfigurationOperation,
   CompetencyPage,
-} from "@mentingo/competencies-sdk";
+} from "../integrations/providers/competencies";
 import type { SupportedLanguages } from "@repo/shared";
 import type { CurrentUserType } from "src/common/types/current-user.type";
 
