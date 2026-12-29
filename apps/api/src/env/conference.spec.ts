@@ -75,3 +75,26 @@ describe("conference integration", () => {
     }
   });
 });
+
+describe("Hosted provider credentials", () => {
+  const bbbUrl = "https://bbb.example.org/bigbluebutton/api/";
+  const adobeUrl = "https://connect.example.org";
+  const publicFields = { ...defaults, bbbUrl, adobeUrl, adobeLogin: "test@example.org" };
+  const stored = { ...publicFields, bbbSecret: "example", adobePassword: "test only" };
+  it("keeps unchanged credentials only for the same provider account", () => {
+    expect(prepare(publicFields, stored)).toMatchObject(stored);
+    expect(() => prepare({ ...publicFields, adobeLogin: "other" }, stored)).toThrow();
+    expect(() =>
+      prepare({ ...publicFields, bbbUrl: "https://another.example.org" }, stored),
+    ).toThrow();
+    expect(prepare(defaults, stored).adobePassword).toBeUndefined();
+    expect(prepare(defaults, stored).bbbSecret).toBeUndefined();
+  });
+  it("rejects cleartext endpoints and credentials embedded in URLs", () => {
+    expect(() =>
+      prepare({ ...stored, adobeUrl: "http://connect.example.org" }, defaults),
+    ).toThrow();
+    expect(() => prepare({ ...stored, bbbUrl: "https://user@example.org" }, defaults)).toThrow();
+    expect(() => prepare({ ...stored, adobeUrl: adobeUrl + "?password=test" }, defaults)).toThrow();
+  });
+});

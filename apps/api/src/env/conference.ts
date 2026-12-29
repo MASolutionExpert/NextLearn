@@ -11,7 +11,13 @@ import {
 } from "src/integration/utils/integration-plugin-origin.utils";
 
 export const CONFERENCE_KEY = "TENANT_CONFERENCE";
+const optionalText = Type.Optional(Type.String({ maxLength: 300 }));
 const flags = {
+  bbbUrl: optionalText,
+  adobeUrl: optionalText,
+  adobeLogin: optionalText,
+  adobeAccount: optionalText,
+  adobeFolder: optionalText,
   livekit: Type.Boolean(),
   plugnmeet: Type.Boolean(),
   preferred: Type.Union([Type.Literal("livekit"), Type.Literal("plugnmeet")]),
@@ -38,11 +44,19 @@ const credential = Type.Optional(
   Type.String({ minLength: 1, maxLength: 1024, pattern: "^[!-~]+$" }),
 );
 export const conferenceInput = Type.Object(
-  { ...flags, key: credential, secret: credential },
+  {
+    ...flags,
+    bbbSecret: credential,
+    adobePassword: Type.Optional(Type.String({ minLength: 1, maxLength: 1024 })),
+    key: credential,
+    secret: credential,
+  },
   { additionalProperties: false },
 );
 export const conferenceView = Type.Object({
   ...flags,
+  bbbStored: Type.Boolean(),
+  adobeStored: Type.Boolean(),
   hasCredentials: Type.Boolean(),
   livekitReady: Type.Boolean(),
 });
@@ -113,7 +127,40 @@ export function prepare(input: Conference, stored: Conference): Conference {
     secret = retain ? stored.secret : input.secret;
   if (!!key !== !!secret || (input.plugnmeet && !(key && secret && origin)) || (key && !origin))
     throw invalid();
-  return { ...input, origin, key, secret };
+  for (const endpoint of [input.bbbUrl, input.adobeUrl]) {
+    if (!endpoint) continue;
+    let url: URL;
+    try {
+      url = new URL(endpoint);
+    } catch {
+      throw invalid();
+    }
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash ||
+      !url.hostname.includes(".")
+    )
+      throw invalid();
+  }
+  const bbbSecret =
+    input.bbbSecret ?? (input.bbbUrl === stored.bbbUrl ? stored.bbbSecret : undefined);
+  const adobePassword =
+    input.adobePassword ??
+    (input.adobeUrl === stored.adobeUrl &&
+    input.adobeLogin === stored.adobeLogin &&
+    input.adobeAccount === stored.adobeAccount
+      ? stored.adobePassword
+      : undefined);
+  if (
+    !!input.bbbUrl !== !!bbbSecret ||
+    !!input.adobeUrl !== !!adobePassword ||
+    !!input.adobeUrl !== !!input.adobeLogin
+  )
+    throw invalid();
+  return { ...input, origin, key, secret, bbbSecret, adobePassword };
 }
 
 export async function publicAddress(origin: string) {

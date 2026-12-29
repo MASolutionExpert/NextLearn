@@ -11,7 +11,17 @@ import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 
 const api = ApiClient.api;
-type Draft = Parameters<typeof api.envControllerSaveConference>[0];
+const fields = [
+  "bbbUrl",
+  "bbbSecret",
+  "adobeUrl",
+  "adobeLogin",
+  "adobePassword",
+  "adobeAccount",
+  "adobeFolder",
+] as const;
+type Draft = Parameters<typeof api.envControllerSaveConference>[0] &
+  Partial<Record<(typeof fields)[number], string>>;
 const read = async () => (await api.envControllerConferenceSettings()).data.data;
 const queryKey = ["admin", "conference"];
 const features = [
@@ -54,19 +64,33 @@ function Editor({
   const [shown, show] = useState<Record<string, boolean>>({});
   const { t } = useTranslation();
   const cache = useQueryClient();
-  const { hasCredentials, livekitReady, ...base } = value;
+  const { hasCredentials, livekitReady, bbbStored, adobeStored, ...base } = value as typeof value &
+    Draft & { bbbStored: boolean; adobeStored: boolean };
   const [draft, setDraft] = useState<Draft>(base);
   const action = useMutation({
     gcTime: 0,
     retry: false,
     mutationFn: async (test: boolean) => {
-      const data = { ...draft, key: draft.key || undefined, secret: draft.secret || undefined };
+      const data = {
+        ...draft,
+        bbbSecret: draft.bbbSecret || undefined,
+        adobePassword: draft.adobePassword || undefined,
+        key: draft.key || undefined,
+        secret: draft.secret || undefined,
+      };
       if (test) await api.envControllerTestConference(data);
       else {
         await saveLiveKit();
         await api.envControllerSaveConference(data);
         const fresh = await cache.fetchQuery({ queryKey, queryFn: read, staleTime: 0 });
-        setDraft({ ...data, origin: fresh.origin, key: undefined, secret: undefined });
+        setDraft({
+          ...data,
+          bbbSecret: undefined,
+          adobePassword: undefined,
+          origin: fresh.origin,
+          key: undefined,
+          secret: undefined,
+        });
         await cache.invalidateQueries(liveKitConfiguredQueryOptions);
       }
       return test;
@@ -199,6 +223,43 @@ function Editor({
             </section>
           );
         })}
+        {(["bbb", "adobe"] as const).map((provider) => (
+          <details key={provider} className="rounded-xl border p-4">
+            <summary className="cursor-pointer font-semibold">
+              {provider === "bbb" ? "BigBlueButton (BBB)" : "Adobe Connect"}{" "}
+              {(provider === "bbb" ? bbbStored : adobeStored) ? " · " + t("meetings.saved") : ""}
+            </summary>
+            <p className="my-3 text-sm text-neutral-600">{t("meetings.config")}</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {fields
+                .filter((k) => k.startsWith(provider))
+                .map((k) => {
+                  const secret = k === "adobePassword" || k === "bbbSecret";
+                  return (
+                    <label key={k} className="grid min-w-0 gap-1 text-sm">
+                      {t("meetings." + k)}
+                      <Input
+                        dir="ltr"
+                        autoComplete={secret ? "new-password" : "off"}
+                        type={secret ? "password" : k.endsWith("Url") ? "url" : "text"}
+                        placeholder={
+                          k === "bbbUrl"
+                            ? "https://bbb.example.org/bigbluebutton/api/"
+                            : k === "adobeUrl"
+                              ? "https://connect.example.org"
+                              : secret && (provider === "bbb" ? bbbStored : adobeStored)
+                                ? "••••••"
+                                : ""
+                        }
+                        value={draft[k] ?? ""}
+                        onChange={(e) => update({ [k]: e.target.value })}
+                      />
+                    </label>
+                  );
+                })}
+            </div>
+          </details>
+        ))}
         {draft.livekit && draft.plugnmeet && (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="engine-default">{t("conference.preferred")}</Label>

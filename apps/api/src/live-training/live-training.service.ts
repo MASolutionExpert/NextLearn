@@ -1,3 +1,4 @@
+import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { randomUUID } from "node:crypto";
 
 import {
@@ -24,7 +25,7 @@ import {
   type LiveTrainingVisibilityScope,
   type SupportedLanguages,
 } from "@repo/shared";
-import { and, eq, gt, inArray, isNull, lt } from "drizzle-orm";
+import { sql, and, eq, gt, inArray, isNull, lt } from "drizzle-orm";
 
 import { DatabasePg, type Pagination, type UUIDType } from "src/common";
 import { buildJsonbField, setJsonbField } from "src/common/helpers/sqlHelpers";
@@ -88,6 +89,13 @@ export class LiveTrainingService {
     private readonly liveTrainingSessionsRepository: LiveTrainingSessionsRepository,
   ) {}
 
+  private async teaches(id: UUIDType, user: CurrentUserType) {
+    if (!user.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER)) return false;
+    const rows = await this.db.execute(
+      sql`select 1 from course_faculty f join live_training_links l on l.entity_id=f.course_id and l.entity_type='course' and l.tenant_id=f.tenant_id where f.tenant_id=${user.tenantId} and f.user_id=${user.userId} and l.live_training_id=${id} limit 1`,
+    );
+    return !!rows.length;
+  }
   async getLiveTrainings(
     query: LiveTrainingListQuery,
     currentUser: CurrentUserType,
@@ -113,7 +121,11 @@ export class LiveTrainingService {
         this.liveTrainingRepository.getLiveTrainingLinkedCourseRows(row.id, query.language),
       ]);
 
-      if (!(await this.canSeeLiveTraining(row, trainers, linkedCourses, currentUser))) continue;
+      if (
+        !(await this.canSeeLiveTraining(row, trainers, linkedCourses, currentUser)) &&
+        !(await this.teaches(row.id, currentUser))
+      )
+        continue;
 
       visibleItems.push({
         id: row.id,
@@ -730,7 +742,8 @@ export class LiveTrainingService {
         this.liveTrainingRepository.getCurrentSessionRow(id),
       ]);
 
-    if (!(await this.canSeeLiveTraining(row, hosts, linkedCourses, currentUser))) {
+    const teaches = await this.teaches(id, currentUser);
+    if (!teaches && !(await this.canSeeLiveTraining(row, hosts, linkedCourses, currentUser))) {
       throw new NotFoundException("liveTraining.errors.notFound");
     }
 
@@ -757,7 +770,9 @@ export class LiveTrainingService {
       status: row.status,
       maxParticipants: row.maxParticipants,
       authorId: row.authorId,
-      hostIds: hosts.map((host) => host.id),
+      hostIds: [
+        ...new Set([...hosts.map((host) => host.id), ...(teaches ? [currentUser.userId] : [])]),
+      ],
       linkedCourseIds: linkedCourses.map((course) => course.id),
       settings: row.settings,
       metadata: row.metadata as Record<string, unknown>,

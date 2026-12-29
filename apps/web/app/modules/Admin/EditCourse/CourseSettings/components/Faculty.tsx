@@ -1,0 +1,82 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "~/components/ui/button";
+import { ApiClient } from "~/api/api-client";
+import { LIVE_TRAINING_QUERY_KEY } from "~/api/queries/live-training/useLiveTraining";
+type Teacher = { id: string; name: string; assigned: boolean };
+export function Faculty({ courseId }: { courseId: string }) {
+  const { t } = useTranslation();
+  const [q, search] = useState("");
+  const [open, expand] = useState(false);
+  const cache = useQueryClient();
+  const path = "/api/course/" + courseId + "/faculty";
+  const result = useQuery({
+    queryKey: ["faculty", courseId, q],
+    gcTime: 0,
+    retry: false,
+    queryFn: async ({ signal }) =>
+      (
+        await ApiClient.request<{ data: Teacher[] }>({
+          path,
+          method: "GET",
+          format: "json",
+          query: { q },
+          signal,
+        })
+      ).data.data,
+  });
+  const change = useMutation({
+    mutationFn: (u: Teacher) =>
+      ApiClient.request({
+        path: path + "/" + u.id,
+        method: "PUT",
+        body: { assigned: !u.assigned },
+        format: "json",
+      }),
+    onSuccess: async () => {
+      await cache.invalidateQueries({ queryKey: ["faculty", courseId] });
+      await cache.invalidateQueries({ queryKey: LIVE_TRAINING_QUERY_KEY });
+    },
+  });
+  return (
+    <section className="my-3 grid min-w-0 gap-3 rounded-xl border p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <strong>{t("meetings.faculty")}</strong>
+        <Button size="sm" type="button" variant="outline" onClick={() => expand(!open)}>
+          {t(open ? "meetings.close" : "meetings.add")}
+        </Button>
+      </div>
+      {open && (
+        <input
+          className="w-full rounded border p-2"
+          value={q}
+          maxLength={100}
+          type="search"
+          placeholder={t("meetings.find")}
+          aria-label={t("meetings.find")}
+          onChange={(e) => search(e.target.value)}
+        />
+      )}
+      {(result.isError || change.isError) && <p role="alert">{t("classroom.error")}</p>}
+      <div className="grid max-h-60 gap-2 overflow-auto">
+        {result.data
+          ?.filter((u) => u.assigned || open)
+          .map((u) => (
+            <div key={u.id} className="flex items-center justify-between gap-2">
+              <span className="min-w-0 break-words">{u.name}</span>
+              <Button
+                type="button"
+                size="sm"
+                variant={u.assigned ? "outline" : "default"}
+                disabled={change.isPending}
+                onClick={() => change.mutate(u)}
+              >
+                {t(u.assigned ? "meetings.remove" : "meetings.add")}
+              </Button>
+            </div>
+          ))}
+      </div>
+    </section>
+  );
+}

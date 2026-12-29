@@ -113,7 +113,10 @@ export class LiveTrainingRepository {
           inArray(users.id, userIds),
           eq(users.archived, false),
           isNull(users.deletedAt),
-          eq(permissionRoles.slug, SYSTEM_ROLE_SLUGS.TRAINER),
+          inArray(permissionRoles.slug, [
+            SYSTEM_ROLE_SLUGS.TRAINER,
+            SYSTEM_ROLE_SLUGS.CONTENT_CREATOR,
+          ]),
         ),
       );
   }
@@ -136,7 +139,7 @@ export class LiveTrainingRepository {
     const conditions = [
       eq(users.archived, false),
       isNull(users.deletedAt),
-      eq(permissionRoles.slug, SYSTEM_ROLE_SLUGS.TRAINER),
+      inArray(permissionRoles.slug, [SYSTEM_ROLE_SLUGS.TRAINER, SYSTEM_ROLE_SLUGS.CONTENT_CREATOR]),
     ];
 
     if (keyword) {

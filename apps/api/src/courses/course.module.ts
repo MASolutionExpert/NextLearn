@@ -31,6 +31,7 @@ import { CourseActivitySnapshotService } from "./authoring/course-activity-snaps
 import { CourseBulkEditingController } from "./authoring/course-bulk-editing.controller";
 import { CourseBulkEditingRepository } from "./authoring/course-bulk-editing.repository";
 import { CourseBulkEditingService } from "./authoring/course-bulk-editing.service";
+import { FacultyController } from "./faculty.controller";
 import { CourseDeletionController } from "./authoring/course-deletion.controller";
 import { CourseDeletionRepository } from "./authoring/course-deletion.repository";
 import { CourseDeletionService } from "./authoring/course-deletion.service";
@@ -120,6 +121,7 @@ import { CourseStatisticsService } from "./statistics/course-statistics.service"
   controllers: [
     CourseController,
     CourseBulkEditingController,
+    FacultyController,
     CourseDeletionController,
     CourseCatalogController,
     CourseLearnerDashboardController,

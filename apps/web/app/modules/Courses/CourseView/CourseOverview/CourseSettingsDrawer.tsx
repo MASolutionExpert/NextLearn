@@ -11,6 +11,7 @@ import {
 } from "~/components/ui/sheet";
 import { TabNav, TabNavItem } from "~/components/ui/tab-nav";
 import CoursePricing from "~/modules/Admin/EditCourse/CoursePricing/CoursePricing";
+import { Faculty } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
 import { CourseSettingsSwitches } from "~/modules/Admin/EditCourse/CourseSettings/components/CourseSettingsSwitches";
 import CourseStatus from "~/modules/Admin/EditCourse/CourseStatus/CourseStatus";
 import { EDIT_COURSE_TABS } from "~/modules/Admin/EditCourse/EditCourse.types";
@@ -121,7 +122,10 @@ export default function CourseSettingsDrawer({
 
             <div className="min-w-0 flex-1 overflow-auto p-4 md:p-6">
               {activeTab === SETTINGS_TABS.SETTINGS && !isSharedCourse && (
-                <CourseSettingsSwitches courseId={courseId} />
+                <>
+                  <Faculty courseId={courseId} />
+                  <CourseSettingsSwitches courseId={courseId} />
+                </>
               )}
               {activeTab === SETTINGS_TABS.STATUS && (
                 <div className="flex flex-col gap-6">

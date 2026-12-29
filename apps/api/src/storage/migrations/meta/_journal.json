@@ -2080,6 +2080,13 @@
       "when": 1798472009962,
       "tag": "0296_retire_optional_training_plugins",
       "breakpoints": true
+    },
+    {
+      "idx": 297,
+      "version": "7",
+      "when": 1798549000000,
+      "tag": "0297_course_faculty_meetings",
+      "breakpoints": true
     }
   ]
 }

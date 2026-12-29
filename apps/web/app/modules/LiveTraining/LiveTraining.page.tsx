@@ -89,7 +89,7 @@ function LiveTrainingAccess() {
     return <Navigate to="/" replace />;
   }
 
-  if (!id) return <Navigate to="/calendar" replace />;
+  if (!id) return <Navigate to="/meetings" replace />;
 
   return (
     <LiveTrainingErrorBoundary
@@ -195,7 +195,7 @@ function LiveTrainingContent({ id }: { id: string }) {
 
     await deleteLiveTraining({ id });
     setIsDeleteDialogOpen(false);
-    navigate("/calendar");
+    navigate("/meetings");
   };
 
   const handleStartSession = useCallback(async () => {
@@ -358,7 +358,7 @@ function LiveTrainingContent({ id }: { id: string }) {
   return (
     <PageWrapper
       breadcrumbs={[
-        { title: t("calendarView.title"), href: "/calendar" },
+        { title: t("meetings.title"), href: "/meetings" },
         { title: t("liveTrainingView.title"), href: `/live-training/${id ?? ""}` },
       ]}
       data-testid={LIVE_TRAINING_HANDLES.PAGE}

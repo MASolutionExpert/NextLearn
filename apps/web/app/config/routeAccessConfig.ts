@@ -148,6 +148,8 @@ export const routeAccessConfig = createRouteConfig({
   courses: PUBLIC,
   "development-paths": LEARNING_PATH_READ_ACCESS,
   calendar: CALENDAR_READ_ACCESS,
+  guest: PUBLIC,
+  meetings: LIVE_TRAINING_READ_ACCESS,
   "live-training/:id": LIVE_TRAINING_READ_ACCESS,
   "live-training/:id/room": LIVE_TRAINING_READ_ACCESS,
   qa: PUBLIC,

@@ -55,6 +55,7 @@ export const getNavigationConfig = (
   // Tenants are managed only by the managing tenant's admins, and never in support mode.
   canManageTenants = false,
   canUseAi = false,
+  liveEnabled = false,
 ): NavigationGroups[] => {
   const isAnyContentFeatureEnabled = isQAEnabled || isNewsEnabled || isArticlesEnabled;
 
@@ -109,6 +110,16 @@ export const getNavigationConfig = (
           iconName: "ClipboardCheck",
           accessRequirement: routeAccessConfig["admin/quizzes"],
         },
+        ...(liveEnabled
+          ? [
+              {
+                label: t("meetings.title"),
+                path: "meetings",
+                iconName: "Calendar" as const,
+                accessRequirement: routeAccessConfig.meetings,
+              },
+            ]
+          : []),
         ...(isLearningPathsEnabled
           ? ([
               {

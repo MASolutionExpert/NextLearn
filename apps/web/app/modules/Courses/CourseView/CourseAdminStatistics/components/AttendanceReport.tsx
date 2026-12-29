@@ -19,11 +19,13 @@ type Attendance = QuizReportResponse["data"] & {
   sessionId?: string;
 };
 export function AttendanceReport({
+  training = false,
   courseId,
   language,
   groupId,
   search,
 }: {
+  training?: boolean;
   courseId: string;
   language: string;
   groupId?: string;
@@ -31,10 +33,12 @@ export function AttendanceReport({
 }) {
   const { t } = useTranslation();
   const [selected, setSelected] = useState<string>();
-  const path = "/api/course/" + courseId + "/statistics/attendance";
+  const path = training
+    ? "/api/meetings/" + courseId + "/attendance"
+    : "/api/course/" + courseId + "/statistics/attendance";
   const query = { language, groupId, sessionId: selected };
   const { data, isLoading, isError, refetch, isFetching } = useQuery({
-    queryKey: ["attendance", courseId, query],
+    queryKey: ["attendance", path, query],
     gcTime: 0,
     retry: false,
     queryFn: async ({ signal }) =>
@@ -119,7 +123,9 @@ export function AttendanceReport({
               {entries.length - present}
             </span>
           </div>
-          <p className="text-xs text-neutral-600">{t("classroom.scope")}</p>
+          <p className="text-xs text-neutral-600">
+            {t(training ? "meetings.scope" : "classroom.scope")}
+          </p>
           <Table className="min-w-[45rem]">
             <TableHeader>
               <TableRow>

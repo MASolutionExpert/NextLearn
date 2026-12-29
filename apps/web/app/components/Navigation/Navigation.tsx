@@ -156,6 +156,7 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
         globalSettings?.forumEnabled === true,
         Boolean(user?.isManagingTenantAdmin && !user?.isSupportMode),
         permissions.includes(PERMISSIONS.AI_USE),
+        globalSettings?.liveTrainingEnabled === true,
       ),
     );
   }

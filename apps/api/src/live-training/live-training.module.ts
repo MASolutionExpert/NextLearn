@@ -1,3 +1,4 @@
+import { MeetingController } from "./meeting.controller";
 import { Module } from "@nestjs/common";
 
 import { AnnouncementsModule } from "src/announcements/announcements.module";
@@ -31,6 +32,7 @@ import { LiveKitService } from "./livekit/livekit.service";
     WebSocketModule,
   ],
   controllers: [
+    MeetingController,
     ConferenceHookController,
     LiveTrainingController,
     LiveTrainingSessionsController,

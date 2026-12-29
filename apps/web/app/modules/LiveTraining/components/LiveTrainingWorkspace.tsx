@@ -1,3 +1,5 @@
+import { AttendanceReport } from "~/modules/Courses/CourseView/CourseAdminStatistics/components/AttendanceReport";
+import { Invite } from "./Invite";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
@@ -23,7 +25,7 @@ type LiveTrainingWorkspaceProps = {
 };
 
 export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWorkspaceProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const dismissReview = useMutation({
     mutationFn: () =>
@@ -53,7 +55,7 @@ export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWor
         className="grid gap-4"
         data-testid={LIVE_TRAINING_HANDLES.WORKSPACE}
       >
-        <TabsList className="h-auto w-fit bg-neutral-100 p-1">
+        <TabsList className="h-auto w-fit max-w-full flex-wrap bg-neutral-100 p-1">
           <TabsTrigger
             value={LIVE_TRAINING_WORKSPACE_TABS.OVERVIEW}
             data-testid={LIVE_TRAINING_HANDLES.OVERVIEW_TAB}
@@ -74,9 +76,26 @@ export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWor
               {t("liveTrainingView.tabs.sessions")}
             </TabsTrigger>
           )}
+          {actions.canViewSessionData && (
+            <TabsTrigger value="attendance">{t("meetings.attendance")}</TabsTrigger>
+          )}
         </TabsList>
+        {actions.canViewSessionData && (
+          <TabsContent value="attendance">
+            <AttendanceReport courseId={liveTraining.id} language={i18n.language} training />
+          </TabsContent>
+        )}
 
         <TabsContent value={LIVE_TRAINING_WORKSPACE_TABS.OVERVIEW}>
+          {liveTraining.visibilityScope === "all" &&
+            liveTraining.deliveryType === "online" &&
+            !liveTraining.linkedCourseIds.length && (
+              <Invite
+                editable={actions.canShowEdit}
+                id={liveTraining.id}
+                author={liveTraining.authorId}
+              />
+            )}
           <LiveTrainingOverview
             liveTraining={liveTraining}
             canEditPeople={actions.canManagePeople}

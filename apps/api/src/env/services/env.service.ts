@@ -304,10 +304,12 @@ export class EnvService {
   }
 
   async conferenceView() {
-    const { secret, key, ...safe } = await this.conference();
+    const { secret, key, bbbSecret, adobePassword, ...safe } = await this.conference();
     const { url, apiKey, apiSecret } = await this.getLiveKitConfig();
     return {
       ...safe,
+      bbbStored: !!bbbSecret,
+      adobeStored: !!adobePassword,
       hasCredentials: !!(secret && key),
       livekitReady: !!(url && apiKey && apiSecret),
     };

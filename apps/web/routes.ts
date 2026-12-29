@@ -23,6 +23,7 @@ export const routes: (
         route("mfa", "modules/Auth/MFA.page.tsx");
         route("change-password", "modules/Auth/ForcedPasswordChange.page.tsx");
       });
+      route("guest", "modules/LiveTraining/Guest.page.tsx");
       route("tenant-inactive", "modules/Errors/TenantInactive.page.tsx");
       route("notifications/unsubscribe", "modules/Notifications/NotificationUnsubscribe.page.tsx");
       route("oauth/connect", "modules/Auth/McpConsent.page.tsx");
@@ -31,6 +32,7 @@ export const routes: (
           route("courses", "modules/Courses/Courses.page.tsx");
           route("course/:id", "modules/Courses/CourseView/CourseView.page.tsx");
           route("development-paths", "modules/LearningPaths/LearningPaths.page.tsx");
+          route("meetings", "modules/LiveTraining/Meetings.page.tsx");
           route("calendar", "modules/Calendar/Calendar.page.tsx");
           route("reports", "modules/Reports/Reports.page.tsx");
           route("live-training/:id/room", "modules/LiveTraining/LiveTraining.page.tsx", {

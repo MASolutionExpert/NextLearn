@@ -41,7 +41,7 @@ function renderError(error: unknown) {
         </OuterErrorBoundary>
       ),
     },
-    { path: "/calendar", Component: () => <p>Calendar destination</p> },
+    { path: "/meetings", Component: () => <p>Calendar destination</p> },
     { path: "/", Component: () => <p>Dashboard destination</p> },
   ]);
   return render(<RemixStub initialEntries={["/live-training/test"]} />);

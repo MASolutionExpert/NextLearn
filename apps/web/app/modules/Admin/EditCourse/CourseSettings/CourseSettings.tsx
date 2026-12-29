@@ -38,6 +38,7 @@ import { InlineCategoryCreationForm } from "../../Categories/components/InlineCa
 import CourseCardPreview from "../components/CourseCardPreview";
 
 import CourseCertificateSetting from "./components/CourseCertificateSetting";
+import { Faculty } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
 import { CourseSettingsSwitches } from "./components/CourseSettingsSwitches";
 import { CourseTrailerUploadField } from "./components/CourseTrailerUploadField";
 import { useCourseSettingsForm } from "./hooks/useCourseSettingsForm";
@@ -308,6 +309,7 @@ const CourseSettings = ({
                     courseTitle={watchedTitle || title}
                   />
                 )}
+                {courseId && <Faculty courseId={courseId} />}
                 {courseId && <CourseSettingsSwitches courseId={courseId} courseType={courseType} />}
                 <FormField
                   control={form.control}

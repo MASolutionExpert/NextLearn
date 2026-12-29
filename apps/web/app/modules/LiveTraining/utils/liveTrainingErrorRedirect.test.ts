@@ -13,11 +13,11 @@ describe("live training query error redirects", () => {
   });
 
   it.each([400, 404])("redirects a %i training response to the calendar", (status) => {
-    expect(getLiveTrainingErrorRedirect(httpError(status))).toBe("/calendar");
+    expect(getLiveTrainingErrorRedirect(httpError(status))).toBe("/meetings");
   });
 
   it("redirects non-HTTP errors to the calendar", () => {
-    expect(getLiveTrainingErrorRedirect(new Error("invalid training"))).toBe("/calendar");
+    expect(getLiveTrainingErrorRedirect(new Error("invalid training"))).toBe("/meetings");
   });
 
   it.each([401, 429, 500, 503])(

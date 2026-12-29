@@ -20,6 +20,7 @@ import {
   type LiveTrainingParticipantRole,
   type SupportedLanguages,
 } from "@repo/shared";
+import { randomUUID } from "node:crypto";
 import { EnvService } from "src/env/services/env.service";
 import {
   call,
@@ -271,6 +272,8 @@ export class LiveTrainingSessionsService {
     }
 
     const { config, provider } = await this.env.selectedConference();
+    const mode = (liveTraining.metadata as Record<string, unknown> | undefined)?.webinar;
+    if (liveTraining.visibilityScope === "all" && typeof mode === "boolean") config.webinar = mode;
     if (!provider) throw new BadRequestException("conference.disabled");
     if (provider === "livekit") await this.liveKitService.assertConfigured();
     const session = await this.liveTrainingSessionsRepository.createWaitingSession({
@@ -366,6 +369,71 @@ export class LiveTrainingSessionsService {
     );
 
     return this.mapSessionSummary(sessionRow);
+  }
+
+  async guest(token: string, raw: unknown) {
+    if (
+      typeof raw !== "string" ||
+      !raw.trim() ||
+      raw.length > 64 ||
+      /[\p{C}<>]/u.test(raw.replaceAll("‌", "")) ||
+      !(await this.settingsService.getGlobalSettings()).liveTrainingEnabled
+    )
+      throw new BadRequestException();
+    const [row] = await this.db.execute<{
+      id: string;
+      max: number;
+      webinar: boolean;
+      settings: { viewerPermissions: { cameraEnabled: boolean; microphoneEnabled: boolean } };
+    }>(
+      sql`select t.id,t.max_participants as max,t.settings,t.metadata->'webinar' as webinar from meeting_invites i join live_trainings t on t.id=i.training_id and t.tenant_id=i.tenant_id where i.token=${token} and t.deleted_at is null and t.delivery_type='online' and t.visibility_scope='all' and t.status='active' and not exists(select 1 from live_training_links l where l.live_training_id=t.id) and not exists(select 1 from live_lessons where live_training_id=t.id)`,
+    );
+    if (!row) throw new NotFoundException();
+    const current = await this.liveTrainingSessionsRepository.getCurrentSessionRow(row.id);
+    if (!current || current.status !== "active") throw new NotFoundException();
+    const room = await this.liveTrainingSessionsRepository.getSessionRoomRow(row.id, current.id);
+    if (!room) throw new NotFoundException();
+    const identity = "guest-" + randomUUID(),
+      name = raw.trim(),
+      displayName = name + " (مهمان)";
+    const config = await this.env.conference();
+    const external = room.conference;
+    const permissions = row.webinar
+      ? { microphoneEnabled: false, cameraEnabled: false }
+      : row.settings.viewerPermissions;
+    const save = () =>
+      this.db.execute(
+        sql`insert into meeting_visits(session_id,identity,name) values(${current.id},${identity},${name})`,
+      );
+    if (external && config.plugnmeet && external.origin === config.origin) {
+      const result = await call(
+        config,
+        "room/getJoinToken",
+        joinPayload(external.room, identity, displayName, false, external.webinar, permissions),
+      );
+      if (!result.token) throw new BadGatewayException();
+      await save();
+      return { provider: "plugnmeet", url: external.origin, token: result.token };
+    }
+    if (external || !config.livekit || !room.livekitRoomName) throw new NotFoundException();
+    await this.assertRoomHasCapacity(room.livekitRoomName, row.max);
+    const result = await this.liveKitService.createParticipantToken({
+      roomName: room.livekitRoomName,
+      identity,
+      displayName,
+      ttlSeconds: 120,
+      canPublishAudio: permissions.microphoneEnabled,
+      canPublishVideo: permissions.cameraEnabled,
+      canPublishScreenShare: false,
+    });
+    await save();
+    return { provider: "livekit", url: result.url, token: result.token };
+  }
+
+  private async visit(session: string, id: string, joining: boolean, at: string) {
+    await this.db.execute(
+      sql`update meeting_visits set ${joining ? sql`joined=least(joined,${at}::timestamptz),departed=case when departed>${at}::timestamptz then departed end` : sql`departed=greatest(departed,${at}::timestamptz)`} where session_id=${session} and identity=${id}`,
+    );
   }
 
   async joinCurrentSession(
@@ -464,6 +532,9 @@ export class LiveTrainingSessionsService {
     if (!session.livekitRoomName) throw new BadRequestException("conference.disabled");
     const identity = this.liveKitService.buildParticipantIdentity(currentSession.id, user.id);
     const canManageSession = this.canManageSession(liveTraining, currentUser);
+    const webinar =
+      liveTraining.visibilityScope === "all" &&
+      (liveTraining.metadata as Record<string, unknown> | undefined)?.webinar === true;
     const token = await this.liveKitService.createParticipantToken({
       roomName: session.livekitRoomName,
       identity,
@@ -476,8 +547,9 @@ export class LiveTrainingSessionsService {
       },
       attributes: { userId: user.id, ...(teacher ? { teachingRole: "trainer" } : {}) },
       canPublishAudio:
-        canManageSession || liveTraining.settings.viewerPermissions.microphoneEnabled,
-      canPublishVideo: canManageSession || liveTraining.settings.viewerPermissions.cameraEnabled,
+        canManageSession || (!webinar && liveTraining.settings.viewerPermissions.microphoneEnabled),
+      canPublishVideo:
+        canManageSession || (!webinar && liveTraining.settings.viewerPermissions.cameraEnabled),
       canPublishScreenShare: canManageSession,
     });
 
@@ -810,6 +882,13 @@ export class LiveTrainingSessionsService {
       }
       if (!["participant_joined", "participant_left"].includes(event.event)) return;
       const uid = event.participant?.user_id ?? event.participant?.identity;
+      if (uid?.startsWith("guest-"))
+        return this.visit(
+          id,
+          uid,
+          event.event === "participant_joined",
+          new Date(timestamp).toISOString(),
+        );
       if (!uid || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(uid)) return;
       const [person] = await this.db
         .select()
@@ -948,6 +1027,17 @@ export class LiveTrainingSessionsService {
     sessionTenant: { id: UUIDType; liveTrainingId: UUIDType; tenantId: UUIDType },
   ) {
     const eventName = event.event;
+    const guest = event.participant?.identity;
+    if (
+      guest?.startsWith("guest-") &&
+      (eventName === "participant_joined" || eventName === "participant_left")
+    )
+      return this.visit(
+        sessionTenant.id,
+        guest,
+        eventName === "participant_joined",
+        this.getWebhookTimestamp(event),
+      );
 
     if (eventName === LIVEKIT_WEBHOOK_EVENTS.PARTICIPANT_JOINED) {
       await this.handleParticipantJoined(event, sessionTenant);
@@ -1317,7 +1407,8 @@ export class LiveTrainingSessionsService {
     return (
       (liveTraining.authorId === currentUser.userId &&
         currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_START)) ||
-      (currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
+      ((currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) ||
+        currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR)) &&
         liveTraining.hostIds.includes(currentUser.userId)) ||
       currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE)
     );
@@ -1337,7 +1428,8 @@ export class LiveTrainingSessionsService {
     if (
       (liveTraining.authorId === currentUser.userId &&
         currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_START)) ||
-      (currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
+      ((currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) ||
+        currentUser.roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR)) &&
         liveTraining.hostIds.includes(currentUser.userId))
     ) {
       return LIVE_TRAINING_PARTICIPANT_ROLES.HOST;
