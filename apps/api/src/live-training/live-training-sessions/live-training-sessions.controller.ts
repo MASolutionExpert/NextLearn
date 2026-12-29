@@ -180,6 +180,22 @@ export class LiveTrainingSessionsController {
     return new BaseResponse(session);
   }
 
+  @Post(":sessionId/emergency-end")
+  @RequirePermission(PERMISSIONS.LIVE_TRAINING_END)
+  @Validate({
+    request: [
+      { type: "param", name: "liveTrainingId", schema: UUIDSchema },
+      { type: "param", name: "sessionId", schema: UUIDSchema },
+    ],
+    response: liveTrainingSessionSummaryResponseSchema,
+  })
+  async emergency(
+    @Param("liveTrainingId") id: UUIDType,
+    @Param("sessionId") sid: UUIDType,
+    @CurrentUser() user: CurrentUserType,
+  ) {
+    return new BaseResponse(await this.liveTrainingSessionsService.emergencyEnd(id, sid, user));
+  }
   @Post(":sessionId/end")
   @RequirePermission(PERMISSIONS.LIVE_TRAINING_END)
   @Validate({

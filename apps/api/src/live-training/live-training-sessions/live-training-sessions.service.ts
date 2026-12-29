@@ -21,6 +21,8 @@ import {
   type SupportedLanguages,
 } from "@repo/shared";
 import { randomUUID } from "node:crypto";
+import * as hosted from "src/env/hosted";
+import { Interval } from "@nestjs/schedule";
 import { EnvService } from "src/env/services/env.service";
 import {
   call,
@@ -273,7 +275,7 @@ export class LiveTrainingSessionsService {
 
     const { config, provider } = await this.env.selectedConference();
     const mode = (liveTraining.metadata as Record<string, unknown> | undefined)?.webinar;
-    if (liveTraining.visibilityScope === "all" && typeof mode === "boolean") config.webinar = mode;
+    if (typeof mode === "boolean") config.webinar = mode;
     if (!provider) throw new BadRequestException("conference.disabled");
     if (provider === "livekit") await this.liveKitService.assertConfigured();
     const session = await this.liveTrainingSessionsRepository.createWaitingSession({
@@ -286,7 +288,27 @@ export class LiveTrainingSessionsService {
       calendarEventId: liveTraining.calendarEventId,
     };
     try {
-      if (provider === "plugnmeet") {
+      if (provider === "bbb" || provider === "adobe") {
+        const invites = await this.db.execute(
+          sql`select 1 from meeting_invites where training_id=${liveTrainingId}`,
+        );
+        const conference = await hosted.provision(
+          config,
+          provider,
+          session.id,
+          liveTraining.title,
+          liveTraining.maxParticipants,
+          liveTraining.settings.viewerPermissions,
+          liveTraining.visibilityScope === "all" && !!invites.length,
+        );
+        await this.liveTrainingSessionsRepository.activateLiveTrainingSession({
+          ...base,
+          roomName: null,
+          roomSid: null,
+          conference,
+        });
+        await this.liveTrainingSessionsRepository.markSessionActive(session.id);
+      } else if (provider === "plugnmeet") {
         const room = "nl-" + session.id;
         const callback = await this.liveTrainingSessionsRepository.callback(currentUser.tenantId);
         const info = (
@@ -371,6 +393,130 @@ export class LiveTrainingSessionsService {
     return this.mapSessionSummary(sessionRow);
   }
 
+  async setGuestPolicy(id: string, allow: boolean) {
+    const active = await this.liveTrainingSessionsRepository.getCurrentSessionRow(id);
+    if (!active) return;
+    const info = (await this.liveTrainingSessionsRepository.getSessionRoomRow(id, active.id))
+      ?.conference;
+    if (info?.provider === "adobe")
+      await hosted.publicAccess(await this.env.conference(), info, allow);
+  }
+
+  private syncing = false;
+  @Interval(30000)
+  async pollHosted() {
+    if (this.syncing) return;
+    this.syncing = true;
+    try {
+      await this.tenantDbRunner.runForEachTenant(async () => {
+        const sessions = await this.db.execute<{ id: string; training: string }>(
+          sql`select id,live_training_id training from live_training_sessions where metadata->'conference'->>'provider' in ('bbb','adobe') and (status='active' or (metadata->'conference'->>'provider'='adobe' and ended_at>now()-interval '10 minutes'))`,
+        );
+        for (const session of sessions) {
+          try {
+            const info = (
+              await this.liveTrainingSessionsRepository.getSessionRoomRow(
+                session.training,
+                session.id,
+              )
+            )?.conference;
+            if (info) await this.syncHosted(session.training, session.id, info);
+          } catch {
+            this.logger.warn("Hosted attendance refresh failed for session " + session.id);
+          }
+        }
+      });
+    } finally {
+      this.syncing = false;
+    }
+  }
+
+  private async syncHosted(training: string, id: string, remote: hosted.Remote) {
+    const rows = await hosted.presence(await this.env.conference(), remote);
+    const time = new Date().toISOString();
+    await this.tenantDbRunner.transaction(async () => {
+      const session = await this.lockSession(id);
+      if (!session || session.liveTrainingId !== training) return;
+      if (remote.provider === "bbb" && session.endedAt) return;
+      const repo = this.liveTrainingSessionsRepository;
+      const users = await this.db.execute<{
+        user_id: string;
+        id: string;
+        livekit_identity: string;
+      }>(
+        sql`select id,user_id,livekit_identity from live_training_session_participants where live_training_session_id=${id}`,
+      );
+      if (remote.provider === "bbb") {
+        const present = new Set(rows.map((r) => r.id));
+        for (const user of users) {
+          const open = await repo.findOpenAttendanceInterval(id, user.user_id);
+          if (present.has(user.livekit_identity) && !open) {
+            await repo.insertAttendanceInterval({
+              liveTrainingSessionParticipantId: user.id,
+              liveTrainingSessionId: id,
+              liveTrainingId: training,
+              userId: user.user_id,
+              joinedAt: time,
+              livekitParticipantSid: null,
+            });
+            await repo.updateParticipantAfterJoin(user.id, time);
+          } else if (!present.has(user.livekit_identity) && open) {
+            const ended = await repo.closeOpenAttendanceInterval({
+              liveTrainingSessionId: id,
+              userId: user.user_id,
+              leftAt: time,
+              disconnectReason: "provider",
+            });
+            if (ended)
+              await repo.updateParticipantAfterLeave(
+                user.id,
+                this.getAttendedSeconds(ended.joinedAt, time),
+                time,
+              );
+          }
+        }
+        const guests = await this.db.execute<{
+          identity: string;
+          joined: string | null;
+          departed: string | null;
+        }>(sql`select identity,joined,departed from meeting_visits where session_id=${id}`);
+        for (const guest of guests) {
+          const seen = present.has(guest.identity);
+          if ((seen && !guest.joined) || (!seen && guest.joined && !guest.departed))
+            await this.visit(id, guest.identity, seen, time);
+        }
+      } else {
+        for (const row of rows) {
+          if (
+            !row.id ||
+            !Number.isFinite(Date.parse(row.start)) ||
+            !Number.isFinite(Date.parse(row.end)) ||
+            Date.parse(row.end) < Date.parse(row.start)
+          )
+            continue;
+          const user = users.find((u) => u.livekit_identity === row.id);
+          if (!user) {
+            await this.db.execute(
+              sql`insert into meeting_visits(session_id,identity,name,joined,departed) values(${id},${"adobe-" + row.id + "-" + row.start},${row.name || "Guest"},${row.start},${row.end}) on conflict do nothing`,
+            );
+            continue;
+          }
+          const saved = await this.db.execute(
+            sql`insert into live_training_attendance(live_training_session_participant_id,live_training_session_id,live_training_id,user_id,joined_at,left_at) select ${user.id},${id},${training},${user.user_id},${row.start},${row.end} where not exists(select 1 from live_training_attendance where live_training_session_id=${id} and user_id=${user.user_id} and joined_at=${row.start}) returning id`,
+          );
+          if (saved.length) {
+            await repo.updateParticipantAfterJoin(user.id, row.start);
+            await repo.updateParticipantAfterLeave(
+              user.id,
+              this.getAttendedSeconds(row.start, row.end),
+              row.end,
+            );
+          }
+        }
+      }
+      await repo.updateSessionCounters(id);
+    });
+  }
   async guest(token: string, raw: unknown) {
     if (
       typeof raw !== "string" ||
@@ -405,6 +551,11 @@ export class LiveTrainingSessionsService {
       this.db.execute(
         sql`insert into meeting_visits(session_id,identity,name) values(${current.id},${identity},${name})`,
       );
+    if (external?.provider) {
+      const link = await hosted.enter(config, external, identity, displayName, false);
+      await save();
+      return { provider: external.provider, url: link.url, token: "" };
+    }
     if (external && config.plugnmeet && external.origin === config.origin) {
       const result = await call(
         config,
@@ -468,7 +619,10 @@ export class LiveTrainingSessionsService {
 
     const config = await this.env.conference();
     const external = session.conference;
-    if (external ? !config.plugnmeet || external.origin !== config.origin : !config.livekit)
+    if (
+      !external?.provider &&
+      (external ? !config.plugnmeet || external.origin !== config.origin : !config.livekit)
+    )
       throw new BadRequestException("conference.disabled");
     if (session.livekitRoomName)
       await this.assertRoomHasCapacity(session.livekitRoomName, liveTraining.maxParticipants);
@@ -499,6 +653,32 @@ export class LiveTrainingSessionsService {
       const moderator =
         role === LIVE_TRAINING_PARTICIPANT_ROLES.HOST ||
         role === LIVE_TRAINING_PARTICIPANT_ROLES.ADMIN;
+      if (external.provider) {
+        const link = await hosted.enter(
+          config,
+          external,
+          user.id,
+          displayName,
+          moderator,
+          currentUser.email,
+        );
+        await this.liveTrainingSessionsRepository.upsertParticipant({
+          liveTrainingSessionId: currentSession.id,
+          liveTrainingId,
+          userId: user.id,
+          role,
+          livekitIdentity: link.identity,
+        });
+        return {
+          provider: external.provider,
+          sessionId: currentSession.id,
+          token: "",
+          livekitUrl: link.url,
+          identity: user.id,
+          role,
+          viewerPermissions: liveTraining.settings.viewerPermissions,
+        };
+      }
       const result = await call(
         config,
         "room/getJoinToken",
@@ -533,7 +713,6 @@ export class LiveTrainingSessionsService {
     const identity = this.liveKitService.buildParticipantIdentity(currentSession.id, user.id);
     const canManageSession = this.canManageSession(liveTraining, currentUser);
     const webinar =
-      liveTraining.visibilityScope === "all" &&
       (liveTraining.metadata as Record<string, unknown> | undefined)?.webinar === true;
     const token = await this.liveKitService.createParticipantToken({
       roomName: session.livekitRoomName,
@@ -671,6 +850,32 @@ export class LiveTrainingSessionsService {
     }
   }
 
+  async emergencyEnd(liveTrainingId: UUIDType, sessionId: UUIDType, actor: CurrentUserType) {
+    if (!actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN)) throw new ForbiddenException();
+    const training = await this.liveTrainingService.getLiveTraining(
+      liveTrainingId,
+      SUPPORTED_LANGUAGES.EN,
+      actor,
+    );
+    return this.tenantDbRunner.transaction(async () => {
+      const current = await this.lockSession(sessionId);
+      if (!current || current.liveTrainingId !== liveTrainingId || current.endedAt)
+        throw new NotFoundException();
+      const result = await this.finishSession({
+        liveTrainingId,
+        sessionId,
+        liveTraining: training,
+        language: SUPPORTED_LANGUAGES.EN,
+        currentUser: actor,
+        remoteEndedAt: new Date().toISOString(),
+        emergency: true,
+      });
+      await this.db.execute(
+        sql`update live_training_sessions set end_reason='emergency' where id=${sessionId}`,
+      );
+      return result;
+    });
+  }
   async endSession(
     liveTrainingId: UUIDType,
     sessionId: UUIDType,
@@ -695,6 +900,7 @@ export class LiveTrainingSessionsService {
   }
 
   private async finishSession(input: {
+    emergency?: boolean;
     remoteEndedAt?: string;
     liveTrainingId: UUIDType;
     sessionId: UUIDType;
@@ -734,9 +940,14 @@ export class LiveTrainingSessionsService {
 
     if (session.conference && !input.remoteEndedAt) {
       const config = await this.env.conference();
-      if (config.origin !== session.conference.origin)
-        throw new BadRequestException("conference.disabled");
-      await call(config, "room/endRoom", { room_id: session.conference.room });
+      if (session.conference.provider) {
+        await this.syncHosted(liveTrainingId, sessionId, session.conference).catch(() => undefined);
+        await hosted.stop(config, session.conference);
+      } else {
+        if (config.origin !== session.conference.origin)
+          throw new BadRequestException("conference.disabled");
+        await call(config, "room/endRoom", { room_id: session.conference.room });
+      }
       return this.tenantDbRunner.transaction(async () => {
         await this.lockSession(sessionId);
         return this.finishSession({ ...input, remoteEndedAt: new Date().toISOString() });
@@ -758,7 +969,7 @@ export class LiveTrainingSessionsService {
       );
     }
 
-    if (session.livekitRoomName) {
+    if (session.livekitRoomName && !input.emergency) {
       await this.liveKitService.deleteRoom(session.livekitRoomName);
     }
 
@@ -770,12 +981,13 @@ export class LiveTrainingSessionsService {
       endedAt,
     });
     await this.liveTrainingSessionsRepository.updateSessionCounters(sessionId);
-    await this.markLinkedLiveLessonsCompleted({
-      liveTrainingId,
-      deliveryType: liveTraining.deliveryType,
-      completedAt: endedAt,
-      currentUser,
-    });
+    if (!input.emergency)
+      await this.markLinkedLiveLessonsCompleted({
+        liveTrainingId,
+        deliveryType: liveTraining.deliveryType,
+        completedAt: endedAt,
+        currentUser,
+      });
     await this.publishSessionEvent(LIVE_TRAINING_SESSION_STATUSES.ENDED, {
       id: sessionId,
       liveTrainingId,
@@ -972,6 +1184,7 @@ export class LiveTrainingSessionsService {
       await this.liveTrainingSessionsRepository.getSessionRoomRow(trainingId, sessionId)
     )?.conference;
     const c = await this.env.conference();
+    if (info?.provider) return hosted.materials(c, info, input.kind, input.offset, input.id);
     if (!info || c.origin !== info.origin) throw new BadRequestException("conference.disabled");
     if (input.id)
       return {

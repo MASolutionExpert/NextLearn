@@ -130,7 +130,7 @@ export class LiveTrainingSessionsRepository {
         activeParticipantCount: sql<number>`count(${liveTrainingAttendance.id})::int`,
         provider: sql<
           string | null
-        >`case when ${liveTrainingSessions.metadata}->'conference' is not null then 'plugnmeet' when ${liveTrainingSessions.livekitRoomName} is not null then 'livekit' end`,
+        >`case when ${liveTrainingSessions.metadata}->'conference' is not null then coalesce(${liveTrainingSessions.metadata}->'conference'->>'provider','plugnmeet') when ${liveTrainingSessions.livekitRoomName} is not null then 'livekit' end`,
         endReason: liveTrainingSessions.endReason,
       })
       .from(liveTrainingSessions)
@@ -390,7 +390,7 @@ export class LiveTrainingSessionsRepository {
     calendarEventId: UUIDType;
     roomName: string | null;
     roomSid: string | null;
-    conference?: { room: string; origin: string; sid: string; webinar: boolean };
+    conference?: { provider?: string; room: string; origin: string; sid: string; webinar: boolean };
   }) {
     await this.db.transaction(async (tx) => {
       await tx

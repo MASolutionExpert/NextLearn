@@ -29,6 +29,19 @@ export default function Guest() {
     }
   }
   if (room) {
+    if (room.provider === "bbb" || room.provider === "adobe")
+      return (
+        <main className="mx-auto my-12 grid max-w-lg gap-4 rounded-xl border bg-white p-6">
+          <p>{t(room.provider === "adobe" ? "meetings.adobeGuest" : "meetings.newWindow")}</p>
+          <a
+            className="rounded-lg bg-primary-700 p-3 text-center text-white"
+            href={room.url}
+            rel="noreferrer"
+          >
+            {t("meetings.enter")}
+          </a>
+        </main>
+      );
     if (room.provider === "plugnmeet")
       return (
         <div className="flex h-[100dvh] flex-col">

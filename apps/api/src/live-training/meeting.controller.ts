@@ -65,9 +65,12 @@ export class MeetingController {
     @Body("action") action: string,
   ) {
     const [row] = await this.db.execute(
-      sql`select id from live_trainings t where id=${id} and tenant_id=${user.tenantId} and deleted_at is null and delivery_type='online' and visibility_scope='all' and (author_id=${user.userId} or ${user.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE)}) and not exists(select 1 from live_training_links where live_training_id=t.id) and not exists(select 1 from live_lessons where live_training_id=t.id)`,
+      sql`select id,(visibility_scope='all' and not exists(select 1 from live_training_links where live_training_id=t.id) and not exists(select 1 from live_lessons where live_training_id=t.id)) as standalone from live_trainings t where id=${id} and tenant_id=${user.tenantId} and deleted_at is null and delivery_type='online' and (author_id=${user.userId} or ${user.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE)})`,
     );
-    if (!row) throw new NotFoundException();
+    if (!row || (!row.standalone && ["enable", "disable"].includes(action)))
+      throw new NotFoundException();
+    if (action === "enable" || action === "disable")
+      await this.sessions.setGuestPolicy(id, action === "enable");
     if (action === "webinar" || action === "interactive") {
       const changed = await this.db.execute(
         sql`update live_trainings set metadata=jsonb_set(metadata,'{webinar}',to_jsonb(${action === "webinar"}::boolean)) where id=${id} and status in ('scheduled','ended') and not exists(select 1 from live_training_sessions where live_training_id=${id} and status in ('waiting','active')) returning id`,
@@ -86,7 +89,12 @@ export class MeetingController {
     const [mode] = await this.db.execute(
       sql`select metadata->'webinar' as webinar from live_trainings where id=${id}`,
     );
-    return { data: { token: invite?.token ?? null, webinar: mode?.webinar ?? null } };
+    return {
+      data: {
+        token: row.standalone ? (invite?.token ?? null) : null,
+        webinar: mode?.webinar ?? null,
+      },
+    };
   }
   @Get(":id/attendance")
   @UseGuards(FeaturesGuard, PermissionsGuard)

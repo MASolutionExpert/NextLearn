@@ -126,6 +126,24 @@ export function LiveTrainingRoom({
 }: LiveTrainingRoomProps) {
   const userInitiatedLeaveRef = useRef(false);
   const { t } = useTranslation();
+  if (credentials.provider === "bbb" || credentials.provider === "adobe")
+    return (
+      <div className="mx-auto my-12 grid max-w-lg gap-4 rounded-xl border bg-white p-6">
+        <strong>{liveTraining.title}</strong>
+        <p>{t(credentials.provider === "adobe" ? "meetings.adobeJoin" : "meetings.newWindow")}</p>
+        <a
+          className="rounded-lg bg-primary-700 p-3 text-center text-white"
+          href={credentials.livekitUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("meetings.enter")}
+        </a>
+        <button type="button" onClick={() => onLeave({ userInitiated: true })}>
+          {t("liveTrainingView.meeting.leave")}
+        </button>
+      </div>
+    );
   if (credentials.provider === "plugnmeet") {
     const src = new URL("/", credentials.livekitUrl);
     src.searchParams.set("access_token", credentials.token);

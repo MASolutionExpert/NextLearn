@@ -260,9 +260,10 @@ function LiveTrainingSessionCard({
         <ChevronDown className="size-4 shrink-0 text-neutral-500 transition-transform duration-200 data-[state=open]:rotate-180" />
       </AccordionTrigger>
       <AccordionContent className="max-w-full overflow-hidden border-t border-neutral-100 px-4 py-3">
-        {session.provider === "plugnmeet" && openedSessionId === session.id && (
-          <ConferenceFiles training={liveTrainingId} session={session.id} />
-        )}
+        {["plugnmeet", "bbb", "adobe"].includes(session.provider ?? "") &&
+          openedSessionId === session.id && (
+            <ConferenceFiles training={liveTrainingId} session={session.id} />
+          )}
         <LiveTrainingSessionAttendanceTable
           liveTrainingId={liveTrainingId}
           sessionId={session.id}

@@ -19,6 +19,7 @@ import { useLiveKitConfigured } from "~/api/queries/useLiveKitConfigured";
 import { usePublicGlobalSettingsSuspense } from "~/api/queries/usePublicGlobalSettingsSuspense";
 import { acquireSocket, releaseSocket } from "~/api/socket";
 import { invalidateLiveTrainingData } from "~/api/utils/invalidateLiveTrainingData";
+import { ApiClient } from "~/api/api-client";
 import { PageWrapper } from "~/components/PageWrapper";
 import { Skeleton } from "~/components/ui/skeleton";
 import { useToast } from "~/components/ui/use-toast";
@@ -380,6 +381,37 @@ function LiveTrainingContent({ id }: { id: string }) {
             onEditFormStateCommit={commitEditFormState}
             onEditFormStateChange={updateEditFormState}
           />
+          {liveTraining.currentSession &&
+            ["waiting", "active"].includes(liveTraining.currentSession.status) &&
+            currentUser.roleSlugs.includes("admin") && (
+              <details className="rounded-lg border border-amber-300 p-3 text-sm">
+                <summary className="cursor-pointer">{t("meetings.emergency")}</summary>
+                <p className="my-3">{t("meetings.emergencyHint")}</p>
+                <button
+                  className="rounded border border-red-500 px-3 py-2 text-red-700"
+                  type="button"
+                  onClick={async () => {
+                    if (!window.confirm(t("meetings.emergencyHint"))) return;
+                    try {
+                      await ApiClient.request({
+                        path:
+                          "/api/live-training/" +
+                          id +
+                          "/sessions/" +
+                          liveTraining.currentSession?.id +
+                          "/emergency-end",
+                        method: "POST",
+                      });
+                      window.location.reload();
+                    } catch {
+                      window.alert(t("conference.error"));
+                    }
+                  }}
+                >
+                  {t("meetings.emergencyStop")}
+                </button>
+              </details>
+            )}
           <LiveTrainingWorkspace liveTraining={liveTraining} actions={visibleActions} />
           <LiveTrainingDeleteDialog
             open={isDeleteDialogOpen}

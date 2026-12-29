@@ -377,10 +377,14 @@ const Envs = () => {
       const enabled = [
         conference?.livekit && "LiveKit",
         conference?.plugnmeet && "plugNmeet",
+        conference?.bbb && "BigBlueButton",
+        conference?.adobe && "Adobe Connect",
       ].filter(Boolean);
       const ready =
         Number(conference?.livekit && conference.livekitReady) +
-        Number(conference?.plugnmeet && conference.hasCredentials);
+        Number(!!conference?.plugnmeet && conference.hasCredentials) +
+        Number(!!conference?.bbb && conference.bbbStored) +
+        Number(!!conference?.adobe && conference.adobeStored);
       return {
         group,
         missingKeys: conference?.livekit ? missingKeys : [],

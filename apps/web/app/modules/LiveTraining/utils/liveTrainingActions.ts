@@ -80,7 +80,7 @@ export const deriveLiveTrainingUiActions = ({
       (isActiveSession || hasOpenSession),
     canShowStatistics: hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_STATISTICS),
     canEditMaterials: canEditDetails,
-    canManagePeople: canEditDetails && hasPermission(permissions, PERMISSIONS.USER_MANAGE),
+    canManagePeople: canEditDetails && (canUpdateAny || canUpdateOwn),
     canManageSession,
     canViewAllMaterials,
     canViewSessionData,

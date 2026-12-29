@@ -304,6 +304,16 @@ export class LiveTrainingService {
       throw new BadRequestException("liveTraining.errors.onlyScheduledCanBeLinked");
     }
 
+    if (
+      row.authorId !== currentUser.userId &&
+      !hasPermission(currentUser.permissions, PERMISSIONS.LIVE_TRAINING_UPDATE)
+    )
+      throw new ForbiddenException();
+    if (row.visibilityScope === LIVE_TRAINING_VISIBILITY_SCOPES.ALL)
+      await dbInstance
+        .update(liveTrainings)
+        .set({ visibilityScope: LIVE_TRAINING_VISIBILITY_SCOPES.LINKED_COURSES })
+        .where(eq(liveTrainings.id, liveTrainingId));
     const existingCourseLink = await this.liveTrainingRepository.getCourseLink(
       liveTrainingId,
       courseId,

@@ -19,7 +19,7 @@ export function ConferenceFiles({ training, session }: { training: string; sessi
   const { kind, offset = 0 } = action.variables ?? {};
   return (
     <fieldset disabled={action.isPending} className="mb-3 grid min-w-0 gap-2 text-sm">
-      <legend>plugNmeet</legend>
+      <legend>{t("meetings.resources")}</legend>
       <div className="flex flex-wrap gap-2">
         {(["artifact", "recording"] as const).map((k) => (
           <Button

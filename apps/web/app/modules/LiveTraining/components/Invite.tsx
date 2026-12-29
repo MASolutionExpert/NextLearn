@@ -9,10 +9,12 @@ export function Invite({
   id,
   author,
   editable,
+  standalone,
 }: {
   id: string;
   author: string;
   editable: boolean;
+  standalone: boolean;
 }) {
   const { data: u } = useCurrentUser();
   const { t } = useTranslation();
@@ -67,41 +69,59 @@ export function Invite({
           </select>
         </label>
       )}
-      <h3 className="font-semibold">{t("meetings.invite")}</h3>
-      <p className="text-sm">{t("meetings.hint")}</p>
-      {url && (
-        <input
-          dir="ltr"
-          readOnly
-          value={url}
-          onFocus={(e) => e.target.select()}
-          aria-label={t("meetings.invite")}
-          className="w-full min-w-0 rounded border p-2"
-        />
+      {!editable && link.data && (
+        <p>
+          {t("meetings.mode")} ·{" "}
+          {t(
+            link.data.webinar === null
+              ? "meetings.default"
+              : link.data.webinar
+                ? "meetings.webinar"
+                : "meetings.interactive",
+          )}
+        </p>
       )}
-      <div className="flex flex-wrap gap-2">
-        {url && (
-          <Button
-            type="button"
-            onClick={() =>
-              void navigator.clipboard
-                .writeText(url)
-                .then(() => set(true))
-                .catch(() => set(false))
-            }
-          >
-            {t(copied ? "meetings.copied" : "meetings.copy")}
-          </Button>
-        )}
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!link.isSuccess || change.isPending}
-          onClick={() => change.mutate(url ? "disable" : "enable")}
-        >
-          {t(url ? "meetings.revoke" : "meetings.enable")}
-        </Button>
-      </div>
+      {standalone ? (
+        <>
+          <h3 className="font-semibold">{t("meetings.invite")}</h3>
+          <p className="text-sm">{t("meetings.hint")}</p>
+          {url && (
+            <input
+              dir="ltr"
+              readOnly
+              value={url}
+              onFocus={(e) => e.target.select()}
+              aria-label={t("meetings.invite")}
+              className="w-full min-w-0 rounded border p-2"
+            />
+          )}
+          <div className="flex flex-wrap gap-2">
+            {url && (
+              <Button
+                type="button"
+                onClick={() =>
+                  void navigator.clipboard
+                    .writeText(url)
+                    .then(() => set(true))
+                    .catch(() => set(false))
+                }
+              >
+                {t(copied ? "meetings.copied" : "meetings.copy")}
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant="outline"
+              disabled={!link.isSuccess || change.isPending}
+              onClick={() => change.mutate(url ? "disable" : "enable")}
+            >
+              {t(url ? "meetings.revoke" : "meetings.enable")}
+            </Button>
+          </div>
+        </>
+      ) : (
+        <p className="text-sm text-neutral-600">{t("meetings.noGuest")}</p>
+      )}
       {(change.isError || link.isError) && <p role="alert">{t("classroom.error")}</p>}
     </section>
   );

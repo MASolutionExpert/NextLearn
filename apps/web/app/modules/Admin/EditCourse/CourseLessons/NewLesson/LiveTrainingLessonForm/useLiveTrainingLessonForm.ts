@@ -12,7 +12,10 @@ import { useTranslation } from "react-i18next";
 import { useAttachLiveTrainingLesson } from "~/api/mutations/admin/useAttachLiveTrainingLesson";
 import { useCreateLiveTrainingLesson } from "~/api/mutations/admin/useCreateLiveTrainingLesson";
 import { useUpdateLiveTrainingLessonTitle } from "~/api/mutations/admin/useUpdateLiveTrainingLessonTitle";
-import { useLiveTrainings } from "~/api/queries/live-training/useLiveTrainings";
+import { useQuery } from "@tanstack/react-query";
+import { ApiClient } from "~/api/api-client";
+import { useCurrentUser } from "~/api/queries/useCurrentUser";
+import { LIVE_TRAINING_QUERY_KEY } from "~/api/queries/live-training/useLiveTraining";
 import { useLiveKitConfigured } from "~/api/queries/useLiveKitConfigured";
 import { useLeaveModal } from "~/context/LeaveModalContext";
 import { usePermissions } from "~/hooks/usePermissions";
@@ -107,15 +110,37 @@ export function useLiveTrainingLessonForm({
   const currentLanguageHasLiveTraining =
     !lessonToEdit || Boolean(lessonToEdit.liveTrainingLanguages?.includes(language));
   const shouldShowAssignmentFields = !lessonToEdit || !currentLanguageHasLiveTraining;
-  const { data: scheduledLiveTrainings, isLoading: isLoadingScheduledLiveTrainings } =
-    useLiveTrainings({
-      status: LIVE_TRAINING_STATUSES.SCHEDULED,
-      language: uiLanguage,
-      enabled:
-        shouldShowAssignmentFields && formMode === LIVE_TRAINING_LESSON_FORM_MODES.LINK_EXISTING,
-      perPage: 50,
-    });
-
+  const { data: actor } = useCurrentUser();
+  const {
+    data: scheduledLiveTrainings,
+    isLoading: isLoadingScheduledLiveTrainings,
+    isError: meetingListError,
+  } = useQuery({
+    queryKey: [...LIVE_TRAINING_QUERY_KEY, "assign", actor?.id, uiLanguage],
+    enabled:
+      !!actor &&
+      shouldShowAssignmentFields &&
+      formMode === LIVE_TRAINING_LESSON_FORM_MODES.LINK_EXISTING,
+    queryFn: async ({ signal }) => {
+      const result = [];
+      for (let page = 1; ; page++) {
+        const { data } = await ApiClient.api.liveTrainingControllerGetLiveTrainings(
+          { page, perPage: 50, status: LIVE_TRAINING_STATUSES.SCHEDULED, language: uiLanguage },
+          { signal },
+        );
+        result.push(
+          ...data.data.filter(
+            (x) =>
+              x.deliveryType === "online" &&
+              (x.authorId === actor?.id ||
+                actor?.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE)),
+          ),
+        );
+        if (!data.data.length || page * 50 >= data.pagination.totalItems) break;
+      }
+      return result;
+    },
+  });
   useEffect(() => {
     if (!canCreateLiveTraining && formMode === LIVE_TRAINING_LESSON_FORM_MODES.CREATE_NEW) {
       setFormMode(LIVE_TRAINING_LESSON_FORM_MODES.LINK_EXISTING);
@@ -348,6 +373,7 @@ export function useLiveTrainingLessonForm({
     onSubmit,
     onSubmitEdit,
     scheduledLiveTrainings: scheduledLiveTrainings ?? [],
+    meetingListError,
     selectedLiveTrainingId,
     setSelectedLiveTrainingId,
     updateFormMode,

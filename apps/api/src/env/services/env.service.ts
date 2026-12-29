@@ -7,6 +7,7 @@ import {
   publicAddress,
   type Conference,
 } from "../conference";
+import { probe } from "../hosted";
 import crypto from "crypto";
 
 import {
@@ -317,8 +318,11 @@ export class EnvService {
 
   async setConference(input: Conference, actor: CurrentUserType, test = false) {
     const value = prepare(input, await this.conference());
-    if (test) await call(value, "room/getActiveRoomsInfo", {});
-    else {
+    if (test) {
+      if (value.preferred === "bbb" || value.preferred === "adobe")
+        await probe(value, value.preferred);
+      else await call(value, "room/getActiveRoomsInfo", {});
+    } else {
       if (value.plugnmeet) await publicAddress(value.origin);
       await this.bulkUpsertInternalEnv(
         [{ name: CONFERENCE_KEY, value: JSON.stringify(value) }],

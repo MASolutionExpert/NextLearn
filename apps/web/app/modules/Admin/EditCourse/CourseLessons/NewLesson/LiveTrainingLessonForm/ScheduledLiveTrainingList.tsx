@@ -1,4 +1,4 @@
-import { UnlinkedTrainingDelete } from "~/modules/LiveTraining/components/UnlinkedTrainingDelete";
+import { useState } from "react";
 import { CalendarClock, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -13,6 +13,7 @@ type ScheduledLiveTraining = GetLiveTrainingsResponse["data"][number];
 type ScheduledLiveTrainingListProps = {
   error?: string | null;
   isLoading: boolean;
+  failed: boolean;
   liveTrainings: ScheduledLiveTraining[];
   selectedLiveTrainingId: string | null;
   onSelect: (liveTrainingId: string | null) => void;
@@ -21,12 +22,18 @@ type ScheduledLiveTrainingListProps = {
 export function ScheduledLiveTrainingList({
   error,
   isLoading,
+  failed,
   liveTrainings,
   selectedLiveTrainingId,
   onSelect,
 }: ScheduledLiveTrainingListProps) {
   const { t, i18n } = useTranslation();
 
+  const [query, search] = useState("");
+  const filtered = liveTrainings.filter((x) =>
+    x.title.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
+  );
+  if (failed) return <p role="alert">{t("classroom.error")}</p>;
   if (isLoading) {
     return (
       <div className="flex min-h-32 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 text-sm text-neutral-500">
@@ -45,9 +52,22 @@ export function ScheduledLiveTrainingList({
   }
 
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 gap-2">
+      <p className="text-sm text-neutral-600">{t("meetings.chooseHint")}</p>
+      <input
+        type="search"
+        className="min-w-0 rounded border p-2"
+        value={query}
+        onChange={(e) => search(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.preventDefault();
+        }}
+        placeholder={t("meetings.findMeeting")}
+        aria-label={t("meetings.findMeeting")}
+      />
+      {!filtered.length && <p>{t("meetings.empty")}</p>}
       <div className="grid max-h-96 gap-2 overflow-y-auto pe-1">
-        {liveTrainings.map((liveTraining) => {
+        {filtered.map((liveTraining) => {
           const isSelected = liveTraining.id === selectedLiveTrainingId;
 
           return (
@@ -73,14 +93,8 @@ export function ScheduledLiveTrainingList({
                   </p>
                 </div>
               </button>
-              {liveTraining.linkedCourseIds?.length === 0 && (
-                <UnlinkedTrainingDelete
-                  id={liveTraining.id}
-                  authorId={liveTraining.authorId}
-                  onDeleted={() => {
-                    if (isSelected) onSelect(null);
-                  }}
-                />
+              {isSelected && !liveTraining.linkedCourseIds.length && (
+                <p className="text-sm text-amber-800">{t("meetings.linkWarning")}</p>
               )}
             </div>
           );

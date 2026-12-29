@@ -175,9 +175,7 @@ export function LiveTrainingPeopleSection({
         <div className="mb-3 flex shrink-0 items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Users className="size-4 text-neutral-500" />
-            <h2 className="text-sm font-semibold text-neutral-950">
-              {t("liveTrainingView.sidebar.people")}
-            </h2>
+            <h2 className="text-sm font-semibold text-neutral-950">{t("meetings.hosts")}</h2>
             <Badge variant="outline" fontWeight="normal" className="rounded px-2 py-0.5 text-xs">
               {people.length}
             </Badge>

@@ -20,9 +20,19 @@ const fields = [
   "adobeAccount",
   "adobeFolder",
 ] as const;
-type Draft = Parameters<typeof api.envControllerSaveConference>[0] &
-  Partial<Record<(typeof fields)[number], string>>;
-const read = async () => (await api.envControllerConferenceSettings()).data.data;
+type Engine = "livekit" | "plugnmeet" | "bbb" | "adobe";
+type Draft = Omit<Parameters<typeof api.envControllerSaveConference>[0], "preferred"> & {
+  preferred: Engine;
+  bbb?: boolean;
+  adobe?: boolean;
+  adobeMappings?: string;
+  adobeShutdown?: boolean;
+} & Partial<Record<(typeof fields)[number], string>>;
+const read = async () => {
+  const result = (await api.envControllerConferenceSettings()).data.data;
+  return result as Omit<typeof result, "preferred"> &
+    Draft & { bbbStored: boolean; adobeStored: boolean };
+};
 const queryKey = ["admin", "conference"];
 const features = [
   "webinar",
@@ -64,13 +74,19 @@ function Editor({
   const [shown, show] = useState<Record<string, boolean>>({});
   const { t } = useTranslation();
   const cache = useQueryClient();
-  const { hasCredentials, livekitReady, bbbStored, adobeStored, ...base } = value as typeof value &
-    Draft & { bbbStored: boolean; adobeStored: boolean };
+  const { hasCredentials, livekitReady, bbbStored, adobeStored, ...base } = value;
   const [draft, setDraft] = useState<Draft>(base);
+  const send = (data: Draft, test: boolean) =>
+    ApiClient.request({
+      path: "/api/env/conference/" + (test ? "test" : "settings"),
+      method: "POST",
+      body: data,
+      format: "json",
+    });
   const action = useMutation({
     gcTime: 0,
     retry: false,
-    mutationFn: async (test: boolean) => {
+    mutationFn: async (test: false | Engine) => {
       const data = {
         ...draft,
         bbbSecret: draft.bbbSecret || undefined,
@@ -78,10 +94,10 @@ function Editor({
         key: draft.key || undefined,
         secret: draft.secret || undefined,
       };
-      if (test) await api.envControllerTestConference(data);
+      if (test) await send({ ...data, preferred: test }, true);
       else {
         await saveLiveKit();
-        await api.envControllerSaveConference(data);
+        await send(data, false);
         const fresh = await cache.fetchQuery({ queryKey, queryFn: read, staleTime: 0 });
         setDraft({
           ...data,
@@ -98,7 +114,11 @@ function Editor({
   });
   function update(patch: Partial<Draft>) {
     action.reset();
-    setDraft({ ...draft, ...patch });
+    const next = { ...draft, ...patch };
+    if (!next[next.preferred])
+      next.preferred =
+        (["livekit", "plugnmeet", "bbb", "adobe"] as const).find((k) => next[k]) ?? "livekit";
+    setDraft(next);
   }
   return (
     <form
@@ -213,7 +233,7 @@ function Editor({
                       type="button"
                       variant="outline"
                       disabled={!draft.origin}
-                      onClick={() => action.mutate(true)}
+                      onClick={() => action.mutate("plugnmeet")}
                     >
                       {t("conference.test")}
                     </Button>
@@ -224,12 +244,64 @@ function Editor({
           );
         })}
         {(["bbb", "adobe"] as const).map((provider) => (
-          <details key={provider} className="rounded-xl border p-4">
+          <details open key={provider} className="rounded-xl border p-4">
             <summary className="cursor-pointer font-semibold">
               {provider === "bbb" ? "BigBlueButton (BBB)" : "Adobe Connect"}{" "}
               {(provider === "bbb" ? bbbStored : adobeStored) ? " · " + t("meetings.saved") : ""}
             </summary>
-            <p className="my-3 text-sm text-neutral-600">{t("meetings.config")}</p>
+            <div className="my-3 flex flex-wrap items-center justify-between gap-3">
+              <label className="flex items-center gap-2">
+                <Switch
+                  checked={!!draft[provider]}
+                  onCheckedChange={(enabled) =>
+                    update({ [provider]: enabled, ...(enabled ? { preferred: provider } : {}) })
+                  }
+                />
+                {t("meetings.enableEngine")}
+              </label>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={!draft[provider === "bbb" ? "bbbUrl" : "adobeUrl"]}
+                onClick={() => action.mutate(provider)}
+              >
+                {t("conference.test")}
+              </Button>
+            </div>
+            {action.variables === provider && (
+              <p role="status">
+                {t(
+                  action.isPending
+                    ? "conference.loading"
+                    : action.isError
+                      ? "conference.error"
+                      : "conference.connected",
+                )}
+              </p>
+            )}
+            <p className="my-3 text-sm text-neutral-600">
+              {t(provider === "bbb" ? "meetings.bbbInfo" : "meetings.adobeInfo")}
+            </p>
+            {provider === "adobe" && (
+              <div className="mb-3 grid gap-2 text-sm">
+                <label>
+                  {t("meetings.mapping")}
+                  <textarea
+                    dir="ltr"
+                    value={draft.adobeMappings ?? ""}
+                    onChange={(e) => update({ adobeMappings: e.target.value })}
+                    className="mt-1 block w-full rounded border p-2"
+                  />
+                </label>
+                <label className="flex items-center gap-2">
+                  <Switch
+                    checked={!!draft.adobeShutdown}
+                    onCheckedChange={(adobeShutdown) => update({ adobeShutdown })}
+                  />
+                  {t("meetings.shutdown")}
+                </label>
+              </div>
+            )}
             <div className="grid gap-3 sm:grid-cols-2">
               {fields
                 .filter((k) => k.startsWith(provider))
@@ -260,7 +332,7 @@ function Editor({
             </div>
           </details>
         ))}
-        {draft.livekit && draft.plugnmeet && (
+        {(draft.livekit || draft.plugnmeet || draft.bbb || draft.adobe) && (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="engine-default">{t("conference.preferred")}</Label>
             <select
@@ -269,8 +341,18 @@ function Editor({
               value={draft.preferred}
               onChange={(e) => update({ preferred: e.target.value as Draft["preferred"] })}
             >
-              <option value="livekit">LiveKit</option>
-              <option value="plugnmeet">plugNmeet</option>
+              {(["livekit", "plugnmeet", "bbb", "adobe"] as const).map((key) => (
+                <option key={key} value={key} disabled={!draft[key]}>
+                  {
+                    {
+                      livekit: "LiveKit",
+                      plugnmeet: "plugNmeet",
+                      bbb: "BigBlueButton",
+                      adobe: "Adobe Connect",
+                    }[key]
+                  }
+                </option>
+              ))}
             </select>
           </div>
         )}

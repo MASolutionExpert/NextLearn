@@ -13,6 +13,10 @@ import {
 export const CONFERENCE_KEY = "TENANT_CONFERENCE";
 const optionalText = Type.Optional(Type.String({ maxLength: 300 }));
 const flags = {
+  bbb: Type.Optional(Type.Boolean()),
+  adobe: Type.Optional(Type.Boolean()),
+  adobeShutdown: Type.Optional(Type.Boolean()),
+  adobeMappings: Type.Optional(Type.String({ maxLength: 32000 })),
   bbbUrl: optionalText,
   adobeUrl: optionalText,
   adobeLogin: optionalText,
@@ -20,7 +24,12 @@ const flags = {
   adobeFolder: optionalText,
   livekit: Type.Boolean(),
   plugnmeet: Type.Boolean(),
-  preferred: Type.Union([Type.Literal("livekit"), Type.Literal("plugnmeet")]),
+  preferred: Type.Union([
+    Type.Literal("livekit"),
+    Type.Literal("plugnmeet"),
+    Type.Literal("bbb"),
+    Type.Literal("adobe"),
+  ]),
   origin: Type.String({ maxLength: 300 }),
   webinar: Type.Boolean(),
   recording: Type.Boolean(),
@@ -89,6 +98,8 @@ const upstream = () => new BadGatewayException("conference.unavailable");
 
 export function selectEngine(config: Conference, livekitReady: boolean) {
   const active = {
+    bbb: !!(config.bbb && config.bbbUrl && config.bbbSecret),
+    adobe: !!(config.adobe && config.adobeUrl && config.adobeLogin && config.adobePassword),
     livekit: config.livekit && livekitReady,
     plugnmeet: config.plugnmeet && !!(config.origin && config.key && config.secret),
   };
@@ -98,7 +109,11 @@ export function selectEngine(config: Conference, livekitReady: boolean) {
       ? "livekit"
       : active.plugnmeet
         ? "plugnmeet"
-        : null;
+        : active.bbb
+          ? "bbb"
+          : active.adobe
+            ? "adobe"
+            : null;
 }
 
 export function prepare(input: Conference, stored: Conference): Conference {
@@ -160,6 +175,15 @@ export function prepare(input: Conference, stored: Conference): Conference {
     !!input.adobeUrl !== !!input.adobeLogin
   )
     throw invalid();
+  if ((input.bbb && !bbbSecret) || (input.adobe && !adobePassword)) throw invalid();
+  if (input.adobeUrl && !["/", "/api/xml", "/api/xml/"].includes(new URL(input.adobeUrl).pathname))
+    throw invalid();
+  const seen = new Set<string>();
+  for (const line of input.adobeMappings?.split("\n").filter((x) => x.trim()) ?? []) {
+    if (!/^[a-f0-9-]{36}=[^=\s]+$/i.test(line) || seen.has(line.split("=")[1].toLowerCase()))
+      throw invalid();
+    seen.add(line.split("=")[1].toLowerCase());
+  }
   return { ...input, origin, key, secret, bbbSecret, adobePassword };
 }
 

@@ -1,4 +1,7 @@
 import { AttendanceReport } from "~/modules/Courses/CourseView/CourseAdminStatistics/components/AttendanceReport";
+import { LiveTrainingPeopleSection } from "./LiveTrainingPeopleSection";
+import { useCurrentUser } from "~/api/queries/useCurrentUser";
+import { PERMISSIONS } from "@repo/shared";
 import { Invite } from "./Invite";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -25,6 +28,13 @@ type LiveTrainingWorkspaceProps = {
 };
 
 export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWorkspaceProps) {
+  const { data: viewer } = useCurrentUser();
+  const controls =
+    actions.canManagePeople ||
+    (!!viewer &&
+      (viewer.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE) ||
+        (viewer.id === liveTraining.authorId &&
+          viewer.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE_OWN))));
   const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const dismissReview = useMutation({
@@ -79,7 +89,26 @@ export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWor
           {actions.canViewSessionData && (
             <TabsTrigger value="attendance">{t("meetings.attendance")}</TabsTrigger>
           )}
+          {controls && <TabsTrigger value="controls">{t("meetings.controls")}</TabsTrigger>}
         </TabsList>
+        {controls && (
+          <TabsContent value="controls" className="grid min-w-0 gap-4 md:grid-cols-2">
+            {liveTraining.deliveryType === "online" && (
+              <Invite
+                standalone={
+                  liveTraining.visibilityScope === "all" && !liveTraining.linkedCourseIds.length
+                }
+                editable={actions.canShowEdit}
+                id={liveTraining.id}
+                author={liveTraining.authorId}
+              />
+            )}
+            <LiveTrainingPeopleSection
+              liveTraining={liveTraining}
+              canEditPeople={actions.canShowEdit}
+            />
+          </TabsContent>
+        )}
         {actions.canViewSessionData && (
           <TabsContent value="attendance">
             <AttendanceReport courseId={liveTraining.id} language={i18n.language} training />
@@ -87,18 +116,9 @@ export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWor
         )}
 
         <TabsContent value={LIVE_TRAINING_WORKSPACE_TABS.OVERVIEW}>
-          {liveTraining.visibilityScope === "all" &&
-            liveTraining.deliveryType === "online" &&
-            !liveTraining.linkedCourseIds.length && (
-              <Invite
-                editable={actions.canShowEdit}
-                id={liveTraining.id}
-                author={liveTraining.authorId}
-              />
-            )}
           <LiveTrainingOverview
             liveTraining={liveTraining}
-            canEditPeople={actions.canManagePeople}
+            canEditPeople={false}
             className="lg:grid-cols-[minmax(18rem,0.9fr)_minmax(20rem,1.1fr)]"
           />
         </TabsContent>

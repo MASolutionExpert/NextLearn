@@ -69,6 +69,7 @@ export const liveTrainingSessionRoomRowSchema = Type.Object({
     Type.Union([
       Type.Null(),
       Type.Object({
+        provider: Type.Optional(Type.String()),
         room: Type.String(),
         origin: Type.String(),
         sid: Type.String(),

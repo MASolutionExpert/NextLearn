@@ -66,6 +66,7 @@ export function LiveTrainingLessonForm({
     onSubmit,
     onSubmitEdit,
     scheduledLiveTrainings,
+    meetingListError,
     selectedLiveTrainingId,
     setSelectedLiveTrainingId,
     updateFormMode,
@@ -115,7 +116,7 @@ export function LiveTrainingLessonForm({
           )}
         </div>
       </CardHeader>
-      <CardContent className="px-8">
+      <CardContent className="px-4 sm:px-8">
         <TooltipProvider delayDuration={0}>
           <Form {...form}>
             <form
@@ -194,12 +195,12 @@ export function LiveTrainingLessonForm({
                       value={formMode}
                       onValueChange={(value) => updateFormMode(value as typeof formMode)}
                     >
-                      <TabsList className="h-auto w-fit bg-neutral-100 p-1">
+                      <TabsList className="h-auto w-full max-w-full flex-wrap bg-neutral-100 p-1">
                         <TabsTrigger value={LIVE_TRAINING_LESSON_FORM_MODES.CREATE_NEW}>
                           {t("adminCourseView.curriculum.lesson.liveTraining.createNewTab")}
                         </TabsTrigger>
                         <TabsTrigger value={LIVE_TRAINING_LESSON_FORM_MODES.LINK_EXISTING}>
-                          {t("adminCourseView.curriculum.lesson.liveTraining.linkExistingTab")}
+                          {t("meetings.choose")}
                         </TabsTrigger>
                       </TabsList>
 
@@ -282,6 +283,7 @@ export function LiveTrainingLessonForm({
                         className="mt-5"
                       >
                         <ScheduledLiveTrainingList
+                          failed={meetingListError}
                           error={liveTrainingFormError}
                           isLoading={isLoadingScheduledLiveTrainings}
                           liveTrainings={scheduledLiveTrainings}
@@ -293,9 +295,10 @@ export function LiveTrainingLessonForm({
                   ) : (
                     <div className="mt-1 grid gap-3">
                       <h3 className="text-sm font-medium text-neutral-950">
-                        {t("adminCourseView.curriculum.lesson.liveTraining.linkExistingTab")}
+                        {t("meetings.choose")}
                       </h3>
                       <ScheduledLiveTrainingList
+                        failed={meetingListError}
                         error={liveTrainingFormError}
                         isLoading={isLoadingScheduledLiveTrainings}
                         liveTrainings={scheduledLiveTrainings}
