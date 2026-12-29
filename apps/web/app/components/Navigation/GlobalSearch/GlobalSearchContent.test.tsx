@@ -119,7 +119,7 @@ describe("result tree", () => {
       "6",
       "7",
     ]);
-    expect(rows.map((row) => row.classList.contains("border-l"))).toEqual([
+    expect(rows.map((row) => row.classList.contains("border-s"))).toEqual([
       false,
       true,
       true,

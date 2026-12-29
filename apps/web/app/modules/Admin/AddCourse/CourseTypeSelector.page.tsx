@@ -1,3 +1,4 @@
+import { useReturnTo } from "~/components/Navigation/returns";
 import { Link, useSearchParams } from "@remix-run/react";
 import { FileText, FolderUp, Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -47,7 +48,7 @@ export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.
 const CourseTypeSelectorPage = () => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
-  const exitPath = getAddCourseExitPath(searchParams);
+  const exitPath = useReturnTo(getAddCourseExitPath(searchParams));
 
   return (
     <main

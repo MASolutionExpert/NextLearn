@@ -1,3 +1,4 @@
+import { useSearchParams } from "@remix-run/react";
 import { OptionPicker } from "~/components/OptionPicker/OptionPicker";
 import { PERMISSIONS } from "@repo/shared";
 import { usePermissions } from "~/hooks/usePermissions";
@@ -31,7 +32,19 @@ const endpoint = "/api/lesson/quizzes";
 export default function Quizzes() {
   const { t, i18n } = useTranslation();
   const { data: actor } = useCurrentUserSessionSuspense();
-  const [search, setSearch] = useState("");
+  const [params, updateParams] = useSearchParams();
+  const updateQuery = (key: string, value: string) =>
+    updateParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  const search = params.get("q") ?? "";
+  const setSearch = (value: string) => updateQuery("q", value);
   const { hasAccess: canViewResults } = usePermissions({
     required: [PERMISSIONS.COURSE_STATISTICS],
   });

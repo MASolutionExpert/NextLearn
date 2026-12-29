@@ -495,7 +495,7 @@ function ArticleFormPage() {
                   data-testid={ARTICLE_FORM_PAGE_HANDLES.CANCEL_BUTTON}
                   type="button"
                   variant="ghost"
-                  onClick={() => navigate(-1)}
+                  onClick={() => navigate("/articles/" + articleId, { replace: true })}
                 >
                   {t("common.button.cancel")}
                 </Button>

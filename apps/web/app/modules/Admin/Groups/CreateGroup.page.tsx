@@ -1,3 +1,4 @@
+import { useReturnTo } from "~/components/Navigation/returns";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { GroupMembers } from "./components/GroupMembers";
 import { useNavigate } from "@remix-run/react";
@@ -27,6 +28,7 @@ export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.
 const CreateGroup = (): ReactElement => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const listPath = useReturnTo("/admin/groups");
   const language = useLanguageStore((state) => state.language);
   const { mutateAsync: createGroupMutation, isPending } = useCreateGroup();
 
@@ -51,7 +53,7 @@ const CreateGroup = (): ReactElement => {
     try {
       await createGroupMutation(group);
       await queryClient.invalidateQueries({ queryKey: [GROUPS_QUERY_KEY] });
-      navigate("/admin/groups");
+      navigate(listPath, { replace: true });
     } catch (error) {
       console.error(error);
     }
@@ -75,7 +77,7 @@ const CreateGroup = (): ReactElement => {
         <GroupHeader
           title={t("adminGroupsView.newGroup.header")}
           handlePublish={() => form.handleSubmit(handleSubmit)()}
-          handleCancel={() => navigate("/admin/groups")}
+          handleCancel={() => navigate(listPath, { replace: true })}
           headingTestId={CREATE_GROUP_PAGE_HANDLES.HEADING}
           cancelButtonTestId={GROUP_FORM_HANDLES.CANCEL_BUTTON}
           submitButtonTestId={GROUP_FORM_HANDLES.SUBMIT_BUTTON}

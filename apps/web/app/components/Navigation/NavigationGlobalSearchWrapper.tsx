@@ -1,3 +1,4 @@
+import { QuickLinks } from "./QuickLinks";
 import { GLOBAL_SEARCH_MODES } from "@repo/shared";
 import { Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -145,6 +146,8 @@ export const NavigationGlobalSearchWrapper = ({
     } else if (e.key === "Enter") {
       e.preventDefault();
       const activeListItem = document.querySelector(`[data-search-index="${activeIndex}"]`);
+      if (!activeListItem && searchParams.trim() && !e.repeat)
+        document.querySelector<HTMLElement>('[data-testid="menu-results"] a')?.click();
       if (activeListItem) {
         const clickableElement = activeListItem.querySelector("a, button");
 
@@ -201,7 +204,7 @@ export const NavigationGlobalSearchWrapper = ({
           // One column clamped to the dialog width, so long result text truncates instead of
           // stretching the grid track past the dialog edge.
           className="grid-cols-[minmax(0,1fr)]"
-          style={{ padding: 0, overflow: "hidden" }}
+          style={{ padding: 0, maxHeight: "85dvh", overflowY: "auto", overflowX: "hidden" }}
           onKeyDown={handleKeyDown}
         >
           <div className="flex flex-col gap-1 border-b border-neutral-100 p-3 pb-2">
@@ -257,6 +260,7 @@ export const NavigationGlobalSearchWrapper = ({
               />
             )}
           </div>
+          {isGlobalSearchDialogOpen && <QuickLinks query={searchParams} close={handleSelect} />}
           <div className="px-1.5 pb-2 pt-2">
             {!hasSearchableQuery && (
               <div className="flex flex-col px-6 py-6 text-center">

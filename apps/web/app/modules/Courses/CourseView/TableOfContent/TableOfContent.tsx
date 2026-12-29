@@ -133,7 +133,17 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
         canShowChat={canShowChat}
         canShowStatistics={canShowStatistics}
         canShowStudents={canShowStudents}
-        onTabChange={setActiveTab}
+        onTabChange={(tab) => {
+          setActiveTab(tab);
+          setSearchParams(
+            (prev) => {
+              const next = new URLSearchParams(prev);
+              next.set(COURSE_OVERVIEW_TAB_SEARCH_PARAM, tab);
+              return next;
+            },
+            { replace: true, preventScrollReset: true },
+          );
+        }}
       />
 
       {activeTab === COURSE_OVERVIEW_TABS.TOC && !isPreviewMode && <LessonStatusLegend />}

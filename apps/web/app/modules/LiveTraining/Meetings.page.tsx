@@ -1,3 +1,4 @@
+import { useSearchParams } from "@remix-run/react";
 import { useState } from "react";
 import { Link, Navigate } from "@remix-run/react";
 import { useTranslation } from "react-i18next";
@@ -15,8 +16,21 @@ export default function Meetings() {
   const { data: settings } = useGlobalSettings();
   const { hasAccess } = usePermissions({ required: PERMISSIONS.LIVE_TRAINING_CREATE });
   const [open, setOpen] = useState(false);
-  const [page, setPage] = useState(1);
-  const [q, setQ] = useState("");
+  const [params, updateParams] = useSearchParams();
+  const updateQuery = (key: string, value: string) =>
+    updateParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  const page = /^[1-9]\d{0,4}$/.test(params.get("page") ?? "") ? Number(params.get("page")) : 1;
+  const setPage = (p: number) => updateQuery("page", p > 1 ? String(p) : "");
+  const q = params.get("q") ?? "";
+  const setQ = (value: string) => updateQuery("q", value);
   const { data, isLoading, isError } = useLiveTrainings({
     page,
     language,

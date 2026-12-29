@@ -1,3 +1,4 @@
+import { useSearchParams } from "@remix-run/react";
 import { AttendanceReport } from "~/modules/Courses/CourseView/CourseAdminStatistics/components/AttendanceReport";
 import { LiveTrainingPeopleSection } from "./LiveTrainingPeopleSection";
 import { useCurrentUser } from "~/api/queries/useCurrentUser";
@@ -28,6 +29,7 @@ type LiveTrainingWorkspaceProps = {
 };
 
 export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWorkspaceProps) {
+  const [params, setParams] = useSearchParams();
   const { data: viewer } = useCurrentUser();
   const controls =
     actions.canManagePeople ||
@@ -35,6 +37,13 @@ export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWor
       (viewer.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE) ||
         (viewer.id === liveTraining.authorId &&
           viewer.permissions.includes(PERMISSIONS.LIVE_TRAINING_UPDATE_OWN))));
+  const requested = params.get("panel") ?? "";
+  const available: string[] = [
+    LIVE_TRAINING_WORKSPACE_TABS.OVERVIEW,
+    LIVE_TRAINING_WORKSPACE_TABS.FILES,
+    ...(actions.canViewSessionData ? [LIVE_TRAINING_WORKSPACE_TABS.SESSIONS, "attendance"] : []),
+    ...(controls ? ["controls"] : []),
+  ];
   const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const dismissReview = useMutation({
@@ -61,7 +70,17 @@ export function LiveTrainingWorkspace({ liveTraining, actions }: LiveTrainingWor
           </div>
         )}
       <Tabs
-        defaultValue={LIVE_TRAINING_WORKSPACE_TABS.OVERVIEW}
+        value={available.includes(requested) ? requested : LIVE_TRAINING_WORKSPACE_TABS.OVERVIEW}
+        onValueChange={(tab) =>
+          setParams(
+            (prev) => {
+              const next = new URLSearchParams(prev);
+              next.set("panel", tab);
+              return next;
+            },
+            { replace: true, preventScrollReset: true },
+          )
+        }
         className="grid gap-4"
         data-testid={LIVE_TRAINING_HANDLES.WORKSPACE}
       >

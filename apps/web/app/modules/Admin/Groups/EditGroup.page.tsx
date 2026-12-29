@@ -58,7 +58,7 @@ const EditGroup = (): ReactElement => {
         },
         {
           title: t("adminGroupsView.updateGroup.header"),
-          href: "/admin/groups/new",
+          href: "/admin/groups/" + groupId,
         },
       ]}
     >

@@ -1,3 +1,4 @@
+import { useReturnTo } from "~/components/Navigation/returns";
 import {
   DndContext,
   DragOverlay,
@@ -48,6 +49,7 @@ export function AutomationEditor({ automation }: { automation?: AutomationDto })
   const aiAvailable = useAiCreatorAvailable("automations");
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const listPath = useReturnTo("/admin/automations");
   const language = useLanguageStore((state) => state.language);
   const liveSession = useLiveCreator();
   const {
@@ -201,7 +203,7 @@ export function AutomationEditor({ automation }: { automation?: AutomationDto })
   }
 
   function navigateBack() {
-    navigate("/admin/automations");
+    navigate(listPath, { replace: true });
   }
 
   async function deleteAndLeave() {
@@ -210,7 +212,7 @@ export function AutomationEditor({ automation }: { automation?: AutomationDto })
     await deleteAutomation(automation.id);
 
     setIsDeleteDialogOpen(false);
-    navigateAfterSave("/admin/automations");
+    navigateAfterSave(listPath);
   }
 
   async function saveAndLeave() {

@@ -1,3 +1,4 @@
+import { useReturnTo } from "~/components/Navigation/returns";
 import { useNavigate, useParams } from "@remix-run/react";
 import { PERMISSIONS, sanitizeQuizQuestionTitle } from "@repo/shared";
 import { useTranslation } from "react-i18next";
@@ -43,6 +44,7 @@ function InfoItem({ label, value }: { label: string; value: ReactNode }) {
 export default function QuizGradingAnswerPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const queue = useReturnTo(QUEUE_PATH);
   const { answerId = "" } = useParams();
   const { permissions } = usePermissions();
   const canGrade = hasPermission(permissions, PERMISSIONS.QUIZ_GRADING_GRADE);
@@ -54,7 +56,7 @@ export default function QuizGradingAnswerPage() {
   ];
 
   const goToNext = (nextAnswerId: string | null) =>
-    navigate(nextAnswerId ? `${QUEUE_PATH}/${nextAnswerId}` : QUEUE_PATH);
+    navigate(nextAnswerId ? `${QUEUE_PATH}/${nextAnswerId}` : queue, { replace: true });
 
   if (isPending) return <Loader />;
 

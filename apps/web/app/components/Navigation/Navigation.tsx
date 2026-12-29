@@ -1,22 +1,15 @@
+import { usePanelMenu } from "./usePanelMenu";
 import { useLocation } from "@remix-run/react";
-import { PERMISSIONS } from "@repo/shared";
+
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useCurrentUser } from "~/api/queries";
-import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
-import { useLearningPaths } from "~/api/queries/useLearningPaths";
-import { useStripeConfigured } from "~/api/queries/useStripeConfigured";
 import { matchesRequirement } from "~/common/permissions/permission.utils";
 import { Icon } from "~/components/Icon";
 import { TooltipProvider } from "~/components/ui/tooltip";
-import { getNavigationConfig, mapNavigationItems } from "~/config/navigationConfig";
-import { routeAccessConfig } from "~/config/routeAccessConfig";
-import { usePermissions } from "~/hooks/usePermissions";
+
 import { cn } from "~/lib/utils";
 import { shouldHideTopbarAndSidebar } from "~/modules/Admin/Admin.layout";
-import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
-import { areLeaderboardsEnabled } from "~/modules/Gamification/Leaderboard/leaderboard.utils";
 
 import { NAVIGATION_HANDLES } from "../../../e2e/data/navigation/handles";
 
@@ -37,37 +30,11 @@ const isDesktopViewport = () => typeof window !== "undefined" && window.innerWid
 export function Navigation({ menuItems }: DashboardNavigationProps) {
   const { isMobileNavOpen, setIsMobileNavOpen } = useMobileNavigation();
 
-  const { permissions } = usePermissions({
-    required: [PERMISSIONS.ENV_MANAGE],
-  });
-  const { hasAccess: canAccessLearningPathAdmin } = usePermissions({
-    required: [
-      PERMISSIONS.LEARNING_PATH_CREATE,
-      PERMISSIONS.LEARNING_PATH_UPDATE,
-      PERMISSIONS.LEARNING_PATH_UPDATE_OWN,
-      PERMISSIONS.LEARNING_PATH_COURSE_UPDATE,
-      PERMISSIONS.LEARNING_PATH_COURSE_UPDATE_OWN,
-      PERMISSIONS.LEARNING_PATH_DELETE,
-      PERMISSIONS.LEARNING_PATH_ENROLLMENT,
-      PERMISSIONS.LEARNING_PATH_EXPORT,
-    ],
-  });
-  const { hasAccess: canReadLearningPaths } = usePermissions({
-    required: [PERMISSIONS.LEARNING_PATH_READ, PERMISSIONS.MANAGED_GROUP_RESULTS_READ],
-  });
-
+  const { menuItems: groups, permissions } = usePanelMenu(menuItems);
   const { t } = useTranslation();
   const { pathname } = useLocation();
   // Read the viewport on the first render so the desktop sidebar is never briefly inert.
   const [is2xlBreakpoint, setIs2xlBreakpoint] = useState(isDesktopViewport);
-  const { data: isStripeConfigured } = useStripeConfigured();
-
-  const { data: globalSettings } = useGlobalSettings();
-
-  const language = useLanguageStore((state) => state.language);
-
-  const { data: user } = useCurrentUser();
-
   const hasConfigurationIssues = useHasConfigurationIssues();
 
   const { isSidebarCollapsed, toggleSidebarCollapsed } = useNavigationStore();
@@ -118,19 +85,6 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
     };
   }, [isMobileNavOpen, setIsMobileNavOpen]);
 
-  const isLearningPathsEnabled = globalSettings?.learningPathsEnabled !== false;
-
-  const { data: studentLearningPaths } = useLearningPaths(
-    { page: 1, perPage: 1, language },
-    {
-      enabled:
-        isLearningPathsEnabled && canReadLearningPaths && !canAccessLearningPathAdmin && !!user?.id,
-    },
-  );
-
-  const shouldShowLearningPaths =
-    canAccessLearningPathAdmin || Boolean(studentLearningPaths?.pagination.totalItems);
-
   useEffect(() => {
     const updateBreakpoint = () => setIs2xlBreakpoint(isDesktopViewport());
     updateBreakpoint();
@@ -139,27 +93,6 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
       window.removeEventListener("resize", updateBreakpoint);
     };
   }, []);
-
-  if (!menuItems) {
-    menuItems = mapNavigationItems(
-      getNavigationConfig(
-        t,
-        globalSettings?.QAEnabled,
-        globalSettings?.newsEnabled,
-        globalSettings?.articlesEnabled,
-        isStripeConfigured?.enabled,
-        isLearningPathsEnabled,
-        shouldShowLearningPaths,
-        user?.roleSlugs ?? [],
-        areLeaderboardsEnabled(globalSettings),
-        globalSettings?.gamificationEnabled === true,
-        globalSettings?.forumEnabled === true,
-        Boolean(user?.isManagingTenantAdmin && !user?.isSupportMode),
-        permissions.includes(PERMISSIONS.AI_USE),
-        globalSettings?.liveTrainingEnabled === true,
-      ),
-    );
-  }
 
   if (shouldHideTopbarAndSidebar(pathname)) return null;
 
@@ -200,7 +133,7 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
 
         <nav className="scrollbar-hide flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain 2xl:justify-between 2xl:overflow-hidden">
           <div className="scrollbar-hide flex shrink-0 flex-col gap-y-mds-4 2xl:min-h-0 2xl:flex-1 2xl:shrink 2xl:overflow-y-auto 2xl:overscroll-contain">
-            {menuItems.map((group) => (
+            {groups.map((group) => (
               <NavigationMenu
                 key={group.title}
                 menuItems={(group.items as unknown as LeafMenuItem[]).filter(

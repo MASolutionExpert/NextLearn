@@ -1,3 +1,4 @@
+import { useReturnTo } from "~/components/Navigation/returns";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@remix-run/react";
 import { useForm } from "react-hook-form";
@@ -31,6 +32,7 @@ export const EditGroupForm = ({
   languageSelector,
 }: EditGroupFormProps): ReactElement => {
   const navigate = useNavigate();
+  const listPath = useReturnTo("/admin/groups");
   const { t } = useTranslation();
   const { mutateAsync: updateGroupMutation } = useUpdateGroup(groupId);
 
@@ -52,7 +54,7 @@ export const EditGroupForm = ({
       <GroupHeader
         title={t("adminGroupsView.updateGroup.header")}
         handlePublish={() => form.handleSubmit(handleSubmit)()}
-        handleCancel={() => navigate("/admin/groups")}
+        handleCancel={() => navigate(listPath, { replace: true })}
         headingTestId={GROUP_PAGE_HANDLES.HEADING}
         cancelButtonTestId={GROUP_FORM_HANDLES.CANCEL_BUTTON}
         submitButtonTestId={GROUP_FORM_HANDLES.SUBMIT_BUTTON}

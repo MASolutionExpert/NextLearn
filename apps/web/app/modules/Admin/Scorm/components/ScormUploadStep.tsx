@@ -74,7 +74,10 @@ export function ScormUploadStep({ handleNext, handleBack: _ }: StepComponentProp
         <p className="mt-2 text-sm text-destructive">{errors.scorm.file.message}</p>
       )}
       <div className="flex gap-3">
-        <Button variant="outline" onClick={() => navigate(-1)}>
+        <Button
+          variant="outline"
+          onClick={() => navigate("/admin/beta-courses/new", { replace: true })}
+        >
           <Icon name="ArrowRight" className="me-2 size-4 rotate-180 rtl:rotate-0" />
           <span>{t("common.button.cancel")}</span>
         </Button>

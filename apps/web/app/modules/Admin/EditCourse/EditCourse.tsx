@@ -242,11 +242,14 @@ const EditCourse = () => {
   useEffect(() => {
     if (!course || rawSelectedTab === activeTab) return;
 
-    setSearchParams((prevParams) => {
-      const nextParams = new URLSearchParams(prevParams);
-      nextParams.set("tab", activeTab);
-      return nextParams;
-    });
+    setSearchParams(
+      (prevParams) => {
+        const nextParams = new URLSearchParams(prevParams);
+        nextParams.set("tab", activeTab);
+        return nextParams;
+      },
+      { replace: true, preventScrollReset: true },
+    );
   }, [activeTab, course, rawSelectedTab, setSearchParams]);
 
   useEffect(() => {
@@ -304,11 +307,14 @@ const EditCourse = () => {
         data-testid={EDIT_COURSE_PAGE_HANDLES.PAGE}
         value={activeTab}
         onValueChange={(tab) =>
-          setSearchParams((previous) => {
-            const next = new URLSearchParams(previous);
-            next.set("tab", tab);
-            return next;
-          })
+          setSearchParams(
+            (previous) => {
+              const next = new URLSearchParams(previous);
+              next.set("tab", tab);
+              return next;
+            },
+            { replace: true, preventScrollReset: true },
+          )
         }
         className="flex h-full min-w-0 max-w-full flex-col gap-y-4"
       >

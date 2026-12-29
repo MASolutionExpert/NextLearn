@@ -18,13 +18,21 @@ interface StepWrapperProps {
 
 export function StepWrapper({ title, description, children }: PropsWithChildren<StepWrapperProps>) {
   const navigate = useNavigate();
-  const { currentStep } = useScormFormStore();
+  const { currentStep, setCurrentStep } = useScormFormStore();
   const { t } = useTranslation();
 
   return (
     <div className="space-y-6">
       <div>
-        <Button size="sm" variant="outline" onClick={() => navigate(-1)}>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            currentStep > 0
+              ? setCurrentStep(currentStep - 1)
+              : navigate("/admin/beta-courses/new", { replace: true })
+          }
+        >
           <Icon name="ArrowRight" className="me-2 size-4 rotate-180 rtl:rotate-0" />
           <span>{t("adminScorm.button.back")}</span>
         </Button>

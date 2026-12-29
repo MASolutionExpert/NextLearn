@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NavigationGlobalSearchWrapper } from "./NavigationGlobalSearchWrapper";
 
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+vi.mock("./usePanelMenu", () => ({ usePanelMenu: () => ({ user: null }) }));
 const aiConfiguration = vi.hoisted(() => ({
   data: { enabled: true } as { enabled: boolean } | undefined,
 }));

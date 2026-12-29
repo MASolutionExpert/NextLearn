@@ -507,7 +507,7 @@ function NewsFormPage() {
                   variant="ghost"
                   onClick={() => {
                     if (!formState.isDirty || window.confirm(t("common.button.cancel")))
-                      navigate(-1);
+                      navigate(newsId ? "/news/" + newsId : "/news", { replace: true });
                   }}
                 >
                   {t("common.button.cancel")}

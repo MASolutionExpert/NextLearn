@@ -1,5 +1,6 @@
+import { section } from "./returns";
 import { Direction } from "radix-ui";
-import { NavLink } from "@remix-run/react";
+import { NavLink, useLocation } from "@remix-run/react";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
 import { cn } from "~/lib/utils";
@@ -27,6 +28,8 @@ export function NavigationMenuItem({
   showLabel = true,
   showTooltip = false,
 }: NavigationMenuItemProps) {
+  const { pathname } = useLocation();
+  const selected = section(pathname) === item.link;
   const direction = Direction.useDirection();
   if (item.disabled) return null;
   return (
@@ -40,14 +43,14 @@ export function NavigationMenuItem({
               to={item.link}
               onClick={() => setIsMobileNavOpen(false)}
               className={({ isActive }) =>
-                navigationItemClassName({ isActive, isCompact: !showLabel })
+                navigationItemClassName({ isActive: isActive || selected, isCompact: !showLabel })
               }
             >
               {({ isActive }) => (
                 <>
                   <NavigationIcon
                     name={item.iconName}
-                    className={navigationItemIconClassName(isActive)}
+                    className={navigationItemIconClassName(isActive || selected)}
                     showBadge={showBadge}
                   />
                   <span

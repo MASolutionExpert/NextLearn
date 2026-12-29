@@ -1,3 +1,4 @@
+import { useReturnTo } from "~/components/Navigation/returns";
 import { mobileOf } from "@repo/shared";
 import { validOptionalPassword } from "./utils/userPassword";
 import { nationalIdOf } from "@repo/shared";
@@ -86,6 +87,7 @@ export function UserCreationForm({
   onCreated?: () => void;
 }) {
   const navigate = useNavigate();
+  const listPath = useReturnTo("/admin/users");
 
   const { t } = useTranslation();
 
@@ -134,7 +136,7 @@ export function UserCreationForm({
       .then(() => {
         queryClient.invalidateQueries({ queryKey: ALL_COURSES_QUERY_KEY });
         if (onCreated) onCreated();
-        else navigate("/admin/users");
+        else navigate(listPath, { replace: true });
       })
       .catch(() => undefined);
   };
