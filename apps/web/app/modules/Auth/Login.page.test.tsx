@@ -42,16 +42,18 @@ it("hides the entire password form and separator while keeping magic link indepe
   expect(screen.queryByText(/Remember me/i)).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Login" })).not.toBeInTheDocument();
   expect(screen.queryByText(/or continue with/i)).not.toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /email me a login link/i })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /send login link/i })).toBeInTheDocument();
   expect(screen.queryByText(/Enter your email below/i)).not.toBeInTheDocument();
 });
-it("can hide magic link without hiding password login", () => {
+it("can hide magic link without hiding password login", async () => {
   methods.password = true;
   methods.magicLink = false;
   const Stub = createRemixStub([{ path: "/", Component: LoginPage }]);
   renderWith({ withQuery: true }).render(<Stub />);
+  expect(screen.getByRole("tab", { name: "SMS code" })).toHaveAttribute("aria-selected", "true");
+  await userEvent.setup().click(screen.getByRole("tab", { name: "Use password" }));
   expect(screen.getByLabelText("National ID or email")).toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: /email me a login link/i })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: /send login link/i })).not.toBeInTheDocument();
   expect(screen.queryByText(/or continue with/i)).not.toBeInTheDocument();
   methods.password = false;
   methods.magicLink = true;
@@ -111,6 +113,7 @@ describe("Login page", () => {
       renderWith({ withQuery: true }).render(<RemixStub />);
 
       const user = userEvent.setup();
+      await user.click(screen.getByRole("tab", { name: "Use password" }));
       await user.type(screen.getByLabelText("National ID or email"), "test@example.com");
       await user.type(screen.getByLabelText("Password"), "password123");
       await user.click(screen.getByRole("button", { name: "Login" }));

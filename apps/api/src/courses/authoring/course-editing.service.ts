@@ -257,7 +257,7 @@ export class CourseEditingService {
           throw new NotFoundException("adminCourseView.errors.notFound.course");
         }
 
-        if (!canUpdateCourseByAuthor(currentUser, existingCourse.authorId)) {
+        if (!canUpdateCourseByAuthor(currentUser, existingCourse.authorId, id)) {
           throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
         }
 
@@ -347,7 +347,7 @@ export class CourseEditingService {
 
     if (!authorId) throw new NotFoundException("adminCourseView.errors.notFound.course");
 
-    if (!canUpdateCourseByAuthor(currentUser, authorId)) {
+    if (!canUpdateCourseByAuthor(currentUser, authorId, id)) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
     }
 
@@ -391,7 +391,7 @@ export class CourseEditingService {
       throw new NotFoundException("adminCourseView.errors.notFound.course");
     }
 
-    if (!canUpdateCourseByAuthor(currentUser, course.authorId)) {
+    if (!canUpdateCourseByAuthor(currentUser, course.authorId, courseId)) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
     }
 
@@ -457,7 +457,7 @@ export class CourseEditingService {
       throw new NotFoundException("adminCourseView.errors.notFound.course");
     }
 
-    if (!canUpdateCourseByAuthor(currentUser, course.authorId)) {
+    if (!canUpdateCourseByAuthor(currentUser, course.authorId, courseId)) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
     }
 
@@ -565,7 +565,7 @@ export class CourseEditingService {
       throw new NotFoundException("adminCourseView.errors.notFound.course");
     }
 
-    if (!canUpdateCourseByAuthor(currentUser, authorId)) {
+    if (!canUpdateCourseByAuthor(currentUser, authorId, courseId)) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
     }
 

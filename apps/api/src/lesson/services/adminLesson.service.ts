@@ -22,7 +22,7 @@ import {
   type SupportedLanguages,
   isHttpsUrl,
 } from "@repo/shared";
-import { sql, and, eq, ne, asc } from "drizzle-orm";
+import { sql, and, eq, ne, asc, or, inArray } from "drizzle-orm";
 import { duplicateQuiz } from "src/quiz/utils/duplicate-quiz";
 import { chapters, courses, lessons, quizDrafts } from "src/storage/schema";
 import { CacheManagerStore } from "cache-manager";
@@ -535,7 +535,9 @@ export class AdminLessonService {
       eq(courses.tenantId, user.tenantId),
       eq(courses.isArchived, false),
       ne(courses.originType, COURSE_ORIGIN_TYPES.EXPORTED),
-      all ? undefined : eq(courses.authorId, user.userId),
+      all
+        ? undefined
+        : or(eq(courses.authorId, user.userId), inArray(courses.id, user.managedCourseIds ?? [])),
     );
   }
 
@@ -1592,7 +1594,9 @@ export class AdminLessonService {
 
     const hasAccess =
       canManageCourseContent ||
-      (canManageOwnCourseContent && course.authorId === currentUser.userId);
+      (canManageOwnCourseContent &&
+        (course.authorId === currentUser.userId ||
+          !!currentUser.managedCourseIds?.includes(course.id)));
 
     if (throwOnNoAccess && !hasAccess) {
       throw new ForbiddenException({ message: "common.toast.noAccess" });

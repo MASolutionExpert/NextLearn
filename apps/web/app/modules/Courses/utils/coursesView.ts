@@ -22,7 +22,8 @@ export const getRequestedCoursesView = (
   if (requested === COURSES_VIEWS.TABLE) return COURSES_VIEWS.TABLE;
   if (
     !requested &&
-    (permissions.includes(PERMISSIONS.COURSE_UPDATE) ||
+    (permissions.includes(PERMISSIONS.COURSE_READ_ASSIGNED) ||
+      permissions.includes(PERMISSIONS.COURSE_UPDATE) ||
       permissions.includes(PERMISSIONS.COURSE_UPDATE_OWN))
   )
     return COURSES_VIEWS.TABLE;

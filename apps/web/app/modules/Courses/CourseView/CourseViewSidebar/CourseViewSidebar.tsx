@@ -52,7 +52,10 @@ export const CourseViewSidebar = ({ course }: CourseViewSidebar) => {
     enabled: canManageUsers && !course.isContentReadonly,
   });
 
-  const isNonAuthorContentCreator = canManageOwnCourses && currentUser?.id !== course.authorId;
+  const isNonAuthorContentCreator =
+    canManageOwnCourses &&
+    currentUser?.id !== course.authorId &&
+    !("isCourseOperator" in course && course.isCourseOperator === true);
 
   const canShowCourseOptionsForRole = !canManageCourses || isNonAuthorContentCreator;
 

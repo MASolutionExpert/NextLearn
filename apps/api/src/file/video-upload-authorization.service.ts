@@ -58,7 +58,7 @@ export class VideoUploadAuthorizationService {
         : await this.videoUploadAuthorizationRepository.findLessonCourseUploadTarget(data.entityId);
 
     if (!course) throw new NotFoundException("adminCourseView.errors.notFound.course");
-    if (!canUpdateCourseByAuthor(actor, course.authorId)) {
+    if (!canUpdateCourseByAuthor(actor, course.authorId, course.id)) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
     }
     if (course.originType === COURSE_ORIGIN_TYPES.EXPORTED) {

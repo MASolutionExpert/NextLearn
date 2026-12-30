@@ -251,7 +251,7 @@ export class CourseTranslationJobService {
   private async assertAccess(courseId: UUIDType, actor: CurrentUserType) {
     const authorId = await this.courseDetailRepository.findCourseAuthorId(courseId);
     if (!authorId) throw new NotFoundException("adminCourseView.errors.notFound.course");
-    if (!canUpdateCourseByAuthor(actor, authorId)) {
+    if (!canUpdateCourseByAuthor(actor, authorId, courseId)) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
     }
   }

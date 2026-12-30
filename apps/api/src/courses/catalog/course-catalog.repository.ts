@@ -602,7 +602,13 @@ export class CourseCatalogRepository {
         : undefined;
 
     const ownCourseCondition = hasPermission(currentUserPermissions, PERMISSIONS.COURSE_UPDATE_OWN)
-      ? eq(courses.authorId, currentUserId)
+      ? or(
+          eq(courses.authorId, currentUserId),
+          and(eq(courses.status, COURSE_STATUSES.PUBLISHED), eq(courses.isArchived, false)),
+          currentUser?.managedCourseIds?.length
+            ? inArray(courses.id, currentUser.managedCourseIds)
+            : undefined,
+        )
       : undefined;
 
     const managedCourseCondition =

@@ -59,7 +59,7 @@ export function SocialLogin({
       {isMagicLinkEnabled && (
         <Button type="button" variant="outline" className="mt-4 w-full" asChild>
           <Link to="/auth/magic-link" data-testid={LOGIN_PAGE_HANDLES.MAGIC_LINK_LINK}>
-            <Icon name="WandSparkles" className="mr-2 size-4" />
+            <Icon name="WandSparkles" className="size-4 shrink-0" />
             {t("loginView.other.useMagicLink")}
           </Link>
         </Button>

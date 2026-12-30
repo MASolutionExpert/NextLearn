@@ -156,7 +156,7 @@ export class CourseEnrollmentService {
     if (
       currentUser &&
       !hasPermission(currentUser.permissions, PERMISSIONS.COURSE_ENROLLMENT) &&
-      !canUpdateCourseByAuthor(currentUser, course.authorId)
+      !canUpdateCourseByAuthor(currentUser, course.authorId, courseId)
     ) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.enrollGroups");
     }

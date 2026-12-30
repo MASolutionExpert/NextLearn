@@ -5,14 +5,21 @@ import { Button } from "~/components/ui/button";
 import { ApiClient } from "~/api/api-client";
 import { LIVE_TRAINING_QUERY_KEY } from "~/api/queries/live-training/useLiveTraining";
 type Teacher = { id: string; name: string; assigned: boolean };
-export function Faculty({ courseId }: { courseId: string }) {
+export function Faculty({
+  courseId,
+  operators = false,
+}: {
+  courseId: string;
+  operators?: boolean;
+}) {
   const { t } = useTranslation();
   const [q, search] = useState("");
   const [open, expand] = useState(false);
   const cache = useQueryClient();
+  const kind = operators ? "operators" : "faculty";
   const path = "/api/course/" + courseId + "/faculty";
   const result = useQuery({
-    queryKey: ["faculty", courseId, q],
+    queryKey: ["faculty", courseId, kind, q],
     gcTime: 0,
     retry: false,
     queryFn: async ({ signal }) =>
@@ -21,7 +28,7 @@ export function Faculty({ courseId }: { courseId: string }) {
           path,
           method: "GET",
           format: "json",
-          query: { q },
+          query: { q, kind },
           signal,
         })
       ).data.data,
@@ -31,18 +38,19 @@ export function Faculty({ courseId }: { courseId: string }) {
       ApiClient.request({
         path: path + "/" + u.id,
         method: "PUT",
+        query: { kind },
         body: { assigned: !u.assigned },
         format: "json",
       }),
     onSuccess: async () => {
-      await cache.invalidateQueries({ queryKey: ["faculty", courseId] });
+      await cache.invalidateQueries({ queryKey: ["faculty", courseId, kind] });
       await cache.invalidateQueries({ queryKey: LIVE_TRAINING_QUERY_KEY });
     },
   });
   return (
     <section className="my-3 grid min-w-0 gap-3 rounded-xl border p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <strong>{t("meetings.faculty")}</strong>
+        <strong>{t(operators ? "meetings.operators" : "meetings.faculty")}</strong>
         <Button size="sm" type="button" variant="outline" onClick={() => expand(!open)}>
           {t(open ? "meetings.close" : "meetings.add")}
         </Button>
@@ -53,8 +61,8 @@ export function Faculty({ courseId }: { courseId: string }) {
           value={q}
           maxLength={100}
           type="search"
-          placeholder={t("meetings.find")}
-          aria-label={t("meetings.find")}
+          placeholder={t(operators ? "meetings.findOperator" : "meetings.find")}
+          aria-label={t(operators ? "meetings.findOperator" : "meetings.find")}
           onChange={(e) => search(e.target.value)}
         />
       )}

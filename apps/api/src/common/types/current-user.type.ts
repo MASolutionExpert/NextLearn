@@ -2,6 +2,7 @@ import type { AuthTokenPurpose, PermissionKey } from "@repo/shared";
 import type { UUIDType } from "src/common";
 
 export type CurrentUserType = {
+  managedCourseIds?: string[];
   tokenVersion?: number;
   sessionId?: string;
   sessionVersion?: string;

@@ -14,6 +14,7 @@ type OpenLiveTrainingResourceOptions = {
   resourceId: string;
   language: SupportedLanguages;
   filename: string;
+  preview?: Window;
 };
 
 export function useOpenLiveTrainingResource() {
@@ -40,10 +41,20 @@ export function useOpenLiveTrainingResource() {
 
       return { blob: await fileResponse.blob(), filename };
     },
-    onSuccess: ({ blob, filename }) => {
+    onSuccess: ({ blob, filename }, { preview }) => {
+      if (preview && !preview.closed) {
+        if (/^(application\/pdf|image\/(png|jpeg|webp|gif)|video\/(mp4|webm))$/i.test(blob.type)) {
+          const url = URL.createObjectURL(blob);
+          preview.location.replace(url);
+          window.setTimeout(() => URL.revokeObjectURL(url), 120000);
+          return;
+        }
+        preview.close();
+      }
       triggerBrowserDownload(blob, filename);
     },
-    onError: (error: AxiosError) => {
+    onError: (error: AxiosError, { preview }) => {
+      preview?.close();
       toast({
         variant: "destructive",
         description: getTranslatedApiErrorMessage(error, t, t("common.toast.somethingWentWrong")),

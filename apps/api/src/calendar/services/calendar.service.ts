@@ -15,7 +15,7 @@ import {
   type LiveTrainingResourceRelationshipType,
   type SupportedLanguages,
 } from "@repo/shared";
-import { and, eq, gt, isNull, lt, or, sql, type SQL } from "drizzle-orm";
+import { and, eq, gt, isNull, lt, or, inArray, sql, type SQL } from "drizzle-orm";
 import { match, P } from "ts-pattern";
 
 import {
@@ -503,7 +503,13 @@ export class CalendarService {
     if (this.canManageAnyCourseDueDate(currentUser)) return sql`TRUE`;
 
     if (hasAnyPermission(currentUser.permissions, [PERMISSIONS.COURSE_UPDATE_OWN])) {
-      return or(enrolledStudentCondition, eq(courses.authorId, currentUser.userId)) ?? sql`FALSE`;
+      return (
+        or(
+          enrolledStudentCondition,
+          eq(courses.authorId, currentUser.userId),
+          inArray(courses.id, currentUser.managedCourseIds ?? []),
+        ) ?? sql`FALSE`
+      );
     }
 
     return enrolledStudentCondition;

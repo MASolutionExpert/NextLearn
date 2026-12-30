@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, or } from "drizzle-orm";
 
 import { DatabasePg, type UUIDType } from "src/common";
 import { DB } from "src/storage/db/db.providers";
@@ -16,7 +16,11 @@ export class CourseBulkEditingRepository {
   }
 
   /** Returns the selected courses, limited to the author's own when `authorId` is given. */
-  async findCoursesForBulkEdit(courseIds: UUIDType[], authorId?: UUIDType) {
+  async findCoursesForBulkEdit(
+    courseIds: UUIDType[],
+    authorId?: UUIDType,
+    managedIds: string[] = [],
+  ) {
     return this.db
       .select({
         id: courses.id,
@@ -26,7 +30,12 @@ export class CourseBulkEditingRepository {
       })
       .from(courses)
       .where(
-        and(inArray(courses.id, courseIds), authorId ? eq(courses.authorId, authorId) : undefined),
+        and(
+          inArray(courses.id, courseIds),
+          authorId
+            ? or(eq(courses.authorId, authorId), inArray(courses.id, managedIds))
+            : undefined,
+        ),
       );
   }
 

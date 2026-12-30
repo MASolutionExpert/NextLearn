@@ -12,6 +12,8 @@ import { Download, Folder, Loader2, Lock, Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { P, match } from "ts-pattern";
 
+import { ConferenceFiles } from "./ConferenceFiles";
+import { useLiveTrainingSessions } from "~/api/queries/live-training/useLiveTrainingSessions";
 import { useDeleteLiveTrainingResource } from "~/api/mutations/live-training/useDeleteLiveTrainingResource";
 import { useOpenLiveTrainingResource } from "~/api/mutations/live-training/useOpenLiveTrainingResource";
 import { useUploadLiveTrainingResource } from "~/api/mutations/live-training/useUploadLiveTrainingResource";
@@ -56,6 +58,7 @@ type MaterialsSectionProps = {
   onUpload: (files: FileList | null) => void;
   onOpen: (material: LiveTrainingMaterial) => void;
   onRemove: (resourceId: string) => void;
+  canRemove: boolean;
   isLocked?: boolean;
   lockedMessageTestId?: string;
 };
@@ -141,7 +144,7 @@ function MaterialCard({
   );
 }
 
-function AddMaterialTile({
+export function AddMaterialTile({
   title,
   isUploading,
   inputTestId,
@@ -174,6 +177,7 @@ function AddMaterialTile({
 }
 
 function MaterialsSection({
+  canRemove,
   title,
   materials,
   fileInputTestId,
@@ -200,7 +204,14 @@ function MaterialsSection({
         </Badge>
       </div>
 
-      <div className="max-h-[22rem] overflow-y-auto pr-1">
+      <p className="mb-3 text-sm text-neutral-600">
+        {t(
+          isLocked === undefined
+            ? "liveTrainingView.files.beforeDescription"
+            : "liveTrainingView.files.afterDescription",
+        )}
+      </p>
+      <div className="max-h-[22rem] overflow-y-auto pe-1">
         {match([isSectionLocked, isEmpty] as const)
           .with([true, P._], () => (
             <div className="relative flex justify-center items-center gap-3 min-h-28 min-w-0 flex-col rounded-md border border-neutral-200 bg-white p-3 shadow-sm">
@@ -228,7 +239,7 @@ function MaterialsSection({
                   material={material}
                   testId={materialCardTestId(material.resourceId)}
                   isRemoving={isRemoving}
-                  canEditMaterials={canEditMaterials}
+                  canEditMaterials={canRemove}
                   onOpen={() => onOpen(material)}
                   onRemove={() => onRemove(material.resourceId)}
                 />
@@ -255,6 +266,9 @@ export function LiveTrainingMaterials({
 }: LiveTrainingMaterialsProps) {
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
+  const { data: sessions = [] } = useLiveTrainingSessions(liveTraining.id, language, {
+    enabled: actions.canEditMaterials,
+  });
   const { mutateAsync: uploadBeforeResource, isPending: isUploadingBefore } =
     useUploadLiveTrainingResource();
   const { mutateAsync: uploadAfterResource, isPending: isUploadingAfter } =
@@ -311,6 +325,7 @@ export function LiveTrainingMaterials({
         fileInputTestId={LIVE_TRAINING_HANDLES.BEFORE_FILE_INPUT}
         materialCardTestId={LIVE_TRAINING_HANDLES.beforeFileCard}
         canEditMaterials={actions.canEditMaterials}
+        canRemove={actions.canShowEdit}
         isUploading={isUploadingBefore}
         isRemoving={isRemoving}
         onUpload={handleBeforeUpload}
@@ -323,6 +338,7 @@ export function LiveTrainingMaterials({
         fileInputTestId={LIVE_TRAINING_HANDLES.AFTER_FILE_INPUT}
         materialCardTestId={LIVE_TRAINING_HANDLES.afterFileCard}
         canEditMaterials={actions.canEditMaterials}
+        canRemove={actions.canShowEdit}
         isUploading={isUploadingAfter}
         isRemoving={isRemoving}
         onUpload={handleAfterUpload}
@@ -331,6 +347,18 @@ export function LiveTrainingMaterials({
         isLocked={isAfterTabLocked}
         lockedMessageTestId={LIVE_TRAINING_HANDLES.AFTER_FILES_LOCKED_MESSAGE}
       />
+      {actions.canEditMaterials &&
+        sessions
+          .filter((session) => ["bbb", "adobe", "plugnmeet"].includes(session.provider ?? ""))
+          .map((session) => (
+            <details key={session.id} className="col-span-full min-w-0 rounded-lg border p-3">
+              <summary className="cursor-pointer">
+                {t("meetings.resources")} · {session.provider} ·{" "}
+                {session.startedAt && new Date(session.startedAt).toLocaleString(language)}
+              </summary>
+              <ConferenceFiles training={liveTraining.id} session={session.id} />
+            </details>
+          ))}
     </div>
   );
 }

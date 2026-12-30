@@ -1,3 +1,6 @@
+import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
+import { sql } from "drizzle-orm";
+import type { CurrentUserType } from "src/common/types/current-user.type";
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { defer, from, lastValueFrom } from "rxjs";
 
@@ -49,7 +52,22 @@ export class TenantRlsInterceptor implements NestInterceptor {
         this.tenantResolver.resolveTenantId(req).then((tenantId) => {
           if (!tenantId) throw new NotFoundException("tenant.error.notFound");
 
-          return this.runner.runWithTenantContext(tenantId, () => lastValueFrom(next.handle()));
+          return this.runner.runWithTenantContext(tenantId, async () => {
+            const actor = req.user as CurrentUserType | undefined;
+            if (
+              actor?.tenantId === tenantId &&
+              actor.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR) &&
+              actor.permissions?.includes(PERMISSIONS.COURSE_UPDATE_OWN)
+            ) {
+              const rows = await this.runner.transactionWithHandle((transaction) =>
+                transaction.execute<{ course_id: string }>(
+                  sql`select distinct co.course_id from course_operators co join permission_user_roles ur on ur.user_id=co.user_id and ur.tenant_id=co.tenant_id join permission_roles r on r.id=ur.role_id and r.tenant_id=co.tenant_id where co.user_id=${actor.userId} and co.tenant_id=${tenantId} and r.slug='content_creator'`,
+                ),
+              );
+              req.user = { ...actor, managedCourseIds: rows.map((row) => row.course_id) };
+            }
+            return lastValueFrom(next.handle());
+          });
         }),
       ),
     );

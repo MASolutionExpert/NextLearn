@@ -246,7 +246,11 @@ export class LiveTrainingController {
   }
 
   @Post(":id/resources")
-  @RequirePermission(PERMISSIONS.LIVE_TRAINING_UPDATE, PERMISSIONS.LIVE_TRAINING_UPDATE_OWN)
+  @RequirePermission(
+    PERMISSIONS.LIVE_TRAINING_READ,
+    PERMISSIONS.LIVE_TRAINING_UPDATE,
+    PERMISSIONS.LIVE_TRAINING_UPDATE_OWN,
+  )
   @UseInterceptors(FileInterceptor("file"))
   @ApiConsumes("multipart/form-data")
   @ApiBody({

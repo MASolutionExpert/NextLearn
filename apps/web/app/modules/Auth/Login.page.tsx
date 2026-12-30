@@ -190,7 +190,10 @@ export default function LoginPage() {
           }}
         />
       )}
-      <Card className="mx-auto w-full max-w-sm" data-testid={LOGIN_PAGE_HANDLES.PAGE}>
+      <Card
+        className="mx-auto w-full min-w-0 max-w-md rounded-2xl"
+        data-testid={LOGIN_PAGE_HANDLES.PAGE}
+      >
         <CardHeader>
           <CardTitle role="heading" className="text-2xl">
             <div className="mb-6 flex justify-center">
@@ -199,7 +202,7 @@ export default function LoginPage() {
             {t("loginView.header")}
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-4 sm:px-6">
           <LoginLanguage />
           {badLink && (
             <p role="alert" className="text-sm text-destructive">
@@ -207,13 +210,22 @@ export default function LoginPage() {
             </p>
           )}
           <Tabs
-            value={tab ?? (channels?.otp || !isPasswordLoginVisible ? "sms" : "password")}
+            value={tab ?? "sms"}
             onValueChange={setTab}
-            className="grid gap-3"
+            className="grid min-w-0 grid-cols-1 gap-3"
           >
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="sms">{t("accessPhone.smsTab")}</TabsTrigger>
-              <TabsTrigger value="password" disabled={!isPasswordLoginVisible}>
+            <TabsList className="grid h-auto w-full min-w-0 grid-cols-2 items-stretch gap-1 rounded-xl bg-neutral-100 p-1">
+              <TabsTrigger
+                className="min-h-11 w-full min-w-0 whitespace-normal break-words rounded-lg px-1.5 py-2 text-center text-sm leading-5 text-neutral-700 data-[state=active]:bg-white data-[state=active]:text-primary-800 data-[state=active]:shadow-sm"
+                value="sms"
+              >
+                {t("accessPhone.smsTab")}
+              </TabsTrigger>
+              <TabsTrigger
+                className="min-h-11 w-full min-w-0 whitespace-normal break-words rounded-lg px-1.5 py-2 text-center text-sm leading-5 text-neutral-700 data-[state=active]:bg-white data-[state=active]:text-primary-800 data-[state=active]:shadow-sm"
+                value="password"
+                disabled={!isPasswordLoginVisible}
+              >
                 {t("accessPhone.passwordTab")}
               </TabsTrigger>
             </TabsList>

@@ -34,7 +34,7 @@ describe("deriveLiveTrainingUiActions", () => {
 
     expect(actions.canShowEdit).toBe(false);
     expect(actions.canShowDelete).toBe(false);
-    expect(actions.canEditMaterials).toBe(false);
+    expect(actions.canEditMaterials).toBe(true);
     expect(actions.canManagePeople).toBe(false);
   });
 

@@ -76,7 +76,7 @@ export class CourseStatisticsService {
 
     if (
       !shouldApplyGroupManagerScope(currentUser, [PERMISSIONS.COURSE_STATISTICS]) &&
-      !canUpdateCourseByAuthor(currentUser, course.authorId)
+      !canUpdateCourseByAuthor(currentUser, course.authorId, courseId)
     ) {
       throw new ForbiddenException("adminCourseView.errors.statisticsAccessForbidden");
     }

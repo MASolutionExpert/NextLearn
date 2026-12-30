@@ -107,7 +107,7 @@ export class QuizGradingService {
         const target = await this.quizGradingRepository.gradeTarget(id, user.tenantId, this.db);
         if (!target) throw new NotFoundException("quizGrading.errors.answerNotFound");
         if (
-          !canUpdateCourseByAuthor(user, target.authorId) ||
+          !canUpdateCourseByAuthor(user, target.authorId, target.courseId) ||
           user.isSupportMode ||
           target.studentId === user.userId ||
           !user.roleSlugs.some(

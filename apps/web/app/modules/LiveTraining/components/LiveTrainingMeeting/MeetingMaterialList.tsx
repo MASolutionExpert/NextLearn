@@ -12,6 +12,7 @@ type MeetingMaterialListProps = {
   title: string;
   materials: LiveTrainingMeetingMaterial[];
   emptyMessage: string;
+  onPresent?: (material: LiveTrainingMeetingMaterial) => void;
   onOpen: (material: LiveTrainingMeetingMaterial) => void;
 };
 
@@ -19,6 +20,7 @@ export function MeetingMaterialList({
   title,
   materials,
   emptyMessage,
+  onPresent,
   onOpen,
 }: MeetingMaterialListProps) {
   const { t } = useTranslation();
@@ -52,6 +54,19 @@ export function MeetingMaterialList({
                   {getReadableFileTypeLabel(material.contentType)}
                 </p>
               </div>
+              {onPresent &&
+                /^(application\/pdf|image\/(png|jpeg|webp|gif)|video\/(mp4|webm))$/i.test(
+                  material.contentType ?? "",
+                ) && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onPresent(material)}
+                  >
+                    {t("meetings.present")}
+                  </Button>
+                )}
               <Button
                 type="button"
                 variant="ghost"

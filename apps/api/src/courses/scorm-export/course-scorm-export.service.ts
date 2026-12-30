@@ -39,7 +39,7 @@ export class CourseScormExportService {
 
     if (!authorId) throw new NotFoundException("adminCourseView.scormExport.error.courseNotFound");
 
-    if (!canUpdateCourseByAuthor(actor, authorId)) {
+    if (!canUpdateCourseByAuthor(actor, authorId, courseId)) {
       throw new ForbiddenException("adminCourseView.scormExport.error.accessDenied");
     }
   }
@@ -51,7 +51,7 @@ export class CourseScormExportService {
   ): Promise<CourseScormPreparedExport> {
     const { snapshot, authorId } = await this.snapshotService.buildSnapshot(courseId, language);
 
-    if (!canUpdateCourseByAuthor(actor, authorId)) {
+    if (!canUpdateCourseByAuthor(actor, authorId, courseId)) {
       throw new ForbiddenException("adminCourseView.scormExport.error.accessDenied");
     }
 

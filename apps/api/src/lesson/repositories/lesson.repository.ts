@@ -1,6 +1,17 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { COURSE_ENROLLMENT, LESSON_TYPES, PERMISSIONS } from "@repo/shared";
-import { and, eq, getTableColumns, isNotNull, isNull, ne, type SQL, sql } from "drizzle-orm";
+import {
+  or,
+  inArray,
+  and,
+  eq,
+  getTableColumns,
+  isNotNull,
+  isNull,
+  ne,
+  type SQL,
+  sql,
+} from "drizzle-orm";
 
 import {
   buildAiJudgeBlockingErrorEvaluationsSql,
@@ -584,7 +595,12 @@ export class LessonRepository {
         eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED),
       );
     } else if (canManageOwnCourseContent) {
-      conditions.push(eq(courses.authorId, currentUser.userId));
+      conditions.push(
+        or(
+          eq(courses.authorId, currentUser.userId),
+          inArray(courses.id, currentUser.managedCourseIds ?? []),
+        ) ?? sql`false`,
+      );
     }
 
     if (filters.title) {

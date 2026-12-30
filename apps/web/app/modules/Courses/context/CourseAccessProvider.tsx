@@ -118,11 +118,15 @@ export function CourseAccessProvider({
     permissions,
     PERMISSIONS.LEARNING_PROGRESS_UPDATE,
   );
-  const canEditCourse = canUpdateCourseByAuthor({
-    authorId: course.authorId,
-    currentUserId: currentUser?.id,
-    permissions,
-  });
+  const canEditCourse =
+    ("isCourseOperator" in course &&
+      course.isCourseOperator === true &&
+      hasPermission(permissions, PERMISSIONS.COURSE_UPDATE_OWN)) ||
+    canUpdateCourseByAuthor({
+      authorId: course.authorId,
+      currentUserId: currentUser?.id,
+      permissions,
+    });
 
   const value = useMemo(() => {
     return resolveCourseExperienceState({

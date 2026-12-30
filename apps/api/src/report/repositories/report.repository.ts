@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { COURSE_ENROLLMENT, PERMISSIONS } from "@repo/shared";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { or, inArray, and, eq, isNull, sql } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
 import {
@@ -58,7 +58,12 @@ export class ReportRepository {
     );
 
     if (canViewOnlyCreatedCourses) {
-      conditions.push(eq(courses.authorId, currentUser.userId));
+      conditions.push(
+        or(
+          eq(courses.authorId, currentUser.userId),
+          inArray(courses.id, currentUser.managedCourseIds ?? []),
+        ) ?? sql`false`,
+      );
     }
 
     const managerScopeCondition = getGroupManagerLearnerScopeCondition(

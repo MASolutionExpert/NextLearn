@@ -21,7 +21,7 @@ import {
   type PermissionKey,
   type SupportedLanguages,
 } from "@repo/shared";
-import { and, eq, isNotNull } from "drizzle-orm";
+import { and, eq, isNotNull, inArray } from "drizzle-orm";
 import { isNumber } from "lodash";
 
 import { AiService } from "src/ai/services/ai.service";
@@ -1032,7 +1032,8 @@ export class LessonService {
     const [access] = await this.db
       .select({
         isAssigned: studentCourses.id,
-        isCourseAuthor: eq(courses.authorId, currentUser.userId),
+        isCourseAuthor: inArray(courses.id, currentUser.managedCourseIds ?? []),
+        realAuthor: eq(courses.authorId, currentUser.userId),
         isStudentMode: courseStudentMode.id,
       })
       .from(lessons)
@@ -1056,13 +1057,13 @@ export class LessonService {
 
     const hasLearnerAccess = this.canUseLearnerProgress(permissions, {
       hasEnrollment: !!access?.isAssigned,
-      isCourseAuthor: !!access?.isCourseAuthor,
+      isCourseAuthor: !!(access?.realAuthor || access?.isCourseAuthor),
       isLearningModeActive: !!access?.isStudentMode,
     });
 
     if (!hasLearnerAccess) {
       const shouldRequireLearningMode = shouldRequireLearningModeForProgress(permissions, {
-        isCourseAuthor: !!access?.isCourseAuthor,
+        isCourseAuthor: !!(access?.realAuthor || access?.isCourseAuthor),
       });
 
       if (!shouldRequireLearningMode) return;

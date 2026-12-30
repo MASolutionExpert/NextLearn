@@ -92,13 +92,14 @@ export class CourseDetailService {
         currentUser,
       }));
 
+    const isCourseOperator = !options.learnerOnly && !!currentUser?.managedCourseIds?.includes(id);
     const canManageCourses =
       hasPermission(userPermissions, PERMISSIONS.COURSE_UPDATE) ||
       hasPermission(userPermissions, PERMISSIONS.COURSE_UPDATE_OWN);
     const canEditCourse =
       !options.learnerOnly &&
       (hasPermission(userPermissions, PERMISSIONS.USER_MANAGE) ||
-        (canManageCourses && userId === courseAuthorId));
+        (canManageCourses && (isCourseOperator || userId === courseAuthorId)));
     const isCourseStudentModeActive = userId
       ? await this.courseStudentModeService.isCourseStudentModeEnabled(id, userId)
       : false;
@@ -121,6 +122,7 @@ export class CourseDetailService {
 
     if (
       !isAdmin &&
+      !isCourseOperator &&
       userId !== course.authorId &&
       (NON_PUBLIC_STATUSES.includes(course.status) || course.isArchived) &&
       !isEnrolled
@@ -187,6 +189,7 @@ export class CourseDetailService {
 
     return {
       ...courseData,
+      isCourseOperator,
       learningState,
       completedChapterCount:
         learningState.repetition?.finishedChapterCount ?? courseData.completedChapterCount,
@@ -207,6 +210,7 @@ export class CourseDetailService {
     language: SupportedLanguages,
     userId?: UUIDType,
     userPermissions: PermissionKey[] = [],
+    managedCourseIds: string[] = [],
   ): Promise<CourseLookupResponse> {
     await this.ensureAnonymousCourseAccess(userId);
 
@@ -230,6 +234,7 @@ export class CourseDetailService {
       userId !== undefined &&
       (hasPermission(userPermissions, PERMISSIONS.COURSE_UPDATE) ||
         userId === course.authorId ||
+        managedCourseIds.includes(lookupResult.courseId) ||
         !!course.enrolled);
 
     if (isHidden && !canSeeHiddenCourse) {
@@ -258,7 +263,7 @@ export class CourseDetailService {
 
     if (!course) throw new NotFoundException("adminCourseView.errors.notFound.course");
 
-    if (!canUpdateCourseByAuthor(currentUser, course.authorId)) {
+    if (!canUpdateCourseByAuthor(currentUser, course.authorId, id)) {
       throw new ForbiddenException("adminCourseView.errors.forbidden.updateCourse");
     }
 

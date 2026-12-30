@@ -145,8 +145,15 @@ export class CourseService {
     language: SupportedLanguages,
     userId?: UUIDType,
     userPermissions: PermissionKey[] = [],
+    managedCourseIds: string[] = [],
   ): Promise<CourseLookupResponse> {
-    return this.courseDetailService.lookupCourse(idOrSlug, language, userId, userPermissions);
+    return this.courseDetailService.lookupCourse(
+      idOrSlug,
+      language,
+      userId,
+      userPermissions,
+      managedCourseIds,
+    );
   }
 
   async getBetaCourseById(

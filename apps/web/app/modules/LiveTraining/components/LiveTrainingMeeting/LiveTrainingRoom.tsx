@@ -126,6 +126,19 @@ export function LiveTrainingRoom({
 }: LiveTrainingRoomProps) {
   const userInitiatedLeaveRef = useRef(false);
   const { t } = useTranslation();
+  const materials = (
+    <details className="min-w-0 rounded-lg bg-white p-3 text-neutral-900">
+      <summary className="cursor-pointer text-sm">
+        {t("liveTrainingView.meeting.materials")}
+      </summary>
+      <div className="max-h-[56dvh] overflow-y-auto pt-3">
+        <LiveTrainingMeetingMaterialsPanel
+          liveTraining={liveTraining}
+          canViewAllMaterials={canViewAllMaterials}
+        />
+      </div>
+    </details>
+  );
   if (credentials.provider === "bbb" || credentials.provider === "adobe")
     return (
       <div className="mx-auto my-12 grid max-w-lg gap-4 rounded-xl border bg-white p-6">
@@ -139,6 +152,7 @@ export function LiveTrainingRoom({
         >
           {t("meetings.enter")}
         </a>
+        {materials}
         <button type="button" onClick={() => onLeave({ userInitiated: true })}>
           {t("liveTrainingView.meeting.leave")}
         </button>
@@ -168,6 +182,7 @@ export function LiveTrainingRoom({
             </button>
           )}
         </header>
+        {materials}
         <iframe
           title={liveTraining.title}
           className="min-h-0 w-full flex-1"

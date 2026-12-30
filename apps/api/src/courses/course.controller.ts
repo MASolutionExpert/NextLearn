@@ -107,12 +107,14 @@ export class CourseController {
     @Query("language") language: SupportedLanguages,
     @CurrentUser("userId") currentUserId?: UUIDType,
     @CurrentUser("permissions") currentUserPermissions: PermissionKey[] = [],
+    @CurrentUser("managedCourseIds") managedCourseIds: string[] = [],
   ): Promise<BaseResponse<CourseLookupResponse>> {
     const result = await this.courseService.lookupCourse(
       idOrSlug,
       language,
       currentUserId,
       currentUserPermissions,
+      managedCourseIds,
     );
 
     return new BaseResponse(result);

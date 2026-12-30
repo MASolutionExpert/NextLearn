@@ -619,7 +619,7 @@ export class LiveTrainingService {
     currentUser: CurrentUserType,
   ): Promise<LiveTrainingMaterial> {
     this.assertResourceRelationshipType(relationshipType);
-    await this.getEditableLiveTrainingOrThrow(id, language, currentUser);
+    await this.getEditableLiveTrainingOrThrow(id, language, currentUser, true);
     const previousSnapshot = await this.buildLiveTrainingActivitySnapshot(id, language);
 
     const { resourceId } = await this.fileService.uploadResource({
@@ -757,7 +757,7 @@ export class LiveTrainingService {
       throw new NotFoundException("liveTraining.errors.notFound");
     }
 
-    const isPrivilegedViewer = this.canViewAllMaterials(row, hosts, currentUser);
+    const isPrivilegedViewer = teaches || this.canViewAllMaterials(row, hosts, currentUser);
     const visibleMaterials = this.getVisibleMaterials(materials, row.status, isPrivilegedViewer);
     const [authorProfilePictureUrl, hostsWithProfilePictures, currentSession] = await Promise.all([
       this.getProfilePictureUrl(row.authorAvatarReference),
@@ -881,6 +881,7 @@ export class LiveTrainingService {
     id: UUIDType,
     language: SupportedLanguages,
     currentUser: CurrentUserType,
+    uploading = false,
   ) {
     const row = await this.liveTrainingRepository.getLiveTrainingBaseRow(id, language);
 
@@ -893,6 +894,7 @@ export class LiveTrainingService {
     if (
       !hasPermission(currentUser.permissions, PERMISSIONS.LIVE_TRAINING_UPDATE) &&
       !hosts.some((host) => host.id === currentUser.userId) &&
+      !(uploading && (await this.teaches(id, currentUser))) &&
       !(
         hasPermission(currentUser.permissions, PERMISSIONS.LIVE_TRAINING_UPDATE_OWN) &&
         row.authorId === currentUser.userId
@@ -901,7 +903,7 @@ export class LiveTrainingService {
       throw new NotFoundException("liveTraining.errors.notFound");
     }
 
-    await this.assertNoOpenSession(row.id);
+    if (!uploading) await this.assertNoOpenSession(row.id);
 
     return row;
   }
@@ -998,11 +1000,12 @@ export class LiveTrainingService {
       throw new NotFoundException("liveTraining.errors.resourceNotFound");
     }
 
-    if (!(await this.canSeeLiveTraining(row, trainers, linkedCourses, currentUser))) {
+    const teaches = await this.teaches(id, currentUser);
+    if (!teaches && !(await this.canSeeLiveTraining(row, trainers, linkedCourses, currentUser))) {
       throw new NotFoundException("liveTraining.errors.notFound");
     }
 
-    const isPrivilegedViewer = this.canViewAllMaterials(row, trainers, currentUser);
+    const isPrivilegedViewer = teaches || this.canViewAllMaterials(row, trainers, currentUser);
     const isAfterMaterial = this.hasRelationshipType(
       material.relationshipType,
       LIVE_TRAINING_RESOURCE_RELATIONSHIP_TYPES.AFTER,
@@ -1444,7 +1447,7 @@ export class LiveTrainingService {
     );
 
     const hasUnauthorizedCourse = existing.some(
-      (course) => !canUpdateCourseByAuthor(currentUser, course.authorId),
+      (course) => !canUpdateCourseByAuthor(currentUser, course.authorId, course.id),
     );
 
     if (hasUnauthorizedCourse) {

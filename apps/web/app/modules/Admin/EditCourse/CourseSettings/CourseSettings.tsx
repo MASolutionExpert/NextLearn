@@ -38,6 +38,7 @@ import { InlineCategoryCreationForm } from "../../Categories/components/InlineCa
 import CourseCardPreview from "../components/CourseCardPreview";
 
 import CourseCertificateSetting from "./components/CourseCertificateSetting";
+import { useCurrentUser } from "~/api/queries";
 import { Faculty } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
 import { CourseSettingsSwitches } from "./components/CourseSettingsSwitches";
 import { CourseTrailerUploadField } from "./components/CourseTrailerUploadField";
@@ -88,6 +89,7 @@ const CourseSettings = ({
   const { mutateAsync: deleteTrailer } = useDeleteCourseTrailer();
   const { mutateAsync: initVideoUpload } = useInitVideoUpload();
   const { getSessionForFile, uploadVideo } = useTusVideoUpload();
+  const { data: viewer } = useCurrentUser();
   const { data: userDetails } = useUserDetails(authorId);
 
   const isFormValid = form.formState.isDirty;
@@ -310,6 +312,9 @@ const CourseSettings = ({
                   />
                 )}
                 {courseId && <Faculty courseId={courseId} />}
+                {courseId && (viewer?.id === authorId || viewer?.roleSlugs?.includes("admin")) && (
+                  <Faculty courseId={courseId} operators />
+                )}
                 {courseId && <CourseSettingsSwitches courseId={courseId} courseType={courseType} />}
                 <FormField
                   control={form.control}

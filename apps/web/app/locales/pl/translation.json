@@ -43,6 +43,11 @@
     "name": "Display name",
     "enter": "Join meeting",
     "unavailable": "The meeting is unavailable. Check your name and link or wait for the host.",
+    "operators": "Operatorzy kursu",
+    "findOperator": "Szukaj operatora",
+    "uploadPresentation": "Prześlij plik",
+    "present": "Pokaż",
+    "presentationHint": "Otwórz plik i udostępnij okno. Pliki są zapisywane w sesji.",
     "faculty": "Course instructors",
     "add": "Add instructor",
     "find": "Find instructor by name",
@@ -5009,7 +5014,7 @@
     },
     "other": {
       "forgotPassword": "Zapomniałeś hasła?",
-      "useMagicLink": "Wyślij mi link do logowania",
+      "useMagicLink": "Wyślij link do logowania",
       "dontHaveAccount": "Nie masz konta?",
       "rememberMe": "Zapamiętaj mnie",
       "signUp": "Zarejestruj się",
@@ -5047,7 +5052,7 @@
       "email": "Adres email"
     },
     "button": {
-      "sendLink": "Wyślij mi link do logowania",
+      "sendLink": "Wyślij link do logowania",
       "backToLogin": "Wróć do logowania"
     },
     "toast": {

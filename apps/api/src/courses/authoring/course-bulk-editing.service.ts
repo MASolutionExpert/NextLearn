@@ -214,6 +214,7 @@ export class CourseBulkEditingService {
     return this.courseBulkEditingRepository.findCoursesForBulkEdit(
       ids,
       canUpdateAnyCourse ? undefined : currentUser.userId,
+      currentUser.managedCourseIds,
     );
   }
 

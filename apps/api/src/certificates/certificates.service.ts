@@ -199,7 +199,7 @@ export class CertificatesService implements OnModuleDestroy {
 
     if (
       !shouldApplyGroupManagerScope(currentUser, [PERMISSIONS.COURSE_STATISTICS]) &&
-      !canUpdateCourseByAuthor(currentUser, course.authorId)
+      !canUpdateCourseByAuthor(currentUser, course.authorId, courseId)
     ) {
       throw new ForbiddenException("adminCourseView.errors.statisticsAccessForbidden");
     }
@@ -1131,7 +1131,7 @@ export class CertificatesService implements OnModuleDestroy {
 
     const canManage =
       hasPermission(currentUser.permissions, PERMISSIONS.COURSE_ENROLLMENT) ||
-      canUpdateCourseByAuthor(currentUser, course.authorId);
+      canUpdateCourseByAuthor(currentUser, course.authorId, courseId);
 
     if (!canManage)
       throw new BadRequestException("adminCourseView.settings.validation.certificateManageDenied");

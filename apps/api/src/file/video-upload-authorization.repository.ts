@@ -7,7 +7,11 @@ import { articles, chapters, courses, lessons, news } from "src/storage/schema";
 
 import type { UUIDType } from "src/common";
 
-const COURSE_UPLOAD_TARGET = { authorId: courses.authorId, originType: courses.originType };
+const COURSE_UPLOAD_TARGET = {
+  id: courses.id,
+  authorId: courses.authorId,
+  originType: courses.originType,
+};
 
 @Injectable()
 export class VideoUploadAuthorizationRepository {

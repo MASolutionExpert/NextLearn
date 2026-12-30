@@ -8,9 +8,15 @@ import type { CurrentUserType } from "src/common/types/current-user.type";
 export const canUpdateCourseByAuthor = (
   currentUser: CurrentUserType,
   authorId: UUIDType,
+  courseId?: string,
 ): boolean => {
   const canUpdateAnyCourse = hasPermission(currentUser.permissions, PERMISSIONS.COURSE_UPDATE);
   const canUpdateOwnCourse = hasPermission(currentUser.permissions, PERMISSIONS.COURSE_UPDATE_OWN);
 
-  return canUpdateAnyCourse || (canUpdateOwnCourse && currentUser.userId === authorId);
+  return (
+    canUpdateAnyCourse ||
+    (canUpdateOwnCourse &&
+      (currentUser.userId === authorId ||
+        Boolean(courseId && currentUser.managedCourseIds?.includes(courseId))))
+  );
 };
