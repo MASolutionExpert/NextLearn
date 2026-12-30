@@ -6820,6 +6820,7 @@
       "showDetails": "Afficher les détails",
       "loading": "Chargement des journaux d'activité...",
       "empty": "Aucun journal d'activité trouvé.",
+      "device": "Appareil",
       "nationalId": "Identifiant national et rôle"
     }
   },

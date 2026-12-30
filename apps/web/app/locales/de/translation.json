@@ -6344,6 +6344,7 @@
       "showDetails": "Details anzeigen",
       "loading": "Aktivitätsprotokoll wird geladen...",
       "empty": "Keine Aktivitätsprotokolle gefunden.",
+      "device": "Gerät",
       "nationalId": "Personenkennnummer und Rolle"
     }
   },

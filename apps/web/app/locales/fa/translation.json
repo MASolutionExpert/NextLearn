@@ -5183,8 +5183,8 @@
       "overviewAriaLabel": "پیشرفت رسانه‌ها"
     },
     "navigation": {
-      "previousLesson": "محتوا قبلی",
-      "nextLesson": "محتوا بعدی"
+      "previousLesson": "محتوای قبلی",
+      "nextLesson": "محتوای بعدی"
     }
   },
   "studentCourseView": {
@@ -7167,6 +7167,7 @@
       "showDetails": "جزئیات نمایش",
       "loading": "ثبت فعالیت‌های آزمایشی …",
       "empty": "هیچ فعالیت ثبت شده ای پیدا نشد.",
+      "device": "دستگاه",
       "nationalId": "کد ملی و نقش"
     }
   },

@@ -1,3 +1,4 @@
+import { auditClient } from "src/common/audit-client";
 import { Injectable, Logger } from "@nestjs/common";
 import { Value } from "@sinclair/typebox/value";
 import { match, P } from "ts-pattern";
@@ -179,7 +180,9 @@ export class OutboxDispatcherService {
       return OUTBOX_HANDLER_DELIVERY_OUTCOMES.DELIVERED;
 
     await outboxDeliveryAls.run({ occurredAt: event.createdAt }, () =>
-      handler.handleOutboxEvent(outboxEvent, { eventId: event.id }),
+      auditClient.run(event.client, () =>
+        handler.handleOutboxEvent(outboxEvent, { eventId: event.id }),
+      ),
     );
     await this.outboxRepository.recordSucceededHandler(event, handler.name);
 

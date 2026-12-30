@@ -1,3 +1,4 @@
+import { auditClient } from "src/common/audit-client";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { endOfDay, startOfDay } from "date-fns";
 import {
@@ -59,6 +60,7 @@ export class ActivityLogsService {
         ...(tenantId ? { tenantId } : {}),
         ...(occurredAt && { occurredAt }),
         ...payload,
+        client: auditClient.getStore(),
         actor: this.getActorFromPayload(payload.actor),
       });
     }
@@ -67,12 +69,14 @@ export class ActivityLogsService {
       ...(tenantId ? { tenantId } : {}),
       ...(occurredAt && { occurredAt }),
       ...payload,
+      client: auditClient.getStore(),
       actor: this.getActorFromPayload(payload.actor),
     });
   }
 
   async persistActivityLog(payload: RecordActivityLogInput): Promise<void> {
     const metadata: ActivityLogMetadata = {
+      ...(payload.client && { client: payload.client }),
       operation: payload.operation,
       changedFields: payload.changedFields,
       before: payload.before ?? null,

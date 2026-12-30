@@ -1,6 +1,6 @@
 import { createRemixStub } from "@remix-run/testing";
 import { DEFAULT_REPORT_SORT, REPORT_SORT_DIRECTIONS, REPORT_SORT_FIELDS } from "@repo/shared";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 
@@ -143,4 +143,48 @@ it("requests latest activity initially, resets pagination on sort and exports th
       query: expect.objectContaining({ ...scoreAscending, page: 1 }),
     }),
   );
+});
+
+it.each(["touch", "mouse"])(
+  "scrolls RTL tabs on %s drag without switching reports",
+  async (pointerType) => {
+    const Stub = createRemixStub([{ path: "/reports", Component: ReportsPage }]);
+    render(<Stub initialEntries={["/reports"]} />);
+    const strip = await screen.findByTestId("report-strip");
+    const tab = screen
+      .getAllByRole("tab")
+      .find((element) => element.getAttribute("aria-selected") === "false");
+    if (!tab) throw new Error("Missing inactive report");
+    Object.assign(strip, { hasPointerCapture: () => false, setPointerCapture: vi.fn() });
+    const pointer = (type: string, clientX: number) =>
+      fireEvent(
+        tab,
+        Object.assign(new MouseEvent(type, { bubbles: true, clientX, buttons: 1 }), {
+          pointerId: 1,
+          isPrimary: true,
+          pointerType,
+        }),
+      );
+    pointer("pointerdown", 30);
+    fireEvent.mouseDown(tab);
+    pointer("pointermove", 120);
+    pointer("pointerup", 120);
+    fireEvent.click(tab, { detail: 1 });
+    expect(strip.scrollLeft).toBe(-90);
+    expect(tab).toHaveAttribute("aria-selected", "false");
+  },
+);
+
+it("continues a horizontal swipe after pointer cancellation and ignores vertical touch", async () => {
+  const Stub = createRemixStub([{ path: "/reports", Component: ReportsPage }]);
+  render(<Stub initialEntries={["/reports"]} />);
+  const strip = await screen.findByTestId("report-strip");
+  const start = () => fireEvent.touchStart(strip, { touches: [{ clientX: 40, clientY: 100 }] });
+  start();
+  fireEvent.touchMove(strip, { touches: [{ clientX: 44, clientY: 155 }] });
+  expect(strip.scrollLeft).toBe(0);
+  start();
+  fireEvent.pointerCancel(strip);
+  fireEvent.touchMove(strip, { touches: [{ clientX: 145, clientY: 104 }] });
+  expect(strip.scrollLeft).toBe(-105);
 });

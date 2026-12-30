@@ -31,6 +31,7 @@ import { exportSchemaToFile } from "./utils/save-swagger-to-file";
 import { setupValidation } from "./utils/setup-validation";
 import { RedisIoAdapter } from "./websocket/websocket.adapter";
 
+import { auditClient, describeClient } from "./common/audit-client";
 import type { NextFunction, Request, Response } from "express";
 
 patchNestJsSwagger();
@@ -70,6 +71,9 @@ async function bootstrap() {
 
   app.getHttpAdapter().getInstance().set("trust proxy", 1);
 
+  app.use((request: Request, _response: Response, next: NextFunction) =>
+    auditClient.run(describeClient(request.ip, request.headers["user-agent"]), next),
+  );
   setupValidation();
 
   const dbBase = app.get(DB_ADMIN);

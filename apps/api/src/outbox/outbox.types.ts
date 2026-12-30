@@ -47,7 +47,7 @@ export type OutboxStatus = (typeof OUTBOX_STATUSES)[keyof typeof OUTBOX_STATUSES
 export type OutboxEnvelope = Pick<
   typeof outboxEvents.$inferSelect,
   "id" | "eventType" | "payload" | "attemptCount" | "succeededHandlers" | "tenantId" | "createdAt"
-> & { claimId: string };
+> & { claimId: string; client?: import("src/common/audit-client").AuditClient };
 
 export type OutboxHandlerDeliveryOutcome =
   (typeof OUTBOX_HANDLER_DELIVERY_OUTCOMES)[keyof typeof OUTBOX_HANDLER_DELIVERY_OUTCOMES];

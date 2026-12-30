@@ -17,11 +17,43 @@ type ReportViewTabsProps = {
 export function ReportViewTabs({ view, onViewChange }: ReportViewTabsProps) {
   const { t, i18n } = useTranslation();
   const strip = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; start: number; scroll: number } | null>(null);
+  const moved = useRef(false);
   const [edges, setEdges] = useState({ start: false, end: false });
   const rtl = i18n.dir() === "rtl";
   useEffect(() => {
     const el = strip.current;
     if (!el) return;
+    // A native, non-passive listener can claim horizontal swipes before
+    // the browser cancels pointer delivery. Leave vertical scroll and zoom alone.
+    let origin: { x: number; y: number; scroll: number } | undefined;
+    function startTouch(event: TouchEvent) {
+      moved.current = false;
+      const finger = event.touches[0];
+      origin =
+        event.touches.length === 1 && finger
+          ? { x: finger.clientX, y: finger.clientY, scroll: strip.current?.scrollLeft ?? 0 }
+          : undefined;
+    }
+    function moveTouch(event: TouchEvent) {
+      const finger = event.touches[0];
+      const element = strip.current;
+      if (!element || !origin || !finger || event.touches.length !== 1) return;
+      const dx = finger.clientX - origin.x;
+      const dy = finger.clientY - origin.y;
+      if (!moved.current) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 5) return;
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          origin = undefined;
+          return;
+        }
+      }
+      if (event.cancelable) event.preventDefault();
+      moved.current = true;
+      element.scrollLeft = origin.scroll - dx;
+    }
+    el.addEventListener("touchstart", startTouch, { passive: true });
+    el.addEventListener("touchmove", moveTouch, { passive: false });
     const measure = () => {
       const max = el.scrollWidth - el.clientWidth;
       const pos = Math.abs(el.scrollLeft);
@@ -40,6 +72,8 @@ export function ReportViewTabs({ view, onViewChange }: ReportViewTabsProps) {
     observer?.observe(el);
     if (el.firstElementChild) observer?.observe(el.firstElementChild);
     return () => {
+      el.removeEventListener("touchstart", startTouch);
+      el.removeEventListener("touchmove", moveTouch);
       observer?.disconnect();
       el.removeEventListener("scroll", measure);
     };
@@ -70,13 +104,57 @@ export function ReportViewTabs({ view, onViewChange }: ReportViewTabsProps) {
 
   return (
     <Tabs
+      activationMode="manual"
       dir={rtl ? "rtl" : "ltr"}
       className="flex min-w-0 w-full items-center gap-1 border-b"
       value={view}
       onValueChange={(nextView) => onViewChange(nextView as ReportView)}
     >
       {overflow && arrow(false)}
-      <div ref={strip} className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain">
+      <div
+        ref={strip}
+        data-testid="report-strip"
+        dir={rtl ? "rtl" : "ltr"}
+        style={{ touchAction: "pan-y pinch-zoom" }}
+        className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain select-none [&_button]:cursor-grab [&_button:active]:cursor-grabbing"
+        onPointerDown={(event) => {
+          if (!event.isPrimary || event.button !== 0) return;
+          moved.current = false;
+
+          drag.current = {
+            id: event.pointerId,
+            start: event.clientX,
+            scroll: event.currentTarget.scrollLeft,
+          };
+        }}
+        onPointerMove={(event) => {
+          const state = drag.current;
+          if (
+            !state ||
+            event.pointerId !== state.id ||
+            (event.pointerType === "mouse" && !(event.buttons & 1))
+          )
+            return;
+          const delta = event.clientX - state.start;
+          if (!moved.current && Math.abs(delta) < 5) return;
+          moved.current = true;
+          if (!event.currentTarget.hasPointerCapture(state.id))
+            event.currentTarget.setPointerCapture(state.id);
+          event.currentTarget.scrollLeft = state.scroll - delta;
+        }}
+        onPointerUp={() => {
+          drag.current = null;
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+        }}
+        onClickCapture={(event) => {
+          if (moved.current && event.detail) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
+      >
         <TabsList
           aria-label={t("reports.views.title")}
           className="h-auto min-w-max justify-start gap-2 rounded-none bg-transparent p-0"
@@ -85,6 +163,13 @@ export function ReportViewTabs({ view, onViewChange }: ReportViewTabsProps) {
             <TabsTrigger
               key={tabView}
               value={tabView}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={(event) => {
+                if (event.detail > 0) {
+                  event.currentTarget.focus({ preventScroll: true });
+                  if (view !== tabView) onViewChange(tabView);
+                }
+              }}
               data-testid={REPORTS_HANDLES.viewTab(tabView)}
               className="gap-2 rounded-none border-b-2 border-transparent px-4 py-3 data-[state=active]:border-primary-600 data-[state=active]:bg-transparent data-[state=active]:text-primary-700 data-[state=active]:shadow-none"
             >

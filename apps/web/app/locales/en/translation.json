@@ -7167,6 +7167,7 @@
       "showDetails": "Show details",
       "loading": "Loading activity logs...",
       "empty": "No activity logs found.",
+      "device": "Device",
       "nationalId": "National ID and role"
     }
   },

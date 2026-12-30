@@ -7026,6 +7026,7 @@
       "showDetails": "Mostrar detalles",
       "loading": "Cargando registros de actividad...",
       "empty": "No se encontraron registros de actividad.",
+      "device": "Dispositivo",
       "nationalId": "Identificación nacional y rol"
     }
   },

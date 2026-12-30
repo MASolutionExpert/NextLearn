@@ -1,3 +1,4 @@
+import { withAuditClient, type AuditClient } from "src/common/audit-client";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, asc, eq, inArray, lt, or, sql } from "drizzle-orm";
 
@@ -33,6 +34,7 @@ export class OutboxRepository {
   ): Promise<void> {
     await transaction.insert(outboxEvents).values({
       ...publication,
+      payload: withAuditClient(publication.payload),
       ...(id && { id }),
       status: OUTBOX_STATUSES.PENDING,
       attemptCount: 0,
@@ -48,6 +50,7 @@ export class OutboxRepository {
     await transaction.insert(outboxEvents).values(
       publications.map((publication) => ({
         ...publication,
+        payload: withAuditClient(publication.payload),
         status: OUTBOX_STATUSES.PENDING,
         attemptCount: 0,
       })),
@@ -110,7 +113,13 @@ export class OutboxRepository {
 
     if (!claimId) throw new Error(`Outbox event ${claimedEvent.id} was claimed without a claim id`);
 
-    return { ...claimedEvent, claimId };
+    const { __nlAuditClient, ...payload } = claimedEvent.payload;
+    return {
+      ...claimedEvent,
+      payload,
+      claimId,
+      client: __nlAuditClient as AuditClient | undefined,
+    };
   }
 
   /**
@@ -189,7 +198,12 @@ export class OutboxRepository {
   async markPublished(claim: OutboxClaim): Promise<void> {
     await this.db
       .update(outboxEvents)
-      .set({ status: OUTBOX_STATUSES.PUBLISHED, publishedAt: sql`NOW()`, updatedAt: sql`NOW()` })
+      .set({
+        payload: sql`${outboxEvents.payload} - '__nlAuditClient'`,
+        status: OUTBOX_STATUSES.PUBLISHED,
+        publishedAt: sql`NOW()`,
+        updatedAt: sql`NOW()`,
+      })
       .where(this.isOwnClaim(claim));
   }
 

@@ -6355,6 +6355,7 @@
       "showDetails": "Zobrazit detaily",
       "loading": "Načítání záznamů aktivit...",
       "empty": "Žádné záznamy o aktivitě nebyly nalezeny.",
+      "device": "Zařízení",
       "nationalId": "Identifikační číslo a role"
     }
   },

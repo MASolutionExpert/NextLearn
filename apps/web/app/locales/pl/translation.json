@@ -7157,6 +7157,7 @@
       "showDetails": "Pokaż szczegóły",
       "loading": "Ładowanie dziennika zdarzeń...",
       "empty": "Nie znaleziono dziennika zdarzeń.",
+      "device": "Urządzenie",
       "nationalId": "Numer identyfikacyjny i rola"
     }
   },

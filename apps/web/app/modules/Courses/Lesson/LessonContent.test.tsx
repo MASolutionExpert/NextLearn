@@ -63,7 +63,7 @@ describe("lesson content in statistics", () => {
 });
 
 describe("lesson navigation controls", () => {
-  it("gives the previous and next lesson arrows accessible names", () => {
+  it("gives the previous and next content buttons accessible names", () => {
     renderWith({ withQuery: true }).render(
       <LessonContent
         lesson={makeLesson()}
@@ -76,11 +76,11 @@ describe("lesson navigation controls", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: "Previous lesson" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next lesson" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous content item" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next content item" })).toBeInTheDocument();
   });
 
-  it("moves to the previous and next lesson when the arrows are clicked", async () => {
+  it("moves to the previous and next lesson when the buttons are clicked", async () => {
     const user = userEvent.setup();
     const handlePrevious = vi.fn();
     const handleNext = vi.fn();
@@ -97,14 +97,14 @@ describe("lesson navigation controls", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Previous lesson" }));
+    await user.click(screen.getByRole("button", { name: "Previous content item" }));
     expect(handlePrevious).toHaveBeenCalledTimes(1);
 
-    await user.click(screen.getByRole("button", { name: "Next lesson" }));
+    await user.click(screen.getByRole("button", { name: "Next content item" }));
     expect(handleNext).toHaveBeenCalledTimes(1);
   });
 
-  it("disables the previous lesson arrow on the first lesson", () => {
+  it("omits the previous content button on the first lesson", () => {
     renderWith({ withQuery: true }).render(
       <LessonContent
         lesson={makeLesson()}
@@ -117,10 +117,10 @@ describe("lesson navigation controls", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: "Previous lesson" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Previous content item" })).not.toBeInTheDocument();
   });
 
-  it("shows the arrow name in a tooltip on keyboard focus", async () => {
+  it("keeps the next button label visible on keyboard focus", async () => {
     const user = userEvent.setup();
 
     renderWith({ withQuery: true }).render(
@@ -137,8 +137,8 @@ describe("lesson navigation controls", () => {
 
     await user.tab();
 
-    expect(screen.getByRole("button", { name: "Next lesson" })).toHaveFocus();
-    expect(await screen.findByRole("tooltip", { name: "Next lesson" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next content item" })).toHaveFocus();
+    expect(screen.getByText("Next content item")).toBeVisible();
   });
 });
 

@@ -18,6 +18,7 @@ export type RecordActivityLogInput = {
   context?: Record<string, string> | null;
   tenantId?: UUIDType;
   /** When the action happened, if the activity is recorded later; defaults to the insert time. */
+  client?: import("src/common/audit-client").AuditClient;
   occurredAt?: string;
 };
 
