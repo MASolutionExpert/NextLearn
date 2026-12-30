@@ -1,3 +1,4 @@
+import { effectiveHosts } from "src/storage/schema/effective-training-hosts";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   CALENDAR_EVENT_SOURCE_TYPES,
@@ -21,7 +22,6 @@ import {
   groupUsers,
   groups,
   liveTrainingLinks,
-  liveTrainingMembers,
   liveTrainings,
   calendarConnections,
   calendarExternalEvents,
@@ -218,7 +218,7 @@ export class CalendarConnectionRepository {
         .from(calendarEvents)
         .innerJoin(liveTrainings, eq(liveTrainings.calendarEventId, calendarEvents.id))
         .innerJoin(liveTrainingAuthor, eq(liveTrainingAuthor.id, liveTrainings.authorId))
-        .leftJoin(liveTrainingMembers, eq(liveTrainingMembers.liveTrainingId, liveTrainings.id))
+        .leftJoin(effectiveHosts, eq(effectiveHosts.liveTrainingId, liveTrainings.id))
         .leftJoin(liveTrainingLinks, eq(liveTrainingLinks.liveTrainingId, liveTrainings.id))
         .leftJoin(
           groupCourses,
@@ -232,7 +232,7 @@ export class CalendarConnectionRepository {
           users,
           or(
             eq(users.id, liveTrainingAuthor.id),
-            eq(users.id, liveTrainingMembers.userId),
+            eq(users.id, effectiveHosts.userId),
             eq(users.id, groupUsers.userId),
           ),
         )

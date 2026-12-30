@@ -1,4 +1,3 @@
-import { CourseTeam } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
 import { COURSE_ORIGIN_TYPES } from "@repo/shared";
 import { ChevronDown, Settings } from "lucide-react";
 import { useState } from "react";
@@ -201,7 +200,6 @@ function CourseSettingsCardContent({
             />
           </SettingsRow>
 
-          <CourseTeam courseId={course.id} authorId={course.authorId} />
           {showMoreSettings && (
             <div id={MORE_SETTINGS_ID}>
               <CourseSettingsSwitches

@@ -1,3 +1,4 @@
+import { effectiveHosts } from "src/storage/schema/effective-training-hosts";
 import { matchesUser } from "src/common/helpers/matchesUser";
 import { Inject, Injectable } from "@nestjs/common";
 import {
@@ -357,15 +358,17 @@ export class LiveTrainingRepository {
     return dbInstance
       .select({
         id: users.id,
+        inherited: effectiveHosts.inherited,
+        direct: effectiveHosts.direct,
         fullName: sql<
           string | null
         >`nullif(concat_ws(' ', ${users.firstName}, ${users.lastName}), '')`,
         avatarReference: users.avatarReference,
       })
-      .from(liveTrainingMembers)
-      .innerJoin(users, eq(users.id, liveTrainingMembers.userId))
-      .where(eq(liveTrainingMembers.liveTrainingId, id))
-      .orderBy(asc(liveTrainingMembers.displayOrder), asc(liveTrainingMembers.id));
+      .from(effectiveHosts)
+      .innerJoin(users, eq(users.id, effectiveHosts.userId))
+      .where(eq(effectiveHosts.liveTrainingId, id))
+      .orderBy(asc(effectiveHosts.displayOrder), asc(effectiveHosts.userId));
   }
 
   async getLiveTrainingLinkedCourseRows(

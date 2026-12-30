@@ -39,7 +39,6 @@ import CourseCardPreview from "../components/CourseCardPreview";
 
 import CourseCertificateSetting from "./components/CourseCertificateSetting";
 
-import { CourseTeam } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
 import { CourseSettingsSwitches } from "./components/CourseSettingsSwitches";
 import { CourseTrailerUploadField } from "./components/CourseTrailerUploadField";
 import { useCourseSettingsForm } from "./hooks/useCourseSettingsForm";
@@ -311,7 +310,6 @@ const CourseSettings = ({
                     courseTitle={watchedTitle || title}
                   />
                 )}
-                {courseId && <CourseTeam courseId={courseId} authorId={authorId} />}
                 {courseId && <CourseSettingsSwitches courseId={courseId} courseType={courseType} />}
                 <FormField
                   control={form.control}

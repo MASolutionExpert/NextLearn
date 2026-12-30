@@ -2094,6 +2094,13 @@
       "when": 1798635400000,
       "tag": "0298_course_operators",
       "breakpoints": true
+    },
+    {
+      "idx": 299,
+      "version": "7",
+      "when": 1798641000000,
+      "tag": "0299_effective_training_hosts",
+      "breakpoints": true
     }
   ]
 }

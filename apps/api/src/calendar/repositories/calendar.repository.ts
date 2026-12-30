@@ -1,3 +1,4 @@
+import { effectiveHosts } from "src/storage/schema/effective-training-hosts";
 import { BadRequestException, Inject, Injectable } from "@nestjs/common";
 import {
   CALENDAR_EVENT_STATUSES,
@@ -19,7 +20,6 @@ import {
   groupCourses,
   groups,
   liveTrainingLinks,
-  liveTrainingMembers,
   liveTrainingSessions,
   liveTrainings,
   calendarConnections,
@@ -310,12 +310,12 @@ export class CalendarRepository {
           string | null
         >`NULLIF(concat_ws(' ', ${users.firstName}, ${users.lastName}), '')`,
         email: users.email,
-        role: liveTrainingMembers.role,
+        role: effectiveHosts.role,
       })
       .from(calendarEvents)
       .innerJoin(liveTrainings, eq(liveTrainings.calendarEventId, calendarEvents.id))
-      .innerJoin(liveTrainingMembers, eq(liveTrainingMembers.liveTrainingId, liveTrainings.id))
-      .innerJoin(users, eq(users.id, liveTrainingMembers.userId))
+      .innerJoin(effectiveHosts, eq(effectiveHosts.liveTrainingId, liveTrainings.id))
+      .innerJoin(users, eq(users.id, effectiveHosts.userId))
       .where(inArray(calendarEvents.id, eventIds));
   }
 

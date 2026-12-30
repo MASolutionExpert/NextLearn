@@ -1,3 +1,4 @@
+import { effectiveHosts } from "src/storage/schema/effective-training-hosts";
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import {
   CALENDAR_EVENT_SOURCE_TYPES,
@@ -29,7 +30,6 @@ import {
   courses,
   groupCourses,
   liveTrainingLinks,
-  liveTrainingMembers,
   liveTrainings,
   calendarExternalEvents,
   studentCourses,
@@ -532,9 +532,9 @@ export class CalendarService {
     const hostCondition = sql`
       EXISTS (
         SELECT 1
-        FROM ${liveTrainingMembers}
-        WHERE ${liveTrainingMembers.liveTrainingId} = ${liveTrainings.id}
-          AND ${liveTrainingMembers.userId} = ${currentUser.userId}
+        FROM ${effectiveHosts}
+        WHERE ${effectiveHosts.liveTrainingId} = ${liveTrainings.id}
+          AND ${effectiveHosts.userId} = ${currentUser.userId}
       )
     `;
     const allUsersCondition = eq(

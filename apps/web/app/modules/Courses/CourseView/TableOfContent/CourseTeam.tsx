@@ -94,7 +94,16 @@ export function Faculty({
   );
 }
 
-export function CourseTeam({ courseId, authorId }: { courseId: string; authorId?: string }) {
+export function CourseTeam({
+  courseId,
+  authorId,
+  name,
+}: {
+  courseId: string;
+  authorId?: string;
+  name: string;
+}) {
+  const { t } = useTranslation();
   const { data: user } = useCurrentUser();
   const manage = canUpdateCourseByAuthor({
     authorId,
@@ -103,6 +112,10 @@ export function CourseTeam({ courseId, authorId }: { courseId: string; authorId?
   });
   return (
     <>
+      <div data-testid="course-owner" className="flex flex-wrap gap-2 rounded-xl border p-4">
+        <strong>{t("meetings.courseOwner")}</strong>
+        <bdi>{name}</bdi>
+      </div>
       <Faculty courseId={courseId} />
       {manage && <Faculty courseId={courseId} operators />}
     </>

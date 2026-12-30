@@ -49,4 +49,7 @@ export const getLiveTrainingPeopleList = (
 };
 
 export const getLiveTrainingEditableHostIds = (liveTraining: LiveTrainingDetails) =>
-  liveTraining.hosts.map((host) => host.id).filter((hostId) => hostId !== liveTraining.author.id);
+  liveTraining.hosts
+    .filter((host) => !("inherited" in host && host.inherited))
+    .map((host) => host.id)
+    .filter((hostId) => hostId !== liveTraining.author.id);

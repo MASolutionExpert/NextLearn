@@ -18,7 +18,15 @@ export const liveTrainingDetailsSchema = Type.Intersect([
     settings: liveTrainingSettingsSchema,
     metadata: Type.Record(Type.String(), Type.Unknown()),
     author: liveTrainingUserSummarySchema,
-    hosts: Type.Array(liveTrainingUserSummarySchema),
+    hosts: Type.Array(
+      Type.Intersect([
+        liveTrainingUserSummarySchema,
+        Type.Object({
+          inherited: Type.Optional(Type.Boolean()),
+          direct: Type.Optional(Type.Boolean()),
+        }),
+      ]),
+    ),
     linkedCourses: Type.Array(liveTrainingCourseSummarySchema),
     linkedLessonCount: Type.Number(),
     currentSession: Type.Union([liveTrainingSessionSummarySchema, Type.Null()]),

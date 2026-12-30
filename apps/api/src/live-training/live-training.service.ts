@@ -456,7 +456,16 @@ export class LiveTrainingService {
     await this.assertCanUpdateHostAssignments(row, body.hostUserIds, currentUser);
     await this.assertOnlineDeliveryConfigured(body.deliveryType);
 
-    const hostUserIds = this.getUpdateHostUserIds(row.authorId, body.hostUserIds);
+    let hostUserIds = this.getUpdateHostUserIds(row.authorId, body.hostUserIds);
+    if (hostUserIds) {
+      const hosts = await this.liveTrainingRepository.getLiveTrainingHostRows(row.id);
+      const inherited = new Set(hosts.filter((h) => h.inherited).map((h) => h.id));
+      hostUserIds = this.uniqueIds([
+        row.authorId,
+        ...hostUserIds.filter((id) => !inherited.has(id)),
+        ...hosts.filter((h) => h.inherited && h.direct).map((h) => h.id),
+      ]);
+    }
     const linkedCourseIds = this.getOptionalUniqueIds(body.linkedCourseIds);
     const beforeResourceIds = this.getOptionalUniqueIds(body.beforeResourceIds);
     const afterResourceIds = this.getOptionalUniqueIds(body.afterResourceIds);

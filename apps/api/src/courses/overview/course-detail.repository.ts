@@ -1,3 +1,4 @@
+import { effectiveHosts } from "src/storage/schema/effective-training-hosts";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   COURSE_ENROLLMENT,
@@ -23,7 +24,6 @@ import {
   groupCourses,
   lessons,
   liveLessons,
-  liveTrainingMembers,
   liveTrainings,
   studentChapterProgress,
   studentCourses,
@@ -236,7 +236,7 @@ export class CourseDetailRepository {
  SELECT ${liveLessons.liveTrainingId} FROM ${liveLessons}
  JOIN ${liveTrainings} ON ${liveTrainings.id}=${liveLessons.liveTrainingId}
  WHERE ${liveLessons.lessonId}=${lessons.id} AND ${liveLessons.language} IN (${language},${courses.baseLanguage})
- AND (${mayReadRooms}::boolean OR ${liveTrainings.authorId}=${userId} OR EXISTS (SELECT 1 FROM ${liveTrainingMembers} WHERE ${liveTrainingMembers.liveTrainingId}=${liveTrainings.id} AND ${liveTrainingMembers.userId}=${userId}))
+ AND (${mayReadRooms}::boolean OR ${liveTrainings.authorId}=${userId} OR EXISTS (SELECT 1 FROM ${effectiveHosts} WHERE ${effectiveHosts.liveTrainingId}=${liveTrainings.id} AND ${effectiveHosts.userId}=${userId}))
  AND ${liveTrainings.deliveryType}='online'  AND ${liveTrainings.deletedAt} IS NULL
  ORDER BY CASE WHEN ${liveLessons.language}=${language} THEN 0 ELSE 1 END LIMIT 1
  ) END AS "liveTrainingId",

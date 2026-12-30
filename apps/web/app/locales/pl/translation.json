@@ -1,5 +1,7 @@
 {
   "meetings": {
+    "courseHosts": "Prowadzący",
+    "courseOwner": "Autor kursu",
     "choose": "Choose from meetings",
     "chooseHint": "Choose a scheduled online meeting you can manage.",
     "findMeeting": "Search meeting titles",

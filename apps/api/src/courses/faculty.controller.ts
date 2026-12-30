@@ -26,7 +26,7 @@ const eligibleFor = (
 ) => sql`select distinct u.id,concat_ws(' ',u.first_name,u.last_name) as name from users u
 join permission_user_roles ur on ur.user_id=u.id and ur.tenant_id=u.tenant_id
 join permission_roles r on r.id=ur.role_id and r.tenant_id=u.tenant_id
-where r.slug=${operators ? "content_creator" : "trainer"} and (not ${operators} or u.id<>(select author_id from courses where id=${courseId})) and not exists(select 1 from permission_user_roles ua join permission_roles ra on ra.id=ua.role_id and ra.tenant_id=ua.tenant_id where ua.user_id=u.id and ua.tenant_id=u.tenant_id and ra.slug='admin') and not u.archived and u.deleted_at is null and u.tenant_id=current_setting('app.tenant_id')::uuid`;
+where r.slug=${operators ? "content_creator" : "trainer"} and u.id<>(select author_id from courses where id=${courseId}) and not exists(select 1 from permission_user_roles ua join permission_roles ra on ra.id=ua.role_id and ra.tenant_id=ua.tenant_id where ua.user_id=u.id and ua.tenant_id=u.tenant_id and ra.slug='admin') and not u.archived and u.deleted_at is null and u.tenant_id=current_setting('app.tenant_id')::uuid`;
 @Controller("course")
 @UseGuards(PermissionsGuard)
 export class FacultyController {
@@ -70,6 +70,10 @@ export class FacultyController {
     await this.check(id, user, kind);
     const table = sql.identifier(kind === "operators" ? "course_operators" : "course_faculty");
     const eligible = eligibleFor(kind === "operators", id);
+    const owner = await this.db.execute(
+      sql`select id from courses where id=${id} and tenant_id=${user.tenantId} and author_id=${uid}`,
+    );
+    if (owner.length) throw new BadRequestException();
     if (typeof assigned !== "boolean") throw new BadRequestException();
     if (assigned) {
       const rows = await this.db.execute(

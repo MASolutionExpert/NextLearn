@@ -192,6 +192,7 @@ export function LiveTrainingPeopleSection({
                   roles={person.roles}
                   canRemove={
                     canEditPeople &&
+                    editableHostIds.includes(person.id) &&
                     person.roles.includes(LIVE_TRAINING_PERSON_ROLES.HOST) &&
                     !person.roles.includes(LIVE_TRAINING_PERSON_ROLES.AUTHOR)
                   }

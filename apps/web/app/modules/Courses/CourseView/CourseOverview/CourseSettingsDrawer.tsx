@@ -11,7 +11,6 @@ import {
 } from "~/components/ui/sheet";
 import { TabNav, TabNavItem } from "~/components/ui/tab-nav";
 import CoursePricing from "~/modules/Admin/EditCourse/CoursePricing/CoursePricing";
-import { CourseTeam } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
 import { CourseSettingsSwitches } from "~/modules/Admin/EditCourse/CourseSettings/components/CourseSettingsSwitches";
 import CourseStatus from "~/modules/Admin/EditCourse/CourseStatus/CourseStatus";
 import { EDIT_COURSE_TABS } from "~/modules/Admin/EditCourse/EditCourse.types";
@@ -36,7 +35,6 @@ type SettingsTab = (typeof SETTINGS_TABS)[keyof typeof SETTINGS_TABS];
 
 type CourseSettingsDrawerProps = {
   courseId: string;
-  authorId?: string;
   currency?: string;
   language: SupportedLanguages;
   onOpenChange: (open: boolean) => void;
@@ -51,7 +49,6 @@ type CourseSettingsDrawerProps = {
 
 export default function CourseSettingsDrawer({
   courseId,
-  authorId,
   currency,
   language,
   onOpenChange,
@@ -125,7 +122,6 @@ export default function CourseSettingsDrawer({
             <div className="min-w-0 flex-1 overflow-auto p-4 md:p-6">
               {activeTab === SETTINGS_TABS.SETTINGS && !isSharedCourse && (
                 <>
-                  <CourseTeam courseId={courseId} authorId={authorId} />
                   <CourseSettingsSwitches courseId={courseId} />
                 </>
               )}

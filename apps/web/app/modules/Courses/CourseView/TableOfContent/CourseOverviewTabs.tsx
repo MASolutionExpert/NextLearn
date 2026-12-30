@@ -14,6 +14,7 @@ export const COURSE_OVERVIEW_TABS = {
   STATISTICS: "statistics",
   CHAT: "chat",
   STUDENTS: "students",
+  HOSTS: "hosts",
 } as const;
 
 export type CourseOverviewTab = (typeof COURSE_OVERVIEW_TABS)[keyof typeof COURSE_OVERVIEW_TABS];
@@ -29,6 +30,7 @@ type CourseOverviewTabsProps = {
   canShowChat: boolean;
   canShowStatistics: boolean;
   canShowStudents: boolean;
+  canShowHosts?: boolean;
   onTabChange: (tab: CourseOverviewTab) => void;
 };
 
@@ -37,6 +39,7 @@ export default function CourseOverviewTabs({
   canShowChat,
   canShowStatistics,
   canShowStudents,
+  canShowHosts,
   onTabChange,
 }: CourseOverviewTabsProps) {
   const { t } = useTranslation();
@@ -72,6 +75,15 @@ export default function CourseOverviewTabs({
           onClick={() => onTabChange(COURSE_OVERVIEW_TABS.STUDENTS)}
         >
           {t("modernCourseView.contents.students")}
+        </TabNavItem>
+      )}
+      {canShowHosts && (
+        <TabNavItem
+          data-testid="course-hosts-tab"
+          isActive={activeTab === COURSE_OVERVIEW_TABS.HOSTS}
+          onClick={() => onTabChange(COURSE_OVERVIEW_TABS.HOSTS)}
+        >
+          {t("meetings.courseHosts")}
         </TabNavItem>
       )}
       {canShowStatistics && (

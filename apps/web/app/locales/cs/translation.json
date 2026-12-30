@@ -1,5 +1,7 @@
 {
   "meetings": {
+    "courseHosts": "Hostitelé",
+    "courseOwner": "Autor kurzu",
     "choose": "Choose from meetings",
     "chooseHint": "Choose a scheduled online meeting you can manage.",
     "findMeeting": "Search meeting titles",

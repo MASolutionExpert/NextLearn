@@ -1,5 +1,11 @@
 import { useLocation, useSearchParams } from "@remix-run/react";
-import { COURSE_DISCUSSION_URL_PARAMS, PERMISSIONS, type SupportedLanguages } from "@repo/shared";
+import { CourseTeam } from "./CourseTeam";
+import {
+  COURSE_ORIGIN_TYPES,
+  COURSE_DISCUSSION_URL_PARAMS,
+  PERMISSIONS,
+  type SupportedLanguages,
+} from "@repo/shared";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 import { useCurrentUser } from "~/api/queries";
@@ -71,7 +77,12 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
   const canShowStudents =
     isAdminExperience && courseEditTabs.some((tab) => tab.value === EDIT_COURSE_TABS.ENROLLED);
 
+  const canShowHosts =
+    isAdminExperience &&
+    course.originType !== COURSE_ORIGIN_TYPES.EXPORTED &&
+    (canManageCourse || ("isCourseOperator" in course && course.isCourseOperator === true));
   const isUnavailableTabSelected =
+    (selectedTab === COURSE_OVERVIEW_TABS.HOSTS && !canShowHosts) ||
     (selectedTab === COURSE_OVERVIEW_TABS.CHAT && !canShowChat) ||
     (selectedTab === COURSE_OVERVIEW_TABS.STUDENTS && !canShowStudents);
   const activeTab = isUnavailableTabSelected ? COURSE_OVERVIEW_TABS.TOC : selectedTab;
@@ -124,7 +135,11 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
     canShowChat && activeTab === COURSE_OVERVIEW_TABS.CHAT && Boolean(currentUser);
   const isStudentsTabShown = activeTab === COURSE_OVERVIEW_TABS.STUDENTS;
   const isCardlessTabShown =
-    isStatisticsTabShown || isAboutTabShown || isChatTabShown || isStudentsTabShown;
+    activeTab === COURSE_OVERVIEW_TABS.HOSTS ||
+    isStatisticsTabShown ||
+    isAboutTabShown ||
+    isChatTabShown ||
+    isStudentsTabShown;
 
   return (
     <div data-section="toc" className="flex min-w-0 flex-col gap-y-mds-16">
@@ -133,6 +148,7 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
         canShowChat={canShowChat}
         canShowStatistics={canShowStatistics}
         canShowStudents={canShowStudents}
+        canShowHosts={canShowHosts}
         onTabChange={(tab) => {
           setActiveTab(tab);
           setSearchParams(
@@ -161,6 +177,13 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
         />
       )}
 
+      {activeTab === COURSE_OVERVIEW_TABS.HOSTS && (
+        <CourseTeam
+          courseId={course.id}
+          authorId={course.authorId}
+          name={[course.author?.firstName, course.author?.lastName].filter(Boolean).join(" ")}
+        />
+      )}
       {isStudentsTabShown && (
         <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-neutral-100" />}>
           <CourseEnrolled courseId={course.id} language={language} />
