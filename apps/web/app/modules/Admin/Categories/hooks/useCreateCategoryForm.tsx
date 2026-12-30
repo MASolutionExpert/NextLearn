@@ -2,8 +2,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { useCreateCategory } from "~/api/mutations/admin/useCreateCategory";
-import { CATEGORIES_QUERY_KEY } from "~/api/queries/useCategories";
-import { queryClient } from "~/api/queryClient";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 
 import { createCategoryFormSchema } from "../validators/createCategoryFormSchema";
@@ -23,14 +21,9 @@ export const useCreateCategoryForm = (onSuccess: (response: CreateCategoryRespon
     },
   });
 
-  const onSubmit = (values: CreateCategoryFormValues) => {
-    createCategory({
-      data: values,
-    }).then((response) => {
-      queryClient.invalidateQueries({ queryKey: CATEGORIES_QUERY_KEY });
-
-      onSuccess(response);
-    });
+  const onSubmit = async (values: CreateCategoryFormValues) => {
+    const response = await createCategory({ data: values }).catch(() => undefined);
+    if (response) await onSuccess(response);
   };
 
   return { form, onSubmit };

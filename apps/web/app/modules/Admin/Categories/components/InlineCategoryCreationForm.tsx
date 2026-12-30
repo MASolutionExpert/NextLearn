@@ -1,3 +1,4 @@
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { categoriesQueryOptions } from "~/api/queries/useCategories";
@@ -17,6 +18,8 @@ type InlineCategoryCreationFormProps = {
 export const InlineCategoryCreationForm = ({
   onCategoryCreated,
 }: InlineCategoryCreationFormProps) => {
+  const id = useId();
+  const [open, setOpen] = useState(false);
   const { t } = useTranslation();
 
   const { form: createCategoryForm, onSubmit: createCategoryOnSubmit } = useCreateCategoryForm(
@@ -25,54 +28,77 @@ export const InlineCategoryCreationForm = ({
         await queryClient.invalidateQueries({ queryKey: categoriesQueryOptions().queryKey });
         await onCategoryCreated?.(data.id);
         createCategoryForm.reset();
+        setOpen(false);
       }
     },
   );
 
   const { isValid: createCategoryIsFormValid } = createCategoryForm.formState;
 
+  const submit = createCategoryForm.handleSubmit(createCategoryOnSubmit);
+  if (!open)
+    return (
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        data-testid="new-category"
+        onClick={() => setOpen(true)}
+      >
+        + {t("adminCategoryView.button.createCategory")}
+      </Button>
+    );
   return (
     <>
       <Separator className="my-1" />
       <Form {...createCategoryForm}>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            createCategoryForm.handleSubmit(createCategoryOnSubmit)();
-          }}
-          className="flex flex-col gap-2 px-2 py-2"
-        >
+        <div role="group" className="flex flex-col gap-2 px-2 py-2">
           <FormField
             control={createCategoryForm.control}
             name="title"
             render={({ field }) => (
               <FormItem className="w-full">
-                <Label
-                  htmlFor="create-category-title"
-                  className="text-xs font-medium text-neutral-700"
-                >
+                <Label htmlFor={id} className="text-xs font-medium text-neutral-700">
                   {t("adminCategoryView.field.newCategoryName")}
                 </Label>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <FormControl>
                     <Input
-                      id="create-category-title"
+                      id={id}
+                      data-testid="new-category-title"
+                      autoFocus
                       {...field}
-                      onKeyDown={(e) => e.stopPropagation()}
-                      className="h-full flex-1 text-sm"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          void submit();
+                        }
+                      }}
+                      className="min-w-0 basis-full text-sm"
                       placeholder={t("adminCategoryView.placeholder.categoryName")}
                     />
                   </FormControl>
-                  <Button type="submit" disabled={!createCategoryIsFormValid} size="sm">
+                  <Button
+                    data-testid="save-category"
+                    type="button"
+                    onClick={() => void submit()}
+                    disabled={
+                      !createCategoryIsFormValid || createCategoryForm.formState.isSubmitting
+                    }
+                    size="sm"
+                  >
                     {t("adminCategoryView.button.createCategory")}
+                  </Button>
+                  <Button type="button" variant="outline" size="sm" onClick={() => setOpen(false)}>
+                    {t("meetings.close")}
                   </Button>
                 </div>
                 <FormMessage />
               </FormItem>
             )}
           />
-        </form>
+        </div>
       </Form>
     </>
   );

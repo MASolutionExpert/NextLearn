@@ -38,8 +38,8 @@ import { InlineCategoryCreationForm } from "../../Categories/components/InlineCa
 import CourseCardPreview from "../components/CourseCardPreview";
 
 import CourseCertificateSetting from "./components/CourseCertificateSetting";
-import { useCurrentUser } from "~/api/queries";
-import { Faculty } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
+
+import { CourseTeam } from "~/modules/Admin/EditCourse/CourseSettings/components/Faculty";
 import { CourseSettingsSwitches } from "./components/CourseSettingsSwitches";
 import { CourseTrailerUploadField } from "./components/CourseTrailerUploadField";
 import { useCourseSettingsForm } from "./hooks/useCourseSettingsForm";
@@ -89,7 +89,7 @@ const CourseSettings = ({
   const { mutateAsync: deleteTrailer } = useDeleteCourseTrailer();
   const { mutateAsync: initVideoUpload } = useInitVideoUpload();
   const { getSessionForFile, uploadVideo } = useTusVideoUpload();
-  const { data: viewer } = useCurrentUser();
+
   const { data: userDetails } = useUserDetails(authorId);
 
   const isFormValid = form.formState.isDirty;
@@ -264,19 +264,19 @@ const CourseSettings = ({
                                 {category.title}
                               </SelectItem>
                             ))}
-                            <InlineCategoryCreationForm
-                              onCategoryCreated={async (categoryId) => {
-                                form.setValue("categoryId", categoryId, {
-                                  shouldDirty: true,
-                                  shouldTouch: true,
-                                  shouldValidate: true,
-                                });
-                                await saveCategory(categoryId);
-                                form.resetField("categoryId", { defaultValue: categoryId });
-                              }}
-                            />
                           </SelectContent>
                         </Select>
+                        <InlineCategoryCreationForm
+                          onCategoryCreated={async (categoryId) => {
+                            form.setValue("categoryId", categoryId, {
+                              shouldDirty: true,
+                              shouldTouch: true,
+                              shouldValidate: true,
+                            });
+                            await saveCategory(categoryId);
+                            form.resetField("categoryId", { defaultValue: categoryId });
+                          }}
+                        />
                         <FormMessage />
                       </FormItem>
                     )}
@@ -311,10 +311,7 @@ const CourseSettings = ({
                     courseTitle={watchedTitle || title}
                   />
                 )}
-                {courseId && <Faculty courseId={courseId} />}
-                {courseId && (viewer?.id === authorId || viewer?.roleSlugs?.includes("admin")) && (
-                  <Faculty courseId={courseId} operators />
-                )}
+                {courseId && <CourseTeam courseId={courseId} authorId={authorId} />}
                 {courseId && <CourseSettingsSwitches courseId={courseId} courseType={courseType} />}
                 <FormField
                   control={form.control}
@@ -369,7 +366,7 @@ const CourseSettings = ({
                     }}
                   />
                 </div>
-                <div className="flex space-x-5">
+                <div className="flex flex-col gap-5 sm:flex-row">
                   <Button
                     data-testid={COURSE_SETTINGS_HANDLES.SAVE_BUTTON}
                     type="submit"

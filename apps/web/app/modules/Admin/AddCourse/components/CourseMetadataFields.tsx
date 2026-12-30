@@ -66,12 +66,12 @@ export const CourseMetadataFields = <TFormValues extends CourseMetadataFormValue
 
   return (
     <>
-      <div className="flex space-x-5">
+      <div className="flex flex-col gap-5 sm:flex-row">
         <FormField
           control={control}
           name={"title" as FieldPath<TFormValues>}
           render={({ field }) => (
-            <FormItem className="flex-1">
+            <FormItem className="min-w-0 flex-1">
               <Label htmlFor="title" className="body-base-md">
                 <span className="text-red-500">*</span> {t("adminCourseView.settings.field.title")}
               </Label>
@@ -93,7 +93,7 @@ export const CourseMetadataFields = <TFormValues extends CourseMetadataFormValue
           control={control}
           name={"categoryId" as FieldPath<TFormValues>}
           render={({ field }) => (
-            <FormItem className="flex-1">
+            <FormItem className="min-w-0 flex-1">
               <Label htmlFor="categoryId">
                 <span className="text-red-500">*</span>{" "}
                 {t("adminCourseView.settings.field.category")}
@@ -117,17 +117,17 @@ export const CourseMetadataFields = <TFormValues extends CourseMetadataFormValue
                         {category.title}
                       </SelectItem>
                     ))}
-                    <InlineCategoryCreationForm
-                      onCategoryCreated={(categoryId) => {
-                        setValue("categoryId" as FieldPath<TFormValues>, categoryId as never, {
-                          shouldValidate: true,
-                          shouldDirty: true,
-                        });
-                      }}
-                    />
                   </SelectContent>
                 </Select>
               </FormControl>
+              <InlineCategoryCreationForm
+                onCategoryCreated={(categoryId) => {
+                  setValue("categoryId" as FieldPath<TFormValues>, categoryId as never, {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  });
+                }}
+              />
               <FormMessage />
             </FormItem>
           )}

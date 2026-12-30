@@ -1,3 +1,5 @@
+import { useCurrentUser } from "~/api/queries";
+import { canUpdateCourseByAuthor } from "~/modules/Courses/context/CourseAccessProvider";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -48,7 +50,10 @@ export function Faculty({
     },
   });
   return (
-    <section className="my-3 grid min-w-0 gap-3 rounded-xl border p-4">
+    <section
+      data-testid={"course-" + kind}
+      className="my-3 grid min-w-0 gap-3 rounded-xl border p-4"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <strong>{t(operators ? "meetings.operators" : "meetings.faculty")}</strong>
         <Button size="sm" type="button" variant="outline" onClick={() => expand(!open)}>
@@ -86,5 +91,20 @@ export function Faculty({
           ))}
       </div>
     </section>
+  );
+}
+
+export function CourseTeam({ courseId, authorId }: { courseId: string; authorId?: string }) {
+  const { data: user } = useCurrentUser();
+  const manage = canUpdateCourseByAuthor({
+    authorId,
+    currentUserId: user?.id,
+    permissions: user?.permissions ?? [],
+  });
+  return (
+    <>
+      <Faculty courseId={courseId} />
+      {manage && <Faculty courseId={courseId} operators />}
+    </>
   );
 }

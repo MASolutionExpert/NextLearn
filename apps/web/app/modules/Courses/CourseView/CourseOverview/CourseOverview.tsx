@@ -449,6 +449,7 @@ export default function CourseOverview({
       </Dialog>
 
       <CourseSettingsDrawer
+        authorId={course.authorId}
         currency={course.currency}
         courseId={course.id}
         isArchived={course.isArchived ?? false}

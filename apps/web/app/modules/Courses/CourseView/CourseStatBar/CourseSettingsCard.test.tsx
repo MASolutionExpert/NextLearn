@@ -59,6 +59,9 @@ vi.mock("~/api/mutations/useUpdateHasCertificate", () => ({
   useUpdateHasCertificate: () => ({ mutate: mocks.updateHasCertificate, isPending: false }),
 }));
 
+vi.mock("~/modules/Admin/EditCourse/CourseSettings/components/Faculty", () => ({
+  CourseTeam: () => <div>Course team</div>,
+}));
 vi.mock("~/modules/Admin/EditCourse/CourseSettings/components/CourseSettingsSwitches", () => ({
   CourseSettingsSwitches: (props: { courseId: string; courseType: string; variant: string }) => {
     mocks.courseSettingsSwitches(props);
