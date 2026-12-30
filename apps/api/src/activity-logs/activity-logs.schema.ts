@@ -27,6 +27,7 @@ const baseActivityLogSchema = omitTenantId(
 export const activityLogsListSchema = Type.Array(
   Type.Object({
     ...baseActivityLogSchema.properties,
+    actorNationalId: Type.Union([Type.String(), Type.Null()]),
     resourceName: Type.Union([Type.String(), Type.Null()]),
   }),
 );

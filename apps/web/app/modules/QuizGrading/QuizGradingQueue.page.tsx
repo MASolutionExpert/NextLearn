@@ -1,4 +1,6 @@
-import { useNavigate } from "@remix-run/react";
+import Loader from "~/modules/common/Loader/Loader";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
+import { Link, useNavigate } from "@remix-run/react";
 import { ASSESSMENT_ANSWER_GRADING_STATUSES } from "@repo/shared";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useMemo } from "react";
@@ -122,7 +124,7 @@ export default function QuizGradingQueuePage() {
       value: lessonId,
       label: t("quizGrading.filters.lesson"),
       options: lessonOptions,
-      onRemove: () => tableState.setFilter("lessonId", undefined),
+      onRemove: () => navigate("/quiz-grading"),
     },
     {
       key: "studentId",
@@ -149,10 +151,86 @@ export default function QuizGradingQueuePage() {
     getCoreRowModel: getCoreRowModel(),
   });
 
+  if (!lessonId) {
+    const rows = (filterOptions?.lessons ?? []).filter((x) => !courseId || x.courseId === courseId);
+    return (
+      <PageWrapper breadcrumbs={[{ title: t("quizGrading.title"), href: "/quiz-grading" }]}>
+        <div className="space-y-5" data-testid={QUIZ_GRADING_HANDLES.QUEUE_PAGE}>
+          <PageHeader title={t("quizGrading.title")} />
+          <div className="flex flex-wrap items-center gap-3">
+            <OptionPicker
+              label={t("quizGrading.filters.course")}
+              placeholder={t("quizGrading.filters.allCourses")}
+              className="w-full sm:w-64"
+              options={[{ id: ALL, label: t("quizGrading.filters.allCourses") }, ...courseOptions]}
+              selectedIds={[courseId ?? ALL]}
+              onToggle={({ id }) => setCourse(id === ALL ? undefined : id)}
+            />
+          </div>
+          {isFilterOptionsError ? (
+            <p role="alert">{t("quizGrading.loadError")}</p>
+          ) : !filterOptions ? (
+            <Loader />
+          ) : !rows.length ? (
+            <p>{t("quizGrading.empty")}</p>
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 3xl:grid-cols-3">
+              {rows.map((item) => (
+                <Link
+                  key={item.id}
+                  data-testid="grading-exam"
+                  className="flex min-w-0 flex-col gap-3 rounded-xl border bg-white p-5 text-start shadow-sm transition hover:border-primary-500 focus-visible:ring-2 [overflow-wrap:anywhere]"
+                  to={
+                    "/quiz-grading?" +
+                    new URLSearchParams({
+                      lessonId: item.id,
+                      courseId: item.courseId,
+                      ...(!item.pending ? { status: "graded" } : {}),
+                    })
+                  }
+                >
+                  <span className="text-sm text-neutral-600">
+                    {courseOptions.find((c) => c.id === item.courseId)?.label}
+                  </span>
+                  <h2 className="text-lg font-semibold text-primary-800">{item.name}</h2>
+                  <div className="flex flex-wrap gap-2 text-sm">
+                    <span className="rounded-lg bg-primary-50 px-2 py-1 text-primary-800">
+                      {t("quizGrading.status.pending")} · {item.pending}
+                    </span>
+                    <span className="rounded-lg bg-neutral-100 px-2 py-1">
+                      {t("quizGrading.status.graded")} · {item.answers - item.pending}
+                    </span>
+                  </div>
+                  <div className="mt-auto flex flex-wrap justify-between gap-2 border-t pt-3 text-sm text-neutral-600">
+                    <span>
+                      {t("quizGrading.columns.student")} · {item.students}
+                    </span>
+                    <span>
+                      {t("quizGrading.latest")} ·{" "}
+                      <bdi>{formatLocalizedDate(i18n.language, item.latest)}</bdi>
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </PageWrapper>
+    );
+  }
+  const exam = filterOptions?.lessons.find((x) => x.id === lessonId);
   return (
-    <PageWrapper breadcrumbs={[{ title: t("quizGrading.title"), href: "/quiz-grading" }]}>
+    <PageWrapper
+      breadcrumbs={[
+        { title: t("quizGrading.title"), href: "/quiz-grading" },
+        {
+          title: exam?.name || t("quizGrading.filters.lesson"),
+          href: "/quiz-grading?lessonId=" + lessonId,
+        },
+      ]}
+    >
       <div className="flex flex-col gap-6" data-testid={QUIZ_GRADING_HANDLES.QUEUE_PAGE}>
-        <PageHeader title={t("quizGrading.title")} />
+        <PageHeader title={exam?.name || t("quizGrading.title")} />
 
         {hasLoadError && (
           <p role="alert" className="text-sm text-error-700">
@@ -191,7 +269,9 @@ export default function QuizGradingQueuePage() {
               options={[{ id: ALL, label: t("quizGrading.filters.allLessons") }, ...lessonOptions]}
               selectedIds={[lessonId ?? ALL]}
               testId={QUIZ_GRADING_HANDLES.LESSON_FILTER}
-              onToggle={({ id }) => tableState.setFilter("lessonId", id === ALL ? undefined : id)}
+              onToggle={({ id }) =>
+                id === ALL ? navigate("/quiz-grading") : navigate("/quiz-grading?lessonId=" + id)
+              }
             />
             <OptionPicker
               label={t("quizGrading.filters.student")}

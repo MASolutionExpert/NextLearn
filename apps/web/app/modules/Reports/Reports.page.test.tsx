@@ -15,7 +15,9 @@ const { report, createExport } = vi.hoisted(() => ({
   report: vi.fn(),
   createExport: vi.fn().mockResolvedValue({ id: "export" }),
 }));
-vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({ i18n: { dir: () => "rtl", language: "fa" }, t: (key: string) => key }),
+}));
 vi.mock("~/hooks/usePermissions", () => ({ usePermissions: () => ({ hasAccess: true }) }));
 vi.mock("~/components/PageWrapper", () => ({
   PageWrapper: ({ children }: { children: React.ReactNode }) => <>{children}</>,

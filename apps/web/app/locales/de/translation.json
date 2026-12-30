@@ -6343,7 +6343,8 @@
       "details": "Details",
       "showDetails": "Details anzeigen",
       "loading": "Aktivitätsprotokoll wird geladen...",
-      "empty": "Keine Aktivitätsprotokolle gefunden."
+      "empty": "Keine Aktivitätsprotokolle gefunden.",
+      "nationalId": "Personenkennnummer und Rolle"
     }
   },
   "learningPathsView": {
@@ -9741,7 +9742,8 @@
       "attemptSuperseded": "Die lernende Person hat diesen Kurs neu begonnen, daher kann dieser Versuch nicht mehr bewertet werden.",
       "courseNotPublished": "Dieser Kurs ist wieder ein Entwurf. Veröffentliche ihn, bevor du Antworten bewertest."
     },
-    "loadError": "Die Bewertungswarteschlange konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen."
+    "loadError": "Die Bewertungswarteschlange konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+    "latest": "Letzte Abgabe"
   },
   "coursesViewToggle": {
     "label": "Kursansicht",

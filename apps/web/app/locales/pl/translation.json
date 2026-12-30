@@ -7156,7 +7156,8 @@
       "details": "Szczegóły",
       "showDetails": "Pokaż szczegóły",
       "loading": "Ładowanie dziennika zdarzeń...",
-      "empty": "Nie znaleziono dziennika zdarzeń."
+      "empty": "Nie znaleziono dziennika zdarzeń.",
+      "nationalId": "Numer identyfikacyjny i rola"
     }
   },
   "luma": {
@@ -9852,7 +9853,8 @@
       "attemptSuperseded": "Kursant rozpoczął ten kurs od nowa, więc tej próby nie można już ocenić.",
       "courseNotPublished": "Ten kurs wrócił do wersji roboczej. Opublikuj go, zanim ocenisz odpowiedzi."
     },
-    "loadError": "Nie udało się wczytać kolejki do oceny. Odśwież stronę, aby spróbować ponownie."
+    "loadError": "Nie udało się wczytać kolejki do oceny. Odśwież stronę, aby spróbować ponownie.",
+    "latest": "Ostatnie przesłanie"
   },
   "coursesViewToggle": {
     "label": "Widok kursów",

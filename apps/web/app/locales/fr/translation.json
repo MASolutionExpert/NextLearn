@@ -6819,7 +6819,8 @@
       "details": "Détails",
       "showDetails": "Afficher les détails",
       "loading": "Chargement des journaux d'activité...",
-      "empty": "Aucun journal d'activité trouvé."
+      "empty": "Aucun journal d'activité trouvé.",
+      "nationalId": "Identifiant national et rôle"
     }
   },
   "luma": {
@@ -9262,7 +9263,8 @@
       "attemptSuperseded": "L'apprenant a recommencé ce cours, cette tentative ne peut donc plus être notée.",
       "courseNotPublished": "Ce cours est repassé en brouillon. Publiez-le avant de noter ses réponses."
     },
-    "loadError": "Impossible de charger la file de notation. Actualisez la page pour réessayer."
+    "loadError": "Impossible de charger la file de notation. Actualisez la page pour réessayer.",
+    "latest": "Dernier envoi"
   },
   "coursesViewToggle": {
     "label": "Vue des cours",

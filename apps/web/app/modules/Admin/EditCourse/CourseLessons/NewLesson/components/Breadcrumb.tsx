@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -90,8 +90,8 @@ const Breadcrumb = ({
           onClick={onClickBack}
           className="inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm text-primary-800 hover:bg-primary-50"
         >
-          <ArrowLeft className="size-4" aria-hidden />
-          {t("adminCourseView.curriculum.lesson.breadcrumbs.back")}
+          <X className="size-4" aria-hidden />
+          {t("common.button.close")}
         </button>
       </BreadcrumbItem>
       <BreadcrumbSeparator />

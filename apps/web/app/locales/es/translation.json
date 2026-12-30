@@ -7025,7 +7025,8 @@
       "details": "Detalles",
       "showDetails": "Mostrar detalles",
       "loading": "Cargando registros de actividad...",
-      "empty": "No se encontraron registros de actividad."
+      "empty": "No se encontraron registros de actividad.",
+      "nationalId": "Identificación nacional y rol"
     }
   },
   "luma": {
@@ -9678,7 +9679,8 @@
       "attemptSuperseded": "El estudiante ha vuelto a empezar este curso, por lo que este intento ya no se puede calificar.",
       "courseNotPublished": "Este curso ha vuelto a borrador. Publícalo antes de calificar sus respuestas."
     },
-    "loadError": "No se pudo cargar la cola de calificación. Actualiza la página para volver a intentarlo."
+    "loadError": "No se pudo cargar la cola de calificación. Actualiza la página para volver a intentarlo.",
+    "latest": "Última entrega"
   },
   "coursesViewToggle": {
     "label": "Vista de cursos",

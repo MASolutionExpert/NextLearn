@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import { ApiClient } from "../../api-client";
 
@@ -10,6 +10,6 @@ export function useQuizGradingAnswers(query: QuizGradingAnswersQuery) {
   return useQuery({
     queryKey: [...QUIZ_GRADING_QUERY_KEY, "answers", query],
     queryFn: async () => (await ApiClient.api.quizGradingControllerGetAnswers(query)).data,
-    placeholderData: keepPreviousData,
+    enabled: !!query.lessonId,
   });
 }

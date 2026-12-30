@@ -7166,7 +7166,8 @@
       "details": "Details",
       "showDetails": "Show details",
       "loading": "Loading activity logs...",
-      "empty": "No activity logs found."
+      "empty": "No activity logs found.",
+      "nationalId": "National ID and role"
     }
   },
   "luma": {
@@ -9844,7 +9845,8 @@
       "attemptSuperseded": "The learner has started this course again, so this attempt can no longer be graded.",
       "courseNotPublished": "This course is back in draft. Publish it before grading its answers."
     },
-    "loadError": "Could not load the grading queue. Refresh the page to try again."
+    "loadError": "Could not load the grading queue. Refresh the page to try again.",
+    "latest": "Last submission"
   },
   "coursesViewToggle": {
     "label": "Courses view",

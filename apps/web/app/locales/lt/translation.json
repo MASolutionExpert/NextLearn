@@ -6350,7 +6350,8 @@
       "details": "Išsamiai",
       "showDetails": "Rodyti detales",
       "loading": "Įkeliami veiklos žurnalai...",
-      "empty": "Veiklos žurnalų nerasta."
+      "empty": "Veiklos žurnalų nerasta.",
+      "nationalId": "Asmens kodas ir vaidmuo"
     }
   },
   "learningPathsView": {
@@ -9765,7 +9766,8 @@
       "attemptSuperseded": "Besimokantysis pradėjo šį kursą iš naujo, todėl šio bandymo nebegalima įvertinti.",
       "courseNotPublished": "Šis kursas vėl yra juodraštis. Prieš vertindami atsakymus, jį paskelbkite."
     },
-    "loadError": "Nepavyko įkelti vertinimo eilės. Atnaujinkite puslapį ir bandykite dar kartą."
+    "loadError": "Nepavyko įkelti vertinimo eilės. Atnaujinkite puslapį ir bandykite dar kartą.",
+    "latest": "Paskutinis pateikimas"
   },
   "coursesViewToggle": {
     "label": "Kursų rodinys",

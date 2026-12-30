@@ -44,14 +44,18 @@ function InfoItem({ label, value }: { label: string; value: ReactNode }) {
 export default function QuizGradingAnswerPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const queue = useReturnTo(QUEUE_PATH);
+  const remembered = useReturnTo(QUEUE_PATH);
   const { answerId = "" } = useParams();
   const { permissions } = usePermissions();
   const canGrade = hasPermission(permissions, PERMISSIONS.QUIZ_GRADING_GRADE);
   const { data: answer, isPending, error } = useQuizGradingAnswerDetails(answerId);
 
+  const queue =
+    answer && new URLSearchParams(remembered.split("?")[1]).get("lessonId") !== answer.lesson.id
+      ? QUEUE_PATH + "?lessonId=" + answer.lesson.id
+      : remembered;
   const breadcrumbs = [
-    { title: t("quizGrading.title"), href: QUEUE_PATH },
+    { title: answer?.lesson.name || t("quizGrading.title"), href: queue },
     { title: t("quizGrading.answerTitle"), href: `${QUEUE_PATH}/${answerId}` },
   ];
 

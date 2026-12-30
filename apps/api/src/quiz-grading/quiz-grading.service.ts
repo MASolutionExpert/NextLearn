@@ -91,7 +91,11 @@ export class QuizGradingService {
 
     const [reviews, nextAnswerId] = await Promise.all([
       this.quizGradingRepository.findReviews(answerId),
-      this.quizGradingRepository.findNextPendingAnswerId(answerId, excludedStudentId),
+      this.quizGradingRepository.findNextPendingAnswerId(
+        answerId,
+        answer.lesson.id,
+        excludedStudentId,
+      ),
     ]);
 
     return { ...answer, reviews, nextAnswerId };
@@ -254,6 +258,7 @@ export class QuizGradingService {
       // Read inside the transaction so a failed lookup can't report a saved grade as failed.
       const nextAnswerId = await this.quizGradingRepository.findNextPendingAnswerId(
         answerId,
+        answer.lessonId,
         this.excludedStudentId(currentUser),
         this.db,
       );

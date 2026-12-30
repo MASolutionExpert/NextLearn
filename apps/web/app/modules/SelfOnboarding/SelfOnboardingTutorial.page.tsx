@@ -1,10 +1,10 @@
-import { Link, useNavigate, useParams, useSearchParams } from "@remix-run/react";
-import { ArrowLeft } from "lucide-react";
+import { useNavigate, useParams, useSearchParams } from "@remix-run/react";
+
 import { useTranslation } from "react-i18next";
 
 import { useHelpdeskTutorial } from "~/api/queries/self-onboarding/useSelfOnboardingTutorial";
 import { PageWrapper } from "~/components/PageWrapper";
-import { Button } from "~/components/ui/button";
+
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 
 import {
@@ -35,12 +35,6 @@ export default function HelpdeskTutorialPage() {
           : []),
       ]}
     >
-      <Button asChild variant="ghost" className="mb-4">
-        <Link to="/dashboard">
-          <ArrowLeft className="mr-2 size-4" aria-hidden />
-          {t("helpdesk.back")}
-        </Link>
-      </Button>
       <section className="mx-auto max-w-5xl overflow-hidden rounded-xl border border-neutral-200 bg-white">
         {isPending && <HelpdeskLoading />}
         {isError && (

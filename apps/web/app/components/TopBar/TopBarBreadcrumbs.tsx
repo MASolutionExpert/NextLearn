@@ -40,7 +40,7 @@ export const TopBarBreadcrumbs = ({ breadcrumbs }: { breadcrumbs: TopBarBreadcru
       ({ href }) =>
         href.startsWith("/") &&
         !href.startsWith("//") &&
-        href.split("?")[0] !== pathname &&
+        (href.split("?")[0] !== pathname || pathname === "/quiz-grading") &&
         href !== "/dashboard",
     );
   const home = t("navigationSideBar.dashboard");
@@ -96,8 +96,8 @@ export const TopBarBreadcrumbs = ({ breadcrumbs }: { breadcrumbs: TopBarBreadcru
                 )}
               >
                 <Link
-                  to={restore(trail, href)}
-                  onClick={follow(restore(trail, href))}
+                  to={pathname === "/quiz-grading" ? href : restore(trail, href)}
+                  onClick={follow(pathname === "/quiz-grading" ? href : restore(trail, href))}
                   replace
                   title={label}
                   data-testid={parent ? "nav-parent" : "nav-ancestor"}

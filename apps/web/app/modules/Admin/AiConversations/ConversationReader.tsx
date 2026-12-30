@@ -1,12 +1,13 @@
-import { Link } from "@remix-run/react";
+import { Button } from "~/components/ui/button";
+
 import { AI_THREAD_TYPES, ASSISTANT_MESSAGE_ROLES } from "@repo/shared";
-import { ArrowLeft, CornerDownRight } from "lucide-react";
+import { CornerDownRight } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAdminAiThread } from "~/api/queries/admin/useAdminAiThread";
 import { useAdminAiThreadMessages } from "~/api/queries/admin/useAdminAiThreadMessages";
-import { Button } from "~/components/ui/button";
+
 import { Skeleton } from "~/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { AssistantMarkdown } from "~/modules/Assistant/components/AssistantMarkdown";
@@ -15,7 +16,6 @@ import ChatMessage from "~/modules/Courses/Lesson/AiMentorLesson/components/Chat
 
 import { AI_CONVERSATIONS_HANDLES } from "../../../../e2e/data/ai-conversations/handles";
 
-import { AI_CONVERSATIONS_PATH } from "./aiConversations.utils";
 import { ConversationDetails } from "./ConversationDetails";
 import {
   ExternalConversationSource,
@@ -27,7 +27,6 @@ import type { SupportedLanguages } from "@repo/shared";
 export function ConversationReader({
   threadId,
   language,
-  search,
 }: {
   threadId: string;
   language: SupportedLanguages;
@@ -63,15 +62,6 @@ export function ConversationReader({
         )}
         <header className="flex min-h-[88px] shrink-0 items-center justify-between gap-4 border-b border-neutral-200 px-5 py-5 sm:px-7">
           <div className="flex min-w-0 items-center gap-3">
-            <Button asChild variant="ghost" size="sm" className="shrink-0 lg:hidden">
-              <Link
-                to={`${AI_CONVERSATIONS_PATH}${search}`}
-                aria-label={t("aiConversations.back")}
-                data-testid={AI_CONVERSATIONS_HANDLES.BACK}
-              >
-                <ArrowLeft className="size-4" aria-hidden="true" />
-              </Link>
-            </Button>
             <div className="min-w-0">
               {!thread && isPending && (
                 <div aria-hidden="true" className="grid w-40 max-w-full gap-2">

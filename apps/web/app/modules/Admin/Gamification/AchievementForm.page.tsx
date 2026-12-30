@@ -696,9 +696,15 @@ function AchievementForm({ achievement }: { achievement?: GetAdminAchievementRes
           </Card>
 
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => navigate("/admin/gamification")}>
-              {isReadOnly ? t("common.button.back") : t("common.button.cancel")}
-            </Button>
+            {!isReadOnly && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => navigate("/admin/gamification")}
+              >
+                {t("common.button.cancel")}
+              </Button>
+            )}
             {!isReadOnly && (
               <Button
                 type="submit"

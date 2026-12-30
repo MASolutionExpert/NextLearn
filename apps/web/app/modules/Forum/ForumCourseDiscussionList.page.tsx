@@ -1,6 +1,5 @@
-import { Link } from "@remix-run/react";
 import { FORUM_SEARCH_MAX_LENGTH } from "@repo/shared";
-import { ArrowLeft } from "lucide-react";
+
 import { useCallback, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -82,13 +81,6 @@ function ForumCourseDiscussionList() {
     >
       <section className="flex flex-col gap-6" data-testid={FORUM_HANDLES.COURSE_DISCUSSIONS_PAGE}>
         <div className="space-y-3">
-          <Link
-            to="/forum"
-            className="body-sm-md inline-flex items-center gap-1 text-primary-700 hover:underline"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            {t("forum.topic.backToForum")}
-          </Link>
           <h1 className="h4 text-neutral-950">{t("forum.courseDiscussions.title")}</h1>
         </div>
 

@@ -83,9 +83,24 @@ export class QuizGradingRepository {
         .from(queue)
         .orderBy(queue.courseName, queue.courseId),
       this.db
-        .selectDistinct({ id: queue.lessonId, name: queue.lessonName, courseId: queue.courseId })
+        .select({
+          id: queue.lessonId,
+          name: max(queue.lessonName).mapWith(String),
+          courseId: queue.courseId,
+          answers: count(),
+          students: sql<number>`count(distinct ${queue.studentId})::int`,
+          pending: sql<number>`count(*) filter (where ${queue.gradingStatus} = ${ASSESSMENT_ANSWER_GRADING_STATUSES.PENDING})::int`,
+          latest: sql<string>`max(${queue.submittedAt})`,
+        })
         .from(queue)
-        .orderBy(queue.lessonName, queue.lessonId, queue.courseId),
+        .groupBy(queue.lessonId, queue.courseId)
+        .orderBy(
+          desc(
+            sql`bool_or(${queue.gradingStatus} = ${ASSESSMENT_ANSWER_GRADING_STATUSES.PENDING})`,
+          ),
+          desc(sql`max(${queue.submittedAt})`),
+          queue.lessonId,
+        ),
       this.db
         .selectDistinct({ id: queue.studentId, name: queue.studentName })
         .from(queue)
@@ -139,11 +154,12 @@ export class QuizGradingRepository {
 
   async findNextPendingAnswerId(
     excludedAnswerId: UUIDType,
+    lessonId: UUIDType,
     excludedStudentId: UUIDType | undefined,
     db: DatabasePg = this.db,
   ) {
     const queue = this.queueSubquery(
-      { status: ASSESSMENT_ANSWER_GRADING_STATUSES.PENDING },
+      { status: ASSESSMENT_ANSWER_GRADING_STATUSES.PENDING, lessonId },
       excludedStudentId,
       db,
     );

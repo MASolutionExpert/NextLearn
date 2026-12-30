@@ -31,7 +31,9 @@ import type { ActivityLogActionType as SharedActivityLogActionType } from "@repo
 import type i18next from "i18next";
 import type { GetActivityLogsResponse } from "~/api/generated-api";
 
-export type ActivityLogItem = GetActivityLogsResponse["data"][number];
+export type ActivityLogItem = GetActivityLogsResponse["data"][number] & {
+  actorNationalId?: string | null;
+};
 export type ActivityLogActionType = SharedActivityLogActionType;
 
 export type ActivityLogActionConfig = {

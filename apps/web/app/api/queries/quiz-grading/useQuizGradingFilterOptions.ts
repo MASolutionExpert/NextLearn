@@ -7,6 +7,19 @@ import { QUIZ_GRADING_QUERY_KEY } from "./useQuizGradingAnswers";
 export function useQuizGradingFilterOptions() {
   return useQuery({
     queryKey: [...QUIZ_GRADING_QUERY_KEY, "filters"],
-    queryFn: async () => (await ApiClient.api.quizGradingControllerGetFilterOptions()).data.data,
+    queryFn: async () => {
+      const result = (await ApiClient.api.quizGradingControllerGetFilterOptions()).data.data;
+      return {
+        ...result,
+        lessons: result.lessons as Array<
+          (typeof result.lessons)[number] & {
+            answers: number;
+            students: number;
+            pending: number;
+            latest: string;
+          }
+        >,
+      };
+    },
   });
 }

@@ -6354,7 +6354,8 @@
       "details": "Detaily",
       "showDetails": "Zobrazit detaily",
       "loading": "Načítání záznamů aktivit...",
-      "empty": "Žádné záznamy o aktivitě nebyly nalezeny."
+      "empty": "Žádné záznamy o aktivitě nebyly nalezeny.",
+      "nationalId": "Identifikační číslo a role"
     }
   },
   "learningPathsView": {
@@ -9767,7 +9768,8 @@
       "attemptSuperseded": "Studující začal tento kurz znovu, proto tento pokus již nelze hodnotit.",
       "courseNotPublished": "Tento kurz je opět koncept. Před hodnocením odpovědí jej zveřejněte."
     },
-    "loadError": "Frontu k hodnocení se nepodařilo načíst. Obnovte stránku a zkuste to znovu."
+    "loadError": "Frontu k hodnocení se nepodařilo načíst. Obnovte stránku a zkuste to znovu.",
+    "latest": "Poslední odevzdání"
   },
   "coursesViewToggle": {
     "label": "Zobrazení kurzů",

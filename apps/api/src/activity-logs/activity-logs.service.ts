@@ -18,7 +18,7 @@ import { DatabasePg, type Pagination } from "src/common";
 import { addPagination, DEFAULT_PAGE_SIZE } from "src/common/pagination";
 import { outboxDeliveryAls } from "src/outbox/outbox-delivery-als.store";
 import { dbAls } from "src/storage/db/db-als.store";
-import { activityLogs } from "src/storage/schema";
+import { activityLogs, userNationalIds } from "src/storage/schema";
 import { settingsToJSONBuildObject } from "src/utils/settings-to-json-build-object";
 
 import { ActivityLogResourceNameService } from "./activity-log-resource-name.service";
@@ -132,12 +132,16 @@ export class ActivityLogsService {
 
     if (keyword) {
       const pattern = `%${keyword.replace(/%/g, "\\%").replace(/_/g, "\\_")}%`;
-      const keywordCondition = or(
-        ilike(activityLogs.actorEmail, pattern),
-        ilike(activityLogs.actorRole, pattern),
-        sql`${activityLogs.resourceId}::text ILIKE ${pattern}`,
-        sql`${activityLogs.metadata}::text ILIKE ${pattern}`,
-      );
+      const normalized = keyword.trim().replace(/[۰-۹٠-٩]/g, (d) => String(d.charCodeAt(0) % 16));
+      const keywordCondition = /^\d{10}$/.test(normalized)
+        ? eq(userNationalIds.nationalId, normalized)
+        : or(
+            ilike(userNationalIds.nationalId, "%" + normalized.replace(/[\\%_]/g, "\\$&") + "%"),
+            ilike(activityLogs.actorEmail, pattern),
+            ilike(activityLogs.actorRole, pattern),
+            sql`${activityLogs.resourceId}::text ILIKE ${pattern}`,
+            sql`${activityLogs.metadata}::text ILIKE ${pattern}`,
+          );
 
       if (keywordCondition) {
         conditions.push(keywordCondition);
@@ -147,8 +151,16 @@ export class ActivityLogsService {
     const query = this.db
       .select({
         ...getTableColumns(activityLogs),
+        actorNationalId: userNationalIds.nationalId,
       })
       .from(activityLogs)
+      .leftJoin(
+        userNationalIds,
+        and(
+          eq(activityLogs.actorId, userNationalIds.userId),
+          eq(activityLogs.tenantId, userNationalIds.tenantId),
+        ),
+      )
       .orderBy(desc(activityLogs.createdAt))
       .where(and(...conditions));
 
@@ -157,6 +169,13 @@ export class ActivityLogsService {
     const countQuery = this.db
       .select({ totalItems: count() })
       .from(activityLogs)
+      .leftJoin(
+        userNationalIds,
+        and(
+          eq(activityLogs.actorId, userNationalIds.userId),
+          eq(activityLogs.tenantId, userNationalIds.tenantId),
+        ),
+      )
       .where(and(...conditions));
 
     const [data, [{ totalItems }]] = await Promise.all([logSearchQuery, countQuery]);

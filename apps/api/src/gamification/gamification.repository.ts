@@ -5,7 +5,7 @@ import {
   XP_TRANSACTION_TYPES,
   type SupportedLanguages,
 } from "@repo/shared";
-import { and, asc, desc, eq, inArray, isNull, ne, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, sql, type SQL } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
 import { buildJsonbFieldWithMultipleEntries } from "src/common/helpers/sqlHelpers";
@@ -347,10 +347,36 @@ export class GamificationRepository {
       .returning({ id: achievements.id });
 
     if (!row) {
-      await this.db
-        .update(achievements)
-        .set({ icon: definition.icon, updatedAt: sql`now()` })
-        .where(and(eq(achievements.key, definition.key), ne(achievements.icon, definition.icon)));
+      // Only built-in definitions have keys. Keep other locales, thresholds and rewards intact.
+      const faTitle = definition.title.fa;
+      const faDescription = definition.description.fa;
+      if (faTitle && faDescription) {
+        await this.db
+          .update(achievements)
+          .set({
+            icon: definition.icon,
+            title: sql`${achievements.title} || jsonb_build_object('fa',${faTitle}::text)`,
+            description: sql`coalesce(${achievements.description},'{}'::jsonb) || jsonb_build_object('fa',${faDescription}::text)`,
+            availableLocales: sql`array_append(array_remove(${achievements.availableLocales},'fa'),'fa')`,
+            updatedAt: sql`now()`,
+          })
+          .where(
+            and(
+              eq(achievements.key, definition.key),
+              sql`(${achievements.icon} is distinct from ${definition.icon} or ${achievements.title}->>'fa' is distinct from ${faTitle} or ${achievements.description}->>'fa' is distinct from ${faDescription} or not ('fa'=any(${achievements.availableLocales})))`,
+            ),
+          );
+      } else {
+        await this.db
+          .update(achievements)
+          .set({ icon: definition.icon, updatedAt: sql`now()` })
+          .where(
+            and(
+              eq(achievements.key, definition.key),
+              sql`${achievements.icon} is distinct from ${definition.icon}`,
+            ),
+          );
+      }
 
       return null;
     }

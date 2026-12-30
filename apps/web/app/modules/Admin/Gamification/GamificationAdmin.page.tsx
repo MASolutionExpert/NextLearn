@@ -57,8 +57,8 @@ function GamificationAdmin() {
     >
       <div className="flex flex-col gap-6" data-testid={GAMIFICATION_ADMIN_HANDLES.PAGE}>
         <Card>
-          <CardHeader className="flex flex-row items-start justify-between gap-4">
-            <div className="flex flex-col gap-1.5">
+          <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1.5">
               <CardTitle className="h5">{t("gamification.admin.achievements.title")}</CardTitle>
               <CardDescription className="body-lg-md">
                 {t("gamification.admin.achievements.description")}
@@ -90,14 +90,20 @@ function GamificationAdmin() {
               </div>
             )}
             {!hasAchievementsError && !isLoadingAchievements && (
-              <Table>
+              <Table className="min-w-[48rem] table-fixed [&_td]:whitespace-normal [&_td]:[overflow-wrap:anywhere]">
                 <TableHeader>
                   <TableRow>
-                    <TableHead>{t("gamification.admin.columns.achievement")}</TableHead>
-                    <TableHead>{t("gamification.admin.columns.event")}</TableHead>
+                    <TableHead className="w-[36%]">
+                      {t("gamification.admin.columns.achievement")}
+                    </TableHead>
+                    <TableHead className="w-[20%]">
+                      {t("gamification.admin.columns.event")}
+                    </TableHead>
                     <TableHead>{t("gamification.admin.columns.levels")}</TableHead>
                     <TableHead>{t("gamification.admin.columns.visibility")}</TableHead>
-                    <TableHead>{t("gamification.admin.columns.enabled")}</TableHead>
+                    <TableHead className="w-24">
+                      {t("gamification.admin.columns.enabled")}
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -114,15 +120,18 @@ function GamificationAdmin() {
                             level={1}
                             icon={achievement.icon}
                             badgeImageUrl={achievement.levels[0]?.badgeImageUrl}
-                            className="h-8"
+                            className="h-8 shrink-0"
                           />
-                          <div className="flex flex-col">
-                            <div className="flex items-center gap-2">
+                          <div className="flex min-w-0 flex-col gap-1">
+                            <div className="flex flex-wrap items-center gap-2">
                               <span className="body-sm-md text-neutral-950">
                                 {achievement.title}
                               </span>
                               {achievement.isPredefined && (
-                                <Badge variant="notStarted" className="px-1.5 py-0.5 text-[11px]">
+                                <Badge
+                                  variant="notStarted"
+                                  className="w-fit shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[11px]"
+                                >
                                   {t("gamification.admin.predefined")}
                                 </Badge>
                               )}
@@ -139,7 +148,7 @@ function GamificationAdmin() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className="flex flex-col">
+                        <div className="flex min-w-0 flex-col gap-1">
                           <span>{t(`gamification.admin.events.${achievement.eventType}`)}</span>
                           <span className="details text-neutral-500">
                             {t(`gamification.admin.requirements.${achievement.requirementType}`)}

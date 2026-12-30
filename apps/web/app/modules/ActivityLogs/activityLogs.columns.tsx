@@ -1,3 +1,4 @@
+import { LogActor } from "./components/LogActor";
 import { LocalizedDate } from "~/components/LocalizedDate";
 
 import { ChevronDown } from "lucide-react";
@@ -83,11 +84,11 @@ export const getActivityLogsColumns = (
     },
   },
   {
-    accessorKey: "actorEmail",
-    header: t("activityLogsView.table.email"),
+    id: "actorNationalId",
+    header: t("activityLogsView.table.nationalId"),
     cell: ({ row }) => (
       <div className="min-w-0">
-        <p className="truncate font-medium text-neutral-900">{row.original.actorEmail}</p>
+        <LogActor item={row.original} />
       </div>
     ),
   },

@@ -30,7 +30,17 @@ export const quizGradingAnswerListSchema = Type.Array(quizGradingAnswerListItemS
 
 export const quizGradingFiltersSchema = Type.Object({
   courses: Type.Array(namedEntitySchema),
-  lessons: Type.Array(Type.Object({ id: UUIDSchema, name: Type.String(), courseId: UUIDSchema })),
+  lessons: Type.Array(
+    Type.Object({
+      id: UUIDSchema,
+      name: Type.String(),
+      courseId: UUIDSchema,
+      answers: Type.Number(),
+      students: Type.Number(),
+      pending: Type.Number(),
+      latest: Type.String(),
+    }),
+  ),
   students: Type.Array(namedEntitySchema),
 });
 

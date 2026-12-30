@@ -1,6 +1,6 @@
-import { Link, useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "@remix-run/react";
 import { PERMISSIONS } from "@repo/shared";
-import { ArrowLeft } from "lucide-react";
+
 import { useCallback, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -113,13 +113,6 @@ export function ForumCourseDiscussionDetails({
   return (
     <section className="flex flex-col gap-6" data-testid={FORUM_HANDLES.COURSE_DISCUSSION_PAGE}>
       <div className="space-y-3">
-        <Link
-          to="/forum"
-          className="body-sm-md inline-flex items-center gap-1 text-primary-700 hover:underline"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          {t("forum.topic.backToForum")}
-        </Link>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1
             className="h4 break-words text-neutral-950"
