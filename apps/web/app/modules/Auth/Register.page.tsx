@@ -254,7 +254,7 @@ export default function RegisterPage() {
                               <PopoverContent className="w-auto p-2" align="start">
                                 <Calendar
                                   variant="default"
-                                  captionLayout="dropdown-buttons"
+                                  captionLayout="dropdown"
                                   mode="single"
                                   selected={selectedDate ?? undefined}
                                   onSelect={(date) => {
@@ -265,7 +265,7 @@ export default function RegisterPage() {
                                   disabled={(date) => date > maxBirthdayDate}
                                   fromYear={maxBirthdayDate.getFullYear() - 120}
                                   toYear={maxBirthdayDate.getFullYear()}
-                                  initialFocus
+                                  autoFocus
                                   weekStartsOn={1}
                                   locale={calendarLocale}
                                 />

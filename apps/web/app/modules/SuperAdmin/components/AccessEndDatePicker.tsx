@@ -52,13 +52,13 @@ export function AccessEndDatePicker({ id, value, onChange }: AccessEndDatePicker
           <Calendar
             variant="default"
             mode="single"
-            captionLayout="dropdown-buttons"
+            captionLayout="dropdown"
             selected={selectedDate}
             onSelect={(date) => date && onChange(format(date, ACCESS_END_DATE_FORMAT))}
             disabled={{ before: startOfToday() }}
             fromYear={currentYear}
             toYear={currentYear + SELECTABLE_YEARS_AHEAD}
-            initialFocus
+            autoFocus
             weekStartsOn={1}
             locale={locale}
           />

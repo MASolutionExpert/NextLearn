@@ -76,7 +76,7 @@ export function DatePicker({
         <Calendar
           variant="default"
           mode="single"
-          captionLayout="dropdown-buttons"
+          captionLayout="dropdown"
           selected={selectedDate}
           defaultMonth={selectedDate}
           onSelect={(date) => {
@@ -86,7 +86,7 @@ export function DatePicker({
           disabled={isOutsideRange}
           fromYear={2000}
           toYear={toYear ?? new Date().getFullYear() + 1}
-          initialFocus
+          autoFocus
           weekStartsOn={1}
           locale={calendarLocale}
           getDayTestId={

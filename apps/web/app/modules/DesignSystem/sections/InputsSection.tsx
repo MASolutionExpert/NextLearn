@@ -96,7 +96,7 @@ const CalendarExample = () => {
       <Calendar
         variant="default"
         mode="single"
-        captionLayout="dropdown-buttons"
+        captionLayout="dropdown"
         selected={date}
         defaultMonth={parseISO(CALENDAR_EXAMPLE_DATE)}
         onSelect={setDate}
@@ -350,7 +350,7 @@ export const InputsSection = () => (
         <ComponentExample
           label="Kalendarz"
           code={
-            '<Calendar variant="default" mode="single" captionLayout="dropdown-buttons" weekStartsOn={1} />'
+            '<Calendar variant="default" mode="single" captionLayout="dropdown" weekStartsOn={1} />'
           }
           description="To, co otwiera DatePicker po kliknięciu, pokazane na stałe. W aplikacji siedzi w PopoverContent (w-auto p-2)."
           previewClassName="items-start"

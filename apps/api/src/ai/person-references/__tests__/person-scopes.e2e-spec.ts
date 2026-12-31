@@ -20,7 +20,7 @@ describe("session-scoped person selections in PostgreSQL", () => {
   });
 
   it("isolates tenants and sessions, reuses selections on retries, transfers only authorized history and rechecks eligibility", async () => {
-    const service = new AiPersonReferencesService(connection.db, {} as never);
+    const service = new AiPersonReferencesService(connection.db);
     const factory = createUserFactory(connection.db);
     const tenantId = randomUUID(),
       otherTenantId = randomUUID();

@@ -94,7 +94,7 @@ export function CalendarDateTimeField({
             <Calendar
               variant="default"
               mode="single"
-              captionLayout="dropdown-buttons"
+              captionLayout="dropdown"
               selected={selectedDate}
               onSelect={(nextDate) => {
                 if (!nextDate) return;
@@ -102,7 +102,7 @@ export function CalendarDateTimeField({
               }}
               fromYear={new Date().getFullYear() - 1}
               toYear={new Date().getFullYear() + 3}
-              initialFocus
+              autoFocus
               weekStartsOn={1}
               locale={calendarLocale}
             />

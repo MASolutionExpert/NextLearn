@@ -227,7 +227,7 @@ export const GroupEnrollItem = ({ index, id, name, usersCount, isGroupEnrolled }
                             <Calendar
                               variant="default"
                               mode="single"
-                              captionLayout="dropdown-buttons"
+                              captionLayout="dropdown"
                               selected={
                                 field.value && isValid(parseISO(field.value))
                                   ? parseISO(field.value)
@@ -242,7 +242,7 @@ export const GroupEnrollItem = ({ index, id, name, usersCount, isGroupEnrolled }
                                 field.onChange(format(date, "yyyy-MM-dd"));
                                 setIsCalendarOpen(false);
                               }}
-                              initialFocus
+                              autoFocus
                               weekStartsOn={1}
                               fromYear={currentYear}
                               toYear={currentYear + 15}

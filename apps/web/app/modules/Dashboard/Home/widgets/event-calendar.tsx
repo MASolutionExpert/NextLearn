@@ -262,7 +262,7 @@ export function WidgetEventCalendar() {
               <Calendar
                 variant="default"
                 mode="single"
-                captionLayout="dropdown-buttons"
+                captionLayout="dropdown"
                 fromYear={currentYear - 5}
                 toYear={currentYear + 5}
                 month={month}
@@ -277,8 +277,8 @@ export function WidgetEventCalendar() {
                 locale={getDateLocale(i18n.language)}
                 modifiers={{ upcomingEvent: upcomingEventDays, pastEvent: pastEventDays }}
                 modifiersClassNames={{
-                  upcomingEvent: "after:bg-primary-700 aria-selected:after:bg-mds-text-inverse",
-                  pastEvent: "after:bg-mds-text-muted aria-selected:after:bg-mds-text-inverse",
+                  upcomingEvent: "[&>button]:after:bg-primary-700 aria-selected:[&>button]:after:bg-mds-text-inverse",
+                  pastEvent: "[&>button]:after:bg-mds-text-muted aria-selected:[&>button]:after:bg-mds-text-inverse",
                 }}
                 labels={{
                   labelPrevious: () => t("dashboardHome.widgets.event_calendar.previousMonth"),
@@ -290,22 +290,20 @@ export function WidgetEventCalendar() {
                 classNames={{
                   months: "h-full w-full",
                   month:
-                    "flex h-full w-full flex-col rounded-none border-0 bg-transparent p-0 shadow-none",
-                  caption: "relative flex h-8 shrink-0 items-center justify-center",
-                  caption_dropdowns: "order-2 flex items-center justify-center gap-1",
-                  nav_button:
-                    "inline-flex size-7 items-center justify-center rounded-md border-0 bg-transparent p-0 text-neutral-500 shadow-none hover:bg-neutral-100 hover:text-neutral-950",
-                  nav_button_previous: "absolute left-0 top-0.5",
-                  nav_button_next: "absolute right-0 top-0.5",
-                  table: "flex min-h-0 flex-1 flex-col pt-3",
-                  head_row: "flex h-6 w-full shrink-0 items-center",
-                  tbody: "grid min-h-0 flex-1 grid-rows-6",
-                  row: "flex min-h-0 w-full",
-                  cell: "flex min-h-0 flex-1 items-center justify-center p-0 text-center text-xs",
+                    "relative flex h-full w-full flex-col rounded-none border-0 bg-transparent p-0 shadow-none",
+                  month_caption: "relative flex h-8 shrink-0 items-center justify-center",
+                  dropdowns: "order-2 flex items-center justify-center gap-1",
+                  button_previous: "absolute start-0 top-0.5 z-10 inline-flex size-7 items-center justify-center rounded-md border-0 bg-transparent p-0 text-neutral-500 shadow-none hover:bg-neutral-100 hover:text-neutral-950",
+                  button_next: "absolute end-0 top-0.5 z-10 inline-flex size-7 items-center justify-center rounded-md border-0 bg-transparent p-0 text-neutral-500 shadow-none hover:bg-neutral-100 hover:text-neutral-950",
+                  month_grid: "flex min-h-0 flex-1 flex-col pt-3",
+                  weekdays: "flex h-6 w-full shrink-0 items-center",
+                  weeks: "grid min-h-0 flex-1 grid-rows-6",
+                  week: "flex min-h-0 w-full",
+                  day: "flex min-h-0 flex-1 items-center justify-center p-0 text-center text-xs",
                   // The card has a fixed height, so on laptops a week row can be lower than 36px:
                   // the day circle follows the row height (up to 36px) instead of overlapping the
                   // next week, and the event dot stays inside it.
-                  day: "relative aspect-square h-full max-h-9 w-auto rounded-full p-0 text-xs text-mds-text hover:bg-mds-bg-subtle aria-selected:hover:bg-primary-600 after:absolute after:bottom-[6%] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:content-['']",
+                  day_button: "relative aspect-square h-full max-h-9 w-auto rounded-full p-0 text-xs text-mds-text hover:bg-mds-bg-subtle aria-selected:hover:bg-primary-600 after:absolute after:bottom-[6%] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:content-['']",
                 }}
               />
               <Separator className="my-2 shrink-0" />

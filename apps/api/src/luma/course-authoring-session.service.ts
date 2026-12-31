@@ -442,7 +442,7 @@ export class CourseAuthoringSessionService {
       client.authoring.uploadSource({
         sessionId,
         commandId,
-        file: new File([file.buffer], file.originalname, { type: file.mimetype }),
+        file: new File([new Uint8Array(file.buffer)], file.originalname, { type: file.mimetype }),
       }),
     );
     return this.validate(authoringSourceUploadResponseSchema.properties.data, result);

@@ -1,7 +1,7 @@
 import { addDays, eachDayOfInterval, isSameDay, startOfDay } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useRef, useLayoutEffect } from "react";
-import { isMatch } from "react-day-picker";
+import { dateMatchModifiers } from "react-day-picker";
 import { cn } from "~/lib/utils";
 import {
   faDate,
@@ -13,7 +13,7 @@ import {
   solarMonth,
   solarGrid,
 } from "~/utils/persianCalendar";
-import type { DayPickerSingleProps, Matcher } from "react-day-picker";
+import type { DayPickerProps, Matcher } from "react-day-picker";
 
 const months = [
   "فروردین",
@@ -30,9 +30,9 @@ const months = [
   "اسفند",
 ];
 const matches = (date: Date, test?: Matcher | Matcher[]) =>
-  test !== undefined && isMatch(date, Array.isArray(test) ? test : [test]);
+  test !== undefined && dateMatchModifiers(date, Array.isArray(test) ? test : [test]);
 
-export function PersianMonth(p: DayPickerSingleProps & { getDayTestId?: (day: Date) => string }) {
+export function PersianMonth(p: Extract<DayPickerProps, { mode: "single" }> & { getDayTestId?: (day: Date) => string }) {
   const today = startOfDay(p.today ?? new Date());
   const min = p.fromDate ?? new Date(p.fromYear ?? 1900, 0, 1);
   const max = p.toDate ?? new Date(p.toYear ?? 2100, 11, 31);
@@ -51,7 +51,7 @@ export function PersianMonth(p: DayPickerSingleProps & { getDayTestId?: (day: Da
     p.onMonthChange?.(bounded);
   };
   const root = useRef<HTMLDivElement>(null);
-  const pending = useRef<Date>();
+  const pending = useRef<Date | undefined>(undefined);
   useLayoutEffect(() => {
     if (pending.current) {
       root.current
@@ -180,7 +180,8 @@ export function PersianMonth(p: DayPickerSingleProps & { getDayTestId?: (day: Da
                 }))
                   if (val) modifiers[key] = true;
                 p.onDayClick?.(date, modifiers, e);
-                p.onSelect?.(selected && !p.required ? undefined : date, date, modifiers, e);
+                if (p.required) p.onSelect?.(date, date, modifiers, e);
+                else p.onSelect?.(selected ? undefined : date, date, modifiers, e);
               }}
             >
               {faDay.format(date)}

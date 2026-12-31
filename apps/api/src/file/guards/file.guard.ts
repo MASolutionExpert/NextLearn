@@ -62,7 +62,7 @@ export class FileGuard {
   }
 
   static async getFileType(file: Express.Multer.File | Buffer) {
-    return detectFileType(file instanceof Buffer ? file : file.buffer);
+    return detectFileType(Buffer.isBuffer(file) ? file : file.buffer);
   }
 
   static validateSize(file: Express.Multer.File, maxSize: number) {

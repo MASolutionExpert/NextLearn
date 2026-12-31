@@ -139,7 +139,7 @@ export function CertificateValidityInput({
             <PopoverContent className="w-auto p-2" align="start">
               <Calendar
                 variant="default"
-                captionLayout="dropdown-buttons"
+                captionLayout="dropdown"
                 mode="single"
                 selected={isSelectedValidityDateValid ? selectedValidityDate : undefined}
                 onSelect={(date) => {
@@ -150,7 +150,7 @@ export function CertificateValidityInput({
                 disabled={(date) => isBefore(date, today)}
                 fromYear={currentYear}
                 toYear={currentYear + 30}
-                initialFocus
+                autoFocus
                 weekStartsOn={1}
                 locale={calendarLocale}
               />

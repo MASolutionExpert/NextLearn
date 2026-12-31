@@ -689,7 +689,7 @@ export class AiService {
         propagateAttributes({ sessionId: `transcription-${clientId}` }, async () => {
           const transcription = await this.aiRuntimeService.transcribeDictation(
             {
-              file: new File([audio], `${clientId}.webm`),
+              file: new File([new Uint8Array(audio)], `${clientId}.webm`),
             },
             async () => {
               const openai = await this.promptService.getOpenAI();

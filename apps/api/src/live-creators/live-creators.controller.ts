@@ -197,7 +197,7 @@ export class LiveCreatorsController {
           id,
           actor.userId,
           sourceId,
-          new File([file.buffer], file.originalname, { type: file.mimetype }),
+          new File([new Uint8Array(file.buffer)], file.originalname, { type: file.mimetype }),
         ),
       ),
     );

@@ -258,7 +258,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
                 <Calendar
                   variant="default"
                   mode="single"
-                  captionLayout="dropdown-buttons"
+                  captionLayout="dropdown"
                   selected={
                     selectedDate && !Number.isNaN(selectedDate.getTime()) ? selectedDate : undefined
                   }
@@ -277,7 +277,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
                   }
                   fromYear={2000}
                   toYear={new Date().getFullYear() + 1}
-                  initialFocus
+                  autoFocus
                   weekStartsOn={1}
                   locale={calendarLocale}
                 />

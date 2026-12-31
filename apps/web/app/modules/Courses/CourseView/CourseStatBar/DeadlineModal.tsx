@@ -77,7 +77,7 @@ function DeadlineDatePicker({ deadline, onChange, placeholder }: DeadlineDatePic
         <Calendar
           variant="default"
           mode="single"
-          captionLayout="dropdown-buttons"
+          captionLayout="dropdown"
           selected={selectedDate}
           onSelect={(date) => {
             onChange(date ? format(date, "yyyy-MM-dd") : "");
@@ -85,7 +85,7 @@ function DeadlineDatePicker({ deadline, onChange, placeholder }: DeadlineDatePic
           }}
           fromYear={2000}
           toYear={currentYear + 15}
-          initialFocus
+          autoFocus
           weekStartsOn={1}
           locale={calendarLocale}
         />

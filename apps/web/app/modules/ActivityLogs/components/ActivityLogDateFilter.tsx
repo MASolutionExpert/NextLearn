@@ -50,7 +50,7 @@ export function ActivityLogDateFilter({
         <Calendar
           variant="default"
           mode="single"
-          captionLayout="dropdown-buttons"
+          captionLayout="dropdown"
           selected={hasValidDate ? selectedDate : undefined}
           onSelect={(date) => onChange(date ? format(date, "yyyy-MM-dd") : undefined)}
           disabled={(date) =>
@@ -58,7 +58,7 @@ export function ActivityLogDateFilter({
           }
           fromYear={2000}
           toYear={new Date().getFullYear() + 1}
-          initialFocus
+          autoFocus
           weekStartsOn={1}
           locale={calendarLocale}
         />
