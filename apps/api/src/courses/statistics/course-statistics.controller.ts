@@ -58,7 +58,11 @@ export class CourseStatisticsController {
   ) {}
 
   @Get(":courseId/statistics")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     response: baseResponse(getCourseStatisticsSchema),
     request: [
@@ -81,7 +85,11 @@ export class CourseStatisticsController {
   }
 
   @Get(":courseId/statistics/learning-time")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     response: paginatedResponse(learningTimeStatisticsSchema),
     request: [
@@ -117,7 +125,11 @@ export class CourseStatisticsController {
   }
 
   @Get(":courseId/statistics/learning-time-filter-options")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     response: baseResponse(learningTimeStatisticsFilterOptionsSchema),
     request: [
@@ -139,7 +151,11 @@ export class CourseStatisticsController {
   }
 
   @Get(":courseId/statistics/average-quiz-score")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     request: [
       { type: "param", name: "courseId", schema: UUIDSchema },
@@ -169,7 +185,11 @@ export class CourseStatisticsController {
   }
 
   @Get(":courseId/statistics/students-progress")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     request: [
       { type: "param", name: "courseId", schema: UUIDSchema },
@@ -215,7 +235,11 @@ export class CourseStatisticsController {
 
   @Get(":courseId/statistics/attendance")
   @Header("Cache-Control", "private, no-store")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     request: [
       { type: "param", name: "courseId", schema: UUIDSchema },
@@ -246,7 +270,11 @@ export class CourseStatisticsController {
   }
   @Get(":courseId/statistics/quiz-report/:lessonId")
   @Header("Cache-Control", "private, no-store")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     request: [
       { type: "param", name: "courseId", schema: UUIDSchema },
@@ -278,7 +306,11 @@ export class CourseStatisticsController {
     return new BaseResponse(report);
   }
   @Get(":courseId/statistics/students-quiz-results")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     request: [
       { type: "param", name: "courseId", schema: UUIDSchema },
@@ -326,7 +358,11 @@ export class CourseStatisticsController {
   }
 
   @Get(":courseId/statistics/students-ai-mentor-results")
-  @RequirePermission(PERMISSIONS.COURSE_STATISTICS, PERMISSIONS.MANAGED_GROUP_RESULTS_READ)
+  @RequirePermission(
+    PERMISSIONS.COURSE_STATISTICS,
+    PERMISSIONS.MANAGED_GROUP_RESULTS_READ,
+    PERMISSIONS.LIVE_TRAINING_STATISTICS,
+  )
   @Validate({
     request: [
       { type: "param", name: "courseId", schema: UUIDSchema },

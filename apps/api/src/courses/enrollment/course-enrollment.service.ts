@@ -460,6 +460,11 @@ export class CourseEnrollmentService {
   }
 
   /** Every active non-author user with their enrollment state for the course. */
+  async assertCanManageEnrollment(courseId: UUIDType, user: CurrentUserType) {
+    const course = await this.courseEnrollmentRepository.findCourseForGroupEnrollment(courseId);
+    if (!course || !canUpdateCourseByAuthor(user, course.authorId, courseId))
+      throw new ForbiddenException("common.toast.courseAccessDenied");
+  }
   async getStudentsWithEnrollmentDate(query: EnrolledStudentsQuery) {
     const { courseId, filters = {}, language, page = 1, perPage = DEFAULT_PAGE_SIZE } = query;
     const { keyword, sort = EnrolledStudentSortFields.enrolledAt } = filters;

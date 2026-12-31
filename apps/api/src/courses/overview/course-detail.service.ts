@@ -92,6 +92,7 @@ export class CourseDetailService {
         currentUser,
       }));
 
+    const isCourseTrainer = !options.learnerOnly && !!currentUser?.teachingCourseIds?.includes(id);
     const isCourseOperator = !options.learnerOnly && !!currentUser?.managedCourseIds?.includes(id);
     const canManageCourses =
       hasPermission(userPermissions, PERMISSIONS.COURSE_UPDATE) ||
@@ -122,6 +123,7 @@ export class CourseDetailService {
 
     if (
       !isAdmin &&
+      !isCourseTrainer &&
       !isCourseOperator &&
       userId !== course.authorId &&
       (NON_PUBLIC_STATUSES.includes(course.status) || course.isArchived) &&
@@ -189,6 +191,7 @@ export class CourseDetailService {
 
     return {
       ...courseData,
+      isCourseTrainer,
       isCourseOperator,
       learningState,
       completedChapterCount:
@@ -367,7 +370,8 @@ export class CourseDetailService {
     const hasCourseManagementAccess =
       hasPermission(permissions, PERMISSIONS.COURSE_UPDATE) ||
       hasPermission(permissions, PERMISSIONS.USER_MANAGE) ||
-      (hasPermission(permissions, PERMISSIONS.COURSE_UPDATE_OWN) && userId === courseAuthorId);
+      (hasPermission(permissions, PERMISSIONS.COURSE_UPDATE_OWN) &&
+        (userId === courseAuthorId || !!currentUser.managedCourseIds?.includes(courseId)));
 
     if (hasCourseManagementAccess) return false;
 

@@ -93,6 +93,9 @@ export class CourseService {
     return this.courseLearnerDashboardService.getStudentDashboardSummary(userId, language);
   }
 
+  async assertCanManageEnrollment(courseId: UUIDType, user: CurrentUserType) {
+    return this.courseEnrollmentService.assertCanManageEnrollment(courseId, user);
+  }
   async getStudentsWithEnrollmentDate(query: EnrolledStudentsQuery) {
     return this.courseEnrollmentService.getStudentsWithEnrollmentDate(query);
   }

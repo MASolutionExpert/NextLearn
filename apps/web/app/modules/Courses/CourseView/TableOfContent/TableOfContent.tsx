@@ -19,6 +19,8 @@ import { ChapterListOverview } from "~/modules/Courses/CourseView/components/Cha
 import { LessonStatusLegend } from "~/modules/Courses/CourseView/components/LessonStatusLegend";
 
 import { useCourseAccessProvider } from "../../context/CourseAccessProvider";
+import { CourseStudentsProgressTable } from "../CourseAdminStatistics/components/CourseStudentsProgressTable";
+import type { CourseStudentsProgressQueryParams } from "~/api/queries/admin/useCourseStudentsProgress";
 import { CourseAboutTab } from "../CourseAbout/CourseAboutTab";
 import { CourseAdminStatistics } from "../CourseAdminStatistics/CourseAdminStatistics";
 import { CourseChatTab } from "../CourseChat/CourseChatTab";
@@ -60,11 +62,24 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
   const handledLinkKey = useRef(isDiscussionLinked ? location.key : null);
 
   const permissions = currentUser?.permissions ?? [];
-  const canManageCourse = canManageCourseByAuthor({
-    permissions,
-    courseAuthorId: course.authorId,
-    currentUserId: currentUser?.id,
-  });
+  const isOperator =
+    "isCourseOperator" in course &&
+    course.isCourseOperator === true &&
+    hasPermission(permissions, PERMISSIONS.COURSE_UPDATE_OWN);
+  const trainerView =
+    !isCourseStudentModeActive &&
+    !isAdminExperience &&
+    "isCourseTrainer" in course &&
+    course.isCourseTrainer === true &&
+    hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_STATISTICS);
+  const [roster, setRoster] = useState<CourseStudentsProgressQueryParams>({});
+  const canManageCourse =
+    isOperator ||
+    canManageCourseByAuthor({
+      permissions,
+      courseAuthorId: course.authorId,
+      currentUserId: currentUser?.id,
+    });
   const canShowChat = Boolean(
     globalSettings?.courseDiscussionsEnabled &&
       course.enrolled &&
@@ -75,12 +90,11 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
   const courseEditTabs = useEditCourseTabs();
   // Same rule as the old "Enrolled students" settings tab, hidden in learning mode.
   const canShowStudents =
-    isAdminExperience && courseEditTabs.some((tab) => tab.value === EDIT_COURSE_TABS.ENROLLED);
+    trainerView ||
+    (isAdminExperience && courseEditTabs.some((tab) => tab.value === EDIT_COURSE_TABS.ENROLLED));
 
   const canShowHosts =
-    isAdminExperience &&
-    course.originType !== COURSE_ORIGIN_TYPES.EXPORTED &&
-    (canManageCourse || ("isCourseOperator" in course && course.isCourseOperator === true));
+    isAdminExperience && course.originType !== COURSE_ORIGIN_TYPES.EXPORTED && canManageCourse;
   const isUnavailableTabSelected =
     (selectedTab === COURSE_OVERVIEW_TABS.HOSTS && !canShowHosts) ||
     (selectedTab === COURSE_OVERVIEW_TABS.CHAT && !canShowChat) ||
@@ -93,7 +107,8 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
   );
   const canShowStatistics =
     !isCourseStudentModeActive &&
-    ((canManageCourse && hasPermission(permissions, PERMISSIONS.COURSE_STATISTICS)) ||
+    (trainerView ||
+      (canManageCourse && hasPermission(permissions, PERMISSIONS.COURSE_STATISTICS)) ||
       hasPermission(permissions, PERMISSIONS.MANAGED_GROUP_RESULTS_READ));
 
   useEffect(() => {
@@ -180,13 +195,26 @@ export function TableOfContent({ idOrSlug, language }: TableOfContentProps) {
       {activeTab === COURSE_OVERVIEW_TABS.HOSTS && (
         <CourseTeam
           courseId={course.id}
-          authorId={course.authorId}
           name={[course.author?.firstName, course.author?.lastName].filter(Boolean).join(" ")}
         />
       )}
       {isStudentsTabShown && (
         <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-neutral-100" />}>
-          <CourseEnrolled courseId={course.id} language={language} />
+          {trainerView ? (
+            <div data-testid="trainer-roster">
+              <CourseStudentsProgressTable
+                courseId={course.id}
+                lessonCount={course.chapters.reduce(
+                  (count, chapter) => count + chapter.lessons.length,
+                  0,
+                )}
+                searchParams={roster}
+                onFilterChange={(name, value) => setRoster((prev) => ({ ...prev, [name]: value }))}
+              />
+            </div>
+          ) : (
+            <CourseEnrolled courseId={course.id} language={language} />
+          )}
         </Suspense>
       )}
 

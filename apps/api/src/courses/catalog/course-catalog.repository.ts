@@ -616,7 +616,16 @@ export class CourseCatalogRepository {
         ? getGroupManagerCourseScopeCondition(currentUser, courses.id, [])
         : undefined;
 
-    return or(learnerCourseCondition, ownCourseCondition, managedCourseCondition) ?? sql`FALSE`;
+    return (
+      or(
+        currentUser?.teachingCourseIds?.length
+          ? inArray(courses.id, currentUser.teachingCourseIds)
+          : undefined,
+        learnerCourseCondition,
+        ownCourseCondition,
+        managedCourseCondition,
+      ) ?? sql`FALSE`
+    );
   }
 
   /** Published courses open to everyone, plus published or private courses the learner is enrolled in. */

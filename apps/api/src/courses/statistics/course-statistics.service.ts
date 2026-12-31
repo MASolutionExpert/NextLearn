@@ -76,7 +76,14 @@ export class CourseStatisticsService {
 
     if (
       !shouldApplyGroupManagerScope(currentUser, [PERMISSIONS.COURSE_STATISTICS]) &&
-      !canUpdateCourseByAuthor(currentUser, course.authorId, courseId)
+      !(
+        currentUser.permissions.includes(PERMISSIONS.COURSE_STATISTICS) &&
+        canUpdateCourseByAuthor(currentUser, course.authorId, courseId)
+      ) &&
+      !(
+        currentUser.permissions.includes(PERMISSIONS.LIVE_TRAINING_STATISTICS) &&
+        currentUser.teachingCourseIds?.includes(courseId)
+      )
     ) {
       throw new ForbiddenException("adminCourseView.errors.statisticsAccessForbidden");
     }

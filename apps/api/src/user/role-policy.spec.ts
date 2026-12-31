@@ -183,8 +183,8 @@ describe("Scoped accounts", () => {
       canEditDirectory({ ...operator, permissions: [P.USER_UPDATE_STUDENT] }, [R.STUDENT]),
     ).toBe(false);
   });
-  it("restricts the trainer to student names", () => {
-    expect(directoryScope(actor(R.TRAINER))).toEqual([R.STUDENT]);
+  it("keeps trainers out of the global directory", () => {
+    expect(() => directoryScope(actor(R.TRAINER))).toThrow();
     expect(directoryScope(operator)).toEqual([R.STUDENT, R.TRAINER]);
     expect(canEditDirectory(actor(R.TRAINER), [R.STUDENT])).toBe(false);
     expect(() => directoryScope(actor(R.STUDENT))).toThrow();

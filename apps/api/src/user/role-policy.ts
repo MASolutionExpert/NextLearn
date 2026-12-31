@@ -125,13 +125,10 @@ export function directoryScope(actor: CurrentUserType) {
     !actor.permissions.includes(PERMISSIONS.USER_DIRECTORY_READ) ||
     actor.isSupportMode ||
     (!operator &&
-      !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
       !actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN))
   )
     throw new ForbiddenException();
-  return operator || actor.roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN)
-    ? [SYSTEM_ROLE_SLUGS.STUDENT, SYSTEM_ROLE_SLUGS.TRAINER]
-    : [SYSTEM_ROLE_SLUGS.STUDENT];
+  return [SYSTEM_ROLE_SLUGS.STUDENT, SYSTEM_ROLE_SLUGS.TRAINER];
 }
 export function canEditDirectory(actor: CurrentUserType, roles: string[]) {
   if (

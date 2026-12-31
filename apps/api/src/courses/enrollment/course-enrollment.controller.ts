@@ -61,8 +61,10 @@ export class CourseEnrollmentController {
     @Query("language") language: SupportedLanguages,
     @Query("page") page: number,
     @Query("perPage") perPage: number,
-    @Query("scope") scope?: "candidates",
+    @Query("scope") scope: "candidates" | undefined,
+    @CurrentUser() currentUser: CurrentUserType,
   ): Promise<PaginatedResponse<EnrolledStudent[]>> {
+    await this.courseService.assertCanManageEnrollment(courseId, currentUser);
     const filters: EnrolledStudentFilterSchema = {
       candidates: scope === "candidates",
       keyword,
@@ -116,6 +118,7 @@ export class CourseEnrollmentController {
     @Body() body: CreateCoursesEnrollment,
     @CurrentUser() currentUser: CurrentUserType,
   ): Promise<BaseResponse<CourseEnrollmentMessageResponse>> {
+    await this.courseService.assertCanManageEnrollment(courseId, currentUser);
     await this.courseService.enrollCourses(courseId, body, currentUser);
 
     return new BaseResponse({ message: "Courses enrolled successfully" });
@@ -143,6 +146,7 @@ export class CourseEnrollmentController {
     @Body() body: EnrolledCourseGroupsPayload,
     @CurrentUser() currentUser: CurrentUserType,
   ): Promise<BaseResponse<CourseEnrollmentMessageResponse>> {
+    await this.courseService.assertCanManageEnrollment(courseId, currentUser);
     await this.courseService.enrollGroupsToCourse(courseId, body.groups, currentUser);
 
     return new BaseResponse({ message: "Pomyślnie zapisano grupy na kurs" });
@@ -168,7 +172,9 @@ export class CourseEnrollmentController {
   async unenrollGroupsFromCourse(
     @Param("courseId") courseId: UUIDType,
     @Body() body: { groupIds: UUIDType[] } = { groupIds: [] },
+    @CurrentUser() currentUser: CurrentUserType,
   ): Promise<BaseResponse<CourseEnrollmentMessageResponse>> {
+    await this.courseService.assertCanManageEnrollment(courseId, currentUser);
     await this.courseService.unenrollGroupsFromCourse(courseId, body.groupIds);
 
     return new BaseResponse({
@@ -189,7 +195,9 @@ export class CourseEnrollmentController {
   async unenrollCourses(
     @Query("courseId") courseId: UUIDType,
     @Query("userIds") userIds: UUIDType[],
+    @CurrentUser() currentUser: CurrentUserType,
   ): Promise<null> {
+    await this.courseService.assertCanManageEnrollment(courseId, currentUser);
     await this.courseService.unenrollCourse(courseId, userIds);
 
     return null;

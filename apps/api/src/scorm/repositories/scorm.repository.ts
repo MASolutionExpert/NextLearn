@@ -511,7 +511,7 @@ export class ScormRepository {
 
   async findPackageLessonCourseAuthor(packageId: string, lessonId: string) {
     const [lesson] = await this.db
-      .select({ authorId: courses.authorId })
+      .select({ authorId: courses.authorId, courseId: courses.id })
       .from(scormScos)
       .innerJoin(lessons, eq(lessons.id, scormScos.lessonId))
       .innerJoin(chapters, eq(chapters.id, lessons.chapterId))

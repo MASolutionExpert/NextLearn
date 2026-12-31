@@ -16,6 +16,8 @@ const { courseAccessState, globalSettingsState, currentUserState, editCourseTabs
         isAdminExperience: true,
         isCourseStudentModeActive: false,
         enrolled: false,
+        isCourseTrainer: false,
+        isCourseOperator: false,
       },
       globalSettingsState: { courseDiscussionsEnabled: false },
       currentUserState: {
@@ -47,6 +49,9 @@ vi.mock("../../context/CourseAccessProvider", () => ({
       authorId: "user-1",
       id: "course-1",
       enrolled: courseAccessState.enrolled,
+      isCourseTrainer: courseAccessState.isCourseTrainer,
+      isCourseOperator: courseAccessState.isCourseOperator,
+      chapters: [],
     },
     isAdminExperience: courseAccessState.isAdminExperience,
     isCourseStudentModeActive: courseAccessState.isCourseStudentModeActive,
@@ -131,6 +136,8 @@ describe("TableOfContent", () => {
     courseAccessState.isAdminExperience = true;
     courseAccessState.isCourseStudentModeActive = false;
     courseAccessState.enrolled = false;
+    courseAccessState.isCourseTrainer = false;
+    courseAccessState.isCourseOperator = false;
     globalSettingsState.courseDiscussionsEnabled = false;
     threadsShown.length = 0;
     currentUserState.id = "user-1";
@@ -260,6 +267,29 @@ describe("TableOfContent", () => {
     expect(screen.getByText("Course statistics content")).toBeInTheDocument();
   });
 
+  it("shows statistics to an assigned operator without changing ownership", () => {
+    currentUserState.id = "user-2";
+    courseAccessState.isCourseOperator = true;
+    renderWith().render(tableOfContent());
+    expect(screen.getByRole("button", { name: "Statistics" })).toBeInTheDocument();
+  });
+  it("shows a trainer the roster and statistics without management controls", () => {
+    currentUserState.id = "user-2";
+    currentUserState.permissions = [PERMISSIONS.LIVE_TRAINING_STATISTICS];
+    courseAccessState.isAdminExperience = false;
+    courseAccessState.isCourseTrainer = true;
+    renderWith().render(tableOfContent());
+    expect(screen.getByRole("button", { name: "Students" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Statistics" })).toBeInTheDocument();
+    expect(screen.queryByTestId("course-hosts-tab")).not.toBeInTheDocument();
+  });
+  it("does not grant course statistics from a live session permission alone", () => {
+    currentUserState.permissions = [PERMISSIONS.LIVE_TRAINING_STATISTICS];
+    courseAccessState.isAdminExperience = false;
+    renderWith().render(tableOfContent());
+    expect(screen.queryByRole("button", { name: "Students" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Statistics" })).not.toBeInTheDocument();
+  });
   it("hides statistics from a non-author with the own-course permission", () => {
     currentUserState.id = "user-2";
 

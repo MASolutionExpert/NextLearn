@@ -45,7 +45,7 @@ export class CourseDuplicationService {
     actor: CurrentUserType,
   ): Promise<DuplicateCourseResponse> {
     const sourceCourse = await this.getSourceCourse(sourceCourseId);
-    if (!canUpdateCourseByAuthor(actor, sourceCourse.authorId)) {
+    if (!canUpdateCourseByAuthor(actor, sourceCourse.authorId, sourceCourseId)) {
       throw new ForbiddenException("courseDuplication.error.manageAccessRequired");
     }
 

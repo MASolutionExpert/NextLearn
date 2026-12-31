@@ -66,6 +66,18 @@ export class TenantRlsInterceptor implements NestInterceptor {
               );
               req.user = { ...actor, managedCourseIds: rows.map((row) => row.course_id) };
             }
+            if (
+              actor?.tenantId === tenantId &&
+              actor.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.TRAINER) &&
+              actor.permissions?.includes(PERMISSIONS.COURSE_READ_ASSIGNED)
+            ) {
+              const rows = await this.runner.transactionWithHandle((transaction) =>
+                transaction.execute<{ course_id: string }>(
+                  sql`select distinct f.course_id from course_faculty f join courses c on c.id=f.course_id and c.tenant_id=f.tenant_id join permission_user_roles ur on ur.user_id=f.user_id and ur.tenant_id=f.tenant_id join permission_roles r on r.id=ur.role_id and r.tenant_id=f.tenant_id where f.user_id=${actor.userId} and f.tenant_id=${tenantId} and r.slug='trainer' and not c.is_archived`,
+                ),
+              );
+              req.user = { ...req.user, teachingCourseIds: rows.map((row) => row.course_id) };
+            }
             return lastValueFrom(next.handle());
           });
         }),

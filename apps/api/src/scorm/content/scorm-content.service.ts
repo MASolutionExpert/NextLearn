@@ -86,7 +86,7 @@ export class ScormContentService {
 
     if (
       currentUser.permissions.includes(PERMISSIONS.LEARNING_MODE_USE) ||
-      canUpdateCourseByAuthor(currentUser, previewLesson.authorId) ||
+      canUpdateCourseByAuthor(currentUser, previewLesson.authorId, previewLesson.courseId) ||
       (await this.scormRepository.hasPublicCoursePreviewAccess(lessonId, currentUser.userId))
     ) {
       return;

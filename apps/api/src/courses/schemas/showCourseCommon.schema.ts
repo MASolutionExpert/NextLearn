@@ -8,6 +8,7 @@ import { courseRepetitionSchema } from "src/course-repetition/course-repetition.
 import { coursesStatusOptions } from "./courseQuery";
 
 export const commonShowCourseSchema = Type.Object({
+  isCourseTrainer: Type.Optional(Type.Boolean()),
   isCourseOperator: Type.Optional(Type.Boolean()),
   learningState: Type.Optional(courseRepetitionSchema),
   isArchived: Type.Optional(Type.Boolean()),

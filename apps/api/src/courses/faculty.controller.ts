@@ -33,8 +33,7 @@ export class FacultyController {
   constructor(@Inject(DB) private readonly db: DatabasePg) {}
   private async check(id: string, user: CurrentUserType, kind: string) {
     if (kind !== "operators" && kind !== "faculty") throw new BadRequestException();
-    const operators = kind === "operators";
-    if (!operators && user.managedCourseIds?.includes(id)) return;
+    if (user.managedCourseIds?.includes(id)) return;
     const [row] = await this.db.execute(
       sql`select id from courses where id=${id} and tenant_id=${user.tenantId} and (author_id=${user.userId} or ${user.permissions.includes(PERMISSIONS.COURSE_UPDATE)})`,
     );

@@ -1,5 +1,3 @@
-import { useCurrentUser } from "~/api/queries";
-import { canUpdateCourseByAuthor } from "~/modules/Courses/context/CourseAccessProvider";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -94,22 +92,8 @@ export function Faculty({
   );
 }
 
-export function CourseTeam({
-  courseId,
-  authorId,
-  name,
-}: {
-  courseId: string;
-  authorId?: string;
-  name: string;
-}) {
+export function CourseTeam({ courseId, name }: { courseId: string; name: string }) {
   const { t } = useTranslation();
-  const { data: user } = useCurrentUser();
-  const manage = canUpdateCourseByAuthor({
-    authorId,
-    currentUserId: user?.id,
-    permissions: user?.permissions ?? [],
-  });
   return (
     <>
       <div data-testid="course-owner" className="flex flex-wrap gap-2 rounded-xl border p-4">
@@ -117,7 +101,7 @@ export function CourseTeam({
         <bdi>{name}</bdi>
       </div>
       <Faculty courseId={courseId} />
-      {manage && <Faculty courseId={courseId} operators />}
+      <Faculty courseId={courseId} operators />
     </>
   );
 }
