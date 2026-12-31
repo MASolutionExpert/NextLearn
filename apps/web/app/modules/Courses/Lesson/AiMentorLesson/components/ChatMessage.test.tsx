@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWith } from "~/utils/testUtils";
 
-import ChatMessage from "./ChatMessage";
+import LazyChatMessage from "./ChatMessage";
+import ChatMessage from "./ChatMessageContent";
 
 vi.mock("~/api/queries", () => ({
   useCurrentUserSuspense: vi.fn(() => ({
@@ -120,4 +121,12 @@ describe("ChatMessage", () => {
 
     expect(screen.getByTestId("math-message-content").querySelector(".katex")).toBeInTheDocument();
   });
+});
+
+it("loads the assistant renderer on demand", async () => {
+  renderWith().render(
+    <LazyChatMessage id="reply" role="assistant" aiName="Adam" content="Hello" />,
+  );
+  expect(await screen.findByText("Adam")).toBeInTheDocument();
+  expect(screen.getByText("Hello")).toBeInTheDocument();
 });

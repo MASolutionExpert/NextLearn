@@ -17,7 +17,7 @@ services:
       retries: 20
   cache:
     <<: *base
-    image: redis:8.0-M02-alpine3.20
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     command: ["redis-server","--appendonly","yes"]
     volumes: [cache:/data]
     healthcheck:
@@ -63,4 +63,5 @@ services:
 volumes:
   pg:
   cache:
+    name: ${NL_CACHE_VOLUME:-${COMPOSE_PROJECT_NAME}_cache}
   objects:

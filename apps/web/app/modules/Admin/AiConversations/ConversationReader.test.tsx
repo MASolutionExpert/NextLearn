@@ -209,9 +209,7 @@ describe("conversation details", () => {
     });
     expect(screen.getByRole("tabpanel", { name: "Conversation" })).toBeInTheDocument();
     expect(screen.queryByRole("tabpanel", { name: "Details" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Back to conversations" })).toHaveAttribute(
-      "href",
-      "/admin/ai-conversations?page=2",
-    );
+    expect(screen.getByRole("heading", { name: "Saved interview" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Back to conversations" })).not.toBeInTheDocument();
   });
 });
