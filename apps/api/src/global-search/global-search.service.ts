@@ -321,6 +321,7 @@ export class GlobalSearchService {
     if (hasPermission(currentUser.permissions, PERMISSIONS.COURSE_UPDATE_OWN)) {
       return this.globalSearchRepository.getCourseRows(matches, language, {
         authorId: currentUser.userId,
+        managedCourseIds: currentUser.managedCourseIds,
       });
     }
 
@@ -383,6 +384,7 @@ export class GlobalSearchService {
       return this.globalSearchRepository.getLessons(matches, language, searchQuery, {
         userId: currentUser.userId,
         access: GLOBAL_SEARCH_LESSON_ACCESS.OWN,
+        managedCourseIds: currentUser.managedCourseIds,
       });
     }
 

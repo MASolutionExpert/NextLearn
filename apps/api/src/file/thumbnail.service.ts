@@ -8,6 +8,8 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import {
+  COURSE_ENROLLMENT,
+  COURSE_STATUSES,
   ENTITY_TYPES,
   PERMISSIONS,
   VIDEO_EMBED_PROVIDERS,
@@ -295,7 +297,9 @@ export class ThumbnailService {
         isAssigned: sql<boolean>`CASE WHEN ${studentCourses.status} IS NOT NULL THEN TRUE ELSE FALSE END`,
         isFreemium: sql<boolean>`CASE WHEN ${chapters.isFreemium} THEN TRUE ELSE FALSE END`,
         courseAuthorId: courses.authorId,
-        chapterAuthorId: chapters.authorId,
+        courseId: courses.id,
+        courseStatus: courses.status,
+        archived: courses.isArchived,
       })
       .from(lessons)
       .leftJoin(chapters, eq(lessons.chapterId, chapters.id))
@@ -304,6 +308,7 @@ export class ThumbnailService {
         studentCourses,
         and(
           eq(studentCourses.courseId, chapters.courseId),
+          eq(studentCourses.status, COURSE_ENROLLMENT.ENROLLED),
           currentUserId ? eq(studentCourses.studentId, currentUserId) : sql`FALSE`,
         ),
       )
@@ -318,7 +323,8 @@ export class ThumbnailService {
       canUseOwnCourseAccess &&
         currentUserId &&
         (lessonAccess.courseAuthorId === currentUserId ||
-          lessonAccess.chapterAuthorId === currentUserId),
+          (lessonAccess.courseId &&
+            currentUser?.managedCourseIds?.includes(lessonAccess.courseId))),
     );
 
     const canManageCourseContent = hasPermission(
@@ -328,7 +334,14 @@ export class ThumbnailService {
 
     if (canManageCourseContent || isAuthor) return;
 
-    if (lessonAccess.isFreemium) return;
+    if (lessonAccess.courseId && currentUser?.teachingCourseIds?.includes(lessonAccess.courseId))
+      return;
+    if (
+      lessonAccess.isFreemium &&
+      !lessonAccess.archived &&
+      lessonAccess.courseStatus === COURSE_STATUSES.PUBLISHED
+    )
+      return;
 
     if (!lessonAccess.isAssigned) {
       throw new ForbiddenException("You are not allowed to access this lesson!");

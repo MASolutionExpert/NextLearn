@@ -6,7 +6,7 @@ import {
   type CanActivate,
   type ExecutionContext,
 } from "@nestjs/common";
-import { PERMISSIONS } from "@repo/shared";
+import { SYSTEM_ROLE_SLUGS, PERMISSIONS } from "@repo/shared";
 import { eq } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
@@ -26,7 +26,11 @@ export class ManagingTenantAdminGuard implements CanActivate {
 
     if (!user) throw new UnauthorizedException("auth.error.unauthenticated");
 
-    if (!hasPermission(user.permissions, PERMISSIONS.TENANT_MANAGE)) {
+    if (
+      user.isSupportMode ||
+      !user.roleSlugs?.includes(SYSTEM_ROLE_SLUGS.ADMIN) ||
+      !hasPermission(user.permissions, PERMISSIONS.TENANT_MANAGE)
+    ) {
       throw new ForbiddenException("auth.error.missingPermission");
     }
 

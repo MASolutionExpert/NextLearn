@@ -1,3 +1,4 @@
+import {optionalPublicGrants} from "src/common/permissions/role-boundaries";
 import { ForbiddenException } from "@nestjs/common";
 import {
   PERMISSIONS,
@@ -81,12 +82,7 @@ export function editableGrants(slug: SystemRoleSlug): PermissionKey[] {
   return [
     ...new Set([
       ...SYSTEM_ROLE_PERMISSIONS[slug],
-      PERMISSIONS.NEWS_READ_PUBLIC,
-      PERMISSIONS.ARTICLE_READ_PUBLIC,
-      PERMISSIONS.QA_READ_PUBLIC,
-      PERMISSIONS.CALENDAR_READ,
-      PERMISSIONS.FORUM_READ,
-      PERMISSIONS.ANNOUNCEMENT_READ,
+      ...optionalPublicGrants,
     ]),
   ].filter((key) => !protectedGrants.has(key));
 }

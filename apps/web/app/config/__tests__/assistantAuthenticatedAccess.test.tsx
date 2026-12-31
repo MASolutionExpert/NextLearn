@@ -52,6 +52,7 @@ function renderAssistant(path: string) {
         { path: "/assistant/:threadId?", Component: () => <div>Assistant workspace</div> },
       ],
     },
+    { path: "/", Component: () => <div>Home</div> },
     { path: "/auth/login", Component: () => <div>Sign in required</div> },
     { path: "/auth/mfa", Component: () => <div>MFA required</div> },
     { path: "/auth/change-password", Component: () => <div>Password update required</div> },
@@ -78,11 +79,23 @@ describe("Assistant authenticated route access", () => {
   it.each<{ name: string; permissions: PermissionKey[] }>([
     { name: "custom role without permissions", permissions: [] },
     { name: "learner", permissions: [PERMISSIONS.COURSE_READ] },
-    { name: "administrator", permissions: [PERMISSIONS.AI_THREAD_READ] },
-  ])("allows an authenticated $name to open their Assistant", async ({ permissions }) => {
+    { name: "thread reader", permissions: [PERMISSIONS.AI_THREAD_READ] },
+  ])("redirects $name without AI use permission", async ({ permissions }) => {
     session.user = {
       permissions,
       roleSlugs: ["custom"],
+      shouldVerifyMFA: false,
+      requiresPasswordChange: false,
+    } as CurrentUserResponse["data"];
+    renderAssistant("/assistant/saved-thread");
+    expect(await screen.findByText("Home")).toBeInTheDocument();
+    expect(screen.queryByText("Assistant workspace")).not.toBeInTheDocument();
+  });
+
+  it("allows an authorized administrator to open the Assistant", async () => {
+    session.user = {
+      permissions: [PERMISSIONS.AI_USE],
+      roleSlugs: ["admin"],
       shouldVerifyMFA: false,
       requiresPasswordChange: false,
     } as CurrentUserResponse["data"];

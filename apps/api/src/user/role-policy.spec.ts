@@ -70,13 +70,9 @@ describe("Tenant role boundaries", () => {
   });
   it("preserves the host controls and leaves course and user access read-only", () => {
     const grants = defaults[R.TRAINER];
+    expect(grants).not.toContain(P.USER_DIRECTORY_READ);
     expect(grants).toEqual(
-      expect.arrayContaining([
-        P.USER_DIRECTORY_READ,
-        P.COURSE_READ_ASSIGNED,
-        P.LIVE_TRAINING_START,
-        P.LIVE_TRAINING_END,
-      ]),
+      expect.arrayContaining([P.COURSE_READ_ASSIGNED, P.LIVE_TRAINING_START, P.LIVE_TRAINING_END]),
     );
     for (const p of [
       P.LIVE_TRAINING_UPDATE_OWN,

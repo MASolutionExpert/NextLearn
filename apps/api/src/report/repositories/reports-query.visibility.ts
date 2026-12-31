@@ -1,3 +1,4 @@
+import { managedReportCourse } from "./report-course-scope";
 import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { and, eq, exists, inArray, or, sql } from "drizzle-orm";
 
@@ -38,7 +39,7 @@ export function courseIsVisible(db: ReportQueryBuilder, scope: ReportsAccessScop
     eq(courses.isArchived, false),
     anyOf(
       allowedWhen(access.canReadOrganisation, () => sql`TRUE`),
-      allowedWhen(access.ownedCoursesOnly, () => eq(courses.authorId, access.userId)),
+      allowedWhen(access.ownedCoursesOnly, () => managedReportCourse(access)),
       allowedWhen(access.canReadManagedGroups, () =>
         exists(managedLearnerEnrolledInCourse(db, scope)),
       ),
@@ -155,7 +156,7 @@ function ownedCourseInPath(db: ReportQueryBuilder, { access }: ReportsAccessScop
       and(
         eq(learningPathCourses.tenantId, learningPaths.tenantId),
         eq(learningPathCourses.learningPathId, learningPaths.id),
-        eq(courses.authorId, access.userId),
+        managedReportCourse(access),
         eq(courses.isArchived, false),
       ),
     );
@@ -174,7 +175,7 @@ function enrollmentInOwnedCourse(db: ReportQueryBuilder, { access }: ReportsAcce
         eq(studentCourses.tenantId, users.tenantId),
         eq(studentCourses.studentId, users.id),
         eq(studentCourses.status, "enrolled"),
-        eq(courses.authorId, access.userId),
+        managedReportCourse(access),
         eq(courses.isArchived, false),
       ),
     );
@@ -199,7 +200,7 @@ function visibleActiveEnrollment(db: ReportQueryBuilder, scope: ReportsAccessSco
         anyOf(
           allowedWhen(access.canReadOrganisation, () => sql`TRUE`),
           allowedWhen(access.canReadManagedGroups, () => exists(managedGroupMembership(db, scope))),
-          allowedWhen(access.ownedCoursesOnly, () => eq(courses.authorId, access.userId)),
+          allowedWhen(access.ownedCoursesOnly, () => managedReportCourse(access)),
         ),
       ),
     );

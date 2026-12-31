@@ -1,3 +1,4 @@
+import { managedReportCourse } from "./report-course-scope";
 import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { and, eq, exists, inArray, isNull, or, sql } from "drizzle-orm";
 
@@ -96,7 +97,7 @@ export function buildAccessibleReferences(db: DatabasePg, access: ReportsAccess)
       and(
         eq(studentCourses.tenantId, access.tenantId),
         eq(studentCourses.status, "enrolled"),
-        eq(courses.authorId, access.userId),
+        managedReportCourse(access),
         eq(courses.isArchived, false),
       ),
     );
@@ -124,7 +125,7 @@ export function buildAccessibleReferences(db: DatabasePg, access: ReportsAccess)
         eq(courses.isArchived, false),
         or(
           allowed(access.canReadOrganisation),
-          access.ownedCoursesOnly ? eq(courses.authorId, access.userId) : sql`FALSE`,
+          access.ownedCoursesOnly ? managedReportCourse(access) : sql`FALSE`,
           access.canReadManagedGroups ? inArray(courses.id, managerCourseEnrollment) : sql`FALSE`,
         ),
       ),
@@ -151,7 +152,7 @@ export function buildAccessibleReferences(db: DatabasePg, access: ReportsAccess)
     .where(
       and(
         eq(learningPathCourses.tenantId, access.tenantId),
-        eq(courses.authorId, access.userId),
+        managedReportCourse(access),
         eq(courses.isArchived, false),
       ),
     );
@@ -220,7 +221,7 @@ export function buildAccessibleReferences(db: DatabasePg, access: ReportsAccess)
           access.canReadManagedGroups
             ? inArray(studentCourses.studentId, managedLearners)
             : sql`FALSE`,
-          access.ownedCoursesOnly ? eq(courses.authorId, access.userId) : sql`FALSE`,
+          access.ownedCoursesOnly ? managedReportCourse(access) : sql`FALSE`,
         ),
       ),
     );

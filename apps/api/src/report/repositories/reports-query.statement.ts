@@ -1,3 +1,4 @@
+import { managedReportCourse } from "./report-course-scope";
 import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { sql } from "drizzle-orm";
 
@@ -84,9 +85,7 @@ function buildLearnerPopulationCte(context: ReportStatementContext): SQL {
                   SELECT 1 FROM scoped_enrollments own_enrollment
                   JOIN courses own_course ON own_course.tenant_id = own_enrollment.tenant_id
                     AND own_course.id = own_enrollment.course_id
-                  WHERE own_enrollment.student_id = u.id AND own_course.author_id = ${
-                    context.access.userId
-                  }
+                  WHERE own_enrollment.student_id = u.id AND ${managedReportCourse(context.access, sql`own_course.id`, sql`own_course.author_id`)}
                 ))
               )
               ${

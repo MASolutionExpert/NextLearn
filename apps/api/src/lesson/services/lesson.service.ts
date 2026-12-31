@@ -175,7 +175,10 @@ export class LessonService {
         (Boolean(ownEnrollment) &&
           hasAnyPermission(currentUser.permissions, [PERMISSIONS.LEARNING_PROGRESS_UPDATE])) ||
         (hasAnyPermission(currentUser.permissions, [PERMISSIONS.COURSE_UPDATE_OWN]) &&
-          authorizedLesson?.authorId === currentUser.userId);
+          (authorizedLesson?.authorId === currentUser.userId ||
+            !!(
+              authorizedLesson && currentUser.managedCourseIds?.includes(authorizedLesson.courseId)
+            )));
 
       isManagerPreview = !!authorizedLesson && !hasBroaderCourseAccess;
 

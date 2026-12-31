@@ -1,3 +1,4 @@
+import { managedReportCourse } from "./report-course-scope";
 import { ForbiddenException, Inject, Injectable } from "@nestjs/common";
 import { PERMISSIONS } from "@repo/shared";
 import { and, asc, eq, exists, inArray, or, sql } from "drizzle-orm";
@@ -138,7 +139,7 @@ export class ReportsQueryScopeRepository {
           eq(groupUsers.tenantId, access.tenantId),
           eq(groupUsers.groupId, groups.id),
           eq(studentCourses.status, "enrolled"),
-          eq(courses.authorId, access.userId),
+          managedReportCourse(access),
           eq(courses.isArchived, false),
         ),
       );
@@ -190,7 +191,7 @@ export class ReportsQueryScopeRepository {
         hash: sql<string>`MD5(COALESCE(STRING_AGG(${courses.id}::text, ',' ORDER BY ${courses.id}::text), ''))`,
       })
       .from(courses)
-      .where(and(eq(courses.tenantId, access.tenantId), eq(courses.authorId, access.userId)));
+      .where(and(eq(courses.tenantId, access.tenantId), managedReportCourse(access)));
 
     return row?.hash ?? "";
   }
@@ -216,7 +217,7 @@ export class ReportsQueryScopeRepository {
         and(
           eq(studentCourses.tenantId, access.tenantId),
           eq(studentCourses.status, "enrolled"),
-          eq(courses.authorId, access.userId),
+          managedReportCourse(access),
           eq(courses.isArchived, false),
           sql`${users.deletedAt} IS NULL`,
         ),

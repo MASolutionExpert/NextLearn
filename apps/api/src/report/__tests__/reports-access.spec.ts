@@ -13,6 +13,13 @@ const actor = (permissions: string[]): CurrentUserType => ({
 });
 
 describe("reports access", () => {
+  it("does not turn a revoked own-course grant into organisation-wide access", () => {
+    expect(getReportsAccess(actor([PERMISSIONS.REPORT_READ]))).toMatchObject({
+      canReadOrganisation: false,
+      ownedCoursesOnly: false,
+      canManageShared: false,
+    });
+  });
   it("keeps creator reports limited to owned courses unless broad course update is granted", () => {
     expect(
       getReportsAccess(actor([PERMISSIONS.REPORT_READ, PERMISSIONS.COURSE_UPDATE_OWN])),

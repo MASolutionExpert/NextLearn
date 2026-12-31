@@ -18,6 +18,25 @@ const liveTraining = {
 } as unknown as LiveTrainingDetails;
 
 describe("deriveLiveTrainingUiActions", () => {
+  it("keeps a trainer host on teaching actions only and honors revoked controls", () => {
+    const host = { ...liveTraining, hostIds: ["trainer"] };
+    const actions = deriveLiveTrainingUiActions({
+      liveTraining: host,
+      currentUserId: "trainer",
+      permissions: [PERMISSIONS.LIVE_TRAINING_READ, PERMISSIONS.LIVE_TRAINING_START],
+    });
+    expect(actions.canShowEdit).toBe(false);
+    expect(actions.canShowStart).toBe(true);
+    expect(actions.canManagePeople).toBe(false);
+    expect(actions.canEditMaterials).toBe(true);
+    expect(
+      deriveLiveTrainingUiActions({
+        liveTraining: host,
+        currentUserId: "trainer",
+        permissions: [PERMISSIONS.LIVE_TRAINING_READ],
+      }).canShowStart,
+    ).toBe(false);
+  });
   it("blocks editing while a session is waiting or active", () => {
     const actions = deriveLiveTrainingUiActions({
       liveTraining: {

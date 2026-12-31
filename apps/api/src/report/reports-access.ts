@@ -21,14 +21,15 @@ export function getReportsAccess(actor: CurrentUserType): ReportsAccess {
   const hasCourseUpdate = hasPermission(actor.permissions, PERMISSIONS.COURSE_UPDATE);
   const hasCourseUpdateOwn = hasPermission(actor.permissions, PERMISSIONS.COURSE_UPDATE_OWN);
   const ownedCoursesOnly = hasReportRead && hasCourseUpdateOwn && !hasCourseUpdate;
+  const organisation = hasReportRead && hasCourseUpdate;
 
   return {
     tenantId: actor.tenantId,
     userId: actor.userId,
-    canReadOrganisation: hasReportRead && !ownedCoursesOnly,
+    canReadOrganisation: organisation,
     canReadManagedGroups: hasManagedResults,
     ownedCoursesOnly,
-    canManageShared: hasReportRead && (!hasCourseUpdateOwn || hasCourseUpdate),
+    canManageShared: organisation,
   };
 }
 

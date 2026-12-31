@@ -1,13 +1,14 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { COURSE_ENROLLMENT, PERMISSIONS } from "@repo/shared";
-import { or, inArray, and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
 import {
   getGroupManagerLearnerScopeCondition,
   shouldApplyGroupManagerScope,
 } from "src/common/permissions/group-manager-scope.utils";
-import { hasPermission } from "src/common/permissions/permission.utils";
+import { assertCanReadReports } from "../reports-access";
+import { managedReportCourse } from "./report-course-scope";
 import { currentLearningState } from "src/course-repetition/course-learning-state.sql";
 import { LocalizationService } from "src/localization/localization.service";
 import {
@@ -52,20 +53,8 @@ export class ReportRepository {
       courseId ? eq(studentCourses.courseId, courseId) : undefined,
     ];
 
-    const canViewOnlyCreatedCourses = hasPermission(
-      currentUser.permissions,
-      PERMISSIONS.COURSE_UPDATE_OWN,
-    );
-
-    if (canViewOnlyCreatedCourses) {
-      conditions.push(
-        or(
-          eq(courses.authorId, currentUser.userId),
-          inArray(courses.id, currentUser.managedCourseIds ?? []),
-        ) ?? sql`false`,
-      );
-    }
-
+    const access = assertCanReadReports(currentUser);
+    if (access.ownedCoursesOnly) conditions.push(managedReportCourse(access));
     const managerScopeCondition = getGroupManagerLearnerScopeCondition(
       currentUser,
       studentCourses.studentId,

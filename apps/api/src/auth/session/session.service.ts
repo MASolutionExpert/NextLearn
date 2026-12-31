@@ -1,3 +1,4 @@
+import { boundedGrants } from "src/common/permissions/role-boundaries";
 import { applyAiPolicy } from "src/common/permissions/ai-access";
 import {
   BadRequestException,
@@ -108,7 +109,10 @@ export class SessionService {
     if (policy.required && !claims.mfaVerified && !allowMfa)
       throw new ForbiddenException(AUTH_ERROR_KEYS.MFA_REQUIRED);
 
-    return applyAiPolicy(claims);
+    return applyAiPolicy({
+      ...claims,
+      permissions: boundedGrants(claims.roleSlugs, claims.permissions),
+    });
   }
 
   /**
@@ -364,7 +368,10 @@ export class SessionService {
         redirectUrl: claims.returnUrl,
       });
 
-    return applyAiPolicy(claims);
+    return applyAiPolicy({
+      ...claims,
+      permissions: boundedGrants(claims.roleSlugs, claims.permissions),
+    });
   }
 
   private parseSupportAssurance(storedAssurance: string): SupportMfaAssurance {

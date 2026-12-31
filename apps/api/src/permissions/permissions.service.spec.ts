@@ -15,9 +15,9 @@ describe("PermissionsService current catalog", () => {
         .mockReturnValueOnce(query([{ roleSlug: "custom-role" }]))
         .mockReturnValueOnce(
           query([
-            { permission: "assistant.use" },
-            { permission: PERMISSIONS.COURSE_READ },
-            { permission: PERMISSIONS.COURSE_READ },
+            { roleSlug: "custom-role", permission: "assistant.use" },
+            { roleSlug: "custom-role", permission: PERMISSIONS.COURSE_READ },
+            { roleSlug: "custom-role", permission: PERMISSIONS.COURSE_READ },
           ]),
         ),
     };

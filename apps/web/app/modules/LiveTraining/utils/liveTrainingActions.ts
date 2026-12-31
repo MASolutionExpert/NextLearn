@@ -59,7 +59,11 @@ export const deriveLiveTrainingUiActions = ({
   const hasOpenSession =
     currentSession?.status === LIVE_TRAINING_SESSION_STATUSES.WAITING ||
     currentSession?.status === LIVE_TRAINING_SESSION_STATUSES.ACTIVE;
-  const canEditDetails = (canUpdateAny || canUpdateOwn || isHost) && !hasOpenSession;
+  const canEditDetails =
+    (canUpdateAny ||
+      canUpdateOwn ||
+      (isHost && hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_UPDATE_OWN))) &&
+    !hasOpenSession;
   const isJoinable =
     liveTraining.deliveryType === LIVE_TRAINING_DELIVERY_TYPES.ONLINE &&
     hasOpenSession &&
@@ -69,13 +73,13 @@ export const deriveLiveTrainingUiActions = ({
     canShowEdit: canEditDetails,
     canShowDelete: (canDeleteAny || canDeleteOwn) && !hasOpenSession,
     canShowStart:
-      (hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_START) || hasHostRole) &&
+      hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_START) &&
       canManageSession &&
       canStartFromStatus &&
       !hasOpenSession,
     canShowJoin: hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_JOIN) && isJoinable,
     canShowFinish:
-      (hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_END) || hasHostRole) &&
+      hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_END) &&
       canManageSession &&
       (isActiveSession || hasOpenSession),
     canShowStatistics: hasPermission(permissions, PERMISSIONS.LIVE_TRAINING_STATISTICS),

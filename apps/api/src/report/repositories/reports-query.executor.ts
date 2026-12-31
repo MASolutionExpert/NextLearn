@@ -1,3 +1,4 @@
+import { managedReportCourse } from "./report-course-scope";
 import { COURSE_STATUSES } from "@repo/shared";
 import { and, count, eq, exists, inArray, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
@@ -290,7 +291,7 @@ function getPathPopulationSql(
         eq(studentCourses.tenantId, scopedPaths.tenantId),
         eq(studentCourses.studentId, scopedPaths.studentId),
         eq(studentCourses.status, "enrolled"),
-        eq(courses.authorId, access.userId),
+        managedReportCourse(access),
         eq(courses.isArchived, false),
       ),
     );

@@ -297,7 +297,10 @@ export class HybridSearchRepository {
     if (type === SEARCH_ENTITY_TYPES.COURSE) {
       const scope = [sql`false`];
       if (can(PERMISSIONS.COURSE_UPDATE)) scope.push(sql`true`);
-      if (can(PERMISSIONS.COURSE_UPDATE_OWN)) scope.push(sql`e.author_id = ${actor.userId}`);
+      if (can(PERMISSIONS.COURSE_UPDATE_OWN))
+        scope.push(
+          sql`(e.author_id = ${actor.userId} OR ${actor.managedCourseIds?.length ? sql`e.id IN ${actor.managedCourseIds}` : sql`false`})`,
+        );
       if (can(PERMISSIONS.COURSE_READ))
         scope.push(sql`(e.status = 'published' AND e.is_archived = false)`);
       if (can(PERMISSIONS.COURSE_READ_ASSIGNED))
@@ -345,7 +348,8 @@ export class HybridSearchRepository {
       let scope: SQL = sql`EXISTS (SELECT 1 FROM student_courses sc WHERE sc.course_id = e.id
         AND sc.student_id = ${actor.userId} AND sc.status = ${COURSE_ENROLLMENT.ENROLLED})`;
       if (can(PERMISSIONS.COURSE_UPDATE)) scope = sql`true`;
-      else if (can(PERMISSIONS.COURSE_UPDATE_OWN)) scope = sql`e.author_id = ${actor.userId}`;
+      else if (can(PERMISSIONS.COURSE_UPDATE_OWN))
+        scope = sql`(e.author_id = ${actor.userId} OR ${actor.managedCourseIds?.length ? sql`e.id IN ${actor.managedCourseIds}` : sql`false`})`;
       return sql`EXISTS (SELECT 1 FROM lessons l JOIN chapters ch ON ch.id = l.chapter_id
         JOIN courses e ON e.id = ch.course_id WHERE l.id = s.entity_id AND ${scope}
           AND s.language = ANY(e.available_locales))`;

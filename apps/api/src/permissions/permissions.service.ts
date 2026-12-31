@@ -1,6 +1,6 @@
 import { aiAdmin, restrictedAi, withoutAi } from "src/common/permissions/ai-access";
 import { Injectable, Inject } from "@nestjs/common";
-import { SYSTEM_ROLE_SLUGS, PERMISSIONS } from "@repo/shared";
+import { boundedGrants } from "src/common/permissions/role-boundaries";
 import { and, eq, notExists } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
@@ -75,6 +75,7 @@ export class PermissionsService {
     const permissionRows = await dbInstance
       .select({
         permission: permissionRuleSetPermissions.permission,
+        roleSlug: permissionRoles.slug,
       })
       .from(permissionUserRoles)
       .innerJoin(
@@ -102,18 +103,18 @@ export class PermissionsService {
 
     const roleSlugs = Array.from(new Set(roleRows.map((row) => row.roleSlug)));
 
-    const directoryAllowed =
-      roleSlugs.includes(SYSTEM_ROLE_SLUGS.ADMIN) ||
-      roleSlugs.includes(SYSTEM_ROLE_SLUGS.CONTENT_CREATOR);
     const permissions = Array.from(
       new Set(
-        permissionRows
-          .filter((row) => directoryAllowed || row.permission !== PERMISSIONS.USER_DIRECTORY_READ)
-          .map((row) => row.permission as PermissionKey)
-          .filter((permission) => Object.values(PERMISSIONS).includes(permission)),
+        roleSlugs.flatMap((role) =>
+          boundedGrants(
+            [role],
+            permissionRows
+              .filter((row) => row.roleSlug === role)
+              .map((row) => row.permission as PermissionKey),
+          ),
+        ),
       ),
     );
-
     return {
       roleSlugs,
       permissions:

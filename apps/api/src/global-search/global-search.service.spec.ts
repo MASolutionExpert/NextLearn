@@ -40,12 +40,30 @@ describe("global search modes", () => {
     embeddings as unknown as SemanticSearchEmbeddingService,
   );
 
+  const previousPolicy = process.env.NEXTLEARN_AI_ACCESS;
+  afterEach(() => {
+    if (previousPolicy === undefined) delete process.env.NEXTLEARN_AI_ACCESS;
+    else process.env.NEXTLEARN_AI_ACCESS = previousPolicy;
+  });
   beforeEach(() => {
+    process.env.NEXTLEARN_AI_ACCESS = "roles";
     jest.clearAllMocks();
     embeddings.embedQuery.mockResolvedValue(queryEmbedding);
     hybrid.hasCurrentChunks.mockResolvedValue(true);
   });
 
+  it("uses only keywords for a non-admin when AI is restricted", async () => {
+    delete process.env.NEXTLEARN_AI_ACCESS;
+    const result = await service.search(
+      "private course",
+      SUPPORTED_LANGUAGES.EN,
+      { ...actor, roleSlugs: ["content_creator"], permissions: [PERMISSIONS.AI_USE] },
+      GLOBAL_SEARCH_MODES.HYBRID,
+    );
+    expect(result.searchMode).toBe(GLOBAL_SEARCH_MODES.KEYWORD);
+    expect(embeddings.embedQuery).not.toHaveBeenCalled();
+    expect(hybrid.findSemanticMatches).not.toHaveBeenCalled();
+  });
   it("keeps keyword searches free of embedding calls", async () => {
     const response = await service.search("policy", SUPPORTED_LANGUAGES.EN, actor);
     expect(embeddings.embedQuery).not.toHaveBeenCalled();

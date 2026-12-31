@@ -96,6 +96,7 @@ export class GlobalSearchRepository {
     language: SupportedLanguages,
     options: {
       authorId?: UUIDType;
+      managedCourseIds?: string[];
       enrolledStudentId?: UUIDType;
       publishedOnly?: boolean;
       excludeArchived?: boolean;
@@ -131,7 +132,12 @@ export class GlobalSearchRepository {
     const rows = await query.where(
       and(
         inArray(courses.id, ids),
-        options.authorId ? eq(courses.authorId, options.authorId) : undefined,
+        options.authorId
+          ? or(
+              eq(courses.authorId, options.authorId),
+              inArray(courses.id, options.managedCourseIds ?? []),
+            )
+          : undefined,
         options.learnerVisibleOnly
           ? and(
               inArray(courses.status, [COURSE_STATUSES.PUBLISHED, COURSE_STATUSES.PRIVATE]),
@@ -248,7 +254,7 @@ export class GlobalSearchRepository {
     matches: MatchRow[],
     language: SupportedLanguages,
     searchQuery: string,
-    options: { userId: UUIDType; access: GlobalSearchLessonAccess },
+    options: { userId: UUIDType; managedCourseIds?: string[]; access: GlobalSearchLessonAccess },
   ) {
     const ids = this.matchIds(matches);
     if (ids.length === 0) return [];
@@ -437,11 +443,15 @@ export class GlobalSearchRepository {
 
   private getLessonAccessCondition(options: {
     userId: UUIDType;
+    managedCourseIds?: string[];
     access: GlobalSearchLessonAccess;
   }) {
     if (options.access === GLOBAL_SEARCH_LESSON_ACCESS.ALL) return undefined;
     if (options.access === GLOBAL_SEARCH_LESSON_ACCESS.OWN) {
-      return eq(courses.authorId, options.userId);
+      return or(
+        eq(courses.authorId, options.userId),
+        inArray(courses.id, options.managedCourseIds ?? []),
+      );
     }
 
     return and(

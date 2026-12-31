@@ -1,3 +1,4 @@
+import { managedReportCourse } from "./report-course-scope";
 import { and, asc, desc, eq, exists, inArray, or, sql } from "drizzle-orm";
 
 import { currentLearningState } from "src/course-repetition/course-learning-state.sql";
@@ -58,7 +59,7 @@ function buildScopedEnrollments({ db, query, access, managedGroupIds }: ReportQu
     : sql`TRUE`;
   const accessScope = or(
     access.canReadOrganisation ? sql`TRUE` : sql`FALSE`,
-    access.ownedCoursesOnly ? eq(courses.authorId, access.userId) : sql`FALSE`,
+    access.ownedCoursesOnly ? managedReportCourse(access) : sql`FALSE`,
     access.canReadManagedGroups ? exists(managerGroupMembership) : sql`FALSE`,
   );
 

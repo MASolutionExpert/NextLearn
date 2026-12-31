@@ -1,3 +1,4 @@
+import { boundedGrants } from "src/common/permissions/role-boundaries";
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import {
   SYSTEM_ROLE_PERMISSIONS,
@@ -97,14 +98,15 @@ export class UserAccessService {
     const roleRows = await this.userRoleRepository.findUserRoleSlugs(userId, dbInstance);
     const permissionRows = await this.userRoleRepository.findUserPermissions(userId, dbInstance);
 
+    const roleSlugs = this.sortRoleSlugs([...new Set(roleRows.map(({ roleSlug }) => roleSlug))]);
     return {
-      roleSlugs: this.sortRoleSlugs([...new Set(roleRows.map(({ roleSlug }) => roleSlug))]),
-      permissions: [
-        ...new Set(permissionRows.map(({ permission }) => permission as PermissionKey)),
-      ],
+      roleSlugs,
+      permissions: boundedGrants(
+        roleSlugs,
+        permissionRows.map(({ permission }) => permission as PermissionKey),
+      ),
     };
   }
-
   sortRoleSlugs(roleSlugs: string[]): string[] {
     return [...roleSlugs].sort((left, right) => {
       const leftPriority = SYSTEM_ROLE_PRIORITY[left] ?? Number.MAX_SAFE_INTEGER;
