@@ -19,6 +19,8 @@ export type ScormContentAccessScope = Pick<
 
 export type ScormContentGrantInput = Omit<ScormContentGrant, "expiresAt">;
 
-export type ScormContentRequest = Request & { scormGrant: ScormContentGrant };
+export type ScormContentRequest = Request<{ token: string }> & { scormGrant: ScormContentGrant };
 
-export type ScormContentGrantRequest = Request & { scormGrant?: ScormContentGrant };
+export type ScormContentGrantRequest = Request<{ token: string }> & {
+  scormGrant?: ScormContentGrant;
+};

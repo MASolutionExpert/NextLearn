@@ -217,7 +217,7 @@ export class StripeService {
     const client = await this.getClient();
 
     const promotionCodes = await client.promotionCodes
-      .list({ limit: STRIPE_LIST_PAGE_SIZE })
+      .list({ limit: STRIPE_LIST_PAGE_SIZE, expand: ["data.promotion.coupon.applies_to"] })
       .autoPagingToArray({ limit: MAX_LISTED_PROMOTION_CODES });
 
     const mappedCodes = promotionCodes.map(this.promotionCodeToCamelCase);
@@ -243,7 +243,7 @@ export class StripeService {
   async getPromotionCode(id: string) {
     const client = await this.getClient();
     const promotionCode = await client.promotionCodes.retrieve(id, {
-      expand: ["coupon.applies_to"],
+      expand: ["promotion.coupon.applies_to"],
     });
 
     return this.promotionCodeToCamelCase(promotionCode);
@@ -275,7 +275,7 @@ export class StripeService {
       const stripeExpiresAt = Math.floor(new Date(expiresAt as string).getTime() / 1000);
 
       await client.promotionCodes.create({
-        coupon: coupon.id,
+        promotion: { type: "coupon", coupon: coupon.id },
         code,
         expires_at: expiresAt ? stripeExpiresAt : undefined,
         max_redemptions: maxRedemptions,
@@ -306,10 +306,10 @@ export class StripeService {
     }
 
     try {
-      const promoCode = await client.promotionCodes.update(
-        promotionCode.id,
-        updatePromotionCodeData,
-      );
+      const promoCode = await client.promotionCodes.update(promotionCode.id, {
+        ...updatePromotionCodeData,
+        expand: ["promotion.coupon.applies_to"],
+      });
       await this.clearPromotionCodesCache();
       return this.promotionCodeToCamelCase(promoCode);
     } catch (error) {
@@ -320,32 +320,39 @@ export class StripeService {
     }
   }
 
-  promotionCodeToCamelCase(promotionCode: any): PromotionCode {
+  promotionCodeToCamelCase(promotionCode: Stripe.PromotionCode): PromotionCode {
+    const coupon = promotionCode.promotion.coupon;
+    if (!coupon || typeof coupon === "string") {
+      throw new InternalServerErrorException("Expected an expanded promotion coupon");
+    }
     return {
       id: promotionCode.id,
       active: promotionCode.active,
       code: promotionCode.code,
       coupon: {
-        id: promotionCode.coupon.id,
-        amountOff: promotionCode.coupon.amount_off,
-        percentOff: promotionCode.coupon.percent_off,
-        created: promotionCode.coupon.created,
-        currency: promotionCode.coupon.currency,
-        duration: promotionCode.coupon.duration,
-        durationInMonths: promotionCode.coupon.duration_in_months,
-        maxRedemptions: promotionCode.coupon.max_redemptions,
-        metadata: promotionCode.coupon.metadata,
-        name: promotionCode.coupon.name,
-        redeemBy: promotionCode.coupon.redeem_by,
-        timesRedeemed: promotionCode.coupon.times_redeemed,
-        valid: promotionCode.coupon.valid,
-        appliesTo: promotionCode?.coupon?.applies_to?.products ?? [],
+        id: coupon.id,
+        amountOff: coupon.amount_off,
+        percentOff: coupon.percent_off,
+        created: coupon.created,
+        currency: coupon.currency,
+        duration: coupon.duration,
+        durationInMonths: coupon.duration_in_months,
+        maxRedemptions: coupon.max_redemptions,
+        metadata: coupon.metadata ?? {},
+        name: coupon.name,
+        redeemBy: coupon.redeem_by,
+        timesRedeemed: coupon.times_redeemed,
+        valid: coupon.valid,
+        appliesTo: coupon.applies_to?.products ?? [],
       },
       created: promotionCode.created,
-      customer: promotionCode.customer,
+      customer:
+        typeof promotionCode.customer === "string"
+          ? promotionCode.customer
+          : promotionCode.customer?.id ?? null,
       expiresAt: promotionCode.expires_at,
       maxRedemptions: promotionCode.max_redemptions,
-      metadata: promotionCode.metadata,
+      metadata: promotionCode.metadata ?? {},
       restrictions: {
         firstTimeTransaction: promotionCode.restrictions.first_time_transaction,
         minimumAmount: promotionCode.restrictions.minimum_amount,

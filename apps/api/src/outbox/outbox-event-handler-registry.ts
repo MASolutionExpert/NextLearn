@@ -37,7 +37,7 @@ export class OutboxEventHandlerRegistry {
       const eventClasses: OutboxEventClass[] | undefined =
         metatype && Reflect.getMetadata(OUTBOX_EVENTS_HANDLER_METADATA, metatype);
 
-      if (!eventClasses || !instance) continue;
+      if (!metatype || !eventClasses || !instance) continue;
 
       const handler = instance as OutboxEventsHandlerOf<object>;
 

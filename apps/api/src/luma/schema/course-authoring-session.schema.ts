@@ -19,17 +19,21 @@ const nullableString = Type.Union([Type.String(), Type.Null()]);
 export const authoringTaskFailureSchema = Type.Object(
   {
     code: Type.String(),
-    category: Type.Union(
-      ["generation", "evidence", "author_decision", "provider", "configuration", "internal"].map(
-        (value) => Type.Literal(value),
-      ),
-    ),
+    category: Type.Union([
+      Type.Literal("generation"),
+      Type.Literal("evidence"),
+      Type.Literal("author_decision"),
+      Type.Literal("provider"),
+      Type.Literal("configuration"),
+      Type.Literal("internal"),
+    ]),
     stage: Type.String(),
-    recoveryAction: Type.Union(
-      ["retry_failed_parts", "answer_question", "retry_provider", "service_fix"].map((value) =>
-        Type.Literal(value),
-      ),
-    ),
+    recoveryAction: Type.Union([
+      Type.Literal("retry_failed_parts"),
+      Type.Literal("answer_question"),
+      Type.Literal("retry_provider"),
+      Type.Literal("service_fix"),
+    ]),
     retryable: Type.Boolean(),
     affectedChapterIds: Type.Array(UUIDSchema),
     affectedLessonIds: Type.Array(UUIDSchema),

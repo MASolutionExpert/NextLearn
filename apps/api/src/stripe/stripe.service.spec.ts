@@ -30,6 +30,30 @@ describe("StripeService archived course checkout", () => {
     return { service, select, getClient, paymentIntentCreate, checkoutCreate };
   };
 
+  it("maps expanded coupons and customer IDs to the existing promotion response", () => {
+    const { service } = createService({ isArchived: false });
+    const data = {
+      id: "promo",
+      customer: { id: customerId },
+      promotion: {
+        type: "coupon",
+        coupon: { id: "discount", percent_off: 15, applies_to: { products: ["product"] } },
+      },
+      restrictions: { first_time_transaction: true },
+    } as unknown as Stripe.PromotionCode;
+    expect(service.promotionCodeToCamelCase(data)).toMatchObject({
+      customer: customerId,
+      coupon: { id: "discount", percentOff: 15, appliesTo: ["product"] },
+      restrictions: { firstTimeTransaction: true },
+    });
+    expect(() =>
+      service.promotionCodeToCamelCase({
+        ...data,
+        promotion: { type: "coupon", coupon: "discount" },
+      }),
+    ).toThrow("Expected an expanded promotion coupon");
+  });
+
   const operations = [
     {
       name: "payment intent",

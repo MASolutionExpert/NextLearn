@@ -19,6 +19,8 @@ for sdk in content-marketplace-sdk guide-sdk competencies-sdk phishing-simulatio
   fi
 done
 mv "$work/deps/node_modules" "$work/api/"
+# Drop the duplicate source and build tree before Docker stages the runtime layers.
+rm -rf -- "$work/deps"
 cp -a apps/api/{package.json,version.json,dist} "$work/api/"
 # Only ship runtime code and the guarded first-admin entry point.
 test -s "$work/api/dist/scripts/bootstrap-nextlearn.js"

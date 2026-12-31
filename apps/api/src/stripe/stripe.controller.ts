@@ -1,8 +1,4 @@
-import {
-  InjectStripeClient,
-  InjectStripeModuleConfig,
-  StripeModuleConfig,
-} from "@golevelup/nestjs-stripe";
+import { InjectStripeClient } from "@golevelup/nestjs-stripe";
 import { Controller, Post, Query, Headers, Req, Get, Patch, Param, Body } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { PERMISSIONS } from "@repo/shared";
@@ -39,18 +35,12 @@ interface RequestWithRawBody extends Request {
 
 @Controller("stripe")
 export class StripeController {
-  private readonly requestBodyProperty: string;
-
   constructor(
-    @InjectStripeModuleConfig()
-    config: StripeModuleConfig,
     @InjectStripeClient() private readonly stripeClient: Stripe,
     private readonly configService: ConfigService,
     private readonly stripeService: StripeService,
     private readonly stripeWebhookHandler: StripeWebhookHandler,
-  ) {
-    this.requestBodyProperty = config.webhookConfig?.requestBodyProperty || "body";
-  }
+  ) {}
 
   @Post()
   @RequirePermission(PERMISSIONS.BILLING_CHECKOUT)

@@ -23,7 +23,7 @@ type TenantTransaction = PgTransaction<PostgresJsQueryResultHKT, TenantSchema, T
 /**
  * Executes Drizzle's lazy prepared queries inside a short tenant transaction.
  *
- * This uses Drizzle's internal PgSession boundary because Drizzle 0.31 has no
+ * This uses Drizzle's internal PgSession boundary because there is no
  * supported global execution middleware. Query builders remain untouched; only
  * the final prepared-query execution is made tenant-aware.
  */
@@ -39,7 +39,7 @@ class TenantAwarePreparedQuery<T extends PreparedQueryConfig> extends PgPrepared
     },
     private readonly runInTransaction: <R>(callback: () => Promise<R>) => Promise<R>,
   ) {
-    super(args.query);
+    super(args.query, undefined, undefined);
   }
 
   execute(placeholderValues: Record<string, unknown> = {}): Promise<T["execute"]> {

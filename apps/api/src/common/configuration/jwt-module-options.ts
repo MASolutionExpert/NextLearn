@@ -1,6 +1,6 @@
 import { ConfigService } from "@nestjs/config";
 
-import type { JwtModuleAsyncOptions } from "@nestjs/jwt";
+import type { JwtModuleAsyncOptions, JwtSignOptions } from "@nestjs/jwt";
 
 /** JWT module setup shared by every Nest context of the API, including queue sandboxes. */
 export const jwtModuleOptions: JwtModuleAsyncOptions = {
@@ -8,7 +8,7 @@ export const jwtModuleOptions: JwtModuleAsyncOptions = {
     return {
       secret: configService.getOrThrow<string>("jwt.secret"),
       signOptions: {
-        expiresIn: configService.get<string>("jwt.expirationTime"),
+        expiresIn: configService.get<JwtSignOptions["expiresIn"]>("jwt.expirationTime"),
       },
     };
   },

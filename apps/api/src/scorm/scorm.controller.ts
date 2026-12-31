@@ -592,7 +592,7 @@ export class ScormController {
     });
   }
 
-  @Get("content/:packageId/*")
+  @Get("content/:packageId/{*path}")
   @RequirePermission(PERMISSIONS.COURSE_READ)
   @Validate({
     request: [{ type: "param", name: "packageId", schema: UUIDSchema }],

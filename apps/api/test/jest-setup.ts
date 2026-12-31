@@ -1,4 +1,4 @@
-import { applyFormats } from "nestjs-typebox";
+import { configureNestJsTypebox } from "nestjs-typebox";
 
 import { setupValidation } from "../src/utils/setup-validation";
 
@@ -21,7 +21,7 @@ const filteredLog = (...args: any[]) => {
 };
 
 beforeAll(async () => {
-  applyFormats();
+  configureNestJsTypebox({ setFormats: true });
   setupValidation();
   if (!process.env.MASTER_KEY) {
     // 32-byte deterministic test key

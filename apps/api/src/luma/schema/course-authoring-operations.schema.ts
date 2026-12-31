@@ -33,7 +33,7 @@ const authoringQuestionTypes = Object.values(ASSESSMENT_QUESTION_TYPES)
 export const authoringQuestionSchema = Type.Object(
   {
     id: UUIDSchema,
-    questionType: Type.Union(authoringQuestionTypes),
+    questionType: Type.Union([authoringQuestionTypes[0], ...authoringQuestionTypes.slice(1)]),
     displayOrder: order,
     maximumPoints: Type.String({ pattern: "^\\d+(\\.\\d+)?$" }),
     gradingMode: Type.Enum(ASSESSMENT_GRADING_MODES),

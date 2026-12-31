@@ -15,7 +15,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import { JwtService } from "@nestjs/jwt";
+import { JwtService, type JwtSignOptions } from "@nestjs/jwt";
 import {
   AUTH_ERROR_KEYS,
   AUTH_SESSION_STATUS,
@@ -217,8 +217,9 @@ export class AuthService {
 
     const { avatarReference, ...userWithoutAvatar } = createdUser;
 
-    const usersProfilePictureUrl =
-      await this.userService.getUsersProfilePictureUrl(avatarReference);
+    const usersProfilePictureUrl = await this.userService.getUsersProfilePictureUrl(
+      avatarReference,
+    );
 
     await this.outboxPublisher.publish(new UserRegisteredEvent(createdUser), dbInstance);
 
@@ -285,8 +286,9 @@ export class AuthService {
     });
 
     const { avatarReference, ...userWithoutAvatar } = user;
-    const usersProfilePictureUrl =
-      await this.userService.getUsersProfilePictureUrl(avatarReference);
+    const usersProfilePictureUrl = await this.userService.getUsersProfilePictureUrl(
+      avatarReference,
+    );
 
     const { permissions, roleSlugs } = await this.permissionsService.getUserAccess(user.id);
 
@@ -631,7 +633,7 @@ export class AuthService {
   /** Signs access and refresh tokens bound to a Redis session, extending it when one exists. */
   private async signTokens(
     payload: Record<string, unknown>,
-    accessExpiresIn?: string,
+    accessExpiresIn?: JwtSignOptions["expiresIn"],
     refreshExpiresInSeconds = REFRESH_TOKEN_EXPIRATION_SECONDS,
   ) {
     const identity = {
@@ -654,7 +656,9 @@ export class AuthService {
       this.jwtService.signAsync(
         { ...sessionPayload, tokenPurpose: AUTH_TOKEN_PURPOSE.ACCESS, jti: nanoid(32) },
         {
-          expiresIn: accessExpiresIn ?? this.configService.get<string>("jwt.expirationTime"),
+          expiresIn:
+            accessExpiresIn ??
+            this.configService.get<JwtSignOptions["expiresIn"]>("jwt.expirationTime"),
           secret: this.configService.get<string>("jwt.secret"),
         },
       ),

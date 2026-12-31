@@ -22,7 +22,7 @@ const MAX_BUFFERED_BYTES = 2 * 1024 * 1024;
 
 /** Serialize voice ingress before Nest executes asynchronous guards, not just inside handlers. */
 export class OrderedVoiceIoAdapter extends IoAdapter {
-  private readonly logger = new Logger(OrderedVoiceIoAdapter.name);
+  private readonly voiceLogger = new Logger(OrderedVoiceIoAdapter.name);
 
   override bindMessageHandlers(
     socket: Parameters<IoAdapter["bindMessageHandlers"]>[0],
@@ -57,7 +57,7 @@ export class OrderedVoiceIoAdapter extends IoAdapter {
     const fail = (code: string) => {
       if (closed) return;
       close();
-      this.logger.warn(`Voice ingress terminated socket=${socket.id} code=${code}`);
+      this.voiceLogger.warn(`Voice ingress terminated socket=${socket.id} code=${code}`);
       socket.emit(VOICE_SOCKET_EVENT.AUDIO_RECONNECT_ERROR, { code });
       socket.disconnect(true);
     };
@@ -90,7 +90,7 @@ export class OrderedVoiceIoAdapter extends IoAdapter {
                     "data" in response
                   ) {
                     socket.emit(response.event, response.data);
-                  } else if (typeof ack === "function") {
+                  } else if (!packet.handler.isAckHandledManually && typeof ack === "function") {
                     ack(response);
                   }
                 }),

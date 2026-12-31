@@ -20,7 +20,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         (request) => request?.cookies?.access_token,
       ]),
       ignoreExpiration: false,
-      secretOrKey: configService.get<string>("jwt.secret"),
+      secretOrKey: configService.getOrThrow<string>("jwt.secret"),
     });
   }
 

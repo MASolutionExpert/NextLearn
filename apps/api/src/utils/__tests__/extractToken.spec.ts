@@ -1,7 +1,5 @@
 import { extractToken } from "src/utils/extract-token";
 
-import type { Request } from "express";
-
 describe("extractToken", () => {
   it("should return token from specified cookie", () => {
     const request1 = {
@@ -9,7 +7,7 @@ describe("extractToken", () => {
         access_token: "token",
       },
       headers: {},
-    } as Request;
+    };
     expect(extractToken(request1, "access_token")).toBe("token");
 
     const request2 = {
@@ -17,7 +15,7 @@ describe("extractToken", () => {
         refresh_token: "token",
       },
       headers: {},
-    } as Request;
+    };
     expect(extractToken(request2, "refresh_token")).toBe("token");
 
     const request3 = {
@@ -26,7 +24,7 @@ describe("extractToken", () => {
         refresh_token: "token",
       },
       headers: {},
-    } as Request;
+    };
     expect(extractToken(request3, "refresh_token")).toBe("token");
   });
 
@@ -36,7 +34,7 @@ describe("extractToken", () => {
         access_token: "token",
       },
       headers: {},
-    } as Request;
+    };
 
     expect(extractToken(request, "refresh_token")).toBe(null);
   });
@@ -49,7 +47,7 @@ describe("extractToken", () => {
       headers: {
         authorization: "Bearer token",
       },
-    } as Request;
+    };
 
     expect(extractToken(request, "refresh_token")).toBe("token");
   });
@@ -62,7 +60,7 @@ describe("extractToken", () => {
       headers: {
         authorization: "Bearer no-token",
       },
-    } as Request;
+    };
 
     expect(extractToken(request, "access_token")).toBe("token");
   });
@@ -71,7 +69,7 @@ describe("extractToken", () => {
     const request = {
       cookies: {},
       headers: {},
-    } as Request;
+    };
 
     expect(extractToken(request, "access_token")).toBe(null);
   });
@@ -82,7 +80,7 @@ describe("extractToken", () => {
       headers: {
         authorization: "token",
       },
-    } as Request;
+    };
 
     expect(extractToken(request, "access_token")).toBe(null);
   });

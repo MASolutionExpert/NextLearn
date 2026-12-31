@@ -6,7 +6,7 @@ export const nativeJsonb = <Data extends object>(name: string) =>
       return "jsonb";
     },
     toDriver(value) {
-      return value;
+      return JSON.stringify(value);
     },
     fromDriver(value) {
       return (typeof value === "string" ? JSON.parse(value) : value) as Data;

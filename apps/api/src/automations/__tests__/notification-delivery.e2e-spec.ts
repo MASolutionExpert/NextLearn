@@ -33,7 +33,7 @@ describe("Tenant administrator invitation delivery (e2e)", () => {
     };
 
     try {
-      await listener.onModuleInit();
+      await listener.onApplicationBootstrap();
       const tenant = await t.runAsTenant(t.defaultTenantId, () =>
         t.app.get(TenantsService).createTenant(
           {

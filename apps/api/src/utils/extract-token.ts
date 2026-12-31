@@ -1,7 +1,7 @@
 import type { Request } from "express";
 
 export function extractToken(
-  request: Request,
+  request: Pick<Request, "headers" | "cookies">,
   cookieName: "refresh_token" | "access_token",
 ): string | null {
   if (request.cookies && request.cookies[cookieName]) {

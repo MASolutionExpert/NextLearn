@@ -9,7 +9,7 @@ import { nodeProfilingIntegration } from "@sentry/profiling-node";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import { patchNestJsSwagger, applyFormats } from "nestjs-typebox";
+import { configureNestJsTypebox } from "nestjs-typebox";
 
 import { version } from "../version.json";
 
@@ -34,8 +34,7 @@ import { RedisIoAdapter } from "./websocket/websocket.adapter";
 import { auditClient, describeClient } from "./common/audit-client";
 import type { NextFunction, Request, Response } from "express";
 
-patchNestJsSwagger();
-applyFormats();
+configureNestJsTypebox({ patchSwagger: true, setFormats: true });
 
 async function bootstrap() {
   await startInstrumentation();
@@ -70,6 +69,8 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   app.getHttpAdapter().getInstance().set("trust proxy", 1);
+  // Preserve nested filters and array parameters used by the existing web client.
+  app.getHttpAdapter().getInstance().set("query parser", "extended");
 
   app.use((request: Request, _response: Response, next: NextFunction) =>
     auditClient.run(describeClient(request.ip, request.headers["user-agent"]), next),

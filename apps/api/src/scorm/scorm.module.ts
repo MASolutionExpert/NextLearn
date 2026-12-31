@@ -51,6 +51,6 @@ import { ScormRuntimeService } from "./services/scorm-runtime.service";
 })
 export class ScormModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(ScormContentMiddleware).forRoutes("*");
+    consumer.apply(ScormContentMiddleware).forRoutes("{*path}");
   }
 }

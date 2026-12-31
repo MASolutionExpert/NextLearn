@@ -18,7 +18,9 @@ function deferred() {
   });
   return { promise, resolve };
 }
-function fixture(handlers: Omit<MessageMappingProperties, "methodName">[]) {
+function fixture(
+  handlers: Omit<MessageMappingProperties, "methodName" | "isAckHandledManually">[],
+) {
   const incoming = new EventEmitter();
   const socket = {
     id: "synthetic-voice-socket",
@@ -37,7 +39,11 @@ function fixture(handlers: Omit<MessageMappingProperties, "methodName">[]) {
     isObservable(result) ? result : from(Promise.resolve(result));
   adapter.bindMessageHandlers(
     socket as unknown as Parameters<IoAdapter["bindMessageHandlers"]>[0],
-    handlers.map((handler) => ({ ...handler, methodName: handler.message })),
+    handlers.map((handler) => ({
+      ...handler,
+      isAckHandledManually: false,
+      methodName: handler.message,
+    })),
     transform,
   );
   return { incoming, socket };

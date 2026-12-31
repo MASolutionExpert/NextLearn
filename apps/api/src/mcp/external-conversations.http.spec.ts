@@ -3,7 +3,7 @@ import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { Test } from "@nestjs/testing";
-import { applyFormats } from "nestjs-typebox";
+import { configureNestJsTypebox } from "nestjs-typebox";
 import request from "supertest";
 
 import { ExternalConversationsController } from "./external-conversations.controller";
@@ -27,7 +27,7 @@ describe("External transcript HTTP signature authentication", () => {
   const append = jest.fn(async () => ({ id: "00000000-0000-4000-8000-000000000001" }));
 
   beforeAll(async () => {
-    applyFormats();
+    configureNestJsTypebox({ setFormats: true });
 
     const module = await Test.createTestingModule({
       controllers: [ExternalConversationsController],

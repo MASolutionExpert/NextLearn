@@ -1,4 +1,4 @@
-import { applyFormats } from "nestjs-typebox";
+import { configureNestJsTypebox } from "nestjs-typebox";
 import { createClient } from "redis";
 
 import { RATE_LIMIT_STORAGE_KEY_PREFIX } from "../src/rate-limit/redis-throttler.storage";
@@ -38,7 +38,7 @@ const resetRateLimits = async () => {
 };
 
 beforeAll(async () => {
-  applyFormats();
+  configureNestJsTypebox({ setFormats: true });
   setupValidation();
   jest.spyOn(console, "log").mockImplementation(filteredLog);
   await rateLimitRedis.connect();

@@ -53,11 +53,11 @@ export class ScormContentController {
     );
   }
 
-  @Get(`${SCORM_CONTENT_PATHS.ASSETS}/*`)
+  @Get(`${SCORM_CONTENT_PATHS.ASSETS}/*assetPath`)
   async serveContentAsset(
     @Req() request: ScormContentRequest,
     @Res() response: Response,
-    @Param("0") relativePath: string,
+    @Param("assetPath") assetPath: string[],
     @Headers("range") range?: string,
   ) {
     await this.authorizeGrantedContent(request, response);
@@ -66,7 +66,7 @@ export class ScormContentController {
       packageId: grant.packageId,
       actor: grant.actor,
       previewLessonId: grant.previewLessonId,
-      relativePath,
+      relativePath: assetPath.join("/"),
       range,
     });
     streamFileToResponse(response, { ...file, contentDisposition: "inline" });

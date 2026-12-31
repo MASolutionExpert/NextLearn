@@ -402,7 +402,7 @@ describe("MFA enforcement", () => {
     for (const module of app.get(ModulesContainer).values()) {
       for (const controller of module.controllers.values()) {
         const instance = controller.instance;
-        if (!instance) continue;
+        if (!instance || !controller.metatype) continue;
         for (const name of scanner.getAllMethodNames(Object.getPrototypeOf(instance))) {
           const handler = Reflect.get(instance, name);
           if (Reflect.getMetadata(PATH_METADATA, handler) === undefined) continue;

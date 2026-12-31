@@ -10,7 +10,7 @@ import { StripeWebhookHandler } from "./stripeWebhook.handler";
 
 @Module({
   imports: [
-    StripeModuleConfig.forRootAsync(StripeModuleConfig, {
+    StripeModuleConfig.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
         /**

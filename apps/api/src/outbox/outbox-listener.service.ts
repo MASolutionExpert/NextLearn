@@ -5,10 +5,10 @@ import postgres from "postgres";
 import { OutboxDispatcherService } from "./outbox-dispatcher.service";
 import { OUTBOX_NOTIFY_CHANNEL } from "./outbox.constants";
 
-import type { OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import type { OnModuleDestroy, OnApplicationBootstrap } from "@nestjs/common";
 
 @Injectable()
-export class OutboxListenerService implements OnModuleInit, OnModuleDestroy {
+export class OutboxListenerService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(OutboxListenerService.name);
   private readonly client: postgres.Sql;
   private listenMeta: postgres.ListenMeta | null = null;
@@ -26,7 +26,7 @@ export class OutboxListenerService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  async onModuleInit(): Promise<void> {
+  async onApplicationBootstrap(): Promise<void> {
     this.listenMeta = await this.client.listen(
       OUTBOX_NOTIFY_CHANNEL,
       () => this.scheduleDispatch(),
