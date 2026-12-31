@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { AUTH_SESSION_STATUS } from "@repo/shared";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -59,7 +59,7 @@ describe("Authentication success with mounted session observers", () => {
         );
       }
 
-      const App = createRemixStub([
+      const App = createRoutesStub([
         { path: "/auth/login", Component: Login },
         { path: "/auth/mfa", Component: () => <div>Verify MFA</div> },
         { path: LOGIN_REDIRECT_URL, Component: () => <div>Dashboard</div> },

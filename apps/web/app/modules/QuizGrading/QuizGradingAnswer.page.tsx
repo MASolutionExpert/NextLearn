@@ -1,5 +1,5 @@
 import { useReturnTo } from "~/components/Navigation/returns";
-import { useNavigate, useParams } from "@remix-run/react";
+import { useNavigate, useParams } from "react-router";
 import { PERMISSIONS, sanitizeQuizQuestionTitle } from "@repo/shared";
 import { useTranslation } from "react-i18next";
 

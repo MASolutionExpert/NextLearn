@@ -8,7 +8,7 @@ import {
 } from "@repo/shared";
 import { describe, expect, it } from "vitest";
 
-import { routes } from "../../../routes";
+import { getRouteLeaves } from "../../../routeInventory";
 
 import {
   getHelpdeskPageKey,
@@ -17,7 +17,6 @@ import {
   readHelpdeskTutorialReference,
 } from "./self-onboarding.helpers";
 
-import type { DefineRouteFunction } from "@remix-run/dev/dist/config/routes";
 
 describe("safe Helpdesk context", () => {
   it("projects product page keys without forwarding resource IDs or raw URLs", () => {
@@ -74,31 +73,7 @@ describe("safe Helpdesk context", () => {
 
 describe("app-wide self-onboarding registry", () => {
   it("maps every routed page or explicitly excludes it as a utility", () => {
-    const parents: string[] = [];
-    const pages: string[] = [];
-    const collect = ((
-      path: string,
-      _file: string,
-      optionsOrChildren?: unknown,
-      children?: () => void,
-    ) => {
-      const nested = typeof optionsOrChildren === "function" ? optionsOrChildren : children;
-      parents.push(path);
-      if (nested) nested();
-      else
-        pages.push(
-          "/" +
-            parents
-              .filter(Boolean)
-              .join("/")
-              .replace(/:[^/]+/g, "private-id"),
-        );
-      parents.pop();
-    }) as DefineRouteFunction;
-    routes((callback) => {
-      callback(collect);
-      return {};
-    });
+    const pages = getRouteLeaves(false).map(({ path }) => "/" + path.replace(/:[^/]+/g, "private-id"));
     expect(pages.length).toBeGreaterThan(60);
     const unmatched = pages.filter(
       (path) =>

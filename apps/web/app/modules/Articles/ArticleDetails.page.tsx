@@ -1,5 +1,5 @@
 import { LocalizedDate } from "~/components/LocalizedDate";
-import { useNavigate, useParams } from "@remix-run/react";
+import { useNavigate, useParams } from "react-router";
 import { ACCESS_GUARD, PERMISSIONS } from "@repo/shared";
 
 import { useCallback, useState } from "react";

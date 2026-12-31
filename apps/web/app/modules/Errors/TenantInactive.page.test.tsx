@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -20,7 +20,7 @@ vi.mock("~/api/queries/useTenantAccessEndedPage", () => ({
 const replaceLocation = vi.fn();
 
 function renderPage() {
-  const Router = createRemixStub([{ path: "/tenant-inactive", Component: TenantInactivePage }]);
+  const Router = createRoutesStub([{ path: "/tenant-inactive", Component: TenantInactivePage }]);
 
   return renderWith().render(<Router initialEntries={["/tenant-inactive"]} />);
 }

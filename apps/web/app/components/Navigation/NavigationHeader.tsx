@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

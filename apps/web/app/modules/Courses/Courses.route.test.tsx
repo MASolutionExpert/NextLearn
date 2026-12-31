@@ -1,6 +1,6 @@
 import { PERMISSIONS, SUPPORTED_LANGUAGES } from "@repo/shared";
 import { render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";

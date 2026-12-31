@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock("@remix-run/react", () => ({ useNavigate: () => mocks.navigate }));
+vi.mock("react-router", () => ({ useNavigate: () => mocks.navigate }));
 vi.mock("~/modules/Dashboard/Settings/Language/LanguageStore", () => ({
   useLanguageStore: () => "pl",
 }));

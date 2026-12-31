@@ -1,5 +1,4 @@
-import { useLocation } from "@remix-run/react";
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub, useLocation } from "react-router";
 import { LOGIN_METHODS, requireDefined } from "@repo/shared";
 import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
@@ -41,11 +40,11 @@ const EnvsPageLocation = () => {
 };
 
 const renderLoginMethods = async () => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/", Component: LoginMethods },
     { path: "/settings", Component: EnvsPageLocation },
   ]);
-  renderWith({ withQuery: true }).render(<RemixStub />);
+  renderWith({ withQuery: true }).render(<RouterStub />);
 
   const magicLinkSwitch = await screen.findByRole("switch", { name: "Magic link" });
   await waitFor(() => expect(magicLinkSwitch).toBeEnabled());

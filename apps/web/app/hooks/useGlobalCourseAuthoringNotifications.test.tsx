@@ -45,7 +45,7 @@ vi.mock("~/modules/CourseAuthoring/courseAuthoring.api", () => ({
 }));
 vi.mock("~/api/socket", () => ({ openIndependentSocket: mocks.openSocket }));
 vi.mock("~/components/ui/use-toast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
-vi.mock("@remix-run/react", () => ({ useNavigate: () => mocks.navigate }));
+vi.mock("react-router", () => ({ useNavigate: () => mocks.navigate }));
 
 const session = (status: AuthoringTurnStatus, sequence = 1): AuthoringSession => ({
   schemaVersion: 1,

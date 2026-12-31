@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { ANNOUNCEMENT_FEEDS, PERMISSIONS, type AnnouncementFeed } from "@repo/shared";
 import { CheckCheck, Plus, RefreshCw } from "lucide-react";
 import { useState } from "react";

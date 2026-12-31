@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,7 +12,7 @@ import { useNavigationStore } from "./stores/navigationStore";
 vi.mock("~/components/Icon", () => ({ Icon: () => null }));
 
 const renderSection = ({ collapsed = false }: { collapsed?: boolean } = {}) => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: () => (
@@ -35,7 +35,7 @@ const renderSection = ({ collapsed = false }: { collapsed?: boolean } = {}) => {
     },
   ]);
 
-  return renderWith().render(<RemixStub />);
+  return renderWith().render(<RouterStub />);
 };
 
 beforeEach(() => {

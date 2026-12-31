@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Suspense } from "react";
@@ -49,7 +49,7 @@ vi.mock("./components/LearningPathEditorForm", () => ({
 }));
 
 function renderEditor(path: string) {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/admin/development-paths/new", Component: LearningPathEditorPage },
     { path: "/admin/development-paths/:id", Component: LearningPathEditorPage },
   ]);
@@ -58,7 +58,7 @@ function renderEditor(path: string) {
   return render(
     <QueryClientProvider client={queryClient}>
       <Suspense fallback={<div>Loading path</div>}>
-        <RemixStub initialEntries={[path]} />
+        <RouterStub initialEntries={[path]} />
       </Suspense>
     </QueryClientProvider>,
   );

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { ACHIEVEMENT_VISIBILITY } from "@repo/shared";
 import { Eye, EyeOff, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -28,7 +28,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { GAMIFICATION_ADMIN_HANDLES } from "../../../../e2e/data/gamification-admin/handles";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.gamification");
 

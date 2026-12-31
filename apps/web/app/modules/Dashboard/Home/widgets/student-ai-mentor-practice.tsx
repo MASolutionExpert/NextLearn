@@ -1,5 +1,5 @@
 import { useChat, type UIMessage } from "@ai-sdk/react";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import {
   AI_MENTOR_PRACTICE_STATUSES,
   DASHBOARD_WIDGET_SIZES,

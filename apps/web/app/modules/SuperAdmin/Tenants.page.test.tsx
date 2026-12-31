@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -34,7 +34,7 @@ vi.mock("~/modules/SuperAdmin/SupportModePopover", () => ({
   SupportModePopover: () => null,
 }));
 
-const RemixStub = createRemixStub([{ path: "/super-admin/tenants", Component: TenantsPage }]);
+const RouterStub = createRoutesStub([{ path: "/super-admin/tenants", Component: TenantsPage }]);
 
 describe("TenantsPage", () => {
   beforeEach(() => {
@@ -118,7 +118,7 @@ describe("TenantsPage", () => {
     const user = userEvent.setup();
     const tenantId = "82671a3a-cc19-4e3d-99a4-50ef9105b6d7";
 
-    renderWith().render(<RemixStub initialEntries={["/super-admin/tenants"]} />);
+    renderWith().render(<RouterStub initialEntries={["/super-admin/tenants"]} />);
 
     expect(await screen.findByText("admin@acme.example.com")).toBeVisible();
     expect(screen.getByText("7")).toBeVisible();
@@ -140,7 +140,7 @@ describe("TenantsPage", () => {
   it("shows hosts without protocols and reveals a truncated host on hover", async () => {
     const user = userEvent.setup();
 
-    renderWith().render(<RemixStub initialEntries={["/super-admin/tenants"]} />);
+    renderWith().render(<RouterStub initialEntries={["/super-admin/tenants"]} />);
 
     const fullHost = "academy-for-europe.acme.example.com";
     const hostPreview = await screen.findByText(fullHost);
@@ -156,7 +156,7 @@ describe("TenantsPage", () => {
   it("requests newest activity first when the latest-activity header is selected", async () => {
     const user = userEvent.setup();
 
-    renderWith().render(<RemixStub initialEntries={["/super-admin/tenants"]} />);
+    renderWith().render(<RouterStub initialEntries={["/super-admin/tenants"]} />);
 
     await user.click(await screen.findByTestId(TENANTS_PAGE_HANDLES.SORT_LAST_ACTIVITY));
 
@@ -173,7 +173,7 @@ describe("TenantsPage", () => {
   it("requests tenants with the selected organization status", async () => {
     const user = userEvent.setup();
 
-    renderWith().render(<RemixStub initialEntries={["/super-admin/tenants"]} />);
+    renderWith().render(<RouterStub initialEntries={["/super-admin/tenants"]} />);
 
     const statusFilter = await screen.findByTestId(TENANTS_PAGE_HANDLES.STATUS_FILTER);
     expect(within(statusFilter).getByText("Active")).toBeVisible();
@@ -195,7 +195,7 @@ describe("TenantsPage", () => {
     const currentTenantId = "82671a3a-cc19-4e3d-99a4-50ef9105b6d7";
     const tenantId = "a1074983-339a-4fca-b963-39ff6e2e78ae";
 
-    renderWith().render(<RemixStub initialEntries={["/super-admin/tenants"]} />);
+    renderWith().render(<RouterStub initialEntries={["/super-admin/tenants"]} />);
 
     await user.click(
       await screen.findByTestId(TENANTS_PAGE_HANDLES.actionsMenuButton(currentTenantId)),

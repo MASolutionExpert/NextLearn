@@ -16,7 +16,7 @@ import { studentProviderInformationSteps } from "../Onboarding/routes/student";
 
 import { ProviderInformationCard, ProviderInformationEditCard } from "./components";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { UpdateCompanyInformationBody } from "~/api/generated-api";
 
 export const meta: MetaFunction = ({ matches }) =>

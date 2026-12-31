@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type MetaFunction, useNavigate } from "@remix-run/react";
+import { type MetaFunction, useNavigate } from "react-router";
 import { TENANT_STATUSES } from "@repo/shared";
 import { Building2 } from "lucide-react";
 import { useForm } from "react-hook-form";

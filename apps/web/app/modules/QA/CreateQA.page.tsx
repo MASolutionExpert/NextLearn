@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -33,7 +33,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { QA_FORM_PAGE_HANDLES } from "../../../e2e/data/qa/handles";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.qa");
 

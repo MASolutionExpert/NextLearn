@@ -1,4 +1,4 @@
-import { useNavigate, type MetaFunction } from "@remix-run/react";
+import { useNavigate, type MetaFunction } from "react-router";
 import { DIRECTORY_SYNC_ERROR_KEYS, PERMISSIONS } from "@repo/shared";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import {

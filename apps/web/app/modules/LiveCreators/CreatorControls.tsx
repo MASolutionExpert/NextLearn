@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useParams } from "@remix-run/react";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { useIsMutating } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { ArrowLeft, CircleAlert, RotateCcw } from "lucide-react";

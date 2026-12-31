@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { AUTOMATION_STATUSES } from "@repo/shared";
 import { Archive, Copy, MoreVertical, Power, PowerOff, Trash2, Workflow } from "lucide-react";
 import { useState } from "react";

@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   useBeforeUnload: vi.fn(),
 }));
 
-vi.mock("@remix-run/react", () => ({
+vi.mock("react-router", () => ({
   useBeforeUnload: mocks.useBeforeUnload,
   useBlocker: () => mocks.blocker,
 }));

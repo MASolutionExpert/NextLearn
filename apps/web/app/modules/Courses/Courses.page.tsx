@@ -1,4 +1,4 @@
-import { Navigate, useSearchParams } from "@remix-run/react";
+import { Navigate, useSearchParams } from "react-router";
 import { ACCESS_GUARD, PERMISSIONS } from "@repo/shared";
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { match } from "ts-pattern";
@@ -27,8 +27,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import bodyStyles from "./bodyStyles.css?url";
 
-import type { LinksFunction } from "@remix-run/node";
-import type { MetaFunction } from "@remix-run/react";
+import type { LinksFunction, MetaFunction } from "react-router";
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: bodyStyles }];
 

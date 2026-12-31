@@ -1,4 +1,4 @@
-import { Link, type MetaFunction, useNavigate, useParams, useSearchParams } from "@remix-run/react";
+import { Link, type MetaFunction, useNavigate, useParams, useSearchParams } from "react-router";
 import {
   COURSE_FEATURE,
   COURSE_ORIGIN_TYPES,

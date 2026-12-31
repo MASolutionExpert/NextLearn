@@ -43,7 +43,7 @@ import { ActivityLogAccordionRow } from "~/modules/ActivityLogs/components/Activ
 import { ActivityLogDateFilter } from "~/modules/ActivityLogs/components/ActivityLogDateFilter";
 import { setPageTitle } from "~/utils/setPageTitle";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 const ACTIVITY_LOGS_FILTER_PARAMS = {
   RESOURCE: "resource",

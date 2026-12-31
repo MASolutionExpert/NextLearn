@@ -5,7 +5,7 @@ import { useEmbedLessonForm } from "./useEmbedLessonForm";
 
 import type { Lesson } from "~/modules/Admin/EditCourse/EditCourse.types";
 
-vi.mock("@remix-run/react", () => ({ useParams: () => ({ id: "course" }) }));
+vi.mock("react-router", () => ({ useParams: () => ({ id: "course" }) }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("~/api/mutations/admin/useCreateEmbedLesson", () => ({
   useCreateEmbedLesson: () => ({ mutateAsync: vi.fn() }),

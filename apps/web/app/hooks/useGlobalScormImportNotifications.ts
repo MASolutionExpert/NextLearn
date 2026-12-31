@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "@remix-run/react";
+import { useLocation, useNavigate } from "react-router";
 import { SCORM_IMPORT_ACTION, SCORM_IMPORT_SOCKET, SCORM_PACKAGE_STATUS } from "@repo/shared";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";

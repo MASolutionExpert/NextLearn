@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { COURSE_PROGRESS_STATUSES, stripHtmlTags } from "@repo/shared";
 import { BookOpen, Check, GripVertical, Lock, Play, Plus, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";

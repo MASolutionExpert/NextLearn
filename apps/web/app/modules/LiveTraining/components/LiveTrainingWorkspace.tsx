@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { AttendanceReport } from "~/modules/Courses/CourseView/CourseAdminStatistics/components/AttendanceReport";
 import { LiveTrainingPeopleSection } from "./LiveTrainingPeopleSection";
 import { useCurrentUser } from "~/api/queries/useCurrentUser";

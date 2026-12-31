@@ -1,4 +1,4 @@
-import { useNavigate, useParams, useSearchParams } from "@remix-run/react";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 
 import { useTranslation } from "react-i18next";
 

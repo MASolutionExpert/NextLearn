@@ -46,8 +46,8 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("@remix-run/react", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@remix-run/react")>()),
+vi.mock("react-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-router")>()),
   useNavigate: () => mocks.navigate,
   useSearchParams: () => [new URLSearchParams(), vi.fn()],
   Link: ({ to, children, ...props }: { to: string; children: ReactNode }) => (

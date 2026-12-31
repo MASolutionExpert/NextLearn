@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { Info } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";

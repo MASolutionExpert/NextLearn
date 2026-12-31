@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "@remix-run/react";
+import { Link, useSearchParams } from "react-router";
 import { ACCESS_GUARD, PERMISSIONS } from "@repo/shared";
 import { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,7 +15,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { QA_PAGE_HANDLES } from "../../../e2e/data/qa/handles";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.qa");
 

@@ -4,7 +4,7 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
-import { Navigate } from "@remix-run/react";
+import { Navigate } from "react-router";
 import {
   CALENDAR_CONNECTION_PUBLIC_STATUSES,
   CALENDAR_CONNECTION_STATUSES,
@@ -62,7 +62,7 @@ import type {
   EventMountArg,
 } from "@fullcalendar/core";
 import type { DateClickArg } from "@fullcalendar/interaction";
-import type { LinksFunction, MetaFunction } from "@remix-run/node";
+import type { LinksFunction, MetaFunction } from "react-router";
 import type { GetEventsResponse } from "~/api/generated-api";
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: calendarStyles }];

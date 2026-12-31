@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { PERMISSIONS, isAllowedIframeUrl, stripHtmlTags } from "@repo/shared";
 import { formatDate } from "date-fns";
 import { isEqual } from "lodash-es";

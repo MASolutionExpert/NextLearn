@@ -1,34 +1,12 @@
-# Welcome to Remix + Vite!
+# NextLearn web
 
-📖 See the [Remix docs](https://remix.run/docs) and the [Remix Vite docs](https://remix.run/docs/en/main/guides/vite) for details on supported features.
+The frontend uses React Router 7 in framework mode with Vite. Server-side rendering is disabled. Run the following commands at the repository root with Node 24 and pnpm.
 
-## Development
+- `pnpm --filter web dev` starts the development server.
+- `pnpm --filter web exec react-router routes` lists the route tree.
+- `pnpm --filter web test routeAccessConfig.test checkRouteAccess.test` checks the route inventory against role permissions.
+- `pnpm --filter web build` generates `apps/web/build/client` for Nginx.
 
-Run the Express server with Vite dev middleware:
+Define shared routes in `routes.ts`. The app entry and permission tests consume this same tree. Keep developer tools out of production. The API remains responsible for authorization.
 
-```shellscript
-npm run dev
-```
-
-## Deployment
-
-First, build your app for production:
-
-```sh
-npm run build
-```
-
-Then run the app in production mode:
-
-```sh
-npm start
-```
-
-Now you'll need to pick a host to deploy it to.
-
-### DIY
-
-If you're familiar with deploying Express applications you should be right at home. Just make sure to deploy the output of `npm run build`
-
-- `build/server`
-- `build/client`
+Use the Docker deployment instructions in the repository README. Serve hashed assets from `/assets/` and return a 404 for missing assets. Other frontend paths fall back to `index.html`.

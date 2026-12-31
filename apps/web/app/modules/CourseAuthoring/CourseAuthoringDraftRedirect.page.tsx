@@ -1,4 +1,4 @@
-import { Navigate, useSearchParams } from "@remix-run/react";
+import { Navigate, useSearchParams } from "react-router";
 
 import {
   AI_COURSE_CREATION_PATH,

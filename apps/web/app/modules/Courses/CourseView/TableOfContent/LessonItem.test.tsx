@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { LESSON_TYPES } from "@repo/shared";
 import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -51,7 +51,7 @@ const renderLesson = ({
   isFreemiumChapter?: boolean;
   lesson?: CourseLesson;
 } = {}) => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "*",
       Component: () => (
@@ -68,7 +68,7 @@ const renderLesson = ({
     },
   ]);
 
-  return renderWith().render(<RemixStub />);
+  return renderWith().render(<RouterStub />);
 };
 
 const expectLessonToBeBlocked = () => {

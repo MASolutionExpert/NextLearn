@@ -6,7 +6,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 import Breadcrumb from "./components/Breadcrumb";
 import { NativeArchiveImport } from "./components/NativeArchiveImport";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.createNewCourse");
 

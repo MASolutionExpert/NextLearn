@@ -1,4 +1,4 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteError } from "@remix-run/react";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteError } from "react-router";
 import { Suspense } from "react";
 
 import { version } from "~/../version.json";
@@ -15,7 +15,7 @@ import Loader from "./modules/common/Loader/Loader";
 import { Providers } from "./modules/Global/Providers";
 import { ThemeWrapper } from "./modules/Global/ThemeWrapper";
 
-import type { LinksFunction } from "@remix-run/node";
+import type { LinksFunction } from "react-router";
 
 export const links: LinksFunction = () => {
   return [

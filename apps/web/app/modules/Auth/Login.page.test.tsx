@@ -1,10 +1,12 @@
-import { createRemixStub } from "@remix-run/testing";
+import { http, HttpResponse } from "msw";
+import { createRoutesStub } from "react-router";
 import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { version } from "~/../version.json";
-import { mockRemixReact } from "~/utils/mocks/remix-run-mock";
+import { mockReactRouter } from "~/utils/mocks/react-router-mock";
+import { server } from "~/utils/mocks/node";
 import { renderWith } from "~/utils/testUtils";
 
 import LoginPage from "./Login.page";
@@ -21,7 +23,11 @@ vi.mock("~/components/ui/use-toast", async (importOriginal) => ({
   toast: mockedToast,
 }));
 
-mockRemixReact();
+mockReactRouter();
+
+beforeEach(() => {
+  server.use(http.get("*/api/auth/channels", () => HttpResponse.json({ data: { otp: false } })));
+});
 const login = vi.hoisted(() => vi.fn());
 vi.mock("~/api/mutations/useLoginUser", () => ({ useLoginUser: () => ({ mutateAsync: login }) }));
 const methods = vi.hoisted(() => ({
@@ -35,7 +41,7 @@ const methods = vi.hoisted(() => ({
 vi.mock("~/api/queries/useLoginMethods", () => ({ useLoginMethods: () => ({ data: methods }) }));
 
 it("hides the entire password form and separator while keeping magic link independent", () => {
-  const Stub = createRemixStub([{ path: "/", Component: LoginPage }]);
+  const Stub = createRoutesStub([{ path: "/", Component: LoginPage }]);
   renderWith({ withQuery: true }).render(<Stub />);
   expect(screen.queryByLabelText("National ID or email")).not.toBeInTheDocument();
   expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
@@ -48,7 +54,7 @@ it("hides the entire password form and separator while keeping magic link indepe
 it("can hide magic link without hiding password login", async () => {
   methods.password = true;
   methods.magicLink = false;
-  const Stub = createRemixStub([{ path: "/", Component: LoginPage }]);
+  const Stub = createRoutesStub([{ path: "/", Component: LoginPage }]);
   renderWith({ withQuery: true }).render(<Stub />);
   expect(screen.getByRole("tab", { name: "SMS code" })).toHaveAttribute("aria-selected", "true");
   await userEvent.setup().click(screen.getByRole("tab", { name: "Use password" }));
@@ -70,7 +76,7 @@ describe("Login page", () => {
     vi.resetAllMocks();
   });
 
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: LoginPage,
@@ -78,13 +84,13 @@ describe("Login page", () => {
   ]);
 
   it("renders without crashing", () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+    renderWith({ withQuery: true }).render(<RouterStub />);
 
     expect(screen.getByRole("heading", { name: "Login" })).toBeInTheDocument();
   });
 
   it("shows only the current version as a changelog link", () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+    renderWith({ withQuery: true }).render(<RouterStub />);
 
     expect(screen.getByRole("link", { name: version })).toHaveAttribute(
       "href",
@@ -95,7 +101,7 @@ describe("Login page", () => {
 
   it("shows a translated toast for an OAuth login error returned by the API", async () => {
     renderWith({ withQuery: true }).render(
-      <RemixStub initialEntries={["/?error=loginView.oauthError.providerError"]} />,
+      <RouterStub initialEntries={["/?error=loginView.oauthError.providerError"]} />,
     );
 
     await waitFor(() => {
@@ -110,7 +116,7 @@ describe("Login page", () => {
   it("submits the form with valid data", async () => {
     methods.password = true;
     try {
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       const user = userEvent.setup();
       await user.click(screen.getByRole("tab", { name: "Use password" }));

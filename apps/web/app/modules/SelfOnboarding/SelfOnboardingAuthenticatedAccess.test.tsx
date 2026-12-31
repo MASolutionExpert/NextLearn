@@ -1,6 +1,5 @@
-import { createRemixStub } from "@remix-run/testing";
+import { Outlet, createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
-import { Outlet } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { RouteGuard } from "~/Guards/RouteGuard";
@@ -57,7 +56,7 @@ vi.mock("~/modules/Dashboard/Dashboard", () => ({
 }));
 
 function setup() {
-  const App = createRemixStub([
+  const App = createRoutesStub([
     {
       Component: UserDashboardLayout,
       children: [{ path: "/helpdesk/tutorials/:key", Component: HelpdeskTutorialPage }],

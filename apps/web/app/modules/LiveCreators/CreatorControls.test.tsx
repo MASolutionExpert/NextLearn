@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
-import { BrowserRouter, MemoryRouter } from "react-router-dom";
+import { BrowserRouter, MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
 
 import { renderWith } from "~/utils/testUtils";

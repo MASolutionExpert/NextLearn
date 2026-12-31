@@ -9,7 +9,7 @@ import {
   Routes,
   useLocation,
   useNavigate,
-} from "react-router-dom";
+} from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MFAGuard } from "~/Guards/MFAGuard";

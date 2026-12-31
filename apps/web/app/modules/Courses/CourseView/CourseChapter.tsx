@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "@remix-run/react";
+import { Link, useNavigate, useParams } from "react-router";
 import { COURSE_ORIGIN_TYPES } from "@repo/shared";
 import { find } from "lodash-es";
 import { ArrowDown, CircleDollarSign, Eye, SquarePen } from "lucide-react";

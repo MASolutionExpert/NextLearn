@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useLocation } from "@remix-run/react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
@@ -14,7 +14,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { MobileNavigationDropdown } from "./components";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { TFunction } from "i18next";
 
 type DashboardProps = {

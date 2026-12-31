@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from "@remix-run/react";
+import { Navigate, useLocation } from "react-router";
 
 import {
   COURSES_CATALOGUE_PATH,

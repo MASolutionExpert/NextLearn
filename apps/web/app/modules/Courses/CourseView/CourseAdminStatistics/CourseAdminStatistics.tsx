@@ -1,7 +1,7 @@
 import { useAiAccess } from "~/hooks/useAiAccess";
 import { AttendanceReport } from "./components/AttendanceReport";
 import { QuizReport } from "./components/QuizReport";
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { TabsList, TabsTrigger } from "@radix-ui/react-tabs";
 import { COURSE_PROGRESS_STATUSES, PERMISSIONS } from "@repo/shared";
 import { Download } from "lucide-react";

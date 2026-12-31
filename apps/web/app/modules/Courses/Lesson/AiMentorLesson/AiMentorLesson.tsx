@@ -1,5 +1,5 @@
 import { useChat, type UIMessage } from "@ai-sdk/react";
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import {
   createTextUiMessage,
   getUiMessageText,

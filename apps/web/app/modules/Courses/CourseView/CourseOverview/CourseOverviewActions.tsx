@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from "@remix-run/react";
+import { Link, useLocation, useParams } from "react-router";
 import { PERMISSIONS, COURSE_STATUSES } from "@repo/shared";
 import { GraduationCap, Play } from "lucide-react";
 import { useTranslation } from "react-i18next";

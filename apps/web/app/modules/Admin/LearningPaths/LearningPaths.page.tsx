@@ -5,7 +5,7 @@ import { AdminLearningPathsPageContent } from "./components/AdminLearningPathsPa
 import { AdminLearningPathsPageProvider } from "./context/AdminLearningPathsPageContext";
 import { useAdminLearningPathsPage } from "./hooks/useAdminLearningPathsPage";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) =>
   setPageTitle(matches, "pages.adminLearningPaths");

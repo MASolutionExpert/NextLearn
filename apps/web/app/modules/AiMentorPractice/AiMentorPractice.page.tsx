@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigationType, useParams } from "@remix-run/react";
+import { Link, useLocation, useNavigationType, useParams } from "react-router";
 import { AI_MENTOR_PRACTICE_STATUSES } from "@repo/shared";
 import { useTranslation } from "react-i18next";
 

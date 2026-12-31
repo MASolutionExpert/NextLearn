@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { ACCESS_GUARD } from "@repo/shared";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";

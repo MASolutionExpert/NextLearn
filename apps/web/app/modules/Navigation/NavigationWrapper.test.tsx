@@ -1,7 +1,7 @@
 import { PERMISSIONS } from "@repo/shared";
 import { fireEvent, screen } from "@testing-library/react";
 import { useState } from "react";
-import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWith } from "~/utils/testUtils";

@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { DISCUSSION_UNSUBSCRIBE_TYPES } from "@repo/shared";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, screen } from "@testing-library/react";
@@ -17,13 +17,13 @@ vi.mock("~/api/api-client", () => ({
 }));
 
 const renderPage = (url: string) => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/notifications/unsubscribe", Component: NotificationUnsubscribePage },
   ]);
 
   return renderWith().render(
     <QueryClientProvider client={queryClient}>
-      <RemixStub initialEntries={[url]} />
+      <RouterStub initialEntries={[url]} />
     </QueryClientProvider>,
   );
 };

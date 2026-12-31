@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, PlusIcon } from "lucide-react";

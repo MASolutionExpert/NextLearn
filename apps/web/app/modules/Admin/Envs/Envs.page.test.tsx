@@ -1,12 +1,12 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
 import { describe, it, vi } from "vitest";
 
 import EnvsPage from "~/modules/Admin/Envs/Envs.page";
-import { mockRemixReact } from "~/utils/mocks/remix-run-mock";
+import { mockReactRouter } from "~/utils/mocks/react-router-mock";
 import { renderWith } from "~/utils/testUtils";
 
-mockRemixReact();
+mockReactRouter();
 
 const api = vi.hoisted(() => ({ saveSecrets: vi.fn() }));
 
@@ -20,7 +20,7 @@ vi.mock("~/api/queries/admin/useSecret", () => ({
   }),
 }));
 
-const RemixStub = createRemixStub([
+const RouterStub = createRoutesStub([
   {
     path: "/",
     Component: EnvsPage,
@@ -34,7 +34,7 @@ describe("Environment page", () => {
   });
 
   it("renders the Microsoft Calendar environment fields", () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+    renderWith({ withQuery: true }).render(<RouterStub />);
     expect(screen.getByRole("heading", { name: "Environment Variables" }));
     expect(screen.getByLabelText("Microsoft Calendar Client ID"));
     expect(screen.getByLabelText("Microsoft Calendar Client Secret"));

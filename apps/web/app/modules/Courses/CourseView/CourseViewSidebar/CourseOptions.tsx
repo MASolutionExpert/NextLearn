@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate, useParams } from "@remix-run/react";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { useTranslation } from "react-i18next";
 

@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { functionalUpdate, type SortingState, type Updater } from "@tanstack/react-table";
 import { useEffect, useMemo, useRef, useState } from "react";
 

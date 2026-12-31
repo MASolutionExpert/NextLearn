@@ -1,5 +1,4 @@
-import { useLocation } from "@remix-run/react";
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub, useLocation } from "react-router";
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -34,7 +33,7 @@ vi.mock("~/api/queries/useLoginMethods", () => ({
 vi.mock("~/components/PlatformLogo", () => ({ PlatformLogo: () => null }));
 
 const renderRegisterPage = () => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/auth/register", Component: RegisterPage },
     {
       path: "/auth/login",
@@ -51,7 +50,7 @@ const renderRegisterPage = () => {
   ]);
 
   return renderWith({ withQuery: true }).render(
-    <RemixStub initialEntries={["/auth/register?returnTo=%2Fcourses%2Fcourse-1"]} />,
+    <RouterStub initialEntries={["/auth/register?returnTo=%2Fcourses%2Fcourse-1"]} />,
   );
 };
 

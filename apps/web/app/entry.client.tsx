@@ -1,15 +1,10 @@
-/**
- * By default, Remix will handle hydrating your app on the client for you.
- * You are free to delete this file if you'd like to, but if you ever want it revealed again, you can run `npx remix reveal` ✨
- * For more information, see https://remix.run/file-conventions/entry.client
- */
+import { HydratedRouter } from "react-router/dom";
 import {
   createRoutesFromChildren,
   matchRoutes,
-  RemixBrowser,
   useLocation,
   useNavigationType,
-} from "@remix-run/react";
+} from "react-router";
 import * as Sentry from "@sentry/react";
 import { StrictMode, useEffect } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -19,7 +14,7 @@ import { version } from "../version.json";
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
   integrations: [
-    Sentry.reactRouterV6BrowserTracingIntegration({
+    Sentry.reactRouterV7BrowserTracingIntegration({
       useEffect,
       useLocation,
       useNavigationType,
@@ -50,7 +45,7 @@ hydrateRoot(
   document,
   <StrictMode>
     <Sentry.ErrorBoundary fallback={<div>An error occurred</div>}>
-      <RemixBrowser />
+      <HydratedRouter />
     </Sentry.ErrorBoundary>
   </StrictMode>,
 );

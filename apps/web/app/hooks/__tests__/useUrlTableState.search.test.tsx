@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useUrlTableState } from "../useUrlTableState";
 
 const router = vi.hoisted(() => ({ params: new URLSearchParams(), navigate: vi.fn() }));
-vi.mock("@remix-run/react", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@remix-run/react")>()),
+vi.mock("react-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-router")>()),
   useSearchParams: () => [router.params, router.navigate],
 }));
 

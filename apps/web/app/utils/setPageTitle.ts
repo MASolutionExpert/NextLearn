@@ -3,7 +3,7 @@ import { t } from "i18next";
 import { companyInformationQueryOptions } from "~/api/queries/useCompanyInformation";
 import { queryClient } from "~/api/queryClient";
 
-import type { MetaMatches } from "@remix-run/react/dist/routeModules";
+import type { MetaArgs } from "react-router";
 import type { GetCompanyInformationResponse } from "~/api/generated-api";
 
 const PAGE_TITLE_SEPARATOR = " – ";
@@ -28,7 +28,7 @@ export const getPageNameFromTitle = (title: string) => {
   return parts.length > 1 ? parts[0] : "";
 };
 
-export const setPageTitle = (_matches: MetaMatches<Record<string, unknown>>, tKey: string) => {
+export const setPageTitle = (_matches: MetaArgs["matches"], tKey: string) => {
   const companyInformation = queryClient.getQueryData(companyInformationQueryOptions.queryKey);
 
   return [{ title: formatPageTitle([t(tKey)], getPlatformName(companyInformation?.data)) }];

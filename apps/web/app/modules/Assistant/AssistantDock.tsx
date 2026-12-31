@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "@remix-run/react";
+import { useLocation, useNavigate } from "react-router";
 import { isAxiosError } from "axios";
 import { Maximize2, Minus, X } from "lucide-react";
 import { motion } from "motion/react";

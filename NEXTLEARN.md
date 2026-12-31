@@ -50,7 +50,7 @@ Component diagram, multi-tenancy model and how the AI mentor pipeline fits toget
 | App                  | What it is                                                                              |
 | -------------------- | --------------------------------------------------------------------------------------- |
 | `apps/api`           | NestJS API - domain logic, auth, AI orchestration, background jobs (BullMQ), WebSockets |
-| `apps/web`           | Remix single-page app (Vite) - learner, content-creator and admin interfaces            |
+| `apps/web`           | React Router 7 single-page app (Vite) - learner, content-creator and admin interfaces            |
 | `apps/reverse-proxy` | Caddy config providing local domains and HTTPS in development                           |
 
 **Packages**

@@ -1,7 +1,6 @@
-import { useNavigate } from "@remix-run/react";
+import { RouterProvider, createMemoryRouter, useNavigate } from "react-router";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
-import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import { useAutomationExitGuard } from "./useAutomationExitGuard";

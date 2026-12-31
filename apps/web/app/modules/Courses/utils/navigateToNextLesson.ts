@@ -5,7 +5,7 @@ import {
   getCurrentChapterId,
 } from "../Lesson/utils";
 
-import type { NavigateFunction } from "@remix-run/react";
+import type { NavigateFunction } from "react-router";
 import type { GetCourseResponse } from "~/api/generated-api";
 
 export const navigateToNextLesson = (

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { type ColumnDef, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
 import { useEffect, useMemo } from "react";
@@ -26,7 +26,7 @@ import { PROMOTION_CODES_PAGE_HANDLES } from "../../../../e2e/data/promotion-cod
 import { useGetPromotionCodeStatus } from "./hooks/useGetPromotionCodes";
 
 import type { TPromotionCode } from "./types";
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { PromotionCodesParams } from "~/api/queries/admin/usePromotionCodes";
 import type { CurrencyCode } from "~/lib/formatters/priceFormatter";
 

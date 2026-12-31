@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams, useSearchParams } from "@remix-run/react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { AI_THREAD_STATUSES, AI_THREAD_TYPES } from "@repo/shared";
 import { parseISO } from "date-fns";
 import { ChevronLeft, ChevronRight, MessageSquareText, SlidersHorizontal } from "lucide-react";

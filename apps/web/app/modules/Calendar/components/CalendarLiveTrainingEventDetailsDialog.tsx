@@ -1,5 +1,5 @@
 import { UnlinkedTrainingDelete } from "~/modules/LiveTraining/components/UnlinkedTrainingDelete";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { LIVE_TRAINING_DELIVERY_TYPES } from "@repo/shared";
 import { BookOpen, CalendarClock, MapPin, Radio, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";

@@ -1,4 +1,4 @@
-import { Navigate } from "@remix-run/react";
+import { Navigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
 

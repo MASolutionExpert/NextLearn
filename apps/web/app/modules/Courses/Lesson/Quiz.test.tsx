@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
   isPreviewMode: false,
 }));
 
-vi.mock("@remix-run/react", () => ({ useParams: () => ({ courseId: "course-1" }) }));
+vi.mock("react-router", () => ({ useParams: () => ({ courseId: "course-1" }) }));
 vi.mock("~/api/mutations", () => ({
   useSubmitQuiz: () => ({ mutate: mocks.submitQuiz, isPending: false }),
   useRetakeQuiz: () => ({ mutate: vi.fn() }),

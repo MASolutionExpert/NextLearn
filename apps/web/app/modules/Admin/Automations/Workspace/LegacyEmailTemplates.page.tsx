@@ -1,4 +1,4 @@
-import { redirect } from "@remix-run/react";
+import { redirect } from "react-router";
 
 export const clientLoader = ({ request }: { request: Request }) => {
   const params = new URL(request.url).searchParams;

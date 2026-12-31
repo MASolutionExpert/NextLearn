@@ -1,6 +1,6 @@
 import { Pencil } from "lucide-react";
 import { Switch } from "~/components/ui/switch";
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 

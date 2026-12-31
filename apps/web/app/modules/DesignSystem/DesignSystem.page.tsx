@@ -31,7 +31,7 @@ import { TypographySection } from "./sections/TypographySection";
 import { scrollToSection } from "./utils/scrollToSection";
 
 import type { DesignSystemNavGroup, DesignSystemSection } from "./designSystem.types";
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { ComponentType } from "react";
 
 export const meta: MetaFunction = () => [{ title: "Design system – NextLearn" }];

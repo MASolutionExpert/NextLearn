@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { isAxiosError } from "axios";
 import { useCallback, useEffect, useState } from "react";
 

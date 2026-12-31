@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { DIRECTORY_SYNC_ERROR_KEYS } from "@repo/shared";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { Plus, Trash } from "lucide-react";
@@ -40,7 +40,7 @@ import { GROUPS_PAGE_HANDLES } from "../../../../e2e/data/groups/handles";
 
 import { getGroupsColumns, GROUPS_TABLE_SORT_FIELDS } from "./groups.columns";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { FormEvent, ReactElement } from "react";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.groups");

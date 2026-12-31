@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 
@@ -9,7 +9,7 @@ import { ForumTopicListItem } from "./ForumTopicListItem";
 const AUTHOR_NAME = "Ada Author";
 
 const renderItem = (isDeleted: boolean) => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: () => (
@@ -29,7 +29,7 @@ const renderItem = (isDeleted: boolean) => {
     },
   ]);
 
-  return renderWith().render(<RemixStub />);
+  return renderWith().render(<RouterStub />);
 };
 
 it("shows the author of a topic", async () => {

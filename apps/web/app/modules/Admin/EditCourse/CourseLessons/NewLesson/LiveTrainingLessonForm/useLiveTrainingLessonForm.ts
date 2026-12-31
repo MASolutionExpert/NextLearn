@@ -1,7 +1,7 @@
 import { SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { useAllUsers } from "~/api/queries/useUsers";
 import { useDebounce } from "~/hooks/useDebounce";
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { useBetaCourseById } from "~/api/queries/admin/useBetaCourse";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LIVE_TRAINING_DELIVERY_TYPES, LIVE_TRAINING_STATUSES, PERMISSIONS } from "@repo/shared";

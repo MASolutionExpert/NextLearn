@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -29,7 +29,7 @@ import { ScormPackageUploadField } from "./components/ScormPackageUploadField";
 import { scormCourseFormSchema } from "./validators/scormCourseFormSchema";
 
 import type { ScormCourseFormValues } from "./validators/scormCourseFormSchema";
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.createNewCourse");
 

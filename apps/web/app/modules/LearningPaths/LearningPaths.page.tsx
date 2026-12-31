@@ -1,4 +1,4 @@
-import { Navigate } from "@remix-run/react";
+import { Navigate } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { useTranslation } from "react-i18next";
 
@@ -22,7 +22,7 @@ import { StudentLearningPathCard } from "./components/StudentLearningPathCard";
 import { useStudentLearningPathsPage } from "./hooks/useStudentLearningPathsPage";
 import { getLearningPathViewerAccess } from "./utils/learningPathViewerAccess";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.learningPaths");
 

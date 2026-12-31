@@ -1,8 +1,7 @@
-import { useSearchParams } from "@remix-run/react";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { OptionPicker } from "~/components/OptionPicker/OptionPicker";
 import { PERMISSIONS } from "@repo/shared";
 import { usePermissions } from "~/hooks/usePermissions";
-import { Link, useNavigate } from "@remix-run/react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

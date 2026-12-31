@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "@remix-run/react";
+import { useLocation, useNavigate } from "react-router";
 import { useEffect, useRef } from "react";
 
 import { useCurrentUserSuspense } from "~/api/queries/useCurrentUser";

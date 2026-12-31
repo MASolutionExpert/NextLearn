@@ -1,5 +1,5 @@
 import { GroupMembers } from "./components/GroupMembers";
-import { useLocation, useParams } from "@remix-run/react";
+import { useLocation, useParams } from "react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +15,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { GROUP_PAGE_HANDLES } from "../../../../e2e/data/groups/handles";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { ReactElement } from "react";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.editGroup");

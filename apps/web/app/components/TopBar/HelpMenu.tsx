@@ -1,6 +1,6 @@
 import { useAiAccess } from "~/hooks/useAiAccess";
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { CircleHelp, LifeBuoy, Sparkles } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";

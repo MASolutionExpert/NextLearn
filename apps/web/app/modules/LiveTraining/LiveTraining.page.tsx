@@ -1,4 +1,4 @@
-import { Navigate, useLocation, useNavigate, useParams } from "@remix-run/react";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import {
   LIVE_TRAINING_DELIVERY_TYPES,
   LIVE_TRAINING_PARTICIPANT_ROLES,

@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { DEFAULT_REPORT_SORT, PERMISSIONS } from "@repo/shared";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -38,7 +38,7 @@ import { toReportsQuery } from "~/modules/Reports/utils/reportQuery.utils";
 import { getActivityPeriodForLastDays } from "~/modules/Reports/utils/reports.utils";
 import { setPageTitle } from "~/utils/setPageTitle";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { ReportSort } from "~/modules/Reports/types/reports-api.types";
 import type {
   ReportConfiguration,

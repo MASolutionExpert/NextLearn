@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -17,7 +17,7 @@ import { MAGIC_LINK_PAGE_HANDLES } from "../../../e2e/data/auth/handles";
 
 import { magicLinkSchema } from "./schemas/magicLink.schema";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { CreateMagicLinkBody } from "~/api/generated-api";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.magicLink");

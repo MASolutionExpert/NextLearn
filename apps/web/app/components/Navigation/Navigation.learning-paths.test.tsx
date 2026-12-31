@@ -10,7 +10,7 @@ const state = vi.hoisted(() => ({
   totalItems: undefined as number | undefined,
   query: vi.fn(),
 }));
-vi.mock("@remix-run/react", () => ({ useLocation: () => ({ pathname: "/dashboard" }) }));
+vi.mock("react-router", () => ({ useLocation: () => ({ pathname: "/dashboard" }) }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("~/api/queries", () => ({
   useCurrentUser: () => ({ data: { id: "student", roleSlugs: [] } }),

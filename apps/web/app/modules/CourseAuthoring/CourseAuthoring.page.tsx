@@ -1,5 +1,5 @@
 /** Redirects saved authoring links to the course editor's generation drawer. */
-import { type MetaFunction, Navigate, useParams, useSearchParams } from "@remix-run/react";
+import { type MetaFunction, Navigate, useParams, useSearchParams } from "react-router";
 
 import { EDIT_COURSE_TABS } from "~/modules/Admin/EditCourse/EditCourse.types";
 import { setPageTitle } from "~/utils/setPageTitle";

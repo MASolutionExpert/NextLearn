@@ -1,6 +1,6 @@
 import path from "path";
 
-import { vitePlugin as remix } from "@remix-run/dev";
+import { reactRouter } from "@react-router/dev/vite";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
 import { defineConfig, loadEnv } from "vite";
 import { cjsInterop } from "vite-plugin-cjs-interop";
@@ -9,7 +9,7 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 import svgr from "vite-plugin-svgr";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-import { routes } from "./routes";
+
 
 export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -20,17 +20,8 @@ export default defineConfig(({ mode, isSsrBuild }) => {
       cjsInterop({
         dependencies: ["react-use"],
       }),
-      remix({
-        future: {
-          v3_fetcherPersist: true,
-          v3_relativeSplatPath: true,
-          v3_throwAbortReason: true,
-          v3_singleFetch: false,
-        },
-        ssr: false, // SPA MODE - Might migrate to React Router 7
-        routes: (defineRoutes) => routes(defineRoutes, { includeDevRoutes: mode !== "production" }),
-      }),
-      // Remix removes the temporary server output during SPA generation. Only copy browser assets.
+      reactRouter(),
+      // React Router removes the temporary server output during SPA generation. Only copy browser assets.
       !isSsrBuild &&
         viteStaticCopy({
           targets: [
@@ -130,8 +121,8 @@ export default defineConfig(({ mode, isSsrBuild }) => {
             // Keep each dictionary below the existing Workbox precache limit.
             const locale = id.match(/\/app\/locales\/([a-z]+)\/translation\.json$/);
             if (locale) return "locale-" + locale[1];
-            if (id.includes("@remix-run")) {
-              return "remix";
+            if (id.includes("/node_modules/react-router/")) {
+              return "router";
             }
           },
         },
@@ -142,7 +133,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
       },
     },
     optimizeDeps: {
-      include: ["@remix-run/react", "crypto-js", "posthog-js", "posthog-js/react"],
+      include: ["react-router", "crypto-js", "posthog-js", "posthog-js/react"],
       exclude: ["fsevents"],
     },
   };

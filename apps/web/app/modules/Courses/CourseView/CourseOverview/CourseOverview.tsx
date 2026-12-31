@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import {
   COURSE_ORIGIN_TYPES,
   ENTITY_TYPES,

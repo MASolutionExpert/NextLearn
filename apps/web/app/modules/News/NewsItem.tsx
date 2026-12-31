@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { formatDate } from "date-fns";
 
 import { NEWS_PAGE_HANDLES } from "../../../e2e/data/news/handles";

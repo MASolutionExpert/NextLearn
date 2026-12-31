@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 import { render, screen, cleanup } from "@testing-library/react";
 import { PERMISSIONS } from "@repo/shared";
 import { QuickLinks } from "./QuickLinks";

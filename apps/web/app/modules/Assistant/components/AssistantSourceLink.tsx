@@ -1,5 +1,5 @@
 import { Anchor } from "@radix-ui/react-popover";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { ASSISTANT_SOURCE_TYPES } from "@repo/shared";
 import {
   ArrowUpRight,

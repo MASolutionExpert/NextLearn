@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { FORUM_POST_MAX_LENGTH, FORUM_TOPIC_TITLE_MAX_LENGTH } from "@repo/shared";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";

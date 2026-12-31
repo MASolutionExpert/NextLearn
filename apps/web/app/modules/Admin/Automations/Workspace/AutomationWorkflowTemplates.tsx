@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { AUTOMATION_STEP_TYPES } from "@repo/shared";
 import { CopyPlus } from "lucide-react";
 import { useState } from "react";

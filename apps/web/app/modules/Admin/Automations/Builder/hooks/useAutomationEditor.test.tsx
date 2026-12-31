@@ -22,7 +22,7 @@ vi.mock("~/api/api-client", () => ({
     },
   },
 }));
-vi.mock("@remix-run/react", () => ({
+vi.mock("react-router", () => ({
   useNavigate: () => api.navigate,
   useBlocker: () => ({ state: "unblocked" }),
   useBeforeUnload: () => undefined,

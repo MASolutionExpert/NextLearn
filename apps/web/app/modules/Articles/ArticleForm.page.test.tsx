@@ -11,7 +11,7 @@ import ArticleFormPage from "./ArticleForm.page";
 
 const getArticle = vi.fn();
 
-vi.mock("@remix-run/react", () => ({
+vi.mock("react-router", () => ({
   useNavigate: () => vi.fn(),
   useParams: () => ({ articleId: "article-1" }),
 }));

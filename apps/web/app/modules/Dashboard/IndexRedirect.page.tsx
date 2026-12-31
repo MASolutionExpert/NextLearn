@@ -1,4 +1,4 @@
-import { Navigate } from "@remix-run/react";
+import { Navigate } from "react-router";
 
 import { useCurrentUserSuspense } from "~/api/queries";
 import { useGlobalSettingsSuspense } from "~/api/queries/useGlobalSettings";

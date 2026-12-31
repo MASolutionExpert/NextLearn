@@ -9,7 +9,7 @@ import { getRouteLeaves } from "../../routeInventory";
 import { checkRouteAccess } from "../Guards/RouteGuard";
 
 describe("route access inventory", () => {
-  it("explicitly covers every leaf in the Remix route tree", () => {
+  it("explicitly covers every leaf in the React Router route tree", () => {
     for (const { path } of getRouteLeaves()) {
       expect(checkRouteAccess(path, Object.values(PERMISSIONS)), path).toBe(true);
     }

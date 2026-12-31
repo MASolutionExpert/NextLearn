@@ -1,5 +1,5 @@
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { LEADERBOARD_VISIBILITY, type LeaderboardVisibility } from "@repo/shared";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";

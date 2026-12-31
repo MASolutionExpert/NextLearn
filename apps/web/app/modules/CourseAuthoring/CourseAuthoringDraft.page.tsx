@@ -1,4 +1,4 @@
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "@remix-run/react";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { isAxiosError } from "axios";
 import { LoaderCircle } from "lucide-react";
@@ -36,7 +36,7 @@ import { AUTHORING_SESSION_STATUS } from "./courseAuthoring.constants";
 import { CourseGenerationSession } from "./CourseGenerationSession";
 import { readCourseHandoffAnchor, writeCourseHandoffAnchor } from "./courseHandoffAnchor";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) =>
   setPageTitle(matches, "adminCourseTypeSelector.ai.title");

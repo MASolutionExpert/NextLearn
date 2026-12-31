@@ -1103,7 +1103,7 @@
       "globalSettingsNotFound": "Ustawienia globalne nie zostały znalezione",
       "somethingWentWrong": "Coś poszło nie tak...",
       "notFound": "Nie znaleziono zasobu",
-      "lessonAccessDenied": "Nie masz uprawnień do tej materiałów.",
+      "lessonAccessDenied": "Nie masz uprawnień do tych materiałów.",
       "tooManyRequests": "Zbyt wiele prób. Spróbuj ponownie za {{seconds}} sekund.",
       "invalidRequest": "Nieprawidłowe żądanie.",
       "courseAccessDenied": "Nie masz dostępu do tego kursu."
@@ -4097,7 +4097,7 @@
           "sourceUrl": "Wprowadź adres URL źródła...",
           "allowFullscreen": "Zezwól na pełny ekran",
           "aiMentorInstructions": "Opisz jak AI Mentor powinien zachowywać się podczas materiałów...",
-          "taskDescription": "Opisz zadanie, które uczestnik ma zrealizować w trakcie tej materiałów.",
+          "taskDescription": "Opisz zadanie, które uczestnik ma zrealizować w trakcie tych materiałów.",
           "aiMentorTypes": "Mentor",
           "customTTSReference": "Wpisz niestandardowy identyfikator TTS...",
           "passThreshold": "np. 70%",
@@ -4560,7 +4560,7 @@
             "reviewAssessment": "Przejrzyj ocenę"
           },
           "validation": {
-            "configurationRequired": "Skonfiguruj warunki zaliczenia przed zapisaniem tej materiałów",
+            "configurationRequired": "Skonfiguruj warunki zaliczenia przed zapisaniem tych materiałów",
             "taskGoalRequired": "Cel zadania jest wymagany",
             "thresholdRange": "Próg zaliczenia musi wynosić od 0 do 100",
             "titleRequired": "Nazwa kryterium jest wymagana",
@@ -5190,10 +5190,10 @@
       "loginDescription": "Zaloguj się lub utwórz konto, aby przejść do materiałów.",
       "lessonIdNotFound": "Nie znaleziono ID materiałów",
       "notAuthorizedTitle": "Brak uprawnień",
-      "notAuthorizedDescription": "Nie masz uprawnień do dostępu do tej materiałów.",
+      "notAuthorizedDescription": "Nie masz uprawnień do dostępu do tych materiałów.",
       "goBackToCourse": "Wróć do kursu",
-      "quizNotCompleted": "Ukończ quiz przed zakończeniem tej materiałów.",
-      "aiMentorDataRequired": "Do ukończenia tej materiałów wymagane są wyniki materiałów z Mentorem AI."
+      "quizNotCompleted": "Ukończ quiz przed zakończeniem tych materiałów.",
+      "aiMentorDataRequired": "Do ukończenia tych materiałów wymagane są wyniki materiałów z Mentorem AI."
     },
     "other": {
       "lesson": "Materiał",
@@ -5263,7 +5263,7 @@
       "inactiveLabel": "Szkolenie na żywo",
       "inactiveTitle": "Brak aktywnej sesji szkolenia na żywo",
       "locationNotice": "Lokalizacja",
-      "notAvailable": "Szkolenie na żywo nie jest dostępne dla tej materiałów."
+      "notAvailable": "Szkolenie na żywo nie jest dostępne dla tych materiałów."
     },
     "videoProcessing": {
       "title": "Wideo jest przetwarzane",
@@ -5277,12 +5277,12 @@
       "requirementSingle": "Obejrzyj całe wideo, aby ukończyć tę materiał.",
       "requirementMultiple": "Obejrzyj wszystkie wideo, aby ukończyć tę materiał.",
       "errors": {
-        "resourceNotFound": "Nie udało się zapisać postępu wideo dla tej materiałów.",
+        "resourceNotFound": "Nie udało się zapisać postępu wideo dla tych materiałów.",
         "unsupportedLessonType": "Postęp wideo jest dostępny tylko dla materiałów z treścią.",
         "unsupportedBucketSize": "Postęp wideo używa nieobsługiwanego interwału śledzenia.",
         "invalidResourceType": "Ten zasób nie może być śledzony jako wideo materiałów.",
         "trackingDisabled": "Śledzenie ukończenia wideo jest wyłączone dla tego kursu.",
-        "accessDenied": "Nie masz dostępu do aktualizacji postępu wideo dla tej materiałów."
+        "accessDenied": "Nie masz dostępu do aktualizacji postępu wideo dla tych materiałów."
       }
     },
     "requiredVideoLeave": {
@@ -5341,7 +5341,7 @@
       "unansweredQuestions": "Wygląda na to, że nie zaznaczyłaś/zaznaczyłeś wszystkich odpowiedzi. Proszę przejrzyj je i spróbuj ponownie!",
       "unansweredQuestionsWithNames": "Uzupełnij brakujące pytania: {{questionNames}}",
       "quizAlreadyAnswered": "Ten quiz został już rozwiązany.",
-      "lessonAssignmentRequired": "Nie masz przypisania do tej materiałów.",
+      "lessonAssignmentRequired": "Nie masz przypisania do tych materiałów.",
       "quizEvaluationFailed": "Nie udało się ocenić quizu. Spróbuj ponownie.",
       "quizNotAnsweredYet": "Ten quiz nie został jeszcze rozwiązany.",
       "courseEnrollmentRequired": "Nie jesteś zapisany/a na ten kurs.",
@@ -5375,11 +5375,11 @@
       "requirementSingle": "Odsłuchaj całe nagranie, aby ukończyć tę materiał.",
       "requirementMultiple": "Odsłuchaj wszystkie nagrania, aby ukończyć tę materiał.",
       "errors": {
-        "resourceNotFound": "Nie udało się zapisać postępu audio dla tej materiałów.",
+        "resourceNotFound": "Nie udało się zapisać postępu audio dla tych materiałów.",
         "unsupportedLessonType": "Postęp audio jest dostępny tylko dla materiałów z treścią.",
         "unsupportedBucketSize": "Postęp audio używa nieobsługiwanego interwału śledzenia.",
         "invalidResourceType": "Tego zasobu nie można śledzić jako nagrania audio materiałów.",
-        "accessDenied": "Nie masz uprawnień do aktualizacji postępu audio w tej materiałów."
+        "accessDenied": "Nie masz uprawnień do aktualizacji postępu audio w tych materiałów."
       }
     },
     "requiredAudioLeave": {
@@ -5442,7 +5442,7 @@
         "stopVoiceRecording": "Zatrzymaj nagrywanie głosu",
         "taskDescription": "Opis zadania",
         "taskButton": "Opis zadania",
-        "taskDescriptionEmpty": "Do tej materiałów nie dodano opisu zadania.",
+        "taskDescriptionEmpty": "Do tych materiałów nie dodano opisu zadania.",
         "resultButton": "Wynik",
         "resultButtonDisabledTooltip": "Najpierw sprawdź materiał, aby zobaczyć wynik.",
         "taskDescriptionExpand": "Kliknij, aby rozwinąć",
@@ -5450,7 +5450,7 @@
         "evaluation": {
           "passedTitle": "Materiał zaliczona",
           "failedTitle": "Materiał niezaliczona",
-          "passedDescription": "Twoja odpowiedź spełniła wymagania tej materiałów.",
+          "passedDescription": "Twoja odpowiedź spełniła wymagania tych materiałów.",
           "failedDescription": "Przejrzyj informację zwrotną i spróbuj ponownie, gdy będziesz gotowy/a.",
           "scoreLabel": "Wynik",
           "scoreValue": "Spełniono {{score}}/{{maxScore}} warunków ({{percentage}}%)",
@@ -5513,7 +5513,7 @@
           }
         },
         "retakeModalTitle": "Czy na pewno chcesz powtórzyć materiał?",
-        "retakeModalDescription": "Spowoduje to zresetowanie Twoich postępów w tej materiałów. Tej akcji nie można cofnąć.",
+        "retakeModalDescription": "Spowoduje to zresetowanie Twoich postępów w tych materiałów. Tej akcji nie można cofnąć.",
         "retakeLoadingTitle": "Przygotowujemy kolejną próbę",
         "retakeAccessDenied": "Możesz powtórzyć tę materiał tylko, jeśli jesteś zapisany/a na kurs lub jesteś autorem/autorką kursu."
       }
@@ -7520,7 +7520,7 @@
       "chapterMovedFrom": "Przenosi z pozycji {{position}}.",
       "lessonRemovedNotice": "Ta materiał zostanie usunięta. Poniżej jej obecna treść.",
       "chapterRemovedNotice": "Ten rozdział i jego materiały ({{count}}) zostaną usunięte.",
-      "noChanges": "Brak zmian w tej materiałów.",
+      "noChanges": "Brak zmian w tych materiałów.",
       "titleOnly": "Zmienia się tylko tytuł.",
       "proposedVersion": "Proponowana wersja",
       "courseTitle": "Tytuł kursu",

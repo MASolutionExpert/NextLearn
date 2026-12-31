@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { calculateTenantAllowedUsersCount } from "@repo/shared";
 import { formatDistanceToNow } from "date-fns";
 import {

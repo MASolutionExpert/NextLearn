@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "@remix-run/react";
+import { useNavigate, useSearchParams } from "react-router";
 import { isAxiosError } from "axios";
 import { Check, LoaderCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";

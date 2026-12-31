@@ -1,5 +1,5 @@
 import { useAiAccess } from "~/hooks/useAiAccess";
-import { Link, useLocation } from "@remix-run/react";
+import { Link, useLocation } from "react-router";
 import { GLOBAL_SEARCH_MODES } from "@repo/shared";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 import { useState } from "react";

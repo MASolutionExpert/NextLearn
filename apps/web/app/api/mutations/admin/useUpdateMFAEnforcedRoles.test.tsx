@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { AUTH_SESSION_STATUS } from "@repo/shared";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -30,7 +30,7 @@ function renderSettings(sessionStatus: AuthSessionStatus) {
       HttpResponse.json({ data: { status: sessionStatus } }),
     ),
   );
-  const App = createRemixStub([
+  const App = createRoutesStub([
     { path: "/settings", Component: SaveEnforcement },
     { path: MFA_URL, Component: () => <div>MFA challenge</div> },
   ]);

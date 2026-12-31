@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -14,11 +14,11 @@ vi.mock("../PlatformLogo", () => ({
 
 const renderHeader = (props: { is2xlBreakpoint: boolean; isSidebarCollapsed: boolean }) => {
   const onClose = vi.fn();
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/", Component: () => <NavigationHeader {...props} onClose={onClose} /> },
   ]);
 
-  renderWith().render(<RemixStub />);
+  renderWith().render(<RouterStub />);
 
   return { onClose };
 };

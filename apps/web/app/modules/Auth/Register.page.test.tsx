@@ -1,23 +1,23 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { mockedUseNavigate, mockRemixReact } from "~/utils/mocks/remix-run-mock";
+import { mockedUseNavigate, mockReactRouter } from "~/utils/mocks/react-router-mock";
 import { renderWith } from "~/utils/testUtils";
 
 import RegisterPage from "./Register.page";
 
 vi.mock("../../../api/api-client");
 
-mockRemixReact();
+mockReactRouter();
 
 describe.skip("Register page", () => {
   beforeEach(() => {
     vi.resetAllMocks();
   });
 
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: RegisterPage,
@@ -25,13 +25,13 @@ describe.skip("Register page", () => {
   ]);
 
   it("renders without crashing", () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+    renderWith({ withQuery: true }).render(<RouterStub />);
 
     expect(screen.getByRole("heading", { name: "Sign Up" })).toBeInTheDocument();
   });
 
   it("submits the form with valid data", async () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+    renderWith({ withQuery: true }).render(<RouterStub />);
 
     const user = userEvent.setup();
 
@@ -48,7 +48,7 @@ describe.skip("Register page", () => {
   });
 
   it("displays error messages for invalid inputs", async () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+    renderWith({ withQuery: true }).render(<RouterStub />);
 
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Create an account" }));
@@ -60,7 +60,7 @@ describe.skip("Register page", () => {
   });
 
   it("navigates to login page when 'Sign in' link is clicked", async () => {
-    renderWith({ withQuery: true }).render(<RemixStub />);
+    renderWith({ withQuery: true }).render(<RouterStub />);
 
     const signInLink = screen.getByRole("link", { name: "Sign in" });
     expect(signInLink).toHaveAttribute("href", "/auth/login");

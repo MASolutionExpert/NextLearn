@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 
 import { errorPageActionTestId } from "../../../e2e/data/common/handles";
 import { cn } from "../../lib/utils";

@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from "@remix-run/react";
+import { NavLink, useLocation } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { Bell, BookOpen, LayoutGrid, Sparkles, User } from "lucide-react";
 import { useTranslation } from "react-i18next";

@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "@remix-run/react";
+import { Link, useSearchParams } from "react-router";
 import { MCP_SCOPES } from "@repo/shared";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";

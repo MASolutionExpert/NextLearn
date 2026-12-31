@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom";
-import { installGlobals } from "@remix-run/node";
+import { transferableAbortController } from "node:util";
 import { cleanup } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll } from "vitest";
 
@@ -12,9 +12,12 @@ class ResizeObserver {
   disconnect() {}
 }
 
-installGlobals();
+// React Router builds Node Request objects. jsdom signals belong to a different realm.
+const nativeController = transferableAbortController();
 
 beforeAll(() => {
+  vi.stubGlobal("AbortController", nativeController.constructor);
+  vi.stubGlobal("AbortSignal", nativeController.signal.constructor);
   server.listen();
   window.ResizeObserver = ResizeObserver;
   window.HTMLElement.prototype.hasPointerCapture = vi.fn();
@@ -28,4 +31,5 @@ afterEach(() => {
 
 afterAll(() => {
   server.close();
+  vi.unstubAllGlobals();
 });

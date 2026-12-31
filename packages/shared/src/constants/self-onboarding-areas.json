@@ -269,6 +269,10 @@
       "specPaths": ["docs/specs/live-training-business-spec.md"],
       "routes": [
         {
+          "prefix": "/meetings",
+          "pageKey": "live-training"
+        },
+        {
           "prefix": "/live-training",
           "pageKey": "live-training"
         }
@@ -422,6 +426,10 @@
     }
   ],
   "excludedRoutes": [
+    {
+      "prefix": "/guest",
+      "reason": "Guest meeting entry runs outside the authenticated tutorial flow."
+    },
     {
       "prefix": "/tenant-inactive",
       "reason": "Tenant availability status is a utility screen, not an executable product tutorial."

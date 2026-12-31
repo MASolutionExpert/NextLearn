@@ -1,4 +1,4 @@
-import { isRouteErrorResponse } from "@remix-run/react";
+import { isRouteErrorResponse } from "react-router";
 import { isAxiosError, isCancel } from "axios";
 import { useTranslation } from "react-i18next";
 import { match, P } from "ts-pattern";

@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "@remix-run/react";
+import { Link, useSearchParams } from "react-router";
 import {
   ACCOUNT_SETTINGS_PATH,
   DISCUSSION_UNSUBSCRIBE_TOKEN_PARAM,
@@ -15,7 +15,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { NOTIFICATIONS_HANDLES } from "./handles";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) =>
   setPageTitle(matches, "pages.notificationUnsubscribe");

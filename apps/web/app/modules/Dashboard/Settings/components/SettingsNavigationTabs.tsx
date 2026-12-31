@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { Building2, SlidersHorizontal, Palette, Plug, ToggleRight, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";

@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { QueryClientProvider, useSuspenseQuery } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
@@ -51,7 +51,7 @@ describe("Route loading boundary", () => {
       );
     }
 
-    const App = createRemixStub([
+    const App = createRoutesStub([
       {
         path: "/",
         Component: Root,

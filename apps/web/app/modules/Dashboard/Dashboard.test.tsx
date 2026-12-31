@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -20,11 +20,11 @@ vi.mock("~/components/PlatformLogo", () => ({
 
 describe("public dashboard header", () => {
   it("shows the signet on mobile and the full logo on desktop", async () => {
-    const RemixStub = createRemixStub([
+    const RouterStub = createRoutesStub([
       { path: "/", Component: () => <Dashboard isAuthenticated={false} /> },
     ]);
 
-    renderWith().render(<RemixStub />);
+    renderWith().render(<RouterStub />);
 
     const signet = await screen.findByTestId("logo-signet");
     const full = screen.getByTestId("logo-full");

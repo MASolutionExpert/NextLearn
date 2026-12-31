@@ -25,7 +25,7 @@ import OrganizationTabContent from "./components/admin/OrganizationTabContent";
 import { IntegrationsTabContent } from "./components/IntegrationsTabContent";
 import { SettingsNavigationTabs } from "./components/SettingsNavigationTabs";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.settings");
 

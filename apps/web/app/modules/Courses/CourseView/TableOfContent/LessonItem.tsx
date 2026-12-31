@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { LESSON_TYPES } from "@repo/shared";
 
 import { useCurrentUser } from "~/api/queries";

@@ -1,4 +1,4 @@
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import {
   AI_JUDGE_GENERATION_MAX_ATTEMPTS,
   AI_MENTOR_CONFIGURATION_GENERATION_MAX_ATTEMPTS,

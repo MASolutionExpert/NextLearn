@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@remix-run/react";
+import { Link, useLocation } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { formatDate } from "date-fns";
 import { useTranslation } from "react-i18next";

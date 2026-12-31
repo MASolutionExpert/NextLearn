@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { COURSE_CHAT_SOCKET_EVENTS, PERMISSIONS } from "@repo/shared";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
@@ -101,13 +101,13 @@ const mockMessagePages = (resolveMessages: (page: number) => unknown[], totalIte
   })) as never);
 
 const renderCourseDiscussion = () => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/forum/courses/:courseId", Component: ForumCourseDiscussionPage },
   ]);
 
   return renderWith().render(
     <QueryClientProvider client={queryClient}>
-      <RemixStub initialEntries={[`/forum/courses/${COURSE_ID}`]} />
+      <RouterStub initialEntries={[`/forum/courses/${COURSE_ID}`]} />
     </QueryClientProvider>,
   );
 };

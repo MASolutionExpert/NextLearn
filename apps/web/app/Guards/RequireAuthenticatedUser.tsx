@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from "@remix-run/react";
+import { Navigate, useLocation } from "react-router";
 import { AUTH_SESSION_STATUS } from "@repo/shared";
 import { useLayoutEffect } from "react";
 

@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate, useSearchParams } from "@remix-run/react";
+import { useNavigate, useSearchParams } from "react-router";
 import { SUPPORTED_LANGUAGES } from "@repo/shared";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -21,7 +21,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { CREATE_NEW_PASSWORD_PAGE_HANDLES } from "../../../e2e/data/auth/handles";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 type CreateNewPasswordFormValues = {
   newPassword: string;

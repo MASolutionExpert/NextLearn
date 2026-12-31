@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { COURSE_ORIGIN_TYPES } from "@repo/shared";
 import { CircleAlert, Edit2 } from "lucide-react";
 import { useTranslation } from "react-i18next";

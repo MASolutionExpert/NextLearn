@@ -11,7 +11,7 @@ import { mobileOf } from "@repo/shared";
 import { nationalIdOf } from "@repo/shared";
 import { Input } from "~/components/ui/input";
 import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { useMatrix } from "./components/RoleEditor";
 import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { startCase } from "lodash-es";
@@ -42,7 +42,7 @@ import { USER_PAGE_HANDLES } from "../../../../e2e/data/users/handles";
 
 import { UserInfo } from "./components/UserInfo";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { PermissionKey } from "@repo/shared";
 import type { AdminUpdateUserBody as UpdateUserBody } from "~/api/generated-api";
 

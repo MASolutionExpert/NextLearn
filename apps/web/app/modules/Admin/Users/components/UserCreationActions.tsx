@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { PERMISSIONS, SYSTEM_ROLE_SLUGS } from "@repo/shared";
 import { Import, Plus } from "lucide-react";
 import { useState } from "react";

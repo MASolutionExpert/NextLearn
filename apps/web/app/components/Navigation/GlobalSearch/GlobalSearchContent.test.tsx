@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -25,7 +25,7 @@ const noAdministrative: GlobalSearchAdministrativeResults = {
 
 const renderContent = (props: Partial<ComponentProps<typeof GlobalSearchContent>> = {}) => {
   const setTotalItems = vi.fn();
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: () => (
@@ -41,7 +41,7 @@ const renderContent = (props: Partial<ComponentProps<typeof GlobalSearchContent>
       ),
     },
   ]);
-  const view = render(<RemixStub />);
+  const view = render(<RouterStub />);
   return { ...view, setTotalItems };
 };
 

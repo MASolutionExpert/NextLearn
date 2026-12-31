@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -103,7 +103,7 @@ describe("ChapterItem", () => {
   });
 
   it("links expanded lessons to their course lesson routes", () => {
-    const RemixStub = createRemixStub([
+    const RouterStub = createRoutesStub([
       {
         path: "*",
         Component: () => (
@@ -119,7 +119,7 @@ describe("ChapterItem", () => {
       },
     ]);
 
-    renderWith().render(<RemixStub />);
+    renderWith().render(<RouterStub />);
 
     expect(screen.getByRole("link", { name: /Completed lesson/ })).toHaveAttribute(
       "href",

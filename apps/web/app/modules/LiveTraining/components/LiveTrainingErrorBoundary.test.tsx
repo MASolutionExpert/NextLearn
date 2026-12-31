@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { render, screen } from "@testing-library/react";
 import { AxiosError } from "axios";
 import { Component } from "react";
@@ -30,7 +30,7 @@ class OuterErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
 }
 
 function renderError(error: unknown) {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/live-training/test",
       Component: () => (
@@ -44,7 +44,7 @@ function renderError(error: unknown) {
     { path: "/meetings", Component: () => <p>Calendar destination</p> },
     { path: "/", Component: () => <p>Dashboard destination</p> },
   ]);
-  return render(<RemixStub initialEntries={["/live-training/test"]} />);
+  return render(<RouterStub initialEntries={["/live-training/test"]} />);
 }
 
 async function storeQueryFailure(error: unknown) {

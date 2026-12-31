@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 
 import { useEnrollCurrentUserToLearningPath } from "~/api/mutations/useLearningPathMutations";
 import { useSuspenseInfiniteLearningPaths } from "~/api/queries/useLearningPaths";

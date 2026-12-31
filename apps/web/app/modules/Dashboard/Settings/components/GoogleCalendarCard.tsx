@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import {
   CALENDAR_CONNECTION_PUBLIC_STATUSES,
   CALENDAR_CONNECTION_STATUSES,

@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from "@remix-run/react";
+import { Navigate, useLocation } from "react-router";
 export default function LegacyEnvs() {
   const { search, hash } = useLocation();
   const params = new URLSearchParams(search);

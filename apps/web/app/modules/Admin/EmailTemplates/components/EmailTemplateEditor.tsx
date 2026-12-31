@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { AUTOMATION_RESERVED_BRANDING_PLACEHOLDER, requireDefined } from "@repo/shared";
 import { AlertTriangle, FileText, Mail } from "lucide-react";
 import { useState } from "react";

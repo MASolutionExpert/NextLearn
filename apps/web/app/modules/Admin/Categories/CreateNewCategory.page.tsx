@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { Icon } from "~/components/Icon";
@@ -23,7 +23,7 @@ import { CREATE_CATEGORY_PAGE_HANDLES } from "../../../../e2e/data/categories/ha
 
 import { useCreateCategoryForm } from "./hooks/useCreateCategoryForm";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.createNewCategory");
 

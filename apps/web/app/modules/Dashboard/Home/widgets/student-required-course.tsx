@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import {
   DASHBOARD_WIDGET_SIZES,
   DASHBOARD_WIDGET_TYPES,

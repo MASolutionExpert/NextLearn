@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -84,7 +84,7 @@ vi.mock("~/api/queries/admin/useAdminAiThreads", () => ({
   }),
 }));
 
-const Page = createRemixStub([
+const Page = createRoutesStub([
   { path: "/admin/ai-conversations/:threadId?", Component: AiConversationsPage },
 ]);
 

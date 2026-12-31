@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import {
   MAX_SCORM_PACKAGE_SIZE_BYTES,
   ALLOWED_SCORM_PACKAGE_FILE_EXTENSIONS,

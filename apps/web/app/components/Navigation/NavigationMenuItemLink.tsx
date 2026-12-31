@@ -1,4 +1,4 @@
-import { NavLink, type NavLinkProps } from "@remix-run/react";
+import { NavLink, type NavLinkProps } from "react-router";
 import { forwardRef, type ReactNode } from "react";
 
 import { cn } from "~/lib/utils";

@@ -12,7 +12,7 @@ import type { LeafMenuItem } from "~/config/navigationConfig";
 
 const state = vi.hoisted(() => ({ permissions: [] as PermissionKey[], roleSlugs: [] as string[] }));
 
-vi.mock("@remix-run/react", () => ({ useLocation: () => ({ pathname: "/dashboard" }) }));
+vi.mock("react-router", () => ({ useLocation: () => ({ pathname: "/dashboard" }) }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("~/api/queries", () => ({
   useCurrentUser: () => ({ data: { id: "user", roleSlugs: state.roleSlugs } }),

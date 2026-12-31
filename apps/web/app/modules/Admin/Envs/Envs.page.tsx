@@ -3,7 +3,7 @@ import { useSmsSettings } from "~/api/queries/admin/useSmsSettings";
 import { ConfigurationStatus } from "~/modules/Dashboard/Settings/components/admin/ConfigurationStatus";
 import { ConferenceSettings, useConferenceSettings } from "./ConferenceSettings";
 import { MailSettings, useMailSettings } from "./MailSettings";
-import { useLocation } from "@remix-run/react";
+import { useLocation } from "react-router";
 import { AlertTriangle, Check, ChevronDown, Eye, EyeOff, Plus, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";

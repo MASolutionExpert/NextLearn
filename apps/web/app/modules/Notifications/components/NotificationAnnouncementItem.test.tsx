@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import {
   ANNOUNCEMENT_SOURCE_TYPES,
   ANNOUNCEMENT_STATUSES,
@@ -49,7 +49,7 @@ const announcement: NotificationAnnouncement = {
 };
 
 const renderItem = (item: NotificationAnnouncement) => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: () => (
@@ -63,7 +63,7 @@ const renderItem = (item: NotificationAnnouncement) => {
     { path: "/course/:courseId", Component: () => null },
   ]);
 
-  return renderWith().render(<RemixStub />);
+  return renderWith().render(<RouterStub />);
 };
 
 describe("NotificationAnnouncementItem", () => {

@@ -1,7 +1,7 @@
 import { PERMISSIONS, SUPPORTED_LANGUAGES, SYSTEM_ROLE_SLUGS, requireDefined } from "@repo/shared";
 import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { expect, it, vi } from "vitest";
 
 import { renderWith } from "~/utils/testUtils";

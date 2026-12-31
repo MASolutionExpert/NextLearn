@@ -1,4 +1,4 @@
-import { useNavigate, useOutlet, useSearchParams } from "@remix-run/react";
+import { useNavigate, useOutlet, useSearchParams } from "react-router";
 import { useEffect, useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -27,7 +27,7 @@ import {
   withCourseDraft,
 } from "./utils/addCourseOrigin";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.createNewCourse");
 

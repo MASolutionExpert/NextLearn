@@ -1,4 +1,4 @@
-import { type MetaFunction, Outlet, useRevalidator } from "@remix-run/react";
+import { type MetaFunction, Outlet, useRevalidator } from "react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 

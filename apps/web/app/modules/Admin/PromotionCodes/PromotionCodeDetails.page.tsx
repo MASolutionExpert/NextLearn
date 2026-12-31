@@ -1,4 +1,4 @@
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { keyBy } from "lodash-es";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +15,7 @@ import { CreatePageHeader } from "../components";
 
 import { useGetPromotionCodeStatus } from "./hooks/useGetPromotionCodes";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { CurrencyCode } from "~/lib/formatters/priceFormatter";
 
 export const meta: MetaFunction = ({ matches }) =>

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { createInstance } from "i18next";
 import { I18nextProvider } from "react-i18next";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import pl from "~/locales/pl/translation.json";
@@ -21,7 +21,6 @@ async function renderUnavailable(
     <I18nextProvider i18n={i18n}>
       <MemoryRouter
         initialEntries={[path]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <CourseUnavailable reason={reason} canAccessCourseList={canAccessCourseList} />
       </MemoryRouter>

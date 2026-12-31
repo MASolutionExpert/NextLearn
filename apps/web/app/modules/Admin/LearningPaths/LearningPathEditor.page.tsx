@@ -1,4 +1,4 @@
-import { useLocation, useParams } from "@remix-run/react";
+import { useLocation, useParams } from "react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -14,7 +14,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 import { LearningPathEditorForm } from "./components/LearningPathEditorForm";
 
 import type { LearningPathEditorLearningPath } from "./types";
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { SupportedLanguages } from "@repo/shared";
 
 export const meta: MetaFunction = ({ matches }) =>

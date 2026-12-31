@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -61,7 +61,7 @@ describe("ModernCourseCard picker variant", () => {
 
 describe("ModernCourseCard carousel variant", () => {
   const renderCard = (progressPercent?: number, dueDate?: Date) => {
-    const RemixStub = createRemixStub([
+    const RouterStub = createRoutesStub([
       {
         path: "/",
         Component: () => (
@@ -75,7 +75,7 @@ describe("ModernCourseCard carousel variant", () => {
       },
     ]);
 
-    return renderWith().render(<RemixStub />);
+    return renderWith().render(<RouterStub />);
   };
 
   it("shows no progress bar for a course that has not been started", () => {

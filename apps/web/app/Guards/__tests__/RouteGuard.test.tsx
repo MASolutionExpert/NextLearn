@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -25,7 +25,7 @@ describe("RouteGuard", () => {
       data: null,
     } as ReturnType<typeof useCurrentUserSessionSuspense>);
     const ProtectedQueries = vi.fn(() => <div>Protected queries</div>);
-    const RemixStub = createRemixStub([
+    const RouterStub = createRoutesStub([
       {
         path: "/reports",
         Component: () => (
@@ -36,7 +36,7 @@ describe("RouteGuard", () => {
       },
       { path: "/auth/login", Component: () => <div>Login destination</div> },
     ]);
-    renderWith({ withQuery: true }).render(<RemixStub initialEntries={["/reports?language=pl"]} />);
+    renderWith({ withQuery: true }).render(<RouterStub initialEntries={["/reports?language=pl"]} />);
     expect(await screen.findByText("Login destination")).toBeTruthy();
     expect(ProtectedQueries).not.toHaveBeenCalled();
     expect(useNavigationHistoryStore.getState().navigationHistory[0]?.pathname).toBe(
@@ -48,7 +48,7 @@ describe("RouteGuard", () => {
     vi.mocked(useCurrentUserSessionSuspense).mockReturnValue({
       data: null,
     } as ReturnType<typeof useCurrentUserSessionSuspense>);
-    const RemixStub = createRemixStub([
+    const RouterStub = createRoutesStub([
       {
         path: "/courses",
         Component: () => (
@@ -58,7 +58,7 @@ describe("RouteGuard", () => {
         ),
       },
     ]);
-    renderWith({ withQuery: true }).render(<RemixStub initialEntries={["/courses"]} />);
+    renderWith({ withQuery: true }).render(<RouterStub initialEntries={["/courses"]} />);
     expect(await screen.findByText("Public courses")).toBeTruthy();
   });
 
@@ -69,7 +69,7 @@ describe("RouteGuard", () => {
       },
     } as ReturnType<typeof useCurrentUserSessionSuspense>);
 
-    const RemixStub = createRemixStub([
+    const RouterStub = createRoutesStub([
       {
         path: "/",
         children: [
@@ -85,7 +85,7 @@ describe("RouteGuard", () => {
       },
     ]);
 
-    renderWith({ withQuery: true }).render(<RemixStub initialEntries={["/admin/courses"]} />);
+    renderWith({ withQuery: true }).render(<RouterStub initialEntries={["/admin/courses"]} />);
 
     expect(await screen.findByText("Protected Content")).toBeTruthy();
   });
@@ -97,7 +97,7 @@ describe("RouteGuard", () => {
       },
     } as ReturnType<typeof useCurrentUserSessionSuspense>);
 
-    const RemixStub = createRemixStub([
+    const RouterStub = createRoutesStub([
       {
         path: "/",
         children: [
@@ -113,7 +113,7 @@ describe("RouteGuard", () => {
       },
     ]);
 
-    renderWith({ withQuery: true }).render(<RemixStub initialEntries={["/admin/courses"]} />);
+    renderWith({ withQuery: true }).render(<RouterStub initialEntries={["/admin/courses"]} />);
 
     expect(screen.queryByText("Protected Content")).toBeNull();
   });

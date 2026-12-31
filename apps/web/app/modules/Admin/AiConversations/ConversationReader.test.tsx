@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { fireEvent, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -110,7 +110,7 @@ vi.mock("~/modules/Courses/Lesson/AiMentorLesson/components/ChatMessage", () => 
   ),
 }));
 
-const Page = createRemixStub([
+const Page = createRoutesStub([
   {
     path: "/",
     Component: () => <ConversationReader threadId="thread" language="en" search="?page=2" />,

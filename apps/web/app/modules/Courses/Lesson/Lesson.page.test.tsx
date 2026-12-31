@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { createInstance } from "i18next";
 import { I18nextProvider } from "react-i18next";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import pl from "~/locales/pl/translation.json";
@@ -45,7 +45,6 @@ async function renderLesson() {
     <I18nextProvider i18n={i18n}>
       <MemoryRouter
         initialEntries={[path]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <Routes>
           <Route path="/course/:courseId/lesson/:lessonId" element={<LessonPage />} />
@@ -63,9 +62,9 @@ describe("LessonPage access errors", () => {
   it("invites anonymous visitors to login with the exact lesson destination", async () => {
     const { container } = await renderLesson();
     expect(
-      await screen.findByRole("heading", { name: "Zaloguj się, aby przejść do lekcji" }),
+      await screen.findByRole("heading", { name: "Zaloguj się, aby przejść do materiałów" }),
     ).toBeVisible();
-    expect(screen.getByText("Zaloguj się lub utwórz konto, aby przejść do lekcji.")).toBeVisible();
+    expect(screen.getByText("Zaloguj się lub utwórz konto, aby przejść do materiałów.")).toBeVisible();
     expect(screen.getByRole("link", { name: "Przejdź do logowania" })).toHaveAttribute(
       "href",
       `/auth/login?returnTo=${encodeURIComponent(path)}`,
@@ -78,7 +77,7 @@ describe("LessonPage access errors", () => {
     user = { id: "student-1" };
     const { container } = await renderLesson();
     expect(await screen.findByRole("heading", { name: "Brak uprawnień" })).toBeVisible();
-    expect(screen.getByText("Nie masz uprawnień do dostępu do tej lekcji.")).toBeVisible();
+    expect(screen.getByText("Nie masz uprawnień do dostępu do tych materiałów.")).toBeVisible();
     expect(screen.getByRole("link", { name: "Wróć do kursu" })).toHaveAttribute(
       "href",
       "/course/course-1",

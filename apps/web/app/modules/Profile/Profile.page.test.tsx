@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -41,11 +41,11 @@ vi.mock("~/api/queries/useCurrentUser", async () => {
   };
 });
 
-const RemixStub = createRemixStub([{ path: "/profile/:id", Component: ProfilePage }]);
+const RouterStub = createRoutesStub([{ path: "/profile/:id", Component: ProfilePage }]);
 
 describe("ProfilePage", () => {
   it("renders and shows user details when present", async () => {
-    renderWith({ withQuery: true }).render(<RemixStub initialEntries={["/profile/1234"]} />);
+    renderWith({ withQuery: true }).render(<RouterStub initialEntries={["/profile/1234"]} />);
     const text = await screen.findAllByText("John Doe");
     expect(text.length).toBeGreaterThan(0);
   });
@@ -55,7 +55,7 @@ describe("ProfilePage", () => {
     Element.prototype.scrollIntoView = scrollIntoView;
 
     renderWith({ withQuery: true }).render(
-      <RemixStub initialEntries={["/profile/1234#certificates"]} />,
+      <RouterStub initialEntries={["/profile/1234#certificates"]} />,
     );
 
     await waitFor(() =>
@@ -65,7 +65,7 @@ describe("ProfilePage", () => {
   });
 
   const openCertificatePreview = async () => {
-    renderWith({ withQuery: true }).render(<RemixStub initialEntries={["/profile/1234"]} />);
+    renderWith({ withQuery: true }).render(<RouterStub initialEntries={["/profile/1234"]} />);
 
     await userEvent.click(await screen.findByRole("button", { name: /Safety basics/ }));
 
@@ -105,7 +105,7 @@ describe("ProfilePage", () => {
   });
 
   it("redirect if forbidden", () => {
-    renderWith({ withQuery: true }).render(<RemixStub initialEntries={["/profile/5678"]} />);
+    renderWith({ withQuery: true }).render(<RouterStub initialEntries={["/profile/5678"]} />);
     expect(screen.queryByRole("main")).not.toBeInTheDocument();
   });
 });

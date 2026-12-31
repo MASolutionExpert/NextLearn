@@ -1,5 +1,5 @@
 import { ArrowLeft, Home } from "lucide-react";
-import { Link, useLocation, useNavigate } from "@remix-run/react";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import {

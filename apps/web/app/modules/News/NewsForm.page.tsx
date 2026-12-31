@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate, useParams } from "@remix-run/react";
+import { useNavigate, useParams } from "react-router";
 import {
   ALLOWED_LESSON_IMAGE_FILE_TYPES,
   ENTITY_TYPES,

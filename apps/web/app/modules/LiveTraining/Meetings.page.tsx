@@ -1,6 +1,5 @@
-import { useSearchParams } from "@remix-run/react";
+import { Link, Navigate, useSearchParams } from "react-router";
 import { useState } from "react";
-import { Link, Navigate } from "@remix-run/react";
 import { useTranslation } from "react-i18next";
 import { PERMISSIONS } from "@repo/shared";
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";

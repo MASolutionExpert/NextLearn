@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
@@ -27,7 +27,7 @@ function setup(chapter: string) {
       HttpResponse.json({ data: { mode: "browse", results: [] } }),
     ),
   );
-  const App = createRemixStub([
+  const App = createRoutesStub([
     { path: "/helpdesk/tutorials/:key", Component: HelpdeskTutorialPage },
   ]);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

@@ -1,5 +1,5 @@
 import { createContext, useContext, useLayoutEffect, useRef } from "react";
-import { useLocation, useNavigationType } from "@remix-run/react";
+import { useLocation, useNavigationType } from "react-router";
 import type { ReactNode } from "react";
 
 type Trail = {

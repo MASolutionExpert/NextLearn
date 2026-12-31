@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { ArrowRight, Workflow, X } from "lucide-react";
 import { useState } from "react";

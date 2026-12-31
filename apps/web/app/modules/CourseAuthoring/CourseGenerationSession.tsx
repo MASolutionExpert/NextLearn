@@ -3,7 +3,7 @@
  * Receives course/language explicitly so the same durable interaction can run in
  * a drawer, route or later inline host. Unmounting does not send a stop command.
  */
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { CourseAuthoringOrderError } from "@repo/shared";
 import { isAxiosError } from "axios";
 import { ArrowLeft, CloudOff, RotateCcw } from "lucide-react";

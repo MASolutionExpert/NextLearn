@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
   setIsCurrectFormDirty: vi.fn(),
 }));
 
-vi.mock("@remix-run/react", () => ({
+vi.mock("react-router", () => ({
   useParams: () => ({ id: "course-id" }),
 }));
 

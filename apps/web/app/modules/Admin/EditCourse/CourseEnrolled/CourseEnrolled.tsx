@@ -1,4 +1,4 @@
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { COURSE_ENROLLMENT, type SupportedLanguages } from "@repo/shared";
 import { useReactTable, flexRender, getCoreRowModel } from "@tanstack/react-table";
 import { formatLocalizedDate } from "~/utils/formatLocalizedDate";

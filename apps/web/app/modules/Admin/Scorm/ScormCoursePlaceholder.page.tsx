@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { ArrowLeft, Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -6,7 +6,7 @@ import { Button } from "~/components/ui/button";
 import { COURSES_TABLE_PATH } from "~/modules/Courses/utils/coursesView";
 import { setPageTitle } from "~/utils/setPageTitle";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.createNewCourse");
 

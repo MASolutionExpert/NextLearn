@@ -1,5 +1,5 @@
 import { screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useNavigationHistoryStore } from "~/lib/stores/navigationHistory";
@@ -32,7 +32,6 @@ const renderAuth = (entry: string) =>
   renderWith().render(
     <MemoryRouter
       initialEntries={[entry]}
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
       <Routes>
         <Route

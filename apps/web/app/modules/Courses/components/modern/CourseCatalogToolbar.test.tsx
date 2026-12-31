@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -80,7 +80,7 @@ describe("CourseCatalogToolbar", () => {
 
   it("links to the categories view only for users who can edit categories", () => {
     const renderToolbar = (canEditCategories: boolean) => {
-      const RemixStub = createRemixStub([
+      const RouterStub = createRoutesStub([
         {
           path: "/",
           Component: () => (
@@ -97,7 +97,7 @@ describe("CourseCatalogToolbar", () => {
         },
       ]);
 
-      return renderWith().render(<RemixStub />);
+      return renderWith().render(<RouterStub />);
     };
 
     const { unmount } = renderToolbar(false);

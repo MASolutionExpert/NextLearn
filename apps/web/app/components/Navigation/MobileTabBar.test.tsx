@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -35,9 +35,9 @@ const ALL_TAB_PERMISSIONS: PermissionKey[] = [
 ];
 
 const renderTabBar = () => {
-  const RemixStub = createRemixStub([{ path: "/dashboard", Component: MobileTabBar }]);
+  const RouterStub = createRoutesStub([{ path: "/dashboard", Component: MobileTabBar }]);
 
-  return render(<RemixStub initialEntries={["/dashboard"]} />);
+  return render(<RouterStub initialEntries={["/dashboard"]} />);
 };
 
 beforeEach(() => {

@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { last } from "lodash-es";
@@ -7,16 +7,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { availableCourses, studentCourses } from "~/utils/mocks/data/courses";
 import { setMatchingMediaQuery } from "~/utils/mocks/matchMedia.mock";
-import { mockRemixReact } from "~/utils/mocks/remix-run-mock";
+import { mockReactRouter } from "~/utils/mocks/react-router-mock";
 import { renderWith } from "~/utils/testUtils";
 
 import CoursesPage from "./Courses.page";
 
 vi.mock("../../../api/api-client");
-mockRemixReact();
+mockReactRouter();
 
 describe.skip("Courses page", () => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: () => (
@@ -34,7 +34,7 @@ describe.skip("Courses page", () => {
 
   describe("enrolled courses", () => {
     it("renders student courses correctly", async () => {
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       const enrolledCoursesSection = await screen.findByTestId("enrolled-courses");
       const courseCards = await within(enrolledCoursesSection).findAllByRole("link");
@@ -56,7 +56,7 @@ describe.skip("Courses page", () => {
 
   describe("unenrolled courses", () => {
     it("renders student courses correctly", async () => {
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       const unenrolledCoursesSection = await screen.findByTestId("unenrolled-courses");
       const courseCards = await within(unenrolledCoursesSection).findAllByRole("link");
@@ -77,7 +77,7 @@ describe.skip("Courses page", () => {
 
     it("displays matching courses when searching by name", async () => {
       const inputText = "Surviving";
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       const unenrolledCoursesSection = await screen.findByTestId("unenrolled-courses");
       const searchInput = await screen.findByRole("textbox");
@@ -97,7 +97,7 @@ describe.skip("Courses page", () => {
     });
 
     it("displays matching courses when filtering by category", async () => {
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       const [categoriesSelect] = await screen.findAllByRole("combobox");
       expect(categoriesSelect).toHaveTextContent("All Categories");
@@ -121,7 +121,7 @@ describe.skip("Courses page", () => {
     });
 
     it("display empty courses message when no courses match the search", async () => {
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       const searchInput = await screen.findByRole("textbox");
 
@@ -139,7 +139,7 @@ describe.skip("Courses page", () => {
         b.title.localeCompare(a.title),
       );
 
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       const [, sortSelect] = await screen.findAllByRole("combobox");
       expect(sortSelect).toHaveTextContent("Sort");
@@ -169,7 +169,7 @@ describe.skip("Courses page", () => {
     it('clears search and filters when "Clear All" is clicked', async () => {
       const user = userEvent.setup();
 
-      renderWith({ withQuery: true }).render(<RemixStub />);
+      renderWith({ withQuery: true }).render(<RouterStub />);
 
       await waitFor(() => {
         expect(screen.getByRole("textbox")).toBeInTheDocument();

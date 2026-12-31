@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
@@ -15,7 +15,7 @@ function setup() {
   const onSelect = vi.fn();
   const onAskAssistant = vi.fn();
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  const App = createRemixStub([
+  const App = createRoutesStub([
     { path: "/assistant", Component: () => <h1>Real assistant workspace</h1> },
     {
       path: "/admin/beta-courses/:id/authoring",

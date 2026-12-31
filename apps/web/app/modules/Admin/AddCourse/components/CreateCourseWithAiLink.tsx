@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { Sparkles } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";

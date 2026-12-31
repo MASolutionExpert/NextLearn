@@ -1,4 +1,4 @@
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 

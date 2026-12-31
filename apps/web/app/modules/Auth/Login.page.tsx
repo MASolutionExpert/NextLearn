@@ -7,7 +7,7 @@ import { nationalIdOf } from "@repo/shared";
 import { SUPPORTED_LANGUAGES, isSupportedLanguage } from "@repo/shared";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useLocation, useSearchParams } from "@remix-run/react";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -38,7 +38,7 @@ import { SocialLogin } from "./components";
 import { MagicLinkVerificationCard } from "./components/MagicLinkVerificationCard";
 
 import type { LoginPageResource } from "../Dashboard/Settings/components/admin/UploadFilesToLoginPageItem";
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { LoginBody } from "~/api/generated-api";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.login");

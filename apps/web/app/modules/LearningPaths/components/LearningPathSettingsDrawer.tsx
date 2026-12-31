@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import {
   ALLOWED_LESSON_IMAGE_FILE_TYPES,
   LEARNING_PATH_STATUSES,

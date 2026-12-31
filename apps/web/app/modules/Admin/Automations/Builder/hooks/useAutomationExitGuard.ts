@@ -1,4 +1,4 @@
-import { useBeforeUnload, useBlocker, useNavigate } from "@remix-run/react";
+import { useBeforeUnload, useBlocker, useNavigate } from "react-router";
 import { useRef } from "react";
 
 export function useAutomationExitGuard(hasUnsavedChanges: boolean) {

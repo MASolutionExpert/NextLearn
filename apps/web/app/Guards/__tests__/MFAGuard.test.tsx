@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { AUTH_SESSION_STATUS } from "@repo/shared";
 import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -34,7 +34,7 @@ describe("MFAGuard", () => {
       data: status === AUTH_SESSION_STATUS.AUTHENTICATED ? { requiresPasswordChange: false } : null,
       isLoading: false,
     } as ReturnType<typeof useCurrentUser>);
-    const App = createRemixStub([
+    const App = createRoutesStub([
       {
         path: "/courses",
         Component: () => (

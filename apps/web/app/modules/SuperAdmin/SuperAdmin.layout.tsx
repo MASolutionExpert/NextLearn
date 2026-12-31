@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "@remix-run/react";
+import { Outlet, useNavigate } from "react-router";
 import { Suspense, useLayoutEffect } from "react";
 
 import { useCurrentUserSuspense } from "~/api/queries/useCurrentUser";

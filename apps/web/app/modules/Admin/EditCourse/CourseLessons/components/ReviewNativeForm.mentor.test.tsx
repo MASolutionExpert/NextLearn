@@ -10,8 +10,8 @@ import { renderReviewNativeForm } from "./ReviewNativeForm";
 
 import type { ReviewLessonNode } from "~/modules/CourseAuthoring/review/curriculumReview.types";
 
-vi.mock("@remix-run/react", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@remix-run/react")>()),
+vi.mock("react-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-router")>()),
   useParams: () => ({ id: "course-1" }),
 }));
 vi.mock("~/api/queries/useLumaConfigured", () => ({

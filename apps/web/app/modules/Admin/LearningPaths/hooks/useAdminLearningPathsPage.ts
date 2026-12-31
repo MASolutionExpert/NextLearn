@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { PERMISSIONS, type SupportedLanguages } from "@repo/shared";
 import { useEffect, useMemo, useState } from "react";
 

@@ -1,4 +1,4 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { LOGIN_METHODS, OAUTH_LOGIN_METHODS } from "@repo/shared";
 import { ArrowUpRight, SquareAsterisk } from "lucide-react";
 import { useTranslation } from "react-i18next";

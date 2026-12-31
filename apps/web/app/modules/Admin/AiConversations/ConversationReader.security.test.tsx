@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { AI_THREAD_TYPES } from "@repo/shared";
 import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -56,7 +56,7 @@ vi.mock("~/api/queries/admin/useAdminAiThreadMessages", () => ({
     hasNextPage: false,
   }),
 }));
-const Page = createRemixStub([
+const Page = createRoutesStub([
   { path: "/", Component: () => <ConversationReader threadId="thread" language="en" search="" /> },
 ]);
 

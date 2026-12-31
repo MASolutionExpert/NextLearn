@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "@remix-run/react";
+import { useLocation, useNavigate } from "react-router";
 import { AUTH_SESSION_STATUS } from "@repo/shared";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";

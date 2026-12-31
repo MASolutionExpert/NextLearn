@@ -1,5 +1,5 @@
 import { usePanelMenu } from "./usePanelMenu";
-import { useLocation } from "@remix-run/react";
+import { useLocation } from "react-router";
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,6 +1,6 @@
 import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Navigate, useParams } from "@remix-run/react";
+import { Navigate, useParams } from "react-router";
 import { MAX_USER_NAME_LENGTH, OnboardingPages, PERMISSIONS } from "@repo/shared";
 import { format } from "date-fns";
 import { useMemo, useState } from "react";
@@ -33,7 +33,7 @@ import Certificates from "./Certificates/Certificates";
 import { ProfileActionButtons, ProfileCard, ProfileEditCard } from "./components";
 
 import type { UpdateUserProfileBody } from "./types";
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { TFunction } from "i18next";
 import type { CurrentUserResponse } from "~/api/generated-api";
 import type { CertificateType } from "~/types/certificate";

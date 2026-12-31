@@ -1,4 +1,4 @@
-import { useParams } from "@remix-run/react";
+import { useParams } from "react-router";
 import { Tag } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,7 @@ import { CATEGORY_PAGE_HANDLES } from "../../../../e2e/data/categories/handles";
 import { CategoryForm } from "./components/CategoryForm";
 import { CategoryLanguagesSelector } from "./components/CategoryLanguagesSelector";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { SupportedLanguages } from "@repo/shared";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.categoryDetails");

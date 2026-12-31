@@ -1,11 +1,11 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 
 import { GlobalSearchResultRow } from "./GlobalSearchResultRow";
 
 it("renders file evidence and passages as escaped plain text", async () => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     {
       path: "/",
       Component: () => (
@@ -23,7 +23,7 @@ it("renders file evidence and passages as escaped plain text", async () => {
       ),
     },
   ]);
-  const { container } = render(<RemixStub />);
+  const { container } = render(<RouterStub />);
   expect(await screen.findByText("policy.pdf")).toBeInTheDocument();
   expect(screen.getByText("<script>safe text</script>")).toBeInTheDocument();
   expect(container.querySelector("script")).toBeNull();

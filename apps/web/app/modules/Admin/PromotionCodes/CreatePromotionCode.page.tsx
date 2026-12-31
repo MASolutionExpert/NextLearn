@@ -1,6 +1,6 @@
 import { DatePicker } from "~/components/DatePicker";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { trim } from "lodash-es";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -21,7 +21,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { CreatePageHeader } from "../components";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) =>
   setPageTitle(matches, "pages.createPromotionCode");

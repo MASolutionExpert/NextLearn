@@ -1,5 +1,4 @@
-import { useLocation } from "@remix-run/react";
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub, useLocation } from "react-router";
 import { screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 
@@ -19,7 +18,7 @@ function renderSettings(allowed: boolean, path: string) {
       />
     );
   }
-  const Router = createRemixStub([
+  const Router = createRoutesStub([
     { path: "/admin/envs", Component: LegacyEnvs },
     { path: "/settings", Component: Settings },
   ]);

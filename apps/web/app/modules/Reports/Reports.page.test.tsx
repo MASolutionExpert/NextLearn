@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { DEFAULT_REPORT_SORT, REPORT_SORT_DIRECTIONS, REPORT_SORT_FIELDS } from "@repo/shared";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
@@ -104,7 +104,7 @@ const singleCourseConfiguration = encodeURIComponent(
 );
 
 it("sends the selected activity period with the existing applied scope and keeps it when paging", async () => {
-  const Stub = createRemixStub([{ path: "/reports", Component: ReportsPage }]);
+  const Stub = createRoutesStub([{ path: "/reports", Component: ReportsPage }]);
   render(<Stub initialEntries={[`/reports?reportConfig=${singleCourseConfiguration}`]} />);
   const user = userEvent.setup();
   await user.click(screen.getByRole("button", { name: "january activity" }));
@@ -125,7 +125,7 @@ it("sends the selected activity period with the existing applied scope and keeps
 });
 
 it("requests latest activity initially, resets pagination on sort and exports the active server order", async () => {
-  const Stub = createRemixStub([{ path: "/reports", Component: ReportsPage }]);
+  const Stub = createRoutesStub([{ path: "/reports", Component: ReportsPage }]);
   render(<Stub initialEntries={["/reports"]} />);
   await waitFor(() =>
     expect(report).toHaveBeenLastCalledWith(
@@ -148,7 +148,7 @@ it("requests latest activity initially, resets pagination on sort and exports th
 it.each(["touch", "mouse"])(
   "scrolls RTL tabs on %s drag without switching reports",
   async (pointerType) => {
-    const Stub = createRemixStub([{ path: "/reports", Component: ReportsPage }]);
+    const Stub = createRoutesStub([{ path: "/reports", Component: ReportsPage }]);
     render(<Stub initialEntries={["/reports"]} />);
     const strip = await screen.findByTestId("report-strip");
     const tab = screen
@@ -176,7 +176,7 @@ it.each(["touch", "mouse"])(
 );
 
 it("continues a horizontal swipe after pointer cancellation and ignores vertical touch", async () => {
-  const Stub = createRemixStub([{ path: "/reports", Component: ReportsPage }]);
+  const Stub = createRoutesStub([{ path: "/reports", Component: ReportsPage }]);
   render(<Stub initialEntries={["/reports"]} />);
   const strip = await screen.findByTestId("report-strip");
   const start = () => fireEvent.touchStart(strip, { touches: [{ clientX: 40, clientY: 100 }] });

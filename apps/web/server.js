@@ -1,7 +1,4 @@
-// INFO: This file is not used, but It's already preconfigured if you want to switch into fullstack/bff apporach
-// Currently it is using express but for production probably we will use HONO
-
-import { createRequestHandler } from "@remix-run/express";
+import { createRequestHandler } from "@react-router/express";
 import compression from "compression";
 import express from "express";
 import morgan from "morgan";
@@ -14,12 +11,6 @@ const viteDevServer =
           server: { middlewareMode: true },
         }),
       );
-
-const remixHandler = createRequestHandler({
-  build: viteDevServer
-    ? () => viteDevServer.ssrLoadModule("virtual:remix/server-build")
-    : await import("./build/server/index.js"),
-});
 
 const app = express();
 
@@ -38,12 +29,20 @@ if (viteDevServer) {
 
 // Everything else (like favicon.ico) is cached for an hour. You may want to be
 // more aggressive with this caching.
-app.use(express.static("build/client", { maxAge: "1h" }));
+app.use(express.static("build/client", { index: false, maxAge: 0 }));
 
 app.use(morgan("tiny"));
 
-// handle SSR requests
-app.all("*", remixHandler);
+if (viteDevServer) {
+  app.all("*", createRequestHandler({
+    build: () => viteDevServer.ssrLoadModule("virtual:react-router/server-build"),
+  }));
+} else {
+  app.get("/assets/*", (_request, response) => response.sendStatus(404));
+  app.get("*", (_request, response) =>
+    response.sendFile("index.html", { root: "build/client", headers: { "Cache-Control": "no-cache" } }),
+  );
+}
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Express server listening at http://localhost:${port}`));

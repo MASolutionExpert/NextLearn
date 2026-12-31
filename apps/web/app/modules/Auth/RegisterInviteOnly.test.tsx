@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -50,16 +50,16 @@ describe("Register page with invite-only registration", () => {
   it("shows password registration when password login is enabled", async () => {
     settings.inviteOnlyRegistration = false;
     await i18next.changeLanguage("en");
-    const Stub = createRemixStub([{ path: "/auth/register", Component: RegisterPage }]);
+    const Stub = createRoutesStub([{ path: "/auth/register", Component: RegisterPage }]);
     renderWith().render(<Stub initialEntries={["/auth/register"]} />);
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });
 
   it("explains the restriction and links to login without showing the form", async () => {
     await i18next.changeLanguage("en");
-    const RemixStub = createRemixStub([{ path: "/auth/register", Component: RegisterPage }]);
+    const RouterStub = createRoutesStub([{ path: "/auth/register", Component: RegisterPage }]);
 
-    renderWith().render(<RemixStub initialEntries={["/auth/register"]} />);
+    renderWith().render(<RouterStub initialEntries={["/auth/register"]} />);
 
     expect(
       screen.getByRole("heading", { name: "Registration is only possible by invitation." }),
@@ -70,10 +70,10 @@ describe("Register page with invite-only registration", () => {
 
   it("preserves the course return URL in the login link", async () => {
     await i18next.changeLanguage("en");
-    const RemixStub = createRemixStub([{ path: "/auth/register", Component: RegisterPage }]);
+    const RouterStub = createRoutesStub([{ path: "/auth/register", Component: RegisterPage }]);
 
     renderWith().render(
-      <RemixStub initialEntries={["/auth/register?returnTo=%2Fcourses%2Fcourse-1"]} />,
+      <RouterStub initialEntries={["/auth/register?returnTo=%2Fcourses%2Fcourse-1"]} />,
     );
 
     expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(

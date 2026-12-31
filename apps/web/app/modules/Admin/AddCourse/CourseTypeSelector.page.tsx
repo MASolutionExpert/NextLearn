@@ -1,5 +1,5 @@
 import { useReturnTo } from "~/components/Navigation/returns";
-import { Link, useSearchParams } from "@remix-run/react";
+import { Link, useSearchParams } from "react-router";
 import { FileText, FolderUp, Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -12,7 +12,7 @@ import Breadcrumb from "./components/Breadcrumb";
 import { CourseTypeCard } from "./components/CourseTypeCard";
 import { getAddCourseExitPath, withAddCourseContext } from "./utils/addCourseOrigin";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { LucideIcon } from "lucide-react";
 
 type CourseTypeOption = {

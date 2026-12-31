@@ -1,4 +1,4 @@
-import { useSearchParams } from "@remix-run/react";
+import { useSearchParams } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { LayoutTemplate, List, Mail, Workflow } from "lucide-react";
 import { useTranslation } from "react-i18next";

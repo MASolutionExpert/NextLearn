@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { Plus, Trash } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
@@ -39,7 +39,7 @@ import { CATEGORIES_PAGE_HANDLES } from "../../../../e2e/data/categories/handles
 
 import { CATEGORIES_TABLE_SORT_FIELDS, getCategoriesColumns } from "./categories.columns";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.categories");
 

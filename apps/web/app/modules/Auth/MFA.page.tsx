@@ -1,4 +1,4 @@
-import { Navigate, useNavigate, useSearchParams } from "@remix-run/react";
+import { Navigate, useNavigate, useSearchParams } from "react-router";
 import { AUTH_SESSION_STATUS } from "@repo/shared";
 import { useEffect } from "react";
 

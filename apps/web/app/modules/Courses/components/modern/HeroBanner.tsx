@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { BookOpen, Clock, Info, Play, Star } from "lucide-react";
 import { useCallback, useMemo } from "react";

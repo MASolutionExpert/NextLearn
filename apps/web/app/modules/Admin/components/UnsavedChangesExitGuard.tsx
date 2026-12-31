@@ -1,4 +1,4 @@
-import { useBeforeUnload, useBlocker } from "@remix-run/react";
+import { useBeforeUnload, useBlocker } from "react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 

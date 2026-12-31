@@ -4,7 +4,7 @@ Independent LMS based on Selleo upstream snapshot 7aa00136f746736f178df35ac4d3f3
 
 ## Docker preview
 
-The current development deployment uses ops/compose.yml. The original docker-compose.yml is still available for the base project. The preview runs NestJS on Node 24, Remix behind Nginx, Caddy for automatic HTTPS, PostgreSQL 16 with pgvector, Redis and RustFS. Caddy uses host networking on Linux. Only Caddy should accept public application traffic. The API, web and storage ports are bound to loopback. PostgreSQL and Redis are internal.
+The current development deployment uses ops/compose.yml. The original docker-compose.yml is still available for the base project. The preview runs NestJS on Node 24, React Router 7 in SPA mode behind Nginx, Caddy for automatic HTTPS, PostgreSQL 16 with pgvector, Redis and RustFS. Caddy uses host networking on Linux. Only Caddy should accept public application traffic. The API, web and storage ports are bound to loopback. PostgreSQL and Redis are internal.
 
 Use the existing host in /srv/nextlearn/app. Keep the compose interpolation file, db.env, api.env, rustfs.env and Caddy state outside the repository. NL_PRIVATE points to that private directory. NL_TAG identifies the tested API and web images. Use mode 0700 on the private directory and 0600 for credential files. Never export Docker inspection output or rendered configuration with secrets. Configure the registry mirror at the Docker daemon level if required by the network.
 

@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { AUTH_SESSION_STATUS } from "@repo/shared";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -31,7 +31,7 @@ function renderMfaPage(status: AuthSessionStatus, setupRequired = false) {
     isError: false,
   } as unknown as ReturnType<typeof useMfaChallenge>);
 
-  const App = createRemixStub([
+  const App = createRoutesStub([
     { path: MFA_URL, Component: MFAPage },
     { path: LOGIN_REDIRECT_URL, Component: () => <div>Dashboard</div> },
   ]);

@@ -1,4 +1,4 @@
-import { type MetaFunction, Outlet, useLocation, useNavigate } from "@remix-run/react";
+import { type MetaFunction, Outlet, useLocation, useNavigate } from "react-router";
 import { PERMISSIONS, type PermissionKey } from "@repo/shared";
 import { Suspense, useLayoutEffect } from "react";
 import { match } from "ts-pattern";

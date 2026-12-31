@@ -7,7 +7,7 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import {
   getCanonicalAutomationField,
   AUTOMATION_STATUSES,

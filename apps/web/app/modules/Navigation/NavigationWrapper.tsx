@@ -1,7 +1,7 @@
 import { ReturnProvider } from "~/components/Navigation/returns";
 import { useAiAccess } from "~/hooks/useAiAccess";
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
-import { Outlet, useLocation } from "@remix-run/react";
+import { Outlet, useLocation } from "react-router";
 import { Suspense } from "react";
 
 import { useCurrentUser } from "~/api/queries";

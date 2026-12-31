@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -15,11 +15,11 @@ vi.mock("~/components/Icon", () => ({ Icon: () => null }));
 const item: LeafMenuItem = { label: "Courses", link: "/courses", iconName: "Info" };
 
 const renderInRouter = (element: JSX.Element) => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/", Component: () => <TooltipProvider>{element}</TooltipProvider> },
   ]);
 
-  return renderWith().render(<RemixStub />);
+  return renderWith().render(<RouterStub />);
 };
 
 describe("navigation items keyboard order", () => {

@@ -3,7 +3,7 @@ import { mobileOf } from "@repo/shared";
 import { validOptionalPassword } from "./utils/userPassword";
 import { nationalIdOf } from "@repo/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
 import {
   PERMISSIONS,
@@ -41,7 +41,7 @@ import { setPageTitle } from "~/utils/setPageTitle";
 
 import { CREATE_USER_PAGE_HANDLES } from "../../../../e2e/data/users/handles";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { TFunction } from "i18next";
 
 export const meta: MetaFunction = ({ matches }) => setPageTitle(matches, "pages.createNewUser");

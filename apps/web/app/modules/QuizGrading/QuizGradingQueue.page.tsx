@@ -1,6 +1,6 @@
 import Loader from "~/modules/common/Loader/Loader";
 import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
-import { Link, useNavigate } from "@remix-run/react";
+import { Link, useNavigate } from "react-router";
 import { ASSESSMENT_ANSWER_GRADING_STATUSES } from "@repo/shared";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useMemo } from "react";

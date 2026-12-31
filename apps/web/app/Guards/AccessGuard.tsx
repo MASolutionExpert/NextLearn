@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react";
+import { useNavigate } from "react-router";
 import { ACCESS_GUARD, type AccessGuard } from "@repo/shared";
 import { useLayoutEffect } from "react";
 import { match } from "ts-pattern";

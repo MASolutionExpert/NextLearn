@@ -1,4 +1,4 @@
-import { createRemixStub } from "@remix-run/testing";
+import { createRoutesStub } from "react-router";
 import { FORUM_SOCKET_EVENTS, PERMISSIONS } from "@repo/shared";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
@@ -97,14 +97,14 @@ const mockPosts = (resolvePosts: (page: number) => { data: unknown[]; totalItems
   }) as never);
 
 const renderTopic = (url = `/forum/topics/${TOPIC_ID}`) => {
-  const RemixStub = createRemixStub([
+  const RouterStub = createRoutesStub([
     { path: "/forum/topics/:topicId", Component: ForumTopicPage },
     { path: "/forum", Component: () => <p>forum list</p> },
   ]);
 
   return renderWith().render(
     <QueryClientProvider client={queryClient}>
-      <RemixStub initialEntries={[url]} />
+      <RouterStub initialEntries={[url]} />
     </QueryClientProvider>,
   );
 };

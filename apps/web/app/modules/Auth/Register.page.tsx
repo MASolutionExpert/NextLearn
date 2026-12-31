@@ -1,6 +1,6 @@
 import { displayDate } from "~/utils/persianCalendar";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, Navigate, useLocation } from "@remix-run/react";
+import { Link, Navigate, useLocation } from "react-router";
 import { format, startOfDay, subYears } from "date-fns";
 import { getDateLocale } from "~/utils/getDateLocale";
 import { useEffect, useMemo } from "react";
@@ -34,7 +34,7 @@ import { SocialLogin } from "./components";
 import { makeRegisterSchema } from "./schemas/register.schema";
 import { parseBirthday } from "./utils/birthday";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { RegisterBody } from "~/api/generated-api";
 
 type RegisterFormValues = RegisterBody & {

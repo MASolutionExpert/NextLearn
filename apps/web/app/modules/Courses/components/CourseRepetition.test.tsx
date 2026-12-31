@@ -16,7 +16,7 @@ vi.mock("~/api/mutations/useRepeatCourse", () => ({
   useRepeatCourse: () => ({ mutateAsync: repeatCourse, isPending: false }),
 }));
 vi.mock("../utils/navigateToNextLesson", () => ({ navigateToNextLesson }));
-vi.mock("@remix-run/react", () => ({ useNavigate: () => vi.fn() }));
+vi.mock("react-router", () => ({ useNavigate: () => vi.fn() }));
 
 const current = {
   id: "current-state",

@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate, useParams } from "@remix-run/react";
+import { useNavigate, useParams } from "react-router";
 import {
   ACHIEVEMENT_BADGE_FILE_RESOURCE,
   ACHIEVEMENT_FILTER_KEYS,
@@ -68,7 +68,7 @@ import {
 import { AchievementIconPicker } from "./AchievementIconPicker";
 import { LevelBadgeField } from "./LevelBadgeField";
 
-import type { MetaFunction } from "@remix-run/react";
+import type { MetaFunction } from "react-router";
 import type { ChangeEvent } from "react";
 import type { GetAdminAchievementResponse } from "~/api/generated-api";
 

@@ -1,4 +1,4 @@
-import { createSearchParams } from "@remix-run/react";
+import { createSearchParams } from "react-router";
 import { HelpCircle } from "lucide-react";
 
 import { GlobalSearchResultRow } from "./GlobalSearchResultRow";

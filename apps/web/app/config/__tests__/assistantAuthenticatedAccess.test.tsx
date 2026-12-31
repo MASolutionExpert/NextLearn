@@ -1,7 +1,6 @@
-import { createRemixStub } from "@remix-run/testing";
+import { Outlet, createRoutesStub } from "react-router";
 import { PERMISSIONS } from "@repo/shared";
 import { screen } from "@testing-library/react";
-import { Outlet } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { RouteGuard } from "~/Guards/RouteGuard";
@@ -45,7 +44,7 @@ vi.mock("~/modules/Dashboard/Dashboard", () => ({
 }));
 
 function renderAssistant(path: string) {
-  const Router = createRemixStub([
+  const Router = createRoutesStub([
     {
       Component: UserDashboardLayout,
       children: [

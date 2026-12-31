@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "@remix-run/react";
+import { useNavigate, useParams } from "react-router";
 import { ACCESS_GUARD, PERMISSIONS, requireDefined } from "@repo/shared";
 import { formatDate } from "date-fns";
 import { useCallback, useState } from "react";
