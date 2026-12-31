@@ -210,6 +210,7 @@ const Editor = ({
   );
 
   const editor = useEditor({
+    shouldRerenderOnTransaction: true,
     extensions,
     content: safeContent,
     editable,
@@ -255,7 +256,7 @@ const Editor = ({
       content !== editor.getHTML() &&
       content !== lastEmittedContentRef.current
     ) {
-      editor.commands.setContent(safeContent || "");
+      editor.commands.setContent(safeContent || "", { emitUpdate: false });
       lastEmittedContentRef.current = content || "";
     }
   }, [content, safeContent, editor]);

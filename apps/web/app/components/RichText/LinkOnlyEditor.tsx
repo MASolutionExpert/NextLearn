@@ -2,7 +2,7 @@ import { sanitizeRichText } from "@repo/shared";
 import { Document } from "@tiptap/extension-document";
 import { Link } from "@tiptap/extension-link";
 import { Paragraph } from "@tiptap/extension-paragraph";
-import { Placeholder } from "@tiptap/extension-placeholder";
+import { Placeholder } from "@tiptap/extensions";
 import { Text } from "@tiptap/extension-text";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { Link2 } from "lucide-react";
@@ -35,6 +35,7 @@ export function LinkOnlyEditor({
   const [isLinkDialogOpen, setIsLinkDialogOpen] = useState(false);
 
   const editor = useEditor({
+    shouldRerenderOnTransaction: true,
     extensions: [
       Document,
       Paragraph,
@@ -67,7 +68,7 @@ export function LinkOnlyEditor({
 
   useEffect(() => {
     if (editor && content !== editor.getHTML()) {
-      editor.commands.setContent(sanitizeRichText(content || ""));
+      editor.commands.setContent(sanitizeRichText(content || ""), { emitUpdate: false });
     }
   }, [content, editor]);
 

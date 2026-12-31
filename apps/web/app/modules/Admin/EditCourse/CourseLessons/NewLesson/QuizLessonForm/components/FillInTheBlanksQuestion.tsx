@@ -1,8 +1,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
-import { Color } from "@tiptap/extension-color";
 import { Highlight } from "@tiptap/extension-highlight";
-import { Placeholder } from "@tiptap/extension-placeholder";
-import { TextStyle } from "@tiptap/extension-text-style";
+import { Placeholder } from "@tiptap/extensions";
+import { Color, TextStyle } from "@tiptap/extension-text-style";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
 import { useEffect, useMemo, useState } from "react";
@@ -99,8 +98,9 @@ const FillInTheBlanksQuestion = ({
 
   const editor = useEditor(
     {
+      shouldRerenderOnTransaction: true,
       extensions: [
-        StarterKit,
+        StarterKit.configure({ link: false, underline: false, trailingNode: false }),
         Color,
         TextStyle,
         FillInTheBlanksButtonNode,
@@ -166,7 +166,7 @@ const FillInTheBlanksQuestion = ({
         return buttonWord === optionToRemove.optionText ? "" : button;
       });
 
-      editor.commands.setContent(updatedContent);
+      editor.commands.setContent(updatedContent, { emitUpdate: false });
 
       form.setValue(`questions.${questionIndex}.description`, updatedContent, {
         shouldDirty: true,
@@ -360,7 +360,7 @@ const FillInTheBlanksQuestion = ({
       );
     });
 
-    editor.commands.setContent(updatedDescription);
+    editor.commands.setContent(updatedDescription, { emitUpdate: false });
     form.setValue(`questions.${questionIndex}.description`, updatedDescription, {
       shouldDirty: true,
     });

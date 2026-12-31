@@ -4,7 +4,7 @@ export type RichTextResourceNodeOptions = Record<string, never>;
 
 type RemoveResourceNodeArgs = {
   editor: TiptapEditor;
-  getPos: () => number;
+  getPos: () => number | undefined;
   nodeSize: number;
 };
 
@@ -18,7 +18,9 @@ export const extractResourceIdFromUrl = (src: string | null | undefined) => {
 };
 
 export const removeResourceNode = ({ editor, getPos, nodeSize }: RemoveResourceNodeArgs) => {
+  if (editor.isDestroyed || !editor.isEditable) return;
   const pos = getPos();
+  if (pos === undefined) return;
 
   editor
     .chain()

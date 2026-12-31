@@ -1,12 +1,8 @@
 import { Heading } from "@tiptap/extension-heading";
 import { Link } from "@tiptap/extension-link";
-import { Placeholder } from "@tiptap/extension-placeholder";
-import { Table } from "@tiptap/extension-table";
-import { TableCell } from "@tiptap/extension-table-cell";
-import { TableHeader } from "@tiptap/extension-table-header";
-import { TableRow } from "@tiptap/extension-table-row";
-import { TaskItem } from "@tiptap/extension-task-item";
-import { TaskList } from "@tiptap/extension-task-list";
+import { Placeholder } from "@tiptap/extensions";
+import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
+import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { StarterKit } from "@tiptap/starter-kit";
 
 import i18n from "i18n";
@@ -64,6 +60,9 @@ const LinkWithDownload = Link.extend({
 
 const basePlugins = [
   StarterKit.configure({
+    link: false,
+    underline: false,
+    trailingNode: false,
     heading: false,
   }),
   HeadingWithId.configure({
@@ -96,6 +95,9 @@ export const baseEditorPlugins = [...basePlugins];
 
 export const boldBulletEditorPlugins = [
   StarterKit.configure({
+    link: false,
+    underline: false,
+    trailingNode: false,
     blockquote: false,
     code: false,
     codeBlock: false,

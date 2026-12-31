@@ -1,6 +1,7 @@
 import { Link } from "@tiptap/extension-link";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
-import { BubbleMenu, EditorContent, useEditor } from "@tiptap/react";
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import { BubbleMenu } from "@tiptap/react/menus";
 import { StarterKit } from "@tiptap/starter-kit";
 import { Bold, Check, Italic, Link2, Unlink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -51,6 +52,9 @@ export function EmailTemplateRichText({
     autofocus: inline && !disabled ? "end" : false,
     extensions: [
       StarterKit.configure({
+        link: false,
+        underline: false,
+        trailingNode: false,
         heading: false,
         bulletList: false,
         orderedList: false,
@@ -124,8 +128,16 @@ export function EmailTemplateRichText({
       editor &&
       JSON.stringify(serializeEmailTemplateParagraphs(editor.getJSON())) !== JSON.stringify(content)
     )
-      editor.commands.setContent({ type: "doc", content }, false);
+      editor.commands.setContent({ type: "doc", content }, { emitUpdate: false });
   }, [content, editor]);
+  const marks = useEditorState({
+    editor,
+    selector: ({ editor: current }) => ({
+      bold: current?.isActive("bold") ?? false,
+      italic: current?.isActive("italic") ?? false,
+      link: current?.isActive("link") ?? false,
+    }),
+  });
   const toolbar = (
     <div ref={toolbarRef}>
       <div
@@ -140,8 +152,8 @@ export function EmailTemplateRichText({
           variant="ghost"
           disabled={disabled}
           aria-label={t("emailTemplates.ui.bold")}
-          aria-pressed={editor?.isActive("bold") ?? false}
-          className={cn({ "bg-neutral-100": editor?.isActive("bold") })}
+          aria-pressed={marks?.bold ?? false}
+          className={cn({ "bg-neutral-100": marks?.bold })}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => editor?.chain().focus().toggleBold().run()}
         >
@@ -153,7 +165,7 @@ export function EmailTemplateRichText({
           variant="ghost"
           disabled={disabled}
           aria-label={t("emailTemplates.ui.italic")}
-          aria-pressed={editor?.isActive("italic") ?? false}
+          aria-pressed={marks?.italic ?? false}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => editor?.chain().focus().toggleItalic().run()}
         >
@@ -165,9 +177,9 @@ export function EmailTemplateRichText({
           variant="ghost"
           disabled={disabled}
           aria-label={t(
-            editor?.isActive("link") ? "emailTemplates.ui.unlink" : "emailTemplates.ui.link",
+            marks?.link ? "emailTemplates.ui.unlink" : "emailTemplates.ui.link",
           )}
-          aria-pressed={editor?.isActive("link") ?? false}
+          aria-pressed={marks?.link ?? false}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             if (editor?.isActive("link")) {
@@ -179,7 +191,7 @@ export function EmailTemplateRichText({
             setIsLinkEditorOpen(!isLinkEditorOpen);
           }}
         >
-          {editor?.isActive("link") ? <Unlink className="size-4" /> : <Link2 className="size-4" />}
+          {marks?.link ? <Unlink className="size-4" /> : <Link2 className="size-4" />}
         </Button>
         {toolbarActions && (
           <div className="ml-1 border-l border-neutral-200 pl-1">{toolbarActions}</div>
@@ -227,20 +239,14 @@ export function EmailTemplateRichText({
         <BubbleMenu
           editor={editor}
           updateDelay={0}
-          className="rounded-lg border border-neutral-200 bg-white shadow-lg"
+          className="z-50 max-w-[calc(100vw-2rem)] rounded-lg border border-neutral-200 bg-white shadow-lg"
           shouldShow={({ editor: currentEditor }) =>
             currentEditor.isEditable &&
             (currentEditor.isFocused ||
               Boolean(toolbarRef.current?.contains(document.activeElement)))
           }
-          tippyOptions={{
-            placement: "top",
-            offset: [0, 8],
-            duration: 100,
-            zIndex: 50,
-            appendTo: () => document.body,
-            maxWidth: "calc(100vw - 2rem)",
-          }}
+          appendTo={() => document.body}
+          options={{ placement: "top", offset: 8 }}
         >
           {toolbar}
         </BubbleMenu>
