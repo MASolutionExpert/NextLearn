@@ -18,6 +18,9 @@ for sdk in content-marketplace-sdk guide-sdk competencies-sdk phishing-simulatio
     exit 1
   fi
 done
+# Only the ORM and its runtime migrator belong in the published image.
+test ! -e "$work/deps/node_modules/drizzle-kit"
+test -f "$work/deps/node_modules/drizzle-orm/postgres-js/migrator.js"
 mv "$work/deps/node_modules" "$work/api/"
 # Drop the duplicate source and build tree before Docker stages the runtime layers.
 rm -rf -- "$work/deps"
