@@ -278,7 +278,7 @@ const CourseLessons = ({
   }, [isCurrentFormDirty, isNewChapter, addChapter]);
 
   const renderContent = useMemo(() => {
-    const contentMap: Record<string, JSX.Element | null> = {
+    const contentMap: Record<string, React.JSX.Element | null> = {
       [ContentTypes.EMPTY]: <CourseLessonEmptyState />,
       [ContentTypes.CHAPTER_FORM]: (
         <NewChapter

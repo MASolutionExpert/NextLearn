@@ -137,7 +137,7 @@ Carousel.displayName = "Carousel";
 
 type CarouselContentProps = React.HTMLAttributes<HTMLDivElement> & {
   viewportClassName?: string;
-  viewportRef?: React.MutableRefObject<HTMLDivElement | null> | React.RefCallback<HTMLDivElement>;
+  viewportRef?: React.RefObject<HTMLDivElement | null> | React.RefCallback<HTMLDivElement>;
 };
 
 const CarouselContent = React.forwardRef<HTMLDivElement, CarouselContentProps>(

@@ -89,7 +89,7 @@ export const Pagination = ({
     onItemsPerPageChange?.(newItemsPerPage);
 
   const renderPageButtons = () => {
-    const buttons: JSX.Element[] = [];
+    const buttons: React.JSX.Element[] = [];
 
     if (currentPage > 2) {
       buttons.push(

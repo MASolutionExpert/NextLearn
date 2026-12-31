@@ -12,7 +12,7 @@ export function LessonEmojiPicker({ setInput, input }: Props) {
   const { t } = useTranslation();
 
   return (
-    <EmojiPicker.Root className="isolate flex h-[368px] w-fit flex-col bg-white dark:bg-neutral-900">
+    <EmojiPicker.Root onEmojiSelect={({ emoji }) => setInput(input + emoji)} className="isolate flex h-[368px] w-fit flex-col bg-white dark:bg-neutral-900">
       <EmojiPicker.Search
         className="z-10 mx-2 mt-2 appearance-none rounded-md bg-neutral-100 px-2.5 py-2 text-sm dark:bg-neutral-800 focus:outline-primary"
         placeholder={t("adminCourseView.curriculum.lesson.other.emoji.search")}
@@ -26,7 +26,7 @@ export function LessonEmojiPicker({ setInput, input }: Props) {
         <EmojiPicker.List
           className="select-none pb-1.5"
           components={{
-            CategoryHeader: ({ category }, props) => (
+            CategoryHeader: ({ category, ...props }) => (
               <div
                 className="bg-white px-3 pt-3 pb-1.5 font-medium text-neutral-800 text-xs dark:bg-neutral-900 dark:text-neutral-400"
                 {...props}
@@ -42,13 +42,12 @@ export function LessonEmojiPicker({ setInput, input }: Props) {
                 </div>
               );
             },
-            Emoji: ({ emoji }, props) => (
+            Emoji: ({ emoji, ...props }) => (
               <Button
                 className="flex size-8 items-center justify-center rounded-md text-lg"
                 variant="ghost"
                 type="button"
                 {...props}
-                onClick={() => setInput(input + emoji.emoji)}
               >
                 {emoji.emoji}
               </Button>

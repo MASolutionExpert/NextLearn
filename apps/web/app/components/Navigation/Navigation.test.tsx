@@ -245,7 +245,7 @@ describe("sidebar collapse toggle", () => {
 });
 
 // Below 2xl the menu toggle lives in the top bar; render it next to the drawer as the app does.
-const renderWithMenuToggle = (extra?: JSX.Element) =>
+const renderWithMenuToggle = (extra?: React.JSX.Element) =>
   render(
     <>
       <MobileMenuToggle />

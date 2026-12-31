@@ -54,7 +54,7 @@ export function useAssistantBubbleDrag(
   const [position, setPosition] = useState<BubblePoint>({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [overDismiss, setOverDismiss] = useState(false);
-  const gesture = useRef<{ id: number; start: BubblePoint; origin: BubblePoint; moved: boolean }>();
+  const gesture = useRef<{ id: number; start: BubblePoint; origin: BubblePoint; moved: boolean } | undefined>(undefined);
   const suppressClick = useRef(false);
 
   useEffect(() => {

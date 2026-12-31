@@ -11,7 +11,7 @@ type ValidateAiMentorConfiguration = (
 export const useAiMentorConfigurationValidation = (validate?: ValidateAiMentorConfiguration) => {
   const [result, setResult] = useState<AiMentorValidationResult>();
   const [isChecking, setIsChecking] = useState(false);
-  const controllerRef = useRef<AbortController>();
+  const controllerRef = useRef<AbortController | undefined>(undefined);
 
   const clearResult = useCallback(() => setResult(undefined), []);
 

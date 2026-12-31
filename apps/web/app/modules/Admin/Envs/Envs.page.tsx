@@ -59,7 +59,7 @@ const ExpandableEditor = ({ active, className, children }: ExpandableEditorProps
       transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
       onAnimationComplete={() => setCollapsed(!active)}
       aria-hidden={!active}
-      {...{ inert: active ? undefined : "" }}
+      inert={!active}
       className={className}
     >
       {children}

@@ -31,7 +31,7 @@ export function AssistantMessageView({
   const display = usePersonDisplay(message.mentions);
   const readableText = display(message.text);
   const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const isUser = message.role === ASSISTANT_MESSAGE_ROLES.USER;
   const running =

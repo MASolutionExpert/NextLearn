@@ -13,7 +13,7 @@ type ValidateAiJudgeConfiguration = (
 export const useAiJudgeConfigurationValidation = (validate?: ValidateAiJudgeConfiguration) => {
   const [result, setResult] = useState<AiJudgeValidationResult>();
   const [isChecking, setIsChecking] = useState(false);
-  const controllerRef = useRef<AbortController>();
+  const controllerRef = useRef<AbortController | undefined>(undefined);
 
   const clearResult = useCallback(() => setResult(undefined), []);
 

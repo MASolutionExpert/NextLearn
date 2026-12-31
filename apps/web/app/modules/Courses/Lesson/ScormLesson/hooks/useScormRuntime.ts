@@ -25,7 +25,7 @@ type UseScormRuntimeParams = {
   launch: ScormLaunchData;
   language: SupportedLanguages;
   onSavingChange?: (isSaving: boolean) => void;
-  contentFrameRef: RefObject<HTMLIFrameElement>;
+  contentFrameRef: RefObject<HTMLIFrameElement | null>;
 };
 
 export function useScormRuntime({

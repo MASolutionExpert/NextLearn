@@ -14,7 +14,7 @@ vi.mock("~/components/Icon", () => ({ Icon: () => null }));
 
 const item: LeafMenuItem = { label: "Courses", link: "/courses", iconName: "Info" };
 
-const renderInRouter = (element: JSX.Element) => {
+const renderInRouter = (element: React.JSX.Element) => {
   const RouterStub = createRoutesStub([
     { path: "/", Component: () => <TooltipProvider>{element}</TooltipProvider> },
   ]);

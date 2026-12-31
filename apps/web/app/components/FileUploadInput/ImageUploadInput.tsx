@@ -20,7 +20,7 @@ interface ImageUploadProps {
   isUploading: boolean;
   disabled?: boolean;
   imageUrl?: string | null;
-  fileInputRef?: React.RefObject<HTMLInputElement>;
+  fileInputRef?: React.RefObject<HTMLInputElement | null>;
   inputId?: string;
   variant?: "square" | "video";
   size?: ImageUploadSize;

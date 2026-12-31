@@ -31,7 +31,7 @@ type AssetLibraryBrowserProps = {
   search: string;
   selectedAssetCount: number;
   totalAssets: number;
-  uploadInputRef: RefObject<HTMLInputElement>;
+  uploadInputRef: RefObject<HTMLInputElement | null>;
   onDelete: (asset: ResourceLibraryAsset) => void;
   onInsert: (asset: ResourceLibraryAsset) => void;
   onPageChange: (page: number) => void;

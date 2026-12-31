@@ -16,7 +16,7 @@ type CourseTrailerUploadFieldProps = {
   trailerUrl?: string;
   trailerEmbedUrl?: string;
   isUploading: boolean;
-  inputRef: RefObject<HTMLInputElement>;
+  inputRef: RefObject<HTMLInputElement | null>;
   onFileSelect: (file: File) => void;
   onDelete: () => void;
 };

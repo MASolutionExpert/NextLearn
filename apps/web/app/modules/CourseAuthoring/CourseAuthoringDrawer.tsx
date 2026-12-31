@@ -27,7 +27,7 @@ type CourseAuthoringDrawerProps = {
   headerAction?: ReactNode;
   keepMounted?: boolean;
   animateClose?: boolean;
-  contentRef?: RefObject<HTMLDivElement>;
+  contentRef?: RefObject<HTMLDivElement | null>;
 };
 
 const MIN_DRAWER_HEIGHT = 360;

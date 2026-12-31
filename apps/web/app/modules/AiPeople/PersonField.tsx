@@ -51,7 +51,7 @@ export const PersonField = forwardRef<HTMLTextAreaElement, Props>(function Perso
   }, [hasMentions]);
   const latest = useRef({ value, selection });
   latest.current = { value, selection };
-  const pasteRequest = useRef<AbortController>();
+  const pasteRequest = useRef<AbortController | undefined>(undefined);
   const alive = useRef(false);
   useEffect(() => {
     alive.current = true;

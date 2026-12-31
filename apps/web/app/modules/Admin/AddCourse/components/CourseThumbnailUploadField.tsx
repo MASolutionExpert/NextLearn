@@ -13,7 +13,7 @@ type CourseThumbnailUploadFieldProps = {
   inputId: string;
   imageUrl?: string | null;
   isUploading?: boolean;
-  inputRef?: React.RefObject<HTMLInputElement>;
+  inputRef?: React.RefObject<HTMLInputElement | null>;
   inputTestId?: string;
   onFileSelect: (file: File) => void;
   onClear?: () => void;

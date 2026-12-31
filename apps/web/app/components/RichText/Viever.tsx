@@ -79,7 +79,7 @@ const Viewer = ({
   } as const;
 
   const selectedVariant = variantStyles[variant] ?? variantStyles.default;
-  const onVideoEndedRef = useRef<typeof onVideoEnded>();
+  const onVideoEndedRef = useRef<typeof onVideoEnded | undefined>(undefined);
 
   useEffect(() => {
     onVideoEndedRef.current = onVideoEnded;

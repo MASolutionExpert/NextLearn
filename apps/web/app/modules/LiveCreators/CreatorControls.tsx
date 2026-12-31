@@ -116,7 +116,7 @@ function SessionControls({
     research: boolean;
     commandId: string;
     revision: number;
-  }>();
+  } | undefined>(undefined);
   const messageFor = (cause: unknown) =>
     getTranslatedApiErrorMessage(cause, t, t("liveCreator.failed"), {
       allowUntranslatedMessage: false,

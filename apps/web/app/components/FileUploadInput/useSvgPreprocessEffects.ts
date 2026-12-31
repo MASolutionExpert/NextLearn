@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 
-import type { MutableRefObject } from "react";
+import type { RefObject } from "react";
 
 export function useSvgPreprocessEffects(
   imageUrl: string | null | undefined,
   isSvgUrl: (url?: string | null) => boolean,
   preprocessSvgUrl: (url: string) => Promise<string | null>,
-  previousObjectUrlRef: MutableRefObject<string | null>,
+  previousObjectUrlRef: RefObject<string | null>,
   setProcessedImageUrl: (url: string | null) => void,
 ) {
   useEffect(() => {

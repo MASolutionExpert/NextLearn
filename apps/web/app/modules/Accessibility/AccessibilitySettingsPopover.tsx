@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useMemo } from "react";
 
 import { Popover, PopoverAnchor, PopoverContent } from "~/components/ui/popover";
 
@@ -14,7 +14,7 @@ type AccessibilitySettingsPopoverProps = {
   onOpenChange: (open: boolean) => void;
   onClosed: () => void;
   sideOffset: number;
-  anchorRef: RefObject<HTMLElement>;
+  anchorRef: RefObject<HTMLElement | null>;
   side?: PopoverContentProps["side"];
   align?: PopoverContentProps["align"];
 };
@@ -29,12 +29,21 @@ export function AccessibilitySettingsPopover({
   side = "right",
   align = "end",
 }: AccessibilitySettingsPopoverProps) {
+  // Radix measures the trigger when the popover opens, after the avatar has mounted.
+  const virtualRef = useMemo(
+    () => ({
+      current: {
+        getBoundingClientRect: () => anchorRef.current?.getBoundingClientRect() ?? new DOMRect(),
+      },
+    }),
+    [anchorRef],
+  );
   const titleId = useId();
   const descriptionId = useId();
 
   return (
     <Popover modal open={open} onOpenChange={onOpenChange}>
-      <PopoverAnchor virtualRef={anchorRef} />
+      <PopoverAnchor virtualRef={virtualRef} />
       <PopoverContent
         side={side}
         align={align}

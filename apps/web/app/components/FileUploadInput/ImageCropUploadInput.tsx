@@ -22,7 +22,7 @@ type ImageCropUploadProps = {
   isUploading: boolean;
   isCroppable: boolean;
   imageUrl?: string | null;
-  fileInputRef?: React.RefObject<HTMLInputElement>;
+  fileInputRef?: React.RefObject<HTMLInputElement | null>;
   maxSizeBytes?: number;
   aspect?: number;
   cropShape?: "rect" | "round";

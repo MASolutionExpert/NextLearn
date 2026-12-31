@@ -124,7 +124,7 @@ export function CreatorEmail({ item, onOpen, href, onBack, savedVariables, embed
       ? Reflect.get(item.value.content, language)
       : undefined;
   const parsed = useMemo(() => documentSchema.safeParse(rawContent), [rawContent]);
-  const lastChange = useRef<EmailTemplateBlock[]>();
+  const lastChange = useRef<EmailTemplateBlock[] | undefined>(undefined);
   const generating = session?.snapshot.status === "generating";
   const parsedBlocks = useMemo(() => {
     if (parsed.success) return parsed.data.content;

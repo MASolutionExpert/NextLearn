@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { cn } from "~/lib/utils";
 
-import type { MutableRefObject } from "react";
+import type { RefObject } from "react";
 
 const SCROLL_FADE_MASK_CLASS_NAME =
   "[--fade-top:0px] [mask-image:linear-gradient(to_bottom,transparent,black_var(--fade-top))]";
@@ -15,7 +15,7 @@ const SCROLLABLE_OVERFLOW_VALUES = new Set(["auto", "scroll"]);
  * component also needs the scrolling element, e.g. for infinite loading.
  */
 export function useScrollFade<T extends HTMLElement = HTMLDivElement>(
-  elementRef?: MutableRefObject<T | null>,
+  elementRef?: RefObject<T | null>,
 ) {
   const [element, setElement] = useState<T | null>(null);
   const ref = useCallback(

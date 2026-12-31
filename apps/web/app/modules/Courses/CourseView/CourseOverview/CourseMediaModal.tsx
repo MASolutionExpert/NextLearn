@@ -18,7 +18,7 @@ import type { RefObject } from "react";
 
 type CourseMediaModalProps = {
   heroImagePositionDraft: number;
-  imageInputRef: RefObject<HTMLInputElement>;
+  imageInputRef: RefObject<HTMLInputElement | null>;
   imagePreviewUrl?: string;
   isSaving: boolean;
   onClose: () => void;
@@ -27,7 +27,7 @@ type CourseMediaModalProps = {
   onSave: () => Promise<void>;
   onTrailerSelection: (file: File) => void;
   selectedTrailerFile: File | null;
-  trailerInputRef: RefObject<HTMLInputElement>;
+  trailerInputRef: RefObject<HTMLInputElement | null>;
 };
 
 export default function CourseMediaModal({

@@ -33,11 +33,11 @@ type LearningPathEditorDetailsSectionProps = {
   learningPathId?: string;
   languageSelectorProps: LocalizedResourceLanguageSelectorProps;
   thumbnailUrl: string | null;
-  fileInputRef: React.RefObject<HTMLInputElement>;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
   onImageUpload: (file: File) => void;
   onRemoveThumbnail: () => void;
   certificateSignatureUrl: string | null;
-  certificateSignatureFileInputRef: React.RefObject<HTMLInputElement>;
+  certificateSignatureFileInputRef: React.RefObject<HTMLInputElement | null>;
   onCertificateSignatureUpload: (file: File) => void;
   onRemoveCertificateSignature: () => void;
   canEdit: boolean;

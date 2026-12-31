@@ -113,8 +113,7 @@ export function Navigation({ menuItems }: DashboardNavigationProps) {
       )}
       <aside
         ref={asideRef}
-        // React 18 renders unknown attributes from strings. React 19 takes a boolean; switch to true on upgrade.
-        inert={isNavHidden ? "" : undefined}
+        inert={isNavHidden}
         className={cn(
           "fixed inset-y-0 start-0 z-50 flex w-80 max-w-[86vw] flex-col gap-y-mds-16 overflow-hidden bg-mds-bg-surface px-mds-12 py-mds-16 shadow-xl",
           "transition-transform duration-mds-element ease-mds-brand motion-reduce:transition-none",

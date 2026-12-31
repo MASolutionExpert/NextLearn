@@ -17,14 +17,14 @@ import type {
   LearnerTranscriptionEventPayload,
   StopAudioEventPayload,
 } from "@repo/shared";
-import type { Dispatch, MutableRefObject, SetStateAction } from "react";
+import type { Dispatch, RefObject, SetStateAction } from "react";
 
 type VoiceMentorSocketHandlerDependencies = {
   setInput: Dispatch<SetStateAction<string>>;
   stopCaptureFromServer: () => Promise<void>;
   showErrorToast: (translationKey: string) => void;
-  audioPlayerRef: MutableRefObject<RealtimePCMPlayer | null>;
-  turnStateRef: MutableRefObject<VoiceMentorTurnState>;
+  audioPlayerRef: RefObject<RealtimePCMPlayer | null>;
+  turnStateRef: RefObject<VoiceMentorTurnState>;
   clearTurnState: () => void;
   restartInactivityTimer: () => void;
   clearInactivityTimer: () => void;

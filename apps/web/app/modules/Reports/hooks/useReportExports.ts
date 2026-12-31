@@ -12,7 +12,7 @@ const getExportFileName = (format: string) => `nextlearn-report.${format}`;
 /** Starts report exports and downloads each one once, as soon as it completes. */
 export function useReportExports(language: SupportedLanguages) {
   const [exportId, setExportId] = useState<string>();
-  const autoDownloadedExportIdRef = useRef<string>();
+  const autoDownloadedExportIdRef = useRef<string | undefined>(undefined);
   const { mutateAsync: createExport, isPending: isExporting } = useCreateReportExport();
   const { mutateAsync: downloadExport, isPending: isDownloading } = useDownloadReportExport();
   const { data: activeExport } = useReportExportStatus(exportId);

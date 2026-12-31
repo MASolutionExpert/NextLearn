@@ -5,7 +5,7 @@ import { createVoiceMentorSocketHandlers } from "./voiceMentorSocketHandlers";
 import { createVoiceMentorTurnState } from "./voiceMentorTurnState";
 
 import type { RealtimePCMPlayer } from "../../../integrations/providers/voice-core";
-import type { MutableRefObject } from "react";
+import type { RefObject } from "react";
 
 describe("createVoiceMentorSocketHandlers", () => {
   it.each([24_000, 44_100, undefined, null])(
@@ -67,7 +67,7 @@ describe("createVoiceMentorSocketHandlers", () => {
 
   it("forwards streamed mentor response deltas to the UI", () => {
     const onMentorResponseDelta = vi.fn();
-    const audioPlayerRef: MutableRefObject<RealtimePCMPlayer | null> = { current: null };
+    const audioPlayerRef: RefObject<RealtimePCMPlayer | null> = { current: null };
     const turnStateRef = { current: createVoiceMentorTurnState() };
     const handlers = createVoiceMentorSocketHandlers({
       setInput: vi.fn(),

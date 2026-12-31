@@ -14,7 +14,7 @@ import type { FieldArrayWithId } from "react-hook-form";
 
 type AiJudgeBlockingErrorsSectionProps = {
   blockingErrors: FieldArrayWithId<AiJudgeConfigurationDraft, "blockingErrors", "formId">[];
-  detailsRef: RefObject<HTMLDetailsElement>;
+  detailsRef: RefObject<HTMLDetailsElement | null>;
   canEditStructure: boolean;
   onAddBlockingError: () => void;
   onRemoveBlockingError: (index: number) => void;

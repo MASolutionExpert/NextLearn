@@ -12,7 +12,7 @@ type VideoUploadInputProps = {
   isUploading: boolean;
   disabled?: boolean;
   file?: File | null;
-  fileInputRef?: RefObject<HTMLInputElement>;
+  fileInputRef?: RefObject<HTMLInputElement | null>;
   inputId?: string;
   ariaLabel?: string;
   detailsText?: string;

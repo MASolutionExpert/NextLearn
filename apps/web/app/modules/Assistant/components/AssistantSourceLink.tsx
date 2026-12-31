@@ -67,8 +67,8 @@ function AssistantEntitySourceLink({
   const trigger = useRef<HTMLAnchorElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const action = useRef<HTMLAnchorElement>(null);
-  const openTimer = useRef<ReturnType<typeof setTimeout>>();
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const openTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const clearTimers = () => {
     clearTimeout(openTimer.current);
     clearTimeout(closeTimer.current);

@@ -11,7 +11,7 @@ type AiMentorPracticeMessagesProps = {
   isMessagesLoading: boolean;
   showChatLoader: boolean;
   aiMentorName: string;
-  messagesContainerRef: RefObject<HTMLDivElement>;
+  messagesContainerRef: RefObject<HTMLDivElement | null>;
 };
 
 export function AiMentorPracticeMessages({
