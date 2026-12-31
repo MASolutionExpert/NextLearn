@@ -15,7 +15,7 @@ const Checkbox = React.forwardRef<
       // strong border, surface background. The checked fill follows the tenant colour (--brand).
       isSquareCheck
         ? "mb-1 flex size-mds-checkbox-size shrink-0 items-center justify-center rounded-mds-control border border-primary-700 bg-mds-bg-surface"
-        : "peer flex size-mds-checkbox-size shrink-0 items-center justify-center rounded-mds-control border border-mds-border-strong bg-mds-bg-surface focus-visible:shadow-mds-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-contrast data-[state=indeterminate]:border-brand data-[state=indeterminate]:bg-brand data-[state=indeterminate]:text-contrast",
+        : "peer flex size-mds-checkbox-size shrink-0 items-center justify-center rounded-mds-control border border-mds-border-strong bg-mds-bg-surface focus-visible:shadow-mds-focus-ring focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-contrast data-[state=indeterminate]:border-brand data-[state=indeterminate]:bg-brand data-[state=indeterminate]:text-contrast",
       className,
     )}
     {...props}

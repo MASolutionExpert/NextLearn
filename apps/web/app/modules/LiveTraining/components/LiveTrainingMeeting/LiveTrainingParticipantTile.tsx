@@ -85,7 +85,7 @@ export function LiveTrainingParticipantTile({
       className={cn(
         "group relative flex overflow-hidden rounded-md text-left shadow-sm transition-shadow duration-200",
         {
-          "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-200":
+          "cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-200":
             Boolean(onClick),
           "shadow-[0_0_28px_rgba(16,185,129,0.28)]": isSpeaking && !isFullscreen,
           "size-full": variant === "grid",
@@ -158,7 +158,7 @@ export function LiveTrainingParticipantTile({
         {isScreenShare && onPresentOnStage && (
           <button
             type="button"
-            className="inline-flex size-7 items-center justify-center rounded bg-black/45 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-primary-500 focus:bg-primary-500 focus-visible:outline-none"
+            className="inline-flex size-7 items-center justify-center rounded bg-black/45 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-primary-500 focus:bg-primary-500 focus-visible:outline-hidden"
             onClick={(event) => {
               event.stopPropagation();
               onPresentOnStage();

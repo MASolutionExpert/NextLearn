@@ -229,7 +229,7 @@ const TopCourseCard = ({
     //   onMouseEnter={handleMouseEnter}
     //   onMouseLeave={handleMouseLeave}
     // >
-    //   <div className="pointer-events-none absolute -left-10 top-5 z-[1300] flex-shrink-0">
+    //   <div className="pointer-events-none absolute -left-10 top-5 z-[1300] shrink-0">
     //     <svg className="h-48 w-40 pt-5 pl-10" viewBox="0 0 160 190" fill="none">
     //       <text
     //         x="50%"

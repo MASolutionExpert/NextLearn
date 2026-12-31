@@ -102,7 +102,7 @@ const lessonTypeLabel = (lessonType: string) => {
 };
 
 const SCOPE_ROW_CLASS =
-  "flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 disabled:opacity-60 disabled:hover:bg-transparent";
+  "flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-neutral-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 disabled:opacity-60 disabled:hover:bg-transparent";
 
 const ScopeCheck = ({
   checked,
@@ -286,7 +286,7 @@ const ScopeView = ({
                     type="button"
                     aria-label={chapter.title}
                     aria-expanded={expanded}
-                    className="flex size-8 shrink-0 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:text-neutral-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
                     onClick={() =>
                       setExpandedChapterIds((current) =>
                         expanded

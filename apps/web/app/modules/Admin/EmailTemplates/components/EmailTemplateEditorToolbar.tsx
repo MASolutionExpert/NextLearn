@@ -29,7 +29,7 @@ import type { EmailTemplate } from "../emailTemplates.types";
 import type { SupportedLanguages } from "@repo/shared";
 
 const menuItemClassName =
-  "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-sm outline-none focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-sm outline-hidden focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 export type EmailTemplateEditorToolbarProps = {
   template: EmailTemplate;
@@ -226,7 +226,7 @@ export function EmailTemplateEditorToolbar({
                 className="min-w-0 rounded-t-none rounded-b-lg border-0 bg-transparent p-0 shadow-none"
               >
                 <DropdownMenuItem
-                  className="flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rtl:whitespace-normal rtl:h-auto rtl:min-h-9 rounded-t-none rounded-b-lg border border-input bg-background px-3 text-sm font-medium text-primary-800 outline-none transition-colors hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                  className="flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rtl:whitespace-normal rtl:h-auto rtl:min-h-9 rounded-t-none rounded-b-lg border border-input bg-background px-3 text-sm font-medium text-primary-800 outline-hidden transition-colors hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
                   data-testid={EMAIL_TEMPLATES_HANDLES.SAVE}
                   disabled={!canSaveDraft}
                   onSelect={onSave}

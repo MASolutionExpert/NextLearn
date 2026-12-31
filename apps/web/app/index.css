@@ -3,14 +3,24 @@
 /* Dyslexia-friendly font for the accessibility setting; the font file loads only when it is used. */
 @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&display=swap");
 
+@import "tailwindcss" source(none);
 @import "./styles/design-tokens.css";
 @import "./styles/persian.css";
 
-@import url("./styles/overrides.css");
+@import "./styles/overrides.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@config "../tailwind.config.ts";
+
+@theme {
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --default-ring-width: 3px;
+}
+
+@layer base {
+  button:enabled, [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
 
 html,
 body {
@@ -269,7 +279,7 @@ html {
   }
   /* Focused by the skip link only to move the Tab starting point; no ring around the whole page. */
   main[tabindex="-1"]:focus {
-    @apply outline-none;
+    @apply outline-hidden;
   }
   /* Same --ring as buttons (2px, offset) so link focus meets 3:1 against the page background. */
   a:focus-visible {

@@ -95,7 +95,7 @@ export function VoiceTextComposer({
                   onSubmit();
                 }
               }}
-              className="min-h-8 w-full resize-none overflow-x-hidden border-none bg-transparent py-1 text-sm leading-6 text-neutral-950 shadow-none focus:outline-none focus:ring-0"
+              className="min-h-8 w-full resize-none overflow-x-hidden border-none bg-transparent py-1 text-sm leading-6 text-neutral-950 shadow-none focus:outline-hidden focus:ring-0"
             />
 
             {!input.trim() && (

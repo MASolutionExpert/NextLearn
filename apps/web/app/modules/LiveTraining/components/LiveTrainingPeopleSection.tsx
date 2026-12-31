@@ -215,7 +215,7 @@ export function LiveTrainingPeopleSection({
               className={cn(
                 "mt-3 flex shrink-0 items-center justify-center gap-2 rounded border border-dashed border-neutral-300 px-3 py-2 text-sm text-neutral-500 transition",
                 "hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700",
-                "focus-visible:border-primary-500 focus-visible:bg-primary-50 focus-visible:text-primary-700 focus-visible:outline-none",
+                "focus-visible:border-primary-500 focus-visible:bg-primary-50 focus-visible:text-primary-700 focus-visible:outline-hidden",
               )}
             >
               <UserPlus className="size-4" />
@@ -231,10 +231,10 @@ export function LiveTrainingPeopleSection({
           sideOffset={10}
           className="w-[min(92vw,24rem)] p-0"
         >
-          <Command shouldFilter={false} className="[&_[cmdk-input]]:outline-none">
+          <Command shouldFilter={false} className="[&_[cmdk-input]]:outline-hidden">
             <CommandInput
               value={search}
-              className="outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+              className="outline-hidden focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-0"
               placeholder={t("liveTrainingView.sidebar.searchPeople")}
               onValueChange={setSearch}
             />

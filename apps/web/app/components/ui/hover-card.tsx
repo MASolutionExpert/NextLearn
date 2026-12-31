@@ -16,7 +16,7 @@ const HoverCardContent = React.forwardRef<
       align={align}
       sideOffset={sideOffset}
       forceMount={forceMount}
-      className={cn("z-50 outline-none", className)}
+      className={cn("z-50 outline-hidden", className)}
       {...props}
     />
   </HoverCardPrimitive.Portal>

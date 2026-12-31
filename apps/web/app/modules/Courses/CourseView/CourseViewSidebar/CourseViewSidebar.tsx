@@ -118,7 +118,7 @@ export const CourseViewSidebar = ({ course }: CourseViewSidebar) => {
             className={cn(
               "group flex w-full items-center gap-4 rounded-xl p-2 transition",
               canEditOwner
-                ? "cursor-pointer border-[1.5px] border-dashed border-primary-200 hover:border-primary-300 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300"
+                ? "cursor-pointer border-[1.5px] border-dashed border-primary-200 hover:border-primary-300 hover:bg-primary-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-300"
                 : "cursor-default border border-transparent",
             )}
           >

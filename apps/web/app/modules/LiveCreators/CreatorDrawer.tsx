@@ -57,7 +57,7 @@ export function CreatorDrawer({
                   aria-haspopup="dialog"
                   onClick={() => onOpenChange(true)}
                   className={cn(
-                    "flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-lg px-1.5 text-left text-xs text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 motion-reduce:transition-none dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-50",
+                    "flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-lg px-1.5 text-left text-xs text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 motion-reduce:transition-none dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-50",
                     working && "text-primary-700 dark:text-primary-300",
                   )}
                 >

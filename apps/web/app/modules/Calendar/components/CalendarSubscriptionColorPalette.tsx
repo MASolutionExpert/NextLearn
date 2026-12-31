@@ -30,7 +30,7 @@ export function CalendarSubscriptionColorPalette({
             aria-label={paletteColor}
             onClick={() => onColorSelect(paletteColor)}
             className={cn(
-              "flex size-7 items-center justify-center rounded-full text-white transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mds-text focus-visible:ring-offset-2",
+              "flex size-7 items-center justify-center rounded-full text-white transition-transform hover:scale-110 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-mds-text focus-visible:ring-offset-2",
               isSelected && "ring-2 ring-mds-text ring-offset-2",
             )}
             style={{ backgroundColor: paletteColor }}

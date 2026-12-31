@@ -29,7 +29,7 @@ type HelpMenuProps = {
 // data-highlighted, so the background shows focus and the sidebar focus outline is dropped.
 const MENU_ITEM_CLASS_NAME = cn(
   navigationItemClassName({}),
-  "cursor-pointer outline-none focus-visible:outline-0 data-[highlighted]:bg-mds-bg-page data-[highlighted]:text-mds-text",
+  "cursor-pointer outline-hidden focus-visible:outline-0 data-[highlighted]:bg-mds-bg-page data-[highlighted]:text-mds-text",
 );
 const MENU_ICON_CLASS_NAME = navigationItemIconClassName();
 

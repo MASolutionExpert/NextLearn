@@ -52,7 +52,7 @@ export const AiJudgeCriteriaSection = ({
                 data-testid="curriculum-ai-mentor-judge-add-criterion-button"
                 disabled={!canEditStructure}
                 onClick={onAddCriterion}
-                className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-primary-300 bg-primary-50/40 px-5 py-8 text-center transition-colors hover:border-primary-500 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-neutral-200 disabled:bg-neutral-50 disabled:opacity-60"
+                className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-primary-300 bg-primary-50/40 px-5 py-8 text-center transition-colors hover:border-primary-500 hover:bg-primary-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-neutral-200 disabled:bg-neutral-50 disabled:opacity-60"
               >
                 <span className="flex size-10 items-center justify-center rounded-full bg-white text-primary-700 shadow-sm">
                   <Plus className="size-5" />

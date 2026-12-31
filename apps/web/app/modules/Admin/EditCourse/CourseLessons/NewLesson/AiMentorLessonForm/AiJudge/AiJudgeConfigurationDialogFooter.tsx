@@ -56,7 +56,7 @@ export const AiJudgeConfigurationDialogFooter = ({
           <DropdownMenuContent align="start" className="w-64 rounded-lg bg-white p-1.5">
             {canImprove && (
               <DropdownMenuItem
-                className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm text-neutral-900 outline-none focus:bg-neutral-100"
+                className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm text-neutral-900 outline-hidden focus:bg-neutral-100"
                 onSelect={onImprove}
               >
                 <Icon name="WandSparkles" className="size-4 shrink-0 text-primary-700" />
@@ -65,7 +65,7 @@ export const AiJudgeConfigurationDialogFooter = ({
             )}
             {canValidate && (
               <DropdownMenuItem
-                className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm text-neutral-900 outline-none focus:bg-neutral-100"
+                className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm text-neutral-900 outline-hidden focus:bg-neutral-100"
                 onSelect={onValidate}
               >
                 <ListChecks className="size-4 shrink-0 text-neutral-600" aria-hidden />

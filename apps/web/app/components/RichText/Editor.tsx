@@ -233,7 +233,7 @@ const Editor = ({
         role: "textbox",
         "aria-multiline": "true",
         class: cn(
-          "prose prose-xs sm:prose dark:prose-invert focus:outline-none max-w-full p-4 !max-w-full",
+          "prose prose-xs sm:prose dark:prose-invert focus:outline-hidden max-w-full p-4 !max-w-full",
           EMPTY_EDITOR_MIN_HEIGHT_CLASS,
           editorClassName,
         ),

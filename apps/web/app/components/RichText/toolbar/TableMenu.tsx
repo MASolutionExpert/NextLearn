@@ -55,7 +55,7 @@ const TableMenuItem = ({ labelKey, icon: Icon, action, disabled, testId }: Table
     <DropdownMenuItem
       data-testid={testId}
       disabled={disabled}
-      className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+      className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
       onSelect={(event) => {
         event.preventDefault();
         action();

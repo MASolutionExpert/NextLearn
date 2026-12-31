@@ -155,7 +155,7 @@ export function WidgetPickerDialog({
                                 type="button"
                                 aria-label={scopeLabel}
                                 title={scopeLabel}
-                                className="inline-flex size-5 items-center justify-center rounded-full text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-1"
+                                className="inline-flex size-5 items-center justify-center rounded-full text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-1"
                               >
                                 <ScopeIcon className="size-4" aria-hidden="true" />
                               </button>

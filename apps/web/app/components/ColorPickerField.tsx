@@ -27,7 +27,7 @@ export const ColorPickerField = ({
         color={color}
         id={inputId}
         onChange={onChange}
-        className="body-base !mt-0 flex h-[42px] w-full rounded-b-lg rounded-t-none border border-t-0 border-neutral-300 bg-white py-2 pl-7 pr-3 text-sm text-neutral-950 accent-accent-foreground placeholder:text-neutral-600 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        className="body-base !mt-0 flex h-[42px] w-full rounded-b-lg rounded-t-none border border-t-0 border-neutral-300 bg-white py-2 pl-7 pr-3 text-sm text-neutral-950 accent-accent-foreground placeholder:text-neutral-600 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
         data-testid={inputTestId}
       />
     </div>

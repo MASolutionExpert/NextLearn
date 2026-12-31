@@ -19,7 +19,7 @@ const CourseProgress = ({
     return Array.from({ length: courseLessonCount }).map((_, index) => (
       <span
         key={index}
-        className={cn("h-[5px] flex-grow rounded-[40px]", {
+        className={cn("h-[5px] grow rounded-[40px]", {
           "bg-success-500": isCompleted,
           "bg-secondary-500": index < completedLessonCount && !isCompleted,
         })}

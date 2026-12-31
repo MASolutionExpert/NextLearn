@@ -156,7 +156,7 @@ export function AddMaterialTile({
   onFilesSelected: (files: FileList | null) => void;
 }) {
   return (
-    <label className="relative flex min-h-28 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-neutral-300 bg-white p-3 text-sm text-neutral-500 transition hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 focus-within:border-primary-500 focus-within:bg-primary-50 focus-within:text-primary-700 focus-within:outline-none">
+    <label className="relative flex min-h-28 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-neutral-300 bg-white p-3 text-sm text-neutral-500 transition hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 focus-within:border-primary-500 focus-within:bg-primary-50 focus-within:text-primary-700 focus-within:outline-hidden">
       <input
         data-testid={inputTestId}
         type="file"

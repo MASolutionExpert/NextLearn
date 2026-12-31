@@ -122,7 +122,7 @@ function AudienceMultiSelect({
       badgeClassName="bg-accent text-accent-foreground text-sm hover:bg-accent"
       inputProps={{
         className:
-          "w-full outline-none py-0 body-base text-mds-text placeholder:text-mds-text-placeholder",
+          "w-full outline-hidden py-0 body-base text-mds-text placeholder:text-mds-text-placeholder",
         onValueChange: onSearchPhraseChange,
       }}
     />

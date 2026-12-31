@@ -175,7 +175,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
       {filters.map((filter) => {
         if (filter?.type === "text") {
           return (
-            <div key={filter?.name} className="relative max-w-2xl flex-grow">
+            <div key={filter?.name} className="relative max-w-2xl grow">
               <Search className="absolute left-4 top-1/2 size-5 -translate-y-1/2 transform text-neutral-800" />
               <Input
                 ref={inputRef}

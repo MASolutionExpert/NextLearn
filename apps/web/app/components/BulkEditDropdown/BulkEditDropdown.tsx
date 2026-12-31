@@ -92,7 +92,7 @@ export const BulkEditDropdown = ({
             <DropdownMenuItem
               data-testid={item.testId}
               className={cn(
-                "flex h-9 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm font-medium outline-none transition-colors",
+                "flex h-9 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm font-medium outline-hidden transition-colors",
                 {
                   "text-neutral-800 focus:bg-neutral-100 focus:text-neutral-950": !item.destructive,
                   "text-error-700 focus:bg-error-50 focus:text-error-700": item.destructive,

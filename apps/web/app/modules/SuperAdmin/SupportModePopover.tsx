@@ -132,12 +132,12 @@ export function SupportModePopover({ tenant, isSubmitting, onProceed }: SupportM
         <Tabs value={scope} onValueChange={handleScopeChange} className="w-full">
           <Command
             shouldFilter={false}
-            className="h-auto max-h-[calc(var(--radix-popover-content-available-height)-5rem)] [&_[cmdk-input]]:outline-none"
+            className="h-auto max-h-[calc(var(--radix-popover-content-available-height)-5rem)] [&_[cmdk-input]]:outline-hidden"
           >
             <CommandInput
               value={search}
               data-testid={TENANTS_PAGE_HANDLES.SUPPORT_MODE_SEARCH}
-              className="outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+              className="outline-hidden focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-0"
               placeholder={t("superAdminTenantsView.supportModePopover.searchPlaceholder")}
               onValueChange={handleSearchChange}
             />

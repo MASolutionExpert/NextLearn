@@ -388,7 +388,7 @@ const FillInTheBlanksQuestion = ({
                     <EditorContent
                       data-testid={QUIZ_LESSON_FORM_HANDLES.fillBlanksEditor(questionIndex)}
                       editor={editor}
-                      className="h-full min-h-[200px] w-full overflow-y-auto rounded-lg border border-gray-300 bg-white p-4 text-black focus:border-none focus:outline-none focus:ring-0"
+                      className="h-full min-h-[200px] w-full overflow-y-auto rounded-lg border border-gray-300 bg-white p-4 text-black focus:border-none focus:outline-hidden focus:ring-0"
                       onDrop={handleDrop}
                       onClick={() => editor?.commands.focus()}
                     />
@@ -457,7 +457,7 @@ const FillInTheBlanksQuestion = ({
                           draggable={isDraggable}
                           onDragStart={(event) => handleDragStart(option, event)}
                           onChange={(event) => handleUpdateWord(index, event.target.value)}
-                          className="me-1.5 w-auto min-w-[80px] border-none bg-transparent px-0 text-primary-500 focus-visible:ring-0 focus-visible:outline-none"
+                          className="me-1.5 w-auto min-w-[80px] border-none bg-transparent px-0 text-primary-500 focus-visible:ring-0 focus-visible:outline-hidden"
                           onDrop={(event) => event.preventDefault()}
                         />
                       )}

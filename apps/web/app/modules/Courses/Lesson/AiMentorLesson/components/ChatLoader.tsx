@@ -19,7 +19,7 @@ const ChatLoader = ({
 
   return (
     <div className="flex max-w-full gap-3 items-start">
-      <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-full">
         <Avatar className="size-full flex items-center justify-center bg-primary-100">
           <AvatarImage src={avatarUrl} />
           <AvatarFallback>

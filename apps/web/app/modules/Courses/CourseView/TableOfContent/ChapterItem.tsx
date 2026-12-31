@@ -106,7 +106,7 @@ export default function ChapterItem({
       <div className="flex gap-4">
         <div
           className={cn(
-            "relative z-10 hidden size-12 flex-shrink-0 items-center justify-center rounded-full border-2 md:flex md:size-10",
+            "relative z-10 hidden size-12 shrink-0 items-center justify-center rounded-full border-2 md:flex md:size-10",
             getChapterCircleStyle({ isCompleted, isCurrent }),
           )}
         >
@@ -134,9 +134,9 @@ export default function ChapterItem({
           >
             <div className="mb-2 flex items-center gap-3">
               {isExpanded ? (
-                <ChevronUp className={cn("size-5 flex-shrink-0 md:size-4", chapterStyle.icon)} />
+                <ChevronUp className={cn("size-5 shrink-0 md:size-4", chapterStyle.icon)} />
               ) : (
-                <ChevronDown className={cn("size-5 flex-shrink-0 md:size-4", chapterStyle.icon)} />
+                <ChevronDown className={cn("size-5 shrink-0 md:size-4", chapterStyle.icon)} />
               )}
               <h3
                 className={cn(
@@ -146,7 +146,7 @@ export default function ChapterItem({
               >
                 {chapter.title}
               </h3>
-              <span className="flex-shrink-0 whitespace-nowrap text-sm text-neutral-800 md:text-xs">
+              <span className="shrink-0 whitespace-nowrap text-sm text-neutral-800 md:text-xs">
                 {formatDurationToDisplayBucket(chapter.estimatedDurationSeconds, t)}
               </span>
             </div>

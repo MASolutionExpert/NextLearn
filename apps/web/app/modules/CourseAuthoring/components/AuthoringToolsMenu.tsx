@@ -21,7 +21,7 @@ const viewWidth = (view: ToolsView) =>
     : Math.min(VIEW_WIDTH_PX[view], window.innerWidth - 32);
 
 export const MENU_ROW_CLASS =
-  "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-primary-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50";
+  "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-primary-50/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const MenuIcon = ({ children }: { children: ReactNode }) => (
   <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
@@ -50,7 +50,7 @@ export const ToggleRow = ({
       type="button"
       aria-label={label}
       aria-describedby={help ? helpId : undefined}
-      className="flex min-h-10 w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
+      className="flex min-h-10 w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-neutral-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
       disabled={disabled}
       aria-pressed={checked}
       onClick={onToggle}

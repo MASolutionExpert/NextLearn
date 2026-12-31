@@ -42,7 +42,7 @@ export function FeaturedCourseDialog({
             type="button"
             disabled={isPending}
             onClick={() => handleSelect(null)}
-            className="flex aspect-video flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-neutral-300 p-4 text-center text-neutral-600 transition-colors hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50"
+            className="flex aspect-video flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-neutral-300 p-4 text-center text-neutral-600 transition-colors hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-50"
             data-testid={COURSES_INLINE_EDIT_HANDLES.FEATURED_COURSE_CLEAR}
           >
             <Sparkles className="size-6" aria-hidden="true" />

@@ -76,7 +76,7 @@ export const AuthoringSourceChip = ({ source, className }: ChipProps) => {
           data-vaul-no-drag
           onPointerDown={(event) => event.stopPropagation()}
           className={cn(
-            "mx-0.5 inline-flex max-w-44 items-center gap-1 rounded-full border border-neutral-200 bg-white px-1.5 py-0.5 align-middle text-[11px] font-medium leading-4 text-neutral-600 transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 data-[state=open]:border-primary-300 data-[state=open]:bg-primary-50",
+            "mx-0.5 inline-flex max-w-44 items-center gap-1 rounded-full border border-neutral-200 bg-white px-1.5 py-0.5 align-middle text-[11px] font-medium leading-4 text-neutral-600 transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 data-[state=open]:border-primary-300 data-[state=open]:bg-primary-50",
             className,
           )}
         >

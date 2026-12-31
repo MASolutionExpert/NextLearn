@@ -12,7 +12,7 @@ export const GlobalSearchMoreRow = ({ to, label, onSelect }: GlobalSearchMoreRow
   <Link
     to={to}
     onClick={onSelect}
-    className="flex items-center gap-2.5 rounded-md px-2.5 py-1 outline-none hover:bg-neutral-50 focus-visible:bg-primary-50"
+    className="flex items-center gap-2.5 rounded-md px-2.5 py-1 outline-hidden hover:bg-neutral-50 focus-visible:bg-primary-50"
   >
     <span className="flex size-5 shrink-0 items-center justify-center text-neutral-500">
       <MoreHorizontal className="size-4" aria-hidden />

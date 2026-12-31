@@ -51,7 +51,7 @@ const HostPreview = ({ host }: { host: string }) => {
       <Tooltip>
         <TooltipTrigger asChild>
           <button
-            className="block max-w-[25ch] cursor-help truncate text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="block max-w-[25ch] cursor-help truncate text-left outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             type="button"
           >
             {displayHost}
@@ -228,7 +228,7 @@ const LastActivityPreview = ({
         <TooltipTrigger asChild>
           <button
             type="button"
-            className="w-full min-w-48 rounded-md border border-dotted border-neutral-300 px-2 py-1.5 text-left outline-none transition-colors hover:border-neutral-400 hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="w-full min-w-48 rounded-md border border-dotted border-neutral-300 px-2 py-1.5 text-left outline-hidden transition-colors hover:border-neutral-400 hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             data-testid={TENANTS_PAGE_HANDLES.lastActivity(tenant.id)}
           >
             <span className="block whitespace-nowrap font-medium text-neutral-900">
@@ -468,7 +468,7 @@ export const getTenantsColumns = (
             <DropdownMenuContent align="end" className="w-44">
               <DropdownMenuItem
                 asChild
-                className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-neutral-900 outline-none focus:bg-accent focus:text-accent-foreground"
+                className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-neutral-900 outline-hidden focus:bg-accent focus:text-accent-foreground"
               >
                 <Link
                   data-testid={TENANTS_PAGE_HANDLES.editButton(row.original.id)}
@@ -480,7 +480,7 @@ export const getTenantsColumns = (
               </DropdownMenuItem>
               {!row.original.isCurrentTenant && (
                 <DropdownMenuItem
-                  className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-error-700 outline-none focus:bg-error-50 focus:text-error-700"
+                  className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-error-700 outline-hidden focus:bg-error-50 focus:text-error-700"
                   data-testid={TENANTS_PAGE_HANDLES.deleteButton(row.original.id)}
                   onSelect={() => onRequestDelete(row.original)}
                 >

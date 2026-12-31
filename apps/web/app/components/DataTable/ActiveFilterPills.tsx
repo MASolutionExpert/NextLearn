@@ -34,7 +34,7 @@ export function ActiveFilterPills({
             onClick={onRemove}
             aria-label={t("common.dataTable.removeFilter", { filter: label })}
             data-testid={getRemoveTestId?.(id)}
-            className="flex size-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-primary-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="flex size-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-primary-100 hover:text-neutral-950 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500"
           >
             <X className="size-3.5" aria-hidden />
           </button>

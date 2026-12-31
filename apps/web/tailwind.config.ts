@@ -3,7 +3,7 @@ import { breakpoints, designTokensTheme } from "./app/styles/design-tokens";
 import type { Config } from "tailwindcss";
 
 const config = {
-  darkMode: ["class"],
+  darkMode: "class",
   content: [
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -12,7 +12,6 @@ const config = {
     "../../packages/shared/src/**/*.{ts,tsx}",
     "./node_modules/@mentingo/voice/dist/**/*.js",
   ],
-  prefix: "",
   theme: {
     container: {
       center: true,
@@ -30,8 +29,8 @@ const config = {
       },
       colors: {
         ...designTokensTheme.colors,
-        black: "var(--color-black)",
-        white: "var(--color-white)",
+        black: "var(--mds-color-text)",
+        white: "var(--mds-color-bg-surface)",
         brand: "var(--brand)",
         contrast: "var(--contrast)",
         "color-contrast": "var(--color-contrast)",

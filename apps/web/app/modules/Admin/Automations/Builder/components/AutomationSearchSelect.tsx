@@ -77,14 +77,14 @@ export function AutomationSearchSelect(props: AutomationSearchSelectProps) {
       >
         <Command
           shouldFilter={!props.onSearchChange}
-          className="h-auto [&_[cmdk-input]]:outline-none"
+          className="h-auto [&_[cmdk-input]]:outline-hidden"
         >
           <CommandInput
             value={props.searchValue}
             onValueChange={props.onSearchChange}
             placeholder={t("globalSearch.search")}
             aria-label={props.label}
-            className="outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+            className="outline-hidden focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-0"
           />
           <CommandList className="max-h-[min(20rem,calc(var(--radix-popover-content-available-height)-4rem))] overflow-y-auto">
             <CommandEmpty>

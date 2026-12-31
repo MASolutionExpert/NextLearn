@@ -481,7 +481,7 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
         <div
           data-testid={testId}
           className={cn(
-            "relative min-h-[38px] rounded-md border border-input text-sm transition-[color,box-shadow] outline-none focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
+            "relative min-h-[38px] rounded-md border border-input text-sm transition-[color,box-shadow] outline-hidden focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
             {
               "p-1": selected.length !== 0,
               "cursor-text": !disabled && selected.length !== 0,
@@ -515,7 +515,7 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                   )}
                   <span className="min-w-0 truncate">{option.label}</span>
                   <button
-                    className="inline-flex shrink-0 size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="inline-flex shrink-0 size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-hidden hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     hidden={option.fixed}
                     disabled={disabled || option.fixed}
                     onMouseDown={(e) => {
@@ -567,7 +567,7 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                           )}
                           <span className="min-w-0 truncate max-w-[160px]">{option.label}</span>
                           <button
-                            className="inline-flex shrink-0 size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                            className="inline-flex shrink-0 size-7 items-center justify-center rounded-e-md border border-transparent p-0 text-muted-foreground/80 outline-hidden transition-[color,box-shadow] outline-hidden hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                             hidden={option.fixed}
                             disabled={disabled || option.fixed}
                             onMouseDown={(e) => {
@@ -619,7 +619,7 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                     hidePlaceholderWhenSelected && selected.length !== 0 ? "" : placeholder
                   }
                   className={cn(
-                    "flex-1 bg-transparent w-full outline-none placeholder:text-muted-foreground/70 disabled:cursor-not-allowed",
+                    "flex-1 bg-transparent w-full outline-hidden placeholder:text-muted-foreground/70 disabled:cursor-not-allowed",
                     {
                       "w-full": hidePlaceholderWhenSelected,
                       "px-1 py-2": selected.length === 0,
@@ -640,7 +640,7 @@ const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorP
                 onChange?.(selected.filter((s) => s.fixed));
               }}
               className={cn(
-                "absolute end-0 top-0 flex size-9 items-center justify-center rounded-md border border-transparent text-muted-foreground/80 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                "absolute end-0 top-0 flex size-9 items-center justify-center rounded-md border border-transparent text-muted-foreground/80 transition-[color,box-shadow] outline-hidden hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
                 !showClearButton && "hidden",
               )}
               aria-label={t("a11y.clearAll")}

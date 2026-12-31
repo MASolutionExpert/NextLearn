@@ -54,7 +54,7 @@ interface BuilderHeaderProps {
 }
 
 const menuItemClassName =
-  "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-sm outline-none focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-sm outline-hidden focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 export function BuilderHeader(props: BuilderHeaderProps) {
   const { t } = useTranslation();
@@ -118,7 +118,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
               disabled={props.readonly}
               onClick={() => setIsEditingName(true)}
               aria-label={t("automations.name")}
-              className="group flex h-8 min-w-0 w-full max-w-full items-center gap-2 rounded border border-transparent px-2 sm:w-[33vw] text-start text-base font-semibold hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
+              className="group flex h-8 min-w-0 w-full max-w-full items-center gap-2 rounded border border-transparent px-2 sm:w-[33vw] text-start text-base font-semibold hover:bg-neutral-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
             >
               <span className="truncate">{props.name || t("automations.name")}</span>
               {!props.readonly && (
@@ -229,7 +229,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
                     className="min-w-0 rounded-t-none rounded-b-lg border-0 bg-transparent p-0 shadow-none"
                   >
                     <DropdownMenuItem
-                      className="flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rtl:whitespace-normal rtl:h-auto rtl:min-h-9 rounded-t-none rounded-b-lg border border-input bg-background px-3 text-sm font-medium text-primary-800 outline-none transition-colors hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                      className="flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rtl:whitespace-normal rtl:h-auto rtl:min-h-9 rounded-t-none rounded-b-lg border border-input bg-background px-3 text-sm font-medium text-primary-800 outline-hidden transition-colors hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
                       disabled={!canSaveDraft}
                       onSelect={props.onSave}
                     >
@@ -307,7 +307,7 @@ export function BuilderHeader(props: BuilderHeaderProps) {
             disabled={props.readonly}
             onClick={() => setIsEditingDescription(true)}
             aria-label={t("automations.descriptionLabel")}
-            className="group flex h-5 w-full items-center gap-2 rounded border border-transparent px-2 text-start text-xs leading-none text-neutral-500 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
+            className="group flex h-5 w-full items-center gap-2 rounded border border-transparent px-2 text-start text-xs leading-none text-neutral-500 hover:bg-neutral-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
           >
             <span className="truncate">
               {props.description || t("automations.descriptionLabel")}

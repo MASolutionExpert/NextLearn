@@ -162,7 +162,7 @@ export const EditModal = ({
               filter: filterGroups,
             }}
             inputProps={{
-              className: "w-full outline-none py-0 body-base",
+              className: "w-full outline-hidden py-0 body-base",
             }}
           />
         );
@@ -190,7 +190,7 @@ export const EditModal = ({
               label: t("adminUsersView.filters.placeholder.roles"),
             }}
             inputProps={{
-              className: "w-full outline-none py-0 body-base",
+              className: "w-full outline-hidden py-0 body-base",
             }}
             checkbox={false}
           />

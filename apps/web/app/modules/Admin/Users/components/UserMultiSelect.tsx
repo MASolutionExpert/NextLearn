@@ -41,7 +41,7 @@ export const UserMultiSelect = ({
     commandProps={{ label: placeholder }}
     inputProps={{
       className:
-        "w-full outline-none py-0 body-base text-mds-text placeholder:text-mds-text-placeholder",
+        "w-full outline-hidden py-0 body-base text-mds-text placeholder:text-mds-text-placeholder",
     }}
     checkbox={false}
   />

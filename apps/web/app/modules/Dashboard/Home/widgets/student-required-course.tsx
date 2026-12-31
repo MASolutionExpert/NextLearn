@@ -73,7 +73,7 @@ export function WidgetStudentRequiredCourse({
             to={`/course/${course.slug}`}
             data-testid={DASHBOARD_STUDENT_HANDLES.requiredCourse(course.courseId)}
             className={cn(
-              "group flex items-center rounded-mds-card border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-2",
+              "group flex items-center rounded-mds-card border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-2",
               isCompact ? "min-h-0 gap-2 py-1 pl-1 pr-2" : "min-h-24 gap-3 py-2 pl-2 pr-3",
               {
                 "border-error-100 bg-error-50 hover:border-error-300":

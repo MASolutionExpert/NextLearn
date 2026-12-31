@@ -134,7 +134,7 @@ export const AuthoringSessionMenu = <Session extends MenuSession>({
                 onValueChange={onSearchChange}
                 placeholder={t("courseAuthoring.conversation.searchSessions")}
                 data-testid={COURSE_AUTHORING_HANDLES.SESSION_MENU_SEARCH}
-                className="h-9 py-0 text-sm outline-none focus:outline-none focus-visible:outline-none"
+                className="h-9 py-0 text-sm outline-hidden focus:outline-hidden focus-visible:outline-hidden"
               />
             </div>
           </div>

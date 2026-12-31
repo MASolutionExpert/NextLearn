@@ -11,7 +11,7 @@ const themeKeys = (group: unknown) =>
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      borderRadius: themeKeys(designTokensTheme.borderRadius),
+      radius: themeKeys(designTokensTheme.borderRadius),
       spacing: themeKeys(designTokensTheme.spacing),
     },
     classGroups: {

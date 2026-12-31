@@ -62,9 +62,9 @@ export function AchievementIconPicker({
             align="start"
             className="w-[min(92vw,24rem)] p-0"
           >
-            <Command className="[&_[cmdk-input]]:outline-none">
+            <Command className="[&_[cmdk-input]]:outline-hidden">
               <CommandInput
-                className="outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+                className="outline-hidden focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-0"
                 placeholder={t("gamification.admin.form.searchIcon")}
               />
               <CommandList>

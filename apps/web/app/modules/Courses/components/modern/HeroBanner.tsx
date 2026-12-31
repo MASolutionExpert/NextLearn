@@ -195,7 +195,7 @@ const HeroBanner = ({
           type="button"
           onClick={onEditFeatured}
           aria-label={t("studentCoursesView.modernView.featuredCourse.change")}
-          className="group/edit absolute inset-0 z-[15] cursor-pointer focus-visible:outline-none"
+          className="group/edit absolute inset-0 z-[15] cursor-pointer focus-visible:outline-hidden"
           data-testid={COURSES_INLINE_EDIT_HANDLES.FEATURED_COURSE_EDIT}
         >
           <span

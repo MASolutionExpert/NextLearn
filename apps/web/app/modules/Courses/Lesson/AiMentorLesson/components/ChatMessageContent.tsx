@@ -100,7 +100,7 @@ const ChatMessage = ({
         isAssistant ? "flex-row items-start" : "flex-row-reverse items-end",
       )}
     >
-      <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-full">
         {isAssistant ? (
           <Avatar className="size-full flex items-center justify-center bg-primary-100">
             <AvatarImage src={avatarUrl} />

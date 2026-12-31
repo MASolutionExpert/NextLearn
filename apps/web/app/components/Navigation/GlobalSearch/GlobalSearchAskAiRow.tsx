@@ -28,7 +28,7 @@ export const GlobalSearchAskAiRow = ({
     aria-current={isActive || undefined}
     onClick={onClick}
     className={cn(
-      "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start outline-none transition-colors hover:bg-neutral-50 focus-visible:bg-primary-50",
+      "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start outline-hidden transition-colors hover:bg-neutral-50 focus-visible:bg-primary-50",
       isActive && "bg-primary-50 hover:bg-primary-50",
     )}
   >

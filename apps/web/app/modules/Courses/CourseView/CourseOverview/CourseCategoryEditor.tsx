@@ -92,7 +92,7 @@ export default function CourseCategoryEditor({
                 {/* Styled like a select option (icon in the check mark column) instead of a button. */}
                 <Link
                   to="/admin/categories"
-                  className="relative flex w-full items-center rounded-sm py-1.5 pl-8 pr-2 text-sm text-primary-700 outline-none hover:bg-neutral-100 focus-visible:bg-neutral-100"
+                  className="relative flex w-full items-center rounded-sm py-1.5 pl-8 pr-2 text-sm text-primary-700 outline-hidden hover:bg-neutral-100 focus-visible:bg-neutral-100"
                 >
                   <Settings aria-hidden className="absolute left-2 size-3.5" />
                   {t("modernCourseView.overview.manageCategories")}

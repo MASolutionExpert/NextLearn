@@ -412,7 +412,7 @@ const User = () => {
                         <TooltipTrigger asChild>
                           <button
                             type="button"
-                            className="rounded-full text-neutral-500 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                            className="rounded-full text-neutral-500 hover:text-neutral-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500"
                             aria-label={t("adminUserView.managedGroupsTooltip")}
                           >
                             <Info className="size-4" />

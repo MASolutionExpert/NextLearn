@@ -76,7 +76,7 @@ export default function CourseTitleEditor({
               onCancel();
             }
           }}
-          className="col-start-1 row-start-1 block size-full resize-none overflow-hidden rounded-lg border-2 border-transparent bg-transparent px-mds-8 py-mds-4 text-left backdrop-blur-lg placeholder:text-white/70 focus:outline-none focus:ring-2 focus:ring-white"
+          className="col-start-1 row-start-1 block size-full resize-none overflow-hidden rounded-lg border-2 border-transparent bg-transparent px-mds-8 py-mds-4 text-left backdrop-blur-lg placeholder:text-white/70 focus:outline-hidden focus:ring-2 focus:ring-white"
           rows={1}
         />
       </span>
@@ -87,7 +87,7 @@ export default function CourseTitleEditor({
         type="button"
         data-testid={COURSE_SETTINGS_HANDLES.TITLE_INPUT}
         onClick={onEdit}
-        className="group/title-edit -mx-mds-8 -my-mds-4 inline-block max-w-full rounded-lg border-2 border-dashed border-transparent px-mds-8 py-mds-4 text-left transition-colors duration-200 hover:border-white focus-visible:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        className="group/title-edit -mx-mds-8 -my-mds-4 inline-block max-w-full rounded-lg border-2 border-dashed border-transparent px-mds-8 py-mds-4 text-left transition-colors duration-200 hover:border-white focus-visible:border-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70"
       >
         <span className="break-words">
           {title ? title : <span className="text-neutral-200">{placeholder}</span>}

@@ -26,7 +26,7 @@ import { navigationItemClassName, navigationItemIconClassName } from "./navigati
 // Same look as the sidebar items. Radix focuses the item under the pointer and marks it with
 // data-highlighted, so the background shows focus and the sidebar focus outline is dropped.
 const MENU_ITEM_HIGHLIGHT_CLASS_NAME =
-  "cursor-pointer outline-none focus-visible:outline-0 data-[highlighted]:bg-mds-bg-page data-[highlighted]:text-mds-text";
+  "cursor-pointer outline-hidden focus-visible:outline-0 data-[highlighted]:bg-mds-bg-page data-[highlighted]:text-mds-text";
 const MENU_ITEM_CLASS_NAME = cn(navigationItemClassName({}), MENU_ITEM_HIGHLIGHT_CLASS_NAME);
 
 type AccountMenuProps = {

@@ -130,7 +130,7 @@ function AssistantEntitySourceLink({
             }
           }}
           className={cn(
-            "rounded-sm text-primary-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-300",
+            "rounded-sm text-primary-700 underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-300",
             className,
           )}
         >
@@ -189,7 +189,7 @@ function AssistantEntitySourceLink({
               trigger.current?.focus();
             }
           }}
-          className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-xs text-primary-700 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 dark:text-primary-300 dark:hover:bg-primary-950"
+          className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-xs text-primary-700 hover:bg-primary-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 dark:text-primary-300 dark:hover:bg-primary-950"
         >
           <span>{t("assistant.openSource")}</span>
           <ArrowUpRight className="size-3.5" aria-hidden="true" />

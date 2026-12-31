@@ -83,7 +83,7 @@ function CalendarEventList({
             type="button"
             onClick={() => openDialog(event.id)}
             className={cn(
-              "w-full rounded-mds-card border border-neutral-100 px-3 py-2 text-left transition-colors hover:border-primary-200 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-2",
+              "w-full rounded-mds-card border border-neutral-100 px-3 py-2 text-left transition-colors hover:border-primary-200 hover:bg-primary-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-2",
               highlighted && "bg-primary-50",
               showDateIcon && "flex items-center gap-3",
             )}
@@ -238,7 +238,7 @@ export function WidgetEventCalendar() {
             <Link
               to="/calendar"
               data-testid={DASHBOARD_CALENDAR_HANDLES.OPEN_CALENDAR}
-              className="inline-flex size-8 items-center justify-center rounded-md text-neutral-500 transition-[color,transform] duration-75 hover:text-primary-700 active:scale-95 active:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-1 motion-reduce:transition-none"
+              className="inline-flex size-8 items-center justify-center rounded-md text-neutral-500 transition-[color,transform] duration-75 hover:text-primary-700 active:scale-95 active:text-primary-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-1 motion-reduce:transition-none"
               aria-label={t("navigationSideBar.calendar")}
               title={t("navigationSideBar.calendar")}
             >

@@ -341,7 +341,7 @@ export function WidgetAdminDeadlineRisks() {
                   courseId: course.id,
                 })
               }
-              className="flex w-full items-center gap-3 rounded-mds-card border border-neutral-200 bg-white py-2 pl-2 pr-3 text-left transition-colors hover:border-primary-200 hover:bg-primary-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-2"
+              className="flex w-full items-center gap-3 rounded-mds-card border border-neutral-200 bg-white py-2 pl-2 pr-3 text-left transition-colors hover:border-primary-200 hover:bg-primary-50/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-2"
               aria-label={`${course.title}, ${t(`dashboardHome.widgets.deadline_risks.${course.urgency}`)}`}
             >
               <img
@@ -579,7 +579,7 @@ export function WidgetAdminDeadlineRisks() {
                             <TableRow
                               data-testid={DASHBOARD_DEADLINE_RISK_HANDLES.group(row.original.id)}
                               data-state={row.getIsExpanded() ? "selected" : undefined}
-                              className="cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-300"
+                              className="cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-300"
                               onClick={row.getToggleExpandedHandler()}
                               onKeyDown={(event) => {
                                 if (event.key !== "Enter" && event.key !== " ") return;

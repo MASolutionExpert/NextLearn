@@ -158,7 +158,7 @@ export function CourseAboutDescription({
             setIsEditing(true);
           }
         }}
-        className="-mx-3 cursor-text rounded-xl border-[1.5px] border-dashed border-transparent px-3 py-2 transition-colors hover:border-primary-300 hover:bg-primary-50 focus-visible:border-primary-300 focus-visible:outline-none"
+        className="-mx-3 cursor-text rounded-xl border-[1.5px] border-dashed border-transparent px-3 py-2 transition-colors hover:border-primary-300 hover:bg-primary-50 focus-visible:border-primary-300 focus-visible:outline-hidden"
       >
         {course.description ? (
           <Viewer

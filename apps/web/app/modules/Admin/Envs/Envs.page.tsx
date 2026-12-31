@@ -520,7 +520,7 @@ const Envs = () => {
                       aria-controls={`${group.id}-editor`}
                       onClick={() => setActiveGroupId(active ? "" : group.id)}
                       className={cn(
-                        "flex h-full min-h-[240px] scroll-mt-6 flex-col rounded-lg border border-neutral-200 bg-white p-5 text-start shadow-sm transition-colors hover:border-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
+                        "flex h-full min-h-[240px] scroll-mt-6 flex-col rounded-lg border border-neutral-200 bg-white p-5 text-start shadow-sm transition-colors hover:border-primary-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
                         {
                           "border-primary-500 ring-2 ring-primary-100": active,
                           "sm:order-none xl:order-none": index < 2,

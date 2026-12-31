@@ -46,7 +46,7 @@ export const AuthoringReasoningControl = ({ value, onChange, disabled }: Props) 
         <button
           type="button"
           disabled={disabled}
-          className="group flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-primary-50 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-primary-50 data-[state=open]:text-primary-700"
+          className="group flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-primary-50 hover:text-primary-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-primary-50 data-[state=open]:text-primary-700"
           aria-label={t("courseAuthoring.reasoning.control", { level: label })}
           title={t("courseAuthoring.reasoning.control", { level: label })}
           data-vaul-no-drag

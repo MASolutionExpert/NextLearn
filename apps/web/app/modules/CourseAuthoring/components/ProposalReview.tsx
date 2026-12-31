@@ -439,7 +439,7 @@ export const ProposalCard = ({
           <div className="min-w-0 flex-1">
             <button
               type="button"
-              className="group w-full rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              className="group w-full rounded-md text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500"
               aria-expanded={expanded}
               onClick={() => setExpanded((value) => !value)}
             >

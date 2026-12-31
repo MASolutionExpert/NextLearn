@@ -104,7 +104,7 @@ export function NotificationAnnouncementItem({
       {notificationHref ? (
         <Link
           to={notificationHref}
-          className="grid min-w-0 grid-cols-[40px_1fr] gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+          className="grid min-w-0 grid-cols-[40px_1fr] gap-3 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
           onClick={(event) => event.stopPropagation()}
         >
           {notificationContent}

@@ -221,7 +221,7 @@ function ScopedAssistantDock({ sessionKey }: { sessionKey: string }) {
         title={t("assistant.floating.dragHint")}
         style={{ x: drag.x, y: drag.y, touchAction: "none" }}
         className={cn(
-          "fixed left-0 top-0 z-[65] flex size-14 select-none items-center justify-center rounded-full border border-primary-400 bg-primary-600 text-white shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-300",
+          "fixed left-0 top-0 z-[65] flex size-14 select-none items-center justify-center rounded-full border border-primary-400 bg-primary-600 text-white shadow-lg focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-primary-300",
           { "cursor-grabbing scale-105": drag.dragging, "cursor-grab": !drag.dragging },
         )}
         onPointerDown={drag.onPointerDown}

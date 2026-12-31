@@ -30,7 +30,7 @@ const RadioGroupItem = React.forwardRef<
       className={cn(
         // NextLearn design system radio: same size, border and focus as Checkbox, round. The selected
         // border and dot follow the tenant colour (--brand).
-        "peer flex aspect-square size-mds-checkbox-size shrink-0 items-center justify-center rounded-full border border-mds-border-strong bg-mds-bg-surface focus-visible:shadow-mds-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-brand",
+        "peer flex aspect-square size-mds-checkbox-size shrink-0 items-center justify-center rounded-full border border-mds-border-strong bg-mds-bg-surface focus-visible:shadow-mds-focus-ring focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-brand",
         className,
       )}
       {...props}

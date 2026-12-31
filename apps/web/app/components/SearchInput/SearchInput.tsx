@@ -25,7 +25,7 @@ export const SearchInput = ({
 }: SearchInputProps) => {
   const { t } = useTranslation();
   return (
-    <div className={cn("group relative max-w-2xl flex-grow", wrapperClassName)}>
+    <div className={cn("group relative max-w-2xl grow", wrapperClassName)}>
       {leadingIcon ?? (
         <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 transform text-neutral-800 transition-colors group-focus-within:text-primary-500" />
       )}

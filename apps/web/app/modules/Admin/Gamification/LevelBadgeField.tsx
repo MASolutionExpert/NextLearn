@@ -51,7 +51,7 @@ export function LevelBadgeField({
             badgeImageUrl={badgeImageUrl}
             className="h-8"
           />
-          <span className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-950 bg-opacity-70 text-[10px] font-semibold uppercase tracking-wide text-white opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-950/70 text-[10px] font-semibold uppercase tracking-wide text-white opacity-0 transition-opacity group-hover:opacity-100">
             {t("common.button.edit")}
           </span>
         </button>

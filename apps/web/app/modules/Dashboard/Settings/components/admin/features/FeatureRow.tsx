@@ -116,7 +116,7 @@ function LeaderboardVisibilityOption({ feature }: FeatureOptionProps) {
             className={cn(
               "rounded-md px-3 py-1 text-sm font-medium text-neutral-600 transition-colors",
               "hover:text-neutral-950 disabled:cursor-not-allowed",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+              "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500",
               "data-[state=checked]:bg-white data-[state=checked]:text-primary-800 data-[state=checked]:shadow-sm",
             )}
           >

@@ -49,7 +49,7 @@ type LiveKitParticipantWithMetadata = {
 };
 
 const disconnectButtonClassName =
-  "inline-flex size-10 items-center justify-center rounded-md border border-destructive bg-destructive text-primary-foreground shadow-sm transition-all hover:border-destructive hover:opacity-90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 focus-visible:ring-offset-primary-950 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex size-10 items-center justify-center rounded-md border border-destructive bg-destructive text-primary-foreground shadow-sm transition-all hover:border-destructive hover:opacity-90 hover:shadow-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 focus-visible:ring-offset-primary-950 disabled:cursor-not-allowed disabled:opacity-50";
 
 function toolbarButtonClassName(state: ToolbarButtonState = "default") {
   return cn(

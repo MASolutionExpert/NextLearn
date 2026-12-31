@@ -47,7 +47,7 @@ export const ActivityLogTimelineItem = ({ item }: ActivityLogTimelineItemProps) 
         <div className="min-w-0 flex-1">
           <AccordionTrigger
             className={cn(
-              "relative flex w-full items-center justify-between gap-4 rounded-t-[1.75rem] border border-neutral-200 bg-white px-5 py-5 text-left transition-colors hover:no-underline hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-0 data-[state=open]:rounded-b-none",
+              "relative flex w-full items-center justify-between gap-4 rounded-t-[1.75rem] border border-neutral-200 bg-white px-5 py-5 text-left transition-colors hover:no-underline hover:bg-neutral-50 focus-visible:outline-hidden focus-visible:ring-0 data-[state=open]:rounded-b-none",
             )}
           >
             <div className="flex min-w-0 flex-wrap items-center gap-3">

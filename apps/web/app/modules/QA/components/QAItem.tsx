@@ -47,7 +47,7 @@ export default function QAItem({ title, description, canManageQA, id, availableL
       data-testid={QA_PAGE_HANDLES.item(id)}
     >
       <AccordionTrigger
-        className="group w-full px-6 p-5 text-left text-base font-semibold hover:no-underline focus-visible:outline-none focus-visible:ring-0"
+        className="group w-full px-6 p-5 text-left text-base font-semibold hover:no-underline focus-visible:outline-hidden focus-visible:ring-0"
         data-testid={QA_PAGE_HANDLES.itemTrigger(id)}
       >
         <div className="flex w-full items-center text-slate-900">

@@ -136,7 +136,7 @@ export function CanvasNode(props: CanvasNodeProps) {
             <div ref={setNodeRef} className="flex items-center gap-2 pr-3">
               <button
                 type="button"
-                className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
+                className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-start focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-inset"
                 onClick={() => onSelect(node.id)}
               >
                 <span
@@ -189,7 +189,7 @@ export function CanvasNode(props: CanvasNodeProps) {
           </Card>
           {isTrigger && props.overlappingAutomationNames.length > 0 && (
             <details className="group absolute left-full top-2.5 ml-3 w-max select-none rounded-2xl border border-neutral-200 bg-white text-xs text-neutral-600 shadow-sm">
-              <summary className="flex cursor-pointer list-none items-center gap-1.5 whitespace-nowrap rounded-2xl px-2.5 py-1.5 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 whitespace-nowrap rounded-2xl px-2.5 py-1.5 transition-colors hover:bg-neutral-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                 <Layers className="size-3.5 shrink-0 text-neutral-500" aria-hidden="true" />
                 {t("automations.alsoUsedBy", {
                   count: props.overlappingAutomationNames.length,

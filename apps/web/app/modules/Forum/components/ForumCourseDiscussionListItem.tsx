@@ -24,7 +24,7 @@ export function ForumCourseDiscussionListItem({
   return (
     <Link
       to={getForumCourseDiscussionPath(courseDiscussion.courseId)}
-      className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-primary-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+      className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-primary-50/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-600"
       data-testid={FORUM_HANDLES.courseDiscussion(courseDiscussion.courseId)}
     >
       <span className="body-sm-md min-w-0 flex-1 truncate text-neutral-950">

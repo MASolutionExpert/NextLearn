@@ -89,7 +89,7 @@ export function OptionPicker({
           <ChevronDown className="size-4 shrink-0 text-mds-text-muted" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-[--radix-popover-trigger-width] min-w-64 p-0">
+      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-64 p-0">
         <Command shouldFilter={!onSearchChange}>
           <CommandInput
             placeholder={t("common.optionPicker.search")}

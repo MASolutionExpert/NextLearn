@@ -154,7 +154,7 @@ export function LiveTrainingSessionStage({
                     onFocus={() => setIsTitleFocused(true)}
                     onBlur={handleTitleBlur}
                     rows={1}
-                    className="block w-full resize-none rounded-none border-0 bg-transparent p-0 text-xl font-semibold leading-tight text-white outline-none placeholder:text-white/40 focus:ring-0 sm:text-2xl"
+                    className="block w-full resize-none rounded-none border-0 bg-transparent p-0 text-xl font-semibold leading-tight text-white outline-hidden placeholder:text-white/40 focus:ring-0 sm:text-2xl"
                   />
                   {canEdit && isTitleFocused && (
                     <span
@@ -188,7 +188,7 @@ export function LiveTrainingSessionStage({
                         }
                         rows={2}
                         maxLength={LIVE_TRAINING_DESCRIPTION_MAX_LENGTH}
-                        className="block w-full resize-none rounded-none border-0 bg-transparent p-0 text-xs leading-5 text-white/65 outline-none placeholder:text-white/40 focus:ring-0 sm:text-sm sm:leading-6"
+                        className="block w-full resize-none rounded-none border-0 bg-transparent p-0 text-xs leading-5 text-white/65 outline-hidden placeholder:text-white/40 focus:ring-0 sm:text-sm sm:leading-6"
                       />
                       {canEdit && isDescriptionFocused && (
                         <span
@@ -254,7 +254,7 @@ export function LiveTrainingSessionStage({
                   type="button"
                   disabled={!canToggleDeliveryType}
                   onClick={toggleDeliveryType}
-                  className="group rounded focus-visible:outline-none"
+                  className="group rounded focus-visible:outline-hidden"
                 >
                   <PreviewMetaItem
                     canEdit={canToggleDeliveryType}
@@ -278,7 +278,7 @@ export function LiveTrainingSessionStage({
                       <button
                         type="button"
                         disabled={!canEdit}
-                        className="group rounded focus-visible:outline-none"
+                        className="group rounded focus-visible:outline-hidden"
                       >
                         <PreviewMetaItem
                           canEdit={canEdit}
@@ -407,7 +407,7 @@ export function LiveTrainingSessionStage({
                       onClick={() =>
                         updateAndCommit("microphoneEnabled", !editFormState.microphoneEnabled)
                       }
-                      className="group rounded focus-visible:outline-none"
+                      className="group rounded focus-visible:outline-hidden"
                     >
                       <PreviewMetaItem
                         canEdit={canEdit}
@@ -431,7 +431,7 @@ export function LiveTrainingSessionStage({
                       type="button"
                       disabled={!canEdit}
                       onClick={() => updateAndCommit("cameraEnabled", !editFormState.cameraEnabled)}
-                      className="group rounded focus-visible:outline-none"
+                      className="group rounded focus-visible:outline-hidden"
                     >
                       <PreviewMetaItem
                         canEdit={canEdit}

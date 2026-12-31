@@ -106,7 +106,7 @@ export function EmailTemplateRichText({
       attributes: {
         role: "textbox",
         "aria-label": t("emailTemplates.ui.richText"),
-        class: cn("outline-none max-w-none [&_p]:my-2 [&_a]:text-primary-700 [&_a]:underline", {
+        class: cn("outline-hidden max-w-none [&_p]:my-2 [&_a]:text-primary-700 [&_a]:underline", {
           "min-h-28 p-4 prose prose-sm": !inline,
           "flow-root [&_p]:whitespace-pre-wrap": inline,
         }),

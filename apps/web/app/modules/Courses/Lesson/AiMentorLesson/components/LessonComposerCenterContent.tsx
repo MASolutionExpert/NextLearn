@@ -67,7 +67,7 @@ export function LessonComposerCenterContent({
               }}
               placeholder={placeholder}
               className={cn(
-                "h-auto w-full max-w-full overflow-x-hidden border-none bg-transparent px-0 py-1.5 text-base font-normal text-gray-600 shadow-none focus:outline-none focus:ring-0 disabled:opacity-50",
+                "h-auto w-full max-w-full overflow-x-hidden border-none bg-transparent px-0 py-1.5 text-base font-normal text-gray-600 shadow-none focus:outline-hidden focus:ring-0 disabled:opacity-50",
                 compact && "min-h-[2.25rem] py-1 text-sm",
               )}
             />

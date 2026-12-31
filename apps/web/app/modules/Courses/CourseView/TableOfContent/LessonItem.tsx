@@ -70,7 +70,7 @@ export default function LessonItem({
   const lessonStatus = canOpenLesson ? lesson.status : LESSON_PROGRESS_STATUSES.BLOCKED;
   const lessonContent = (
     <>
-      <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg md:size-8">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg md:size-8">
         <LessonTypeIcon type={lesson.type} />
       </div>
       <div className="min-w-0 flex-1">

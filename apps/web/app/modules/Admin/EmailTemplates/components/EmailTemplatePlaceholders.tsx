@@ -95,7 +95,7 @@ export function EmailTemplatePlaceholders({
               <button
                 type="button"
                 aria-label={t("emailTemplates.ui.placeholdersHelp.title")}
-                className="flex size-6 items-center justify-center rounded text-neutral-500 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex size-6 items-center justify-center rounded text-neutral-500 hover:text-neutral-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Info className="size-4" aria-hidden="true" />
               </button>
@@ -221,7 +221,7 @@ export function EmailTemplatePlaceholders({
                           }}
                           aria-disabled={disabled}
                           className={cn(
-                            "flex h-8 min-w-0 flex-1 items-center rounded-lg px-2 text-left font-mono text-[11px] text-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            "flex h-8 min-w-0 flex-1 items-center rounded-lg px-2 text-left font-mono text-[11px] text-primary-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
                             disabled && "cursor-default opacity-50",
                           )}
                           onClick={() => {

@@ -97,7 +97,7 @@ export function DataTable<TData>({
               className={cn(
                 "hover:bg-neutral-50",
                 onRowClick &&
-                  "cursor-pointer focus-visible:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500",
+                  "cursor-pointer focus-visible:bg-neutral-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500",
               )}
             >
               {row.getVisibleCells().map((cell) => {

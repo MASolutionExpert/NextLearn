@@ -159,7 +159,7 @@ export const UserInfo = ({ name, control, isEditing, user }: UserInfoType) => {
                 className="w-full bg-background p-2"
                 badgeClassName="bg-accent text-accent-foreground text-sm hover:bg-accent"
                 inputProps={{
-                  className: "w-full outline-none py-0 body-base",
+                  className: "w-full outline-hidden py-0 body-base",
                 }}
                 checkbox={false}
               />

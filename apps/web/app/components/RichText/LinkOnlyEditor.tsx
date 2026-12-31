@@ -61,7 +61,7 @@ export function LinkOnlyEditor({
       attributes: {
         "data-testid": editorTestId ?? "",
         class:
-          "min-h-[120px] max-w-full p-4 focus:outline-none prose prose-sm max-w-none [&_p]:my-0 [&_a]:cursor-pointer [&_a]:pointer-events-auto",
+          "min-h-[120px] max-w-full p-4 focus:outline-hidden prose prose-sm max-w-none [&_p]:my-0 [&_a]:cursor-pointer [&_a]:pointer-events-auto",
       },
     },
   });

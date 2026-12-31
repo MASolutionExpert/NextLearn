@@ -25,7 +25,7 @@ import { DeleteAutomationDialog } from "./DeleteAutomationDialog";
 import type { AutomationDto } from "@repo/shared";
 
 const menuItemClassName =
-  "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 export function AutomationActionsMenu({ automation }: { automation: AutomationDto }) {
   const { t } = useTranslation();

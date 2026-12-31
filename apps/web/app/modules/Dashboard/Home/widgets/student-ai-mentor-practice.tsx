@@ -136,7 +136,7 @@ function ScenarioComposer({
               <DropdownMenuItem
                 key={valueKey}
                 data-testid={AI_MENTOR_PRACTICE_HANDLES.SUGGESTION}
-                className="cursor-pointer rounded-lg px-2.5 py-2.5 outline-none transition-colors focus:bg-primary-50"
+                className="cursor-pointer rounded-lg px-2.5 py-2.5 outline-hidden transition-colors focus:bg-primary-50"
                 onSelect={() => onScenarioChange(t(valueKey))}
               >
                 <span className="min-w-0">
@@ -488,7 +488,7 @@ export function WidgetStudentAiMentorPractice({
                   to={`/ai-mentor/practice/${data.id}`}
                   state={PRACTICE_VOICE_ENTRY_STATE}
                   data-testid={AI_MENTOR_PRACTICE_HANDLES.WIDGET_VOICE_LINK}
-                  className="inline-flex size-8 items-center justify-center rounded-md text-neutral-500 hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-1"
+                  className="inline-flex size-8 items-center justify-center rounded-md text-neutral-500 hover:text-neutral-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-1"
                   aria-label={startVoiceLabel}
                   title={startVoiceLabel}
                 >
@@ -498,7 +498,7 @@ export function WidgetStudentAiMentorPractice({
               <Link
                 to={`/ai-mentor/practice/${data.id}`}
                 data-testid={AI_MENTOR_PRACTICE_HANDLES.CONTINUE_LINK}
-                className="inline-flex size-8 items-center justify-center rounded-md text-neutral-500 transition-[color,transform] duration-75 hover:text-neutral-700 active:scale-95 active:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-1 motion-reduce:transition-none"
+                className="inline-flex size-8 items-center justify-center rounded-md text-neutral-500 transition-[color,transform] duration-75 hover:text-neutral-700 active:scale-95 active:text-neutral-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-1 motion-reduce:transition-none"
                 aria-label={t("dashboardHome.widgets.studentTiles.aiMentorPractice.continueCta")}
                 title={t("dashboardHome.widgets.studentTiles.aiMentorPractice.continueCta")}
               >

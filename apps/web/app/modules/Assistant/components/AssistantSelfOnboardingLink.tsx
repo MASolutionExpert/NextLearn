@@ -38,7 +38,7 @@ export function AssistantHelpdeskLink({ source, children, className, testId }: P
         aria-haspopup="dialog"
         aria-expanded={open}
         className={cn(
-          "rounded-sm text-primary-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-300",
+          "rounded-sm text-primary-700 underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-300",
           className,
         )}
         onClick={(event) => {

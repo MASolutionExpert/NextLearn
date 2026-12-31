@@ -46,7 +46,7 @@ export const OrganizationThemeColorField = ({
           <button
             type="button"
             aria-label={t("organizationTheme.pickColor", { label })}
-            className="size-10 shrink-0 rounded-lg border border-neutral-200 shadow-sm transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="size-10 shrink-0 rounded-lg border border-neutral-200 shadow-sm transition hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             style={{ backgroundColor: color }}
           />
         </PopoverTrigger>
@@ -91,7 +91,7 @@ export const OrganizationThemeColorField = ({
               <button
                 type="button"
                 className={cn(
-                  "details-md inline-flex cursor-help items-center gap-1 rounded-full px-2 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "details-md inline-flex cursor-help items-center gap-1 rounded-full px-2 py-0.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
                   {
                     "bg-success-50 text-success-700": isReadable,
                     "bg-error-50 text-error-700": !isReadable,
@@ -120,7 +120,7 @@ export const OrganizationThemeColorField = ({
           color={color}
           onChange={onChange}
           data-testid={inputTestId}
-          className="body-sm h-9 w-full rounded-lg border border-neutral-300 bg-white pl-6 pr-2 text-neutral-950 focus-visible:border-primary-500 focus-visible:outline-none"
+          className="body-sm h-9 w-full rounded-lg border border-neutral-300 bg-white pl-6 pr-2 text-neutral-950 focus-visible:border-primary-500 focus-visible:outline-hidden"
         />
       </div>
     </div>

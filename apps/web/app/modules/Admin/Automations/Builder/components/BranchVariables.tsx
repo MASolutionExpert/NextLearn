@@ -43,7 +43,7 @@ export function BranchVariables({
             type="button"
             aria-label={label}
             className={cn(
-              "flex w-full min-h-8 min-w-0 text-start items-center gap-2 bg-transparent px-4 py-2 outline-none hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-ring",
+              "flex w-full min-h-8 min-w-0 text-start items-center gap-2 bg-transparent px-4 py-2 outline-hidden hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-ring",
               { "text-neutral-500": unavailable },
             )}
           >

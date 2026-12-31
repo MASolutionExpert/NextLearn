@@ -50,7 +50,7 @@ export const TextBlank = ({
   const isUnanswered = Boolean(isQuizSubmitted && !studentAnswer?.studentAnswer);
 
   const textBlankClasses = cn(
-    "mx-1.5 w-20 align-middle bg-transparent border-b border-dashed border-b-accent-foreground text-accent-foreground focus:outline-none focus:ring-0",
+    "mx-1.5 w-20 align-middle bg-transparent border-b border-dashed border-b-accent-foreground text-accent-foreground focus:outline-hidden focus:ring-0",
     {
       "border-b-neutral-400 text-neutral-800": isQuizFeedbackRedacted && isQuizSubmitted,
       "border-b-success-500 text-success-700":

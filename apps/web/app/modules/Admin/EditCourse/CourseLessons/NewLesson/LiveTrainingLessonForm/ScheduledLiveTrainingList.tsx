@@ -75,7 +75,7 @@ export function ScheduledLiveTrainingList({
               <button
                 type="button"
                 className={cn(
-                  "grid min-w-0 flex-1 basis-44 gap-2 rounded-md border bg-white p-3 text-start transition hover:border-primary-400 hover:bg-primary-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+                  "grid min-w-0 flex-1 basis-44 gap-2 rounded-md border bg-white p-3 text-start transition hover:border-primary-400 hover:bg-primary-50/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500",
                   {
                     "border-primary-500 bg-primary-50": isSelected,
                     "border-neutral-200": !isSelected,

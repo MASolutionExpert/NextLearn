@@ -283,7 +283,7 @@ function DirectorySyncHeaderActions({ connection, isVerified }: DirectorySyncHea
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52 p-1">
           <DropdownMenuItem
-            className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-neutral-900"
+            className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-neutral-900"
             disabled={isVerifying}
             onSelect={() => verifyConnection(provider)}
           >
@@ -292,7 +292,7 @@ function DirectorySyncHeaderActions({ connection, isVerified }: DirectorySyncHea
           </DropdownMenuItem>
           <DropdownMenuSeparator className="my-1 h-px bg-neutral-200" />
           <DropdownMenuItem
-            className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-error-700 focus:bg-error-50 focus:text-error-800"
+            className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 text-error-700 focus:bg-error-50 focus:text-error-800"
             onSelect={() => setIsDisconnectDialogOpen(true)}
             data-testid={SETTINGS_PAGE_HANDLES.DIRECTORY_SYNC_DISCONNECT_BUTTON}
           >

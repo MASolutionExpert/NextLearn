@@ -93,8 +93,8 @@ const CourseCard = ({
           )}
         </div>
       </div>
-      <div className={cn("flex flex-grow flex-col p-4")}>
-        <div className="flex flex-grow flex-col">
+      <div className={cn("flex grow flex-col p-4")}>
+        <div className="flex grow flex-col">
           {enrolled && (
             <CourseProgress
               label={t("studentLessonView.sideSection.other.courseProgress")}
@@ -124,7 +124,7 @@ const CourseCard = ({
               <span className="text-neutral-950">{author}</span>
             </div>
           )}
-          <div className="flex-grow text-sm text-neutral-500">
+          <div className="grow text-sm text-neutral-500">
             <span className="line-clamp-3">
               <CourseDescriptionSummary content={description ?? ""} />
             </span>

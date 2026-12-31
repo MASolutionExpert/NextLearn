@@ -71,7 +71,7 @@ export function WidgetStudentContinueLearning({
               to={destination}
               data-testid={DASHBOARD_STUDENT_HANDLES.continueCourse(course.courseId)}
               className={cn(
-                "group grid items-center rounded-mds-card border border-neutral-100 transition-colors hover:border-primary-200 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-700",
+                "group grid items-center rounded-mds-card border border-neutral-100 transition-colors hover:border-primary-200 hover:bg-primary-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-700",
                 isCompact
                   ? "grid-cols-[4rem_minmax(0,1fr)_auto] gap-2 py-1 pl-1 pr-2"
                   : "grid-cols-[6rem_minmax(0,1fr)_auto] gap-3 py-2 pl-2 pr-3",

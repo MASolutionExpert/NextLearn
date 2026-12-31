@@ -17,7 +17,7 @@ export const CategoryChip = ({
   className,
   textClassName,
 }: CategoryChipProps) => {
-  const dotClasses = cn("flex-shrink-0", color);
+  const dotClasses = cn("shrink-0", color);
 
   return (
     <div
