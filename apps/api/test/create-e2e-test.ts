@@ -179,6 +179,7 @@ export async function createE2ETest(optionsOrProviders: E2ETestOptions | Provide
     bodyParser: false,
   });
   app.setGlobalPrefix("api");
+  app.getHttpAdapter().getInstance().set("query parser", "extended");
   app.use(cookieParser());
   app.use(
     ["/api/file/videos/tus", "/api/scorm/import/tus", "/api/native-archives/tus"],

@@ -44,29 +44,35 @@ export async function truncateAllTables(
   connection: DatabasePg,
   scopedConnection: DatabasePg,
 ): Promise<void> {
-  const tables = connection._.tableNamesMap;
-  // Keep the tenant row alive so FK defaults remain valid when we recreate settings.
-  const tableNames = Object.keys(tables)
-    .filter((t) => t !== "tenants")
-    .map((t) => `"${t}"`)
-    .join(", ");
+  // Drizzle's lookup keys include the schema. Quote each identifier independently.
+  const schema = connection._.schema;
+  if (!schema) throw new Error("Missing test database schema");
+  const tableNames = Object.values(schema)
+    .filter(({ dbName }) => dbName !== "tenants")
+    .map(
+      ({ schema, dbName }) => sql`${sql.identifier(schema ?? "public")}.${sql.identifier(dbName)}`,
+    );
+
+  // These tables are maintained by SQL migrations outside the Drizzle schema.
+  for (const name of ["course_operators", "course_faculty", "meeting_visits", "meeting_invites"]) {
+    tableNames.push(sql`"public".${sql.identifier(name)}`);
+  }
 
   for (let attempt = 1; attempt <= TRUNCATE_MAX_ATTEMPTS; attempt++) {
     try {
       await connection.transaction(async (transaction) => {
         // SET LOCAL restores the role when the transaction finishes, including
         // when Postgres rolls it back after a deadlock.
+        await transaction.execute(sql`SET LOCAL session_replication_role = 'replica'`);
         await transaction.execute(
-          sql.raw(`
-            SET LOCAL session_replication_role = 'replica';
-            TRUNCATE TABLE ${tableNames} RESTART IDENTITY;
-          `),
+          sql`TRUNCATE TABLE ${sql.join(tableNames, sql`, `)} RESTART IDENTITY`,
         );
       });
       break;
     } catch (error) {
+      const cause = error instanceof Error && error.cause ? error.cause : error;
       const isDeadlock =
-        error instanceof Object && "code" in error && error.code === POSTGRES_DEADLOCK_CODE;
+        cause instanceof Object && "code" in cause && cause.code === POSTGRES_DEADLOCK_CODE;
 
       if (!isDeadlock || attempt === TRUNCATE_MAX_ATTEMPTS) {
         throw error;

@@ -12,15 +12,16 @@ export const safeJsonb = <Schema extends TObject>(name: string, schema: Schema) 
   const compiledSchema = TypeCompiler.Compile(schema);
   const defaultValue = Value.Default(schema, Value.Create(schema)) as DataType;
 
-  const columnType = customType<{ data: DataType }>({
+  const columnType = customType<{ data: DataType; driverData: string | DataType }>({
     dataType() {
       return "jsonb";
     },
     toDriver(value) {
       try {
-        return compiledSchema.Encode(Value.Clean(schema, Value.Default(schema, value)));
+        const clean = Value.Clean(schema, Value.Default(schema, cloneDeep(value)));
+        return JSON.stringify(compiledSchema.Encode(clean));
       } catch {
-        return cloneDeep(defaultValue);
+        return JSON.stringify(defaultValue);
       }
     },
     fromDriver(value) {
