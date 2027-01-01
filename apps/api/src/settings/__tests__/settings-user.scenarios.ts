@@ -24,7 +24,7 @@ export const INVALID_USER_SETTINGS_UPDATES = [
   { reason: "it contains an unknown setting", body: { theme: "dark" } },
 ] as const;
 
-export const UPDATED_USER_LANGUAGE = SUPPORTED_LANGUAGES.DE;
+export const UPDATED_USER_LANGUAGE = SUPPORTED_LANGUAGES.FA;
 
 export const STUDENT_DASHBOARD_CATALOG_TYPES = [
   DASHBOARD_WIDGET_TYPES.AI_MENTOR_PRACTICE,

@@ -246,14 +246,14 @@ describe("GlobalSearchController (e2e)", () => {
       title: "Requested language QA",
       description: "Answer",
       baseLanguage: SUPPORTED_LANGUAGES.EN,
-      availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+      availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
     });
     await indexQA(qa.id, [
       { language: SUPPORTED_LANGUAGES.EN, content: "english-only-topic" },
-      { language: SUPPORTED_LANGUAGES.PL, content: "polish-only-topic" },
+      { language: SUPPORTED_LANGUAGES.FA, content: "polish-only-topic" },
     ]);
 
-    const results = await search(cookie, "polish", SUPPORTED_LANGUAGES.PL);
+    const results = await search(cookie, "polish", SUPPORTED_LANGUAGES.FA);
 
     expect(ofType(results, GLOBAL_SEARCH_RESULT_TYPES.QA)).toEqual([
       expect.objectContaining({ id: qa.id }),
@@ -270,7 +270,7 @@ describe("GlobalSearchController (e2e)", () => {
     });
     await indexQA(qa.id, [{ language: SUPPORTED_LANGUAGES.EN, content: "basefallback-topic" }]);
 
-    const results = await search(cookie, "basefallback", SUPPORTED_LANGUAGES.PL);
+    const results = await search(cookie, "basefallback", SUPPORTED_LANGUAGES.FA);
 
     expect(ofType(results, GLOBAL_SEARCH_RESULT_TYPES.QA)).toEqual([
       expect.objectContaining({ id: qa.id }),
@@ -283,11 +283,11 @@ describe("GlobalSearchController (e2e)", () => {
       title: "All language QA",
       description: "Answer",
       baseLanguage: SUPPORTED_LANGUAGES.EN,
-      availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+      availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
     });
     await indexQA(qa.id, [
       { language: SUPPORTED_LANGUAGES.EN, content: "hiddenbase-topic" },
-      { language: SUPPORTED_LANGUAGES.PL, content: "visible-polish-topic" },
+      { language: SUPPORTED_LANGUAGES.FA, content: "visible-polish-topic" },
     ]);
 
     const results = await search(cookie, "visible-polish", SUPPORTED_LANGUAGES.EN);
@@ -308,14 +308,14 @@ describe("GlobalSearchController (e2e)", () => {
     const polishQa = await qaFactory.create({
       title: "Polish indexed QA",
       description: "Answer",
-      baseLanguage: SUPPORTED_LANGUAGES.PL,
-      availableLocales: [SUPPORTED_LANGUAGES.PL],
+      baseLanguage: SUPPORTED_LANGUAGES.FA,
+      availableLocales: [SUPPORTED_LANGUAGES.FA],
     });
     await indexQA(englishQa.id, [
       { language: SUPPORTED_LANGUAGES.EN, content: "sharedmultilingual-topic" },
     ]);
     await indexQA(polishQa.id, [
-      { language: SUPPORTED_LANGUAGES.PL, content: "sharedmultilingual-topic" },
+      { language: SUPPORTED_LANGUAGES.FA, content: "sharedmultilingual-topic" },
     ]);
 
     const results = await search(cookie, "sharedmultilingual", SUPPORTED_LANGUAGES.EN);
@@ -335,15 +335,15 @@ describe("GlobalSearchController (e2e)", () => {
       .insert(news)
       .values({
         title: buildJsonbFieldWithMultipleEntries({
-          [SUPPORTED_LANGUAGES.PL]: "Public Polish news",
+          [SUPPORTED_LANGUAGES.FA]: "Public Polish news",
         }),
-        summary: buildJsonbField(SUPPORTED_LANGUAGES.PL, "Summary"),
-        content: buildJsonbField(SUPPORTED_LANGUAGES.PL, "Content"),
+        summary: buildJsonbField(SUPPORTED_LANGUAGES.FA, "Summary"),
+        content: buildJsonbField(SUPPORTED_LANGUAGES.FA, "Content"),
         status: "published",
         isPublic: true,
         archived: false,
-        baseLanguage: SUPPORTED_LANGUAGES.PL,
-        availableLocales: [SUPPORTED_LANGUAGES.PL],
+        baseLanguage: SUPPORTED_LANGUAGES.FA,
+        availableLocales: [SUPPORTED_LANGUAGES.FA],
         publishedAt: new Date().toISOString(),
         authorId: author.id,
       })
@@ -354,7 +354,7 @@ describe("GlobalSearchController (e2e)", () => {
       documents: [
         {
           documentType: SEARCH_DOCUMENT_TYPES.TITLE,
-          language: SUPPORTED_LANGUAGES.PL,
+          language: SUPPORTED_LANGUAGES.FA,
           content: "publicpolish-topic",
           weight: SEARCH_DOCUMENT_WEIGHTS.A,
         },
@@ -422,7 +422,7 @@ describe("GlobalSearchController (e2e)", () => {
     });
     await searchIndexService.refreshLesson(lesson.id);
 
-    const results = await search(cookie, attachmentSearchToken, SUPPORTED_LANGUAGES.PL);
+    const results = await search(cookie, attachmentSearchToken, SUPPORTED_LANGUAGES.FA);
 
     // The course did not match, but the tree still nests the lesson under it.
     expect(results.results).toEqual([

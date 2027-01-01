@@ -84,7 +84,7 @@ describe("Automation BullMQ worker (e2e)", () => {
       ...second.notificationData.recipients[0],
       itemId: t.otherAdmin.id,
       email: t.otherAdmin.email,
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     };
     const [run] = await t.publishNotificationAndGetRuns(first);
     const [otherRun] = await t.publishNotificationAndGetRuns(second, t.otherTenant.id);
@@ -118,7 +118,7 @@ describe("Automation BullMQ worker (e2e)", () => {
         .expect(200)
     ).body.data;
     expect(otherResult.run.status).toBe("succeeded");
-    expect(otherResult.deliveries[0].language).toBe(SUPPORTED_LANGUAGES.PL);
+    expect(otherResult.deliveries[0].language).toBe(SUPPORTED_LANGUAGES.FA);
     const subjects = t.adapter.getAllEmails().map(({ subject }) => subject);
     expect(new Set(subjects).size).toBe(2);
   });

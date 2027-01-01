@@ -324,7 +324,7 @@ describe("Course management listings (e2e)", () => {
           const admin = await enrollmentHelpers.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.ADMIN);
           const category = await listingHelpers.arrangeLocalizedCategory({
             [SUPPORTED_LANGUAGES.EN]: ENGLISH_CATEGORY_TITLE,
-            [SUPPORTED_LANGUAGES.PL]: POLISH_CATEGORY_TITLE,
+            [SUPPORTED_LANGUAGES.FA]: POLISH_CATEGORY_TITLE,
           });
           await listingHelpers.arrangeCourse({ authorId: admin.user.id, categoryId: category.id });
 
@@ -467,7 +467,7 @@ describe("Course management listings (e2e)", () => {
           authorId: author.user.id,
           chapterCount: 1,
           baseLanguage: SUPPORTED_LANGUAGES.EN,
-          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
         });
 
         return runInTenant(async () => {
@@ -507,7 +507,7 @@ describe("Course management listings (e2e)", () => {
       const estimatesInEveryLanguage = (totalSeconds: number) => ({
         durationEstimates: {
           [SUPPORTED_LANGUAGES.EN]: { totalSeconds },
-          [SUPPORTED_LANGUAGES.PL]: { totalSeconds },
+          [SUPPORTED_LANGUAGES.FA]: { totalSeconds },
         },
       });
 

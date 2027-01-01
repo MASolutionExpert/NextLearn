@@ -18,36 +18,6 @@ export const getAnnouncementEmailTranslations = (
       paragraphs: [content],
       buttonText: "Open notifications",
     },
-    pl: {
-      heading: title,
-      paragraphs: [content],
-      buttonText: "Otwórz powiadomienia",
-    },
-    de: {
-      heading: title,
-      paragraphs: [content],
-      buttonText: "Benachrichtigungen öffnen",
-    },
-    lt: {
-      heading: title,
-      paragraphs: [content],
-      buttonText: "Atidaryti pranešimus",
-    },
-    cs: {
-      heading: title,
-      paragraphs: [content],
-      buttonText: "Otevřít oznámení",
-    },
-    es: {
-      heading: title,
-      paragraphs: [content],
-      buttonText: "Abrir notificaciones",
-    },
-    fr: {
-      heading: title,
-      paragraphs: [content],
-      buttonText: "Ouvrir les notifications",
-    },
   };
 
   return emailContent[language];

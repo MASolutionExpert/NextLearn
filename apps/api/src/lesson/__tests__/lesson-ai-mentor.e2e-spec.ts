@@ -96,7 +96,7 @@ describe("AI mentor lessons (e2e)", () => {
   });
 
   const arrangeAdminChapter = async (
-    availableLocales: SupportedLanguages[] = [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+    availableLocales: SupportedLanguages[] = [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
   ) => {
     const admin = await helpers.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.ADMIN);
     const course = await helpers.arrangeCourse({
@@ -140,7 +140,7 @@ describe("AI mentor lessons (e2e)", () => {
   const translateTeacherConfiguration = (admin: SignedInUser, lessonId: UUIDType) =>
     request(app.getHttpServer())
       .patch(
-        `/api/lesson/${lessonId}/ai-mentor-configuration/translations/${SUPPORTED_LANGUAGES.PL}`,
+        `/api/lesson/${lessonId}/ai-mentor-configuration/translations/${SUPPORTED_LANGUAGES.FA}`,
       )
       .set("Cookie", admin.cookies)
       .send(POLISH_TEACHER_CONFIGURATION)
@@ -208,7 +208,7 @@ describe("AI mentor lessons (e2e)", () => {
   const hasMissingTranslations = async (admin: SignedInUser, courseId: UUIDType) => {
     const response = await request(app.getHttpServer())
       .get("/api/course/beta-course-missing-translations")
-      .query({ id: courseId, language: SUPPORTED_LANGUAGES.PL })
+      .query({ id: courseId, language: SUPPORTED_LANGUAGES.FA })
       .set("Cookie", admin.cookies)
       .expect(200);
 
@@ -266,11 +266,11 @@ describe("AI mentor lessons (e2e)", () => {
         .exhaustive();
 
     it("falls back to the base language for a language the course does not offer", async () => {
-      const { admin, lessonId } = await arrangeAiMentorLesson();
+      const { admin, lessonId } = await arrangeAiMentorLesson([SUPPORTED_LANGUAGES.EN]);
 
       const response = await request(app.getHttpServer())
         .get(`/api/lesson/${lessonId}/ai-judge-configuration`)
-        .query({ language: SUPPORTED_LANGUAGES.DE })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", admin.cookies)
         .expect(200);
 
@@ -309,7 +309,7 @@ describe("AI mentor lessons (e2e)", () => {
         await arrangeDiscoveryJudge();
       const translation = POLISH_DISCOVERY_TRANSLATION;
 
-      const response = await translateJudgeConfiguration(admin, lessonId, SUPPORTED_LANGUAGES.PL, {
+      const response = await translateJudgeConfiguration(admin, lessonId, SUPPORTED_LANGUAGES.FA, {
         taskGoal: translation.taskGoal,
         criteria: [{ id: criterion.id, ...translation.criterion }],
         scoreGuidance: [
@@ -323,7 +323,7 @@ describe("AI mentor lessons (e2e)", () => {
         taskGoal: translation.taskGoal,
         passingThresholdPercent: 50,
         totalMaxScore: 1,
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         criteria: [
           {
             id: criterion.id,
@@ -372,7 +372,7 @@ describe("AI mentor lessons (e2e)", () => {
       await translateJudgeConfiguration(
         admin,
         lessonId,
-        SUPPORTED_LANGUAGES.PL,
+        SUPPORTED_LANGUAGES.FA,
         { passingThresholdPercent: 80 },
         400,
       );
@@ -402,30 +402,30 @@ describe("AI mentor lessons (e2e)", () => {
         description: "<p>Practice a Polish sales call.</p>",
         name: "Mentor PL",
         ...voiceSettings,
-        customTtsReference: "voice-reference-pl",
-        language: SUPPORTED_LANGUAGES.PL,
+        customTtsReference: "voice-reference-fa",
+        language: SUPPORTED_LANGUAGES.FA,
       });
       await translateTeacherConfiguration(admin, lessonId);
 
       expect(await findAiMentorLesson(lessonId)).toMatchObject({
-        customTtsReference: { en: "voice-reference-en", pl: "voice-reference-pl" },
+        customTtsReference: { en: "voice-reference-en", fa: "voice-reference-fa" },
       });
       expect(
         await getAiMentorFromCourse(admin, courseId, lessonId, SUPPORTED_LANGUAGES.EN),
       ).toMatchObject({ name: "AI Mentor", customTtsReference: "voice-reference-en" });
       expect(
-        await getAiMentorFromCourse(admin, courseId, lessonId, SUPPORTED_LANGUAGES.PL),
-      ).toMatchObject({ name: "Mentor PL", customTtsReference: "voice-reference-pl" });
+        await getAiMentorFromCourse(admin, courseId, lessonId, SUPPORTED_LANGUAGES.FA),
+      ).toMatchObject({ name: "Mentor PL", customTtsReference: "voice-reference-fa" });
       expect(await getMentorConfiguration(admin, lessonId, SUPPORTED_LANGUAGES.EN)).toMatchObject({
         additionalInstructions: ENGLISH_INSTRUCTIONS,
       });
-      expect(await getMentorConfiguration(admin, lessonId, SUPPORTED_LANGUAGES.PL)).toMatchObject({
+      expect(await getMentorConfiguration(admin, lessonId, SUPPORTED_LANGUAGES.FA)).toMatchObject({
         additionalInstructions: POLISH_INSTRUCTIONS,
       });
     });
 
     it("rejects a language the course does not offer", async () => {
-      const { admin, lessonId } = await arrangeAiMentorLesson();
+      const { admin, lessonId } = await arrangeAiMentorLesson([SUPPORTED_LANGUAGES.EN]);
 
       const response = await updateAiMentorLesson(
         admin,
@@ -434,7 +434,7 @@ describe("AI mentor lessons (e2e)", () => {
           title: "German negotiation practice",
           description: "<p>Practice a German sales call.</p>",
           name: "AI Mentor",
-          language: SUPPORTED_LANGUAGES.DE,
+          language: SUPPORTED_LANGUAGES.FA,
         },
         400,
       );
@@ -449,20 +449,20 @@ describe("AI mentor lessons (e2e)", () => {
     it("falls back to the base-language mentor for a learner in an untranslated language", async () => {
       const { admin, lessonId } = await arrangeAiMentorLesson([
         SUPPORTED_LANGUAGES.EN,
-        SUPPORTED_LANGUAGES.DE,
+        SUPPORTED_LANGUAGES.FA,
       ]);
       const aiMentorLesson = await findAiMentorLesson(lessonId);
       const thread = await runInTenant(() =>
         createAiMentorThreadFactory(db).withMentorMessage("Welcome to the lesson").create({
           userId: admin.user.id,
           aiMentorLessonId: aiMentorLesson.id,
-          userLanguage: SUPPORTED_LANGUAGES.DE,
+          userLanguage: SUPPORTED_LANGUAGES.FA,
         }),
       );
 
       const response = await request(app.getHttpServer())
         .get(`/api/lesson/${lessonId}`)
-        .query({ language: SUPPORTED_LANGUAGES.DE })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", admin.cookies)
         .expect(200);
 
@@ -483,7 +483,7 @@ describe("AI mentor lessons (e2e)", () => {
           .set({
             taskGoal: setJsonbField(
               aiJudgeConfigurations.taskGoal,
-              SUPPORTED_LANGUAGES.PL,
+              SUPPORTED_LANGUAGES.FA,
               "Complete the negotiation practice",
             ),
           })
@@ -491,23 +491,23 @@ describe("AI mentor lessons (e2e)", () => {
         await db
           .update(courses)
           .set({
-            title: setJsonbField(courses.title, SUPPORTED_LANGUAGES.PL, "Polish course"),
+            title: setJsonbField(courses.title, SUPPORTED_LANGUAGES.FA, "Polish course"),
             description: setJsonbField(
               courses.description,
-              SUPPORTED_LANGUAGES.PL,
+              SUPPORTED_LANGUAGES.FA,
               "Polish course description",
             ),
           })
           .where(eq(courses.id, courseId));
         await db
           .update(chapters)
-          .set({ title: setJsonbField(chapters.title, SUPPORTED_LANGUAGES.PL, "Polish chapter") })
+          .set({ title: setJsonbField(chapters.title, SUPPORTED_LANGUAGES.FA, "Polish chapter") })
           .where(eq(chapters.id, chapterId));
       });
       await updateAiMentorLesson(admin, lessonId, {
         title: "Polish negotiation practice",
         description: "<p>Practice a Polish sales call.</p>",
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
       });
       await translateTeacherConfiguration(admin, lessonId);
 
@@ -516,7 +516,7 @@ describe("AI mentor lessons (e2e)", () => {
       await runInTenant(() =>
         db
           .update(aiMentorLessons)
-          .set({ name: setJsonbField(aiMentorLessons.name, SUPPORTED_LANGUAGES.PL, "Mentor PL") })
+          .set({ name: setJsonbField(aiMentorLessons.name, SUPPORTED_LANGUAGES.FA, "Mentor PL") })
           .where(eq(aiMentorLessons.lessonId, lessonId)),
       );
 
@@ -531,13 +531,13 @@ describe("AI mentor lessons (e2e)", () => {
         title: "Polish negotiation practice",
         description: "<p>Practice a Polish sales call.</p>",
         name: "Mentor PL",
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
       });
       await translateTeacherConfiguration(admin, lessonId);
 
       await request(app.getHttpServer())
         .delete(`/api/course/language/${courseId}`)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", admin.cookies)
         .expect(200);
 

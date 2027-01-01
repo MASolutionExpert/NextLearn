@@ -9,7 +9,7 @@ export const PDF_LANGUAGE_CASES = [
     expectedTitle: "Certificate of completion – Python Basics",
   },
   {
-    language: SUPPORTED_LANGUAGES.PL,
+    language: SUPPORTED_LANGUAGES.FA,
     learnerName: { firstName: "Łukasz", lastName: "Żółkiewski" },
     expectedContentDisposition:
       "attachment; filename=\"Certyfikat - Python Basics - Lukasz Zolkiewski.pdf\"; filename*=UTF-8''Certyfikat%20-%20Python%20Basics%20-%20%C5%81ukasz%20%C5%BB%C3%B3%C5%82kiewski.pdf",

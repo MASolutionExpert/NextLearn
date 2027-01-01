@@ -26,22 +26,22 @@ for (const role of [USER_ROLE.admin, USER_ROLE.student]) {
       });
 
       await openSettingsPageFlow(page);
-      await selectInterfaceLanguageFlow(page, SUPPORTED_LANGUAGES.DE);
+      await selectInterfaceLanguageFlow(page, SUPPORTED_LANGUAGES.FA);
 
-      await expect(page.locator("html")).toHaveAttribute("lang", SUPPORTED_LANGUAGES.DE);
-      await expect.poll(() => getUserLanguage(apiClient)).toBe(SUPPORTED_LANGUAGES.DE);
+      await expect(page.locator("html")).toHaveAttribute("lang", SUPPORTED_LANGUAGES.FA);
+      await expect.poll(() => getUserLanguage(apiClient)).toBe(SUPPORTED_LANGUAGES.FA);
 
       await page.reload();
-      await expect(page.locator("html")).toHaveAttribute("lang", SUPPORTED_LANGUAGES.DE);
-      await expect(page.getByTestId(SETTINGS_PAGE_HANDLES.LANGUAGE_SELECT)).toHaveText("Deutsch");
+      await expect(page.locator("html")).toHaveAttribute("lang", SUPPORTED_LANGUAGES.FA);
+      await expect(page.getByTestId(SETTINGS_PAGE_HANDLES.LANGUAGE_SELECT)).toHaveText("فارسی");
 
       await prepareNavigationPageFlow(page);
-      await expect(page.getByTestId(NAVIGATION_HANDLES.COURSES_LINK)).toHaveText("Kurse");
+      await expect(page.getByTestId(NAVIGATION_HANDLES.COURSES_LINK)).toHaveText("دوره‌ها");
 
       await page.getByTestId(NAVIGATION_HANDLES.PROFILE_FOOTER).click();
-      await expect(page.getByTestId(NAVIGATION_HANDLES.SETTINGS_LINK)).toHaveText("Einstellungen");
+      await expect(page.getByTestId(NAVIGATION_HANDLES.SETTINGS_LINK)).toHaveText("تنظیمات");
       await page.getByTestId(NAVIGATION_HANDLES.SETTINGS_LINK).click();
-      await expect(page.getByTestId(SETTINGS_PAGE_HANDLES.LANGUAGE_SELECT)).toHaveText("Deutsch");
+      await expect(page.getByTestId(SETTINGS_PAGE_HANDLES.LANGUAGE_SELECT)).toHaveText("فارسی");
     });
   });
 }

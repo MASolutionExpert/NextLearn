@@ -13,22 +13,10 @@ export const liveTrainingReminderAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "آموزش زنده یادآوری",
     [SUPPORTED_LANGUAGES.EN]: "Live training reminder",
-    [SUPPORTED_LANGUAGES.PL]: "Przypomnienie o szkoleniu na żywo",
-    [SUPPORTED_LANGUAGES.DE]: "Erinnerung an eine Live-Schulung",
-    [SUPPORTED_LANGUAGES.FR]: "Rappel de formation en direct",
-    [SUPPORTED_LANGUAGES.ES]: "Recordatorio de formación en directo",
-    [SUPPORTED_LANGUAGES.CS]: "Připomenutí živého školení",
-    [SUPPORTED_LANGUAGES.LT]: "Priminimas apie tiesioginius mokymus",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "به عنوان یک یادآوری برای یک آموزش زنده آینده.",
     [SUPPORTED_LANGUAGES.EN]: "Sent as a reminder for an upcoming live training.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane jako przypomnienie o nadchodzącym szkoleniu na żywo.",
-    [SUPPORTED_LANGUAGES.DE]: "Wird als Erinnerung an eine bevorstehende Live-Schulung gesendet.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée pour rappeler une formation en direct à venir.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía como recordatorio de una próxima formación en directo.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se jako připomenutí nadcházejícího živého školení.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama kaip priminimas apie artėjančius tiesioginius mokymus.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.LIVE_TRAINING_REMINDER,
   mappings: {

@@ -47,60 +47,6 @@ export const getUserAssignedToCourseEmailTranslations = (
       ].filter(Boolean) as string[],
       buttonText: "MY COURSES",
     },
-    pl: {
-      heading: "Nowy kurs dostępny",
-      paragraphs: [
-        "Zostałeś(-aś) zapisany(-a) 🎓",
-        `Otrzymałeś(-aś) dostęp do ${courseName}, jest już widoczny na Twoim koncie.`,
-        plMandatoryCourseParagraph,
-      ].filter(Boolean) as string[],
-      buttonText: "MOJE KURSY",
-    },
-    de: {
-      heading: "Neuer Kurs verfügbar",
-      paragraphs: [
-        "Du wurdest eingeschrieben 🎓",
-        `Du hast jetzt Zugriff auf ${courseName}. Der Kurs ist in deinem Konto verfügbar.`,
-        deMandatoryCourseParagraph,
-      ].filter(Boolean) as string[],
-      buttonText: "MEINE KURSE",
-    },
-    lt: {
-      heading: "Naujas kursas pasiekiamas",
-      paragraphs: [
-        "Esi įtrauktas(-a) 🎓",
-        `Dabar turi prieigą prie ${courseName}. Kursas jau matomas tavo paskyroje.`,
-        ltMandatoryCourseParagraph,
-      ].filter(Boolean) as string[],
-      buttonText: "MANO KURSAI",
-    },
-    cs: {
-      heading: "Nový kurz je dostupný",
-      paragraphs: [
-        "Byl(a) jsi zapsán(a) 🎓",
-        `Nyní máš přístup ke kurzu ${courseName}. Kurz je už dostupný ve tvém účtu.`,
-        czMandatoryCourseParagraph,
-      ].filter(Boolean) as string[],
-      buttonText: "MOJE KURZY",
-    },
-    es: {
-      heading: "Nuevo curso disponible",
-      paragraphs: [
-        "Te has inscrito 🎓",
-        `Ahora tienes acceso a ${courseName}. Está disponible en tu cuenta.`,
-        esMandatoryCourseParagraph,
-      ].filter(Boolean) as string[],
-      buttonText: "MIS CURSOS",
-    },
-    fr: {
-      heading: "Nouveau cours disponible",
-      paragraphs: [
-        "Vous êtes inscrit(e) 🎓",
-        `Vous avez maintenant accès au cours ${courseName}. Il est disponible dans votre compte.`,
-        frMandatoryCourseParagraph,
-      ].filter(Boolean) as string[],
-      buttonText: "MES COURS",
-    },
   };
 
   return emailContent[language];

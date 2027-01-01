@@ -210,20 +210,20 @@ describe("Integration course catalog (e2e)", () => {
     await dbAdmin
       .update(courses)
       .set({
-        title: setJsonbField(courses.title, SUPPORTED_LANGUAGES.PL, POLISH_TITLE),
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+        title: setJsonbField(courses.title, SUPPORTED_LANGUAGES.FA, POLISH_TITLE),
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
       })
       .where(eq(courses.id, algebra.id));
 
     const response = await listCourses(apiKey, contentTenant.id, {
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     }).expect(200);
 
     expect(response.body.data).toEqual([
       expect.objectContaining({ title: CATALOG_COURSES.BIOLOGY.title }),
       expect.objectContaining({
         title: POLISH_TITLE,
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
       }),
     ]);
   });

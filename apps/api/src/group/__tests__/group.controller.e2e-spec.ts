@@ -466,19 +466,19 @@ describe("groupController (e2e)", () => {
         const createResponse = await request(app.getHttpServer())
           .post("/api/group")
           .set("Cookie", cookies)
-          .send({ name, characteristic, language: SUPPORTED_LANGUAGES.PL })
+          .send({ name, characteristic, language: SUPPORTED_LANGUAGES.FA })
           .expect(201);
 
         const detailResponse = await request(app.getHttpServer())
           .get(`/api/group/${createResponse.body.data.id}`)
           .set("Cookie", cookies)
-          .query({ language: SUPPORTED_LANGUAGES.PL })
+          .query({ language: SUPPORTED_LANGUAGES.FA })
           .expect(200);
 
         expect(detailResponse.body.data.name).toBe(name);
         expect(detailResponse.body.data.characteristic).toBe(characteristic);
-        expect(detailResponse.body.data.baseLanguage).toBe(SUPPORTED_LANGUAGES.PL);
-        expect(detailResponse.body.data.availableLocales).toEqual([SUPPORTED_LANGUAGES.PL]);
+        expect(detailResponse.body.data.baseLanguage).toBe(SUPPORTED_LANGUAGES.FA);
+        expect(detailResponse.body.data.availableLocales).toEqual([SUPPORTED_LANGUAGES.FA]);
       });
     });
   });
@@ -569,14 +569,14 @@ describe("groupController (e2e)", () => {
         const fallbackResponse = await request(app.getHttpServer())
           .post(`/api/group/${group.id}/language`)
           .set("Cookie", cookies)
-          .query({ language: SUPPORTED_LANGUAGES.PL })
+          .query({ language: SUPPORTED_LANGUAGES.FA })
           .expect(201);
 
         expect(fallbackResponse.body.data.name).toBe("Developers");
         expect(fallbackResponse.body.data.characteristic).toBe("People who write code");
         expect(fallbackResponse.body.data.availableLocales).toEqual([
           SUPPORTED_LANGUAGES.EN,
-          SUPPORTED_LANGUAGES.PL,
+          SUPPORTED_LANGUAGES.FA,
         ]);
 
         const updateResponse = await request(app.getHttpServer())
@@ -585,7 +585,7 @@ describe("groupController (e2e)", () => {
           .send({
             name: "Programiści",
             characteristic: "Osoby, które piszą kod",
-            language: SUPPORTED_LANGUAGES.PL,
+            language: SUPPORTED_LANGUAGES.FA,
           })
           .expect(200);
 
@@ -711,7 +711,7 @@ describe("groupController (e2e)", () => {
       await request(app.getHttpServer())
         .post(`/api/group/${group.id}/language`)
         .set("Cookie", cookies)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(201);
 
       await request(app.getHttpServer())
@@ -720,7 +720,7 @@ describe("groupController (e2e)", () => {
         .send({
           name: "Programiści",
           characteristic: "Osoby, które piszą kod",
-          language: SUPPORTED_LANGUAGES.PL,
+          language: SUPPORTED_LANGUAGES.FA,
         })
         .expect(200);
 
@@ -730,7 +730,7 @@ describe("groupController (e2e)", () => {
       const listResponse = await request(app.getHttpServer())
         .get("/api/group/all")
         .set("Cookie", cookies)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
       expect(listResponse.body.data[0].name).toBe("Programiści");
       expect(listResponse.body.data[0].characteristic).toBe("Osoby, które piszą kod");
@@ -738,21 +738,21 @@ describe("groupController (e2e)", () => {
       const detailResponse = await request(app.getHttpServer())
         .get(`/api/group/${group.id}`)
         .set("Cookie", cookies)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
       expect(detailResponse.body.data.name).toBe("Programiści");
 
       const userGroupsResponse = await request(app.getHttpServer())
         .get(`/api/group/user/${user.id}`)
         .set("Cookie", cookies)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
       expect(userGroupsResponse.body.data[0].name).toBe("Programiści");
 
       const groupsByCourseResponse = await request(app.getHttpServer())
         .get(`/api/group/by-course/${course.id}`)
         .set("Cookie", cookies)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
       expect(groupsByCourseResponse.body.data[0].name).toBe("Programiści");
     });
@@ -768,22 +768,22 @@ describe("groupController (e2e)", () => {
       await request(app.getHttpServer())
         .post(`/api/group/${group.id}/language`)
         .set("Cookie", cookies)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(201);
 
       await request(app.getHttpServer())
         .patch(`/api/group/${group.id}`)
         .set("Cookie", cookies)
-        .send({ name: "Programiści", language: SUPPORTED_LANGUAGES.PL })
+        .send({ name: "Programiści", language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
 
       const baseLanguageResponse = await request(app.getHttpServer())
         .patch(`/api/group/${group.id}/base-language`)
         .set("Cookie", cookies)
-        .send({ baseLanguage: SUPPORTED_LANGUAGES.PL })
+        .send({ baseLanguage: SUPPORTED_LANGUAGES.FA })
         .expect(200);
 
-      expect(baseLanguageResponse.body.data.baseLanguage).toBe(SUPPORTED_LANGUAGES.PL);
+      expect(baseLanguageResponse.body.data.baseLanguage).toBe(SUPPORTED_LANGUAGES.FA);
 
       const deleteLanguageResponse = await request(app.getHttpServer())
         .delete(`/api/group/${group.id}/language`)
@@ -791,7 +791,7 @@ describe("groupController (e2e)", () => {
         .query({ language: SUPPORTED_LANGUAGES.EN })
         .expect(200);
 
-      expect(deleteLanguageResponse.body.data.availableLocales).toEqual([SUPPORTED_LANGUAGES.PL]);
+      expect(deleteLanguageResponse.body.data.availableLocales).toEqual([SUPPORTED_LANGUAGES.FA]);
       expect(deleteLanguageResponse.body.data.name).toBe("Programiści");
     });
 

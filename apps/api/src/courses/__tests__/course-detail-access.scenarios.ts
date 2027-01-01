@@ -448,7 +448,7 @@ export type CategoryTranslation =
 
 export const LOCALIZED_CATEGORY_TITLES = {
   [SUPPORTED_LANGUAGES.EN]: "Details category",
-  [SUPPORTED_LANGUAGES.LT]: "Detali kategorija",
+  [SUPPORTED_LANGUAGES.FA]: "دسته‌بندی جزئیات",
 };
 
 export const CATEGORY_LANGUAGE_CASES: Array<{
@@ -458,17 +458,17 @@ export const CATEGORY_LANGUAGE_CASES: Array<{
 }> = [
   {
     viewer: COURSE_VIEWERS.ADMIN,
-    language: SUPPORTED_LANGUAGES.LT,
+    language: SUPPORTED_LANGUAGES.FA,
     categoryTranslation: CATEGORY_TRANSLATIONS.REQUESTED_LANGUAGE,
   },
   {
     viewer: COURSE_VIEWERS.ADMIN,
-    language: SUPPORTED_LANGUAGES.DE,
+    language: SUPPORTED_LANGUAGES.EN,
     categoryTranslation: CATEGORY_TRANSLATIONS.BASE_LANGUAGE_FALLBACK,
   },
   {
     viewer: COURSE_VIEWERS.STUDENT,
-    language: SUPPORTED_LANGUAGES.DE,
+    language: SUPPORTED_LANGUAGES.EN,
     categoryTranslation: CATEGORY_TRANSLATIONS.BASE_LANGUAGE_FALLBACK,
   },
 ];
@@ -483,7 +483,7 @@ export const COURSE_OVERVIEW = {
 
 export const LOCALIZED_LEARNING_OUTCOMES = {
   [SUPPORTED_LANGUAGES.EN]: ["English outcome"],
-  [SUPPORTED_LANGUAGES.PL]: ["Polski efekt"],
+  [SUPPORTED_LANGUAGES.FA]: ["نتیجه فارسی"],
 };
 
 export const SLUG_TITLE_CASES: Array<{ titleKind: string; title: string; slugText: string }> = [

@@ -28,7 +28,7 @@ describe("AiMentorConfigurationGenerationService", () => {
     const configurationService = {
       prepareGenerationAuthoringContext: jest.fn().mockResolvedValue({
         courseId,
-        baseLanguage: SUPPORTED_LANGUAGES.PL,
+        baseLanguage: SUPPORTED_LANGUAGES.FA,
       }),
     };
     const workflowService = { run: jest.fn() };
@@ -59,7 +59,7 @@ describe("AiMentorConfigurationGenerationService", () => {
     expect(prepared.workflowInput).toMatchObject({
       mode: "create",
       configurationType: AI_MENTOR_TYPE.TEACHER,
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     });
   });
 

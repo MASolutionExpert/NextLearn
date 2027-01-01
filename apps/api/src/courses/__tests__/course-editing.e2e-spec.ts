@@ -374,20 +374,20 @@ describe("Course editing (e2e)", () => {
       const course = await arrangeCourse({
         authorId: admin.id,
         title: "English title",
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.DE],
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
       });
 
       await request(app.getHttpServer())
         .patch(`/api/course/${course.id}`)
         .set("x-playwright-test", "true")
         .set("Cookie", cookie)
-        .send({ language: SUPPORTED_LANGUAGES.DE, title: "Deutscher Titel" })
+        .send({ language: SUPPORTED_LANGUAGES.FA, title: "Deutscher Titel" })
         .expect(200);
 
       expect(await findCourse(course.id)).toMatchObject({
         title: {
           [SUPPORTED_LANGUAGES.EN]: "English title",
-          [SUPPORTED_LANGUAGES.DE]: "Deutscher Titel",
+          [SUPPORTED_LANGUAGES.FA]: "Deutscher Titel",
         },
       });
     });
@@ -414,7 +414,7 @@ describe("Course editing (e2e)", () => {
         .patch(`/api/course/${course.id}`)
         .set("x-playwright-test", "true")
         .set("Cookie", cookie)
-        .send({ language: SUPPORTED_LANGUAGES.DE, title: "Deutscher Titel" })
+        .send({ language: SUPPORTED_LANGUAGES.FA, title: "Deutscher Titel" })
         .expect(400);
 
       expect(response.body.message).toBe("adminCourseView.toast.languageNotSupported");
@@ -428,7 +428,7 @@ describe("Course editing (e2e)", () => {
         .patch(`/api/course/${course.id}`)
         .set("x-playwright-test", "true")
         .set("Cookie", cookie)
-        .send({ language: SUPPORTED_LANGUAGES.DE, showAuthorSection: false })
+        .send({ language: SUPPORTED_LANGUAGES.FA, showAuthorSection: false })
         .expect(200);
 
       expect(await findCourse(course.id)).toMatchObject({ showAuthorSection: false });
@@ -678,13 +678,13 @@ describe("Course editing (e2e)", () => {
 
       it("leaves the Stripe product alone when a translation changes", async () => {
         const { course, cookie } = await arrangeStripeCourse({
-          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.DE],
+          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
         });
 
         await request(app.getHttpServer())
           .patch(`/api/course/${course.id}`)
           .set("Cookie", cookie)
-          .send({ language: SUPPORTED_LANGUAGES.DE, title: "Deutscher Titel" })
+          .send({ language: SUPPORTED_LANGUAGES.FA, title: "Deutscher Titel" })
           .expect(200);
 
         expect(stripeServiceMock.updateProduct).not.toHaveBeenCalled();
@@ -770,17 +770,17 @@ describe("Course editing (e2e)", () => {
         .set("Cookie", cookie)
         .send({
           ...draft,
-          language: SUPPORTED_LANGUAGES.DE,
+          language: SUPPORTED_LANGUAGES.FA,
           learningOutcomes: ["Lernziel"],
         })
         .expect(201);
 
       expect(await findCourse(response.body.data.id)).toMatchObject({
-        title: { [SUPPORTED_LANGUAGES.DE]: "New course" },
-        description: { [SUPPORTED_LANGUAGES.DE]: "New course description" },
-        learningOutcomes: { [SUPPORTED_LANGUAGES.DE]: ["Lernziel"] },
-        baseLanguage: SUPPORTED_LANGUAGES.DE,
-        availableLocales: [SUPPORTED_LANGUAGES.DE],
+        title: { [SUPPORTED_LANGUAGES.FA]: "New course" },
+        description: { [SUPPORTED_LANGUAGES.FA]: "New course description" },
+        learningOutcomes: { [SUPPORTED_LANGUAGES.FA]: ["Lernziel"] },
+        baseLanguage: SUPPORTED_LANGUAGES.FA,
+        availableLocales: [SUPPORTED_LANGUAGES.FA],
         authorId: admin.id,
         priceInCents: 1500,
         currency: DEFAULT_E2E_GLOBAL_SETTINGS.defaultCourseCurrency,

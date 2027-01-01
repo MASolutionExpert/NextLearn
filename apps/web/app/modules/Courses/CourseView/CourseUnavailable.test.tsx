@@ -4,19 +4,19 @@ import { I18nextProvider } from "react-i18next";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import pl from "~/locales/pl/translation.json";
+import en from "~/locales/en/translation.json";
 
 import CourseUnavailable from "./CourseUnavailable";
 import { COURSE_UNAVAILABLE_REASONS } from "./CourseView.constants";
 
-const path = "/course/introduction?language=pl#overview";
+const path = "/course/introduction?language=en#overview";
 
 async function renderUnavailable(
   reason: "requiresAuthentication" | "notFound",
   canAccessCourseList = false,
 ) {
   const i18n = createInstance();
-  await i18n.init({ lng: "pl", resources: { pl: { translation: pl } } });
+  await i18n.init({ lng: "en", resources: { en: { translation: en } } });
   return render(
     <I18nextProvider i18n={i18n}>
       <MemoryRouter
@@ -34,9 +34,9 @@ describe("CourseUnavailable", () => {
       COURSE_UNAVAILABLE_REASONS.REQUIRES_AUTHENTICATION,
     );
     expect(
-      screen.getByRole("heading", { name: "Zaloguj się, aby przejść do kursu" }),
+      screen.getByRole("heading", { name: "Sign in to access the course" }),
     ).toBeVisible();
-    expect(screen.getByRole("link", { name: "Przejdź do logowania" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Go to login" })).toHaveAttribute(
       "href",
       `/auth/login?returnTo=${encodeURIComponent(path)}`,
     );
@@ -47,7 +47,7 @@ describe("CourseUnavailable", () => {
     "keeps not-found navigation unchanged (course list: %s)",
     async (canAccessCourseList) => {
       await renderUnavailable(COURSE_UNAVAILABLE_REASONS.NOT_FOUND, canAccessCourseList);
-      expect(screen.getByRole("heading", { name: "Nie znaleziono kursu" })).toBeVisible();
+      expect(screen.getByRole("heading", { name: "Course not found" })).toBeVisible();
       expect(screen.getByRole("link")).toHaveAttribute(
         "href",
         canAccessCourseList ? "/courses" : "/dashboard",

@@ -47,7 +47,7 @@ describe("AiMentorLessonTranslationService", () => {
 
     const result = await service.getMissingTranslations(
       courseId,
-      SUPPORTED_LANGUAGES.PL,
+      SUPPORTED_LANGUAGES.FA,
       SUPPORTED_LANGUAGES.EN,
     );
 
@@ -78,7 +78,7 @@ describe("AiMentorLessonTranslationService", () => {
         openingInstruction: null,
         additionalInstructions: {
           en: "Act as a customer.",
-          pl: "Odegraj rolę klienta.",
+          fa: "Odegraj rolę klienta.",
         },
         teacherConfigurationId: null,
         taskGoal: null,
@@ -98,7 +98,7 @@ describe("AiMentorLessonTranslationService", () => {
     ]);
 
     await expect(
-      service.getMissingTranslations(courseId, SUPPORTED_LANGUAGES.PL, SUPPORTED_LANGUAGES.EN),
+      service.getMissingTranslations(courseId, SUPPORTED_LANGUAGES.FA, SUPPORTED_LANGUAGES.EN),
     ).resolves.toEqual([]);
   });
 });

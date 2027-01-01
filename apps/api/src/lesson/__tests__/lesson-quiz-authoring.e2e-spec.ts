@@ -162,7 +162,7 @@ describe("Quiz lesson authoring (e2e)", () => {
         const secondBlankId = randomUUID();
         const lesson = await arrangeAuthoredQuiz({
           title: "Drag-and-drop placement regression",
-          baseLanguage: SUPPORTED_LANGUAGES.PL,
+          baseLanguage: SUPPORTED_LANGUAGES.FA,
           questions: [
             {
               type: ASSESSMENT_QUESTION_TYPES.FILL_IN_THE_BLANKS_DND,
@@ -176,7 +176,7 @@ describe("Quiz lesson authoring (e2e)", () => {
             },
           ],
         });
-        const definition = await readQuizDefinition(lesson.id, SUPPORTED_LANGUAGES.PL);
+        const definition = await readQuizDefinition(lesson.id, SUPPORTED_LANGUAGES.FA);
         const question = requirePresent(definition?.questions[0], "drag-and-drop question");
         const dragOptionIdFor = (label: string) =>
           requirePresent(
@@ -188,7 +188,7 @@ describe("Quiz lesson authoring (e2e)", () => {
           quizRuntimeService.submitQuiz(
             {
               lessonId: lesson.id,
-              language: SUPPORTED_LANGUAGES.PL,
+              language: SUPPORTED_LANGUAGES.FA,
               questionsAnswers: [
                 {
                   questionId: question.id,
@@ -221,7 +221,7 @@ describe("Quiz lesson authoring (e2e)", () => {
         const feedback = await runInTenant(() =>
           quizRuntimeService.getQuizForDelivery(
             lesson.id,
-            SUPPORTED_LANGUAGES.PL,
+            SUPPORTED_LANGUAGES.FA,
             learner.id,
             true,
           ),
@@ -427,7 +427,7 @@ describe("Quiz lesson authoring (e2e)", () => {
     const arrangeTranslatedCapitalsQuiz = async () => {
       const lesson = await arrangeAuthoredQuiz({
         title: "Capital cities",
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
         questions: [
           {
             type: ASSESSMENT_QUESTION_TYPES.SINGLE_CHOICE,
@@ -442,7 +442,7 @@ describe("Quiz lesson authoring (e2e)", () => {
       const englishQuestion = await readFirstLegacyQuestion(lesson.id, SUPPORTED_LANGUAGES.EN);
 
       await saveQuiz(lesson.id, {
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         title: "Stolice",
         questions: [
           {
@@ -457,10 +457,10 @@ describe("Quiz lesson authoring (e2e)", () => {
         ],
       });
 
-      const polishQuestion = await readFirstLegacyQuestion(lesson.id, SUPPORTED_LANGUAGES.PL);
+      const polishQuestion = await readFirstLegacyQuestion(lesson.id, SUPPORTED_LANGUAGES.FA);
       const polishSubmission = {
         lessonId: lesson.id,
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         questionsAnswers: [
           {
             questionId: requirePresent(polishQuestion.id, "question id"),
@@ -472,11 +472,11 @@ describe("Quiz lesson authoring (e2e)", () => {
       return { lesson, englishQuestion, polishQuestion, polishSubmission };
     };
 
-    it("keeps each language's text and falls back to the base language", async () => {
+    it("keeps translated and base text separate", async () => {
       const { lesson, englishQuestion } = await arrangeTranslatedCapitalsQuiz();
 
-      const polish = await readLegacyQuiz(lesson.id, SUPPORTED_LANGUAGES.PL);
-      const german = await readLegacyQuiz(lesson.id, SUPPORTED_LANGUAGES.DE);
+      const polish = await readLegacyQuiz(lesson.id, SUPPORTED_LANGUAGES.FA);
+      const baseQuiz = await readLegacyQuiz(lesson.id, SUPPORTED_LANGUAGES.EN);
 
       expect(englishQuestion.solutionExplanation).toBe("Warsaw");
       expect(polish).toMatchObject({
@@ -485,7 +485,7 @@ describe("Quiz lesson authoring (e2e)", () => {
           { id: englishQuestion.id, title: "Stolica Polski?", solutionExplanation: "Warszawa" },
         ],
       });
-      expect(german).toMatchObject({
+      expect(baseQuiz).toMatchObject({
         title: "Capital cities",
         questions: [{ solutionExplanation: "Warsaw" }],
       });
@@ -495,13 +495,13 @@ describe("Quiz lesson authoring (e2e)", () => {
       const learner = await helpers.arrangeUser(SYSTEM_ROLE_SLUGS.STUDENT);
       const { lesson, polishSubmission } = await arrangeTranslatedCapitalsQuiz();
       const beforeAttempt = await runInTenant(() =>
-        quizRuntimeService.getQuizForDelivery(lesson.id, SUPPORTED_LANGUAGES.PL, learner.id),
+        quizRuntimeService.getQuizForDelivery(lesson.id, SUPPORTED_LANGUAGES.FA, learner.id),
       );
       const attempt = await runInTenant(() =>
         quizRuntimeService.submitQuiz(polishSubmission, learner.id),
       );
       const afterAttempt = await runInTenant(() =>
-        quizRuntimeService.getQuizForDelivery(lesson.id, SUPPORTED_LANGUAGES.PL, learner.id, true),
+        quizRuntimeService.getQuizForDelivery(lesson.id, SUPPORTED_LANGUAGES.FA, learner.id, true),
       );
 
       expect(beforeAttempt.questions[0].solutionExplanation).toBeNull();
@@ -549,12 +549,12 @@ describe("Quiz lesson authoring (e2e)", () => {
       await runInTenant(() => quizRuntimeService.submitQuiz(polishSubmission, learner.id));
 
       await saveQuiz(lesson.id, {
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         questions: [{ ...polishQuestion, title: "Wybierz stolicę Polski" }],
       });
-      const updatedQuestion = await readFirstLegacyQuestion(lesson.id, SUPPORTED_LANGUAGES.PL);
+      const updatedQuestion = await readFirstLegacyQuestion(lesson.id, SUPPORTED_LANGUAGES.FA);
       const feedback = await runInTenant(() =>
-        quizRuntimeService.getQuizForDelivery(lesson.id, SUPPORTED_LANGUAGES.PL, learner.id, true),
+        quizRuntimeService.getQuizForDelivery(lesson.id, SUPPORTED_LANGUAGES.FA, learner.id, true),
       );
 
       expect(updatedQuestion.options?.map(({ id }) => id)).toEqual(
@@ -566,7 +566,7 @@ describe("Quiz lesson authoring (e2e)", () => {
     it("keeps translated feedback messages on their band when the base language edits bands", async () => {
       const lesson = await arrangeAuthoredQuiz({
         title: "Feedback bands",
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
         feedbackRanges: BASE_FEEDBACK_RANGES,
         questions: [
           {
@@ -589,7 +589,7 @@ describe("Quiz lesson authoring (e2e)", () => {
       ]);
 
       await saveQuiz(lesson.id, {
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         feedbackRanges: [
           { ...low, message: "Nisko" },
           { ...high, message: "Wysoko" },
@@ -598,7 +598,7 @@ describe("Quiz lesson authoring (e2e)", () => {
 
       await expect(
         saveQuiz(lesson.id, {
-          language: SUPPORTED_LANGUAGES.PL,
+          language: SUPPORTED_LANGUAGES.FA,
           feedbackRanges: [
             { ...low, maxPercent: 59, message: "Nisko" },
             { ...high, minPercent: 60, message: "Wysoko" },
@@ -614,7 +614,7 @@ describe("Quiz lesson authoring (e2e)", () => {
           { ...high, minPercent: 70 },
         ],
       });
-      const withMiddleBand = await readRanges(SUPPORTED_LANGUAGES.PL);
+      const withMiddleBand = await readRanges(SUPPORTED_LANGUAGES.FA);
 
       expect(withMiddleBand).toMatchObject([
         { id: low.id, minPercent: 0, message: "Nisko" },
@@ -631,7 +631,7 @@ describe("Quiz lesson authoring (e2e)", () => {
         ],
       });
 
-      expect(await readRanges(SUPPORTED_LANGUAGES.PL)).toMatchObject([
+      expect(await readRanges(SUPPORTED_LANGUAGES.FA)).toMatchObject([
         { id: high.id, minPercent: 0, maxPercent: 49, message: "Wysoko" },
         { id: low.id, minPercent: 50, maxPercent: 100, message: "Nisko" },
       ]);

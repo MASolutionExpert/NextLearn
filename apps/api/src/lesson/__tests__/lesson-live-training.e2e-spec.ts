@@ -206,19 +206,19 @@ describe("Live training lessons (e2e)", () => {
           return {
             actor: admin,
             chapterId,
-            body: { language: SUPPORTED_LANGUAGES.PL, liveTraining: buildLiveTraining() },
+            body: { language: SUPPORTED_LANGUAGES.FA, liveTraining: buildLiveTraining() },
           };
         })
         .with(LIVE_LESSON_CREATION_REJECTIONS.TRANSLATION_LANGUAGE, async () => {
           const admin = await helpers.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.ADMIN);
           const { chapterId } = await helpers.arrangeAuthoredChapter(admin, {
-            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
           });
 
           return {
             actor: admin,
             chapterId,
-            body: { language: SUPPORTED_LANGUAGES.PL, liveTraining: buildLiveTraining() },
+            body: { language: SUPPORTED_LANGUAGES.FA, liveTraining: buildLiveTraining() },
           };
         })
         .with(LIVE_LESSON_CREATION_REJECTIONS.MISSING_CREATE_PERMISSION, async () => {
@@ -266,7 +266,7 @@ describe("Live training lessons (e2e)", () => {
     const arrangeBaseLanguageLiveLesson = async () => {
       const admin = await helpers.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.ADMIN);
       const { chapterId } = await helpers.arrangeAuthoredChapter(admin, {
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
       });
       const created = await createLiveLesson(admin, {
         title: LIVE_LESSON_TITLE,
@@ -289,17 +289,17 @@ describe("Live training lessons (e2e)", () => {
 
       const response = await attachLiveTraining(admin, lessonId, {
         title: TRANSLATED_LIVE_LESSON_TITLE,
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         liveTraining: buildLiveTraining(),
       }).expect(200);
 
       expect(await findLessonLiveTrainings(lessonId)).toEqual([
         { liveTrainingId: baseLiveTrainingId, language: SUPPORTED_LANGUAGES.EN },
-        { liveTrainingId: response.body.data.liveTrainingId, language: SUPPORTED_LANGUAGES.PL },
+        { liveTrainingId: response.body.data.liveTrainingId, language: SUPPORTED_LANGUAGES.FA },
       ]);
       expect(await helpers.findChapterLessons(chapterId)).toEqual([
         expect.objectContaining({
-          title: { en: LIVE_LESSON_TITLE, pl: TRANSLATED_LIVE_LESSON_TITLE },
+          title: { en: LIVE_LESSON_TITLE, fa: TRANSLATED_LIVE_LESSON_TITLE },
         }),
       ]);
     });
@@ -321,18 +321,18 @@ describe("Live training lessons (e2e)", () => {
         .with(LIVE_LESSON_ATTACHMENT_REJECTIONS.MISSING_BASE_ASSIGNMENT, async () => {
           const admin = await helpers.arrangeSignedInUser(SYSTEM_ROLE_SLUGS.ADMIN);
           const { chapterId } = await helpers.arrangeAuthoredChapter(admin, {
-            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
           });
           const lesson = await helpers.arrangeLesson(chapterId, {
             type: LESSON_TYPES.LIVE_TRAINING,
           });
 
-          return { admin, lessonId: lesson.id, language: SUPPORTED_LANGUAGES.PL };
+          return { admin, lessonId: lesson.id, language: SUPPORTED_LANGUAGES.FA };
         })
         .with(LIVE_LESSON_ATTACHMENT_REJECTIONS.UNSUPPORTED_LANGUAGE, async () => {
           const { admin, lessonId } = await arrangeBaseLanguageLiveLesson();
 
-          return { admin, lessonId, language: SUPPORTED_LANGUAGES.DE };
+          return { admin, lessonId, language: "de" };
         })
         .exhaustive();
 

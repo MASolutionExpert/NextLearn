@@ -12,23 +12,10 @@ export const adminNewUserAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "اطلاع رسانی کاربر جدید",
     [SUPPORTED_LANGUAGES.EN]: "New user notification",
-    [SUPPORTED_LANGUAGES.PL]: "Powiadomienie o nowym użytkowniku",
-    [SUPPORTED_LANGUAGES.DE]: "Benachrichtigung über neue Benutzer",
-    [SUPPORTED_LANGUAGES.FR]: "Notification de nouvel utilisateur",
-    [SUPPORTED_LANGUAGES.ES]: "Notificación de nuevo usuario",
-    [SUPPORTED_LANGUAGES.CS]: "Oznámení o novém uživateli",
-    [SUPPORTED_LANGUAGES.LT]: "Pranešimas apie naują naudotoją",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "وقتی یک کاربر جدید ثبت نام می کند به مدیران مراجعه کنید.",
     [SUPPORTED_LANGUAGES.EN]: "Sent to administrators when a new user registers.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane do administratorów, gdy zarejestruje się nowy użytkownik.",
-    [SUPPORTED_LANGUAGES.DE]:
-      "Wird an Administratoren gesendet, wenn sich ein neuer Benutzer registriert.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée aux administrateurs lorsqu’un nouvel utilisateur s’inscrit.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía a los administradores cuando se registra un nuevo usuario.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se správcům, když se zaregistruje nový uživatel.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama administratoriams, kai užsiregistruoja naujas naudotojas.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.ADMIN_NEW_USER,
   mappings: {

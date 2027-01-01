@@ -1,4 +1,4 @@
-import { Body, Container, Font, Head, Html, Img, Section } from "@react-email/components";
+import { Body, Container, Head, Html, Img, Section } from "@react-email/components";
 
 import { getEmailCardBackground } from "@repo/shared";
 
@@ -43,26 +43,9 @@ export const EmailLayout = ({
         `}</style>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="x-apple-disable-message-reformatting" />
-        <Font
-          fontFamily="all-round-gothic"
-          fallbackFontFamily="Arial"
-          fontWeight={600}
-          webFont={{
-            url: "https://use.typekit.net/af/964f70/00000000000000007735c47d/31/l?subset_id=2&fvd=n6&v=3",
-            format: "woff2",
-          }}
-        />
-        <Font
-          fontFamily="Open Sans"
-          fallbackFontFamily="Arial"
-          webFont={{
-            url: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap",
-            format: "woff2",
-          }}
-        />
       </Head>
       <Body
-        style={{ ...styles.body, fontFamily: '"Open Sans", Arial, sans-serif', color: "#222222" }}
+        style={{ ...styles.body, fontFamily: 'Arial, sans-serif', color: "#222222" }}
       >
         <table
           role="presentation"

@@ -226,7 +226,7 @@ describe("AiController (e2e)", () => {
         .set({
           additionalInstructions: setJsonbField(
             aiMentorConfigurations.additionalInstructions,
-            SUPPORTED_LANGUAGES.PL,
+            SUPPORTED_LANGUAGES.FA,
             "Polish mentor instructions",
           ),
         })
@@ -234,7 +234,7 @@ describe("AiController (e2e)", () => {
       await db
         .update(aiMentorLessons)
         .set({
-          name: setJsonbField(aiMentorLessons.name, SUPPORTED_LANGUAGES.PL, "Polish mentor"),
+          name: setJsonbField(aiMentorLessons.name, SUPPORTED_LANGUAGES.FA, "Polish mentor"),
         })
         .where(eq(aiMentorLessons.id, aiMentorLessonId));
     };
@@ -255,8 +255,7 @@ describe("AiController (e2e)", () => {
         .set({
           availableLocales: [
             SUPPORTED_LANGUAGES.EN,
-            SUPPORTED_LANGUAGES.PL,
-            SUPPORTED_LANGUAGES.DE,
+            SUPPORTED_LANGUAGES.FA,
           ],
           baseLanguage: SUPPORTED_LANGUAGES.EN,
         })
@@ -267,16 +266,16 @@ describe("AiController (e2e)", () => {
         userId: threadOwner.id,
         aiMentorLessonId: aiMentorLesson.id,
         status: THREAD_STATUS.ACTIVE,
-        userLanguage: SUPPORTED_LANGUAGES.PL,
+        userLanguage: SUPPORTED_LANGUAGES.FA,
       });
 
       const polishLesson = await aiRepository.findMentorLessonByThreadId(
         thread.id,
-        SUPPORTED_LANGUAGES.PL,
+        SUPPORTED_LANGUAGES.FA,
       );
       const fallbackLesson = await aiRepository.findMentorLessonByThreadId(
         thread.id,
-        SUPPORTED_LANGUAGES.DE,
+        SUPPORTED_LANGUAGES.EN,
       );
 
       expect(polishLesson.additionalInstructions).toBe("Polish mentor instructions");

@@ -311,13 +311,13 @@ async function createDeadlineGroups(
     .values(
       deadlineGroupsData.map((groupData, index) => {
         if (process.env.SELF_ONBOARDING_DEMO === "1") {
-          const polishName = index === 0 ? "Akademia zespołu" : "Zespół analityczny";
-          const polishDescription =
-            "Uczestnicy rozwijający umiejętności w ramach wspólnego planu nauki.";
+          const persianName = index === 0 ? "آکادمی تیم" : "تیم تحلیل";
+          const persianDescription =
+            "اعضای تیم در یک برنامه آموزشی مشترک مهارت‌های خود را توسعه می‌دهند.";
           return {
-            name: sql`json_build_object('en', ${groupData.name}::text, 'pl', ${polishName}::text)`,
-            characteristic: sql`json_build_object('en', ${groupData.characteristic}::text, 'pl', ${polishDescription}::text)`,
-            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+            name: sql`json_build_object('en', ${groupData.name}::text, 'fa', ${persianName}::text)`,
+            characteristic: sql`json_build_object('en', ${groupData.characteristic}::text, 'fa', ${persianDescription}::text)`,
+            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
             tenantId,
           };
         }

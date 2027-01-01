@@ -49,10 +49,8 @@ export type StreamProtocol<TStartContext = void, TStopContext = void> = {
   lifecycleEvents?: AudioStreamLifecycleEvents;
 };
 
-const VAD_WEB_VERSION = "0.0.30";
-const ONNX_RUNTIME_WEB_VERSION = "1.24.3";
-const VAD_ASSET_BASE_PATH = `https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@${VAD_WEB_VERSION}/dist/`;
-const ONNX_WASM_BASE_PATH = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ONNX_RUNTIME_WEB_VERSION}/dist/`;
+const VAD_ASSET_BASE_PATH = "/voice/vad-0.0.30/";
+const ONNX_WASM_BASE_PATH = "/voice/ort-1.24.3/";
 const VAD_CONFIG = {
   positiveSpeechThreshold: 0.42,
   negativeSpeechThreshold: 0.24,

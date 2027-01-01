@@ -132,9 +132,9 @@ describe("Authenticated public product guidance tools", () => {
     );
     const readResult = await registerTool.mock.calls[1][2]({
       key: tutorial.key,
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     });
-    expect(f.getTutorial).toHaveBeenCalledWith(tutorial.key, { language: SUPPORTED_LANGUAGES.PL });
+    expect(f.getTutorial).toHaveBeenCalledWith(tutorial.key, { language: SUPPORTED_LANGUAGES.FA });
     expect(readResult.structuredContent.tutorial.chapters[0]).toEqual(
       expect.objectContaining({
         url: `${origin}/helpdesk/tutorials/course-authoring.edit?chapter=add-lesson`,

@@ -114,7 +114,7 @@ describe("Announcement listings (e2e)", () => {
           {
             title,
             content,
-            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+            availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
             createdAt: new Date(Date.now() - hoursAgo * HOUR_MS).toISOString(),
           },
         );
@@ -206,12 +206,12 @@ describe("Announcement listings (e2e)", () => {
           buildAnnouncementBody({
             translations: [
               announcementTranslation(SUPPORTED_LANGUAGES.EN, "English title"),
-              announcementTranslation(SUPPORTED_LANGUAGES.PL, "Polski tytul"),
+              announcementTranslation(SUPPORTED_LANGUAGES.FA, "Polski tytul"),
             ],
           }),
         );
 
-        const listing = await fetchListing(endpoint, reader, { language: SUPPORTED_LANGUAGES.PL });
+        const listing = await fetchListing(endpoint, reader, { language: SUPPORTED_LANGUAGES.FA });
 
         expect(listing.data).toEqual(
           expect.arrayContaining([

@@ -1,4 +1,4 @@
-import { Faker, fa, en, pl, de, fr, es, cs_CZ, base } from "@faker-js/faker";
+import { Faker, fa, en, base } from "@faker-js/faker";
 import {
   SUPPORTED_LANGUAGES,
   AUTOMATION_PLACEHOLDER_TYPES,
@@ -12,24 +12,12 @@ import { AUTOMATION_EVENT_CATALOG } from "src/automations/catalog/automation-eve
 
 const PREVIEW_LOCALES: Record<SupportedLanguages, typeof en> = {
   en,
-  pl,
-  de,
-  fr,
   fa,
-  es,
-  cs: cs_CZ,
-  lt: en,
 };
 
 const PREVIEW_TEXT: Record<SupportedLanguages, { course: string; example: string }> = {
   fa: { course: "اصول رهبری", example: "مثال" },
   en: { course: "Leadership essentials", example: "Example" },
-  pl: { course: "Podstawy przywództwa", example: "Przykład" },
-  de: { course: "Grundlagen der Führung", example: "Beispiel" },
-  fr: { course: "Les bases du leadership", example: "Exemple" },
-  es: { course: "Fundamentos del liderazgo", example: "Ejemplo" },
-  cs: { course: "Základy vedení", example: "Příklad" },
-  lt: { course: "Lyderystės pagrindai", example: "Pavyzdys" },
 };
 
 export function generateEmailPreviewRecipient(
@@ -97,15 +85,8 @@ function generateEmailPreviewIdentity(language: SupportedLanguages) {
   const faker = createEmailPreviewFaker(language);
   const sex = faker.person.sexType();
 
-  const firstName =
-    language === SUPPORTED_LANGUAGES.LT
-      ? faker.helpers.arrayElement(["Jonas", "Mantas", "Tomas"])
-      : faker.person.firstName(sex);
-
-  const lastName =
-    language === SUPPORTED_LANGUAGES.LT
-      ? faker.helpers.arrayElement(["Kazlauskas", "Jankauskas", "Petrauskas"])
-      : faker.person.lastName(sex);
+  const firstName = faker.person.firstName(sex);
+  const lastName = faker.person.lastName(sex);
 
   return {
     firstName,

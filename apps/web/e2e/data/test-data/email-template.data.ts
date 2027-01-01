@@ -11,7 +11,7 @@ export const EMAIL_TEMPLATE_DATA = {
   body: "Start learning today",
   variable: "course_name",
   english: SUPPORTED_LANGUAGES.EN,
-  polish: SUPPORTED_LANGUAGES.PL,
+  persian: SUPPORTED_LANGUAGES.FA,
 } as const;
 
 export const emailTemplateDocument = (

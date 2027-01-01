@@ -92,12 +92,12 @@ test("student sees announcement content in the current UI language", async ({
         title: `localized-en-${suffix}`,
         content: `localized-content-en-${suffix}`,
       },
-      { language: SUPPORTED_LANGUAGES.DE, title: germanTitle, content: germanContent },
+      { language: SUPPORTED_LANGUAGES.FA, title: germanTitle, content: germanContent },
     ],
   });
 
   await student.apiClient.api.settingsControllerUpdateUserSettings({
-    language: SUPPORTED_LANGUAGES.DE,
+    language: SUPPORTED_LANGUAGES.FA,
   });
   await student.page.goto(`${workspace.origin}/notifications`);
 

@@ -98,7 +98,7 @@ describe("AI Judge configuration generation schemas", () => {
         lessonContext,
         mode: "create",
         brief: "Assess objection handling.",
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
       }),
     ).toBe(false);
   });

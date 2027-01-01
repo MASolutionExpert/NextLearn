@@ -32,6 +32,7 @@ export class CourseAuthoringDraftTransitionService {
       throw new ConflictException("courseAuthoring.errors.exportIdentityConflict");
     const client = await this.luma.getLumaClient();
     const session = await client.authoring.getSession({ sessionId: data.sessionId });
+    if (session.language !== "en") throw new ConflictException("courseAuthoring.errors.exportIdentityConflict");
     if (session.courseId !== nativeCourseId || session.sessionId !== data.sessionId)
       throw new ConflictException("courseAuthoring.errors.exportIdentityConflict");
     // Bind before access checks so later producer events stay routable; each event rechecks access.

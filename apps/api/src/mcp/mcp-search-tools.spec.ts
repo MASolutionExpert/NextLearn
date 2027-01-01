@@ -55,7 +55,7 @@ describe("MCP global search", () => {
   });
 
   it("requires a supported language and bounded query, rejecting additional arguments", () => {
-    const valid = { searchQuery: "onboarding", language: SUPPORTED_LANGUAGES.PL };
+    const valid = { searchQuery: "onboarding", language: SUPPORTED_LANGUAGES.FA };
     expect(Value.Check(globalSearchInputSchema, valid)).toBe(true);
     expect(
       Value.Check(globalSearchInputSchema, { ...valid, mode: GLOBAL_SEARCH_MODES.HYBRID }),
@@ -114,20 +114,20 @@ describe("MCP global search", () => {
     const [name, config, handler] = registerTool.mock.calls[0];
     expect(name).toBe("global_search");
     expect(config.annotations.readOnlyHint).toBe(true);
-    expect(await handler({ searchQuery: "onboarding", language: SUPPORTED_LANGUAGES.DE })).toEqual({
+    expect(await handler({ searchQuery: "onboarding", language: SUPPORTED_LANGUAGES.EN })).toEqual({
       content: [],
       structuredContent: shapeMcpSearchResults(result, context),
     });
     expect(run).toHaveBeenCalledWith(MCP_GLOBAL_SEARCH_PERMISSIONS, expect.any(Function));
-    expect(search).toHaveBeenCalledWith("onboarding", SUPPORTED_LANGUAGES.DE, user);
+    expect(search).toHaveBeenCalledWith("onboarding", SUPPORTED_LANGUAGES.EN, user);
     await handler({
       searchQuery: "onboarding",
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
       mode: GLOBAL_SEARCH_MODES.HYBRID,
     });
     expect(search).toHaveBeenLastCalledWith(
       "onboarding",
-      SUPPORTED_LANGUAGES.PL,
+      SUPPORTED_LANGUAGES.FA,
       user,
       GLOBAL_SEARCH_MODES.HYBRID,
     );
@@ -138,7 +138,7 @@ describe("MCP global search", () => {
       { ...context, searchOnly: true },
     );
     const searchHandler = registerTool.mock.calls[1][2];
-    await searchHandler({ searchQuery: "onboarding", language: SUPPORTED_LANGUAGES.DE });
+    await searchHandler({ searchQuery: "onboarding", language: SUPPORTED_LANGUAGES.EN });
     expect(run).toHaveBeenLastCalledWith(MCP_CONTENT_SEARCH_PERMISSIONS, expect.any(Function));
   });
   it("opts only explicit student lesson search into the protected retrieval path", async () => {

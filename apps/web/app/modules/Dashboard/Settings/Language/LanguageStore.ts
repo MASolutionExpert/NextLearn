@@ -39,6 +39,13 @@ export const useLanguageStore = create<LanguageStore>()(
     }),
     {
       name: "language-storage",
+      merge: (stored, current) => {
+        const value = (stored as { language?: string } | undefined)?.language;
+        return {
+          ...current,
+          language: value && isSupportedLanguage(value) ? value : current.language,
+        };
+      },
     },
   ),
 );

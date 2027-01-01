@@ -45,7 +45,7 @@ const context = {
   aiMentorLessonId,
   configurationId,
   baseLanguage: SUPPORTED_LANGUAGES.EN,
-  availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+  availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
 };
 
 const input = {
@@ -237,7 +237,7 @@ describe("AiJudgeConfigurationService", () => {
         configuration: {
           id: configurationId,
           aiMentorLessonId,
-          taskGoal: { en: "Explain the choice", pl: "Wyjaśnij wybór" },
+          taskGoal: { en: "Explain the choice", fa: "دلیل انتخاب را توضیح دهید" },
           passingThresholdPercent: 70,
           tenantId,
           createdAt: timestamp,
@@ -248,7 +248,7 @@ describe("AiJudgeConfigurationService", () => {
             id: criterionId,
             configurationId,
             maxScore: 5,
-            title: { en: "Contact selection", pl: "Dobór kontaktów" },
+            title: { en: "Contact selection", fa: "انتخاب مخاطبان" },
             expectedBehavior: { en: "Select three suitable contacts" },
             tenantId,
             createdAt: timestamp,
@@ -260,7 +260,7 @@ describe("AiJudgeConfigurationService", () => {
             id: guidanceId,
             criterionId,
             score: 5,
-            description: { en: "Fully meets the criterion", pl: "Pełne spełnienie" },
+            description: { en: "Fully meets the criterion", fa: "تحقق کامل معیار" },
             example: null,
             tenantId,
             createdAt: timestamp,
@@ -271,35 +271,35 @@ describe("AiJudgeConfigurationService", () => {
           {
             id: blockingErrorId,
             configurationId,
-            description: { en: "Invents facts", pl: "Zmyśla fakty" },
+            description: { en: "Invents facts", fa: "ساختن اطلاعات نادرست" },
             tenantId,
             createdAt: timestamp,
             updatedAt: timestamp,
           },
         ],
       },
-      SUPPORTED_LANGUAGES.PL,
+      SUPPORTED_LANGUAGES.FA,
     );
 
-    const result = await service.getConfiguration(lessonId, currentUser, SUPPORTED_LANGUAGES.PL);
+    const result = await service.getConfiguration(lessonId, currentUser, SUPPORTED_LANGUAGES.FA);
 
     expect(result).toMatchObject({
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
       hasMissingTranslations: true,
-      taskGoal: "Wyjaśnij wybór",
+      taskGoal: "دلیل انتخاب را توضیح دهید",
       totalMaxScore: 5,
       criteria: [
         {
-          title: "Dobór kontaktów",
+          title: "انتخاب مخاطبان",
           expectedBehavior: "",
-          scoreGuidance: [{ description: "Pełne spełnienie" }],
+          scoreGuidance: [{ description: "تحقق کامل معیار" }],
         },
       ],
-      blockingErrors: [{ description: "Zmyśla fakty" }],
+      blockingErrors: [{ description: "ساختن اطلاعات نادرست" }],
     });
     expect(translationService.hasMissingTranslations).toHaveBeenCalledWith(
       configurationId,
-      SUPPORTED_LANGUAGES.PL,
+      SUPPORTED_LANGUAGES.FA,
       SUPPORTED_LANGUAGES.EN,
     );
   });
@@ -384,10 +384,11 @@ describe("AiJudgeConfigurationService", () => {
   });
 
   it("rejects translation writes for a language unavailable in the course", async () => {
+    repository.findLessonContext.mockResolvedValue({ ...context, availableLocales: [SUPPORTED_LANGUAGES.EN] });
     await expect(
       service.updateTranslations(
         lessonId,
-        SUPPORTED_LANGUAGES.DE,
+        SUPPORTED_LANGUAGES.FA,
         { taskGoal: "Nicht verfügbar" },
         currentUser,
       ),
@@ -403,7 +404,7 @@ describe("AiJudgeConfigurationService", () => {
   });
 
   it("does not accept a language override in the canonical aggregate", () => {
-    expect(Value.Check(aiJudgeConfigurationInputSchema, { ...input, language: "pl" })).toBe(false);
+    expect(Value.Check(aiJudgeConfigurationInputSchema, { ...input, language: "fa" })).toBe(false);
   });
 
   it("accepts a canonical aggregate without scoring criteria", () => {

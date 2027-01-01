@@ -53,7 +53,7 @@ function mount() {
 describe("courses route without loaders", () => {
   beforeEach(() => {
     mocks.user = null;
-    mocks.userSettings.mockReset().mockReturnValue({ data: { language: SUPPORTED_LANGUAGES.PL } });
+    mocks.userSettings.mockReset().mockReturnValue({ data: { language: SUPPORTED_LANGUAGES.FA } });
     mocks.renderedLanguages = [];
     useLanguageStore.getState().setLanguage(SUPPORTED_LANGUAGES.EN);
   });
@@ -67,8 +67,8 @@ describe("courses route without loaders", () => {
   it("initializes the authenticated language before course queries mount", async () => {
     mocks.user = { permissions: [PERMISSIONS.COURSE_READ] };
     mount();
-    await screen.findByText("Courses pl");
-    expect(mocks.renderedLanguages).toEqual([SUPPORTED_LANGUAGES.PL]);
+    await screen.findByText("Courses fa");
+    expect(mocks.renderedLanguages).toEqual([SUPPORTED_LANGUAGES.FA]);
   });
 
   it("redirects users without course permission before course queries mount", async () => {

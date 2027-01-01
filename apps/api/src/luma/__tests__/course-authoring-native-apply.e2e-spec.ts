@@ -93,7 +93,7 @@ const enabled = Boolean(process.env.AUTHORING_TEST_DATABASE_URL);
       };
       const course = await createCourseFactory(db).create({
         authorId: user.id,
-        availableLocales: ["en", "pl"],
+        availableLocales: ["en", "fa"],
       });
       courseId = course.id;
       chapterId = (
@@ -375,7 +375,7 @@ const enabled = Boolean(process.env.AUTHORING_TEST_DATABASE_URL);
             .set({
               description: sql`jsonb_build_object(${
                 SUPPORTED_LANGUAGES.EN
-              }::text, ${original}::text, ${SUPPORTED_LANGUAGES.PL}::text, ${"Inny język"}::text)`,
+              }::text, ${original}::text, ${SUPPORTED_LANGUAGES.FA}::text, ${"زبان دیگر"}::text)`,
             })
             .where(eq(lessons.id, lessonId));
         }
@@ -546,7 +546,7 @@ const enabled = Boolean(process.env.AUTHORING_TEST_DATABASE_URL);
             ...afterSettings
           } = saved;
           expect(afterSettings).toEqual(beforeSettings);
-          if (shape !== "html") expect(saved.description?.pl).toBe("Inny język");
+          if (shape !== "html") expect(saved.description?.fa).toBe("زبان دیگر");
           expect(
             await db.select().from(resourceEntity).where(eq(resourceEntity.entityId, lessonId)),
           ).toHaveLength(1);

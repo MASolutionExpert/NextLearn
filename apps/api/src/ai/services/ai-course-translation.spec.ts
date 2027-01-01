@@ -60,7 +60,7 @@ describe("Course translation requests", () => {
             true,
           ),
         ],
-        SUPPORTED_LANGUAGES.PL,
+        SUPPORTED_LANGUAGES.FA,
         "fixture",
         2,
       ),
@@ -70,8 +70,8 @@ describe("Course translation requests", () => {
     ]);
 
     expect(loadPrompt.mock.calls).toEqual([
-      ["courseTranslationCompactPrompt", { language: "pl" }],
-      ["translationPrompt", { language: "pl" }],
+      ["courseTranslationCompactPrompt", { language: "fa" }],
+      ["translationPrompt", { language: "fa" }],
     ]);
     const [regular, behavior] = generateTranslations.mock.calls.map(([input]) => input.messages);
     expect(regular[0].content).toBe("courseTranslationCompactPrompt");

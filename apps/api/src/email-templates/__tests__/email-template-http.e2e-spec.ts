@@ -26,7 +26,7 @@ import type { EmailTemplateTestContext } from "./email-template-test.helpers";
 const idRoutes = [
   { method: "get", suffix: "" },
   { method: "patch", suffix: "", body: { name: { en: "Changed" } } },
-  { method: "patch", suffix: "/base-language", body: { baseLanguage: SUPPORTED_LANGUAGES.PL } },
+  { method: "patch", suffix: "/base-language", body: { baseLanguage: SUPPORTED_LANGUAGES.FA } },
   { method: "post", suffix: "/duplicate" },
   { method: "post", suffix: "/publish" },
   { method: "post", suffix: "/archive" },
@@ -200,14 +200,14 @@ describe("Email template HTTP contracts (e2e)", () => {
     });
     const explicit = await t.create({
       ...body,
-      baseLanguage: SUPPORTED_LANGUAGES.PL,
-      subject: { pl: "Temat" },
-      content: { pl: textDocument() },
+      baseLanguage: SUPPORTED_LANGUAGES.FA,
+      subject: { fa: "Temat" },
+      content: { fa: textDocument() },
     });
     expect(explicit).toMatchObject({
-      baseLanguage: SUPPORTED_LANGUAGES.PL,
-      availableLocales: [SUPPORTED_LANGUAGES.PL],
-      completeLocales: [SUPPORTED_LANGUAGES.PL],
+      baseLanguage: SUPPORTED_LANGUAGES.FA,
+      availableLocales: [SUPPORTED_LANGUAGES.FA],
+      completeLocales: [SUPPORTED_LANGUAGES.FA],
     });
     expect(await t.get(explicit.id)).toEqual(explicit);
   });

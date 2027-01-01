@@ -10,11 +10,11 @@ export const INBOX_ANNOUNCEMENT_CONTENT = {
   [INBOX_ANNOUNCEMENTS.ROADMAP_PLAN]: {
     title: {
       [SUPPORTED_LANGUAGES.EN]: "Quarterly roadmap",
-      [SUPPORTED_LANGUAGES.PL]: "Plan kwartalny",
+      [SUPPORTED_LANGUAGES.FA]: "برنامه فصلی",
     },
     content: {
       [SUPPORTED_LANGUAGES.EN]: "Budget review",
-      [SUPPORTED_LANGUAGES.PL]: "Przeglad budzetu",
+      [SUPPORTED_LANGUAGES.FA]: "بررسی بودجه",
     },
     hoursAgo: 3,
     isRead: true,
@@ -22,11 +22,11 @@ export const INBOX_ANNOUNCEMENT_CONTENT = {
   [INBOX_ANNOUNCEMENTS.OFFICE_CLOSURE]: {
     title: {
       [SUPPORTED_LANGUAGES.EN]: "Office closure",
-      [SUPPORTED_LANGUAGES.PL]: "Zamkniecie biura",
+      [SUPPORTED_LANGUAGES.FA]: "Zamkniecie biura",
     },
     content: {
       [SUPPORTED_LANGUAGES.EN]: "Roadmap workshop moved",
-      [SUPPORTED_LANGUAGES.PL]: "Warsztat przeniesiony",
+      [SUPPORTED_LANGUAGES.FA]: "Warsztat przeniesiony",
     },
     hoursAgo: 2,
     isRead: false,
@@ -34,11 +34,11 @@ export const INBOX_ANNOUNCEMENT_CONTENT = {
   [INBOX_ANNOUNCEMENTS.HOLIDAY_PARTY]: {
     title: {
       [SUPPORTED_LANGUAGES.EN]: "Holiday party",
-      [SUPPORTED_LANGUAGES.PL]: "Impreza swiateczna",
+      [SUPPORTED_LANGUAGES.FA]: "Impreza swiateczna",
     },
     content: {
       [SUPPORTED_LANGUAGES.EN]: "Snacks provided",
-      [SUPPORTED_LANGUAGES.PL]: "Przekaski zapewnione",
+      [SUPPORTED_LANGUAGES.FA]: "Przekaski zapewnione",
     },
     hoursAgo: 1,
     isRead: false,

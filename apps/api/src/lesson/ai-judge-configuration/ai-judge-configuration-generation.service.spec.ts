@@ -83,7 +83,7 @@ describe("AiJudgeConfigurationGenerationService", () => {
     aiJudgeConfigurationService = {
       prepareGenerationAuthoringContext: jest.fn().mockResolvedValue({
         courseId,
-        baseLanguage: SUPPORTED_LANGUAGES.PL,
+        baseLanguage: SUPPORTED_LANGUAGES.FA,
       }),
     } as unknown as jest.Mocked<AiJudgeConfigurationService>;
     aiJudgeConfigurationGenerationWorkflowService = {
@@ -128,7 +128,7 @@ describe("AiJudgeConfigurationGenerationService", () => {
       currentUser,
     );
     expect(aiJudgeConfigurationGenerationWorkflowService.run).toHaveBeenCalledWith(
-      expect.objectContaining({ mode: "create", language: SUPPORTED_LANGUAGES.PL }),
+      expect.objectContaining({ mode: "create", language: SUPPORTED_LANGUAGES.FA }),
       expect.objectContaining({ onDraft: expect.any(Function) }),
     );
     expect(result.configuration).toEqual({
@@ -169,7 +169,7 @@ describe("AiJudgeConfigurationGenerationService", () => {
     expect(aiJudgeConfigurationGenerationWorkflowService.run).toHaveBeenCalledWith(
       expect.objectContaining({
         mode: "improve",
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         creatorInstruction: "Make the criterion observable.",
         currentConfiguration: expect.objectContaining({
           criteria: [expect.objectContaining({ ref: "C1" })],
@@ -242,7 +242,7 @@ describe("AiJudgeConfigurationGenerationService", () => {
       {
         workflowInput: {
           mode: "improve",
-          language: SUPPORTED_LANGUAGES.PL,
+          language: SUPPORTED_LANGUAGES.FA,
           lessonContext,
           instruction: "Improve the assessment.",
           currentConfiguration: referencedDraft,
@@ -355,7 +355,7 @@ describe("AiJudgeConfigurationGenerationService", () => {
     );
     expect(aiJudgeConfigurationValidatorService.validate).toHaveBeenCalledWith(
       expect.objectContaining({
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         brief: "Assess price-objection handling.",
         configuration: expect.objectContaining({
           criteria: [expect.objectContaining({ ref: "C1" })],

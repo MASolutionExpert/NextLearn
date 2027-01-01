@@ -4,7 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import pl from "~/locales/pl/translation.json";
+import en from "~/locales/en/translation.json";
 
 import LessonPage from "./Lesson.page";
 
@@ -25,7 +25,7 @@ vi.mock("~/api/queries/useCourse", () => ({
 }));
 vi.mock("~/api/queryClient", () => ({ queryClient: { fetchQuery } }));
 vi.mock("~/modules/Dashboard/Settings/Language/LanguageStore", () => ({
-  useLanguageStore: () => ({ language: "pl", setLanguage: vi.fn() }),
+  useLanguageStore: () => ({ language: "en", setLanguage: vi.fn() }),
 }));
 vi.mock("~/hooks/usePageTitle", () => ({ usePageTitle: vi.fn() }));
 vi.mock("~/hooks/useLearningTimeTracker", () => ({ useLearningTimeTracker: vi.fn() }));
@@ -37,10 +37,10 @@ vi.mock("~/modules/Courses/Lesson/LearningModeBanner", () => ({ LearningModeBann
 vi.mock("~/modules/Courses/Lesson/LessonContent", () => ({ LessonContent: () => null }));
 vi.mock("~/modules/Courses/Lesson/LessonSidebar", () => ({ LessonSidebar: () => null }));
 
-const path = "/course/course-1/lesson/lesson-1?language=pl&preview=true#section-2";
+const path = "/course/course-1/lesson/lesson-1?language=en&preview=true#section-2";
 async function renderLesson() {
   const i18n = createInstance();
-  await i18n.init({ lng: "pl", resources: { pl: { translation: pl } } });
+  await i18n.init({ lng: "en", resources: { en: { translation: en } } });
   return render(
     <I18nextProvider i18n={i18n}>
       <MemoryRouter
@@ -62,23 +62,23 @@ describe("LessonPage access errors", () => {
   it("invites anonymous visitors to login with the exact lesson destination", async () => {
     const { container } = await renderLesson();
     expect(
-      await screen.findByRole("heading", { name: "Zaloguj się, aby przejść do materiałów" }),
+      await screen.findByRole("heading", { name: "Sign in to access the content item" }),
     ).toBeVisible();
-    expect(screen.getByText("Zaloguj się lub utwórz konto, aby przejść do materiałów.")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Przejdź do logowania" })).toHaveAttribute(
+    expect(screen.getByText("Please sign in or create an account to continue to the content item.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Go to login" })).toHaveAttribute(
       "href",
       `/auth/login?returnTo=${encodeURIComponent(path)}`,
     );
     expect(container.querySelector(".lucide-log-in")).toBeInTheDocument();
-    expect(screen.queryByText("Brak uprawnień")).not.toBeInTheDocument();
+    expect(screen.queryByText("Not authorized")).not.toBeInTheDocument();
   });
 
   it("keeps authenticated denial and the back-to-course action unchanged", async () => {
     user = { id: "student-1" };
     const { container } = await renderLesson();
-    expect(await screen.findByRole("heading", { name: "Brak uprawnień" })).toBeVisible();
-    expect(screen.getByText("Nie masz uprawnień do dostępu do tych materiałów.")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Wróć do kursu" })).toHaveAttribute(
+    expect(await screen.findByRole("heading", { name: "Not authorized" })).toBeVisible();
+    expect(screen.getByText("You're not authorized to access this content item.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Go back to course" })).toHaveAttribute(
       "href",
       "/course/course-1",
     );

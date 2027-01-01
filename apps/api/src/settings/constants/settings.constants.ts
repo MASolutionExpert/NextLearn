@@ -50,7 +50,7 @@ export const DEFAULT_GLOBAL_SETTINGS = {
 };
 
 export const DEFAULT_STUDENT_SETTINGS = {
-  language: SUPPORTED_LANGUAGES.EN,
+  language: SUPPORTED_LANGUAGES.FA,
   isMFAEnabled: false,
   MFASecret: null,
 };

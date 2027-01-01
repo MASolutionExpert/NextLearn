@@ -9,7 +9,7 @@ import { createInstance } from "i18next";
 import { I18nextProvider } from "react-i18next";
 import { describe, expect, it, vi } from "vitest";
 
-import translation from "~/locales/pl/translation.json";
+import translation from "~/locales/en/translation.json";
 
 import { EmailRecipientsSettings } from "./EmailRecipientsSettings";
 
@@ -29,7 +29,7 @@ const courseCompletionEvent: AutomationEventDefinition = {
 describe("course completion email audience", () => {
   it("selects administrators on the email action, not on the condition", async () => {
     const i18n = createInstance();
-    await i18n.init({ lng: "pl", resources: { pl: { translation } } });
+    await i18n.init({ lng: "en", resources: { en: { translation } } });
     const onChange = vi.fn();
     const user = userEvent.setup();
     render(
@@ -42,9 +42,9 @@ describe("course completion email audience", () => {
         />
       </I18nextProvider>,
     );
-    await user.click(screen.getByRole("combobox", { name: "Odbiorcy ukończenia kursu" }));
+    await user.click(screen.getByRole("combobox", { name: "Course completion recipients" }));
     await user.click(
-      screen.getByRole("option", { name: "Administratorzy (zgodnie z preferencjami powiadomień)" }),
+      screen.getByRole("option", { name: "Administrators (respecting notification preferences)" }),
     );
     expect(onChange).toHaveBeenCalledWith({
       type: AUTOMATION_RECIPIENT_TYPES.EVENT,

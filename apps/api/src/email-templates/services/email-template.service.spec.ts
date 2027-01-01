@@ -198,22 +198,22 @@ describe("EmailTemplateManagementService mutation validation", () => {
   });
 
   it("preserves other locales when administrators save independent translations", async () => {
-    await service.updateEmailTemplate(template.id, { subject: { pl: "Nowy temat" } });
+    await service.updateEmailTemplate(template.id, { subject: { fa: "موضوع جدید" } });
     const result = await service.updateEmailTemplate(template.id, {
       subject: { en: "New subject" },
     });
-    expect(result.subject).toMatchObject({ pl: "Nowy temat", en: "New subject" });
+    expect(result.subject).toMatchObject({ fa: "موضوع جدید", en: "New subject" });
     expect(result.content).toEqual(definition.defaultDocuments);
     expect(updateEmailTemplate.mock.calls[1][1].subject).toEqual({ en: "New subject" });
   });
 
   it("validates a partial translation against the latest stored body", async () => {
-    template.content = { ...template.content, pl: { type: "doc", version: 1, content: [] } };
+    template.content = { ...template.content, fa: { type: "doc", version: 1, content: [] } };
     const result = await service.updateEmailTemplate(template.id, {
       subject: { en: "New subject" },
     });
-    expect(result.subject.pl).toEqual(definition.subjects.pl);
-    expect(result.content.pl?.content).toEqual([]);
+    expect(result.subject.fa).toEqual(definition.subjects.fa);
+    expect(result.content.fa?.content).toEqual([]);
   });
 
   it.each([
@@ -294,16 +294,16 @@ describe("EmailTemplateManagementService mutation validation", () => {
     template.availableLocales = ["en"];
     const actor = createActor();
 
-    await service.updateEmailTemplate(template.id, { subject: { pl: "Nowy temat" } }, actor);
+    await service.updateEmailTemplate(template.id, { subject: { fa: "موضوع جدید" } }, actor);
 
     expect(publishEvent.mock.calls[0][0]).toBeInstanceOf(UpdateEmailTemplateEvent);
     expect(publishEvent.mock.calls[1][0]).toBeInstanceOf(AddEmailTemplateLanguageEvent);
     expect(publishEvent.mock.calls[0][0].data.context).toEqual({
       name: template.name.en,
-      languages: "pl",
+      languages: "fa",
       changedFields: "subject",
     });
-    expect(publishEvent.mock.calls[1][0].data.context).toEqual({ language: "pl" });
+    expect(publishEvent.mock.calls[1][0].data.context).toEqual({ language: "fa" });
     expect(lockHeld).toBe(false);
   });
 
@@ -312,20 +312,20 @@ describe("EmailTemplateManagementService mutation validation", () => {
 
     await service.updateEmailTemplate(
       template.id,
-      { content: { pl: definition.defaultDocuments.en } },
+      { content: { fa: definition.defaultDocuments.en } },
       actor,
     );
 
     expect(publishEvent.mock.calls[0][0]).toBeInstanceOf(UpdateEmailTemplateEvent);
     expect(publishEvent.mock.calls[0][0].data.context).toEqual({
       name: template.name.en,
-      languages: "pl",
+      languages: "fa",
       changedFields: "content",
     });
-    expect(publishEvent.mock.calls[0][0].data.previous.pl).toEqual({
-      content: definition.defaultDocuments.pl,
+    expect(publishEvent.mock.calls[0][0].data.previous.fa).toEqual({
+      content: definition.defaultDocuments.fa,
     });
-    expect(publishEvent.mock.calls[0][0].data.resource.pl).toEqual({
+    expect(publishEvent.mock.calls[0][0].data.resource.fa).toEqual({
       content: definition.defaultDocuments.en,
     });
     expect(publishEvent.mock.calls[0][0].data.previous).not.toHaveProperty("name");
@@ -401,7 +401,7 @@ describe("EmailTemplateManagementService mutation validation", () => {
   it("records a base-language change as a template update", async () => {
     const actor = createActor();
 
-    await service.updateEmailTemplateBaseLanguage(template.id, { baseLanguage: "pl" }, actor);
+    await service.updateEmailTemplateBaseLanguage(template.id, { baseLanguage: "fa" }, actor);
 
     expect(publishEvent.mock.calls[0][0]).toBeInstanceOf(UpdateEmailTemplateEvent);
     expect(publishEvent.mock.calls[0][0].data).toMatchObject({
@@ -413,16 +413,16 @@ describe("EmailTemplateManagementService mutation validation", () => {
   it("removes a non-base language and records the language code", async () => {
     const actor = createActor();
 
-    await service.removeEmailTemplateLanguage(template.id, "pl", actor);
+    await service.removeEmailTemplateLanguage(template.id, "fa", actor);
 
     expect(removeEmailTemplateLanguage).toHaveBeenCalledWith(
       template.id,
-      "pl",
-      expect.not.arrayContaining(["pl"]),
+      "fa",
+      expect.not.arrayContaining(["fa"]),
     );
     expect(publishEvent.mock.calls[0][0]).toBeInstanceOf(RemoveEmailTemplateLanguageEvent);
     expect(publishEvent.mock.calls[0][0].data).toMatchObject({
-      context: { language: "pl" },
+      context: { language: "fa" },
     });
     expect(lockHeld).toBe(false);
   });
@@ -457,7 +457,7 @@ describe("EmailTemplateManagementService mutation validation", () => {
 
   it("passes explicit automation consent and the selected language to publication preparation", async () => {
     const actor = createActor();
-    const options = { confirmedAutomationIds: [template.id], language: SUPPORTED_LANGUAGES.PL };
+    const options = { confirmedAutomationIds: [template.id], language: SUPPORTED_LANGUAGES.FA };
 
     await service.publishEmailTemplate(template.id, actor, options);
 

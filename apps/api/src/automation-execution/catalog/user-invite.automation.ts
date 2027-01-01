@@ -12,22 +12,10 @@ export const userInviteAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "دعوت کاربر",
     [SUPPORTED_LANGUAGES.EN]: "User invitation",
-    [SUPPORTED_LANGUAGES.PL]: "Zaproszenie użytkownika",
-    [SUPPORTED_LANGUAGES.DE]: "Benutzereinladung",
-    [SUPPORTED_LANGUAGES.FR]: "Invitation d’un utilisateur",
-    [SUPPORTED_LANGUAGES.ES]: "Invitación de usuario",
-    [SUPPORTED_LANGUAGES.CS]: "Pozvánka uživatele",
-    [SUPPORTED_LANGUAGES.LT]: "Naudotojo kvietimas",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "زمانی که یک کاربر به پلت فرم دعوت می شود.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a user is invited to the platform.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy użytkownik zostanie zaproszony na platformę.",
-    [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Benutzer zur Plattform eingeladen wird.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée lorsqu’un utilisateur est invité sur la plateforme.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía cuando se invita a un usuario a la plataforma.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se, když je uživatel pozván na platformu.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai naudotojas pakviečiamas į platformą.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.USER_INVITE,
   mappings: {

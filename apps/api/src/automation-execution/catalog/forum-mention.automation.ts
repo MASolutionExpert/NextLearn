@@ -12,22 +12,10 @@ export const forumMentionAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "انجمن ذکر",
     [SUPPORTED_LANGUAGES.EN]: "Forum mention",
-    [SUPPORTED_LANGUAGES.PL]: "Wzmianka na forum",
-    [SUPPORTED_LANGUAGES.DE]: "Erwähnung im Forum",
-    [SUPPORTED_LANGUAGES.FR]: "Mention sur le forum",
-    [SUPPORTED_LANGUAGES.ES]: "Mención en el foro",
-    [SUPPORTED_LANGUAGES.CS]: "Zmínka ve fóru",
-    [SUPPORTED_LANGUAGES.LT]: "Paminėjimas forume",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "زمانی که یک کاربر در یک موضوع انجمن ذکر شده است.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a user is mentioned in a forum topic.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy użytkownik zostanie oznaczony w temacie na forum.",
-    [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Benutzer in einem Forenthema erwähnt wird.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée lorsqu’un utilisateur est mentionné dans un sujet du forum.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía cuando se menciona a un usuario en un tema del foro.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se, když je uživatel zmíněn v tématu fóra.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai naudotojas paminimas forumo temoje.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.FORUM_MENTION,
   mappings: {

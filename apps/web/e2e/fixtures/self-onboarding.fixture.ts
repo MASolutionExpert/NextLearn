@@ -19,7 +19,7 @@ export const test = base.extend({
       const language = getSelfOnboardingLanguage();
       const context = await browser.newContext({
         baseURL: origin,
-        locale: language === SUPPORTED_LANGUAGES.PL ? "pl-PL" : "en-US",
+        locale: language === SUPPORTED_LANGUAGES.FA ? "fa-IR" : "en-US",
       });
 
       try {
@@ -49,7 +49,7 @@ export const test = base.extend({
       const context = await browser.newContext({
         baseURL: origin,
         storageState: options.storageState,
-        locale: getSelfOnboardingLanguage() === SUPPORTED_LANGUAGES.PL ? "pl-PL" : "en-US",
+        locale: getSelfOnboardingLanguage() === SUPPORTED_LANGUAGES.FA ? "fa-IR" : "en-US",
       });
       return { context, origin };
     });

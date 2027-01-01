@@ -263,7 +263,7 @@ describe("Lesson authoring (e2e)", () => {
 
       const response = await updateLesson(author, lesson.id, {
         title: "Lekcja",
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
       }).expect(400);
 
       expect(response.body).toMatchObject({

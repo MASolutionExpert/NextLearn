@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { Gravatar } from "../Gravatar";
-import { Avatar, AvatarImage } from "../ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 interface UserAvatarProps {
   userName: string;
@@ -14,15 +13,16 @@ export const UserAvatar = ({ userName, profilePictureUrl, className }: UserAvata
 
   return (
     <Avatar className={className}>
-      {profilePictureUrl ? (
+      {profilePictureUrl && (
         <AvatarImage
           src={profilePictureUrl}
           alt={t("a11y.avatarFor", { name: userName })}
           className="block size-full max-h-full max-w-full object-cover"
         />
-      ) : (
-        <Gravatar email="email@example.com" />
       )}
+      <AvatarFallback aria-label={t("a11y.avatarFor", { name: userName })}>
+        {Array.from(userName.trim())[0]?.toUpperCase() || "•"}
+      </AvatarFallback>
     </Avatar>
   );
 };

@@ -70,26 +70,26 @@ describe("Email template translation updates (e2e)", () => {
       ),
       runner.runWithTenant(tenantId, () =>
         service.updateEmailTemplate(templateId, {
-          name: { [SUPPORTED_LANGUAGES.PL]: "Polska nazwa" },
-          subject: { [SUPPORTED_LANGUAGES.PL]: "Polski temat" },
-          content: { [SUPPORTED_LANGUAGES.PL]: plContent },
+          name: { [SUPPORTED_LANGUAGES.FA]: "Polska nazwa" },
+          subject: { [SUPPORTED_LANGUAGES.FA]: "Polski temat" },
+          content: { [SUPPORTED_LANGUAGES.FA]: plContent },
         }),
       ),
     ]);
     const stored = await runner.runWithTenant(tenantId, () => service.getEmailTemplate(templateId));
-    expect(stored.name).toEqual({ ...template.name, en: "English name", pl: "Polska nazwa" });
+    expect(stored.name).toEqual({ ...template.name, en: "English name", fa: "Polska nazwa" });
     expect(stored.subject).toEqual({
       ...template.subject,
       en: "English subject",
-      pl: "Polski temat",
+      fa: "Polski temat",
     });
-    expect(stored.content).toEqual({ ...template.content, en: enContent, pl: plContent });
+    expect(stored.content).toEqual({ ...template.content, en: enContent, fa: plContent });
 
     // Clearing a draft field is a locale update, not deletion of the other translations.
     const cleared = await runner.runWithTenant(tenantId, () =>
       service.updateEmailTemplate(templateId, { subject: { [SUPPORTED_LANGUAGES.EN]: "" } }),
     );
     expect(cleared.subject.en).toBe("");
-    expect(cleared.subject.pl).toBe("Polski temat");
+    expect(cleared.subject.fa).toBe("Polski temat");
   });
 });

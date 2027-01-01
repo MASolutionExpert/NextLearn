@@ -33,7 +33,7 @@ describe("Email template HTTP lifecycle and translations (e2e)", () => {
   it("merges independent concurrent locale edits and permits clearing draft fields", async () => {
     const template = await t.create();
     await Promise.all(
-      [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL].map((language) =>
+      [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA].map((language) =>
         t
           .http("patch", `/${template.id}`)
           .send({
@@ -45,12 +45,12 @@ describe("Email template HTTP lifecycle and translations (e2e)", () => {
       ),
     );
     const stored = await t.get(template.id);
-    expect(stored.name).toEqual({ ...template.name, en: "Name en", pl: "Name pl" });
-    expect(stored.subject).toEqual({ ...template.subject, en: "Subject en", pl: "Subject pl" });
+    expect(stored.name).toEqual({ ...template.name, en: "Name en", fa: "Name fa" });
+    expect(stored.subject).toEqual({ ...template.subject, en: "Subject en", fa: "Subject fa" });
     expect(stored.content).toEqual({
       ...template.content,
       en: textDocument("Body en"),
-      pl: textDocument("Body pl"),
+      fa: textDocument("Body fa"),
     });
     await t
       .http("patch", `/${template.id}`)
@@ -67,19 +67,19 @@ describe("Email template HTTP lifecycle and translations (e2e)", () => {
     const template = await t.create();
     const publishSpy = jest.spyOn(t.app.get(OutboxPublisher), "publish");
 
-    await t.http("delete", `/${template.id}/languages/pl`, t.studentCookie).expect(403);
+    await t.http("delete", `/${template.id}/languages/fa`, t.studentCookie).expect(403);
     await t.http("delete", `/${template.id}/languages/en`).expect(400);
-    const response = await t.http("delete", `/${template.id}/languages/pl`).expect(200);
-    expect(response.body.data.name).not.toHaveProperty("pl");
-    expect(response.body.data.subject).not.toHaveProperty("pl");
-    expect(response.body.data.content).not.toHaveProperty("pl");
-    expect(response.body.data.availableLocales).not.toContain(SUPPORTED_LANGUAGES.PL);
-    expect((await t.get(template.id)).content).not.toHaveProperty("pl");
+    const response = await t.http("delete", `/${template.id}/languages/fa`).expect(200);
+    expect(response.body.data.name).not.toHaveProperty("fa");
+    expect(response.body.data.subject).not.toHaveProperty("fa");
+    expect(response.body.data.content).not.toHaveProperty("fa");
+    expect(response.body.data.availableLocales).not.toContain(SUPPORTED_LANGUAGES.FA);
+    expect((await t.get(template.id)).content).not.toHaveProperty("fa");
     expect(
       publishSpy.mock.calls.some(
         ([event]) =>
           event instanceof RemoveEmailTemplateLanguageEvent &&
-          event.data.context?.language === "pl",
+          event.data.context?.language === "fa",
       ),
     ).toBe(true);
 
@@ -172,11 +172,11 @@ describe("Email template HTTP lifecycle and translations (e2e)", () => {
     const updated = (
       await t
         .http("patch", `/${template.id}/base-language`)
-        .send({ baseLanguage: SUPPORTED_LANGUAGES.PL })
+        .send({ baseLanguage: SUPPORTED_LANGUAGES.FA })
         .expect(200)
     ).body.data;
     expect(updated).toMatchObject({
-      baseLanguage: SUPPORTED_LANGUAGES.PL,
+      baseLanguage: SUPPORTED_LANGUAGES.FA,
       name: template.name,
       subject: template.subject,
       content: template.content,
@@ -187,11 +187,11 @@ describe("Email template HTTP lifecycle and translations (e2e)", () => {
     "rejects an incomplete base-language %s",
     async (field) => {
       const body = draftBody();
-      delete body[field][SUPPORTED_LANGUAGES.PL];
+      delete body[field][SUPPORTED_LANGUAGES.FA];
       const template = await t.create(body);
       const response = await t
         .http("patch", `/${template.id}/base-language`)
-        .send({ baseLanguage: SUPPORTED_LANGUAGES.PL })
+        .send({ baseLanguage: SUPPORTED_LANGUAGES.FA })
         .expect(400);
       expect(response.body.message).toBe("emailTemplates.errors.incompleteBaseLanguage");
       expect(await t.get(template.id)).toEqual(template);
@@ -201,7 +201,7 @@ describe("Email template HTTP lifecycle and translations (e2e)", () => {
   it.each([
     {},
     { baseLanguage: "xx" },
-    { baseLanguage: SUPPORTED_LANGUAGES.PL, status: "published" },
+    { baseLanguage: SUPPORTED_LANGUAGES.FA, status: "published" },
   ])("rejects malformed base-language payload %#", async (body) => {
     const template = await t.create();
     await t.http("patch", `/${template.id}/base-language`).send(body).expect(400);

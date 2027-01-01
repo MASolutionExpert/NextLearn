@@ -806,7 +806,7 @@ describe("LiveTrainingController (e2e)", () => {
       liveTrainingId,
       liveTrainingLinkId: liveLesson.liveTrainingLinkId,
       lessonId: liveLesson.lessonId,
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     });
 
     emailAdapter.clearEmails();

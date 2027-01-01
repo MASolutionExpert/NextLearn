@@ -6,12 +6,6 @@ export function getLocalizedUserMentionContentAnnouncement(
   const content: Record<SupportedLanguages, string> = {
     fa: `در دورهٔ «${courseNames.fa}»`,
     en: `In the course "${courseNames.en}"`,
-    pl: `W kursie "${courseNames.pl}"`,
-    de: `Im Kurs "${courseNames.de}"`,
-    lt: `Kurse "${courseNames.lt}"`,
-    cs: `V kurzu "${courseNames.cs}"`,
-    es: `En el curso "${courseNames.es}"`,
-    fr: `Dans le cours « ${courseNames.fr} »`,
   };
   return content;
 }

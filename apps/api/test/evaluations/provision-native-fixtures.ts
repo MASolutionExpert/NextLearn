@@ -261,8 +261,8 @@ async function main() {
           stripePriceId: null,
           chapterCount: 1,
           availableLocales:
-            source.input.language === "pl"
-              ? [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL]
+            source.input.language === "fa"
+              ? [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA]
               : [SUPPORTED_LANGUAGES.EN],
         });
         const chapter = await createChapterFactory(db).create({
@@ -286,16 +286,16 @@ async function main() {
           continue;
         }
         const language =
-          source.input.language === "pl" ? SUPPORTED_LANGUAGES.PL : SUPPORTED_LANGUAGES.EN;
+          source.input.language === "fa" ? SUPPORTED_LANGUAGES.FA : SUPPORTED_LANGUAGES.EN;
         const lesson = await createLessonFactory(db).create({
           chapterId: chapter.id,
           type: LESSON_TYPES.AI_MENTOR,
-          title: { en: "Synthetic native mentor", pl: "Syntetyczny mentor" },
-          description: { en: `<p>${policy}</p>`, pl: `<p>${policy}</p>` },
+          title: { en: "Synthetic native mentor", fa: "مربی آزمایشی" },
+          description: { en: `<p>${policy}</p>`, fa: `<p>${policy}</p>` },
         });
         const mentor = await createAiMentorLessonFactory(db).create({
           lessonId: lesson.id,
-          name: { en: "Alex", pl: "Alex" },
+          name: { en: "Alex", fa: "Alex" },
         });
         await app.get(AiMentorConfigurationGraphService).createConfiguration(
           mentor.id,

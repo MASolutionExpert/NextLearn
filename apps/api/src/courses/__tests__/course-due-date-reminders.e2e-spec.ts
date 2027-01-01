@@ -266,7 +266,7 @@ describe("Course due date reminders (e2e)", () => {
   });
 
   it("uses recipient language for due-date reminder email and announcement content", async () => {
-    const student = await createStudent({ language: SUPPORTED_LANGUAGES.PL });
+    const student = await createStudent({ language: SUPPORTED_LANGUAGES.FA });
     const englishTitle = "Localized reminder course";
     const polishTitle = "Kurs z lokalnym terminem";
     const course = await createGroupCourseEnrollment({
@@ -281,10 +281,10 @@ describe("Course due date reminders (e2e)", () => {
       .set({
         title: buildJsonbFieldWithMultipleEntries({
           en: englishTitle,
-          pl: polishTitle,
+          fa: polishTitle,
         }),
         baseLanguage: SUPPORTED_LANGUAGES.EN,
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
       })
       .where(eq(courses.id, course.id));
 
@@ -299,7 +299,7 @@ describe("Course due date reminders (e2e)", () => {
         studentId: student.id,
         courseName: polishTitle,
         daysBeforeDueDate: 1,
-        defaultEmailSettings: expect.objectContaining({ language: SUPPORTED_LANGUAGES.PL }),
+        defaultEmailSettings: expect.objectContaining({ language: SUPPORTED_LANGUAGES.FA }),
       }),
     ]);
 
@@ -308,17 +308,17 @@ describe("Course due date reminders (e2e)", () => {
 
     const [sentEmail] = emailAdapter.getAllEmails();
     expect(sentEmail.to).toBe(student.email);
-    expect(sentEmail.subject).toBe(`Zbliża się termin kursu - ${polishTitle}`);
+    expect(sentEmail.subject).toBe(`پایان مهلت دوره نزدیک است – ${polishTitle}`);
     expect(normalizeEmailText(sentEmail.text)).toContain(
-      `Termin ukończenia kursu "${polishTitle}" mija jutro.`,
+      `آخرین مهلت تکمیل دورهٔ «${polishTitle}» فردا است.`,
     );
 
     const [announcementRow] = await getReminderAnnouncementRows();
     expect(announcementRow).toEqual(
       expect.objectContaining({
         userId: student.id,
-        title: { pl: "Zbliża się termin kursu" },
-        content: { pl: `Termin ukończenia kursu "${polishTitle}" mija jutro.` },
+        title: { fa: "پایان مهلت دوره نزدیک است" },
+        content: { fa: `آخرین مهلت تکمیل دورهٔ «${polishTitle}» فردا است.` },
         sourceType: ANNOUNCEMENT_SOURCE_TYPES.COURSE_DUE_DATE_REMINDER,
         sourceId: course.id,
         sendEmail: false,

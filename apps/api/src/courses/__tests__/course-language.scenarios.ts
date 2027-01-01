@@ -2,12 +2,12 @@ import { SUPPORTED_LANGUAGES } from "@repo/shared";
 
 export const COURSE_LANGUAGES = {
   BASE: SUPPORTED_LANGUAGES.EN,
-  TRANSLATION: SUPPORTED_LANGUAGES.DE,
-  NOT_OFFERED: SUPPORTED_LANGUAGES.FR,
+  TRANSLATION: SUPPORTED_LANGUAGES.FA,
+  NOT_OFFERED: "fr",
 } as const;
 
 export const BASE_TEXT = "English text";
-export const TRANSLATED_TEXT = "Deutscher Text";
+export const TRANSLATED_TEXT = "متن فارسی";
 
 export const TRANSLATED_TEXT_BY_LANGUAGE = {
   [COURSE_LANGUAGES.BASE]: BASE_TEXT,

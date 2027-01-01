@@ -3,9 +3,8 @@
   "paths": {
     "/api/integration/plugins/connection": {
       "get": {
-        "operationId": "IntegrationController_discoverPluginConnection",
-        "summary": "Discover tenants for plugin setup",
         "description": "Lists accessible tenants and whether the key can configure plugins. Configuration requires a managing tenant key with tenant management permission.",
+        "operationId": "IntegrationController_discoverPluginConnection",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -34,6 +33,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Discover tenants for plugin setup",
         "tags": [
           "Integration"
         ]
@@ -95,9 +95,8 @@
     },
     "/api/integration/tenants": {
       "get": {
-        "operationId": "IntegrationController_getTenants",
-        "summary": "List all tenants for integration selection",
         "description": "Returns all tenants accessible to the current integration API key.\n\nUse this endpoint first to discover which tenant IDs you can operate on. For the rest of integration endpoints, pass one of those IDs in the X-Tenant-Id header.\n\nEach tenant includes its user capacity: maxUsers (null means no limit) and maxUsersOverflowPercentage.",
+        "operationId": "IntegrationController_getTenants",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -135,14 +134,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "List all tenants for integration selection",
         "tags": [
           "Integration"
         ]
       },
       "post": {
-        "operationId": "IntegrationController_createTenant",
-        "summary": "Create tenant via integration API",
         "description": "Creates a new tenant and invites its initial admin user. Optional accessEndsAt blocks the tenant from that moment, like an inactive status; optional accessEndedPageUrl is an http(s) page people are sent to once that has happened. Optional maxUsers caps the tenant's users (archived and deleted users don't count; null means no limit) and maxUsersOverflowPercentage allows that many percent more, e.g. 200 with 10 allows 220.\n\nOnly integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_createTenant",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -190,6 +189,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Create tenant via integration API",
         "tags": [
           "Integration"
         ]
@@ -197,9 +197,8 @@
     },
     "/api/integration/tenants/{tenantId}": {
       "patch": {
-        "operationId": "IntegrationController_updateTenant",
-        "summary": "Update tenant via integration API",
         "description": "Updates the target tenant's name, host, status, access end date, access ended page, or user capacity. Send accessEndsAt, accessEndedPageUrl or maxUsers as null to clear it. accessEndedPageUrl is an http(s) page shown instead of the inactive notice once accessEndsAt has passed. maxUsers caps the tenant's users (archived and deleted users don't count; null means no limit) and maxUsersOverflowPercentage allows that many percent more, e.g. 200 with 10 allows 220.\n\nOnly integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_updateTenant",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -256,14 +255,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Update tenant via integration API",
         "tags": [
           "Integration"
         ]
       },
       "delete": {
-        "operationId": "IntegrationController_deleteTenant",
-        "summary": "Delete tenant via integration API",
         "description": "Permanently deletes the target tenant and its tenant-owned data.\n\nOnly integration API keys owned by a managing tenant with tenant management permission can use this endpoint. The managing tenant cannot delete itself.",
+        "operationId": "IntegrationController_deleteTenant",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -304,6 +303,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Delete tenant via integration API",
         "tags": [
           "Integration"
         ]
@@ -412,9 +412,8 @@
     },
     "/api/integration/tenants/{tenantId}/usage-summary": {
       "get": {
-        "operationId": "IntegrationController_getTenantUsageSummary",
-        "summary": "Get tenant usage summary",
         "description": "Returns how many courses (not archived) and AI Mentor lessons the target tenant has. Works for tenants whose access has ended.\n\nOnly integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_getTenantUsageSummary",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -461,6 +460,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Get tenant usage summary",
         "tags": [
           "Integration"
         ]
@@ -468,9 +468,8 @@
     },
     "/api/integration/tenants/usage": {
       "get": {
-        "operationId": "IntegrationController_getTenantUsageSnapshot",
-        "summary": "Get usage of every tenant",
         "description": "Returns usage metrics, enabled features and a health score for every tenant over the selected window (default 30 days), compared with the window before it.\n\nOnly integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_getTenantUsageSnapshot",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -533,6 +532,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Get usage of every tenant",
         "tags": [
           "Integration"
         ]
@@ -540,9 +540,8 @@
     },
     "/api/integration/tenants/{tenantId}/api-keys": {
       "patch": {
-        "operationId": "IntegrationController_updateTenantApiKeys",
-        "summary": "Update a tenant environment value",
         "description": "Sets or replaces a supported tenant environment value by name. Uses the same supported names as the environment settings API. Only integration API keys owned by a managing tenant with tenant management permission can use this endpoint. Values are encrypted and never returned. The tenant in the path is authoritative, regardless of X-Tenant-Id.",
+        "operationId": "IntegrationController_updateTenantApiKeys",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -599,6 +598,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Update a tenant environment value",
         "tags": [
           "Integration"
         ]
@@ -606,9 +606,8 @@
     },
     "/api/integration/tenants/{tenantId}/integration-keys": {
       "get": {
-        "operationId": "IntegrationController_getTenantIntegrationKeys",
-        "summary": "List integration API keys of a tenant",
         "description": "Lists active integration API keys of the target tenant without their secret values. Only integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_getTenantIntegrationKeys",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -655,14 +654,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "List integration API keys of a tenant",
         "tags": [
           "Integration"
         ]
       },
       "post": {
-        "operationId": "IntegrationController_createTenantIntegrationKey",
-        "summary": "Create an integration API key for a tenant",
         "description": "Creates an integration API key for the target tenant, recorded as created by the calling key's user. The raw key is returned only once, in this response. Only integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_createTenantIntegrationKey",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -719,6 +718,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Create an integration API key for a tenant",
         "tags": [
           "Integration"
         ]
@@ -726,9 +726,8 @@
     },
     "/api/integration/tenants/{tenantId}/integration-keys/{keyId}": {
       "delete": {
-        "operationId": "IntegrationController_revokeTenantIntegrationKey",
-        "summary": "Revoke an integration API key of a tenant",
         "description": "Revokes an active integration API key of the target tenant. Only integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_revokeTenantIntegrationKey",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -778,6 +777,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Revoke an integration API key of a tenant",
         "tags": [
           "Integration"
         ]
@@ -785,9 +785,8 @@
     },
     "/api/integration/tenants/{tenantId}/deactivate": {
       "post": {
-        "operationId": "IntegrationController_deactivateTenant",
-        "summary": "Deactivate tenant via integration API",
         "description": "Marks the target tenant as inactive.\n\nOnly integration API keys owned by a managing tenant with tenant management permission can use this endpoint.",
+        "operationId": "IntegrationController_deactivateTenant",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -834,6 +833,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Deactivate tenant via integration API",
         "tags": [
           "Integration"
         ]
@@ -841,9 +841,8 @@
     },
     "/api/integration/users": {
       "get": {
-        "operationId": "IntegrationController_getUsers",
-        "summary": "List users for integration",
         "description": "Returns users from the tenant selected by X-Tenant-Id.\n\nSupports keyword search, role filtering, archived filtering ('true' or 'false'), group filtering, sorting, and pagination so integrations can sync user directories in batches.",
+        "operationId": "IntegrationController_getUsers",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -982,14 +981,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "List users for integration",
         "tags": [
           "Integration"
         ]
       },
       "post": {
-        "operationId": "IntegrationController_createUser",
-        "summary": "Create user via integration API",
         "description": "Creates a new user inside the tenant selected by X-Tenant-Id.\n\nProvide the user payload in the request body. The response returns the created user ID so your external system can persist the NextLearn mapping.\n\nFails with 409 user.error.userLimitReached when the tenant's user capacity is reached.",
+        "operationId": "IntegrationController_createUser",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1037,6 +1036,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Create user via integration API",
         "tags": [
           "Integration"
         ]
@@ -1044,9 +1044,8 @@
     },
     "/api/integration/training-results": {
       "get": {
-        "operationId": "IntegrationController_getTrainingResults",
-        "summary": "Get training results for integration reporting",
         "description": "Returns training results in JSON for the tenant selected by X-Tenant-Id.\n\nEach response row represents one student-course pair.\n\nUse scope=tenant to list all rows for the tenant, scope=student to list rows for a specific student (studentId required), and scope=course to list rows for a specific course (courseId required). Optional extra filter can further narrow results.",
+        "operationId": "IntegrationController_getTrainingResults",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1140,6 +1139,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Get training results for integration reporting",
         "tags": [
           "Integration"
         ]
@@ -1147,9 +1147,8 @@
     },
     "/api/integration/users/{userId}": {
       "get": {
-        "operationId": "IntegrationController_getUserById",
-        "summary": "Get user by ID for integration",
         "description": "Returns the full current state of a single tenant user by userId.\n\nUse this endpoint when your integration needs an authoritative read before applying updates or enrollment changes.",
+        "operationId": "IntegrationController_getUserById",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1196,14 +1195,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Get user by ID for integration",
         "tags": [
           "Integration"
         ]
       },
       "patch": {
-        "operationId": "IntegrationController_updateUser",
-        "summary": "Update user via integration API",
         "description": "Updates an existing tenant user identified by userId.\n\nOnly fields included in the body are modified. Use this endpoint for profile, role, or status synchronization from an external identity source.\n\nUnarchiving a user fails with 409 user.error.userLimitReached when the tenant's user capacity is reached.",
+        "operationId": "IntegrationController_updateUser",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1260,14 +1259,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Update user via integration API",
         "tags": [
           "Integration"
         ]
       },
       "delete": {
-        "operationId": "IntegrationController_deleteUser",
-        "summary": "Delete user via integration API",
         "description": "Deletes the tenant user identified by userId.\n\nUse this when your source-of-truth system has deprovisioned a user and NextLearn access should be removed as part of lifecycle automation.",
+        "operationId": "IntegrationController_deleteUser",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1314,6 +1313,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Delete user via integration API",
         "tags": [
           "Integration"
         ]
@@ -1321,9 +1321,8 @@
     },
     "/api/integration/groups": {
       "get": {
-        "operationId": "IntegrationController_getGroups",
-        "summary": "List groups for integration",
         "description": "Returns groups from the tenant selected by X-Tenant-Id.\n\nSupports keyword filtering, sorting, and pagination so your integration can resolve external groups to NextLearn group IDs before assignment or enrollment operations.",
+        "operationId": "IntegrationController_getGroups",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1391,30 +1390,6 @@
                   "type": "string"
                 },
                 {
-                  "const": "pl",
-                  "type": "string"
-                },
-                {
-                  "const": "de",
-                  "type": "string"
-                },
-                {
-                  "const": "lt",
-                  "type": "string"
-                },
-                {
-                  "const": "cs",
-                  "type": "string"
-                },
-                {
-                  "const": "es",
-                  "type": "string"
-                },
-                {
-                  "const": "fr",
-                  "type": "string"
-                },
-                {
                   "const": "fa",
                   "type": "string"
                 }
@@ -1448,6 +1423,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "List groups for integration",
         "tags": [
           "Integration"
         ]
@@ -1455,9 +1431,8 @@
     },
     "/api/integration/users/{userId}/groups": {
       "put": {
-        "operationId": "IntegrationController_setUserGroups",
-        "summary": "Set user groups via integration API",
         "description": "Sets the complete group membership for a user in the selected tenant.\n\nThis operation treats the provided groupIds list as the source of truth and updates membership to match it.",
+        "operationId": "IntegrationController_setUserGroups",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1514,6 +1489,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Set user groups via integration API",
         "tags": [
           "Integration"
         ]
@@ -1521,9 +1497,8 @@
     },
     "/api/integration/courses/{courseId}/enroll-users": {
       "post": {
-        "operationId": "IntegrationController_enrollUsers",
-        "summary": "Enroll users to course via integration API",
         "description": "Enrolls the provided user IDs into the specified course within the selected tenant.\n\nUse this endpoint to synchronize direct, user-level course access from your external system.",
+        "operationId": "IntegrationController_enrollUsers",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1580,14 +1555,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Enroll users to course via integration API",
         "tags": [
           "Integration"
         ]
       },
       "delete": {
-        "operationId": "IntegrationController_unenrollUsers",
-        "summary": "Unenroll users from course via integration API",
         "description": "Removes the provided user IDs from the specified course within the selected tenant.\n\nUse this endpoint to revoke direct course access when enrollment should no longer apply.",
+        "operationId": "IntegrationController_unenrollUsers",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1644,6 +1619,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Unenroll users from course via integration API",
         "tags": [
           "Integration"
         ]
@@ -1651,9 +1627,8 @@
     },
     "/api/integration/courses/{courseId}/enroll-groups": {
       "post": {
-        "operationId": "IntegrationController_enrollGroups",
-        "summary": "Enroll groups to course via integration API",
         "description": "Enrolls members of the provided group IDs into the specified course within the selected tenant.\n\nUse this for group-driven provisioning where course access is managed at group level instead of per user.",
+        "operationId": "IntegrationController_enrollGroups",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1710,14 +1685,14 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Enroll groups to course via integration API",
         "tags": [
           "Integration"
         ]
       },
       "delete": {
-        "operationId": "IntegrationController_unenrollGroups",
-        "summary": "Unenroll groups from course via integration API",
         "description": "Removes members of the provided group IDs from the specified course within the selected tenant.\n\nUse this for group-driven deprovisioning when course access is no longer required.",
+        "operationId": "IntegrationController_unenrollGroups",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1774,6 +1749,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Unenroll groups from course via integration API",
         "tags": [
           "Integration"
         ]
@@ -1781,9 +1757,8 @@
     },
     "/api/integration/courses": {
       "get": {
-        "operationId": "IntegrationCoursesController_getTenantCourses",
-        "summary": "List courses for an external catalog",
         "description": "Returns the non-archived courses of the tenant selected by X-Tenant-Id, with localized title and description, languages, a signed thumbnail URL and chapter and lesson counts.\n\nRequires a managing tenant key whose owner has the course export permission. Titles and descriptions use the given language and fall back to each course's base language.",
+        "operationId": "IntegrationCoursesController_getTenantCourses",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1812,30 +1787,6 @@
               "anyOf": [
                 {
                   "const": "en",
-                  "type": "string"
-                },
-                {
-                  "const": "pl",
-                  "type": "string"
-                },
-                {
-                  "const": "de",
-                  "type": "string"
-                },
-                {
-                  "const": "lt",
-                  "type": "string"
-                },
-                {
-                  "const": "cs",
-                  "type": "string"
-                },
-                {
-                  "const": "es",
-                  "type": "string"
-                },
-                {
-                  "const": "fr",
                   "type": "string"
                 },
                 {
@@ -1891,6 +1842,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "List courses for an external catalog",
         "tags": [
           "Integration"
         ]
@@ -1898,9 +1850,8 @@
     },
     "/api/integration/courses/{courseId}/outline": {
       "get": {
-        "operationId": "IntegrationCoursesController_getTenantCourseOutline",
-        "summary": "Get a course outline for an external catalog",
         "description": "Returns the chapters and lessons of a non-archived course of the tenant selected by X-Tenant-Id, in course order, with its learning outcomes. Lesson content is not included.\n\nRequires a managing tenant key whose owner has the course export permission. Titles and learning outcomes use the given language and fall back to the course's base language.",
+        "operationId": "IntegrationCoursesController_getTenantCourseOutline",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -1929,30 +1880,6 @@
               "anyOf": [
                 {
                   "const": "en",
-                  "type": "string"
-                },
-                {
-                  "const": "pl",
-                  "type": "string"
-                },
-                {
-                  "const": "de",
-                  "type": "string"
-                },
-                {
-                  "const": "lt",
-                  "type": "string"
-                },
-                {
-                  "const": "cs",
-                  "type": "string"
-                },
-                {
-                  "const": "es",
-                  "type": "string"
-                },
-                {
-                  "const": "fr",
                   "type": "string"
                 },
                 {
@@ -1989,6 +1916,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Get a course outline for an external catalog",
         "tags": [
           "Integration"
         ]
@@ -1996,9 +1924,8 @@
     },
     "/api/integration/courses/{courseId}/native-archive": {
       "post": {
-        "operationId": "IntegrationNativeArchiveController_startCourseArchiveExport",
-        "summary": "Start a native archive export of a course",
         "description": "Queues a native archive (nextlearn-package zip) export of a course in the tenant selected by X-Tenant-Id and returns the job id. Poll GET /integration/native-archive/jobs/:jobId until the job completes, then download the archive.\n\nRequires a managing tenant key whose owner has the course export permission.",
+        "operationId": "IntegrationNativeArchiveController_startCourseArchiveExport",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -2045,6 +1972,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Start a native archive export of a course",
         "tags": [
           "Integration"
         ]
@@ -2052,9 +1980,8 @@
     },
     "/api/integration/native-archive/jobs/{jobId}": {
       "get": {
-        "operationId": "IntegrationNativeArchiveController_getCourseArchiveExportStatus",
-        "summary": "Get a native archive export job",
         "description": "Returns the state of a native archive export started with this integration key in the tenant selected by X-Tenant-Id. Finished archives can be downloaded for 24 hours.",
+        "operationId": "IntegrationNativeArchiveController_getCourseArchiveExportStatus",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -2100,6 +2027,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Get a native archive export job",
         "tags": [
           "Integration"
         ]
@@ -2107,9 +2035,8 @@
     },
     "/api/integration/native-archive/jobs/{jobId}/download": {
       "get": {
-        "operationId": "IntegrationNativeArchiveController_downloadCourseArchive",
-        "summary": "Download a native archive",
         "description": "Streams the zip of a completed native archive export started with this integration key in the tenant selected by X-Tenant-Id. The body is the archive itself, not a JSON envelope.",
+        "operationId": "IntegrationNativeArchiveController_downloadCourseArchive",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -2149,6 +2076,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Download a native archive",
         "tags": [
           "Integration"
         ]
@@ -2156,9 +2084,8 @@
     },
     "/api/integration/native-archive/jobs/{jobId}/download-url": {
       "get": {
-        "operationId": "IntegrationNativeArchiveController_getCourseArchiveDownloadUrl",
-        "summary": "Get a download URL for a native archive",
         "description": "Returns a short-lived storage URL for the zip of a completed native archive export started with this integration key in the tenant selected by X-Tenant-Id. Fetch the URL without API headers; the download itself does not pass through the API. The URL must be used before it expires; ask for a new one if it does.",
+        "operationId": "IntegrationNativeArchiveController_getCourseArchiveDownloadUrl",
         "parameters": [
           {
             "name": "X-API-Key",
@@ -2204,6 +2131,7 @@
             "description": "Authenticated integration key owner is not authorized."
           }
         },
+        "summary": "Get a download URL for a native archive",
         "tags": [
           "Integration"
         ]
@@ -2212,7 +2140,6 @@
     "/api/integration/keys": {
       "get": {
         "operationId": "IntegrationAdminController_getKeys",
-        "summary": "List active integration API keys of the current organization",
         "parameters": [],
         "responses": {
           "200": {
@@ -2231,14 +2158,14 @@
             "description": "Admin role required."
           }
         },
+        "summary": "List active integration API keys of the current organization",
         "tags": [
           "Integration Admin"
         ]
       },
       "post": {
-        "operationId": "IntegrationAdminController_createKey",
-        "summary": "Create an integration API key for the current organization",
         "description": "The raw key is returned only once, in this response.",
+        "operationId": "IntegrationAdminController_createKey",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -2267,6 +2194,7 @@
             "description": "Admin role required."
           }
         },
+        "summary": "Create an integration API key for the current organization",
         "tags": [
           "Integration Admin"
         ]
@@ -2275,7 +2203,6 @@
     "/api/integration/keys/{keyId}": {
       "delete": {
         "operationId": "IntegrationAdminController_revokeKey",
-        "summary": "Revoke an integration API key of the current organization",
         "parameters": [
           {
             "name": "keyId",
@@ -2298,6 +2225,7 @@
             "description": "Admin role required."
           }
         },
+        "summary": "Revoke an integration API key of the current organization",
         "tags": [
           "Integration Admin"
         ]
@@ -2316,14 +2244,31 @@
     "schemas": {
       "DiscoverPluginConnectionResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "tenants",
+              "canConfigurePlugins"
+            ],
             "properties": {
               "tenants": {
                 "type": "array",
                 "items": {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "name",
+                    "host",
+                    "status",
+                    "accessEndsAt",
+                    "accessEndedPageUrl",
+                    "maxUsers",
+                    "maxUsersOverflowPercentage"
+                  ],
                   "properties": {
                     "id": {
                       "format": "uuid",
@@ -2386,38 +2331,30 @@
                       "maximum": 100,
                       "type": "integer"
                     }
-                  },
-                  "required": [
-                    "id",
-                    "name",
-                    "host",
-                    "status",
-                    "accessEndsAt",
-                    "accessEndedPageUrl",
-                    "maxUsers",
-                    "maxUsersOverflowPercentage"
-                  ]
+                  }
                 }
               },
               "canConfigurePlugins": {
                 "type": "boolean"
               }
-            },
-            "required": [
-              "tenants",
-              "canConfigurePlugins"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetIntegrationLearningFactsResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "subjectId",
+              "courseId",
+              "revision",
+              "facts"
+            ],
             "properties": {
               "subjectId": {
                 "format": "uuid",
@@ -2434,6 +2371,18 @@
                 "type": "array",
                 "items": {
                   "type": "object",
+                  "required": [
+                    "courseId",
+                    "id",
+                    "revision",
+                    "subjectId",
+                    "kind",
+                    "resourceId",
+                    "learningStateId",
+                    "occurredAt",
+                    "validUntil",
+                    "outcome"
+                  ],
                   "properties": {
                     "courseId": {
                       "format": "uuid",
@@ -2497,41 +2446,33 @@
                         }
                       ]
                     }
-                  },
-                  "required": [
-                    "courseId",
-                    "id",
-                    "revision",
-                    "subjectId",
-                    "kind",
-                    "resourceId",
-                    "learningStateId",
-                    "occurredAt",
-                    "validUntil",
-                    "outcome"
-                  ]
+                  }
                 }
               }
-            },
-            "required": [
-              "subjectId",
-              "courseId",
-              "revision",
-              "facts"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetTenantsResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": [
+                "id",
+                "name",
+                "host",
+                "status",
+                "accessEndsAt",
+                "accessEndedPageUrl",
+                "maxUsers",
+                "maxUsersOverflowPercentage"
+              ],
               "properties": {
                 "id": {
                   "format": "uuid",
@@ -2594,27 +2535,22 @@
                   "maximum": 100,
                   "type": "integer"
                 }
-              },
-              "required": [
-                "id",
-                "name",
-                "host",
-                "status",
-                "accessEndsAt",
-                "accessEndedPageUrl",
-                "maxUsers",
-                "maxUsersOverflowPercentage"
-              ]
+              }
             }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "CreateTenantBody": {
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name",
+          "host",
+          "adminNationalId",
+          "adminPhone",
+          "adminFirstName",
+          "adminLastName"
+        ],
         "properties": {
           "name": {
             "minLength": 1,
@@ -2745,50 +2681,34 @@
                 "type": "string"
               },
               {
-                "const": "pl",
-                "type": "string"
-              },
-              {
-                "const": "de",
-                "type": "string"
-              },
-              {
-                "const": "lt",
-                "type": "string"
-              },
-              {
-                "const": "cs",
-                "type": "string"
-              },
-              {
-                "const": "es",
-                "type": "string"
-              },
-              {
-                "const": "fr",
-                "type": "string"
-              },
-              {
                 "const": "fa",
                 "type": "string"
               }
             ]
           }
-        },
-        "required": [
-          "name",
-          "host",
-          "adminNationalId",
-          "adminPhone",
-          "adminFirstName",
-          "adminLastName"
-        ]
+        }
       },
       "CreateTenantResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "id",
+              "name",
+              "host",
+              "status",
+              "isManaging",
+              "accessEndsAt",
+              "accessEndedPageUrl",
+              "maxUsers",
+              "maxUsersOverflowPercentage",
+              "createdAt",
+              "updatedAt"
+            ],
             "properties": {
               "id": {
                 "format": "uuid",
@@ -2860,25 +2780,9 @@
               "updatedAt": {
                 "type": "string"
               }
-            },
-            "required": [
-              "id",
-              "name",
-              "host",
-              "status",
-              "isManaging",
-              "accessEndsAt",
-              "accessEndedPageUrl",
-              "maxUsers",
-              "maxUsersOverflowPercentage",
-              "createdAt",
-              "updatedAt"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "UpdateTenantBody": {
         "additionalProperties": false,
@@ -2947,9 +2851,25 @@
       },
       "UpdateTenantResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "id",
+              "name",
+              "host",
+              "status",
+              "isManaging",
+              "accessEndsAt",
+              "accessEndedPageUrl",
+              "maxUsers",
+              "maxUsersOverflowPercentage",
+              "createdAt",
+              "updatedAt"
+            ],
             "properties": {
               "id": {
                 "format": "uuid",
@@ -3021,45 +2941,38 @@
               "updatedAt": {
                 "type": "string"
               }
-            },
-            "required": [
-              "id",
-              "name",
-              "host",
-              "status",
-              "isManaging",
-              "accessEndsAt",
-              "accessEndedPageUrl",
-              "maxUsers",
-              "maxUsersOverflowPercentage",
-              "createdAt",
-              "updatedAt"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "RegisterVoiceInstallationBody": {
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "origin"
+        ],
         "properties": {
           "origin": {
             "minLength": 1,
             "maxLength": 2048,
             "type": "string"
           }
-        },
-        "required": [
-          "origin"
-        ]
+        }
       },
       "RegisterVoiceInstallationResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "version",
+              "algorithm",
+              "keyId",
+              "publicKey"
+            ],
             "properties": {
               "version": {
                 "type": "number"
@@ -3073,21 +2986,21 @@
               "publicKey": {
                 "type": "string"
               }
-            },
-            "required": [
-              "version",
-              "algorithm",
-              "keyId",
-              "publicKey"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "ReceiveEntitlementBody": {
         "type": "object",
+        "required": [
+          "eventId",
+          "type",
+          "feature",
+          "threshold",
+          "usedSeconds",
+          "totalSeconds",
+          "occurredAt"
+        ],
         "properties": {
           "eventId": {
             "format": "uuid",
@@ -3128,27 +3041,28 @@
             "format": "date-time",
             "type": "string"
           }
-        },
-        "required": [
-          "eventId",
-          "type",
-          "feature",
-          "threshold",
-          "usedSeconds",
-          "totalSeconds",
-          "occurredAt"
-        ]
+        }
       },
       "ReceiveEntitlementResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "recipients"
+            ],
             "properties": {
               "recipients": {
                 "type": "array",
                 "items": {
                   "type": "object",
+                  "required": [
+                    "email",
+                    "language"
+                  ],
                   "properties": {
                     "email": {
                       "type": "string"
@@ -3156,28 +3070,25 @@
                     "language": {
                       "type": "string"
                     }
-                  },
-                  "required": [
-                    "email",
-                    "language"
-                  ]
+                  }
                 }
               }
-            },
-            "required": [
-              "recipients"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetTenantUsageSummaryResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "courseCount",
+              "aiMentorCount"
+            ],
             "properties": {
               "courseCount": {
                 "minimum": 0,
@@ -3187,22 +3098,23 @@
                 "minimum": 0,
                 "type": "integer"
               }
-            },
-            "required": [
-              "courseCount",
-              "aiMentorCount"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetTenantUsageSnapshotResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "window",
+              "generatedAt",
+              "tenants"
+            ],
             "properties": {
               "window": {
                 "anyOf": [
@@ -3231,6 +3143,28 @@
                 "type": "array",
                 "items": {
                   "type": "object",
+                  "required": [
+                    "tenantId",
+                    "name",
+                    "host",
+                    "status",
+                    "lastActivityAt",
+                    "totalUsers",
+                    "activeUsers",
+                    "previousActiveUsers",
+                    "activeUserRatio",
+                    "activeUsersTrendPercentage",
+                    "logins",
+                    "averageDailyLogins",
+                    "averageWeeklyLogins",
+                    "publishedCourses",
+                    "enrollments",
+                    "courseStarts",
+                    "courseCompletions",
+                    "aiMentorSessions",
+                    "featuresInUse",
+                    "features"
+                  ],
                   "properties": {
                     "tenantId": {
                       "format": "uuid",
@@ -3331,6 +3265,12 @@
                       "type": "array",
                       "items": {
                         "type": "object",
+                        "required": [
+                          "feature",
+                          "usageCount",
+                          "isInUse",
+                          "isAvailable"
+                        ],
                         "properties": {
                           "feature": {
                             "anyOf": [
@@ -3390,55 +3330,23 @@
                           "isAvailable": {
                             "type": "boolean"
                           }
-                        },
-                        "required": [
-                          "feature",
-                          "usageCount",
-                          "isInUse",
-                          "isAvailable"
-                        ]
+                        }
                       }
                     }
-                  },
-                  "required": [
-                    "tenantId",
-                    "name",
-                    "host",
-                    "status",
-                    "lastActivityAt",
-                    "totalUsers",
-                    "activeUsers",
-                    "previousActiveUsers",
-                    "activeUserRatio",
-                    "activeUsersTrendPercentage",
-                    "logins",
-                    "averageDailyLogins",
-                    "averageWeeklyLogins",
-                    "publishedCourses",
-                    "enrollments",
-                    "courseStarts",
-                    "courseCompletions",
-                    "aiMentorSessions",
-                    "featuresInUse",
-                    "features"
-                  ]
+                  }
                 }
               }
-            },
-            "required": [
-              "window",
-              "generatedAt",
-              "tenants"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "UpdateTenantApiKeysBody": {
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
         "properties": {
           "name": {
             "anyOf": [
@@ -3558,17 +3466,20 @@
             "description": "Tenant environment value. Stored encrypted; never returned in responses.",
             "type": "string"
           }
-        },
-        "required": [
-          "name",
-          "value"
-        ]
+        }
       },
       "UpdateTenantApiKeysResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "tenantId",
+              "updatedKeys"
+            ],
             "properties": {
               "tenantId": {
                 "format": "uuid",
@@ -3689,24 +3600,28 @@
                   ]
                 }
               }
-            },
-            "required": [
-              "tenantId",
-              "updatedKeys"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetTenantIntegrationKeysResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": [
+                "id",
+                "name",
+                "keyPrefix",
+                "createdAt",
+                "lastUsedAt",
+                "createdBy"
+              ],
               "properties": {
                 "id": {
                   "format": "uuid",
@@ -3733,6 +3648,10 @@
                 },
                 "createdBy": {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "email"
+                  ],
                   "properties": {
                     "id": {
                       "format": "uuid",
@@ -3741,31 +3660,19 @@
                     "email": {
                       "type": "string"
                     }
-                  },
-                  "required": [
-                    "id",
-                    "email"
-                  ]
+                  }
                 }
-              },
-              "required": [
-                "id",
-                "name",
-                "keyPrefix",
-                "createdAt",
-                "lastUsedAt",
-                "createdBy"
-              ]
+              }
             }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "CreateTenantIntegrationKeyBody": {
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name"
+        ],
         "properties": {
           "name": {
             "minLength": 1,
@@ -3773,22 +3680,34 @@
             "pattern": "\\S",
             "type": "string"
           }
-        },
-        "required": [
-          "name"
-        ]
+        }
       },
       "CreateTenantIntegrationKeyResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "key",
+              "metadata"
+            ],
             "properties": {
               "key": {
                 "type": "string"
               },
               "metadata": {
                 "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "keyPrefix",
+                  "createdAt",
+                  "lastUsedAt",
+                  "createdBy"
+                ],
                 "properties": {
                   "id": {
                     "format": "uuid",
@@ -3815,6 +3734,10 @@
                   },
                   "createdBy": {
                     "type": "object",
+                    "required": [
+                      "id",
+                      "email"
+                    ],
                     "properties": {
                       "id": {
                         "format": "uuid",
@@ -3823,38 +3746,35 @@
                       "email": {
                         "type": "string"
                       }
-                    },
-                    "required": [
-                      "id",
-                      "email"
-                    ]
+                    }
                   }
-                },
-                "required": [
-                  "id",
-                  "name",
-                  "keyPrefix",
-                  "createdAt",
-                  "lastUsedAt",
-                  "createdBy"
-                ]
+                }
               }
-            },
-            "required": [
-              "key",
-              "metadata"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "DeactivateTenantResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "id",
+              "name",
+              "host",
+              "status",
+              "isManaging",
+              "accessEndsAt",
+              "accessEndedPageUrl",
+              "maxUsers",
+              "maxUsersOverflowPercentage",
+              "createdAt",
+              "updatedAt"
+            ],
             "properties": {
               "id": {
                 "format": "uuid",
@@ -3926,28 +3846,16 @@
               "updatedAt": {
                 "type": "string"
               }
-            },
-            "required": [
-              "id",
-              "name",
-              "host",
-              "status",
-              "isManaging",
-              "accessEndsAt",
-              "accessEndedPageUrl",
-              "maxUsers",
-              "maxUsersOverflowPercentage",
-              "createdAt",
-              "updatedAt"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetUsersResponse": {
         "type": "object",
+        "required": [
+          "data",
+          "pagination"
+        ],
         "properties": {
           "data": {
             "type": "array",
@@ -3956,8 +3864,20 @@
               "allOf": [
                 {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "updatedAt",
+                    "email",
+                    "firstName",
+                    "lastName",
+                    "archived",
+                    "deletedAt",
+                    "profilePictureUrl"
+                  ],
                   "properties": {
                     "id": {
+                      "format": "uuid",
                       "type": "string"
                     },
                     "createdAt": {
@@ -3998,21 +3918,16 @@
                         }
                       ]
                     }
-                  },
-                  "required": [
-                    "id",
-                    "createdAt",
-                    "updatedAt",
-                    "email",
-                    "firstName",
-                    "lastName",
-                    "archived",
-                    "deletedAt",
-                    "profilePictureUrl"
-                  ]
+                  }
                 },
                 {
                   "type": "object",
+                  "required": [
+                    "roleSlugs",
+                    "groups",
+                    "isDirectoryManaged",
+                    "isRoleOverridden"
+                  ],
                   "properties": {
                     "roleSlugs": {
                       "type": "array",
@@ -4024,6 +3939,10 @@
                       "type": "array",
                       "items": {
                         "type": "object",
+                        "required": [
+                          "id",
+                          "name"
+                        ],
                         "properties": {
                           "id": {
                             "format": "uuid",
@@ -4032,11 +3951,7 @@
                           "name": {
                             "type": "string"
                           }
-                        },
-                        "required": [
-                          "id",
-                          "name"
-                        ]
+                        }
                       }
                     },
                     "isDirectoryManaged": {
@@ -4045,19 +3960,18 @@
                     "isRoleOverridden": {
                       "type": "boolean"
                     }
-                  },
-                  "required": [
-                    "roleSlugs",
-                    "groups",
-                    "isDirectoryManaged",
-                    "isRoleOverridden"
-                  ]
+                  }
                 }
               ]
             }
           },
           "pagination": {
             "type": "object",
+            "required": [
+              "totalItems",
+              "page",
+              "perPage"
+            ],
             "properties": {
               "totalItems": {
                 "type": "number"
@@ -4068,12 +3982,7 @@
               "perPage": {
                 "type": "number"
               }
-            },
-            "required": [
-              "totalItems",
-              "page",
-              "perPage"
-            ]
+            }
           },
           "appliedFilters": {
             "type": "object",
@@ -4081,19 +3990,25 @@
               "^(.*)$": {}
             }
           }
-        },
-        "required": [
-          "data",
-          "pagination"
-        ]
+        }
       },
       "GetTrainingResultsResponse": {
         "type": "object",
+        "required": [
+          "data",
+          "pagination"
+        ],
         "properties": {
           "data": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": [
+                "scope",
+                "tenantId",
+                "student",
+                "courses"
+              ],
               "properties": {
                 "scope": {
                   "anyOf": [
@@ -4117,6 +4032,13 @@
                 },
                 "student": {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "email",
+                    "firstName",
+                    "lastName",
+                    "fullName"
+                  ],
                   "properties": {
                     "id": {
                       "format": "uuid",
@@ -4134,19 +4056,19 @@
                     "fullName": {
                       "type": "string"
                     }
-                  },
-                  "required": [
-                    "id",
-                    "email",
-                    "firstName",
-                    "lastName",
-                    "fullName"
-                  ]
+                  }
                 },
                 "courses": {
                   "type": "array",
                   "items": {
                     "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "lessons",
+                      "quizzes",
+                      "certificate"
+                    ],
                     "properties": {
                       "id": {
                         "format": "uuid",
@@ -4159,6 +4081,14 @@
                         "type": "array",
                         "items": {
                           "type": "object",
+                          "required": [
+                            "lessonId",
+                            "chapterId",
+                            "title",
+                            "type",
+                            "completed",
+                            "completedAt"
+                          ],
                           "properties": {
                             "lessonId": {
                               "format": "uuid",
@@ -4187,21 +4117,22 @@
                                 }
                               ]
                             }
-                          },
-                          "required": [
-                            "lessonId",
-                            "chapterId",
-                            "title",
-                            "type",
-                            "completed",
-                            "completedAt"
-                          ]
+                          }
                         }
                       },
                       "quizzes": {
                         "type": "array",
                         "items": {
                           "type": "object",
+                          "required": [
+                            "lessonId",
+                            "chapterId",
+                            "title",
+                            "score",
+                            "passed",
+                            "attempts",
+                            "completedAt"
+                          ],
                           "properties": {
                             "lessonId": {
                               "format": "uuid",
@@ -4254,20 +4185,16 @@
                                 }
                               ]
                             }
-                          },
-                          "required": [
-                            "lessonId",
-                            "chapterId",
-                            "title",
-                            "score",
-                            "passed",
-                            "attempts",
-                            "completedAt"
-                          ]
+                          }
                         }
                       },
                       "certificate": {
                         "type": "object",
+                        "required": [
+                          "enabled",
+                          "status",
+                          "issuedAt"
+                        ],
                         "properties": {
                           "enabled": {
                             "type": "boolean"
@@ -4298,34 +4225,21 @@
                               }
                             ]
                           }
-                        },
-                        "required": [
-                          "enabled",
-                          "status",
-                          "issuedAt"
-                        ]
+                        }
                       }
-                    },
-                    "required": [
-                      "id",
-                      "title",
-                      "lessons",
-                      "quizzes",
-                      "certificate"
-                    ]
+                    }
                   }
                 }
-              },
-              "required": [
-                "scope",
-                "tenantId",
-                "student",
-                "courses"
-              ]
+              }
             }
           },
           "pagination": {
             "type": "object",
+            "required": [
+              "totalItems",
+              "page",
+              "perPage"
+            ],
             "properties": {
               "totalItems": {
                 "type": "number"
@@ -4336,12 +4250,7 @@
               "perPage": {
                 "type": "number"
               }
-            },
-            "required": [
-              "totalItems",
-              "page",
-              "perPage"
-            ]
+            }
           },
           "appliedFilters": {
             "type": "object",
@@ -4349,17 +4258,31 @@
               "^(.*)$": {}
             }
           }
-        },
-        "required": [
-          "data",
-          "pagination"
-        ]
+        }
       },
       "GetUserByIdResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "id",
+              "createdAt",
+              "updatedAt",
+              "email",
+              "firstName",
+              "lastName",
+              "archived",
+              "deletedAt",
+              "profilePictureUrl",
+              "roleSlugs",
+              "isDirectoryManaged",
+              "isRoleOverridden",
+              "groups"
+            ],
             "properties": {
               "phone": {
                 "anyOf": [
@@ -4378,39 +4301,19 @@
                     "type": "string"
                   },
                   {
-                    "const": "pl",
-                    "type": "string"
-                  },
-                  {
-                    "const": "de",
-                    "type": "string"
-                  },
-                  {
-                    "const": "lt",
-                    "type": "string"
-                  },
-                  {
-                    "const": "cs",
-                    "type": "string"
-                  },
-                  {
-                    "const": "es",
-                    "type": "string"
-                  },
-                  {
-                    "const": "fr",
-                    "type": "string"
-                  },
-                  {
                     "const": "fa",
                     "type": "string"
                   }
                 ]
               },
+              "nationalId": {
+                "type": "string"
+              },
               "hasNationalId": {
                 "type": "boolean"
               },
               "id": {
+                "format": "uuid",
                 "type": "string"
               },
               "createdAt": {
@@ -4467,6 +4370,10 @@
                 "type": "array",
                 "items": {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
                   "properties": {
                     "id": {
                       "format": "uuid",
@@ -4475,17 +4382,17 @@
                     "name": {
                       "type": "string"
                     }
-                  },
-                  "required": [
-                    "id",
-                    "name"
-                  ]
+                  }
                 }
               },
               "managedGroups": {
                 "type": "array",
                 "items": {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
                   "properties": {
                     "id": {
                       "format": "uuid",
@@ -4494,37 +4401,22 @@
                     "name": {
                       "type": "string"
                     }
-                  },
-                  "required": [
-                    "id",
-                    "name"
-                  ]
+                  }
                 }
               }
-            },
-            "required": [
-              "id",
-              "createdAt",
-              "updatedAt",
-              "email",
-              "firstName",
-              "lastName",
-              "archived",
-              "deletedAt",
-              "profilePictureUrl",
-              "roleSlugs",
-              "isDirectoryManaged",
-              "isRoleOverridden",
-              "groups"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "CreateUserBody": {
         "type": "object",
+        "required": [
+          "nationalId",
+          "phone",
+          "firstName",
+          "lastName",
+          "roleSlugs"
+        ],
         "properties": {
           "nationalId": {
             "minLength": 10,
@@ -4612,49 +4504,25 @@
                 "type": "string"
               },
               {
-                "const": "pl",
-                "type": "string"
-              },
-              {
-                "const": "de",
-                "type": "string"
-              },
-              {
-                "const": "lt",
-                "type": "string"
-              },
-              {
-                "const": "cs",
-                "type": "string"
-              },
-              {
-                "const": "es",
-                "type": "string"
-              },
-              {
-                "const": "fr",
-                "type": "string"
-              },
-              {
                 "const": "fa",
                 "type": "string"
               }
             ]
           }
-        },
-        "required": [
-          "nationalId",
-          "phone",
-          "firstName",
-          "lastName",
-          "roleSlugs"
-        ]
+        }
       },
       "CreateUserResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "id",
+              "message"
+            ],
             "properties": {
               "id": {
                 "format": "uuid",
@@ -4663,16 +4531,9 @@
               "message": {
                 "type": "string"
               }
-            },
-            "required": [
-              "id",
-              "message"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "UpdateUserBody": {
         "type": "object",
@@ -4739,11 +4600,26 @@
       },
       "UpdateUserResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "id",
+              "createdAt",
+              "updatedAt",
+              "email",
+              "firstName",
+              "lastName",
+              "archived",
+              "deletedAt",
+              "profilePictureUrl"
+            ],
             "properties": {
               "id": {
+                "format": "uuid",
                 "type": "string"
               },
               "createdAt": {
@@ -4784,50 +4660,47 @@
                   }
                 ]
               }
-            },
-            "required": [
-              "id",
-              "createdAt",
-              "updatedAt",
-              "email",
-              "firstName",
-              "lastName",
-              "archived",
-              "deletedAt",
-              "profilePictureUrl"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "DeleteUserResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "message"
+            ],
             "properties": {
               "message": {
                 "type": "string"
               }
-            },
-            "required": [
-              "message"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetGroupsResponse": {
         "type": "object",
+        "required": [
+          "data",
+          "pagination"
+        ],
         "properties": {
           "data": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": [
+                "id",
+                "name",
+                "characteristic",
+                "availableLocales",
+                "baseLanguage"
+              ],
               "properties": {
                 "id": {
                   "format": "uuid",
@@ -4855,30 +4728,6 @@
                         "type": "string"
                       },
                       {
-                        "const": "pl",
-                        "type": "string"
-                      },
-                      {
-                        "const": "de",
-                        "type": "string"
-                      },
-                      {
-                        "const": "lt",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cs",
-                        "type": "string"
-                      },
-                      {
-                        "const": "es",
-                        "type": "string"
-                      },
-                      {
-                        "const": "fr",
-                        "type": "string"
-                      },
-                      {
                         "const": "fa",
                         "type": "string"
                       }
@@ -4892,30 +4741,6 @@
                       "type": "string"
                     },
                     {
-                      "const": "pl",
-                      "type": "string"
-                    },
-                    {
-                      "const": "de",
-                      "type": "string"
-                    },
-                    {
-                      "const": "lt",
-                      "type": "string"
-                    },
-                    {
-                      "const": "cs",
-                      "type": "string"
-                    },
-                    {
-                      "const": "es",
-                      "type": "string"
-                    },
-                    {
-                      "const": "fr",
-                      "type": "string"
-                    },
-                    {
                       "const": "fa",
                       "type": "string"
                     }
@@ -4925,8 +4750,20 @@
                   "type": "array",
                   "items": {
                     "type": "object",
+                    "required": [
+                      "id",
+                      "createdAt",
+                      "updatedAt",
+                      "email",
+                      "firstName",
+                      "lastName",
+                      "archived",
+                      "deletedAt",
+                      "profilePictureUrl"
+                    ],
                     "properties": {
                       "id": {
+                        "format": "uuid",
                         "type": "string"
                       },
                       "createdAt": {
@@ -4967,18 +4804,7 @@
                           }
                         ]
                       }
-                    },
-                    "required": [
-                      "id",
-                      "createdAt",
-                      "updatedAt",
-                      "email",
-                      "firstName",
-                      "lastName",
-                      "archived",
-                      "deletedAt",
-                      "profilePictureUrl"
-                    ]
+                    }
                   }
                 },
                 "isDirectoryManaged": {
@@ -4990,18 +4816,16 @@
                 "updatedAt": {
                   "type": "string"
                 }
-              },
-              "required": [
-                "id",
-                "name",
-                "characteristic",
-                "availableLocales",
-                "baseLanguage"
-              ]
+              }
             }
           },
           "pagination": {
             "type": "object",
+            "required": [
+              "totalItems",
+              "page",
+              "perPage"
+            ],
             "properties": {
               "totalItems": {
                 "type": "number"
@@ -5012,12 +4836,7 @@
               "perPage": {
                 "type": "number"
               }
-            },
-            "required": [
-              "totalItems",
-              "page",
-              "perPage"
-            ]
+            }
           },
           "appliedFilters": {
             "type": "object",
@@ -5025,14 +4844,13 @@
               "^(.*)$": {}
             }
           }
-        },
-        "required": [
-          "data",
-          "pagination"
-        ]
+        }
       },
       "SetUserGroupsBody": {
         "type": "object",
+        "required": [
+          "groupIds"
+        ],
         "properties": {
           "groupIds": {
             "type": "array",
@@ -5041,32 +4859,32 @@
               "type": "string"
             }
           }
-        },
-        "required": [
-          "groupIds"
-        ]
+        }
       },
       "SetUserGroupsResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "message"
+            ],
             "properties": {
               "message": {
                 "type": "string"
               }
-            },
-            "required": [
-              "message"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "EnrollUsersBody": {
         "type": "object",
+        "required": [
+          "studentIds"
+        ],
         "properties": {
           "studentIds": {
             "type": "array",
@@ -5075,32 +4893,32 @@
               "type": "string"
             }
           }
-        },
-        "required": [
-          "studentIds"
-        ]
+        }
       },
       "EnrollUsersResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "message"
+            ],
             "properties": {
               "message": {
                 "type": "string"
               }
-            },
-            "required": [
-              "message"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "UnenrollUsersBody": {
         "type": "object",
+        "required": [
+          "studentIds"
+        ],
         "properties": {
           "studentIds": {
             "type": "array",
@@ -5109,37 +4927,41 @@
               "type": "string"
             }
           }
-        },
-        "required": [
-          "studentIds"
-        ]
+        }
       },
       "UnenrollUsersResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "message"
+            ],
             "properties": {
               "message": {
                 "type": "string"
               }
-            },
-            "required": [
-              "message"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "EnrollGroupsBody": {
         "type": "object",
+        "required": [
+          "groups"
+        ],
         "properties": {
           "groups": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": [
+                "id",
+                "isMandatory"
+              ],
               "properties": {
                 "id": {
                   "format": "uuid",
@@ -5158,39 +4980,35 @@
                     }
                   ]
                 }
-              },
-              "required": [
-                "id",
-                "isMandatory"
-              ]
+              }
             }
           }
-        },
-        "required": [
-          "groups"
-        ]
+        }
       },
       "EnrollGroupsResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "message"
+            ],
             "properties": {
               "message": {
                 "type": "string"
               }
-            },
-            "required": [
-              "message"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "UnenrollGroupsBody": {
         "type": "object",
+        "required": [
+          "groupIds"
+        ],
         "properties": {
           "groupIds": {
             "type": "array",
@@ -5199,37 +5017,52 @@
               "type": "string"
             }
           }
-        },
-        "required": [
-          "groupIds"
-        ]
+        }
       },
       "UnenrollGroupsResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "message"
+            ],
             "properties": {
               "message": {
                 "type": "string"
               }
-            },
-            "required": [
-              "message"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetTenantCoursesResponse": {
         "type": "object",
+        "required": [
+          "data",
+          "pagination"
+        ],
         "properties": {
           "data": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": [
+                "id",
+                "title",
+                "description",
+                "baseLanguage",
+                "availableLocales",
+                "thumbnailUrl",
+                "status",
+                "originType",
+                "chapterCount",
+                "lessonCount",
+                "metadata",
+                "updatedAt"
+              ],
               "properties": {
                 "id": {
                   "format": "uuid",
@@ -5248,30 +5081,6 @@
                       "type": "string"
                     },
                     {
-                      "const": "pl",
-                      "type": "string"
-                    },
-                    {
-                      "const": "de",
-                      "type": "string"
-                    },
-                    {
-                      "const": "lt",
-                      "type": "string"
-                    },
-                    {
-                      "const": "cs",
-                      "type": "string"
-                    },
-                    {
-                      "const": "es",
-                      "type": "string"
-                    },
-                    {
-                      "const": "fr",
-                      "type": "string"
-                    },
-                    {
                       "const": "fa",
                       "type": "string"
                     }
@@ -5283,30 +5092,6 @@
                     "anyOf": [
                       {
                         "const": "en",
-                        "type": "string"
-                      },
-                      {
-                        "const": "pl",
-                        "type": "string"
-                      },
-                      {
-                        "const": "de",
-                        "type": "string"
-                      },
-                      {
-                        "const": "lt",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cs",
-                        "type": "string"
-                      },
-                      {
-                        "const": "es",
-                        "type": "string"
-                      },
-                      {
-                        "const": "fr",
                         "type": "string"
                       },
                       {
@@ -5366,6 +5151,10 @@
                 },
                 "metadata": {
                   "type": "object",
+                  "required": [
+                    "category",
+                    "durationMinutes"
+                  ],
                   "properties": {
                     "category": {
                       "anyOf": [
@@ -5389,34 +5178,21 @@
                         }
                       ]
                     }
-                  },
-                  "required": [
-                    "category",
-                    "durationMinutes"
-                  ]
+                  }
                 },
                 "updatedAt": {
                   "type": "string"
                 }
-              },
-              "required": [
-                "id",
-                "title",
-                "description",
-                "baseLanguage",
-                "availableLocales",
-                "thumbnailUrl",
-                "status",
-                "originType",
-                "chapterCount",
-                "lessonCount",
-                "metadata",
-                "updatedAt"
-              ]
+              }
             }
           },
           "pagination": {
             "type": "object",
+            "required": [
+              "totalItems",
+              "page",
+              "perPage"
+            ],
             "properties": {
               "totalItems": {
                 "type": "number"
@@ -5427,12 +5203,7 @@
               "perPage": {
                 "type": "number"
               }
-            },
-            "required": [
-              "totalItems",
-              "page",
-              "perPage"
-            ]
+            }
           },
           "appliedFilters": {
             "type": "object",
@@ -5440,17 +5211,21 @@
               "^(.*)$": {}
             }
           }
-        },
-        "required": [
-          "data",
-          "pagination"
-        ]
+        }
       },
       "GetTenantCourseOutlineResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "id",
+              "learningOutcomes",
+              "chapters"
+            ],
             "properties": {
               "id": {
                 "format": "uuid",
@@ -5466,6 +5241,11 @@
                 "type": "array",
                 "items": {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "title",
+                    "lessons"
+                  ],
                   "properties": {
                     "id": {
                       "format": "uuid",
@@ -5478,6 +5258,11 @@
                       "type": "array",
                       "items": {
                         "type": "object",
+                        "required": [
+                          "id",
+                          "title",
+                          "type"
+                        ],
                         "properties": {
                           "id": {
                             "format": "uuid",
@@ -5514,58 +5299,50 @@
                               }
                             ]
                           }
-                        },
-                        "required": [
-                          "id",
-                          "title",
-                          "type"
-                        ]
+                        }
                       }
                     }
-                  },
-                  "required": [
-                    "id",
-                    "title",
-                    "lessons"
-                  ]
+                  }
                 }
               }
-            },
-            "required": [
-              "id",
-              "learningOutcomes",
-              "chapters"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "StartCourseArchiveExportResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "jobId"
+            ],
             "properties": {
               "jobId": {
                 "type": "string"
               }
-            },
-            "required": [
-              "jobId"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetCourseArchiveExportStatusResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "jobId",
+              "state",
+              "result",
+              "failedReason",
+              "progress"
+            ],
             "properties": {
               "jobId": {
                 "type": "string"
@@ -5580,6 +5357,10 @@
                   },
                   {
                     "type": "object",
+                    "required": [
+                      "kind",
+                      "rootId"
+                    ],
                     "properties": {
                       "kind": {
                         "anyOf": [
@@ -5614,11 +5395,7 @@
                           "type": "string"
                         }
                       }
-                    },
-                    "required": [
-                      "kind",
-                      "rootId"
-                    ]
+                    }
                   }
                 ]
               },
@@ -5636,6 +5413,10 @@
                 "anyOf": [
                   {
                     "type": "object",
+                    "required": [
+                      "stage",
+                      "percent"
+                    ],
                     "properties": {
                       "stage": {
                         "anyOf": [
@@ -5678,36 +5459,29 @@
                         "maximum": 100,
                         "type": "integer"
                       }
-                    },
-                    "required": [
-                      "stage",
-                      "percent"
-                    ]
+                    }
                   },
                   {
                     "type": "null"
                   }
                 ]
               }
-            },
-            "required": [
-              "jobId",
-              "state",
-              "result",
-              "failedReason",
-              "progress"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetCourseArchiveDownloadUrlResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "url",
+              "expiresInSeconds"
+            ],
             "properties": {
               "url": {
                 "type": "string"
@@ -5715,24 +5489,28 @@
               "expiresInSeconds": {
                 "type": "integer"
               }
-            },
-            "required": [
-              "url",
-              "expiresInSeconds"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "GetKeysResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "array",
             "items": {
               "type": "object",
+              "required": [
+                "id",
+                "name",
+                "keyPrefix",
+                "createdAt",
+                "lastUsedAt",
+                "createdBy"
+              ],
               "properties": {
                 "id": {
                   "format": "uuid",
@@ -5759,6 +5537,10 @@
                 },
                 "createdBy": {
                   "type": "object",
+                  "required": [
+                    "id",
+                    "email"
+                  ],
                   "properties": {
                     "id": {
                       "format": "uuid",
@@ -5767,31 +5549,19 @@
                     "email": {
                       "type": "string"
                     }
-                  },
-                  "required": [
-                    "id",
-                    "email"
-                  ]
+                  }
                 }
-              },
-              "required": [
-                "id",
-                "name",
-                "keyPrefix",
-                "createdAt",
-                "lastUsedAt",
-                "createdBy"
-              ]
+              }
             }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       },
       "CreateKeyBody": {
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name"
+        ],
         "properties": {
           "name": {
             "minLength": 1,
@@ -5799,22 +5569,34 @@
             "pattern": "\\S",
             "type": "string"
           }
-        },
-        "required": [
-          "name"
-        ]
+        }
       },
       "CreateKeyResponse": {
         "type": "object",
+        "required": [
+          "data"
+        ],
         "properties": {
           "data": {
             "type": "object",
+            "required": [
+              "key",
+              "metadata"
+            ],
             "properties": {
               "key": {
                 "type": "string"
               },
               "metadata": {
                 "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "keyPrefix",
+                  "createdAt",
+                  "lastUsedAt",
+                  "createdBy"
+                ],
                 "properties": {
                   "id": {
                     "format": "uuid",
@@ -5841,6 +5623,10 @@
                   },
                   "createdBy": {
                     "type": "object",
+                    "required": [
+                      "id",
+                      "email"
+                    ],
                     "properties": {
                       "id": {
                         "format": "uuid",
@@ -5849,32 +5635,13 @@
                       "email": {
                         "type": "string"
                       }
-                    },
-                    "required": [
-                      "id",
-                      "email"
-                    ]
+                    }
                   }
-                },
-                "required": [
-                  "id",
-                  "name",
-                  "keyPrefix",
-                  "createdAt",
-                  "lastUsedAt",
-                  "createdBy"
-                ]
+                }
               }
-            },
-            "required": [
-              "key",
-              "metadata"
-            ]
+            }
           }
-        },
-        "required": [
-          "data"
-        ]
+        }
       }
     }
   }

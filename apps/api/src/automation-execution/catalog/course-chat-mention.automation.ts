@@ -12,22 +12,10 @@ export const courseChatMentionAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "نام انگلیسی: Course chat",
     [SUPPORTED_LANGUAGES.EN]: "Course chat mention",
-    [SUPPORTED_LANGUAGES.PL]: "Wzmianka na czacie kursu",
-    [SUPPORTED_LANGUAGES.DE]: "Erwähnung im Kurschat",
-    [SUPPORTED_LANGUAGES.FR]: "Mention dans le chat du cours",
-    [SUPPORTED_LANGUAGES.ES]: "Mención en el chat del curso",
-    [SUPPORTED_LANGUAGES.CS]: "Zmínka v chatu kurzu",
-    [SUPPORTED_LANGUAGES.LT]: "Paminėjimas kurso pokalbyje",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "زمانی که یک یادگیرنده در چت البته ذکر شده است.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner is mentioned in course chat.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik zostanie oznaczony na czacie kursu.",
-    [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Lernender im Kurschat erwähnt wird.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée lorsqu’un apprenant est mentionné dans le chat du cours.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía cuando se menciona a un participante en el chat del curso.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se, když je účastník zmíněn v chatu kurzu.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai besimokantysis paminimas kurso pokalbyje.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.COURSE_CHAT_MENTION,
   mappings: {

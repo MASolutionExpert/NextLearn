@@ -33,7 +33,7 @@ export const SHARE_PAGE_LANGUAGE_CASES = [
     expectedTitle: "<title>Course completion certificate for &quot;Shared Course&quot;</title>",
   },
   {
-    language: SUPPORTED_LANGUAGES.PL,
+    language: SUPPORTED_LANGUAGES.FA,
     expectedTitle: "<title>Certyfikat ukończenia kursu &quot;Shared Course&quot;</title>",
   },
 ];

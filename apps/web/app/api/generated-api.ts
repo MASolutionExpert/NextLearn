@@ -121,12 +121,13 @@ export interface RegisterBody {
    */
   lastName: string;
   password: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   formAnswers?: object;
 }
 
 export interface RegisterResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -139,9 +140,11 @@ export interface RegisterResponse {
     shouldVerifyMFA: boolean;
     requiresPasswordChange: boolean;
     onboardingStatus: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
+      /** @format uuid */
       userId: string;
       dashboard: boolean;
       courses: boolean;
@@ -166,6 +169,7 @@ export interface LoginBody {
 
 export interface LoginResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -178,9 +182,11 @@ export interface LoginResponse {
     shouldVerifyMFA: boolean;
     requiresPasswordChange: boolean;
     onboardingStatus: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
+      /** @format uuid */
       userId: string;
       dashboard: boolean;
       courses: boolean;
@@ -199,6 +205,7 @@ export type RefreshTokensResponse = null;
 
 export interface CurrentUserResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -319,9 +326,11 @@ export interface CurrentUserResponse {
     shouldVerifyMFA: boolean;
     requiresPasswordChange: boolean;
     onboardingStatus: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
+      /** @format uuid */
       userId: string;
       dashboard: boolean;
       courses: boolean;
@@ -366,11 +375,12 @@ export interface CreatePasswordBody {
   password: string;
   /** @minLength 1 */
   createToken: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface CreatePasswordResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -383,9 +393,11 @@ export interface CreatePasswordResponse {
     shouldVerifyMFA: boolean;
     requiresPasswordChange: boolean;
     onboardingStatus: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
+      /** @format uuid */
       userId: string;
       dashboard: boolean;
       courses: boolean;
@@ -470,6 +482,7 @@ export interface VerifyOtpBody {
 
 export interface VerifyOtpResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -482,9 +495,11 @@ export interface VerifyOtpResponse {
     shouldVerifyMFA: boolean;
     requiresPasswordChange: boolean;
     onboardingStatus: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
+      /** @format uuid */
       userId: string;
       dashboard: boolean;
       courses: boolean;
@@ -507,6 +522,7 @@ export interface RedeemMobileLinkBody {
 
 export interface RedeemMobileLinkResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -519,9 +535,11 @@ export interface RedeemMobileLinkResponse {
     shouldVerifyMFA: boolean;
     requiresPasswordChange: boolean;
     onboardingStatus: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
+      /** @format uuid */
       userId: string;
       dashboard: boolean;
       courses: boolean;
@@ -546,6 +564,7 @@ export interface CreateMagicLinkResponse {
 
 export interface HandleMagicLinkResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -558,9 +577,11 @@ export interface HandleMagicLinkResponse {
     shouldVerifyMFA: boolean;
     requiresPasswordChange: boolean;
     onboardingStatus: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
+      /** @format uuid */
       userId: string;
       dashboard: boolean;
       courses: boolean;
@@ -692,8 +713,8 @@ export interface GetPublicRegistrationFormResponse {
       type: "checkbox";
       /** @minLength 1 */
       label: string;
-      baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-      availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+      baseLanguage: "en" | "fa";
+      availableLocales: ("en" | "fa")[];
       required: boolean;
       displayOrder: number;
       archived: boolean;
@@ -706,7 +727,7 @@ export interface GetPublicRegistrationFormResponse {
 export interface GetUserSettingsResponse {
   data:
     | {
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default false */
         isMFAEnabled: boolean;
         discussionReplyEmails?: boolean;
@@ -714,7 +735,7 @@ export interface GetUserSettingsResponse {
         mentionEmails?: boolean;
       }
     | {
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default false */
         isMFAEnabled: boolean;
         discussionReplyEmails?: boolean;
@@ -727,7 +748,7 @@ export interface GetUserSettingsResponse {
 }
 
 export interface UpdateUserSettingsBody {
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
   adminNewUserNotification?: boolean;
   adminFinishedCourseNotification?: boolean;
   configWarningDismissed?: boolean;
@@ -736,7 +757,7 @@ export interface UpdateUserSettingsBody {
 export interface UpdateUserSettingsResponse {
   data:
     | {
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default false */
         isMFAEnabled: boolean;
         discussionReplyEmails?: boolean;
@@ -744,7 +765,7 @@ export interface UpdateUserSettingsResponse {
         mentionEmails?: boolean;
       }
     | {
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default false */
         isMFAEnabled: boolean;
         discussionReplyEmails?: boolean;
@@ -765,7 +786,7 @@ export interface UpdateNotificationPreferencesBody {
 export interface UpdateNotificationPreferencesResponse {
   data:
     | {
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default false */
         isMFAEnabled: boolean;
         discussionReplyEmails?: boolean;
@@ -773,7 +794,7 @@ export interface UpdateNotificationPreferencesResponse {
         mentionEmails?: boolean;
       }
     | {
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default false */
         isMFAEnabled: boolean;
         discussionReplyEmails?: boolean;
@@ -938,7 +959,7 @@ export interface ResetDashboardSettingsResponse {
 
 export interface UpdateAdminNewUserNotificationResponse {
   data: {
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     /** @default false */
     isMFAEnabled: boolean;
     discussionReplyEmails?: boolean;
@@ -1474,6 +1495,62 @@ export interface UpdateLiveTrainingMaxParallelSessionsResponse {
   };
 }
 
+export interface SetInterfaceFeatureBody {
+  feature: "assistantWidgetEnabled" | "mentorAuthoringEnabled" | "helpTutorialsEnabled";
+  enabled: boolean;
+}
+
+export interface SetInterfaceFeatureResponse {
+  data: {
+    unregisteredUserCoursesAccessibility: boolean;
+    modernCourseListEnabled: boolean;
+    publicCoursePreviewEnabled: boolean;
+    featuredCourseId: string | null;
+    courseDiscussionsEnabled: boolean;
+    forumEnabled: boolean;
+    gamificationEnabled: boolean;
+    leaderboardsEnabled: boolean;
+    leaderboardVisibility: "closed" | "public";
+    calendarEnabled: boolean;
+    liveTrainingEnabled: boolean;
+    /** @min 1 */
+    liveTrainingMaxParallelSessions: number;
+    trainerRoleUserCount?: number;
+    certificateBackgroundImage: string | null;
+    companyInformation?: {
+      companyName?: string;
+      /** @maxLength 10 */
+      companyShortName?: string;
+      registeredAddress?: string;
+      taxNumber?: string;
+      emailAddress?: string;
+      courtRegisterNumber?: string;
+    };
+    platformLogoS3Key: string | null;
+    loginBackgroundImageS3Key: string | null;
+    platformSimpleLogoS3Key: string | null;
+    MFAEnforcedRoles: string[];
+    defaultCourseCurrency: "pln" | "eur" | "gbp" | "usd";
+    inviteOnlyRegistration: boolean;
+    primaryColor: string | null;
+    contrastColor: string | null;
+    backgroundColor: string | null;
+    accentColor: string | null;
+    unregisteredUserQAAccessibility: boolean;
+    QAEnabled: boolean;
+    unregisteredUserNewsAccessibility: boolean;
+    newsEnabled: boolean;
+    unregisteredUserArticlesAccessibility: boolean;
+    articlesEnabled: boolean;
+    assistantWidgetEnabled?: boolean;
+    mentorAuthoringEnabled?: boolean;
+    helpTutorialsEnabled?: boolean;
+    learningPathsEnabled: boolean;
+    ageLimit: 13 | 16 | null;
+    loginPageFiles: string[];
+  };
+}
+
 export interface UpdateLearningPathsEnabledResponse {
   data: {
     unregisteredUserCoursesAccessibility: boolean;
@@ -1578,7 +1655,7 @@ export interface UpdateGamificationEnabledResponse {
 
 export interface UpdateAdminFinishedCourseNotificationResponse {
   data: {
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     /** @default false */
     isMFAEnabled: boolean;
     discussionReplyEmails?: boolean;
@@ -1592,7 +1669,7 @@ export interface UpdateAdminFinishedCourseNotificationResponse {
 
 export interface UpdateAdminOverdueCourseNotificationResponse {
   data: {
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     /** @default false */
     isMFAEnabled: boolean;
     discussionReplyEmails?: boolean;
@@ -1674,22 +1751,10 @@ export interface GetAdminRegistrationFormResponse {
         /** @minLength 1 */
         en?: string;
         /** @minLength 1 */
-        pl?: string;
-        /** @minLength 1 */
-        de?: string;
-        /** @minLength 1 */
-        lt?: string;
-        /** @minLength 1 */
-        cs?: string;
-        /** @minLength 1 */
-        es?: string;
-        /** @minLength 1 */
-        fr?: string;
-        /** @minLength 1 */
         fa?: string;
       };
-      baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-      availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+      baseLanguage: "en" | "fa";
+      availableLocales: ("en" | "fa")[];
       required: boolean;
       displayOrder: number;
       archived: boolean;
@@ -1708,22 +1773,10 @@ export interface UpdateRegistrationFormBody {
       /** @minLength 1 */
       en?: string;
       /** @minLength 1 */
-      pl?: string;
-      /** @minLength 1 */
-      de?: string;
-      /** @minLength 1 */
-      lt?: string;
-      /** @minLength 1 */
-      cs?: string;
-      /** @minLength 1 */
-      es?: string;
-      /** @minLength 1 */
-      fr?: string;
-      /** @minLength 1 */
       fa?: string;
     };
-    baseLanguage?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales?: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage?: "en" | "fa";
+    availableLocales?: ("en" | "fa")[];
     required: boolean;
     displayOrder: number;
     archived: boolean;
@@ -1740,22 +1793,10 @@ export interface UpdateRegistrationFormResponse {
         /** @minLength 1 */
         en?: string;
         /** @minLength 1 */
-        pl?: string;
-        /** @minLength 1 */
-        de?: string;
-        /** @minLength 1 */
-        lt?: string;
-        /** @minLength 1 */
-        cs?: string;
-        /** @minLength 1 */
-        es?: string;
-        /** @minLength 1 */
-        fr?: string;
-        /** @minLength 1 */
         fa?: string;
       };
-      baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-      availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+      baseLanguage: "en" | "fa";
+      availableLocales: ("en" | "fa")[];
       required: boolean;
       displayOrder: number;
       archived: boolean;
@@ -1829,7 +1870,7 @@ export interface UpdateConfigWarningDismissedBody {
 
 export interface UpdateConfigWarningDismissedResponse {
   data: {
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     /** @default false */
     isMFAEnabled: boolean;
     discussionReplyEmails?: boolean;
@@ -2074,6 +2115,7 @@ export interface UpdatePermissionMatrixResponse {
 
 export interface GetUsersResponse {
   data: ({
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -2114,9 +2156,10 @@ export interface GetRolesResponse {
 export interface GetUserByIdResponse {
   data: {
     phone?: string | null;
-    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language?: "en" | "fa";
     nationalId?: string;
     hasNationalId?: boolean;
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -2177,6 +2220,7 @@ export interface UpdateUserBody {
 
 export interface UpdateUserResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -2223,11 +2267,12 @@ export interface AdminUpdateUserBody {
   roleSlugs?: string[];
   archived?: boolean;
   password?: string;
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface AdminUpdateUserResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -2351,7 +2396,7 @@ export interface CreateUserBody {
   lastName: string;
   roleSlugs: string[];
   managedGroupIds?: string[];
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface CreateUserResponse {
@@ -2376,9 +2421,11 @@ export interface ImportUsersResponse {
 
 export interface ResetOnboardingStatusResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
+    /** @format uuid */
     userId: string;
     dashboard: boolean;
     courses: boolean;
@@ -2391,9 +2438,11 @@ export interface ResetOnboardingStatusResponse {
 
 export interface MarkOnboardingCompleteResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
+    /** @format uuid */
     userId: string;
     dashboard: boolean;
     courses: boolean;
@@ -2410,9 +2459,10 @@ export interface GetAllGroupsResponse {
     id: string;
     name: string;
     characteristic: string | null;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     users?: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
@@ -2441,9 +2491,10 @@ export interface GetGroupByIdResponse {
     id: string;
     name: string;
     characteristic: string | null;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     users?: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
@@ -2466,9 +2517,10 @@ export interface GetUserGroupsResponse {
     id: string;
     name: string;
     characteristic: string | null;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     users?: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
@@ -2494,7 +2546,7 @@ export interface GetUserGroupsResponse {
 export interface CreateGroupBody {
   name: string;
   characteristic?: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface CreateGroupResponse {
@@ -2508,7 +2560,7 @@ export interface CreateGroupResponse {
 export interface UpdateGroupBody {
   name?: string;
   characteristic?: string;
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface UpdateGroupResponse {
@@ -2517,8 +2569,8 @@ export interface UpdateGroupResponse {
     id: string;
     name: string;
     characteristic?: string | null;
-    availableLocales?: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales?: ("en" | "fa")[];
+    baseLanguage?: "en" | "fa";
     createdAt: string;
     updatedAt: string;
     isMandatory?: boolean;
@@ -2544,8 +2596,8 @@ export interface CreateLanguageResponse {
     sequenceEnabled: boolean;
     /** @format uuid */
     authorId: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     createdAt: string;
     updatedAt: string;
   };
@@ -2556,14 +2608,14 @@ export interface DeleteLanguageResponse {
     /** @format uuid */
     id: string;
     title: string;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     createdAt: string | null;
   };
 }
 
 export interface UpdateBaseLanguageBody {
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage: "en" | "fa";
 }
 
 export interface UpdateBaseLanguageResponse {
@@ -2571,8 +2623,8 @@ export interface UpdateBaseLanguageResponse {
     /** @format uuid */
     id: string;
     title: string;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     createdAt: string | null;
   };
 }
@@ -2605,8 +2657,8 @@ export interface GetGroupsByCourseResponse {
     id: string;
     name: string;
     characteristic?: string | null;
-    availableLocales?: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales?: ("en" | "fa")[];
+    baseLanguage?: "en" | "fa";
     createdAt: string;
     updatedAt: string;
     isMandatory?: boolean;
@@ -2616,6 +2668,8 @@ export interface GetGroupsByCourseResponse {
 
 export interface GetCourseResponse {
   data: {
+    isCourseTrainer?: boolean;
+    isCourseOperator?: boolean;
     learningState?: {
       enabled: boolean;
       current: {
@@ -2717,8 +2771,8 @@ export interface GetCourseResponse {
     slug: string;
     stripeProductId: string | null;
     stripePriceId: string | null;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     dueDate: string | null;
     isManagerPreview?: boolean;
     /** @min 0 */
@@ -2758,6 +2812,11 @@ export interface GetBetaCourseByIdResponse {
         avatarReferenceUrl?: string;
         fileType?: string | null;
         questions?: {
+          /**
+           * @min 1
+           * @max 1000
+           */
+          maximumPoints?: number;
           /** @format uuid */
           id?: string;
           type:
@@ -2790,11 +2849,11 @@ export interface GetBetaCourseByIdResponse {
             matchedWord?: string | null;
             scaleAnswer?: number | null;
             /** @default "en" */
-            language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+            language?: "en" | "fa";
             feedback?: string | null;
           }[];
           /** @default "en" */
-          language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+          language?: "en" | "fa";
           scoringMode?: "all_or_nothing" | "partial";
           correctFeedback?: string | null;
           incorrectFeedback?: string | null;
@@ -2842,8 +2901,8 @@ export interface GetBetaCourseByIdResponse {
     thumbnailS3SingedUrl?: string | null;
     trailerUrl?: string | null;
     title: string;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     sourceCourseId?: string | null;
     sourceTenantId?: string | null;
   };
@@ -2869,7 +2928,7 @@ export type CreateCourseBody = {
   isScorm?: boolean;
   hasCertificate?: boolean;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 } & {
   chapters?: string[];
 };
@@ -2884,7 +2943,7 @@ export interface CreateCourseResponse {
 
 export interface UpdateCourseMediaBody {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /**
    * @min 0
    * @max 100
@@ -2923,7 +2982,7 @@ export interface UpdateCourseBody {
   categoryId?: string;
   chapters?: string[];
   /** @default "en" */
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface UpdateCourseResponse {
@@ -2991,6 +3050,7 @@ export interface GetCourseSettingsResponse {
     lessonSequenceEnabled: boolean;
     /** @default true */
     quizRetakeEnabled?: boolean;
+    /** @default true */
     quizFeedbackEnabled: boolean;
     /** @default true */
     videoCompletionTrackingEnabled?: boolean;
@@ -3230,8 +3290,8 @@ export interface GetAvailableCourseCategoriesResponse {
     /** @format uuid */
     id: string;
     title: string;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     createdAt: string | null;
   }[];
   pagination: {
@@ -3723,8 +3783,6 @@ export interface GetCourseStudentsQuizResultsResponse {
     lessonId: string;
     quizName: string;
     quizScore: number;
-    attempts: number;
-    lastAttempt: string;
     totalGrade: number;
     attemptId: string | null;
     percentage: number;
@@ -3739,6 +3797,8 @@ export interface GetCourseStudentsQuizResultsResponse {
       originalPercentage: number;
       previousPercentage: number;
     }[];
+    attempts: number;
+    lastAttempt: string;
   }[];
   pagination: {
     totalItems: number;
@@ -3908,6 +3968,11 @@ export type BetaCreateChapterBody = {
     avatarReferenceUrl?: string;
     fileType?: string | null;
     questions?: {
+      /**
+       * @min 1
+       * @max 1000
+       */
+      maximumPoints?: number;
       /** @format uuid */
       id?: string;
       type:
@@ -3941,11 +4006,11 @@ export type BetaCreateChapterBody = {
         matchedWord?: string | null;
         scaleAnswer?: number | null;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         feedback?: string | null;
       }[];
       /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language?: "en" | "fa";
       scoringMode?: "all_or_nothing" | "partial";
       correctFeedback?: string | null;
       incorrectFeedback?: string | null;
@@ -3997,6 +4062,11 @@ export type UpdateChapterBody = ({
     avatarReferenceUrl?: string;
     fileType?: string | null;
     questions?: {
+      /**
+       * @min 1
+       * @max 1000
+       */
+      maximumPoints?: number;
       /** @format uuid */
       id?: string;
       type:
@@ -4030,11 +4100,11 @@ export type UpdateChapterBody = ({
         matchedWord?: string | null;
         scaleAnswer?: number | null;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         feedback?: string | null;
       }[];
       /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language?: "en" | "fa";
       scoringMode?: "all_or_nothing" | "partial";
       correctFeedback?: string | null;
       incorrectFeedback?: string | null;
@@ -4065,7 +4135,7 @@ export type UpdateChapterBody = ({
   courseId?: string;
 }) & {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 };
 
 export interface UpdateChapterResponse {
@@ -4102,6 +4172,11 @@ export interface UpdateFreemiumStatusResponse {
   };
 }
 
+export interface CopyQuizBody {
+  /** @format uuid */
+  chapterId: string;
+}
+
 export interface GetLessonsResponse {
   data: {
     /** @format uuid */
@@ -4135,6 +4210,11 @@ export interface GetLessonByIdResponse {
     fileUrl: string | null;
     quizDetails?: {
       questions: {
+        /**
+         * @min 1
+         * @max 1000
+         */
+        maximumPoints?: number;
         /** @format uuid */
         id: string;
         type:
@@ -4169,7 +4249,7 @@ export interface GetLessonByIdResponse {
           feedback?: string | null;
         }[];
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         scoringMode?: "all_or_nothing" | "partial";
         correctFeedback?: string | null;
         incorrectFeedback?: string | null;
@@ -4194,16 +4274,20 @@ export interface GetLessonByIdResponse {
     attemptsLimit: number | null;
     quizCooldownInHours: number | null;
     forwardOnly?: boolean;
-  totalGrade?: number;
-  showGrade?: boolean;
-  timeLimitMinutes?: number | null;
+    /**
+     * @min 1
+     * @max 10000
+     */
+    totalGrade?: number;
+    showGrade?: boolean;
+    timeLimitMinutes?: number | null;
     earnedGrade?: number;
     quizAttempt?: {
       /** @format uuid */
       attemptId: string;
       startedAt: string;
-      forwardOnly?: boolean;
       expiresAt: string | null;
+      forwardOnly?: boolean;
       serverNow: string;
       submitGraceSeconds: number;
       draftAnswers: {
@@ -4233,7 +4317,7 @@ export interface GetLessonByIdResponse {
     displayOrder: number;
     isExternal?: boolean;
     nextLessonId: string | null;
-    userLanguage?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    userLanguage?: "en" | "fa";
     status?: "active" | "completed" | "archived";
     /** @format uuid */
     threadId?: string;
@@ -4316,12 +4400,15 @@ export interface GetLessonByIdResponse {
             fullName: string | null;
             profilePictureUrl: string | null;
           };
-          hosts: {
+          hosts: ({
             /** @format uuid */
             id: string;
             fullName: string | null;
             profilePictureUrl: string | null;
-          }[];
+          } & {
+            inherited?: boolean;
+            direct?: boolean;
+          })[];
           linkedCourses: {
             /** @format uuid */
             id: string;
@@ -4387,6 +4474,11 @@ export type BetaCreateLessonBody = {
   avatarReferenceUrl?: string;
   fileType?: string | null;
   questions?: {
+    /**
+     * @min 1
+     * @max 1000
+     */
+    maximumPoints?: number;
     /** @format uuid */
     id?: string;
     type:
@@ -4420,11 +4512,11 @@ export type BetaCreateLessonBody = {
       matchedWord?: string | null;
       scaleAnswer?: number | null;
       /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language?: "en" | "fa";
       feedback?: string | null;
     }[];
     /** @default "en" */
-    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language?: "en" | "fa";
     scoringMode?: "all_or_nothing" | "partial";
     correctFeedback?: string | null;
     incorrectFeedback?: string | null;
@@ -4467,7 +4559,7 @@ export interface BetaCreateLiveTrainingLessonBody {
   /** @format uuid */
   chapterId: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   displayOrder?: number;
   contextId?: string;
   liveTraining?: {
@@ -4522,7 +4614,7 @@ export interface AttachLiveTrainingLessonBody {
    */
   title: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   liveTraining?: {
     /**
      * @minLength 1
@@ -4582,6 +4674,11 @@ export type BetaCreateAiMentorLessonBody = {
   avatarReferenceUrl?: string;
   fileType?: string | null;
   questions?: {
+    /**
+     * @min 1
+     * @max 1000
+     */
+    maximumPoints?: number;
     /** @format uuid */
     id?: string;
     type:
@@ -4615,11 +4712,11 @@ export type BetaCreateAiMentorLessonBody = {
       matchedWord?: string | null;
       scaleAnswer?: number | null;
       /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language?: "en" | "fa";
       feedback?: string | null;
     }[];
     /** @default "en" */
-    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language?: "en" | "fa";
     scoringMode?: "all_or_nothing" | "partial";
     correctFeedback?: string | null;
     incorrectFeedback?: string | null;
@@ -4718,99 +4815,10 @@ export type BetaUpdateAiMentorLessonBody = ({
   avatarReferenceUrl?: string;
   fileType?: string | null;
   questions?: {
-    /** @format uuid */
-    id?: string;
-    type:
-      | "brief_response"
-      | "detailed_response"
-      | "scale_1_5"
-      | "single_choice"
-      | "multiple_choice"
-      | "true_or_false"
-      | "photo_question_single_choice"
-      | "photo_question_multiple_choice"
-      | "fill_in_the_blanks_text"
-      | "fill_in_the_blanks_dnd"
-      | "matching";
-    description?: string | null;
-    title: string;
-    displayOrder?: number;
-    solutionExplanation?: string;
-    photoS3Key?: string | null;
-    requiresReview?: boolean;
-    options?: {
-      /** @format uuid */
-      id?: string;
-      /** @maxLength 250 */
-      optionText: string;
-      displayOrder: number | null;
-      isStudentAnswer?: boolean | null;
-      isCorrect: boolean;
-      /** @format uuid */
-      questionId?: string;
-      matchedWord?: string | null;
-      scaleAnswer?: number | null;
-      /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-      feedback?: string | null;
-    }[];
-    /** @default "en" */
-    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    scoringMode?: "all_or_nothing" | "partial";
-    correctFeedback?: string | null;
-    incorrectFeedback?: string | null;
-  }[];
-  liveTrainingId?: string | null;
-  updatedAt?: string;
-} & {
-  name?: string;
-  voiceMode?: "preset" | "custom";
-  ttsPreset?: "male" | "female";
-  customTtsReference?: string | null;
-}) & {
-  /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-};
-
-export interface BetaUpdateAiMentorLessonResponse {
-  data: {
-    message: string;
-  };
-}
-
-export type BetaCreateQuizLessonBody = {
-  title: string;
-  type: string;
-  description?: string;
-  solutionExplanation?: string;
-  fileS3Key?: string;
-  fileType?: string;
-  thresholdScore: number;
-  attemptsLimit: number | null;
-  quizCooldownInHours: number | null;
-  forwardOnly?: boolean;
-  totalGrade?: number;
-  showGrade?: boolean;
-  timeLimitMinutes?: number | null;
-  feedbackMode?: "full" | "score_only" | "none";
-  questionOrderMode?: "author_order" | "random";
-  answerOptionOrderMode?: "author_order" | "random";
-  feedbackRanges?: {
-    /** @format uuid */
-    id?: string;
     /**
-     * @min 0
-     * @max 100
+     * @min 1
+     * @max 1000
      */
-    minPercent: number;
-    /**
-     * @min 0
-     * @max 100
-     */
-    maxPercent: number;
-    message: string;
-  }[];
-  questions?: {
     maximumPoints?: number;
     /** @format uuid */
     id?: string;
@@ -4845,11 +4853,114 @@ export type BetaCreateQuizLessonBody = {
       matchedWord?: string | null;
       scaleAnswer?: number | null;
       /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language?: "en" | "fa";
       feedback?: string | null;
     }[];
     /** @default "en" */
-    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language?: "en" | "fa";
+    scoringMode?: "all_or_nothing" | "partial";
+    correctFeedback?: string | null;
+    incorrectFeedback?: string | null;
+  }[];
+  liveTrainingId?: string | null;
+  updatedAt?: string;
+} & {
+  name?: string;
+  voiceMode?: "preset" | "custom";
+  ttsPreset?: "male" | "female";
+  customTtsReference?: string | null;
+}) & {
+  /** @default "en" */
+  language: "en" | "fa";
+};
+
+export interface BetaUpdateAiMentorLessonResponse {
+  data: {
+    message: string;
+  };
+}
+
+export type BetaCreateQuizLessonBody = {
+  title: string;
+  type: string;
+  description?: string;
+  solutionExplanation?: string;
+  fileS3Key?: string;
+  fileType?: string;
+  thresholdScore: number;
+  quizRetakeEnabled?: boolean;
+  attemptsLimit: number | null;
+  quizCooldownInHours: number | null;
+  forwardOnly?: boolean;
+  /**
+   * @min 1
+   * @max 10000
+   */
+  totalGrade?: number;
+  showGrade?: boolean;
+  timeLimitMinutes?: number | null;
+  feedbackMode?: "full" | "score_only" | "none";
+  questionOrderMode?: "author_order" | "random";
+  answerOptionOrderMode?: "author_order" | "random";
+  feedbackRanges?: {
+    /** @format uuid */
+    id?: string;
+    /**
+     * @min 0
+     * @max 100
+     */
+    minPercent: number;
+    /**
+     * @min 0
+     * @max 100
+     */
+    maxPercent: number;
+    message: string;
+  }[];
+  questions?: {
+    /**
+     * @min 1
+     * @max 1000
+     */
+    maximumPoints?: number;
+    /** @format uuid */
+    id?: string;
+    type:
+      | "brief_response"
+      | "detailed_response"
+      | "scale_1_5"
+      | "single_choice"
+      | "multiple_choice"
+      | "true_or_false"
+      | "photo_question_single_choice"
+      | "photo_question_multiple_choice"
+      | "fill_in_the_blanks_text"
+      | "fill_in_the_blanks_dnd"
+      | "matching";
+    description?: string | null;
+    title: string;
+    displayOrder?: number;
+    solutionExplanation?: string;
+    photoS3Key?: string | null;
+    requiresReview?: boolean;
+    options?: {
+      /** @format uuid */
+      id?: string;
+      /** @maxLength 250 */
+      optionText: string;
+      displayOrder: number | null;
+      isStudentAnswer?: boolean | null;
+      isCorrect: boolean;
+      /** @format uuid */
+      questionId?: string;
+      matchedWord?: string | null;
+      scaleAnswer?: number | null;
+      /** @default "en" */
+      language?: "en" | "fa";
+      feedback?: string | null;
+    }[];
+    /** @default "en" */
+    language?: "en" | "fa";
     scoringMode?: "all_or_nothing" | "partial";
     correctFeedback?: string | null;
     incorrectFeedback?: string | null;
@@ -4876,9 +4987,14 @@ export type BetaUpdateQuizLessonBody = ({
   fileS3Key?: string;
   fileType?: string;
   thresholdScore?: number;
+  quizRetakeEnabled?: boolean;
   attemptsLimit?: number | null;
   quizCooldownInHours?: number | null;
   forwardOnly?: boolean;
+  /**
+   * @min 1
+   * @max 10000
+   */
   totalGrade?: number;
   showGrade?: boolean;
   timeLimitMinutes?: number | null;
@@ -4901,6 +5017,10 @@ export type BetaUpdateQuizLessonBody = ({
     message: string;
   }[];
   questions?: {
+    /**
+     * @min 1
+     * @max 1000
+     */
     maximumPoints?: number;
     /** @format uuid */
     id?: string;
@@ -4935,11 +5055,11 @@ export type BetaUpdateQuizLessonBody = ({
       matchedWord?: string | null;
       scaleAnswer?: number | null;
       /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language?: "en" | "fa";
       feedback?: string | null;
     }[];
     /** @default "en" */
-    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language?: "en" | "fa";
     scoringMode?: "all_or_nothing" | "partial";
     correctFeedback?: string | null;
     incorrectFeedback?: string | null;
@@ -4950,7 +5070,7 @@ export type BetaUpdateQuizLessonBody = ({
   displayOrder?: number;
 }) & {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 };
 
 export interface BetaUpdateQuizLessonResponse {
@@ -4967,6 +5087,11 @@ export type BetaUpdateLessonBody = ({
   avatarReferenceUrl?: string;
   fileType?: string | null;
   questions?: {
+    /**
+     * @min 1
+     * @max 1000
+     */
+    maximumPoints?: number;
     /** @format uuid */
     id?: string;
     type:
@@ -5000,11 +5125,11 @@ export type BetaUpdateLessonBody = ({
       matchedWord?: string | null;
       scaleAnswer?: number | null;
       /** @default "en" */
-      language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language?: "en" | "fa";
       feedback?: string | null;
     }[];
     /** @default "en" */
-    language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language?: "en" | "fa";
     scoringMode?: "all_or_nothing" | "partial";
     correctFeedback?: string | null;
     incorrectFeedback?: string | null;
@@ -5029,7 +5154,7 @@ export type BetaUpdateLessonBody = ({
   contextId?: string;
 }) & {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 };
 
 export interface BetaUpdateLessonResponse {
@@ -5046,8 +5171,9 @@ export interface RemoveLessonResponse {
 
 export interface EvaluationQuizBody {
   /** @format uuid */
-  lessonId: string;
   attemptId?: string;
+  /** @format uuid */
+  lessonId: string;
   questionsAnswers: {
     /** @format uuid */
     questionId: string;
@@ -5066,7 +5192,7 @@ export interface EvaluationQuizBody {
         }
     )[];
   }[];
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface EvaluationQuizResponse {
@@ -5085,7 +5211,7 @@ export interface EvaluationQuizResponse {
 export interface StartQuizAttemptBody {
   /** @format uuid */
   lessonId: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface StartQuizAttemptResponse {
@@ -5095,8 +5221,8 @@ export interface StartQuizAttemptResponse {
       /** @format uuid */
       attemptId: string;
       startedAt: string;
-      forwardOnly?: boolean;
       expiresAt: string | null;
+      forwardOnly?: boolean;
       serverNow: string;
       submitGraceSeconds: number;
       draftAnswers: {
@@ -5190,7 +5316,7 @@ export interface UpdateEmbedLessonBody {
   /** @format uuid */
   lessonId: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface UpdateEmbedLessonResponse {
@@ -5250,9 +5376,9 @@ export interface GetConfigurationResponse {
       id: string;
       description: string;
     }[];
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    language: "en" | "fa";
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
   } | null;
 }
 
@@ -5334,9 +5460,9 @@ export interface ReplaceConfigurationResponse {
       id: string;
       description: string;
     }[];
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    language: "en" | "fa";
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
   };
 }
 
@@ -5405,9 +5531,9 @@ export interface UpdateTranslationsResponse {
       id: string;
       description: string;
     }[];
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    language: "en" | "fa";
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
   };
 }
 
@@ -6949,10 +7075,10 @@ export interface GetAiMentorConfigurationResponse {
         needsConfiguration: boolean;
         hasMissingTranslations: boolean;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default "en" */
-        baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-        availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+        baseLanguage: "en" | "fa";
+        availableLocales: ("en" | "fa")[];
         type: "teacher";
         taskGoal: string;
         expertise: string;
@@ -6970,10 +7096,10 @@ export interface GetAiMentorConfigurationResponse {
         needsConfiguration: boolean;
         hasMissingTranslations: boolean;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default "en" */
-        baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-        availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+        baseLanguage: "en" | "fa";
+        availableLocales: ("en" | "fa")[];
         type: "roleplay";
         scenario: string;
         aiRole: string;
@@ -7026,10 +7152,10 @@ export interface ReplaceAiMentorConfigurationResponse {
         needsConfiguration: boolean;
         hasMissingTranslations: boolean;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default "en" */
-        baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-        availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+        baseLanguage: "en" | "fa";
+        availableLocales: ("en" | "fa")[];
         type: "teacher";
         taskGoal: string;
         expertise: string;
@@ -7047,10 +7173,10 @@ export interface ReplaceAiMentorConfigurationResponse {
         needsConfiguration: boolean;
         hasMissingTranslations: boolean;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default "en" */
-        baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-        availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+        baseLanguage: "en" | "fa";
+        availableLocales: ("en" | "fa")[];
         type: "roleplay";
         scenario: string;
         aiRole: string;
@@ -7101,10 +7227,10 @@ export interface UpdateAiMentorConfigurationTranslationsResponse {
         needsConfiguration: boolean;
         hasMissingTranslations: boolean;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default "en" */
-        baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-        availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+        baseLanguage: "en" | "fa";
+        availableLocales: ("en" | "fa")[];
         type: "teacher";
         taskGoal: string;
         expertise: string;
@@ -7122,10 +7248,10 @@ export interface UpdateAiMentorConfigurationTranslationsResponse {
         needsConfiguration: boolean;
         hasMissingTranslations: boolean;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         /** @default "en" */
-        baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-        availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+        baseLanguage: "en" | "fa";
+        availableLocales: ("en" | "fa")[];
         type: "roleplay";
         scenario: string;
         aiRole: string;
@@ -8416,7 +8542,7 @@ export type GetCertificateResponse = {
 export interface DownloadCertificateBody {
   /** @format uuid */
   certificateId: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface CreateCertificateShareLinkBody {
@@ -8496,7 +8622,7 @@ export interface GetTodayPracticeResponse {
     /** @format uuid */
     id: string;
     practiceDate: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     title: string | null;
     aiMentorName: string | null;
     threadId: string | null;
@@ -8529,7 +8655,7 @@ export interface GetTodayPracticeResponse {
 }
 
 export interface CreatePracticeBody {
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /**
    * @minLength 1
    * @maxLength 3000
@@ -8542,7 +8668,7 @@ export interface CreatePracticeResponse {
     /** @format uuid */
     id: string;
     practiceDate: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     title: string | null;
     aiMentorName: string | null;
     threadId: string | null;
@@ -8579,7 +8705,7 @@ export interface GetPracticeResponse {
     /** @format uuid */
     id: string;
     practiceDate: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     title: string | null;
     aiMentorName: string | null;
     threadId: string | null;
@@ -8616,7 +8742,7 @@ export interface RetryPracticeResponse {
     /** @format uuid */
     id: string;
     practiceDate: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     title: string | null;
     aiMentorName: string | null;
     threadId: string | null;
@@ -8653,7 +8779,7 @@ export interface ReplayPracticeResponse {
     /** @format uuid */
     id: string;
     practiceDate: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     title: string | null;
     aiMentorName: string | null;
     threadId: string | null;
@@ -8691,7 +8817,7 @@ export interface GetThreadResponse {
     id: string;
     title: string;
     /** @default "en" */
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     archived: boolean;
     createdAt: string;
     updatedAt: string;
@@ -8980,7 +9106,7 @@ export interface UploadAssetBody {
   /** @format uuid */
   contextId?: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   title: string;
   description: string;
   visibility?: "public" | "private";
@@ -9067,12 +9193,15 @@ export interface GetLiveTrainingResponse {
       fullName: string | null;
       profilePictureUrl: string | null;
     };
-    hosts: {
+    hosts: ({
       /** @format uuid */
       id: string;
       fullName: string | null;
       profilePictureUrl: string | null;
-    }[];
+    } & {
+      inherited?: boolean;
+      direct?: boolean;
+    })[];
     linkedCourses: {
       /** @format uuid */
       id: string;
@@ -9130,7 +9259,7 @@ export interface GetLiveTrainingResponse {
 
 export interface CreateLiveTrainingBody {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /**
    * @minLength 1
    * @maxLength 120
@@ -9182,7 +9311,7 @@ export interface GetHostCandidatesResponse {
 
 export type UpdateLiveTrainingBody = {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 } & {
   /**
    * @minLength 1
@@ -9252,12 +9381,15 @@ export interface UpdateLiveTrainingResponse {
       fullName: string | null;
       profilePictureUrl: string | null;
     };
-    hosts: {
+    hosts: ({
       /** @format uuid */
       id: string;
       fullName: string | null;
       profilePictureUrl: string | null;
-    }[];
+    } & {
+      inherited?: boolean;
+      direct?: boolean;
+    })[];
     linkedCourses: {
       /** @format uuid */
       id: string;
@@ -9493,6 +9625,35 @@ export interface GetSessionResponse {
   };
 }
 
+export interface EmergencyResponse {
+  data: {
+    provider?: string;
+    /** @format uuid */
+    id: string;
+    status: "waiting" | "active" | "ended" | "failed";
+    startedAt: string | null;
+    endedAt: string | null;
+    startedByUserId: string | null;
+    endedByUserId: string | null;
+    startedBy: {
+      /** @format uuid */
+      id: string;
+      fullName: string | null;
+      profilePictureUrl: string | null;
+    } | null;
+    endedBy: {
+      /** @format uuid */
+      id: string;
+      fullName: string | null;
+      profilePictureUrl: string | null;
+    } | null;
+    activeParticipantCount: number;
+    uniqueParticipantCount: number;
+    peakParticipantCount: number;
+    endReason: string | null;
+  };
+}
+
 export interface EndSessionResponse {
   data: {
     provider?: string;
@@ -9524,6 +9685,7 @@ export interface EndSessionResponse {
 
 export interface GetAllAnnouncementsResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -9539,8 +9701,8 @@ export interface GetAllAnnouncementsResponse {
     linkPath: string | null;
     title: string;
     content: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     deletedAt: string | null;
     isRead: boolean | null;
   }[];
@@ -9560,6 +9722,7 @@ export interface GetUnreadAnnouncementsCountResponse {
 
 export interface GetAnnouncementsForUserResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -9575,8 +9738,8 @@ export interface GetAnnouncementsForUserResponse {
     linkPath: string | null;
     title: string;
     content: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     deletedAt: string | null;
     isRead: boolean;
   }[];
@@ -9591,10 +9754,10 @@ export interface GetAnnouncementsForUserResponse {
 export interface CreateAnnouncementBody {
   /** @default null */
   groupId: string | null;
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage: "en" | "fa";
   /** @minItems 1 */
   translations: {
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     /**
      * @minLength 1
      * @maxLength 120
@@ -9610,6 +9773,7 @@ export interface CreateAnnouncementBody {
 
 export interface CreateAnnouncementResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
@@ -9625,8 +9789,8 @@ export interface CreateAnnouncementResponse {
     linkPath: string | null;
     title: string;
     content: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     deletedAt: string | null;
   };
 }
@@ -9639,13 +9803,16 @@ export interface MarkAllAnnouncementsAsReadResponse {
 
 export interface MarkAnnouncementAsReadResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
+    /** @format uuid */
     userId: string;
+    /** @format uuid */
     announcementId: string;
     isRead: boolean;
-    readAt: string | null;
+    readAt: string;
   };
 }
 
@@ -9778,9 +9945,24 @@ export interface GetIsConfigSetupResponse {
 
 export interface ConferenceSettingsResponse {
   data: {
+    bbb?: boolean;
+    adobe?: boolean;
+    adobeShutdown?: boolean;
+    /** @maxLength 32000 */
+    adobeMappings?: string;
+    /** @maxLength 300 */
+    bbbUrl?: string;
+    /** @maxLength 300 */
+    adobeUrl?: string;
+    /** @maxLength 300 */
+    adobeLogin?: string;
+    /** @maxLength 300 */
+    adobeAccount?: string;
+    /** @maxLength 300 */
+    adobeFolder?: string;
     livekit: boolean;
     plugnmeet: boolean;
-    preferred: "livekit" | "plugnmeet";
+    preferred: "livekit" | "plugnmeet" | "bbb" | "adobe";
     /** @maxLength 300 */
     origin: string;
     webinar: boolean;
@@ -9800,15 +9982,32 @@ export interface ConferenceSettingsResponse {
     externalLink: boolean;
     background: boolean;
     raiseHand: boolean;
+    bbbStored: boolean;
+    adobeStored: boolean;
     hasCredentials: boolean;
     livekitReady: boolean;
   };
 }
 
 export interface SaveConferenceBody {
+  bbb?: boolean;
+  adobe?: boolean;
+  adobeShutdown?: boolean;
+  /** @maxLength 32000 */
+  adobeMappings?: string;
+  /** @maxLength 300 */
+  bbbUrl?: string;
+  /** @maxLength 300 */
+  adobeUrl?: string;
+  /** @maxLength 300 */
+  adobeLogin?: string;
+  /** @maxLength 300 */
+  adobeAccount?: string;
+  /** @maxLength 300 */
+  adobeFolder?: string;
   livekit: boolean;
   plugnmeet: boolean;
-  preferred: "livekit" | "plugnmeet";
+  preferred: "livekit" | "plugnmeet" | "bbb" | "adobe";
   /** @maxLength 300 */
   origin: string;
   webinar: boolean;
@@ -9828,6 +10027,17 @@ export interface SaveConferenceBody {
   externalLink: boolean;
   background: boolean;
   raiseHand: boolean;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   * @pattern ^[!-~]+$
+   */
+  bbbSecret?: string;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   */
+  adobePassword?: string;
   /**
    * @minLength 1
    * @maxLength 1024
@@ -9849,9 +10059,24 @@ export interface SaveConferenceResponse {
 }
 
 export interface TestConferenceBody {
+  bbb?: boolean;
+  adobe?: boolean;
+  adobeShutdown?: boolean;
+  /** @maxLength 32000 */
+  adobeMappings?: string;
+  /** @maxLength 300 */
+  bbbUrl?: string;
+  /** @maxLength 300 */
+  adobeUrl?: string;
+  /** @maxLength 300 */
+  adobeLogin?: string;
+  /** @maxLength 300 */
+  adobeAccount?: string;
+  /** @maxLength 300 */
+  adobeFolder?: string;
   livekit: boolean;
   plugnmeet: boolean;
-  preferred: "livekit" | "plugnmeet";
+  preferred: "livekit" | "plugnmeet" | "bbb" | "adobe";
   /** @maxLength 300 */
   origin: string;
   webinar: boolean;
@@ -9871,6 +10096,17 @@ export interface TestConferenceBody {
   externalLink: boolean;
   background: boolean;
   raiseHand: boolean;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   * @pattern ^[!-~]+$
+   */
+  bbbSecret?: string;
+  /**
+   * @minLength 1
+   * @maxLength 1024
+   */
+  adobePassword?: string;
   /**
    * @minLength 1
    * @maxLength 1024
@@ -10132,7 +10368,7 @@ export interface UpsertProgressBody {
    */
   activeWatchSecondsDelta?: number;
   /** @default "en" */
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface UpsertProgressResponse {
@@ -10171,7 +10407,7 @@ export interface UpsertLessonAudioProgressBody {
    */
   activeListenSecondsDelta?: number;
   /** @default "en" */
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface UpsertLessonAudioProgressResponse {
@@ -10205,7 +10441,7 @@ export interface CreateCheckoutSessionBody {
   productDescription?: string;
   courseId: string;
   customerId: string;
-  locale: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  locale: "en" | "fa";
   priceId: string;
 }
 
@@ -10616,7 +10852,7 @@ export interface ReplaceDirectorySyncRoleMappingsResponse {
 }
 
 export interface ReplaceDirectorySyncGroupMappingsBody {
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   groupMappings: {
     /** @minLength 1 */
     externalGroupId: string;
@@ -10736,7 +10972,7 @@ export interface HelpdeskSearchRequest {
    * @pattern ^[^\u0000]*$
    */
   query: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /** Keyword uses FTS only; hybrid combines semantic and keyword retrieval. */
   mode?: "keyword" | "hybrid";
   /** @pattern ^[a-z0-9][a-z0-9._-]{0,127}$ */
@@ -10986,813 +11222,15 @@ export interface EnqueueEmailTemplateTestBody {
     description?: string;
   }[];
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /** @default "en" */
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage: "en" | "fa";
   subject: {
     en?: string;
-    pl?: string;
-    de?: string;
-    lt?: string;
-    cs?: string;
-    es?: string;
-    fr?: string;
     fa?: string;
   };
   content: {
     en?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    pl?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    de?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    lt?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    cs?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    es?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    fr?: {
       type: "doc";
       version: 1;
       content: (
@@ -12175,818 +11613,14 @@ export interface DuplicateEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -13253,9 +11887,9 @@ export interface DuplicateEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -13364,818 +11998,14 @@ export interface ListEmailTemplatesResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -14442,9 +12272,9 @@ export interface ListEmailTemplatesResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -14559,818 +12389,14 @@ export interface GetBuiltInEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -15637,9 +12663,9 @@ export interface GetBuiltInEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -15748,818 +12774,14 @@ export interface CreateDraftFromBuiltInEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -16826,9 +13048,9 @@ export interface CreateDraftFromBuiltInEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -16937,818 +13159,14 @@ export interface GetEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -18015,9 +13433,9 @@ export interface GetEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -18070,818 +13488,14 @@ export interface CreateEmailTemplateBody {
   }[];
   name: {
     en?: string;
-    pl?: string;
-    de?: string;
-    lt?: string;
-    cs?: string;
-    es?: string;
-    fr?: string;
     fa?: string;
   };
   subject: {
     en?: string;
-    pl?: string;
-    de?: string;
-    lt?: string;
-    cs?: string;
-    es?: string;
-    fr?: string;
     fa?: string;
   };
   content: {
     en?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    pl?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    de?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    lt?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    cs?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    es?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    fr?: {
       type: "doc";
       version: 1;
       content: (
@@ -19147,7 +13761,7 @@ export interface CreateEmailTemplateBody {
     };
   };
   /** @default "en" */
-  baseLanguage?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage?: "en" | "fa";
 }
 
 export interface CreateEmailTemplateResponse {
@@ -19251,818 +13865,14 @@ export interface CreateEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -20329,9 +14139,9 @@ export interface CreateEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -20376,818 +14186,14 @@ export interface UpdateEmailTemplateBody {
     | null;
   name?: {
     en?: string;
-    pl?: string;
-    de?: string;
-    lt?: string;
-    cs?: string;
-    es?: string;
-    fr?: string;
     fa?: string;
   };
   subject?: {
     en?: string;
-    pl?: string;
-    de?: string;
-    lt?: string;
-    cs?: string;
-    es?: string;
-    fr?: string;
     fa?: string;
   };
   content?: {
     en?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    pl?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    de?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    lt?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    cs?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    es?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    fr?: {
       type: "doc";
       version: 1;
       content: (
@@ -21565,818 +14571,14 @@ export interface UpdateEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -22643,9 +14845,9 @@ export interface UpdateEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -22655,7 +14857,7 @@ export interface UpdateEmailTemplateResponse {
 
 export interface UpdateEmailTemplateBaseLanguageBody {
   /** @default "en" */
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage: "en" | "fa";
 }
 
 export interface UpdateEmailTemplateBaseLanguageResponse {
@@ -22759,818 +14961,14 @@ export interface UpdateEmailTemplateBaseLanguageResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -23837,9 +15235,9 @@ export interface UpdateEmailTemplateBaseLanguageResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -23851,7 +15249,7 @@ export interface PublishEmailTemplateBody {
   /** @uniqueItems true */
   confirmedAutomationIds?: string[];
   /** @default "en" */
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface PublishEmailTemplateResponse {
@@ -23955,818 +15353,14 @@ export interface PublishEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -25033,9 +15627,9 @@ export interface PublishEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -25144,818 +15738,14 @@ export interface ArchiveEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -26222,9 +16012,9 @@ export interface ArchiveEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -26337,818 +16127,14 @@ export interface RemoveEmailTemplateLanguageResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -27415,9 +16401,9 @@ export interface RemoveEmailTemplateLanguageResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -27526,818 +16512,14 @@ export interface RestoreEmailTemplateResponse {
     }[];
     name: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     subject: {
       en?: string;
-      pl?: string;
-      de?: string;
-      lt?: string;
-      cs?: string;
-      es?: string;
-      fr?: string;
       fa?: string;
     };
     content: {
       en?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      pl?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      de?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      lt?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      cs?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      es?: {
-        type: "doc";
-        version: 1;
-        content: (
-          | {
-              type: "header";
-              attrs: {
-                source: "tenant_branding";
-              };
-            }
-          | {
-              type: "heading";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "text";
-              content: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-          | {
-              type: "button";
-              attrs: {
-                /** @minLength 1 */
-                label: string;
-                /** @minLength 1 */
-                url: string;
-              };
-            }
-          | {
-              type: "image";
-              attrs: {
-                /** @minLength 1 */
-                src: string;
-                alt: string;
-                /**
-                 * @min 1
-                 * @max 1200
-                 */
-                width?: number;
-              };
-            }
-          | {
-              type: "divider";
-              attrs?: {
-                /**
-                 * @min 1
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "spacer";
-              attrs: {
-                /**
-                 * @min 0
-                 * @max 200
-                 */
-                height: number;
-              };
-            }
-          | {
-              type: "footer";
-              attrs: {
-                text: string;
-              };
-              content?: {
-                type: "paragraph";
-                content?: {
-                  type: "text";
-                  text: string;
-                  marks?: (
-                    | {
-                        type: "bold";
-                      }
-                    | {
-                        type: "italic";
-                      }
-                    | {
-                        type: "link";
-                        attrs: {
-                          /** @minLength 1 */
-                          href: string;
-                        };
-                      }
-                  )[];
-                }[];
-              }[];
-            }
-        )[];
-      };
-      fr?: {
         type: "doc";
         version: 1;
         content: (
@@ -28604,9 +16786,9 @@ export interface RestoreEmailTemplateResponse {
     };
     status: ("draft" | "published" | "archived") | null;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    completeLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
+    completeLocales: ("en" | "fa")[];
     createdAt: string | null;
     updatedAt: string | null;
     publishedAt: string | null;
@@ -28626,813 +16808,15 @@ export interface PreviewEmailTemplateBody {
     description?: string;
   }[];
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /** @default "en" */
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage: "en" | "fa";
   subject: {
     en?: string;
-    pl?: string;
-    de?: string;
-    lt?: string;
-    cs?: string;
-    es?: string;
-    fr?: string;
     fa?: string;
   };
   content: {
     en?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    pl?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    de?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    lt?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    cs?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    es?: {
-      type: "doc";
-      version: 1;
-      content: (
-        | {
-            type: "header";
-            attrs: {
-              source: "tenant_branding";
-            };
-          }
-        | {
-            type: "heading";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "text";
-            content: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-        | {
-            type: "button";
-            attrs: {
-              /** @minLength 1 */
-              label: string;
-              /** @minLength 1 */
-              url: string;
-            };
-          }
-        | {
-            type: "image";
-            attrs: {
-              /** @minLength 1 */
-              src: string;
-              alt: string;
-              /**
-               * @min 1
-               * @max 1200
-               */
-              width?: number;
-            };
-          }
-        | {
-            type: "divider";
-            attrs?: {
-              /**
-               * @min 1
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "spacer";
-            attrs: {
-              /**
-               * @min 0
-               * @max 200
-               */
-              height: number;
-            };
-          }
-        | {
-            type: "footer";
-            attrs: {
-              text: string;
-            };
-            content?: {
-              type: "paragraph";
-              content?: {
-                type: "text";
-                text: string;
-                marks?: (
-                  | {
-                      type: "bold";
-                    }
-                  | {
-                      type: "italic";
-                    }
-                  | {
-                      type: "link";
-                      attrs: {
-                        /** @minLength 1 */
-                        href: string;
-                      };
-                    }
-                )[];
-              }[];
-            }[];
-          }
-      )[];
-    };
-    fr?: {
       type: "doc";
       version: 1;
       content: (
@@ -29735,7 +17119,7 @@ export interface PreviewEmailTemplateResponse {
         )
       | null;
     /** @default "en" */
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     subject: string;
     html: string;
     text: string;
@@ -30225,7 +17609,7 @@ export interface ListAvailableEmailTemplatesResponse {
         };
     name: string;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    baseLanguage: "en" | "fa";
     placeholders: {
       name: string;
       label: string;
@@ -30611,7 +17995,7 @@ export interface SimulateAutomationBody {
   };
   sampleValues?: object;
   /** @default "en" */
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface SimulateAutomationResponse {
@@ -30732,7 +18116,7 @@ export interface SimulateAutomationResponse {
       subject: string;
       html: string;
       /** @default "en" */
-      language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language: "en" | "fa";
     }[];
   };
 }
@@ -34567,7 +21951,7 @@ export interface GetAutomationRunResponse {
         | "failed"
         | "cancelled";
       attemptCount: number;
-      language: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa") | null;
+      language: ("en" | "fa") | null;
       createdAt: string;
       completedAt: string | null;
       reasonCode: string | null;
@@ -34581,7 +21965,7 @@ export interface PrepareAiMentorStatisticsProgressBody {
   /** @format uuid */
   studentId: string;
   /** @default "en" */
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface GetAllCategoriesResponse {
@@ -34589,8 +21973,8 @@ export interface GetAllCategoriesResponse {
     /** @format uuid */
     id: string;
     title: string;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     createdAt: string | null;
   }[];
   pagination: {
@@ -34606,15 +21990,15 @@ export interface GetCategoryByIdResponse {
     /** @format uuid */
     id: string;
     title: string;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     createdAt: string | null;
   };
 }
 
 export interface CreateCategoryBody {
   title: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface CreateCategoryResponse {
@@ -34629,7 +22013,7 @@ export interface UpdateCategoryBody {
   /** @format uuid */
   id?: string;
   title?: string;
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface UpdateCategoryResponse {
@@ -34637,8 +22021,8 @@ export interface UpdateCategoryResponse {
     /** @format uuid */
     id: string;
     title: string;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     createdAt: string | null;
   };
 }
@@ -35246,8 +22630,8 @@ export interface GetLearningPathsResponse {
     sequenceEnabled: boolean;
     /** @format uuid */
     authorId: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     createdAt: string;
     updatedAt: string;
   } & {
@@ -35301,8 +22685,8 @@ export interface GetLearningPathByIdResponse {
     sequenceEnabled: boolean;
     /** @format uuid */
     authorId: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     createdAt: string;
     updatedAt: string;
   } & {
@@ -35342,7 +22726,7 @@ export interface GetLearningPathByIdResponse {
 }
 
 export interface CreateLearningPathBody {
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   title: string;
   description: string;
   thumbnailReference?: string | null;
@@ -35377,15 +22761,15 @@ export interface CreateLearningPathResponse {
     sequenceEnabled: boolean;
     /** @format uuid */
     authorId: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     createdAt: string;
     updatedAt: string;
   };
 }
 
 export interface UpdateLearningPathBody {
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
   title?: string;
   description?: string;
   thumbnailReference?: string | null;
@@ -35420,8 +22804,8 @@ export interface UpdateLearningPathResponse {
     sequenceEnabled: boolean;
     /** @format uuid */
     authorId: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     createdAt: string;
     updatedAt: string;
   };
@@ -35713,6 +23097,10 @@ export interface GetFilterOptionsResponse {
       name: string;
       /** @format uuid */
       courseId: string;
+      answers: number;
+      students: number;
+      pending: number;
+      latest: string;
     }[];
     students: {
       /** @format uuid */
@@ -35762,6 +23150,28 @@ export interface GetAnswerDetailsResponse {
       reviewedAt: string;
     }[];
     nextAnswerId: string | null;
+  };
+}
+
+export interface ReviseGradeBody {
+  /** @min 0 */
+  grade: number;
+  /**
+   * @min 0
+   * @max 100
+   */
+  expectedPercentage: number;
+  /** @min 1 */
+  expectedTotal: number;
+  /** @min 0 */
+  revision: number;
+  /** @maxLength 500 */
+  reason?: string;
+}
+
+export interface ReviseGradeResponse {
+  data: {
+    revision: number;
   };
 }
 
@@ -35885,7 +23295,7 @@ export interface RunReportBody {
     | "attempts"
     | "lastActivity";
   sortDirection?: "asc" | "desc";
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /**
    * @min 1
    * @default 1
@@ -36642,7 +24052,7 @@ export interface UpdateReportConfigurationResponse {
 
 export interface CreateReportExportBody {
   format: "xlsx" | "pdf";
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   query: {
     view: "organisation" | "developmentPaths" | "course" | "learner";
     /**
@@ -36749,7 +24159,7 @@ export interface CreateReportExportBody {
       | "attempts"
       | "lastActivity";
     sortDirection?: "asc" | "desc";
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     /**
      * @min 1
      * @default 1
@@ -36800,7 +24210,7 @@ export interface ListThreadsResponse {
       id: string;
       title: string;
       /** @default "en" */
-      language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+      language: "en" | "fa";
       archived: boolean;
       createdAt: string;
       updatedAt: string;
@@ -36831,7 +24241,7 @@ export interface CreateThreadBody {
    */
   title?: string;
   /** @default "en" */
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface CreateThreadResponse {
@@ -36840,7 +24250,7 @@ export interface CreateThreadResponse {
     id: string;
     title: string;
     /** @default "en" */
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     archived: boolean;
     createdAt: string;
     updatedAt: string;
@@ -36875,7 +24285,7 @@ export interface UpdateThreadResponse {
     id: string;
     title: string;
     /** @default "en" */
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     archived: boolean;
     createdAt: string;
     updatedAt: string;
@@ -36991,7 +24401,7 @@ export interface SendMessageBody {
    */
   text: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface SendMessageResponse {
@@ -37165,7 +24575,7 @@ export interface AppendBody {
   threadKey: string;
   /** @maxLength 200 */
   title?: string;
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
   /**
    * @maxItems 100
    * @minItems 1
@@ -37203,7 +24613,7 @@ export interface AppendResponse {
 
 export interface CreateArticleSectionBody {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface CreateArticleSectionResponse {
@@ -37219,8 +24629,8 @@ export interface GetArticleSectionResponse {
     id: string;
     title: string;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     assignedArticlesCount: number;
   };
 }
@@ -37228,7 +24638,7 @@ export interface GetArticleSectionResponse {
 export interface UpdateArticleSectionBody {
   translations: {
     /** @default "en" */
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     title?: string;
   }[];
 }
@@ -37242,7 +24652,7 @@ export interface UpdateArticleSectionResponse {
 
 export interface AddNewLanguageToSectionBody {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface AddNewLanguageToSectionResponse {
@@ -37335,8 +24745,8 @@ export interface GetArticleResponse {
     status: string;
     isPublic: boolean;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     publishedAt: string | null;
     authorName: string;
     authorDeleted: boolean;
@@ -37451,7 +24861,7 @@ export type GetArticlesResponse = {
 
 export interface CreateArticleBody {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /** @format uuid */
   sectionId: string;
 }
@@ -37472,7 +24882,7 @@ export interface UpdateArticleResponse {
 
 export interface AddNewLanguageBody {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface AddNewLanguageResponse {
@@ -37489,7 +24899,7 @@ export interface UploadFileToArticleBody {
    */
   file?: File;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   title: string;
   description: string;
   visibility?: "public" | "private";
@@ -37506,7 +24916,7 @@ export interface GenerateArticlePreviewBody {
   /** @format uuid */
   articleId: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   content: string;
 }
 
@@ -37525,8 +24935,8 @@ export interface GetDraftNewsListResponse {
     status: string;
     isPublic: boolean;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     publishedAt: string | null;
     authorName: string;
     authorDeleted: boolean;
@@ -37587,7 +24997,7 @@ export interface GenerateNewsPreviewBody {
   /** @format uuid */
   newsId: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   content: string;
 }
 
@@ -37607,8 +25017,8 @@ export interface GetNewsResponse {
     status: string;
     isPublic: boolean;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     publishedAt: string | null;
     authorName: string;
     authorDeleted: boolean;
@@ -37668,8 +25078,8 @@ export interface GetNewsListResponse {
     status: string;
     isPublic: boolean;
     /** @default "en" */
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     publishedAt: string | null;
     authorName: string;
     authorDeleted: boolean;
@@ -37728,7 +25138,7 @@ export interface GetNewsListResponse {
 
 export interface CreateNewsBody {
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface CreateNewsResponse {
@@ -37767,7 +25177,7 @@ export interface UploadFileToNewsBody {
    */
   file?: File;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   title: string;
   description: string;
   visibility?: "public" | "private";
@@ -37785,8 +25195,8 @@ export interface GetQAResponse {
   id: string;
   title: string | null;
   description: string | null;
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-  availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+  baseLanguage: "en" | "fa";
+  availableLocales: ("en" | "fa")[];
 }
 
 export type GetAllQAResponse = {
@@ -37794,14 +25204,14 @@ export type GetAllQAResponse = {
   id: string;
   title: string | null;
   description: string | null;
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-  availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+  baseLanguage: "en" | "fa";
+  availableLocales: ("en" | "fa")[];
 }[];
 
 export interface CreateQABody {
   title: string;
   description: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
 }
 
 export interface CreateQAResponse {
@@ -37831,7 +25241,7 @@ export type InitScormImportBody =
         /** @format uuid */
         categoryId: string;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         status?: "draft" | "published" | "private";
         thumbnailS3Key?: string;
         priceInCents?: number;
@@ -37852,7 +25262,7 @@ export type InitScormImportBody =
         chapterId: string;
         title: string;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
       };
     }
   | {
@@ -37868,7 +25278,7 @@ export type InitScormImportBody =
       metadata: {
         title: string;
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
       };
     };
 
@@ -37991,7 +25401,7 @@ export interface CommitScormAttemptBody {
   /** @format uuid */
   courseId: string;
   values: object;
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface CommitScormAttemptResponse {
@@ -38016,7 +25426,7 @@ export interface FinishScormAttemptBody {
   /** @format uuid */
   courseId: string;
   values: object;
-  language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language?: "en" | "fa";
 }
 
 export interface FinishScormAttemptResponse {
@@ -38153,7 +25563,7 @@ export interface CreateTenantBody {
   adminFirstName: string;
   /** @minLength 1 */
   adminLastName: string;
-  adminLanguage?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  adminLanguage?: "en" | "fa";
 }
 
 export interface CreateTenantResponse {
@@ -38529,9 +25939,10 @@ export interface GetGroupsResponse {
     id: string;
     name: string;
     characteristic: string | null;
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    availableLocales: ("en" | "fa")[];
+    baseLanguage: "en" | "fa";
     users?: {
+      /** @format uuid */
       id: string;
       createdAt: string;
       updatedAt: string;
@@ -38609,8 +26020,8 @@ export interface GetTenantCoursesResponse {
     id: string;
     title: string;
     description: string;
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-    availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+    baseLanguage: "en" | "fa";
+    availableLocales: ("en" | "fa")[];
     thumbnailUrl: string | null;
     status: "draft" | "published" | "private";
     originType: "regular" | "master" | "exported";
@@ -39292,39 +26703,15 @@ export interface GetAdminAchievementResponse {
       /** @maxLength 500 */
       en?: string;
       /** @maxLength 500 */
-      pl?: string;
-      /** @maxLength 500 */
-      de?: string;
-      /** @maxLength 500 */
-      lt?: string;
-      /** @maxLength 500 */
-      cs?: string;
-      /** @maxLength 500 */
-      es?: string;
-      /** @maxLength 500 */
-      fr?: string;
-      /** @maxLength 500 */
       fa?: string;
     };
     description: {
       /** @maxLength 500 */
       en?: string;
       /** @maxLength 500 */
-      pl?: string;
-      /** @maxLength 500 */
-      de?: string;
-      /** @maxLength 500 */
-      lt?: string;
-      /** @maxLength 500 */
-      cs?: string;
-      /** @maxLength 500 */
-      es?: string;
-      /** @maxLength 500 */
-      fr?: string;
-      /** @maxLength 500 */
       fa?: string;
     };
-    baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    baseLanguage: "en" | "fa";
   };
 }
 
@@ -39333,39 +26720,15 @@ export interface CreateAchievementBody {
     /** @maxLength 500 */
     en?: string;
     /** @maxLength 500 */
-    pl?: string;
-    /** @maxLength 500 */
-    de?: string;
-    /** @maxLength 500 */
-    lt?: string;
-    /** @maxLength 500 */
-    cs?: string;
-    /** @maxLength 500 */
-    es?: string;
-    /** @maxLength 500 */
-    fr?: string;
-    /** @maxLength 500 */
     fa?: string;
   };
   description: {
     /** @maxLength 500 */
     en?: string;
     /** @maxLength 500 */
-    pl?: string;
-    /** @maxLength 500 */
-    de?: string;
-    /** @maxLength 500 */
-    lt?: string;
-    /** @maxLength 500 */
-    cs?: string;
-    /** @maxLength 500 */
-    es?: string;
-    /** @maxLength 500 */
-    fr?: string;
-    /** @maxLength 500 */
     fa?: string;
   };
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage: "en" | "fa";
   eventType: "login" | "lesson_completed" | "course_completed" | "quiz_completed";
   requirementType: "first_time" | "count" | "streak" | "time_window";
   windowDays: number | null;
@@ -39485,39 +26848,15 @@ export interface UpdateAchievementBody {
     /** @maxLength 500 */
     en?: string;
     /** @maxLength 500 */
-    pl?: string;
-    /** @maxLength 500 */
-    de?: string;
-    /** @maxLength 500 */
-    lt?: string;
-    /** @maxLength 500 */
-    cs?: string;
-    /** @maxLength 500 */
-    es?: string;
-    /** @maxLength 500 */
-    fr?: string;
-    /** @maxLength 500 */
     fa?: string;
   };
   description: {
     /** @maxLength 500 */
     en?: string;
     /** @maxLength 500 */
-    pl?: string;
-    /** @maxLength 500 */
-    de?: string;
-    /** @maxLength 500 */
-    lt?: string;
-    /** @maxLength 500 */
-    cs?: string;
-    /** @maxLength 500 */
-    es?: string;
-    /** @maxLength 500 */
-    fr?: string;
-    /** @maxLength 500 */
     fa?: string;
   };
-  baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  baseLanguage: "en" | "fa";
   eventType: "login" | "lesson_completed" | "course_completed" | "quiz_completed";
   requirementType: "first_time" | "count" | "streak" | "time_window";
   windowDays: number | null;
@@ -39694,9 +27033,11 @@ export interface GetLeaderboardResponse {
 
 export interface GetActivityLogsResponse {
   data: {
+    /** @format uuid */
     id: string;
     createdAt: string;
     updatedAt: string;
+    /** @format uuid */
     actorId: string;
     actorEmail: string;
     actorRole: string;
@@ -39741,9 +27082,10 @@ export interface GetActivityLogsResponse {
       | "complete_scorm"
       | "export"
       | "import";
-    resourceType: (string | null) | null;
-    resourceId: (string | null) | null;
+    resourceType: string | null;
+    resourceId: string | null;
     metadata: any;
+    actorNationalId: string | null;
     resourceName: string | null;
   }[];
   pagination: {
@@ -39757,7 +27099,7 @@ export interface GetActivityLogsResponse {
 export interface OpenAuthoringSessionBody {
   /** @format uuid */
   commandId: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+  language: "en";
   /** @format uuid */
   personScopeId?: string;
   /** @format uuid */
@@ -39778,7 +27120,7 @@ export interface OpenAuthoringSessionResponse {
     sessionId: string;
     /** @format uuid */
     courseId: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+    language: "en";
     status: "active" | "paused" | "stopped" | "discarded";
     snapshotSequence: number;
     workspaceRevision: number;
@@ -39895,7 +27237,7 @@ export interface ListAuthoringSessionsResponse {
     sessionId: string;
     /** @format uuid */
     courseId: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+    language: "en";
     status: "active" | "paused" | "stopped" | "discarded";
     /**
      * @minLength 1
@@ -39927,7 +27269,7 @@ export interface GetAuthoringSessionResponse {
     sessionId: string;
     /** @format uuid */
     courseId: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+    language: "en";
     status: "active" | "paused" | "stopped" | "discarded";
     snapshotSequence: number;
     workspaceRevision: number;
@@ -40124,7 +27466,7 @@ export type SendAuthoringCommandBody =
           /** @format uuid */
           targetId: string;
           kind: "course" | "chapter" | "lesson" | "block" | "question";
-          language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+          language: "en";
           baselineHash: string | null;
           blockIds: string[];
           questionIds?: string[];
@@ -40171,7 +27513,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40401,7 +27743,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40417,7 +27759,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40434,7 +27776,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40467,7 +27809,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40483,7 +27825,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40499,7 +27841,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40510,7 +27852,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40553,7 +27895,7 @@ export type SendAuthoringCommandBody =
           /** @format uuid */
           targetId: string;
           kind: "course" | "chapter" | "lesson" | "block" | "question";
-          language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+          language: "en";
           baselineHash: string | null;
           blockIds: string[];
           questionIds?: string[];
@@ -40600,7 +27942,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40830,7 +28172,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40846,7 +28188,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40863,7 +28205,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40896,7 +28238,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40912,7 +28254,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40928,7 +28270,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40939,7 +28281,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -40981,7 +28323,7 @@ export type SendAuthoringCommandBody =
           /** @format uuid */
           targetId: string;
           kind: "course" | "chapter" | "lesson" | "block" | "question";
-          language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+          language: "en";
           baselineHash: string | null;
           blockIds: string[];
           questionIds?: string[];
@@ -41028,7 +28370,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41258,7 +28600,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41274,7 +28616,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41291,7 +28633,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41324,7 +28666,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41340,7 +28682,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41356,7 +28698,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41367,7 +28709,7 @@ export type SendAuthoringCommandBody =
             operationId: string;
             /** @format uuid */
             targetId: string;
-            language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+            language: "en";
             baselineHash: string | null;
             dependencies: string[];
             fieldBaselines?: object;
@@ -41548,7 +28890,7 @@ export interface GetAuthoringCourseContextResponse {
   data: {
     /** @format uuid */
     courseId: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+    language: "en" | "fa";
     course: {
       /** @format uuid */
       id: string;
@@ -41561,6 +28903,8 @@ export interface GetAuthoringCourseContextResponse {
         repetitionEnabled?: boolean;
         /** @default false */
         lessonSequenceEnabled: boolean;
+        /** @default true */
+        quizRetakeEnabled?: boolean;
         /** @default true */
         quizFeedbackEnabled: boolean;
         /** @default true */
@@ -41709,10 +29053,10 @@ export interface GetAuthoringCourseContextResponse {
               needsConfiguration: boolean;
               hasMissingTranslations: boolean;
               /** @default "en" */
-              language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+              language: "en" | "fa";
               /** @default "en" */
-              baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-              availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+              baseLanguage: "en" | "fa";
+              availableLocales: ("en" | "fa")[];
               type: "teacher";
               taskGoal: string;
               expertise: string;
@@ -41730,10 +29074,10 @@ export interface GetAuthoringCourseContextResponse {
               needsConfiguration: boolean;
               hasMissingTranslations: boolean;
               /** @default "en" */
-              language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+              language: "en" | "fa";
               /** @default "en" */
-              baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-              availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+              baseLanguage: "en" | "fa";
+              availableLocales: ("en" | "fa")[];
               type: "roleplay";
               scenario: string;
               aiRole: string;
@@ -41782,9 +29126,9 @@ export interface GetAuthoringCourseContextResponse {
             id: string;
             description: string;
           }[];
-          language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-          baseLanguage: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
-          availableLocales: ("en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa")[];
+          language: "en" | "fa";
+          baseLanguage: "en" | "fa";
+          availableLocales: ("en" | "fa")[];
         } | null;
         blocks?: {
           /** @format uuid */
@@ -41800,7 +29144,7 @@ export interface GetAuthoringCourseContextResponse {
 export interface OpenAuthoringDraftBody {
   /** @format uuid */
   commandId: string;
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+  language: "en";
   /** @format uuid */
   personScopeId?: string;
   /** @format uuid */
@@ -41821,7 +29165,7 @@ export interface OpenAuthoringDraftResponse {
     sessionId: string;
     /** @format uuid */
     courseId: string;
-    language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr";
+    language: "en";
     status: "active" | "paused" | "stopped" | "discarded";
     snapshotSequence: number;
     workspaceRevision: number;
@@ -41945,19 +29289,6 @@ export interface GetAuthoringLinkPreviewResponse {
     siteName: string | null;
     imageUrl: string | null;
     faviconUrl: string | null;
-  };
-}
-
-export interface ConnectionProbeBody {
-  /** @format uuid */
-  tenantId: string;
-  /** @pattern ^[a-f0-9]{32}$ */
-  nonce: string;
-}
-
-export interface ConnectionProbeResponse {
-  data: {
-    nonce: string;
   };
 }
 
@@ -42470,7 +29801,7 @@ export interface OpenCreatorSessionBody {
   /** @format uuid */
   personScopeId?: string;
   /** @default "en" */
-  language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+  language: "en" | "fa";
   /** @maxLength 32000 */
   brief: string;
   /** @format uuid */
@@ -42823,40 +30154,6 @@ export interface RemoveCreatorSourceResponse {
   };
 }
 
-export interface ReviseGradeBody {
-  /** @min 0 */
-  grade: number;
-  /**
-   * @min 0
-   * @max 100
-   */
-  expectedPercentage: number;
-  /** @min 1 */
-  expectedTotal: number;
-  /** @min 0 */
-  revision: number;
-  /** @maxLength 500 */
-  reason?: string;
-}
-
-export interface ReviseGradeResponse {
-  data: {
-    revision: number;
-  };
-}
-
-export interface QuizReportResponse {
-  data: {
-    title: string;
-    fa: boolean;
-    sections: {
-      title: string;
-      columns: string[];
-      rows: (string | number)[][];
-    }[];
-  };
-}
-
 import type {
   AxiosInstance,
   AxiosRequestConfig,
@@ -43021,6 +30318,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerUploadFile
      * @request POST:/api/file
      */
@@ -43047,6 +30345,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerInitVideoUpload
      * @request POST:/api/file/videos/init
      */
@@ -43063,6 +30362,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerTusOptionsBase
      * @request OPTIONS:/api/file/videos/tus
      */
@@ -43076,6 +30376,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerCreateTusUpload
      * @request POST:/api/file/videos/tus
      */
@@ -43089,6 +30390,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerTusOptionsUpload
      * @request OPTIONS:/api/file/videos/tus/{id}
      */
@@ -43102,6 +30404,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerGetTusUpload
      * @request HEAD:/api/file/videos/tus/{id}
      */
@@ -43115,6 +30418,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerPatchTusUpload
      * @request PATCH:/api/file/videos/tus/{id}
      */
@@ -43128,6 +30432,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerGetVideoUploadStatus
      * @request GET:/api/file/videos/{id}
      */
@@ -43142,6 +30447,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerHandleBunnyWebhook
      * @request POST:/api/file/bunny/webhook
      */
@@ -43157,6 +30463,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags File
      * @name FileControllerGetThumbnail
      * @request GET:/api/file/thumbnail
      */
@@ -43179,6 +30486,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerRegister
      * @request POST:/api/auth/register
      */
@@ -43195,6 +30503,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerLogin
      * @request POST:/api/auth/login
      */
@@ -43211,6 +30520,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerLogout
      * @request POST:/api/auth/logout
      */
@@ -43225,6 +30535,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerRefreshTokens
      * @request POST:/api/auth/refresh
      */
@@ -43239,6 +30550,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerCurrentUser
      * @request GET:/api/auth/current-user
      */
@@ -43253,6 +30565,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerSupportCallback
      * @request GET:/api/auth/support/callback
      */
@@ -43273,6 +30586,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerExitSupportMode
      * @request POST:/api/auth/support/exit
      */
@@ -43287,6 +30601,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerForgotPassword
      * @request POST:/api/auth/forgot-password
      */
@@ -43302,6 +30617,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerCreatePassword
      * @request POST:/api/auth/create-password
      */
@@ -43318,6 +30634,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerResetPassword
      * @request POST:/api/auth/reset-password
      */
@@ -43333,6 +30650,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerGoogleAuth
      * @request GET:/api/auth/google
      */
@@ -43346,6 +30664,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerGoogleAuthCallback
      * @request GET:/api/auth/google/callback
      */
@@ -43359,6 +30678,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerMicrosoftAuth
      * @request GET:/api/auth/microsoft
      */
@@ -43372,6 +30692,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerMicrosoftAuthCallback
      * @request GET:/api/auth/microsoft/callback
      */
@@ -43385,6 +30706,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerSlackAuth
      * @request GET:/api/auth/slack
      */
@@ -43398,6 +30720,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerSlackAuthCallback
      * @request GET:/api/auth/slack/callback
      */
@@ -43411,6 +30734,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerEntraIdAuth
      * @request GET:/api/auth/entra-id
      */
@@ -43424,6 +30748,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerEntraIdAuthCallback
      * @request GET:/api/auth/entra-id/callback
      */
@@ -43437,6 +30762,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerSession
      * @request GET:/api/auth/session
      */
@@ -43451,6 +30777,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerMfaChallenge
      * @request POST:/api/auth/mfa/challenge
      */
@@ -43465,6 +30792,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerMfaSetup
      * @request POST:/api/auth/mfa/setup
      */
@@ -43479,6 +30807,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerMfaVerify
      * @request POST:/api/auth/mfa/verify
      */
@@ -43495,6 +30824,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerChannels
      * @request GET:/api/auth/channels
      */
@@ -43509,6 +30839,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerRequestOtp
      * @request POST:/api/auth/otp/request
      */
@@ -43525,6 +30856,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerVerifyOtp
      * @request POST:/api/auth/otp/verify
      */
@@ -43541,6 +30873,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerRedeemMobileLink
      * @request POST:/api/auth/mobile-link
      */
@@ -43557,6 +30890,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerCreateMagicLink
      * @request POST:/api/auth/magic-link/create
      */
@@ -43573,6 +30907,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Auth
      * @name AuthControllerHandleMagicLink
      * @request GET:/api/auth/magic-link/verify
      */
@@ -43593,6 +30928,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetVoiceUsage
      * @request GET:/api/settings/voice-usage
      */
@@ -43607,6 +30943,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerRequestVoiceTime
      * @request POST:/api/settings/voice-usage/requests
      */
@@ -43623,6 +30960,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetPublicGlobalSettings
      * @request GET:/api/settings/global
      */
@@ -43637,6 +30975,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetPwaManifest
      * @request GET:/api/settings/manifest.webmanifest
      */
@@ -43651,13 +30990,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetPublicRegistrationForm
      * @request GET:/api/settings/registration-form
      */
     settingsControllerGetPublicRegistrationForm: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -43672,6 +31012,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetUserSettings
      * @request GET:/api/settings
      */
@@ -43686,6 +31027,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateUserSettings
      * @request PUT:/api/settings
      */
@@ -43705,6 +31047,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateNotificationPreferences
      * @request PATCH:/api/settings/notifications
      */
@@ -43724,6 +31067,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetDashboardSettings
      * @request GET:/api/settings/dashboard
      */
@@ -43738,6 +31082,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateDashboardSettings
      * @request PUT:/api/settings/dashboard
      */
@@ -43757,6 +31102,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerResetDashboardSettings
      * @request POST:/api/settings/dashboard/reset
      */
@@ -43776,6 +31122,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateAdminNewUserNotification
      * @request PATCH:/api/settings/admin/new-user-notification
      */
@@ -43790,6 +31137,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateUnregisteredUserCoursesAccessibility
      * @request PATCH:/api/settings/admin/unregistered-user-courses-accessibility
      */
@@ -43804,6 +31152,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateModernCourseListEnabled
      * @request PATCH:/api/settings/admin/modern-course-list
      */
@@ -43818,6 +31167,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdatePublicCoursePreviewEnabled
      * @request PATCH:/api/settings/admin/public-course-preview
      */
@@ -43832,6 +31182,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateFeaturedCourse
      * @request PATCH:/api/settings/admin/featured-course
      */
@@ -43851,6 +31202,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateCourseDiscussionsEnabled
      * @request PATCH:/api/settings/admin/course-discussions
      */
@@ -43865,6 +31217,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateForumEnabled
      * @request PATCH:/api/settings/admin/forum
      */
@@ -43879,6 +31232,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateLeaderboardSettings
      * @request PATCH:/api/settings/admin/leaderboards
      */
@@ -43898,6 +31252,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateCalendarEnabled
      * @request PATCH:/api/settings/admin/calendar
      */
@@ -43912,6 +31267,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateLiveTrainingEnabled
      * @request PATCH:/api/settings/admin/live-training
      */
@@ -43926,6 +31282,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateLiveTrainingMaxParallelSessions
      * @request PATCH:/api/settings/admin/live-training/max-parallel-sessions
      */
@@ -43945,6 +31302,27 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
+     * @name SettingsControllerSetInterfaceFeature
+     * @request PATCH:/api/settings/admin/interface-feature
+     */
+    settingsControllerSetInterfaceFeature: (
+      data: SetInterfaceFeatureBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<SetInterfaceFeatureResponse, any>({
+        path: `/api/settings/admin/interface-feature`,
+        method: "PATCH",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Settings
      * @name SettingsControllerUpdateLearningPathsEnabled
      * @request PATCH:/api/settings/admin/learning-paths-enabled
      */
@@ -43959,6 +31337,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateGamificationEnabled
      * @request PATCH:/api/settings/admin/gamification-enabled
      */
@@ -43973,6 +31352,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateAdminFinishedCourseNotification
      * @request PATCH:/api/settings/admin/finished-course-notification
      */
@@ -43987,6 +31367,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateAdminOverdueCourseNotification
      * @request PATCH:/api/settings/admin/overdue-course-notification
      */
@@ -44001,6 +31382,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateColorSchema
      * @request PATCH:/api/settings/admin/color-schema
      */
@@ -44020,6 +31402,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetAdminRegistrationForm
      * @request GET:/api/settings/admin/registration-form
      */
@@ -44034,6 +31417,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateRegistrationForm
      * @request PATCH:/api/settings/admin/registration-form
      */
@@ -44053,6 +31437,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetPlatformLogo
      * @request GET:/api/settings/platform-logo
      */
@@ -44067,6 +31452,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdatePlatformLogo
      * @request PATCH:/api/settings/platform-logo
      */
@@ -44088,6 +31474,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetPlatformLogoImage
      * @request GET:/api/settings/platform-logo/image
      */
@@ -44101,6 +31488,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetPlatformSimpleLogo
      * @request GET:/api/settings/platform-simple-logo
      */
@@ -44115,6 +31503,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdatePlatformSimpleLogo
      * @request PATCH:/api/settings/platform-simple-logo
      */
@@ -44136,6 +31525,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetPlatformSimpleLogoImage
      * @request GET:/api/settings/platform-simple-logo/image
      */
@@ -44149,6 +31539,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetLoginBackground
      * @request GET:/api/settings/login-background
      */
@@ -44160,19 +31551,10 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         ...params,
       }),
 
-    settingsControllerSetInterfaceFeature: (data: {feature: "assistantWidgetEnabled"|"mentorAuthoringEnabled"|"helpTutorialsEnabled"; enabled: boolean}, params: RequestParams = {}) =>
-      this.request<GetPublicGlobalSettingsResponse, any>({
-        path: "/api/settings/admin/interface-feature",
-        method: "PATCH",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateLoginBackground
      * @request PATCH:/api/settings/login-background
      */
@@ -44194,6 +31576,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetLoginBackgroundImage
      * @request GET:/api/settings/login-background/image
      */
@@ -44207,6 +31590,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetCompanyInformation
      * @request GET:/api/settings/company-information
      */
@@ -44221,6 +31605,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateCompanyInformation
      * @request PATCH:/api/settings/company-information
      */
@@ -44240,6 +31625,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateMfaEnforcedRoles
      * @request PATCH:/api/settings/admin/mfa-enforced-roles
      */
@@ -44258,6 +31644,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateCertificateBackground
      * @request PATCH:/api/settings/certificate-background
      */
@@ -44279,6 +31666,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetCertificateBackgroundImage
      * @request GET:/api/settings/certificate-background/image
      */
@@ -44292,6 +31680,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateDefaultCourseCurrency
      * @request PATCH:/api/settings/admin/default-course-currency
      */
@@ -44310,6 +31699,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateInviteOnlyRegistration
      * @request PATCH:/api/settings/admin/invite-only-registration
      */
@@ -44323,6 +31713,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateConfigWarningDismissed
      * @request PATCH:/api/settings/admin/config-warning-dismissed
      */
@@ -44342,6 +31733,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateQaSetting
      * @request PATCH:/api/settings/admin/qa/{setting}
      */
@@ -44358,6 +31750,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateNewsSetting
      * @request PATCH:/api/settings/admin/news/{setting}
      */
@@ -44374,6 +31767,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateArticlesSetting
      * @request PATCH:/api/settings/admin/articles/{setting}
      */
@@ -44390,6 +31784,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateAgeLimit
      * @request PATCH:/api/settings/admin/age-limit
      */
@@ -44405,6 +31800,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerUpdateLoginPageFiles
      * @request PATCH:/api/settings/admin/login-page-files
      */
@@ -44430,6 +31826,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerGetLoginPageFiles
      * @request GET:/api/settings/login-page-files
      */
@@ -44444,6 +31841,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerStreamLoginPageFile
      * @request GET:/api/settings/login-page-files/{id}/content
      */
@@ -44457,6 +31855,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Settings
      * @name SettingsControllerDeleteLoginPageFile
      * @request DELETE:/api/settings/login-page-files/{id}
      */
@@ -44470,13 +31869,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetUserStatistics
      * @request GET:/api/statistics/user-stats
      */
     statisticsControllerGetUserStatistics: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -44491,13 +31891,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetStats
      * @request GET:/api/statistics/stats
      */
     statisticsControllerGetStats: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -44512,6 +31913,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetDashboardTrainingCompletion
      * @request GET:/api/statistics/dashboard/training-completion
      */
@@ -44526,6 +31928,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetDashboardDeadlineRiskSummary
      * @request GET:/api/statistics/dashboard/deadline-risks/summary
      */
@@ -44540,13 +31943,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetDashboardIncompleteCourses
      * @request GET:/api/statistics/dashboard/incomplete-courses
      */
     statisticsControllerGetDashboardIncompleteCourses: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -44561,13 +31965,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetDashboardDeadlineRisks
      * @request GET:/api/statistics/dashboard/deadline-risks
      */
     statisticsControllerGetDashboardDeadlineRisks: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         type?: "overdue" | "dueSoon";
         /**
          * @min 1
@@ -44594,13 +31999,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetDashboardDeadlineRiskCourseSummaries
      * @request GET:/api/statistics/dashboard/deadline-risks/courses
      */
     statisticsControllerGetDashboardDeadlineRiskCourseSummaries: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         urgencyOrder?: "mostUrgent" | "leastUrgent";
         /** @min 1 */
         page?: number;
@@ -44623,6 +32029,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Statistics
      * @name StatisticsControllerGetDashboardDeadlineRiskGroups
      * @request GET:/api/statistics/dashboard/deadline-risks/courses/{courseId}/groups
      */
@@ -44630,7 +32037,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         sortBy?: "name" | "dueDate" | "urgency" | "studentCount";
         sortDirection?: "asc" | "desc";
         urgency?: "overdue" | "dueSoon";
@@ -44657,6 +32064,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerGetUserDirectory
      * @request GET:/api/user/directory
      */
@@ -44684,6 +32092,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerEditDirectory
      * @request PATCH:/api/user/directory/{id}
      */
@@ -44704,6 +32113,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerGetPermissionMatrix
      * @request GET:/api/user/permission-matrix
      */
@@ -44718,6 +32128,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerUpdatePermissionMatrix
      * @request PATCH:/api/user/permission-matrix
      */
@@ -44737,6 +32148,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerGetUsers
      * @request GET:/api/user/all
      */
@@ -44774,6 +32186,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerGetRoles
      * @request GET:/api/user/roles
      */
@@ -44788,6 +32201,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerGetUserById
      * @request GET:/api/user
      */
@@ -44796,7 +32210,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         id: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -44811,6 +32225,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerUpdateUser
      * @request PATCH:/api/user
      */
@@ -44835,6 +32250,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerDeleteBulkUsers
      * @request DELETE:/api/user
      */
@@ -44851,10 +32267,18 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerCreateUser
      * @request POST:/api/user
      */
-    userControllerCreateUser: (data: CreateUserBody, query?: { groupId?: string }, params: RequestParams = {}) =>
+    userControllerCreateUser: (
+      data: CreateUserBody,
+      query?: {
+        /** @format uuid */
+        groupId?: string;
+      },
+      params: RequestParams = {},
+    ) =>
       this.request<CreateUserResponse, any>({
         path: `/api/user`,
         method: "POST",
@@ -44868,6 +32292,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerGetUserDetails
      * @request GET:/api/user/details
      */
@@ -44889,6 +32314,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerUpsertUserDetails
      * @request PATCH:/api/user/details
      */
@@ -44905,6 +32331,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerUpdateUserProfile
      * @request PATCH:/api/user/profile
      */
@@ -44928,6 +32355,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerAdminUpdateUser
      * @request PATCH:/api/user/admin
      */
@@ -44952,6 +32380,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerGetPasswordStatus
      * @request GET:/api/user/password-status
      */
@@ -44966,6 +32395,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerChangePassword
      * @request PATCH:/api/user/change-password
      */
@@ -44990,6 +32420,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerBulkAssignUsersToGroup
      * @request PATCH:/api/user/bulk/groups
      */
@@ -45008,6 +32439,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerArchiveBulkUsers
      * @request PATCH:/api/user/bulk/archive
      */
@@ -45024,6 +32456,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerBulkUpdateUsersRoles
      * @request PATCH:/api/user/bulk/roles
      */
@@ -45042,6 +32475,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerSendBulkPasswordResetEmails
      * @request POST:/api/user/bulk/password-reset-email
      */
@@ -45061,6 +32495,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerSendBulkPasswordEmails
      * @request POST:/api/user/bulk/password-email
      */
@@ -45080,6 +32515,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerSendBulkPasswordCreationEmails
      * @request POST:/api/user/bulk/password-creation-email
      */
@@ -45099,6 +32535,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerImportUsers
      * @request POST:/api/user/import
      */
@@ -45107,7 +32544,11 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format binary */
         usersFile?: File;
       },
-      query?: { groupId?: string }, params: RequestParams = {},
+      query?: {
+        /** @format uuid */
+        groupId?: string;
+      },
+      params: RequestParams = {},
     ) =>
       this.request<ImportUsersResponse, any>({
         path: `/api/user/import`,
@@ -45122,6 +32563,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerResetOnboardingStatus
      * @request PATCH:/api/user/onboarding-status/reset
      */
@@ -45136,6 +32578,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags User
      * @name UserControllerMarkOnboardingComplete
      * @request PATCH:/api/user/onboarding-status/{page}
      */
@@ -45150,6 +32593,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerGetAllGroups
      * @request GET:/api/group/all
      */
@@ -45160,7 +32604,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         page?: number;
         perPage?: number;
         sort?: string;
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45175,13 +32619,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerGetGroupById
      * @request GET:/api/group/{groupId}
      */
     groupControllerGetGroupById: (
       groupId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45196,6 +32641,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerUpdateGroup
      * @request PATCH:/api/group/{groupId}
      */
@@ -45216,6 +32662,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerDeleteGroup
      * @request DELETE:/api/group/{groupId}
      */
@@ -45230,6 +32677,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerGetUserGroups
      * @request GET:/api/group/user/{userId}
      */
@@ -45241,7 +32689,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         page?: number;
         perPage?: number;
         sort?: string;
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45256,6 +32704,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerCreateGroup
      * @request POST:/api/group
      */
@@ -45272,6 +32721,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerBulkDeleteGroups
      * @request DELETE:/api/group
      */
@@ -45288,13 +32738,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerCreateLanguage
      * @request POST:/api/group/{groupId}/language
      */
     groupControllerCreateLanguage: (
       groupId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45309,13 +32760,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerDeleteLanguage
      * @request DELETE:/api/group/{groupId}/language
      */
     groupControllerDeleteLanguage: (
       groupId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45330,6 +32782,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerUpdateBaseLanguage
      * @request PATCH:/api/group/{groupId}/base-language
      */
@@ -45350,15 +32803,16 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerSetUserGroups
      * @request POST:/api/group/set
      */
     groupControllerSetUserGroups: (
       data: GroupIds,
       query?: {
-        mode?: "append";
         /** @format uuid */
         userId?: string;
+        mode?: "append";
       },
       params: RequestParams = {},
     ) =>
@@ -45375,13 +32829,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Group
      * @name GroupControllerGetGroupsByCourse
      * @request GET:/api/group/by-course/{courseId}
      */
     groupControllerGetGroupsByCourse: (
       courseId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45396,6 +32851,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerGetCourse
      * @request GET:/api/course
      */
@@ -45403,7 +32859,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       query: {
         id: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45418,6 +32874,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerCreateCourse
      * @request POST:/api/course
      */
@@ -45434,6 +32891,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerLookupCourse
      * @request GET:/api/course/lookup
      */
@@ -45441,7 +32899,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       query: {
         id: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45456,6 +32914,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerGetBetaCourseById
      * @request GET:/api/course/beta-course-by-id
      */
@@ -45464,7 +32923,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         id: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45479,6 +32938,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerUpdateCourseMedia
      * @request PATCH:/api/course/{id}/media
      */
@@ -45499,6 +32959,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerUpdateCourse
      * @request PATCH:/api/course/{id}
      */
@@ -45519,6 +32980,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerDeleteCourseTrailer
      * @request DELETE:/api/course/{id}/trailer
      */
@@ -45533,6 +32995,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerUpdateHasCertificate
      * @request PATCH:/api/course/update-has-certificate/{id}
      */
@@ -45553,6 +33016,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerUpdateCourseSettings
      * @request PATCH:/api/course/settings/{courseId}
      */
@@ -45573,6 +33037,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerGetCourseSettings
      * @request GET:/api/course/settings/{courseId}
      */
@@ -45587,6 +33052,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Course
      * @name CourseControllerGetLessonSequenceEnabled
      * @request GET:/api/course/lesson-sequence-enabled/{courseId}
      */
@@ -45601,6 +33067,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseBulkEditing
      * @name CourseControllerBulkUpdateCourseStatus
      * @request PATCH:/api/course/bulk/status
      */
@@ -45620,6 +33087,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseBulkEditing
      * @name CourseControllerBulkArchiveCourse
      * @request PATCH:/api/course/bulk/archive
      */
@@ -45636,6 +33104,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseBulkEditing
      * @name CourseControllerBulkUpdateCourseCategory
      * @request PATCH:/api/course/bulk/category
      */
@@ -45655,6 +33124,35 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Faculty
+     * @name FacultyControllerList
+     * @request GET:/api/course/{id}/faculty
+     */
+    facultyControllerList: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/course/${id}/faculty`,
+        method: "GET",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Faculty
+     * @name FacultyControllerAssign
+     * @request PUT:/api/course/{id}/faculty/{uid}
+     */
+    facultyControllerAssign: (id: string, uid: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/course/${id}/faculty/${uid}`,
+        method: "PUT",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags CourseDeletion
      * @name CourseControllerDeleteCourse
      * @request DELETE:/api/course/deleteCourse/{id}
      */
@@ -45669,6 +33167,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseDeletion
      * @name CourseControllerDeleteManyCourses
      * @request DELETE:/api/course/deleteManyCourses
      */
@@ -45685,6 +33184,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseCatalog
      * @name CourseControllerGetAllCourses
      * @request GET:/api/course/all
      */
@@ -45713,7 +33213,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         page?: number;
         perPage?: number;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         isArchived?: "true" | "false" | "all";
       },
       params: RequestParams = {},
@@ -45729,6 +33229,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseCatalog
      * @name CourseControllerGetPublishedCourseLookup
      * @request GET:/api/course/published-lookup
      */
@@ -45738,7 +33239,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         page?: number;
         perPage?: number;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45753,6 +33254,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseCatalog
      * @name CourseControllerGetStudentCourses
      * @request GET:/api/course/get-student-courses
      */
@@ -45781,7 +33283,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
           | "-chapterCount"
           | "-enrolledParticipantsCount";
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45796,6 +33298,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseCatalog
      * @name CourseControllerGetAvailableCourses
      * @request GET:/api/course/available-courses
      */
@@ -45826,7 +33329,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         excludeCourseId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45841,6 +33344,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseCatalog
      * @name CourseControllerGetAvailableCourseCategories
      * @request GET:/api/course/available-categories
      */
@@ -45871,7 +33375,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         excludeCourseId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45886,6 +33390,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseCatalog
      * @name CourseControllerGetTopCourses
      * @request GET:/api/course/top-courses
      */
@@ -45894,7 +33399,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         limit?: number;
         days?: number;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45909,6 +33414,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseCatalog
      * @name CourseControllerGetContentCreatorCourses
      * @request GET:/api/course/content-creator-courses
      */
@@ -45922,7 +33428,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         title?: string;
         description?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45937,13 +33443,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseLearnerDashboard
      * @name CourseControllerGetStudentDashboardSummary
      * @request GET:/api/course/dashboard-summary
      */
     courseControllerGetStudentDashboardSummary: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -45958,6 +33465,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseLearnerDashboard
      * @name CourseControllerMarkCourseOpened
      * @request POST:/api/course/{courseId}/open
      */
@@ -45972,6 +33480,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseLearnerDashboard
      * @name CourseControllerRepeatCourse
      * @request POST:/api/course/{courseId}/repeat
      */
@@ -45992,6 +33501,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseDuplication
      * @name CourseControllerDuplicateCourse
      * @request POST:/api/course/{courseId}/duplicate
      */
@@ -46006,6 +33516,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseDuplication
      * @name CourseControllerGetCourseDuplicationJobStatus
      * @request GET:/api/course/duplication-jobs/{jobId}
      */
@@ -46020,13 +33531,13 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseEnrollment
      * @name CourseControllerGetStudentsWithEnrollmentDate
      * @request GET:/api/course/{courseId}/students
      */
     courseControllerGetStudentsWithEnrollmentDate: (
       courseId: string,
       query?: {
-        scope?: "candidates";
         keyword?: string;
         sort?:
           | "enrolledAt"
@@ -46041,10 +33552,11 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
           | "-isEnrolledByGroup";
         groups?: string[];
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
         perPage?: number;
+        scope?: "candidates";
       },
       params: RequestParams = {},
     ) =>
@@ -46059,6 +33571,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseEnrollment
      * @name CourseControllerEnrollCourse
      * @request POST:/api/course/enroll-course
      */
@@ -46080,6 +33593,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseEnrollment
      * @name CourseControllerEnrollCourses
      * @request POST:/api/course/{courseId}/enroll-courses
      */
@@ -46100,6 +33614,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseEnrollment
      * @name CourseControllerEnrollGroupsToCourse
      * @request POST:/api/course/{courseId}/enroll-groups-to-course
      */
@@ -46120,6 +33635,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseEnrollment
      * @name CourseControllerUnenrollGroupsFromCourse
      * @request DELETE:/api/course/{courseId}/unenroll-groups-from-course
      */
@@ -46140,6 +33656,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseEnrollment
      * @name CourseControllerUnenrollCourses
      * @request DELETE:/api/course/unenroll-course
      */
@@ -46162,6 +33679,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseTranslation
      * @name CourseControllerHasMissingTranslations
      * @request GET:/api/course/beta-course-missing-translations
      */
@@ -46170,7 +33688,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         id: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46185,6 +33703,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseTranslation
      * @name CourseControllerCreateLanguage
      * @request POST:/api/course/beta-create-language/{courseId}
      */
@@ -46192,7 +33711,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46206,6 +33725,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseTranslation
      * @name CourseControllerDeleteLanguage
      * @request DELETE:/api/course/language/{courseId}
      */
@@ -46213,7 +33733,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46227,6 +33747,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseTranslation
      * @name CourseControllerStartTranslationJob
      * @request POST:/api/course/{courseId}/translation-job
      */
@@ -46234,7 +33755,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46249,6 +33770,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseTranslation
      * @name CourseControllerGetTranslationJob
      * @request GET:/api/course/{courseId}/translation-job
      */
@@ -46256,7 +33778,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46271,6 +33793,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseTranslation
      * @name CourseControllerGenerateTranslations
      * @request POST:/api/course/generate-translations/{courseId}
      */
@@ -46278,7 +33801,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46292,6 +33815,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStudentMode
      * @name CourseControllerSetCourseStudentMode
      * @request PATCH:/api/course/{courseId}/student-mode
      */
@@ -46312,6 +33836,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MasterCourse
      * @name CourseControllerExportMasterCourse
      * @request POST:/api/course/master/{courseId}/export
      */
@@ -46332,6 +33857,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MasterCourse
      * @name CourseControllerGetMasterCourseExports
      * @request GET:/api/course/master/{courseId}/exports
      */
@@ -46346,6 +33872,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MasterCourse
      * @name CourseControllerGetMasterCourseExportCandidates
      * @request GET:/api/course/master/{courseId}/export-candidates
      */
@@ -46369,6 +33896,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MasterCourse
      * @name CourseControllerGetMasterCourseJobStatus
      * @request GET:/api/course/master/export-jobs/{jobId}
      */
@@ -46383,6 +33911,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseOwnership
      * @name CourseControllerTransferCourseOwnership
      * @request POST:/api/course/course-ownership/transfer
      */
@@ -46401,6 +33930,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseOwnership
      * @name CourseControllerGetCourseOwnership
      * @request GET:/api/course/course-ownership/{courseId}
      */
@@ -46415,6 +33945,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseScormExport
      * @name CourseControllerExportCourseAsScorm
      * @request POST:/api/course/{courseId}/scorm-export
      */
@@ -46422,7 +33953,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46437,6 +33968,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStatistics
      * @name CourseControllerGetCourseStatistics
      * @request GET:/api/course/{courseId}/statistics
      */
@@ -46459,6 +33991,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStatistics
      * @name CourseControllerGetCourseLearningTimeStatistics
      * @request GET:/api/course/{courseId}/statistics/learning-time
      */
@@ -46487,6 +34020,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStatistics
      * @name CourseControllerGetCourseLearningStatisticsFilterOptions
      * @request GET:/api/course/{courseId}/statistics/learning-time-filter-options
      */
@@ -46494,7 +34028,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46509,6 +34043,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStatistics
      * @name CourseControllerGetAverageQuizScores
      * @request GET:/api/course/{courseId}/statistics/average-quiz-score
      */
@@ -46518,7 +34053,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         groupId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46533,6 +34068,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStatistics
      * @name CourseControllerGetCourseStudentsProgress
      * @request GET:/api/course/{courseId}/statistics/students-progress
      */
@@ -46556,7 +34092,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
           | "-lastActivity"
           | "-lastCompletedLessonName";
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46571,6 +34107,62 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStatistics
+     * @name CourseStatisticsControllerAttendance
+     * @request GET:/api/course/{courseId}/statistics/attendance
+     */
+    courseStatisticsControllerAttendance: (
+      courseId: string,
+      query?: {
+        /** @default "en" */
+        language?: "en" | "fa";
+        /** @format uuid */
+        sessionId?: string;
+        /** @format uuid */
+        groupId?: string;
+        format?: "xlsx";
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/api/course/${courseId}/statistics/attendance`,
+        method: "GET",
+        query: query,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags CourseStatistics
+     * @name CourseStatisticsControllerQuizReport
+     * @request GET:/api/course/{courseId}/statistics/quiz-report/{lessonId}
+     */
+    courseStatisticsControllerQuizReport: (
+      courseId: string,
+      lessonId: string,
+      query?: {
+        /** @default "en" */
+        language?: "en" | "fa";
+        /** @format uuid */
+        groupId?: string;
+        /** @maxLength 256 */
+        search?: string;
+        format?: "pdf" | "xlsx";
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/api/course/${courseId}/statistics/quiz-report/${lessonId}`,
+        method: "GET",
+        query: query,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags CourseStatistics
      * @name CourseControllerGetCourseStudentsQuizResults
      * @request GET:/api/course/{courseId}/statistics/students-quiz-results
      */
@@ -46595,7 +34187,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
           | "-attempts"
           | "-lastAttempt";
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46610,6 +34202,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseStatistics
      * @name CourseControllerGetCourseStudentsAiMentorResults
      * @request GET:/api/course/{courseId}/statistics/students-ai-mentor-results
      */
@@ -46634,7 +34227,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
           | "-lastSession"
           | "-lastCompletedLessonName";
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46649,6 +34242,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerInitTusImport
      * @request POST:/api/native-archives/tus/init
      */
@@ -46665,6 +34259,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerTusOptionsBase
      * @request OPTIONS:/api/native-archives/tus
      */
@@ -46678,6 +34273,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerCreateTusUpload
      * @request POST:/api/native-archives/tus
      */
@@ -46691,6 +34287,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerTusOptionsUpload
      * @request OPTIONS:/api/native-archives/tus/{id}
      */
@@ -46704,6 +34301,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerHeadTusUpload
      * @request HEAD:/api/native-archives/tus/{id}
      */
@@ -46717,6 +34315,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerPatchTusUpload
      * @request PATCH:/api/native-archives/tus/{id}
      */
@@ -46730,6 +34329,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerCompleteTusImport
      * @request POST:/api/native-archives/tus/{id}/complete
      */
@@ -46744,6 +34344,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerDismissLiveTrainingReview
      * @request PATCH:/api/native-archives/live-training/{id}/dismiss-review
      */
@@ -46757,6 +34358,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerExportNativeCourse
      * @request POST:/api/native-archives/courses/{id}/export
      */
@@ -46771,6 +34373,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerExportNativeLearningPath
      * @request POST:/api/native-archives/learning-paths/{id}/export
      */
@@ -46785,6 +34388,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerImportNativeArchive
      * @request POST:/api/native-archives/import
      */
@@ -46807,6 +34411,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerGetNativeArchiveStatus
      * @request GET:/api/native-archives/jobs/{id}
      */
@@ -46821,6 +34426,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerGetNativeArchiveDownloadUrl
      * @request GET:/api/native-archives/jobs/{id}/download-url
      */
@@ -46835,6 +34441,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags NativeArchive
      * @name NativeArchiveControllerDownloadNativeArchive
      * @request GET:/api/native-archives/jobs/{id}/download
      */
@@ -46848,6 +34455,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Chapter
      * @name ChapterControllerGetChapterWithLesson
      * @request GET:/api/chapter
      */
@@ -46856,7 +34464,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         id: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46871,6 +34479,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Chapter
      * @name ChapterControllerUpdateChapter
      * @request PATCH:/api/chapter
      */
@@ -46895,6 +34504,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Chapter
      * @name ChapterControllerRemoveChapter
      * @request DELETE:/api/chapter
      */
@@ -46916,6 +34526,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Chapter
      * @name ChapterControllerBetaCreateChapter
      * @request POST:/api/chapter/beta-create-chapter
      */
@@ -46932,6 +34543,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Chapter
      * @name ChapterControllerUpdateChapterDisplayOrder
      * @request PATCH:/api/chapter/chapter-display-order
      */
@@ -46951,6 +34563,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Chapter
      * @name ChapterControllerUpdateFreemiumStatus
      * @request PATCH:/api/chapter/freemium-status
      */
@@ -46975,6 +34588,79 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
+     * @name LessonControllerQuizDraftList
+     * @request GET:/api/lesson/quizzes/drafts
+     */
+    lessonControllerQuizDraftList: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/lesson/quizzes/drafts`,
+        method: "GET",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Lesson
+     * @name LessonControllerCopyQuiz
+     * @request POST:/api/lesson/quizzes/{id}/copy
+     */
+    lessonControllerCopyQuiz: (id: string, data: CopyQuizBody, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/lesson/quizzes/${id}/copy`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Lesson
+     * @name LessonControllerPublishQuizDraft
+     * @request POST:/api/lesson/quizzes/drafts/{id}/publish
+     */
+    lessonControllerPublishQuizDraft: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/lesson/quizzes/drafts/${id}/publish`,
+        method: "POST",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Lesson
+     * @name LessonControllerDeleteQuizDraft
+     * @request DELETE:/api/lesson/quizzes/drafts/{id}
+     */
+    lessonControllerDeleteQuizDraft: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/lesson/quizzes/drafts/${id}`,
+        method: "DELETE",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Lesson
+     * @name LessonControllerQuizCatalog
+     * @request GET:/api/lesson/quizzes/catalog
+     */
+    lessonControllerQuizCatalog: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/lesson/quizzes/catalog`,
+        method: "GET",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Lesson
      * @name LessonControllerGetLessons
      * @request GET:/api/lesson/all
      */
@@ -46984,7 +34670,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         description?: string;
         lessonCompleted?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -46999,6 +34685,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerGetLessonById
      * @request GET:/api/lesson/{id}
      */
@@ -47006,7 +34693,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @format uuid */
         studentId?: string;
       },
@@ -47023,6 +34710,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerBetaCreateLesson
      * @request POST:/api/lesson/beta-create-lesson
      */
@@ -47039,6 +34727,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerBetaCreateLiveTrainingLesson
      * @request POST:/api/lesson/beta-create-lesson/live
      */
@@ -47058,6 +34747,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerAttachLiveTrainingLesson
      * @request PATCH:/api/lesson/{lessonId}/live-training
      */
@@ -47078,6 +34768,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerInitializeLessonContext
      * @request POST:/api/lesson/initialize-lesson-context
      */
@@ -47092,6 +34783,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerBetaCreateAiMentorLesson
      * @request POST:/api/lesson/beta-create-lesson/ai
      */
@@ -47111,6 +34803,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerBetaUpdateAiMentorLesson
      * @request PATCH:/api/lesson/beta-update-lesson/ai
      */
@@ -47135,6 +34828,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerBetaCreateQuizLesson
      * @request POST:/api/lesson/beta-create-lesson/quiz
      */
@@ -47154,6 +34848,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerBetaUpdateQuizLesson
      * @request PATCH:/api/lesson/beta-update-lesson/quiz
      */
@@ -47178,6 +34873,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerBetaUpdateLesson
      * @request PATCH:/api/lesson/beta-update-lesson
      */
@@ -47202,6 +34898,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerRemoveLesson
      * @request DELETE:/api/lesson
      */
@@ -47223,6 +34920,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerEvaluationQuiz
      * @request POST:/api/lesson/evaluation-quiz
      */
@@ -47239,6 +34937,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerStartQuizAttempt
      * @request POST:/api/lesson/quiz-attempt/start
      */
@@ -47255,6 +34954,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerSaveQuizAttemptDraft
      * @request PUT:/api/lesson/quiz-attempt/draft
      */
@@ -47274,6 +34974,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerUploadFileToLesson
      * @request POST:/api/lesson/upload-files-to-lesson
      */
@@ -47283,7 +34984,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         lessonId?: string;
         /** @format binary */
         file: File;
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
         title: string;
         description: string;
         contextId?: string;
@@ -47312,6 +35013,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerDeleteStudentQuizAnswers
      * @request DELETE:/api/lesson/delete-student-quiz-answers
      */
@@ -47333,6 +35035,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerCreateEmbedLesson
      * @request POST:/api/lesson/create-lesson/embed
      */
@@ -47349,6 +35052,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerUpdateEmbedLesson
      * @request PATCH:/api/lesson/update-lesson/embed/{id}
      */
@@ -47369,6 +35073,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerGetLessonImage
      * @request GET:/api/lesson/lesson-image/{resourceId}
      */
@@ -47389,6 +35094,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerGetLessonResource
      * @request GET:/api/lesson/lesson-resource/{resourceId}
      */
@@ -47409,6 +35115,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerUploadAiMentorAvatar
      * @request POST:/api/lesson/ai-mentor/avatar
      */
@@ -47433,6 +35140,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Lesson
      * @name LessonControllerUpdateLessonDisplayOrder
      * @request PATCH:/api/lesson/update-lesson-display-order
      */
@@ -47452,13 +35160,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfiguration
      * @name AiJudgeConfigurationControllerGetConfiguration
      * @request GET:/api/lesson/{lessonId}/ai-judge-configuration
      */
     aiJudgeConfigurationControllerGetConfiguration: (
       lessonId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -47473,6 +35182,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfiguration
      * @name AiJudgeConfigurationControllerReplaceConfiguration
      * @request PUT:/api/lesson/{lessonId}/ai-judge-configuration
      */
@@ -47493,12 +35203,13 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfiguration
      * @name AiJudgeConfigurationControllerUpdateTranslations
      * @request PATCH:/api/lesson/{lessonId}/ai-judge-configuration/translations/{language}
      */
     aiJudgeConfigurationControllerUpdateTranslations: (
       lessonId: string,
-      language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa",
+      language: "en" | "fa",
       data: UpdateTranslationsBody,
       params: RequestParams = {},
     ) =>
@@ -47514,6 +35225,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfigurationGeneration
      * @name AiJudgeConfigurationGenerationControllerGenerate
      * @request POST:/api/ai/judge-configuration/generate
      */
@@ -47533,6 +35245,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfigurationGeneration
      * @name AiJudgeConfigurationGenerationControllerGetGeneration
      * @request GET:/api/ai/judge-configuration/generations/{generationId}
      */
@@ -47550,6 +35263,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfigurationGeneration
      * @name AiJudgeConfigurationGenerationControllerReviseGeneration
      * @request POST:/api/ai/judge-configuration/generations/{generationId}/revise
      */
@@ -47567,6 +35281,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfigurationGeneration
      * @name AiJudgeConfigurationGenerationControllerCancelGeneration
      * @request POST:/api/ai/judge-configuration/generations/{generationId}/cancel
      */
@@ -47584,6 +35299,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiJudgeConfigurationGeneration
      * @name AiJudgeConfigurationGenerationControllerValidateConfiguration
      * @request POST:/api/ai/judge-configuration/validate
      */
@@ -47603,6 +35319,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfiguration
      * @name AiMentorConfigurationControllerGetAiMentorConfiguration
      * @request GET:/api/lesson/{lessonId}/ai-mentor-configuration
      */
@@ -47610,7 +35327,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       lessonId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -47625,6 +35342,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfiguration
      * @name AiMentorConfigurationControllerReplaceAiMentorConfiguration
      * @request PUT:/api/lesson/{lessonId}/ai-mentor-configuration
      */
@@ -47645,12 +35363,13 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfiguration
      * @name AiMentorConfigurationControllerUpdateAiMentorConfigurationTranslations
      * @request PATCH:/api/lesson/{lessonId}/ai-mentor-configuration/translations/{language}
      */
     aiMentorConfigurationControllerUpdateAiMentorConfigurationTranslations: (
       lessonId: string,
-      language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa",
+      language: "en" | "fa",
       data: UpdateAiMentorConfigurationTranslationsBody,
       params: RequestParams = {},
     ) =>
@@ -47666,6 +35385,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfigurationGeneration
      * @name AiMentorConfigurationGenerationControllerGenerateAiMentorConfiguration
      * @request POST:/api/ai/mentor-configuration/generate
      */
@@ -47685,6 +35405,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfigurationGeneration
      * @name AiMentorConfigurationGenerationControllerGetAiMentorConfigurationGeneration
      * @request GET:/api/ai/mentor-configuration/generations/{generationId}
      */
@@ -47702,6 +35423,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfigurationGeneration
      * @name AiMentorConfigurationGenerationControllerReviseAiMentorConfigurationGeneration
      * @request POST:/api/ai/mentor-configuration/generations/{generationId}/revise
      */
@@ -47719,6 +35441,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfigurationGeneration
      * @name AiMentorConfigurationGenerationControllerCancelAiMentorConfigurationGeneration
      * @request POST:/api/ai/mentor-configuration/generations/{generationId}/cancel
      */
@@ -47736,6 +35459,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiMentorConfigurationGeneration
      * @name AiMentorConfigurationGenerationControllerValidateAiMentorConfigurationDraft
      * @request POST:/api/ai/mentor-configuration/validate
      */
@@ -47755,6 +35479,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags StudentLessonProgress
      * @name StudentLessonProgressControllerMarkLessonAsCompleted
      * @request POST:/api/studentLessonProgress
      */
@@ -47763,7 +35488,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         id: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -47778,6 +35503,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetCourseCertificateRows
      * @request GET:/api/certificates/course/{courseId}
      */
@@ -47785,7 +35511,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @format uuid */
         groupId?: string;
         search?: string;
@@ -47807,6 +35533,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetAllCertificates
      * @request GET:/api/certificates/all
      */
@@ -47815,7 +35542,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         userId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
         perPage?: number;
@@ -47834,13 +35561,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetDashboardSummary
      * @request GET:/api/certificates/dashboard-summary
      */
     certificatesControllerGetDashboardSummary: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -47855,13 +35583,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetDashboardCertificates
      * @request GET:/api/certificates/dashboard
      */
     certificatesControllerGetDashboardCertificates: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
         /** @min 1 */
@@ -47880,6 +35609,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetCertificate
      * @request GET:/api/certificates/certificate
      */
@@ -47890,7 +35620,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         courseId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -47905,6 +35635,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerDownloadCertificate
      * @request POST:/api/certificates/download
      */
@@ -47923,6 +35654,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerCreateCertificateShareLink
      * @request POST:/api/certificates/share-link
      */
@@ -47942,6 +35674,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetCertificateValidityImpact
      * @request POST:/api/certificates/course/{courseId}/validity-impact
      */
@@ -47962,6 +35695,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetCertificateResetOptions
      * @request GET:/api/certificates/course/{courseId}/reset-options
      */
@@ -47969,7 +35703,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -47984,6 +35718,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetCertificateResetUsers
      * @request GET:/api/certificates/course/{courseId}/reset-users
      */
@@ -47996,7 +35731,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         perPage?: number;
         search?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48011,6 +35746,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerResetCourseCertificates
      * @request POST:/api/certificates/course/{courseId}/reset
      */
@@ -48031,6 +35767,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetCertificateSharePage
      * @request GET:/api/certificates/share
      */
@@ -48039,7 +35776,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         token: string;
         /** @default "en" */
-        lang?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        lang?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48053,6 +35790,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Certificates
      * @name CertificatesControllerGetCertificateShareImage
      * @request GET:/api/certificates/share-image
      */
@@ -48061,7 +35799,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         token: string;
         /** @default "en" */
-        lang?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        lang?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48075,6 +35813,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerGetTodayPractice
      * @request GET:/api/ai/practice/today
      */
@@ -48089,6 +35828,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerCreatePractice
      * @request POST:/api/ai/practice
      */
@@ -48105,6 +35845,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerGetPractice
      * @request GET:/api/ai/practice/{id}
      */
@@ -48119,6 +35860,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerRetryPractice
      * @request POST:/api/ai/practice/{id}/retry
      */
@@ -48133,6 +35875,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerReplayPractice
      * @request POST:/api/ai/practice/{id}/replay
      */
@@ -48147,6 +35890,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerGetThread
      * @request GET:/api/ai/thread
      */
@@ -48168,6 +35912,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerGetThreadMessages
      * @request GET:/api/ai/thread/messages
      */
@@ -48189,6 +35934,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerStreamChat
      * @request POST:/api/ai/chat
      */
@@ -48204,6 +35950,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerJudgeThread
      * @request POST:/api/ai/judge/{threadId}
      */
@@ -48218,6 +35965,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ai
      * @name AiControllerRetakeLesson
      * @request POST:/api/ai/retake/{lessonId}
      */
@@ -48231,6 +35979,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AdminAiThreads
      * @name AdminAiThreadsControllerGetAdminAiThreadSummaries
      * @request GET:/api/admin/ai-threads
      */
@@ -48254,7 +36003,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         from?: string;
         /** @format date-time */
         to?: string;
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         type?: "practice" | "ai-mentor" | "assistant";
         status?: "active" | "completed" | "archived";
       },
@@ -48271,13 +36020,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AdminAiThreads
      * @name AdminAiThreadsControllerGetAdminAiThreadDetails
      * @request GET:/api/admin/ai-threads/{threadId}
      */
     adminAiThreadsControllerGetAdminAiThreadDetails: (
       threadId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48292,6 +36042,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AdminAiThreads
      * @name AdminAiThreadsControllerGetAdminAiThreadMessages
      * @request GET:/api/admin/ai-threads/{threadId}/messages
      */
@@ -48322,6 +36073,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ingestion
      * @name IngestionControllerIngest
      * @request POST:/api/ingestion/ingest
      */
@@ -48344,6 +36096,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ingestion
      * @name IngestionControllerGetAllAssignedDocumentsForLesson
      * @request GET:/api/ingestion/{lessonId}
      */
@@ -48361,6 +36114,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Ingestion
      * @name IngestionControllerDeleteDocumentLink
      * @request DELETE:/api/ingestion/{documentLinkId}
      */
@@ -48374,6 +36128,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerGetAssets
      * @request GET:/api/resource-library/assets
      */
@@ -48386,7 +36141,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         search?: string;
         type?: "image" | "video" | "pdf" | "presentation" | "document" | "other";
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48401,6 +36156,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerGetAssetUsages
      * @request GET:/api/resource-library/assets/{id}/usages
      */
@@ -48408,7 +36164,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48423,6 +36179,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerUpdateAssetVisibility
      * @request PATCH:/api/resource-library/assets/{id}/visibility
      */
@@ -48443,6 +36200,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerBulkUpdateAssetVisibility
      * @request PATCH:/api/resource-library/assets/visibility/bulk
      */
@@ -48462,6 +36220,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerLinkAsset
      * @request POST:/api/resource-library/assets/{id}/link
      */
@@ -48482,6 +36241,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerUnlinkAsset
      * @request POST:/api/resource-library/assets/{id}/unlink
      */
@@ -48502,6 +36262,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerUploadAsset
      * @request POST:/api/resource-library/assets/upload
      */
@@ -48518,6 +36279,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ResourceLibrary
      * @name ResourceLibraryControllerDeleteAsset
      * @request DELETE:/api/resource-library/assets/{id}
      */
@@ -48532,6 +36294,58 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Meeting
+     * @name MeetingControllerGuest
+     * @request POST:/api/meetings/guest
+     */
+    meetingControllerGuest: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/meetings/guest`,
+        method: "POST",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Meeting
+     * @name MeetingControllerInvite
+     * @request POST:/api/meetings/{id}/invite
+     */
+    meetingControllerInvite: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/api/meetings/${id}/invite`,
+        method: "POST",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Meeting
+     * @name MeetingControllerReport
+     * @request GET:/api/meetings/{id}/attendance
+     */
+    meetingControllerReport: (
+      id: string,
+      query: {
+        language: string;
+        sessionId: string;
+        format: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/api/meetings/${id}/attendance`,
+        method: "GET",
+        query: query,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags ConferenceHook
      * @name ConferenceHookControllerWebhook
      * @request POST:/api/live-training/plugnmeet/webhook
      */
@@ -48545,6 +36359,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerGetLiveTrainings
      * @request GET:/api/live-training
      */
@@ -48563,7 +36378,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         courseId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48578,6 +36393,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerCreateLiveTraining
      * @request POST:/api/live-training
      */
@@ -48596,6 +36412,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerGetLiveTraining
      * @request GET:/api/live-training/{id}
      */
@@ -48603,7 +36420,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48618,6 +36435,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerUpdateLiveTraining
      * @request PATCH:/api/live-training/{id}
      */
@@ -48638,6 +36456,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerDeleteLiveTraining
      * @request DELETE:/api/live-training/{id}
      */
@@ -48651,6 +36470,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerGetHostCandidates
      * @request GET:/api/live-training/{id}/host-candidates
      */
@@ -48679,6 +36499,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerUploadLiveTrainingResource
      * @request POST:/api/live-training/{id}/resources
      */
@@ -48688,7 +36509,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format binary */
         file: File;
         relationshipType: "live_training_before" | "live_training_after";
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48704,6 +36525,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerGetLiveTrainingResourceDownloadUrl
      * @request GET:/api/live-training/{id}/resources/{resourceId}/download
      */
@@ -48712,7 +36534,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       resourceId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48727,6 +36549,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTraining
      * @name LiveTrainingControllerDeleteLiveTrainingResource
      * @request DELETE:/api/live-training/{id}/resources/{resourceId}
      */
@@ -48735,7 +36558,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       resourceId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48750,13 +36573,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTrainingSessions
      * @name LiveTrainingSessionsControllerGetSessions
      * @request GET:/api/live-training/{liveTrainingId}/sessions
      */
     liveTrainingSessionsControllerGetSessions: (
       liveTrainingId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48771,6 +36595,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTrainingSessions
      * @name LiveTrainingSessionsControllerConferenceFiles
      * @request POST:/api/live-training/{liveTrainingId}/sessions/{sessionId}/files
      */
@@ -48792,13 +36617,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTrainingSessions
      * @name LiveTrainingSessionsControllerStartSession
      * @request POST:/api/live-training/{liveTrainingId}/sessions/start
      */
     liveTrainingSessionsControllerStartSession: (
       liveTrainingId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48813,13 +36639,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTrainingSessions
      * @name LiveTrainingSessionsControllerJoinCurrentSession
      * @request POST:/api/live-training/{liveTrainingId}/sessions/current/join
      */
     liveTrainingSessionsControllerJoinCurrentSession: (
       liveTrainingId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48834,13 +36661,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTrainingSessions
      * @name LiveTrainingSessionsControllerGetParticipantProfilePictures
      * @request GET:/api/live-training/{liveTrainingId}/sessions/participants/profile-pictures
      */
     liveTrainingSessionsControllerGetParticipantProfilePictures: (
       liveTrainingId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48855,6 +36683,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTrainingSessions
      * @name LiveTrainingSessionsControllerGetSession
      * @request GET:/api/live-training/{liveTrainingId}/sessions/{sessionId}
      */
@@ -48862,7 +36691,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       liveTrainingId: string,
       sessionId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48877,6 +36706,26 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveTrainingSessions
+     * @name LiveTrainingSessionsControllerEmergency
+     * @request POST:/api/live-training/{liveTrainingId}/sessions/{sessionId}/emergency-end
+     */
+    liveTrainingSessionsControllerEmergency: (
+      liveTrainingId: string,
+      sessionId: string,
+      params: RequestParams = {},
+    ) =>
+      this.request<EmergencyResponse, any>({
+        path: `/api/live-training/${liveTrainingId}/sessions/${sessionId}/emergency-end`,
+        method: "POST",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags LiveTrainingSessions
      * @name LiveTrainingSessionsControllerEndSession
      * @request POST:/api/live-training/{liveTrainingId}/sessions/{sessionId}/end
      */
@@ -48884,7 +36733,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       liveTrainingId: string,
       sessionId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -48899,6 +36748,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveKitWebhook
      * @name LiveKitWebhookControllerHandleWebhook
      * @request POST:/api/live-training/livekit/webhook
      */
@@ -48912,12 +36762,13 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Announcements
      * @name AnnouncementsControllerGetAllAnnouncements
      * @request GET:/api/announcements
      */
     announcementsControllerGetAllAnnouncements: (
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         feed?: "all" | "admin_announcements" | "system";
         status?: "scheduled" | "published";
         /** @min 1 */
@@ -48938,6 +36789,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Announcements
      * @name AnnouncementsControllerCreateAnnouncement
      * @request POST:/api/announcements
      */
@@ -48957,6 +36809,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Announcements
      * @name AnnouncementsControllerGetUnreadAnnouncementsCount
      * @request GET:/api/announcements/unread
      */
@@ -48971,6 +36824,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Announcements
      * @name AnnouncementsControllerGetAnnouncementsForUser
      * @request GET:/api/announcements/user/me
      */
@@ -48980,7 +36834,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         content?: string;
         search?: string;
         isRead?: string;
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
         /** @min 1 */
@@ -48999,6 +36853,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Announcements
      * @name AnnouncementsControllerMarkAllAnnouncementsAsRead
      * @request PATCH:/api/announcements/read-all
      */
@@ -49013,6 +36868,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Announcements
      * @name AnnouncementsControllerMarkAnnouncementAsRead
      * @request PATCH:/api/announcements/{id}/read
      */
@@ -49027,6 +36883,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Announcements
      * @name AnnouncementsControllerDeleteAnnouncement
      * @request DELETE:/api/announcements/{id}
      */
@@ -49041,6 +36898,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetLoginMethods
      * @request GET:/api/env/login-methods
      */
@@ -49055,6 +36913,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerUpdateLoginMethod
      * @request POST:/api/env/login-methods
      */
@@ -49071,6 +36930,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetLoginMethodSetup
      * @request GET:/api/env/login-methods/setup
      */
@@ -49085,6 +36945,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerBulkUpsertEnv
      * @request POST:/api/env/bulk
      */
@@ -49100,6 +36961,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetFrontendSsoEnabled
      * @request GET:/api/env/frontend/sso
      */
@@ -49114,6 +36976,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetStripePublishableKey
      * @request GET:/api/env/stripe/publishable-key
      */
@@ -49128,6 +36991,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetStripeConfigured
      * @request GET:/api/env/frontend/stripe
      */
@@ -49142,6 +37006,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetAiConfigured
      * @request GET:/api/env/ai
      */
@@ -49156,6 +37021,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetLumaConfigured
      * @request GET:/api/env/luma
      */
@@ -49170,6 +37036,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetLiveKitConfigured
      * @request GET:/api/env/livekit
      */
@@ -49184,6 +37051,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetIsConfigSetup
      * @request GET:/api/env/config/setup
      */
@@ -49198,6 +37066,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerConferenceSettings
      * @request GET:/api/env/conference/settings
      */
@@ -49212,6 +37081,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerSaveConference
      * @request POST:/api/env/conference/settings
      */
@@ -49228,6 +37098,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerTestConference
      * @request POST:/api/env/conference/test
      */
@@ -49244,6 +37115,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerSmsSettings
      * @request GET:/api/env/sms/settings
      */
@@ -49258,6 +37130,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerSaveSmsSettings
      * @request POST:/api/env/sms/settings
      */
@@ -49274,6 +37147,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerCheckSms
      * @request POST:/api/env/sms/check
      */
@@ -49290,6 +37164,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerSendTestSms
      * @request POST:/api/env/sms/test
      */
@@ -49306,6 +37181,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerMailSettings
      * @request GET:/api/env/mail/settings
      */
@@ -49320,6 +37196,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerSaveMailSettings
      * @request POST:/api/env/mail/settings
      */
@@ -49336,6 +37213,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerTestMail
      * @request POST:/api/env/mail/test
      */
@@ -49352,6 +37230,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Env
      * @name EnvControllerGetEnvKey
      * @request GET:/api/env/{envName}
      */
@@ -49366,6 +37245,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LessonVideoProgress
      * @name LessonVideoProgressControllerUpsertProgress
      * @request POST:/api/lesson-video-progress
      */
@@ -49385,6 +37265,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LessonAudioProgress
      * @name LessonAudioProgressControllerUpsertLessonAudioProgress
      * @request POST:/api/lesson-audio-progress
      */
@@ -49404,6 +37285,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Stripe
      * @name StripeControllerCreatePaymentIntent
      * @request POST:/api/stripe
      */
@@ -49427,6 +37309,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Stripe
      * @name StripeControllerCreateCheckoutSession
      * @request POST:/api/stripe/checkout-session
      */
@@ -49446,19 +37329,27 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags StripeWebhook
      * @name StripeWebhookControllerHandleWebhook
      * @request POST:/api/stripe/webhook
      */
-    stripeWebhookControllerHandleWebhook: (params: RequestParams = {}) =>
+    stripeWebhookControllerHandleWebhook: (
+      query: {
+        mode: string;
+      },
+      params: RequestParams = {},
+    ) =>
       this.request<void, any>({
         path: `/api/stripe/webhook`,
         method: "POST",
+        query: query,
         ...params,
       }),
 
     /**
      * No description
      *
+     * @tags Stripe
      * @name StripeControllerGetPromotionCodes
      * @request GET:/api/stripe/promotion-codes
      */
@@ -49486,6 +37377,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Stripe
      * @name StripeControllerGetPromotionCode
      * @request GET:/api/stripe/promotion-code/{id}
      */
@@ -49500,6 +37392,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Stripe
      * @name StripeControllerUpdatePromotionCode
      * @request PATCH:/api/stripe/promotion-code/{id}
      */
@@ -49520,6 +37413,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Stripe
      * @name StripeControllerCreatePromotionCoupon
      * @request POST:/api/stripe/promotion-code
      */
@@ -49793,6 +37687,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Health
      * @name HealthControllerCheck
      * @request GET:/api/healthcheck
      */
@@ -49888,7 +37783,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     getHelpdeskTutorial: (
       key: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -49909,7 +37804,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      */
     getHelpdeskDomains: (
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -49924,13 +37819,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerListEmailTemplateEvents
      * @request GET:/api/email-templates/events
      */
     emailTemplateManagementControllerListEmailTemplateEvents: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -49945,6 +37841,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerGetEmailTemplateImage
      * @request GET:/api/email-templates/images/{id}
      */
@@ -49962,6 +37859,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerEnqueueEmailTemplateTest
      * @request POST:/api/email-templates/test-send
      */
@@ -49981,6 +37879,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerUploadEmailTemplateImage
      * @request POST:/api/email-templates/images
      */
@@ -50003,6 +37902,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerDuplicateEmailTemplate
      * @request POST:/api/email-templates/{id}/duplicate
      */
@@ -50020,6 +37920,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerListEmailTemplates
      * @request GET:/api/email-templates
      */
@@ -50035,7 +37936,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @maxLength 200 */
         search?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50050,6 +37951,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerCreateEmailTemplate
      * @request POST:/api/email-templates
      */
@@ -50069,6 +37971,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerGetBuiltInEmailTemplate
      * @request GET:/api/email-templates/defaults/{event}
      */
@@ -50122,6 +38025,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerCreateDraftFromBuiltInEmailTemplate
      * @request POST:/api/email-templates/defaults/{event}/copy
      */
@@ -50175,6 +38079,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerGetEmailTemplate
      * @request GET:/api/email-templates/{id}
      */
@@ -50189,6 +38094,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerUpdateEmailTemplate
      * @request PATCH:/api/email-templates/{id}
      */
@@ -50209,6 +38115,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerDeleteEmailTemplate
      * @request DELETE:/api/email-templates/{id}
      */
@@ -50226,6 +38133,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerUpdateEmailTemplateBaseLanguage
      * @request PATCH:/api/email-templates/{id}/base-language
      */
@@ -50246,6 +38154,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerPublishEmailTemplate
      * @request POST:/api/email-templates/{id}/publish
      */
@@ -50266,6 +38175,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerArchiveEmailTemplate
      * @request POST:/api/email-templates/{id}/archive
      */
@@ -50283,12 +38193,13 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerRemoveEmailTemplateLanguage
      * @request DELETE:/api/email-templates/{id}/languages/{language}
      */
     emailTemplateManagementControllerRemoveEmailTemplateLanguage: (
       id: string,
-      language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa",
+      language: "en" | "fa",
       params: RequestParams = {},
     ) =>
       this.request<RemoveEmailTemplateLanguageResponse, any>({
@@ -50301,6 +38212,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerRestoreEmailTemplate
      * @request POST:/api/email-templates/{id}/restore
      */
@@ -50318,6 +38230,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags EmailTemplateManagement
      * @name EmailTemplateManagementControllerPreviewEmailTemplate
      * @request POST:/api/email-templates/preview
      */
@@ -50337,6 +38250,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerListAutomations
      * @request GET:/api/automations
      */
@@ -50353,7 +38267,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         search?: string;
         status?: "draft" | "enabled" | "disabled" | "archived";
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50368,6 +38282,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerCreateAutomation
      * @request POST:/api/automations
      */
@@ -50375,7 +38290,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       data: CreateAutomationBody,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50392,6 +38307,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerListAutomationRecipientOptions
      * @request GET:/api/automations/recipient-options
      */
@@ -50403,7 +38319,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         id?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
         /**
@@ -50425,13 +38341,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerListAutomationEvents
      * @request GET:/api/automations/events
      */
     automationManagementControllerListAutomationEvents: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50446,13 +38363,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerListAvailableEmailTemplates
      * @request GET:/api/automations/templates
      */
     automationManagementControllerListAvailableEmailTemplates: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50467,13 +38385,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerListBuiltInAutomationTemplates
      * @request GET:/api/automations/workflow-templates
      */
     automationManagementControllerListBuiltInAutomationTemplates: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50488,6 +38407,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerSimulateAutomation
      * @request POST:/api/automations/simulate
      */
@@ -50507,6 +38427,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerCreateAutomationFromTemplate
      * @request POST:/api/automations/from-template/{key}
      */
@@ -50550,7 +38471,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         | "new_public_course",
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50565,6 +38486,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerGetAutomation
      * @request GET:/api/automations/{id}
      */
@@ -50572,7 +38494,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50587,6 +38509,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerUpdateAutomation
      * @request PATCH:/api/automations/{id}
      */
@@ -50595,7 +38518,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       data: UpdateAutomationBody,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50612,6 +38535,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerDeleteAutomation
      * @request DELETE:/api/automations/{id}
      */
@@ -50626,6 +38550,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerDuplicateAutomation
      * @request POST:/api/automations/{id}/duplicate
      */
@@ -50633,7 +38558,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50648,6 +38573,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerApplyAutomation
      * @request POST:/api/automations/{id}/apply
      */
@@ -50656,7 +38582,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       data: ApplyAutomationBody,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50673,6 +38599,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerEnableAutomation
      * @request POST:/api/automations/{id}/enable
      */
@@ -50680,7 +38607,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50695,6 +38622,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerDisableAutomation
      * @request POST:/api/automations/{id}/disable
      */
@@ -50702,7 +38630,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50717,6 +38645,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationManagement
      * @name AutomationManagementControllerArchiveAutomation
      * @request POST:/api/automations/{id}/archive
      */
@@ -50724,7 +38653,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50739,6 +38668,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationRunHistory
      * @name AutomationRunHistoryControllerListAutomationRuns
      * @request GET:/api/automation-runs
      */
@@ -50770,6 +38700,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AutomationRunHistory
      * @name AutomationRunHistoryControllerGetAutomationRun
      * @request GET:/api/automation-runs/{id}
      */
@@ -50784,6 +38715,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TestConfig
      * @name TestConfigControllerSetup
      * @request POST:/api/test-config/setup
      */
@@ -50797,6 +38729,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TestConfig
      * @name TestConfigControllerTeardown
      * @request POST:/api/test-config/teardown
      */
@@ -50810,6 +38743,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TestConfig
      * @name TestConfigControllerPrepareAiMentorStatisticsProgress
      * @request POST:/api/test-config/ai-mentor-statistics-progress
      */
@@ -50828,6 +38762,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerGetAllCategories
      * @request GET:/api/category
      */
@@ -50838,7 +38773,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         page?: number;
         perPage?: number;
         sort?: "title" | "creationDate" | "-title" | "-creationDate";
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50853,6 +38788,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerCreateCategory
      * @request POST:/api/category
      */
@@ -50869,13 +38805,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerGetCategoryById
      * @request GET:/api/category/{id}
      */
     categoryControllerGetCategoryById: (
       id: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50890,6 +38827,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerUpdateCategory
      * @request PATCH:/api/category/{id}
      */
@@ -50910,13 +38848,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerCreateLanguage
      * @request POST:/api/category/{id}/language
      */
     categoryControllerCreateLanguage: (
       id: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50931,13 +38870,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerDeleteLanguage
      * @request DELETE:/api/category/{id}/language
      */
     categoryControllerDeleteLanguage: (
       id: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -50952,6 +38892,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerUpdateBaseLanguage
      * @request PATCH:/api/category/{id}/base-language
      */
@@ -50972,6 +38913,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerDeleteCategory
      * @request DELETE:/api/category/deleteCategory/{id}
      */
@@ -50986,6 +38928,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Category
      * @name CategoryControllerDeleteManyCategories
      * @request DELETE:/api/category/deleteManyCategories
      */
@@ -51005,6 +38948,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerGetMessages
      * @request GET:/api/course-chat/{courseId}/messages
      */
@@ -51031,6 +38975,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerCreateMessage
      * @request POST:/api/course-chat/{courseId}/messages
      */
@@ -51051,6 +38996,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerGetCourseChatUsers
      * @request GET:/api/course-chat/{courseId}/users
      */
@@ -51065,6 +39011,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerGetReplies
      * @request GET:/api/course-chat/messages/{messageId}/replies
      */
@@ -51089,6 +39036,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerToggleMessageReaction
      * @request POST:/api/course-chat/messages/{messageId}/reactions
      */
@@ -51109,6 +39057,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerFollowThread
      * @request PUT:/api/course-chat/messages/{messageId}/follow
      */
@@ -51123,6 +39072,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerUnfollowThread
      * @request DELETE:/api/course-chat/messages/{messageId}/follow
      */
@@ -51137,6 +39087,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseChat
      * @name CourseChatControllerDeleteMessage
      * @request DELETE:/api/course-chat/messages/{messageId}
      */
@@ -51151,6 +39102,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerGetTopics
      * @request GET:/api/forum/topics
      */
@@ -51180,6 +39132,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerCreateTopic
      * @request POST:/api/forum/topics
      */
@@ -51196,13 +39149,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerGetCourseDiscussions
      * @request GET:/api/forum/course-discussions
      */
     forumControllerGetCourseDiscussions: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
         /**
@@ -51226,6 +39180,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerGetCourseDiscussion
      * @request GET:/api/forum/course-discussions/{courseId}
      */
@@ -51233,7 +39188,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -51248,6 +39203,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerGetTopic
      * @request GET:/api/forum/topics/{topicId}
      */
@@ -51262,6 +39218,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerFollowTopic
      * @request PUT:/api/forum/topics/{topicId}/follow
      */
@@ -51276,6 +39233,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerUnfollowTopic
      * @request DELETE:/api/forum/topics/{topicId}/follow
      */
@@ -51290,6 +39248,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerGetTopicPosts
      * @request GET:/api/forum/topics/{topicId}/posts
      */
@@ -51317,6 +39276,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerCreatePost
      * @request POST:/api/forum/topics/{topicId}/posts
      */
@@ -51337,6 +39297,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerTogglePostReaction
      * @request POST:/api/forum/posts/{postId}/reactions
      */
@@ -51357,6 +39318,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerGetMentionableUsers
      * @request GET:/api/forum/users
      */
@@ -51371,6 +39333,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Forum
      * @name ForumControllerDeletePost
      * @request DELETE:/api/forum/posts/{postId}
      */
@@ -51385,6 +39348,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags DiscussionNotifications
      * @name DiscussionNotificationsControllerUnsubscribe
      * @request POST:/api/discussion-notifications/unsubscribe
      */
@@ -51404,6 +39368,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPath
      * @name LearningPathControllerGetLearningPaths
      * @request GET:/api/learning-path
      */
@@ -51412,7 +39377,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @min 1 */
         page?: number;
         perPage?: number;
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         searchQuery?: string;
       },
       params: RequestParams = {},
@@ -51428,6 +39393,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPath
      * @name LearningPathControllerCreateLearningPath
      * @request POST:/api/learning-path
      */
@@ -51447,13 +39413,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPath
      * @name LearningPathControllerGetLearningPathById
      * @request GET:/api/learning-path/{learningPathId}
      */
     learningPathControllerGetLearningPathById: (
       learningPathId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -51468,6 +39435,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPath
      * @name LearningPathControllerUpdateLearningPath
      * @request PATCH:/api/learning-path/{learningPathId}
      */
@@ -51488,6 +39456,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPath
      * @name LearningPathControllerDeleteLearningPath
      * @request DELETE:/api/learning-path/{learningPathId}
      */
@@ -51505,13 +39474,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPath
      * @name LearningPathControllerCreateLanguage
      * @request POST:/api/learning-path/{learningPathId}/language
      */
     learningPathControllerCreateLanguage: (
       learningPathId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -51526,6 +39496,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCourse
      * @name LearningPathCourseControllerAddCoursesToLearningPath
      * @request POST:/api/learning-path/{learningPathId}/courses
      */
@@ -51546,6 +39517,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCourse
      * @name LearningPathCourseControllerRemoveCourseFromLearningPath
      * @request DELETE:/api/learning-path/{learningPathId}/courses/{courseId}
      */
@@ -51564,6 +39536,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCourse
      * @name LearningPathCourseControllerReorderLearningPathCourses
      * @request PATCH:/api/learning-path/{learningPathId}/courses/reorder
      */
@@ -51584,6 +39557,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathEnrollment
      * @name LearningPathEnrollmentControllerGetStudentsWithEnrollmentDate
      * @request GET:/api/learning-path/{learningPathId}/enroll-users
      */
@@ -51620,6 +39594,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathEnrollment
      * @name LearningPathEnrollmentControllerEnrollUsersToLearningPath
      * @request POST:/api/learning-path/{learningPathId}/enroll-users
      */
@@ -51640,6 +39615,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathEnrollment
      * @name LearningPathEnrollmentControllerUnenrollUsersFromLearningPath
      * @request DELETE:/api/learning-path/{learningPathId}/enroll-users
      */
@@ -51660,6 +39636,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathEnrollment
      * @name LearningPathEnrollmentControllerEnrollCurrentUserToLearningPath
      * @request POST:/api/learning-path/{learningPathId}/enroll
      */
@@ -51677,6 +39654,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathEnrollment
      * @name LearningPathEnrollmentControllerEnrollGroupsToLearningPath
      * @request POST:/api/learning-path/{learningPathId}/enroll-groups
      */
@@ -51697,6 +39675,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathEnrollment
      * @name LearningPathEnrollmentControllerUnenrollGroupsFromLearningPath
      * @request DELETE:/api/learning-path/{learningPathId}/enroll-groups
      */
@@ -51717,6 +39696,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathExport
      * @name LearningPathExportControllerExportLearningPath
      * @request POST:/api/learning-path/master/{learningPathId}/export
      */
@@ -51737,6 +39717,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathExport
      * @name LearningPathExportControllerGetLearningPathExports
      * @request GET:/api/learning-path/master/{learningPathId}/exports
      */
@@ -51754,6 +39735,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathExport
      * @name LearningPathExportControllerGetLearningPathExportCandidates
      * @request GET:/api/learning-path/master/{learningPathId}/export-candidates
      */
@@ -51777,6 +39759,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathExport
      * @name LearningPathExportControllerGetLearningPathJobStatus
      * @request GET:/api/learning-path/master/export-jobs/{jobId}
      */
@@ -51794,6 +39777,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCertificate
      * @name LearningPathCertificateControllerGetCertificate
      * @request GET:/api/learning-path/certificates/certificate
      */
@@ -51804,7 +39788,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         learningPathId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -51819,6 +39803,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCertificate
      * @name LearningPathCertificateControllerDownloadCertificate
      * @request POST:/api/learning-path/certificates/download
      */
@@ -51837,6 +39822,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCertificate
      * @name LearningPathCertificateControllerCreateCertificateShareLink
      * @request POST:/api/learning-path/certificates/share-link
      */
@@ -51856,6 +39842,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCertificate
      * @name LearningPathCertificateControllerGetCertificateSharePage
      * @request GET:/api/learning-path/certificates/share
      */
@@ -51864,7 +39851,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         token: string;
         /** @default "en" */
-        lang?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        lang?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -51878,6 +39865,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LearningPathCertificate
      * @name LearningPathCertificateControllerGetCertificateShareImage
      * @request GET:/api/learning-path/certificates/share-image
      */
@@ -51886,7 +39874,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         token: string;
         /** @default "en" */
-        lang?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        lang?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -51900,6 +39888,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GlobalSearch
      * @name GlobalSearchControllerSearch
      * @request GET:/api/global-search
      */
@@ -51908,7 +39897,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @maxLength 500 */
         searchQuery?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         mode?: "keyword" | "hybrid";
       },
       params: RequestParams = {},
@@ -51924,6 +39913,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QuizGrading
      * @name QuizGradingControllerGetAnswers
      * @request GET:/api/quiz-grading/answers
      */
@@ -51954,6 +39944,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QuizGrading
      * @name QuizGradingControllerGetFilterOptions
      * @request GET:/api/quiz-grading/filters
      */
@@ -51968,6 +39959,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QuizGrading
      * @name QuizGradingControllerGetAnswerDetails
      * @request GET:/api/quiz-grading/answers/{id}
      */
@@ -51982,6 +39974,28 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QuizGrading
+     * @name QuizGradingControllerReviseGrade
+     * @request POST:/api/quiz-grading/attempts/{id}/revise
+     */
+    quizGradingControllerReviseGrade: (
+      id: string,
+      data: ReviseGradeBody,
+      params: RequestParams = {},
+    ) =>
+      this.request<ReviseGradeResponse, any>({
+        path: `/api/quiz-grading/attempts/${id}/revise`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags QuizGrading
      * @name QuizGradingControllerGradeAnswer
      * @request POST:/api/quiz-grading/answers/{id}/grade
      */
@@ -52002,6 +40016,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerRunReport
      * @request POST:/api/report/query
      */
@@ -52018,13 +40033,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerGetReportOptions
      * @request GET:/api/report/options
      */
     reportControllerGetReportOptions: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @maxLength 200 */
         search?: string;
       },
@@ -52041,6 +40057,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerListReportConfigurations
      * @request GET:/api/report/configurations
      */
@@ -52055,6 +40072,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerCreateReportConfiguration
      * @request POST:/api/report/configurations
      */
@@ -52074,6 +40092,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerUpdateReportConfiguration
      * @request PATCH:/api/report/configurations/{id}
      */
@@ -52094,6 +40113,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerDeleteReportConfiguration
      * @request DELETE:/api/report/configurations/{id}
      */
@@ -52107,6 +40127,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerCreateReportExport
      * @request POST:/api/report/exports
      */
@@ -52126,6 +40147,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerGetReportExport
      * @request GET:/api/report/exports/{id}
      */
@@ -52140,6 +40162,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerDownloadReportExport
      * @request GET:/api/report/exports/{id}/download
      */
@@ -52153,13 +40176,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Report
      * @name ReportControllerDownloadSummaryReport
      * @request GET:/api/report/summary
      */
     reportControllerDownloadSummaryReport: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @format uuid */
         courseId?: string;
       },
@@ -52175,6 +40199,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerGetAvailability
      * @request GET:/api/assistant/availability
      */
@@ -52189,6 +40214,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerListThreads
      * @request GET:/api/assistant/threads
      */
@@ -52221,6 +40247,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerCreateThread
      * @request POST:/api/assistant/threads
      */
@@ -52237,6 +40264,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerGetThread
      * @request GET:/api/assistant/threads/{threadId}
      */
@@ -52251,6 +40279,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerUpdateThread
      * @request PATCH:/api/assistant/threads/{threadId}
      */
@@ -52271,6 +40300,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerGetCourseHandoff
      * @request GET:/api/assistant/threads/{threadId}/messages/{messageId}/course-handoff
      */
@@ -52289,6 +40319,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerOpenCourseHandoff
      * @request POST:/api/assistant/threads/{threadId}/messages/{messageId}/course-handoff
      */
@@ -52307,6 +40338,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerListMessages
      * @request GET:/api/assistant/threads/{threadId}/messages
      */
@@ -52337,6 +40369,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerSendMessage
      * @request POST:/api/assistant/threads/{threadId}/messages
      */
@@ -52357,6 +40390,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Assistant
      * @name AssistantControllerCancelRun
      * @request POST:/api/assistant/threads/{threadId}/runs/{runId}/cancel
      */
@@ -52371,6 +40405,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags McpConsent
      * @name McpConsentControllerGetConsent
      * @request GET:/api/oauth/consent/{consent}
      */
@@ -52385,6 +40420,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ExternalConversations
      * @name ExternalConversationsControllerAppend
      * @request POST:/api/mcp/external-conversations
      */
@@ -52401,6 +40437,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerCreateArticleSection
      * @request POST:/api/articles/section
      */
@@ -52420,6 +40457,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerGetArticleSection
      * @request GET:/api/articles/section/{id}
      */
@@ -52427,7 +40465,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -52442,6 +40480,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerUpdateArticleSection
      * @request PATCH:/api/articles/section/{id}
      */
@@ -52462,6 +40501,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerDeleteArticleSection
      * @request DELETE:/api/articles/section/{id}
      */
@@ -52475,6 +40515,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerAddNewLanguageToSection
      * @summary Add a new language to an article section
      * @request POST:/api/articles/section/{id}/language
@@ -52496,6 +40537,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerDeleteArticleSectionLanguage
      * @request DELETE:/api/articles/section/{id}/language
      */
@@ -52503,7 +40545,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -52517,13 +40559,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerGetDraftArticles
      * @request GET:/api/articles/drafts
      */
     articlesControllerGetDraftArticles: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -52538,13 +40581,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerGetArticleToc
      * @request GET:/api/articles/toc
      */
     articlesControllerGetArticleToc: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         isDraftMode?: boolean | "true" | "false";
       },
       params: RequestParams = {},
@@ -52560,6 +40604,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerGetArticleResource
      * @request GET:/api/articles/articles-resource/{resourceId}
      */
@@ -52580,6 +40625,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerGetArticle
      * @request GET:/api/articles/{id}
      */
@@ -52587,7 +40633,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         isDraftMode?: boolean | "true" | "false";
       },
       params: RequestParams = {},
@@ -52603,6 +40649,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerUpdateArticle
      * @request PATCH:/api/articles/{id}
      */
@@ -52626,6 +40673,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerDeleteArticle
      * @request DELETE:/api/articles/{id}
      */
@@ -52639,13 +40687,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerGetArticles
      * @request GET:/api/articles
      */
     articlesControllerGetArticles: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -52660,6 +40709,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerCreateArticle
      * @request POST:/api/articles/article
      */
@@ -52676,6 +40726,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerAddNewLanguage
      * @summary Add a new language to an article
      * @request POST:/api/articles/article/{id}
@@ -52697,6 +40748,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerDeleteArticleLanguage
      * @request DELETE:/api/articles/{id}/language
      */
@@ -52704,7 +40756,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -52718,6 +40770,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerUploadFileToArticle
      * @request POST:/api/articles/{id}/upload
      */
@@ -52738,6 +40791,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Articles
      * @name ArticlesControllerGenerateArticlePreview
      * @request POST:/api/articles/preview
      */
@@ -52757,13 +40811,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerGetDraftNewsList
      * @request GET:/api/news/drafts
      */
     newsControllerGetDraftNewsList: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
       },
@@ -52780,6 +40835,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerGenerateNewsPreview
      * @request POST:/api/news/preview
      */
@@ -52799,6 +40855,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerGetNewsResource
      * @request GET:/api/news/news-resource/{resourceId}
      */
@@ -52819,6 +40876,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerGetNews
      * @request GET:/api/news/{id}
      */
@@ -52826,7 +40884,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -52841,6 +40899,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerUpdateNews
      * @request PATCH:/api/news/{id}
      */
@@ -52865,6 +40924,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerAddNewLanguage
      * @summary Add a new language to a news item
      * @request POST:/api/news/{id}
@@ -52886,6 +40946,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerDeleteNews
      * @request DELETE:/api/news/{id}
      */
@@ -52900,13 +40961,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerGetNewsList
      * @request GET:/api/news
      */
     newsControllerGetNewsList: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
       },
@@ -52923,6 +40985,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerCreateNews
      * @request POST:/api/news
      */
@@ -52939,6 +41002,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerDeleteNewsLanguage
      * @request DELETE:/api/news/{id}/language
      */
@@ -52946,7 +41010,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -52961,6 +41025,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags News
      * @name NewsControllerUploadFileToNews
      * @request POST:/api/news/{id}/upload
      */
@@ -52981,6 +41046,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QA
      * @name QaControllerGetQa
      * @request GET:/api/qa/{qaId}
      */
@@ -52988,7 +41054,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       qaId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -53003,6 +41069,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QA
      * @name QaControllerUpdateQa
      * @request PATCH:/api/qa/{qaId}
      */
@@ -53011,7 +41078,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       data: UpdateQABody,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -53027,6 +41094,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QA
      * @name QaControllerDeleteQa
      * @request DELETE:/api/qa/{qaId}
      */
@@ -53040,13 +41108,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QA
      * @name QaControllerGetAllQa
      * @request GET:/api/qa
      */
     qaControllerGetAllQa: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -53061,6 +41130,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QA
      * @name QaControllerCreateQa
      * @request POST:/api/qa
      */
@@ -53077,6 +41147,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QA
      * @name QaControllerCreateLanguage
      * @request POST:/api/qa/create-language/{qaId}
      */
@@ -53084,7 +41155,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       qaId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -53098,6 +41169,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags QA
      * @name QaControllerDeleteLanguage
      * @request DELETE:/api/qa/language/{qaId}
      */
@@ -53105,7 +41177,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       qaId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -53119,6 +41191,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerInitScormImport
      * @request POST:/api/scorm/import/init
      */
@@ -53135,6 +41208,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerTusOptionsBase
      * @request OPTIONS:/api/scorm/import/tus
      */
@@ -53148,6 +41222,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerCreateTusUpload
      * @request POST:/api/scorm/import/tus
      */
@@ -53161,6 +41236,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerTusOptionsUpload
      * @request OPTIONS:/api/scorm/import/tus/{packageId}
      */
@@ -53174,6 +41250,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerGetTusUpload
      * @request HEAD:/api/scorm/import/tus/{packageId}
      */
@@ -53187,6 +41264,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerPatchTusUpload
      * @request PATCH:/api/scorm/import/tus/{packageId}
      */
@@ -53200,6 +41278,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerCompleteScormImport
      * @request POST:/api/scorm/import/{packageId}/complete
      */
@@ -53214,6 +41293,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerCreateScormCourse
      * @request POST:/api/scorm/course
      */
@@ -53248,6 +41328,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerCreateScormLesson
      * @request POST:/api/scorm/lesson
      */
@@ -53274,6 +41355,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerAttachScormLessonPackage
      * @request PATCH:/api/scorm/lesson/{lessonId}/package
      */
@@ -53299,6 +41381,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerLaunchScormAttempt
      * @request GET:/api/scorm/runtime/launch
      */
@@ -53307,7 +41390,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         lessonId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @format uuid */
         scoId?: string;
       },
@@ -53324,6 +41407,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerLaunchScormPreview
      * @request GET:/api/scorm/runtime/preview
      */
@@ -53332,7 +41416,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @format uuid */
         lessonId?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @format uuid */
         scoId?: string;
       },
@@ -53349,6 +41433,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerRenewScormContent
      * @request POST:/api/scorm/runtime/content/renew
      */
@@ -53365,6 +41450,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerCommitScormAttempt
      * @request POST:/api/scorm/runtime/commit
      */
@@ -53381,6 +41467,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerFinishScormAttempt
      * @request POST:/api/scorm/runtime/finish
      */
@@ -53397,12 +41484,17 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Scorm
      * @name ScormControllerStreamScormContent
-     * @request GET:/api/scorm/content/{packageId}/*
+     * @request GET:/api/scorm/content/{packageId}/{path}
      */
-    scormControllerStreamScormContent: (packageId: string, params: RequestParams = {}) =>
+    scormControllerStreamScormContent: (
+      packageId: string,
+      path: string,
+      params: RequestParams = {},
+    ) =>
       this.request<void, any>({
-        path: `/api/scorm/content/${packageId}/*`,
+        path: `/api/scorm/content/${packageId}/${path}`,
         method: "GET",
         ...params,
       }),
@@ -53410,6 +41502,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiPersonReferences
      * @name AiPersonReferencesControllerSearchPersonReferences
      * @request GET:/api/ai/person-references/search
      */
@@ -53435,6 +41528,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiPersonReferences
      * @name AiPersonReferencesControllerBindPersonReference
      * @request POST:/api/ai/person-references/bind
      */
@@ -53454,6 +41548,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AiPersonReferences
      * @name AiPersonReferencesControllerListPersonReferences
      * @request GET:/api/ai/person-references
      */
@@ -53913,7 +42008,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         page?: number;
         perPage?: number;
         sort?: "name" | "characteristic" | "createdAt";
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -54048,7 +42143,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @maxLength 200 */
         keyword?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @min 1 */
         page?: number;
         /**
@@ -54079,7 +42174,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       courseId: string,
       query: {
         /** @default "en" */
-        language: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -54218,6 +42313,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerFindAllTenants
      * @request GET:/api/super-admin/tenants
      */
@@ -54248,6 +42344,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerCreateTenant
      * @request POST:/api/super-admin/tenants
      */
@@ -54264,6 +42361,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerFindTenantById
      * @request GET:/api/super-admin/tenants/{id}
      */
@@ -54278,6 +42376,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerUpdateTenantById
      * @request PATCH:/api/super-admin/tenants/{id}
      */
@@ -54298,6 +42397,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerDeleteTenantById
      * @request DELETE:/api/super-admin/tenants/{id}
      */
@@ -54311,6 +42411,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerFindSupportRoles
      * @request GET:/api/super-admin/tenants/{id}/support-roles
      */
@@ -54325,6 +42426,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerFindSupportUsers
      * @request GET:/api/super-admin/tenants/{id}/support-users
      */
@@ -54352,6 +42454,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Tenants
      * @name TenantsControllerCreateSupportSession
      * @request POST:/api/super-admin/tenants/{id}/support-session
      */
@@ -54372,6 +42475,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TenantAccess
      * @name TenantAccessControllerGetEndedPage
      * @request GET:/api/tenant-access/ended-page
      */
@@ -54386,6 +42490,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Gamification
      * @name GamificationControllerGetUserGamificationProfile
      * @request GET:/api/gamification/users/{userId}
      */
@@ -54393,7 +42498,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       userId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -54408,13 +42513,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AchievementAdmin
      * @name AchievementAdminControllerGetAdminAchievements
      * @request GET:/api/gamification/admin/achievements
      */
     achievementAdminControllerGetAdminAchievements: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -54429,6 +42535,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AchievementAdmin
      * @name AchievementAdminControllerCreateAchievement
      * @request POST:/api/gamification/admin/achievements
      */
@@ -54448,6 +42555,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AchievementAdmin
      * @name AchievementAdminControllerGetAdminAchievement
      * @request GET:/api/gamification/admin/achievements/{id}
      */
@@ -54455,7 +42563,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       id: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -54470,6 +42578,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AchievementAdmin
      * @name AchievementAdminControllerUpdateAchievement
      * @request PUT:/api/gamification/admin/achievements/{id}
      */
@@ -54490,6 +42599,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags AchievementAdmin
      * @name AchievementAdminControllerUpdateAchievementStatus
      * @request PATCH:/api/gamification/admin/achievements/{id}/status
      */
@@ -54510,13 +42620,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Leaderboard
      * @name LeaderboardControllerGetLeaderboardScopes
      * @request GET:/api/gamification/leaderboards/scopes
      */
     leaderboardControllerGetLeaderboardScopes: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -54531,6 +42642,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Leaderboard
      * @name LeaderboardControllerGetLeaderboard
      * @request GET:/api/gamification/leaderboards
      */
@@ -54558,6 +42670,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags ActivityLogs
      * @name ActivityLogsControllerGetActivityLogs
      * @request GET:/api/activity-logs
      */
@@ -54689,6 +42802,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Analytics
      * @name AnalyticsControllerGetActiveUsers
      * @request GET:/api/analytics/active-users
      */
@@ -54702,6 +42816,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerOpenAuthoringSession
      * @request POST:/api/luma/authoring/courses/{courseId}/sessions
      */
@@ -54722,6 +42837,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerListAuthoringSessions
      * @request GET:/api/luma/authoring/courses/{courseId}/sessions
      */
@@ -54750,6 +42866,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerGetAuthoringSession
      * @request GET:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}
      */
@@ -54768,6 +42885,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerGetOlderAuthoringTurns
      * @request GET:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}/turns
      */
@@ -54791,6 +42909,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerSendAuthoringCommand
      * @request POST:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}/commands
      */
@@ -54812,6 +42931,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerPreviewAuthoringAsset
      * @request GET:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}/assets/{assetId}
      */
@@ -54836,6 +42956,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerApplyAuthoringProposals
      * @request POST:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}/applications
      */
@@ -54857,6 +42978,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerGetAuthoringApplication
      * @request GET:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}/applications/{exportId}
      */
@@ -54876,6 +42998,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerUploadAuthoringSource
      * @request POST:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}/sources
      */
@@ -54902,6 +43025,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerGetAuthoringEvents
      * @request GET:/api/luma/authoring/courses/{courseId}/sessions/{sessionId}/events
      */
@@ -54925,13 +43049,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoring
      * @name CourseAuthoringControllerGetAuthoringCourseContext
      * @request GET:/api/luma/authoring/courses/{courseId}/context
      */
     courseAuthoringControllerGetAuthoringCourseContext: (
       courseId: string,
       query?: {
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         lessonIds?: string[];
       },
       params: RequestParams = {},
@@ -54947,6 +43072,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoringDraft
      * @name CourseAuthoringDraftControllerOpenAuthoringDraft
      * @request POST:/api/luma/authoring/drafts
      */
@@ -54966,6 +43092,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CourseAuthoringLinkPreview
      * @name CourseAuthoringLinkPreviewControllerGetAuthoringLinkPreview
      * @request GET:/api/luma/authoring/link-preview
      */
@@ -54990,6 +43117,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Calendar
      * @name CalendarControllerGetEvents
      * @request GET:/api/calendar/events
      */
@@ -55000,7 +43128,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @minLength 1 */
         end?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @minLength 1 */
         timezone?: string;
       },
@@ -55017,6 +43145,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Calendar
      * @name CalendarControllerGetDashboardEvents
      * @request GET:/api/calendar/dashboard/events
      */
@@ -55027,7 +43156,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** @minLength 1 */
         end?: string;
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
         /** @minLength 1 */
         timezone?: string;
         view?: "all" | "upcoming";
@@ -55047,6 +43176,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags Calendar
      * @name CalendarControllerGetEventDetails
      * @request GET:/api/calendar/events/{eventId}
      */
@@ -55054,7 +43184,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       eventId: string,
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -55069,13 +43199,14 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CalendarSubscription
      * @name CalendarSubscriptionControllerGetCalendarSubscriptions
      * @request GET:/api/calendar/subscriptions
      */
     calendarSubscriptionControllerGetCalendarSubscriptions: (
       query?: {
         /** @default "en" */
-        language?: "en" | "pl" | "de" | "lt" | "cs" | "es" | "fr" | "fa";
+        language?: "en" | "fa";
       },
       params: RequestParams = {},
     ) =>
@@ -55090,6 +43221,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CalendarSubscription
      * @name CalendarSubscriptionControllerCreateCalendarSubscription
      * @request POST:/api/calendar/subscriptions
      */
@@ -55109,6 +43241,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CalendarSubscription
      * @name CalendarSubscriptionControllerGetVisibleCalendarSubscriptions
      * @request GET:/api/calendar/subscriptions/visible
      */
@@ -55123,6 +43256,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CalendarSubscription
      * @name CalendarSubscriptionControllerUpdateCalendarSubscription
      * @request PATCH:/api/calendar/subscriptions/{subscriptionId}
      */
@@ -55143,6 +43277,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CalendarSubscription
      * @name CalendarSubscriptionControllerDeleteCalendarSubscription
      * @request DELETE:/api/calendar/subscriptions/{subscriptionId}
      */
@@ -55160,6 +43295,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CalendarSubscription
      * @name CalendarSubscriptionControllerSyncCalendarSubscription
      * @request POST:/api/calendar/subscriptions/{subscriptionId}/sync
      */
@@ -55177,6 +43313,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags CalendarSubscription
      * @name CalendarSubscriptionControllerUpdateCalendarSubscriptionPreferences
      * @request PATCH:/api/calendar/subscriptions/{subscriptionId}/preferences
      */
@@ -55197,6 +43334,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendar
      * @name MicrosoftCalendarControllerGetConnection
      * @request GET:/api/calendar/microsoft/connection
      */
@@ -55211,6 +43349,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendar
      * @name MicrosoftCalendarControllerDisconnect
      * @request DELETE:/api/calendar/microsoft/connection
      */
@@ -55225,6 +43364,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendar
      * @name MicrosoftCalendarControllerSync
      * @request POST:/api/calendar/microsoft/connection/sync
      */
@@ -55239,6 +43379,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendar
      * @name MicrosoftCalendarControllerUpdateOutbound
      * @request POST:/api/calendar/microsoft/connection/outbound
      */
@@ -55258,6 +43399,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendar
      * @name MicrosoftCalendarControllerNotifications
      * @request POST:/api/calendar/microsoft/notifications
      */
@@ -55280,6 +43422,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendar
      * @name MicrosoftCalendarControllerLifecycleNotifications
      * @request POST:/api/calendar/microsoft/lifecycle-notifications
      */
@@ -55302,6 +43445,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendarOAuth
      * @name MicrosoftCalendarOAuthControllerConnect
      * @request GET:/api/auth/microsoft-calendar
      */
@@ -55322,6 +43466,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags MicrosoftCalendarOAuth
      * @name MicrosoftCalendarOAuthControllerCallback
      * @request GET:/api/auth/microsoft-calendar/callback
      */
@@ -55335,6 +43480,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GoogleCalendar
      * @name GoogleCalendarControllerGetGoogleCalendarConnection
      * @request GET:/api/calendar/google/connection
      */
@@ -55349,6 +43495,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GoogleCalendar
      * @name GoogleCalendarControllerDisconnectGoogleCalendar
      * @request DELETE:/api/calendar/google/connection
      */
@@ -55363,6 +43510,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GoogleCalendar
      * @name GoogleCalendarControllerSyncGoogleCalendar
      * @request POST:/api/calendar/google/connection/sync
      */
@@ -55377,6 +43525,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GoogleCalendar
      * @name GoogleCalendarControllerUpdateGoogleCalendarOutboundSync
      * @request POST:/api/calendar/google/connection/outbound
      */
@@ -55396,6 +43545,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GoogleCalendar
      * @name GoogleCalendarControllerReceiveGoogleCalendarNotification
      * @request POST:/api/calendar/google/notifications
      */
@@ -55409,6 +43559,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GoogleCalendarOAuth
      * @name GoogleCalendarOAuthControllerConnectGoogleCalendar
      * @request GET:/api/auth/google-calendar
      */
@@ -55429,6 +43580,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags GoogleCalendarOAuth
      * @name GoogleCalendarOAuthControllerCompleteGoogleCalendarAuthorization
      * @request GET:/api/auth/google-calendar/callback
      */
@@ -55444,6 +43596,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TodoTasks
      * @name TodoTasksControllerList
      * @request GET:/api/todo-tasks
      */
@@ -55458,6 +43611,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TodoTasks
      * @name TodoTasksControllerCreate
      * @request POST:/api/todo-tasks
      */
@@ -55474,6 +43628,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TodoTasks
      * @name TodoTasksControllerUpdate
      * @request PATCH:/api/todo-tasks/{id}
      */
@@ -55490,6 +43645,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TodoTasks
      * @name TodoTasksControllerRemove
      * @request DELETE:/api/todo-tasks/{id}
      */
@@ -55503,6 +43659,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags TodoTasks
      * @name TodoTasksControllerReorder
      * @request PUT:/api/todo-tasks/order
      */
@@ -55519,6 +43676,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerListCreatorSessions
      * @request GET:/api/live-creators/{domain}/sessions
      */
@@ -55543,6 +43701,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerOpenCreatorSession
      * @request POST:/api/live-creators/{domain}/sessions
      */
@@ -55563,6 +43722,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerGetCreatorSession
      * @request GET:/api/live-creators/{domain}/sessions/{sessionId}
      */
@@ -55581,6 +43741,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerGetCreatorEvents
      * @request GET:/api/live-creators/{domain}/sessions/{sessionId}/events
      */
@@ -55604,6 +43765,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerSendCreatorCommand
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/commands
      */
@@ -55625,6 +43787,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerPreviewCreatorChanges
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/preview
      */
@@ -55646,6 +43809,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerApplyCreatorChanges
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/apply
      */
@@ -55667,6 +43831,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerUploadCreatorSource
      * @request POST:/api/live-creators/{domain}/sessions/{sessionId}/sources
      */
@@ -55693,6 +43858,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerListCreatorSources
      * @request GET:/api/live-creators/{domain}/sessions/{sessionId}/sources
      */
@@ -55711,6 +43877,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerMapCreatorSource
      * @request PUT:/api/live-creators/{domain}/sessions/{sessionId}/sources/{sourceId}/mapping
      */
@@ -55733,6 +43900,7 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags LiveCreators
      * @name LiveCreatorsControllerRemoveCreatorSource
      * @request DELETE:/api/live-creators/{domain}/sessions/{sessionId}/sources/{sourceId}
      */
@@ -55745,53 +43913,6 @@ export class API<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<RemoveCreatorSourceResponse, any>({
         path: `/api/live-creators/${domain}/sessions/${sessionId}/sources/${sourceId}`,
         method: "DELETE",
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name QuizGradingControllerReviseGrade
-     * @request POST:/api/quiz-grading/attempts/{id}/revise
-     */
-    quizGradingControllerReviseGrade: (
-      id: string,
-      data: ReviseGradeBody,
-      params: RequestParams = {},
-    ) =>
-      this.request<ReviseGradeResponse, any>({
-        path: `/api/quiz-grading/attempts/${id}/revise`,
-        method: "POST",
-        body: data,
-        type: ContentType.Json,
-        format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @name CourseStatisticsControllerQuizReport
-     * @request GET:/api/course/{courseId}/statistics/quiz-report/{lessonId}
-     */
-    courseStatisticsControllerQuizReport: (
-      courseId: string,
-      lessonId: string,
-      query: {
-        language: string;
-        /** @format uuid */
-        groupId?: string;
-        /** @maxLength 256 */
-        search?: string;
-        format?: "pdf" | "xlsx";
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<QuizReportResponse, any>({
-        path: `/api/course/${courseId}/statistics/quiz-report/${lessonId}`,
-        method: "GET",
-        query: query,
         format: "json",
         ...params,
       }),

@@ -191,7 +191,7 @@ describe("Automation recipient scenarios (e2e)", () => {
     },
   );
 
-  it.each([SUPPORTED_LANGUAGES.PL, "unsupported"])(
+  it.each([SUPPORTED_LANGUAGES.FA, "unsupported"])(
     "resolves selected recipient language %s independently of source language",
     async (language) => {
       const previous = await t.runAsTenant(t.defaultTenantId, async () => {

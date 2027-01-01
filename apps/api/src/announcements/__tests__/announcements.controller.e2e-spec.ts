@@ -285,7 +285,7 @@ describe("AnnouncementsController (e2e)", () => {
               content: "English content",
             },
             {
-              language: SUPPORTED_LANGUAGES.PL,
+              language: SUPPORTED_LANGUAGES.FA,
               title: "Polski tytul",
               content: "Polska tresc",
             },
@@ -295,7 +295,7 @@ describe("AnnouncementsController (e2e)", () => {
 
       const response = await request(app.getHttpServer())
         .get("/api/announcements")
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", studentCookies)
         .expect(200);
 
@@ -303,7 +303,7 @@ describe("AnnouncementsController (e2e)", () => {
       expect(response.body.data[0].content).toBe("Polska tresc");
       expect(response.body.data[0].baseLanguage).toBe(SUPPORTED_LANGUAGES.EN);
       expect(response.body.data[0].availableLocales).toEqual(
-        expect.arrayContaining([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL]),
+        expect.arrayContaining([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA]),
       );
     });
   });
@@ -420,7 +420,7 @@ describe("AnnouncementsController (e2e)", () => {
 
         const response = await request(app.getHttpServer())
           .get("/api/announcements/user/me")
-          .query({ language: SUPPORTED_LANGUAGES.PL, [filter]: "Quarterly" })
+          .query({ language: SUPPORTED_LANGUAGES.FA, [filter]: "Quarterly" })
           .set("Cookie", studentCookies)
           .expect(200);
 
@@ -503,7 +503,7 @@ describe("AnnouncementsController (e2e)", () => {
           groupId: null,
           translations: [
             {
-              language: SUPPORTED_LANGUAGES.PL,
+              language: SUPPORTED_LANGUAGES.FA,
               title: "Polski tytul",
               content: "Polska tresc",
             },

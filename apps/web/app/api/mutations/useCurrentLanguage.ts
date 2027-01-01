@@ -1,3 +1,4 @@
+import { isSupportedLanguage } from "@repo/shared";
 import { useLanguageStore } from "../../modules/Dashboard/Settings/Language/LanguageStore";
 import { useCurrentUser } from "../queries/useCurrentUser";
 import { useUserSettings } from "../queries/useUserSettings";
@@ -9,7 +10,10 @@ export function useCurrentLanguage() {
 
   if (currentUser) {
     return {
-      language: userSettings?.language || fallbackLanguage,
+      language:
+        userSettings?.language && isSupportedLanguage(userSettings.language)
+          ? userSettings.language
+          : fallbackLanguage,
       isFromDatabase: !!userSettings?.language,
       isFromLocalStorage: !userSettings?.language && !!fallbackLanguage,
       currentUser,

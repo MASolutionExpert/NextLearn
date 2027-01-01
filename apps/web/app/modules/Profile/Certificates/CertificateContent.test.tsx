@@ -8,13 +8,7 @@ describe("CertificateContent", () => {
   it("renders certificate copy in every supported language", () => {
     const expectedLabels = {
       [SUPPORTED_LANGUAGES.EN]: "THIS IS TO CERTIFY THAT",
-      [SUPPORTED_LANGUAGES.PL]: "NINIEJSZYM ZAŚWIADCZA SIĘ, ŻE",
-      [SUPPORTED_LANGUAGES.DE]: "HIERMIT WIRD BESTÄTIGT, DASS",
-      [SUPPORTED_LANGUAGES.LT]: "ŠIUO PATVIRTINAMA, KAD",
-      [SUPPORTED_LANGUAGES.CS]: "TÍMTO SE POTVRZUJE, ŽE",
-      [SUPPORTED_LANGUAGES.ES]: "SE CERTIFICA QUE",
       [SUPPORTED_LANGUAGES.FA]: "گواهی می‌شود که",
-      [SUPPORTED_LANGUAGES.FR]: "CECI CERTIFIE QUE",
     };
 
     for (const [language, label] of Object.entries(expectedLabels)) {

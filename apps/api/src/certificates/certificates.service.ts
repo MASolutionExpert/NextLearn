@@ -897,11 +897,6 @@ export class CertificatesService implements OnModuleDestroy {
     embeddedImageSrc: string,
   ): CertificateSharePageContent {
     const translations = {
-      pl: {
-        openLabel: "Otwórz platformę",
-        pageTitle: `Certyfikat ukończenia kursu "${context.certificate.courseTitle}"`,
-        pageDescription: `${context.certificate.fullName} ukończył/a kurs "${context.certificate.courseTitle}" i otrzymał/a certyfikat.`,
-      },
       fa: {
         openLabel: "ورود به سامانه",
         pageTitle: `گواهی پایان دورهٔ «${context.certificate.courseTitle}»`,
@@ -911,31 +906,6 @@ export class CertificatesService implements OnModuleDestroy {
         openLabel: "Open platform",
         pageTitle: `Course completion certificate for "${context.certificate.courseTitle}"`,
         pageDescription: `${context.certificate.fullName} completed "${context.certificate.courseTitle}" and earned a certificate.`,
-      },
-      de: {
-        openLabel: "Plattform öffnen",
-        pageTitle: `Kursabschlusszertifikat für "${context.certificate.courseTitle}"`,
-        pageDescription: `${context.certificate.fullName} hat "${context.certificate.courseTitle}" abgeschlossen und ein Zertifikat erhalten.`,
-      },
-      lt: {
-        openLabel: "Atidaryti platformą",
-        pageTitle: `Kurso baigimo sertifikatas už "${context.certificate.courseTitle}"`,
-        pageDescription: `${context.certificate.fullName} baigė "${context.certificate.courseTitle}" ir gavo sertifikatą.`,
-      },
-      cs: {
-        openLabel: "Otevřít platformu",
-        pageTitle: `Certifikát o dokončení kurzu "${context.certificate.courseTitle}"`,
-        pageDescription: `${context.certificate.fullName} dokončil/a "${context.certificate.courseTitle}" a získal/a certifikát.`,
-      },
-      es: {
-        openLabel: "Abrir plataforma",
-        pageTitle: `Certificado de finalización del curso "${context.certificate.courseTitle}"`,
-        pageDescription: `${context.certificate.fullName} completó "${context.certificate.courseTitle}" y obtuvo un certificado.`,
-      },
-      fr: {
-        openLabel: "Ouvrir la plateforme",
-        pageTitle: `Certificat de réussite du cours « ${context.certificate.courseTitle} »`,
-        pageDescription: `${context.certificate.fullName} a terminé le cours « ${context.certificate.courseTitle} » et obtenu un certificat.`,
       },
     } as const satisfies Record<
       SupportedLanguages,

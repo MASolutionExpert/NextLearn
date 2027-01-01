@@ -22,12 +22,12 @@ describe("categoriesQueryOptions", () => {
   });
 
   it("passes the requested language to the categories endpoint", async () => {
-    const query = categoriesQueryOptions({ language: SUPPORTED_LANGUAGES.PL });
+    const query = categoriesQueryOptions({ language: SUPPORTED_LANGUAGES.FA });
 
     await query.queryFn();
 
     expect(ApiClient.api.categoryControllerGetAllCategories).toHaveBeenCalledWith({
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
       page: 1,
       perPage: 100,
     });

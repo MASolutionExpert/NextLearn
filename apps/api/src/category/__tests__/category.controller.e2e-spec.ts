@@ -243,19 +243,19 @@ describe("CategoryController (e2e)", () => {
 
       await request(app.getHttpServer())
         .post(`/api/category/${categoryId}/language`)
-        .query({ language: SUPPORTED_LANGUAGES.DE })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", cookie)
         .expect(201);
 
       await request(app.getHttpServer())
         .patch(`/api/category/${categoryId}`)
         .set("Cookie", cookie)
-        .send({ title: germanTitle, language: SUPPORTED_LANGUAGES.DE })
+        .send({ title: germanTitle, language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
 
       await request(app.getHttpServer())
         .get(`/api/category/${categoryId}`)
-        .query({ language: SUPPORTED_LANGUAGES.DE })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", cookie)
         .expect(200)
         .expect(({ body }) => {
@@ -264,7 +264,7 @@ describe("CategoryController (e2e)", () => {
 
       await request(app.getHttpServer())
         .get(`/api/category/${categoryId}`)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.EN })
         .set("Cookie", cookie)
         .expect(200)
         .expect(({ body }) => {
@@ -275,7 +275,7 @@ describe("CategoryController (e2e)", () => {
         .get("/api/category")
         .query({
           title: germanTitle,
-          language: SUPPORTED_LANGUAGES.DE,
+          language: SUPPORTED_LANGUAGES.FA,
           page: 1,
           perPage: 100,
         })
@@ -305,7 +305,7 @@ describe("CategoryController (e2e)", () => {
         .get("/api/category")
         .query({
           title: englishTitle,
-          language: SUPPORTED_LANGUAGES.PL,
+          language: SUPPORTED_LANGUAGES.FA,
           page: 1,
           perPage: 100,
         })
@@ -336,20 +336,20 @@ describe("CategoryController (e2e)", () => {
 
       await request(app.getHttpServer())
         .post(`/api/category/${categoryId}/language`)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", cookie)
         .expect(201)
         .expect(({ body }) => {
           expect(body.data.title).toBe(englishTitle);
           expect(body.data.availableLocales).toEqual(
-            expect.arrayContaining([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL]),
+            expect.arrayContaining([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA]),
           );
         });
 
       await request(app.getHttpServer())
         .patch(`/api/category/${categoryId}`)
         .set("Cookie", cookie)
-        .send({ title: polishTitle, language: SUPPORTED_LANGUAGES.PL })
+        .send({ title: polishTitle, language: SUPPORTED_LANGUAGES.FA })
         .expect(200)
         .expect(({ body }) => {
           expect(body.data.title).toBe(polishTitle);
@@ -358,7 +358,7 @@ describe("CategoryController (e2e)", () => {
 
       await request(app.getHttpServer())
         .get(`/api/category/${categoryId}`)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", cookie)
         .expect(200)
         .expect(({ body }) => {
@@ -368,10 +368,10 @@ describe("CategoryController (e2e)", () => {
       await request(app.getHttpServer())
         .patch(`/api/category/${categoryId}/base-language`)
         .set("Cookie", cookie)
-        .send({ baseLanguage: SUPPORTED_LANGUAGES.PL })
+        .send({ baseLanguage: SUPPORTED_LANGUAGES.FA })
         .expect(200)
         .expect(({ body }) => {
-          expect(body.data.baseLanguage).toBe(SUPPORTED_LANGUAGES.PL);
+          expect(body.data.baseLanguage).toBe(SUPPORTED_LANGUAGES.FA);
           expect(body.data.title).toBe(polishTitle);
         });
 
@@ -381,13 +381,13 @@ describe("CategoryController (e2e)", () => {
         .set("Cookie", cookie)
         .expect(200)
         .expect(({ body }) => {
-          expect(body.data.availableLocales).toEqual([SUPPORTED_LANGUAGES.PL]);
+          expect(body.data.availableLocales).toEqual([SUPPORTED_LANGUAGES.FA]);
           expect(body.data.title).toBe(polishTitle);
         });
 
       await request(app.getHttpServer())
         .delete(`/api/category/${categoryId}/language`)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", cookie)
         .expect(400)
         .expect(({ body }) => {
@@ -423,7 +423,7 @@ describe("CategoryController (e2e)", () => {
       await request(app.getHttpServer())
         .patch(`/api/category/${categoryId}`)
         .set("Cookie", cookie)
-        .send({ title: "German title without variant", language: SUPPORTED_LANGUAGES.DE })
+        .send({ title: "German title without variant", language: SUPPORTED_LANGUAGES.FA })
         .expect(400)
         .expect(({ body }) => {
           expect(body.message).toBe("adminCategoryView.toast.languageNotSupported");
@@ -432,7 +432,7 @@ describe("CategoryController (e2e)", () => {
       await request(app.getHttpServer())
         .patch(`/api/category/${categoryId}/base-language`)
         .set("Cookie", cookie)
-        .send({ baseLanguage: SUPPORTED_LANGUAGES.DE })
+        .send({ baseLanguage: SUPPORTED_LANGUAGES.FA })
         .expect(400)
         .expect(({ body }) => {
           expect(body.message).toBe("adminCategoryView.toast.languageNotSupported");
@@ -440,7 +440,7 @@ describe("CategoryController (e2e)", () => {
 
       await request(app.getHttpServer())
         .delete(`/api/category/${categoryId}/language`)
-        .query({ language: SUPPORTED_LANGUAGES.DE })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", cookie)
         .expect(400)
         .expect(({ body }) => {

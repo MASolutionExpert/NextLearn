@@ -183,18 +183,18 @@ describe("Quiz feedback ranges round-trips (e2e)", () => {
 
     await request(app.getHttpServer())
       .post(`/api/course/beta-create-language/${courseId}`)
-      .query({ language: SUPPORTED_LANGUAGES.PL })
+      .query({ language: SUPPORTED_LANGUAGES.FA })
       .set("Cookie", cookie)
       .expect(201);
 
     const generateTranslations = jest
       .spyOn(app.get(AiService), "generateMissingTranslations")
-      .mockImplementation(async (items) => [items.map(({ data }) => `pl ${data.base}`)]);
+      .mockImplementation(async (items) => [items.map(({ data }) => `fa ${data.base}`)]);
 
     try {
       await request(app.getHttpServer())
         .post(`/api/course/generate-translations/${courseId}`)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .set("Cookie", cookie)
         .expect(201);
     } finally {
@@ -202,13 +202,13 @@ describe("Quiz feedback ranges round-trips (e2e)", () => {
     }
 
     const english = await getCourseQuizFeedback(courseId, SUPPORTED_LANGUAGES.EN);
-    const polish = await getCourseQuizFeedback(courseId, SUPPORTED_LANGUAGES.PL);
+    const polish = await getCourseQuizFeedback(courseId, SUPPORTED_LANGUAGES.FA);
 
     expect(english.feedbackRanges).toEqual(rangesMatching(FEEDBACK_RANGES));
     expect(polish.feedbackMode).toBe(ASSESSMENT_FEEDBACK_MODES.SCORE_ONLY);
     expect(polish.feedbackRanges).toEqual(
       rangesMatching(
-        FEEDBACK_RANGES.map((range) => ({ ...range, message: `pl ${range.message}` })),
+        FEEDBACK_RANGES.map((range) => ({ ...range, message: `fa ${range.message}` })),
       ),
     );
   });

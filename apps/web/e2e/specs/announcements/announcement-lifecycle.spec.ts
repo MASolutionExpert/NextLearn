@@ -21,7 +21,7 @@ test("admin can create a localized announcement in the notification center and d
     content: `announcement-content-en-${suffix}`,
   };
   const german = {
-    language: SUPPORTED_LANGUAGES.DE,
+    language: SUPPORTED_LANGUAGES.FA,
     title: `announcement-de-${suffix}`,
     content: `announcement-content-de-${suffix}`,
   };

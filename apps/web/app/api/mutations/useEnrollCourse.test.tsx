@@ -4,14 +4,8 @@ import { act, renderHook } from "@testing-library/react";
 import { AxiosError } from "axios";
 import { describe, expect, it, vi } from "vitest";
 
-import cs from "~/locales/cs/translation.json";
-import de from "~/locales/de/translation.json";
 import en from "~/locales/en/translation.json";
-import es from "~/locales/es/translation.json";
 import fa from "~/locales/fa/translation.json";
-import fr from "~/locales/fr/translation.json";
-import lt from "~/locales/lt/translation.json";
-import pl from "~/locales/pl/translation.json";
 
 import { useEnrollCourse } from "./useEnrollCourse";
 
@@ -65,14 +59,8 @@ describe("useEnrollCourse", () => {
 
   it("has an archived enrollment message in every locale", () => {
     const translations = {
-      [SUPPORTED_LANGUAGES.CS]: cs,
-      [SUPPORTED_LANGUAGES.DE]: de,
       [SUPPORTED_LANGUAGES.EN]: en,
-      [SUPPORTED_LANGUAGES.ES]: es,
       [SUPPORTED_LANGUAGES.FA]: fa,
-      [SUPPORTED_LANGUAGES.FR]: fr,
-      [SUPPORTED_LANGUAGES.LT]: lt,
-      [SUPPORTED_LANGUAGES.PL]: pl,
     };
 
     for (const language of Object.values(SUPPORTED_LANGUAGES)) {

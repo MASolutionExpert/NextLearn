@@ -211,12 +211,12 @@ export const CATEGORY_LANGUAGE_CASES: Array<{
 }> = [
   {
     description: "shows the category in the requested language",
-    language: SUPPORTED_LANGUAGES.PL,
+    language: SUPPORTED_LANGUAGES.FA,
     expectedCategories: [POLISH_CATEGORY_TITLE],
   },
   {
     description: "filters by the category title in the requested language",
-    language: SUPPORTED_LANGUAGES.PL,
+    language: SUPPORTED_LANGUAGES.FA,
     categoryFilter: POLISH_CATEGORY_TITLE,
     expectedCategories: [POLISH_CATEGORY_TITLE],
   },

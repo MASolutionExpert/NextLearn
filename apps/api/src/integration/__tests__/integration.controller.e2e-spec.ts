@@ -210,13 +210,13 @@ describe("IntegrationController (e2e)", () => {
       await request(app.getHttpServer())
         .post(`/api/group/${group.id}/language`)
         .set("Cookie", cookies)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(201);
 
       await request(app.getHttpServer())
         .patch(`/api/group/${group.id}`)
         .set("Cookie", cookies)
-        .send({ name: "Programiści", language: SUPPORTED_LANGUAGES.PL })
+        .send({ name: "Programiści", language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
 
       const rotateResponse = await request(app.getHttpServer())
@@ -230,7 +230,7 @@ describe("IntegrationController (e2e)", () => {
         .get("/api/integration/groups")
         .set("X-API-Key", apiKey)
         .set("X-Tenant-Id", admin.tenantId)
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
 
       expect(response.body.data).toEqual(

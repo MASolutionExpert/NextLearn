@@ -4,7 +4,7 @@ import { createInstance } from "i18next";
 import { I18nextProvider } from "react-i18next";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import translation from "~/locales/pl/translation.json";
+import translation from "~/locales/en/translation.json";
 
 import { CreateEmailTemplateDialog } from "./CreateEmailTemplateDialog";
 
@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("react-router", () => ({ useNavigate: () => mocks.navigate }));
 vi.mock("~/modules/Dashboard/Settings/Language/LanguageStore", () => ({
-  useLanguageStore: () => "pl",
+  useLanguageStore: () => "en",
 }));
 vi.mock("~/api/queries/useEmailTemplateEvents", () => ({
   useEmailTemplateEvents: () => ({
@@ -33,22 +33,22 @@ describe("CreateEmailTemplateDialog completion events", () => {
 
   it("selects the shared course completion condition", async () => {
     const i18n = createInstance();
-    await i18n.init({ lng: "pl", resources: { pl: { translation } } });
+    await i18n.init({ lng: "en", resources: { en: { translation } } });
     const user = userEvent.setup();
     render(
       <I18nextProvider i18n={i18n}>
         <CreateEmailTemplateDialog onClose={vi.fn()} />
       </I18nextProvider>,
     );
-    await user.type(screen.getByRole("textbox", { name: "Nazwa szablonu" }), "Test");
-    await user.click(screen.getByRole("combobox", { name: "Zdarzenie" }));
+    await user.type(screen.getByRole("textbox", { name: "Template name" }), "Test");
+    await user.click(screen.getByRole("combobox", { name: "Event" }));
     const search = screen.getAllByRole("combobox").find((element) => element.tagName === "INPUT");
     if (!search) throw new Error("Missing condition search input");
-    await user.type(search, "kurs");
+    await user.type(search, "course");
     expect(screen.getAllByRole("option")).toHaveLength(1);
     await user.click(
       screen.getByRole("option", {
-        name: "Uczestnik ukończył kurs",
+        name: "Learner completed a course",
       }),
     );
     await user.click(screen.getByRole("button", { name: translation.emailTemplates.ui.create }));

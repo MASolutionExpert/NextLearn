@@ -6,10 +6,10 @@ export const TERMS_CONSENT_FIELD = {
   type: FORM_FIELD_TYPES.CHECKBOX,
   label: {
     [SUPPORTED_LANGUAGES.EN]: "I accept the terms",
-    [SUPPORTED_LANGUAGES.PL]: "Akceptuję regulamin",
+    [SUPPORTED_LANGUAGES.FA]: "شرایط را می‌پذیرم",
   },
   baseLanguage: SUPPORTED_LANGUAGES.EN,
-  availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+  availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
   required: true,
   displayOrder: 3,
   archived: false,
@@ -30,9 +30,9 @@ export const LABEL_RESOLUTIONS = {
 
 export const LOCALIZED_TERMS_LABEL_CASES = [
   {
-    language: SUPPORTED_LANGUAGES.PL,
+    language: SUPPORTED_LANGUAGES.FA,
     resolution: LABEL_RESOLUTIONS.TRANSLATION,
-    expectedLabel: "Akceptuję regulamin",
+    expectedLabel: "شرایط را می‌پذیرم",
   },
   {
     language: SUPPORTED_LANGUAGES.EN,
@@ -40,7 +40,7 @@ export const LOCALIZED_TERMS_LABEL_CASES = [
     expectedLabel: "I accept the terms",
   },
   {
-    language: SUPPORTED_LANGUAGES.DE,
+    language: "de",
     resolution: LABEL_RESOLUTIONS.BASE_LANGUAGE_FALLBACK,
     expectedLabel: "I accept the terms",
   },

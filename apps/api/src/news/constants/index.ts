@@ -3,12 +3,6 @@ import type { SupportedLanguages } from "@repo/shared";
 export const baseNewsTitle = {
   fa: "خبر بدون عنوان",
   en: "Untitled News",
-  pl: "Aktualności bez tytułu",
-  de: "Unbenannte Nachricht",
-  lt: "Nenurodytos naujienos",
-  cs: "Nezařazené zprávy",
-  es: "Noticia sin título",
-  fr: "Actualité sans titre",
 } satisfies Record<SupportedLanguages, string>;
 
 /** The news feed shows a larger first page, so later pages start after it. */

@@ -380,11 +380,6 @@ export class LearningPathCertificateService {
   private getSharePageContent(context: any, embeddedImageSrc: string): CertificateSharePageContent {
     const title = context.certificate.pathTitle ?? "";
     const translations = {
-      pl: {
-        openLabel: "Otwórz platformę",
-        pageTitle: `Certyfikat ukończenia ścieżki rozwoju "${title}"`,
-        pageDescription: `${context.certificate.fullName} ukończył/a ścieżkę rozwoju "${title}" i otrzymał/a certyfikat.`,
-      },
       fa: {
         openLabel: "ورود به سامانه",
         pageTitle: `گواهی پایان مسیر یادگیری «${title}»`,
@@ -394,31 +389,6 @@ export class LearningPathCertificateService {
         openLabel: "Open platform",
         pageTitle: `Learning path completion certificate for "${title}"`,
         pageDescription: `${context.certificate.fullName} completed "${title}" and earned a certificate.`,
-      },
-      de: {
-        openLabel: "Plattform öffnen",
-        pageTitle: `Zertifikat über den Abschluss des Entwicklungspfads "${title}"`,
-        pageDescription: `${context.certificate.fullName} hat "${title}" abgeschlossen und ein Zertifikat erhalten.`,
-      },
-      lt: {
-        openLabel: "Atidaryti platformą",
-        pageTitle: `Tobulėjimo kelio baigimo sertifikatas už "${title}"`,
-        pageDescription: `${context.certificate.fullName} baigė "${title}" ir gavo sertifikatą.`,
-      },
-      cs: {
-        openLabel: "Otevřít platformu",
-        pageTitle: `Certifikát o dokončení rozvojové cesty "${title}"`,
-        pageDescription: `${context.certificate.fullName} dokončil/a "${title}" a získal/a certifikát.`,
-      },
-      es: {
-        openLabel: "Abrir plataforma",
-        pageTitle: `Certificado de finalización de la ruta de desarrollo "${title}"`,
-        pageDescription: `${context.certificate.fullName} completó "${title}" y obtuvo un certificado.`,
-      },
-      fr: {
-        openLabel: "Ouvrir la plateforme",
-        pageTitle: `Certificat de réussite du parcours de développement « ${title} »`,
-        pageDescription: `${context.certificate.fullName} a terminé le parcours de développement « ${title} » et obtenu un certificat.`,
       },
     } as const satisfies Record<
       SupportedLanguages,

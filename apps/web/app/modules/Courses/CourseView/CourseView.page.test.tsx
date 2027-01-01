@@ -65,7 +65,7 @@ vi.mock("./CourseStatBar/CourseStatBar", () => ({ CourseStatBar: () => null }));
 vi.mock("./LearningModeBanner", () => ({ LearningModeBanner: () => null }));
 vi.mock("./TableOfContent/TableOfContent", () => ({ TableOfContent: () => null }));
 
-const renderCourse = (path = "/course/example?language=pl&source=email") =>
+const renderCourse = (path = "/course/example?language=fa&source=email") =>
   render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
@@ -82,7 +82,7 @@ beforeEach(() => {
   useLanguageStore.getState().setLanguage(SUPPORTED_LANGUAGES.EN);
   mocks.session.mockReturnValue({ data: null });
   mocks.settings.mockReturnValue({ data: { unregisteredUserCoursesAccessibility: true } });
-  mocks.userSettings.mockReturnValue({ data: { language: SUPPORTED_LANGUAGES.DE } });
+  mocks.userSettings.mockReturnValue({ data: { language: SUPPORTED_LANGUAGES.EN } });
   mocks.lookup.mockReturnValue({ data: { status: "available", slug: "example" } });
   mocks.course.mockReturnValue({ data: null });
 });
@@ -93,7 +93,7 @@ describe("course route access and suspense orchestration", () => {
     renderCourse();
     expect(screen.getByText("requiresAuthentication:false")).toBeInTheDocument();
     expect(useNavigationHistoryStore.getState().navigationHistory[0]?.pathname).toBe(
-      "/course/example?language=pl&source=email",
+      "/course/example?language=fa&source=email",
     );
     expect(mocks.lookup).not.toHaveBeenCalled();
     expect(mocks.course).not.toHaveBeenCalled();
@@ -102,8 +102,8 @@ describe("course route access and suspense orchestration", () => {
 
   it("allows anonymous public lookup in the requested language without fetching user settings", () => {
     renderCourse();
-    expect(mocks.lookup).toHaveBeenCalledWith("example", SUPPORTED_LANGUAGES.PL);
-    expect(mocks.course).toHaveBeenCalledWith("example", SUPPORTED_LANGUAGES.PL);
+    expect(mocks.lookup).toHaveBeenCalledWith("example", SUPPORTED_LANGUAGES.FA);
+    expect(mocks.course).toHaveBeenCalledWith("example", SUPPORTED_LANGUAGES.FA);
     expect(mocks.userSettings).not.toHaveBeenCalled();
     expect(screen.getByText("notFound:true")).toBeInTheDocument();
   });
@@ -111,7 +111,7 @@ describe("course route access and suspense orchestration", () => {
   it("uses the authenticated application language when no content language is requested", () => {
     mocks.session.mockReturnValue({ data: { permissions: [PERMISSIONS.COURSE_READ] } });
     renderCourse("/course/example");
-    expect(mocks.lookup).toHaveBeenCalledWith("example", SUPPORTED_LANGUAGES.DE);
+    expect(mocks.lookup).toHaveBeenCalledWith("example", SUPPORTED_LANGUAGES.EN);
   });
 
   it("renders unavailable lookup without requesting course detail and respects list permission", () => {
@@ -131,7 +131,7 @@ describe("course route access and suspense orchestration", () => {
 
   it("titles the page with the course and platform name", () => {
     mocks.course.mockReturnValue({
-      data: { title: "Course A", slug: "example", availableLocales: [SUPPORTED_LANGUAGES.PL] },
+      data: { title: "Course A", slug: "example", availableLocales: [SUPPORTED_LANGUAGES.FA] },
     });
     renderCourse();
     expect(document.title).toBe("Course A – Acme Academy");
@@ -141,20 +141,20 @@ describe("course route access and suspense orchestration", () => {
     const course = {
       title: "Course A",
       slug: "example-slug",
-      availableLocales: [SUPPORTED_LANGUAGES.PL],
+      availableLocales: [SUPPORTED_LANGUAGES.FA],
     };
     mocks.lookup.mockReturnValue({ data: { status: "found", slug: "example-slug" } });
     mocks.course.mockReturnValue({ data: course });
 
-    renderCourse("/course/course-id?language=pl");
+    renderCourse("/course/course-id?language=fa");
 
     expect(await screen.findByText("Course by slug")).toBeInTheDocument();
     expect(
-      queryClient.getQueryData(getCourseLookupQueryKey("example-slug", SUPPORTED_LANGUAGES.PL)),
+      queryClient.getQueryData(getCourseLookupQueryKey("example-slug", SUPPORTED_LANGUAGES.FA)),
     ).toEqual({ status: "found", slug: "example-slug" });
     expect(
       queryClient.getQueryData(
-        getCourseAvailabilityQueryKey("example-slug", SUPPORTED_LANGUAGES.PL),
+        getCourseAvailabilityQueryKey("example-slug", SUPPORTED_LANGUAGES.FA),
       ),
     ).toEqual(course);
   });

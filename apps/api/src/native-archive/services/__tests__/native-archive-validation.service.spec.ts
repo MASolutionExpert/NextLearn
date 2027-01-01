@@ -50,11 +50,18 @@ function snapshot(chapters: unknown[] = [{ id: CHAPTER_ID }], lessons: unknown[]
 describe("NativeArchiveValidationService", () => {
   const service = new NativeArchiveValidationService();
 
+  it("rejects retired locale keys without discarding authored outcomes", () => {
+    const value = snapshot();
+    const learningOutcomes = { en: ["Outcome"], de: ["Ziel"] };
+    value.course = { ...(value.course as object), learningOutcomes };
+    expect(() => service.validateCourseSnapshot(value)).toThrow("nativeArchive.error.invalidCourseSnapshot");
+    expect(value.course).toHaveProperty("learningOutcomes", learningOutcomes);
+  });
+
   it("accepts localized learning outcomes without truncating legacy archives", () => {
     const learningOutcomes = {
       en: Array.from({ length: 9 }, (_, index) => `Outcome ${index + 1}`),
-      pl: ["Rozpoznaj ryzyko", "Oceń wynik"],
-      de: [],
+      fa: ["شناسایی ریسک", "ارزیابی نتیجه"],
     };
     const value = snapshot();
     value.course = { ...(value.course as object), learningOutcomes };
@@ -267,14 +274,14 @@ describe("NativeArchiveValidationService", () => {
   it("returns a validated learning path with its complete localized data", () => {
     const path = {
       id: PATH_ID,
-      title: { en: "Path", pl: "Ścieżka" },
+      title: { en: "Path", fa: "مسیر" },
       description: { en: "Description" },
       thumbnailReference: null,
       includesCertificate: false,
       settings: { certificateSignature: null, certificateFontColor: null },
       sequenceEnabled: false,
       baseLanguage: SUPPORTED_LANGUAGES.EN,
-      availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+      availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
       courseLinks: [{ courseId: COURSE_ID, displayOrder: 0 }],
     };
 

@@ -12,23 +12,10 @@ export const userShortInactivityAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "یادآوری کوتاه مدت",
     [SUPPORTED_LANGUAGES.EN]: "Short inactivity reminder",
-    [SUPPORTED_LANGUAGES.PL]: "Przypomnienie po krótkiej nieaktywności",
-    [SUPPORTED_LANGUAGES.DE]: "Erinnerung bei kurzer Inaktivität",
-    [SUPPORTED_LANGUAGES.FR]: "Rappel après une courte inactivité",
-    [SUPPORTED_LANGUAGES.ES]: "Recordatorio tras una breve inactividad",
-    [SUPPORTED_LANGUAGES.CS]: "Připomenutí po krátké neaktivitě",
-    [SUPPORTED_LANGUAGES.LT]: "Priminimas po trumpo neaktyvumo",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "زمانی که یک یادگیرنده به تازگی پیشرفت را متوقف کرده است.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner has recently stopped progressing.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik niedawno przestał robić postępy.",
-    [SUPPORTED_LANGUAGES.DE]:
-      "Wird gesendet, wenn ein Lernender seit Kurzem keine Fortschritte mehr macht.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée lorsqu’un apprenant a récemment cessé de progresser.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía cuando un participante ha dejado de avanzar recientemente.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se, když účastník nedávno přestal dělat pokroky.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai besimokantysis neseniai nustojo daryti pažangą.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.SHORT_INACTIVITY_COURSE,
   legacySettingKey: "userShortInactivity",

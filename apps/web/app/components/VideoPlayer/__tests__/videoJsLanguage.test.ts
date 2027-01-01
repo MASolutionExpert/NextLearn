@@ -15,9 +15,8 @@ describe("resolveVideoJsLanguage", () => {
     expect(videojs.options.languages.fa.Pause).toBe("توقف");
   });
 
-  it("registers the shipped Video.js dictionary for a supported UI language", () => {
-    expect(resolveVideoJsLanguage("pl")).toBe("pl");
-    expect(videojs.options.languages.pl.Pause).toBe("Wstrzymaj");
+  it("does not register retired languages", () => {
+    expect(resolveVideoJsLanguage("pl")).toBe("en");
   });
 
   it("falls back to English when Video.js ships no dictionary for the UI language", () => {

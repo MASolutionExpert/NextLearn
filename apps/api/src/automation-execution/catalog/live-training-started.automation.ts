@@ -12,22 +12,10 @@ export const liveTrainingStartedAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "آموزش زنده آغاز شد",
     [SUPPORTED_LANGUAGES.EN]: "Live training started",
-    [SUPPORTED_LANGUAGES.PL]: "Szkolenie na żywo rozpoczęte",
-    [SUPPORTED_LANGUAGES.DE]: "Live-Schulung gestartet",
-    [SUPPORTED_LANGUAGES.FR]: "Formation en direct commencée",
-    [SUPPORTED_LANGUAGES.ES]: "Formación en directo iniciada",
-    [SUPPORTED_LANGUAGES.CS]: "Živé školení začalo",
-    [SUPPORTED_LANGUAGES.LT]: "Tiesioginiai mokymai pradėti",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "زمانی که یک آموزش زنده شروع می شود.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a live training is started.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy szkolenie na żywo zostanie rozpoczęte.",
-    [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn eine Live-Schulung gestartet wird.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée lorsqu’une formation en direct commence.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía cuando comienza una formación en directo.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se při zahájení živého školení.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai tiesioginiai mokymai pradedami.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.LIVE_TRAINING_STARTED,
   mappings: {

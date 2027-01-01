@@ -144,8 +144,8 @@ describe("Email template preview and image HTTP endpoints (e2e)", () => {
   it("falls back the whole preview and deduplicates translation/layout warnings", async () => {
     const body = {
       ...previewBody(),
-      language: SUPPORTED_LANGUAGES.PL,
-      subject: { en: "English subject", pl: "Incomplete Polish subject" },
+      language: SUPPORTED_LANGUAGES.FA,
+      subject: { en: "English subject", fa: "Incomplete Polish subject" },
       content: { en: textDocument("English body <script>bad</script>") },
     };
     const result = (await t.http("post", "/preview").send(body).expect(201)).body.data;

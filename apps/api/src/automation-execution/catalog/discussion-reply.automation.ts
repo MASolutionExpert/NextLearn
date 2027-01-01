@@ -12,30 +12,12 @@ export const discussionReplyAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "پاسخ های جدید در یک بحث",
     [SUPPORTED_LANGUAGES.EN]: "New replies in a discussion",
-    [SUPPORTED_LANGUAGES.PL]: "Nowe odpowiedzi w dyskusji",
-    [SUPPORTED_LANGUAGES.DE]: "Neue Antworten in einer Diskussion",
-    [SUPPORTED_LANGUAGES.FR]: "Nouvelles réponses dans une discussion",
-    [SUPPORTED_LANGUAGES.ES]: "Nuevas respuestas en una discusión",
-    [SUPPORTED_LANGUAGES.CS]: "Nové odpovědi v diskusi",
-    [SUPPORTED_LANGUAGES.LT]: "Nauji atsakymai diskusijoje",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]:
       "نسبت به شرکت کنندگان یک موضوع بحث دوره یا یک موضوع انجمن در مورد پاسخ های جدید، گروه به یک ایمیل.",
     [SUPPORTED_LANGUAGES.EN]:
       "Sent to the participants of a course discussion thread or a forum topic about new replies, grouped into one email.",
-    [SUPPORTED_LANGUAGES.PL]:
-      "Wysyłane do uczestników wątku w dyskusji kursu lub tematu na forum o nowych odpowiedziach, zebranych w jedną wiadomość.",
-    [SUPPORTED_LANGUAGES.DE]:
-      "Wird an die Teilnehmer eines Kursdiskussions-Threads oder Forenthemas über neue Antworten gesendet, zusammengefasst in einer E-Mail.",
-    [SUPPORTED_LANGUAGES.FR]:
-      "Envoyée aux participants d’un fil de discussion de cours ou d’un sujet du forum au sujet des nouvelles réponses, regroupées dans un seul e-mail.",
-    [SUPPORTED_LANGUAGES.ES]:
-      "Se envía a los participantes de un hilo de discusión del curso o de un tema del foro sobre las nuevas respuestas, agrupadas en un solo correo.",
-    [SUPPORTED_LANGUAGES.CS]:
-      "Odesílá se účastníkům vlákna diskuse kurzu nebo tématu fóra o nových odpovědích, seskupených do jednoho e-mailu.",
-    [SUPPORTED_LANGUAGES.LT]:
-      "Siunčiama kurso diskusijos gijos arba forumo temos dalyviams apie naujus atsakymus, sugrupuotus į vieną laišką.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.DISCUSSION_REPLY,
   mappings: {

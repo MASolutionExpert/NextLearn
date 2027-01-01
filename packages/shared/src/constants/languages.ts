@@ -1,11 +1,5 @@
 export const SUPPORTED_LANGUAGES = {
   EN: "en",
-  PL: "pl",
-  DE: "de",
-  LT: "lt",
-  CS: "cs",
-  ES: "es",
-  FR: "fr",
   FA: "fa",
 } as const;
 

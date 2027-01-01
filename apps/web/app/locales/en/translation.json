@@ -1180,13 +1180,7 @@
     },
     "languages": {
       "en": "English",
-      "pl": "Polish",
-      "de": "German",
-      "lt": "Lithuanian",
-      "cs": "Czech",
-      "es": "Spanish",
-      "fa": "Persian",
-      "fr": "French"
+      "fa": "Persian"
     },
     "lessonTypes": {
       "content": "Content",
@@ -2199,13 +2193,7 @@
     },
     "options": {
       "english": "English",
-      "polish": "Polish",
-      "german": "German",
-      "czech": "Czech",
-      "lithuanian": "Lithuanian",
-      "spanish": "Spanish",
-      "persian": "Persian",
-      "french": "French"
+      "persian": "Persian"
     }
   },
   "resetOnboarding": {

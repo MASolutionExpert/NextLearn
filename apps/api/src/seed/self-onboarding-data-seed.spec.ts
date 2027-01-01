@@ -3,22 +3,22 @@ import { SELF_ONBOARDING_DEMO_COVER_KEY, SUPPORTED_LANGUAGES } from "@repo/share
 import { selfOnboardingCourses } from "./self-onboarding-data-seed";
 
 describe("localized self-onboarding examples", () => {
-  it("provides matching complete EN and PL courses rather than translating only the video overlay", () => {
+  it("provides matching complete EN and FA courses rather than translating only the video overlay", () => {
     const english = selfOnboardingCourses.filter(
       (course) => course.language === SUPPORTED_LANGUAGES.EN,
     );
-    const polish = selfOnboardingCourses.filter(
-      (course) => course.language === SUPPORTED_LANGUAGES.PL,
+    const persian = selfOnboardingCourses.filter(
+      (course) => course.language === SUPPORTED_LANGUAGES.FA,
     );
     expect(english).toHaveLength(3);
-    expect(polish).toHaveLength(3);
-    expect(polish.map((course) => course.title)).toEqual([
-      "Podstawy obsługi klienta",
-      "Prowadzenie trudnych rozmów",
-      "Zarządzanie zespołem",
+    expect(persian).toHaveLength(3);
+    expect(persian.map((course) => course.title)).toEqual([
+      "اصول پشتیبانی مشتری",
+      "مدیریت گفت‌وگوهای دشوار",
+      "رهبری تیم",
     ]);
     expect(
-      polish.every((course) =>
+      persian.every((course) =>
         course.chapters.every((chapter) =>
           chapter.lessons.every(
             (lesson) => lesson.description && !lesson.description.includes("Practical skills"),

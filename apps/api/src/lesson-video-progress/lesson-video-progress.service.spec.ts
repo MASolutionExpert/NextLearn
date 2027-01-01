@@ -58,7 +58,7 @@ const body = (overrides: Partial<UpsertLessonVideoProgress> = {}): UpsertLessonV
   bucketSize: 1,
   watchedRanges: [[0, 10]],
   activeWatchSecondsDelta: 10,
-  language: SUPPORTED_LANGUAGES.PL,
+  language: SUPPORTED_LANGUAGES.FA,
   ...overrides,
 });
 
@@ -391,7 +391,7 @@ describe("LessonVideoProgressService", () => {
       userPermissions: currentUser.permissions,
       actor: currentUser,
       dbInstance: trx,
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     });
     expect(result.lessonCompleted).toBe(true);
   });

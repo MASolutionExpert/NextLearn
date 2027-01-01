@@ -425,7 +425,7 @@ describe("Course detail access (e2e)", () => {
         const course = await arrangeCourse(COURSE_STATES.PUBLISHED, author.id);
         const viewingUser = await arrangeViewer(viewer, course.id, author);
 
-        const response = await getCourseAs(viewingUser, course.id, SUPPORTED_LANGUAGES.PL);
+        const response = await getCourseAs(viewingUser, course.id, SUPPORTED_LANGUAGES.FA);
 
         const expectedTitle = match(titleTranslation)
           .with(TITLE_TRANSLATIONS.REQUESTED_LANGUAGE_ONLY, () => "")
@@ -562,7 +562,7 @@ describe("Course detail access (e2e)", () => {
     it("returns learning outcomes in the requested language", async () => {
       const author = await createContentCreator();
       const course = await arrangeCourse(COURSE_STATES.PUBLISHED, author.id, {
-        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+        availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
       });
       await seedInTenant(() =>
         db
@@ -573,11 +573,11 @@ describe("Course detail access (e2e)", () => {
           .where(eq(courses.id, course.id)),
       );
 
-      const response = await getCourseAs(author, course.id, SUPPORTED_LANGUAGES.PL);
+      const response = await getCourseAs(author, course.id, SUPPORTED_LANGUAGES.FA);
 
       expect(response.status).toBe(200);
       expect(response.body.data.learningOutcomes).toEqual(
-        LOCALIZED_LEARNING_OUTCOMES[SUPPORTED_LANGUAGES.PL],
+        LOCALIZED_LEARNING_OUTCOMES[SUPPORTED_LANGUAGES.FA],
       );
     });
 
@@ -591,7 +591,7 @@ describe("Course detail access (e2e)", () => {
             .update(categories)
             .set({
               title: buildJsonbFieldWithMultipleEntries(LOCALIZED_CATEGORY_TITLES),
-              availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.LT],
+              availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
             })
             .where(eq(categories.id, course.categoryId)),
         );
@@ -602,7 +602,7 @@ describe("Course detail access (e2e)", () => {
         const expectedCategory = match(categoryTranslation)
           .with(
             CATEGORY_TRANSLATIONS.REQUESTED_LANGUAGE,
-            () => LOCALIZED_CATEGORY_TITLES[SUPPORTED_LANGUAGES.LT],
+            () => LOCALIZED_CATEGORY_TITLES[SUPPORTED_LANGUAGES.FA],
           )
           .with(
             CATEGORY_TRANSLATIONS.BASE_LANGUAGE_FALLBACK,
@@ -743,10 +743,10 @@ describe("Course detail access (e2e)", () => {
 
       it("falls back to the base-language slug when the title lacks a translation", async () => {
         const { admin, course } = await arrangeSlugCourse({
-          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
         });
 
-        const response = await lookupCourseAs(admin, course.id, SUPPORTED_LANGUAGES.PL);
+        const response = await lookupCourseAs(admin, course.id, SUPPORTED_LANGUAGES.FA);
 
         const shortId = await findCourseShortId(course.id);
         expect(response.body.data).toMatchObject({
@@ -757,22 +757,22 @@ describe("Course detail access (e2e)", () => {
 
       it("switches to the translated slug once the title is translated", async () => {
         const { admin, course } = await arrangeSlugCourse({
-          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
         });
-        await lookupCourseAs(admin, course.id, SUPPORTED_LANGUAGES.PL);
+        await lookupCourseAs(admin, course.id, SUPPORTED_LANGUAGES.FA);
         await seedInTenant(() =>
           db
             .update(courses)
             .set({
               title: buildJsonbFieldWithMultipleEntries({
                 [SUPPORTED_LANGUAGES.EN]: SLUG_COURSE_TITLE,
-                [SUPPORTED_LANGUAGES.PL]: POLISH_SLUG_COURSE_TITLE,
+                [SUPPORTED_LANGUAGES.FA]: POLISH_SLUG_COURSE_TITLE,
               }),
             })
             .where(eq(courses.id, course.id)),
         );
 
-        const response = await lookupCourseAs(admin, course.id, SUPPORTED_LANGUAGES.PL);
+        const response = await lookupCourseAs(admin, course.id, SUPPORTED_LANGUAGES.FA);
 
         const shortId = await findCourseShortId(course.id);
         expect(response.body.data).toMatchObject({

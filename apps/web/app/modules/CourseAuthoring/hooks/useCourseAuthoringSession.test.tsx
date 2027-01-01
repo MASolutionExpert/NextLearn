@@ -28,13 +28,13 @@ describe("restoring authoring context language", () => {
   });
 
   it("waits for the saved session before requesting localized context", () => {
-    renderHook(() => useCourseAuthoringSession("course", SUPPORTED_LANGUAGES.PL, "session"));
-    expect(mocks.context).toHaveBeenLastCalledWith("course", SUPPORTED_LANGUAGES.PL, false);
+    renderHook(() => useCourseAuthoringSession("course", SUPPORTED_LANGUAGES.FA, "session"));
+    expect(mocks.context).toHaveBeenLastCalledWith("course", SUPPORTED_LANGUAGES.FA, false);
   });
 
   it("uses the saved content language even when the interface is Polish", () => {
     const { rerender } = renderHook(() =>
-      useCourseAuthoringSession("course", SUPPORTED_LANGUAGES.PL, "session"),
+      useCourseAuthoringSession("course", SUPPORTED_LANGUAGES.FA, "session"),
     );
     mocks.session.data = { language: SUPPORTED_LANGUAGES.EN };
     rerender();
@@ -44,7 +44,7 @@ describe("restoring authoring context language", () => {
   it("forwards recovery cancellation while preserving unguarded refresh callers", async () => {
     const controller = new AbortController();
     const { result } = renderHook(() =>
-      useCourseAuthoringSession("course", SUPPORTED_LANGUAGES.PL, "session"),
+      useCourseAuthoringSession("course", SUPPORTED_LANGUAGES.FA, "session"),
     );
 
     await result.current.refetchSnapshot(controller.signal);

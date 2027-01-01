@@ -298,10 +298,10 @@ describe("Automation validation and simulation (e2e)", () => {
     const result = await simulate(
       createWelcomeAutomationDefinition(),
       { courses_link: "https://private.example/secret" },
-      SUPPORTED_LANGUAGES.PL,
+      SUPPORTED_LANGUAGES.FA,
     );
     expect(result.issues).toEqual([]);
-    expect(result.previews[0].language).toBe(SUPPORTED_LANGUAGES.PL);
+    expect(result.previews[0].language).toBe(SUPPORTED_LANGUAGES.FA);
     expect(JSON.stringify(result)).not.toContain("private.example");
     expect(t.adapter.getAllEmails()).toEqual([]);
   });

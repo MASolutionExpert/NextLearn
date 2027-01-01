@@ -12,22 +12,10 @@ export const liveTrainingEndedAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "آموزش زنده به پایان رسید",
     [SUPPORTED_LANGUAGES.EN]: "Live training ended",
-    [SUPPORTED_LANGUAGES.PL]: "Szkolenie na żywo zakończone",
-    [SUPPORTED_LANGUAGES.DE]: "Live-Schulung beendet",
-    [SUPPORTED_LANGUAGES.FR]: "Formation en direct terminée",
-    [SUPPORTED_LANGUAGES.ES]: "Formación en directo finalizada",
-    [SUPPORTED_LANGUAGES.CS]: "Živé školení skončilo",
-    [SUPPORTED_LANGUAGES.LT]: "Tiesioginiai mokymai baigti",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "زمانی که یک آموزش زنده به پایان می رسد.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a live training is ended.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy szkolenie na żywo zostanie zakończone.",
-    [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn eine Live-Schulung beendet wird.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée lorsqu’une formation en direct est terminée.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía cuando finaliza una formación en directo.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se při ukončení živého školení.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai tiesioginiai mokymai baigiami.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.LIVE_TRAINING_ENDED,
   mappings: {

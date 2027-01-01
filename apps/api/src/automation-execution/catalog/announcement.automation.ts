@@ -12,22 +12,10 @@ export const announcementAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "اعلام",
     [SUPPORTED_LANGUAGES.EN]: "Announcement",
-    [SUPPORTED_LANGUAGES.PL]: "Ogłoszenie",
-    [SUPPORTED_LANGUAGES.DE]: "Ankündigung",
-    [SUPPORTED_LANGUAGES.FR]: "Annonce",
-    [SUPPORTED_LANGUAGES.ES]: "Anuncio",
-    [SUPPORTED_LANGUAGES.CS]: "Oznámení",
-    [SUPPORTED_LANGUAGES.LT]: "Skelbimas",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]: "زمانی که یک اعلان توسط ایمیل تحویل داده می شود.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when an announcement is delivered by email.",
-    [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy ogłoszenie jest dostarczane pocztą elektroniczną.",
-    [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn eine Ankündigung per E-Mail zugestellt wird.",
-    [SUPPORTED_LANGUAGES.FR]: "Envoyée lorsqu’une annonce est transmise par e-mail.",
-    [SUPPORTED_LANGUAGES.ES]: "Se envía cuando un anuncio se entrega por correo electrónico.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se při doručení oznámení e-mailem.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai skelbimas pristatomas el. paštu.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.ANNOUNCEMENT,
   mappings: {

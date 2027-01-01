@@ -88,12 +88,12 @@ describe("EmailTemplateRenderingService", () => {
   });
   it("falls back the entire message and escapes values", async () => {
     const publication = getBuiltInTemplatePublication("password_recovery");
-    publication.subject = { en: "Reset for {{ name }}", pl: "Polski temat" };
+    publication.subject = { en: "Reset for {{ name }}", fa: "موضوع فارسی" };
     publication.content = { en: publication.content.en };
     const rendered = await service.renderEmailTemplatePublication(
       "tenant",
       publication,
-      SUPPORTED_LANGUAGES.PL,
+      SUPPORTED_LANGUAGES.FA,
       { name: "Alex <script>", reset_link: "https://tenant.example/reset" },
       branding,
       { sensitivePlaceholderKeys: ["reset_link"] },
@@ -137,7 +137,7 @@ describe("EmailTemplateRenderingService", () => {
     const rendered = await service.renderEmailTemplatePublication(
       "tenant",
       publication,
-      "pl",
+      "fa",
       values,
       branding,
     );

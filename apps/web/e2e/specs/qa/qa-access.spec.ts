@@ -60,7 +60,7 @@ for (const { role, canManage } of ROLES) {
     });
     cleanup.add(() => qaFactory.safeDelete(qa.id));
     const translatedQA = await qaFactory.create({
-      language: SUPPORTED_LANGUAGES.DE,
+      language: SUPPORTED_LANGUAGES.FA,
       title: `qa-language-de-${role}-${Date.now()}`,
       description: `qa-language-de-answer-${Date.now()}`,
     });
@@ -73,7 +73,7 @@ for (const { role, canManage } of ROLES) {
       if (!originalLanguage) throw new Error("Expected the user's UI language");
 
       await apiClient.api.settingsControllerUpdateUserSettings({
-        language: SUPPORTED_LANGUAGES.DE,
+        language: SUPPORTED_LANGUAGES.FA,
       });
       cleanup.add(async () => {
         await apiClient.api.settingsControllerUpdateUserSettings({ language: originalLanguage });

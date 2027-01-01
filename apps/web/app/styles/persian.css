@@ -157,3 +157,11 @@ html:lang(fa)[dir="rtl"] .calendar-shell .fc .fc-toolbar-chunk {
 html:lang(fa) .calendar-shell .solar-outside .fc-daygrid-day-number {
   color: var(--neutral-500);
 }
+
+@font-face {
+  font-family: Lexend;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/lexend/lexend-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF;
+}

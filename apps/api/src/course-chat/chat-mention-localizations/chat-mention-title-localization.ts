@@ -4,12 +4,6 @@ export function getLocalizedUserMentionTitleAnnouncement(mentioningUserFullName:
   const title: Record<SupportedLanguages, string> = {
     fa: `${mentioningUserFullName} از شما نام برد`,
     en: `${mentioningUserFullName} mentioned you`,
-    pl: `${mentioningUserFullName} wspomniał o Tobie`,
-    de: `${mentioningUserFullName} hat dich erwähnt`,
-    lt: `${mentioningUserFullName} paminėjo jus`,
-    cs: `${mentioningUserFullName} vás zmínil`,
-    es: `${mentioningUserFullName} te mencionó`,
-    fr: `${mentioningUserFullName} vous a mentionné(e)`,
   };
   return title;
 }

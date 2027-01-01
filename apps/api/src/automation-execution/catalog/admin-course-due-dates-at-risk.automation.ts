@@ -12,30 +12,12 @@ export const adminCourseDueDatesAtRiskAutomation: BuiltInAutomationDefinition = 
   name: {
     [SUPPORTED_LANGUAGES.FA]: "تاریخ های دوره در معرض خطر",
     [SUPPORTED_LANGUAGES.EN]: "Course due dates at risk",
-    [SUPPORTED_LANGUAGES.PL]: "Zagrożone terminy kursów",
-    [SUPPORTED_LANGUAGES.DE]: "Gefährdete Kursfristen",
-    [SUPPORTED_LANGUAGES.FR]: "Dates limites de cours menacées",
-    [SUPPORTED_LANGUAGES.ES]: "Fechas límite de cursos en riesgo",
-    [SUPPORTED_LANGUAGES.CS]: "Ohrožené termíny kurzů",
-    [SUPPORTED_LANGUAGES.LT]: "Kursų terminams kyla grėsmė",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]:
       "به مدیران یک بار در هر تاریخ، پنج روز قبل از آن، نامگذاری دوره‌هایی که زبان آموزان هنوز به پایان نرسیده اند.",
     [SUPPORTED_LANGUAGES.EN]:
       "Sent to administrators once per due date, five days before it, naming the courses that learners have not finished yet.",
-    [SUPPORTED_LANGUAGES.PL]:
-      "Wysyłane do administratorów jednorazowo, pięć dni przed terminem, z kursami, których uczestnicy jeszcze nie ukończyli.",
-    [SUPPORTED_LANGUAGES.DE]:
-      "Wird einmal pro Frist, fünf Tage vorher, an Administratoren gesendet und nennt die Kurse, die Teilnehmende noch nicht abgeschlossen haben.",
-    [SUPPORTED_LANGUAGES.FR]:
-      "Envoyée une fois aux administrateurs, cinq jours avant chaque date limite, avec les cours que des apprenants n'ont pas encore terminés.",
-    [SUPPORTED_LANGUAGES.ES]:
-      "Se envía una vez a los administradores, cinco días antes de cada fecha límite, con los cursos que los estudiantes aún no han completado.",
-    [SUPPORTED_LANGUAGES.CS]:
-      "Odesílá se správcům jednou, pět dní před každým termínem, s kurzy, které studenti ještě nedokončili.",
-    [SUPPORTED_LANGUAGES.LT]:
-      "Siunčiama administratoriams vieną kartą, likus penkioms dienoms iki kiekvieno termino, su kursais, kurių studentai dar nebaigė.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.ADMIN_COURSE_DUE_DATES_AT_RISK,
   mappings: {

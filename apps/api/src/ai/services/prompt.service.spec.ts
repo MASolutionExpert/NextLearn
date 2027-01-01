@@ -27,7 +27,7 @@ describe("PromptService learner-name personalization", () => {
         >()
         .mockResolvedValue(null),
       findLessonIdByThreadId: jest.fn().mockResolvedValue({ lessonId: "lesson-1" }),
-      findThread: jest.fn().mockResolvedValue({ userLanguage: SUPPORTED_LANGUAGES.PL }),
+      findThread: jest.fn().mockResolvedValue({ userLanguage: SUPPORTED_LANGUAGES.FA }),
       findMentorLessonByThreadId: jest.fn().mockResolvedValue({
         title: "Negocjacje",
         type,
@@ -97,7 +97,7 @@ describe("PromptService learner-name personalization", () => {
     const { service, aiRepository, messageService, ragService } = createService();
     await service.buildPrompt(threadId, "Hello", true, undefined, false, undefined, {
       lessonId: null,
-      userLanguage: "pl",
+      userLanguage: "fa",
     });
     expect(aiRepository.findThread).not.toHaveBeenCalled();
     expect(aiRepository.findLessonIdByThreadId).not.toHaveBeenCalled();
@@ -114,7 +114,7 @@ describe("PromptService learner-name personalization", () => {
     expect(
       prompt.some((message) => message.content.includes("<sentence_delivery_transport>")),
     ).toBe(true);
-    expect(prompt.some((message) => message.content.includes("natural spoken pl"))).toBe(true);
+    expect(prompt.some((message) => message.content.includes("natural spoken fa"))).toBe(true);
     expect(loadPrompt).not.toHaveBeenCalledWith("voiceMentorElevenLabsAddon", expect.anything());
     expect(loadPrompt).toHaveBeenCalledWith("voiceMentorInterruptionPolicy", {});
   });
@@ -138,7 +138,7 @@ describe("PromptService learner-name personalization", () => {
 
     expect(loadPrompt).toHaveBeenCalledWith("learnerNameAddon", {
       learnerFirstName: "Maciej",
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     });
     expect(loadPrompt).toHaveBeenCalledWith(
       "roleplayPrompt",
@@ -166,7 +166,7 @@ describe("PromptService learner-name personalization", () => {
 
     const prompt = await service.loadPrompt("learnerNameAddon", {
       learnerFirstName: "Maciej",
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
     });
 
     expect(prompt).toContain("Learner first name: Maciej");
@@ -257,7 +257,7 @@ describe("PromptService learner-name personalization", () => {
 
       const voicePrompt = await service.buildPrompt(threadId, "Ile kosztuje szkolenie?", true);
       const speechPolicy = await service.loadPrompt("voiceMentorAddon", {
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
       });
       const storedIndex = voicePrompt.findIndex((message) => message.content === systemPrompt);
       const speechIndex = voicePrompt.findIndex((message) => message.content === speechPolicy);
@@ -265,11 +265,11 @@ describe("PromptService learner-name personalization", () => {
       expect(storedIndex).toBeGreaterThanOrEqual(0);
       expect(speechIndex).toBeGreaterThan(storedIndex);
       expect(voicePrompt[speechIndex].role).toBe(MESSAGE_ROLE.SYSTEM);
-      expect(speechPolicy).toContain("natural spoken pl");
+      expect(speechPolicy).toContain("natural spoken fa");
       expect(speechPolicy).not.toContain("{{language}}");
       expect(speechPolicy).toContain("⟦say:osiemdziesięciu tysięcy złotych⟧80 000 zł⟦/say⟧");
       expect(speechPolicy).toContain("⟦say:na przykład⟧np.⟦/say⟧");
-      expect(systemPrompt).toContain("Respond entirely in pl with natural, idiomatic grammar");
+      expect(systemPrompt).toContain("Respond entirely in fa with natural, idiomatic grammar");
       expect(systemPrompt).toContain("Preserve meaning and complete grammatical phrases");
       expect(systemPrompt).toContain(
         'Put spaces around prose separator slashes, as in "polish / english"',

@@ -12,27 +12,11 @@ export const quizAttemptGradedAutomation: BuiltInAutomationDefinition = {
   name: {
     [SUPPORTED_LANGUAGES.FA]: "درجه بندی مقدماتی",
     [SUPPORTED_LANGUAGES.EN]: "Quiz graded",
-    [SUPPORTED_LANGUAGES.PL]: "Quiz oceniony",
-    [SUPPORTED_LANGUAGES.DE]: "Quiz bewertet",
-    [SUPPORTED_LANGUAGES.FR]: "Quiz évalué",
-    [SUPPORTED_LANGUAGES.ES]: "Cuestionario calificado",
-    [SUPPORTED_LANGUAGES.CS]: "Kvíz ohodnocen",
-    [SUPPORTED_LANGUAGES.LT]: "Testas įvertintas",
   },
   description: {
     [SUPPORTED_LANGUAGES.FA]:
       "هنگامی که یک بررسی کننده پاسخ های آزمون یک یادگیرنده را نشان می دهد.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a reviewer grades a learner's quiz answers.",
-    [SUPPORTED_LANGUAGES.PL]:
-      "Wysyłane, gdy osoba oceniająca oceni odpowiedzi uczestnika w quizie.",
-    [SUPPORTED_LANGUAGES.DE]:
-      "Wird gesendet, wenn eine prüfende Person die Quizantworten eines Lernenden bewertet.",
-    [SUPPORTED_LANGUAGES.FR]:
-      "Envoyée lorsqu’un évaluateur note les réponses d’un apprenant à un quiz.",
-    [SUPPORTED_LANGUAGES.ES]:
-      "Se envía cuando un revisor califica las respuestas de un participante en un cuestionario.",
-    [SUPPORTED_LANGUAGES.CS]: "Odesílá se, když hodnotitel ohodnotí odpovědi účastníka v kvízu.",
-    [SUPPORTED_LANGUAGES.LT]: "Siunčiama, kai vertintojas įvertina besimokančiojo testo atsakymus.",
   },
   templateKey: BUILT_IN_EMAIL_TEMPLATE_KEYS.QUIZ_ATTEMPT_GRADED,
   mappings: {

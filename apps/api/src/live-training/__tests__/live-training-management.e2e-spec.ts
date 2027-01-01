@@ -289,7 +289,7 @@ describe("Live training management (e2e)", () => {
 
       await helpers
         .updateLiveTraining(admin, liveTrainingId, {
-          language: SUPPORTED_LANGUAGES.PL,
+          language: SUPPORTED_LANGUAGES.FA,
           title: "Szkolenie na żywo",
         })
         .expect(200);
@@ -297,7 +297,7 @@ describe("Live training management (e2e)", () => {
       const english = await helpers.getLiveTraining(admin, liveTrainingId).expect(200);
       const polish = await helpers
         .sendAs(admin, request(app.getHttpServer()).get(`/api/live-training/${liveTrainingId}`))
-        .query({ language: SUPPORTED_LANGUAGES.PL })
+        .query({ language: SUPPORTED_LANGUAGES.FA })
         .expect(200);
       expect({ english: english.body.data.title, polish: polish.body.data.title }).toEqual({
         english: "Live product training",

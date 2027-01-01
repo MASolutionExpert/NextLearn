@@ -90,10 +90,8 @@ function getMaximumFractionDigits(currency: CurrencyCode): number {
 export function getCurrencySymbol(language: string): CurrencyCode {
   const loweCaseLanguage = language.toLowerCase();
   const languageCurrencyMap: Record<string, CurrencyCode> = {
-    pl: "PLN",
     en: "USD",
-    es: "EUR",
-    fr: "EUR",
+    fa: "IRR",
   };
 
   return languageCurrencyMap[loweCaseLanguage];

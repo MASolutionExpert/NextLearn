@@ -128,7 +128,7 @@ describe("AiJudgeConfigurationGeneratorService", () => {
 
     await service.generate({
       mode: "improve",
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
       lessonContext,
       brief: "Assess objection handling.",
       instruction: "Make partial performance more concrete.",

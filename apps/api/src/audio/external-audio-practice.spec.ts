@@ -49,7 +49,7 @@ const readyPractice = {
   status: AI_MENTOR_PRACTICE_STATUSES.READY,
   threadStatus: THREAD_STATUS.ACTIVE,
   threadId,
-  language: SUPPORTED_LANGUAGES.PL,
+  language: SUPPORTED_LANGUAGES.FA,
 };
 
 function setup(practice: unknown = readyPractice) {
@@ -96,7 +96,7 @@ function setup(practice: unknown = readyPractice) {
     }),
   };
   const localization = {
-    getBaseLanguage: jest.fn().mockResolvedValue({ language: SUPPORTED_LANGUAGES.DE }),
+    getBaseLanguage: jest.fn().mockResolvedValue({ language: SUPPORTED_LANGUAGES.EN }),
   };
   const store = new ExternalAudioSessionStore();
   const aiService = {
@@ -144,7 +144,7 @@ describe("Practice voice sessions", () => {
     expect(localization.getBaseLanguage).not.toHaveBeenCalled();
     expect(socket.startAudio).toHaveBeenCalledWith(
       expect.objectContaining({
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         preset: AI_MENTOR_TTS_PRESET.MALE,
       }),
     );
@@ -449,7 +449,7 @@ describe("Practice voice sessions", () => {
     expect(threadService.createThreadIfNoneExist).toHaveBeenCalled();
     expect(socket.startAudio).toHaveBeenCalledWith(
       expect.objectContaining({
-        language: SUPPORTED_LANGUAGES.DE,
+        language: SUPPORTED_LANGUAGES.EN,
         preset: AI_MENTOR_TTS_PRESET.FEMALE,
       }),
     );

@@ -179,7 +179,7 @@ describe("Quiz matching questions (e2e)", () => {
   const addCourseLanguage = (admin: SignedInUser, courseId: UUIDType) =>
     request(app.getHttpServer())
       .post(`/api/course/beta-create-language/${courseId}`)
-      .query({ language: SUPPORTED_LANGUAGES.PL })
+      .query({ language: SUPPORTED_LANGUAGES.FA })
       .set("Cookie", admin.cookies)
       .expect(201);
 
@@ -313,11 +313,11 @@ describe("Quiz matching questions (e2e)", () => {
       );
       await addCourseLanguage(admin, courseId);
 
-      const polish = await deliverQuiz(lesson.id, learner.id, SUPPORTED_LANGUAGES.PL);
+      const polish = await deliverQuiz(lesson.id, learner.id, SUPPORTED_LANGUAGES.FA);
 
       expect(polish.questions[0].matchingTargets?.some(Boolean)).toBe(false);
       expect(
-        await submitMatching(lesson.id, questionId, learner.id, [], SUPPORTED_LANGUAGES.PL),
+        await submitMatching(lesson.id, questionId, learner.id, [], SUPPORTED_LANGUAGES.FA),
       ).toMatchObject({ score: 0, passed: false, correctAnswerCount: 0 });
     });
   });
@@ -350,13 +350,13 @@ describe("Quiz matching questions (e2e)", () => {
         ASSESSMENT_SCORING_MODES.PARTIAL,
         {
           baseLanguage: SUPPORTED_LANGUAGES.EN,
-          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL],
+          availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA],
         },
       );
       await runInTenant(() =>
         db
           .update(assessments)
-          .set({ availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL] })
+          .set({ availableLocales: [SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA] })
           .where(eq(assessments.lessonId, lesson.id)),
       );
       const polishQuestion = {
@@ -370,7 +370,7 @@ describe("Quiz matching questions (e2e)", () => {
       const savePolish = (scoringMode?: AssessmentScoringMode) =>
         runInTenant(() =>
           quizAuthoringService.updateQuizLesson(lesson.id, {
-            language: SUPPORTED_LANGUAGES.PL,
+            language: SUPPORTED_LANGUAGES.FA,
             questions: [{ ...polishQuestion, ...(scoringMode ? { scoringMode } : {}) }],
           }),
         );
@@ -382,7 +382,7 @@ describe("Quiz matching questions (e2e)", () => {
       const english = await runInTenant(() =>
         quizAuthoringService.getLegacyQuizLessonForAuthoring(lesson.id, SUPPORTED_LANGUAGES.EN),
       );
-      const polish = await deliverQuiz(lesson.id, learner.id, SUPPORTED_LANGUAGES.PL);
+      const polish = await deliverQuiz(lesson.id, learner.id, SUPPORTED_LANGUAGES.FA);
 
       expect(english?.questions?.[0].options?.map(({ matchedWord }) => matchedWord)).toEqual([
         "Meow",
@@ -481,24 +481,24 @@ describe("Quiz matching questions (e2e)", () => {
       await addCourseLanguage(admin, courseId);
       const generateMissingTranslations = jest
         .spyOn(app.get(AiService), "generateMissingTranslations")
-        .mockImplementation(async (items) => [items.map(({ data }) => `pl ${data.base}`)]);
+        .mockImplementation(async (items) => [items.map(({ data }) => `fa ${data.base}`)]);
 
       try {
         await request(app.getHttpServer())
           .post(`/api/course/generate-translations/${courseId}`)
-          .query({ language: SUPPORTED_LANGUAGES.PL })
+          .query({ language: SUPPORTED_LANGUAGES.FA })
           .set("Cookie", admin.cookies)
           .expect(201);
       } finally {
         generateMissingTranslations.mockRestore();
       }
       const polishPairs = (await findCoursePairs(courseId)).filter(
-        ({ language }) => language === SUPPORTED_LANGUAGES.PL,
+        ({ language }) => language === SUPPORTED_LANGUAGES.FA,
       );
 
       expect(polishPairs).toMatchObject([
-        { prompt: "pl Cat", match: "pl Meow", displayOrder: 1 },
-        { prompt: "pl Dog", match: "pl Woof", displayOrder: 2 },
+        { prompt: "fa Cat", match: "fa Meow", displayOrder: 1 },
+        { prompt: "fa Dog", match: "fa Woof", displayOrder: 2 },
       ]);
     });
 

@@ -21,11 +21,11 @@ const recordedPayloads = (...spies: RecordedSpy[]) =>
     .sort((first, second) => first.order - second.order)
     .map(({ payload }) => payload);
 
-/** Each language runs on freshly loaded modules, matching separate EN/PL scenario replays. */
-describe.each([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL])(
+/** Each language runs on freshly loaded modules, matching separate EN/FA scenario replays. */
+describe.each([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.FA])(
   "self-onboarding recording language %s",
   (language) => {
-    const polish = language === SUPPORTED_LANGUAGES.PL;
+    const persian = language === SUPPORTED_LANGUAGES.FA;
 
     const loadContext = () => import("./self-onboarding-context");
 
@@ -44,10 +44,10 @@ describe.each([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL])(
       const { getSelfOnboardingLanguage, recordingText, recordingValue } = await loadContext();
       expect(getSelfOnboardingLanguage()).toBe(language);
       const save = recordingText("common.button.save");
-      expect(save).toBe(polish ? "Zapisz" : "Save");
+      expect(save).toBe(persian ? "ذخیره" : "Save");
       const title = recordingValue({
         en: "Customer support journey",
-        pl: "Ścieżka obsługi klienta",
+        fa: "مسیر پشتیبانی مشتری",
       });
       document.documentElement.lang = language;
       document.body.innerHTML = `<input aria-label="title"/><button>${save}</button>`;
@@ -55,7 +55,7 @@ describe.each([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL])(
       await user.type(screen.getByLabelText("title"), title);
       await user.click(screen.getByRole("button", { name: save }));
       expect(screen.getByLabelText("title")).toHaveValue(
-        polish ? "Ścieżka obsługi klienta" : "Customer support journey",
+        persian ? "مسیر پشتیبانی مشتری" : "Customer support journey",
       );
     });
 
@@ -79,7 +79,7 @@ describe.each([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL])(
       const getSpy = vi.spyOn(apiClient.api, "articlesControllerGetArticleSection");
       const { recordingValue } = await loadContext();
       const { ArticleFactory } = await import("../factories/article.factory");
-      const title = recordingValue({ en: "Employee handbook", pl: "Poradnik pracownika" });
+      const title = recordingValue({ en: "Employee handbook", fa: "راهنمای کارکنان" });
       await new ArticleFactory(apiClient).createSection({ title });
       expect(recordedPayloads(createSpy, updateSpy, getSpy)).toEqual([
         { language },
@@ -104,11 +104,11 @@ describe.each([SUPPORTED_LANGUAGES.EN, SUPPORTED_LANGUAGES.PL])(
       const { NewsFactory } = await import("../factories/news.factory");
       const title = recordingValue({
         en: "Team learning update",
-        pl: "Aktualności akademii zespołu",
+        fa: "اخبار آموزشی تیم",
       });
       const summary = recordingValue({
         en: "Explore our new program.",
-        pl: "Poznaj nasz nowy program.",
+        fa: "برنامه جدید را ببینید.",
       });
       const content = `<p>${summary}</p>`;
       await new NewsFactory(apiClient).create({

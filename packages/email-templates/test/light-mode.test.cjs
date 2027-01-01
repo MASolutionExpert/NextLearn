@@ -8,7 +8,7 @@ const emails = {
   invitation: () =>
     new UserInviteEmail({
       ...branding,
-      language: "pl",
+      language: "fa",
       invitedByUserName: "Maciej Hubert",
       createPasswordLink: "https://example.com/invitation",
     }),
@@ -33,6 +33,7 @@ for (const [name, createEmail] of Object.entries(emails)) {
   test(`${name} opts out of automatic dark mode in the rendered HTML`, () => {
     const { html, text } = createEmail();
     const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
+    assert.doesNotMatch(html, /use\.typekit\.net|fonts\.googleapis\.com|fonts\.gstatic\.com/);
 
     assert.match(head, /<meta name="color-scheme" content="light"\s*\/>/);
     assert.match(head, /<meta name="supported-color-schemes" content="light"\s*\/>/);

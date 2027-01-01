@@ -37,8 +37,8 @@
   --mtg-additional-3: #fbfcf8;
 
   /* Typefaces */
-  --mtg-font-gothic: "all-round-gothic", "Century Gothic", system-ui, sans-serif;
-  --mtg-font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mtg-font-gothic: Vazirmatn, "Century Gothic", system-ui, sans-serif;
+  --mtg-font-sans: Vazirmatn, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* ---------- LAYER 2 · SEMANTIC ALIASES ---------- */

@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import path from "path";
 
 import { reactRouter } from "@react-router/dev/vite";
@@ -9,7 +10,10 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 import svgr from "vite-plugin-svgr";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-
+const resolveAsset = createRequire(import.meta.url);
+const vadEntry = resolveAsset.resolve("@ricky0123/vad-web");
+const vad = path.dirname(vadEntry);
+const ort = path.dirname(createRequire(vadEntry).resolve("onnxruntime-web/wasm"));
 
 export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -29,14 +33,9 @@ export default defineConfig(({ mode, isSsrBuild }) => {
               src: "app/assets/svgs/app-signet.svg",
               dest: "",
             },
-            {
-              src: "app/locales/en/translation.json",
-              dest: "locales/en",
-            },
-            {
-              src: "app/locales/pl/translation.json",
-              dest: "locales/pl",
-            },
+            { src: path.join(vad, "silero_vad_v5.onnx"), dest: "voice/vad-0.0.30" },
+            { src: path.join(vad, "vad.worklet.bundle.min.js"), dest: "voice/vad-0.0.30" },
+            { src: path.join(ort, "ort-wasm-simd-threaded.{wasm,mjs}"), dest: "voice/ort-1.24.3" },
             ...(process.env.NODE_ENV === "production"
               ? [
                   { src: "app/assets/svgs/app-logo.svg", dest: "app/assets/svgs" },
@@ -69,6 +68,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
           type: "module",
         },
         workbox: {
+          globPatterns: ["app-signet.svg", "fonts/vazirmatn/*.woff2"],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
@@ -76,7 +76,9 @@ export default defineConfig(({ mode, isSsrBuild }) => {
           navigateFallback: null,
           runtimeCaching: [
             {
-              urlPattern: /^https:\/\/.*\.(?:png|jpg|jpeg|svg|webp|woff2?)$/,
+              urlPattern: ({ sameOrigin, url }) =>
+                sameOrigin &&
+                /^\/(assets|fonts)\/.*\.(png|jpe?g|svg|webp|woff2?)$/.test(url.pathname),
               handler: "CacheFirst",
               options: {
                 cacheName: "assets-cache",

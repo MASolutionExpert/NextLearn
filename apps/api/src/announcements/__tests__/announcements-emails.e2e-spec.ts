@@ -67,7 +67,7 @@ describe("Announcement emails (e2e)", () => {
     const author = await arrangeSignedInAnnouncementUser(tenant, SYSTEM_ROLE_SLUGS.ADMIN);
     const englishReader = await arrangeUserWithRole(tenant, SYSTEM_ROLE_SLUGS.STUDENT);
     const polishReader = await arrangeUserWithRole(tenant, SYSTEM_ROLE_SLUGS.STUDENT);
-    await updateUserSetting(context, polishReader.id, "language", SUPPORTED_LANGUAGES.PL);
+    await updateUserSetting(context, polishReader.id, "language", SUPPORTED_LANGUAGES.FA);
 
     await createAnnouncementAs(
       tenant,
@@ -81,7 +81,7 @@ describe("Announcement emails (e2e)", () => {
             "<p>Closed on <strong>Friday</strong> &amp; Monday</p>",
           ),
           announcementTranslation(
-            SUPPORTED_LANGUAGES.PL,
+            SUPPORTED_LANGUAGES.FA,
             "Zamkniecie biura",
             "<p>Zamkniete w <em>piatek</em></p>",
           ),
@@ -114,7 +114,7 @@ describe("Announcement emails (e2e)", () => {
   it("emails the base language translation to a recipient whose language was not written", async () => {
     const author = await arrangeSignedInAnnouncementUser(tenant, SYSTEM_ROLE_SLUGS.ADMIN);
     const polishReader = await arrangeUserWithRole(tenant, SYSTEM_ROLE_SLUGS.STUDENT);
-    await updateUserSetting(context, polishReader.id, "language", SUPPORTED_LANGUAGES.PL);
+    await updateUserSetting(context, polishReader.id, "language", SUPPORTED_LANGUAGES.FA);
 
     await createAnnouncementAs(
       tenant,

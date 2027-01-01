@@ -21,9 +21,9 @@ describe("lessonQueryOptions", () => {
     const client = new QueryClient();
 
     try {
-      await client.fetchQuery(lessonQueryOptions(lessonId, SUPPORTED_LANGUAGES.PL, studentId));
+      await client.fetchQuery(lessonQueryOptions(lessonId, SUPPORTED_LANGUAGES.FA, studentId));
       expect(ApiClient.api.lessonControllerGetLessonById).toHaveBeenLastCalledWith(lessonId, {
-        language: SUPPORTED_LANGUAGES.PL,
+        language: SUPPORTED_LANGUAGES.FA,
         studentId,
       });
     } finally {

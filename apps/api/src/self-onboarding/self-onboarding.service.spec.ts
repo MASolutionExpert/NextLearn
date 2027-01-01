@@ -42,13 +42,13 @@ describe("HelpdeskService compatibility and privacy", () => {
   it("derives version and only enabled public feature keys, never tenant settings", async () => {
     await service().search({
       query: "How do I edit a course?",
-      language: SUPPORTED_LANGUAGES.PL,
+      language: SUPPORTED_LANGUAGES.FA,
       pageKey: "courses.edit",
       limit: 4,
     });
     expect(client.search).toHaveBeenCalledWith({
       query: "How do I edit a course?",
-      language: "pl",
+      language: "fa",
       pageKey: "courses.edit",
       limit: 4,
       appVersion: "4.20.1",
@@ -112,12 +112,12 @@ describe("HelpdeskService compatibility and privacy", () => {
   });
 
   it("accepts any validated area key and forwards localized domain discovery", async () => {
-    await service().search({ query: "", language: "pl", domain: "future-plugin.area" });
+    await service().search({ query: "", language: "fa", domain: "future-plugin.area" });
     expect(client.search).toHaveBeenCalledWith(
       expect.objectContaining({ domain: "future-plugin.area" }),
     );
-    await service().getDomains({ language: "pl" });
-    expect(client.getDomains).toHaveBeenCalledWith({ language: "pl" });
+    await service().getDomains({ language: "fa" });
+    expect(client.getDomains).toHaveBeenCalledWith({ language: "fa" });
     expect(() =>
       service().getDomains({ language: "xx" } as unknown as Parameters<
         HelpdeskService["getDomains"]
