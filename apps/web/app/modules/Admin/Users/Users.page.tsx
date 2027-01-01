@@ -1,4 +1,3 @@
-import { useNavigate, type MetaFunction } from "react-router";
 import { DIRECTORY_SYNC_ERROR_KEYS, PERMISSIONS } from "@repo/shared";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import {
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate, type MetaFunction } from "react-router";
 
 import { useBulkArchiveUsers } from "~/api/mutations/admin/useBulkArchiveUsers";
 import { useBulkDeleteUsers } from "~/api/mutations/admin/useBulkDeleteUsers";
@@ -20,6 +20,7 @@ import { useBulkUpdateUsersGroups } from "~/api/mutations/admin/useBulkUpdateUse
 import { useBulkUpdateUsersRoles } from "~/api/mutations/admin/useBulkUpdateUsersRoles";
 import { useGroupsQuery } from "~/api/queries/admin/useGroups";
 import { useRoles } from "~/api/queries/admin/useRoles";
+import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
 import { useAllUsers } from "~/api/queries/useUsers";
 import { queryClient } from "~/api/queryClient";
 import {
@@ -40,15 +41,13 @@ import { useToast } from "~/components/ui/use-toast";
 import { cn } from "~/lib/utils";
 import { type DropdownItems, EditDropdown } from "~/modules/Admin/Users/components/EditDropdown";
 import { EditModal } from "~/modules/Admin/Users/components/EditModal";
-import { useCurrentUserSessionSuspense } from "~/api/queries/useCurrentUserSessionSuspense";
-
-import { RoleEditor } from "./components/RoleEditor";
 import { getRoleLabel } from "~/modules/Admin/Users/utils/getRoleLabel";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 import { setPageTitle } from "~/utils/setPageTitle";
 
 import { USERS_PAGE_HANDLES } from "../../../../e2e/data/users/handles";
 
+import { RoleEditor } from "./components/RoleEditor";
 import { UserCreationActions } from "./components/UserCreationActions";
 import { getUsersTableColumns } from "./components/UsersTable.columns";
 import { UsersTableFilters } from "./components/UsersTableFilters";
@@ -101,7 +100,8 @@ const Users = () => {
   const groupData = readGroups ? (groups ?? []) : [];
   const { data: roles = [] } = useRoles();
 
-  const [rowSelection, setRowSelection] = useListedRowSelection(userData.data.map(({ id }) => id));
+  const listedIds = useMemo(() => userData.data.map(({ id }) => id), [userData.data]);
+  const [rowSelection, setRowSelection] = useListedRowSelection(listedIds);
   const rowRangeSelection = useRowRangeSelection();
   const [selectedValue, setSelectedValue] = useState<string[]>([]);
 

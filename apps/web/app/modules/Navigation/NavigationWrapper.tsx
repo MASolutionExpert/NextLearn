@@ -1,17 +1,16 @@
-import { ReturnProvider } from "~/components/Navigation/returns";
-import { useAiAccess } from "~/hooks/useAiAccess";
-import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
+import { lazy, Suspense } from "react";
 import { Outlet, useLocation } from "react-router";
-import { Suspense } from "react";
 
 import { useCurrentUser } from "~/api/queries";
+import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
 import { MobileTabBar } from "~/components/Navigation/MobileTabBar";
 import { Navigation } from "~/components/Navigation/Navigation";
+import { ReturnProvider } from "~/components/Navigation/returns";
 import { MFAGuard } from "~/Guards/MFAGuard";
 import { RouteGuard } from "~/Guards/RouteGuard";
+import { useAiAccess } from "~/hooks/useAiAccess";
 import { cn } from "~/lib/utils";
 import { shouldHideTopbarAndSidebar } from "~/modules/Admin/Admin.layout";
-import { AssistantDock } from "~/modules/Assistant/AssistantDock";
 import Loader from "~/modules/common/Loader/Loader";
 import { GamificationRewardToasts } from "~/modules/Gamification/GamificationRewardToasts";
 import { SupportModeBanner } from "~/modules/SupportMode/SupportModeBanner";
@@ -53,7 +52,9 @@ export default function NavigationWrapper() {
                   <Outlet />
                 </Suspense>
                 {currentUser && canUseAi && features?.assistantWidgetEnabled && (
-                  <AssistantDock actor={currentUser} />
+                  <Suspense fallback={null}>
+                    <AssistantDock actor={currentUser} />
+                  </Suspense>
                 )}
                 {/* Mounted here, not per layout: rewards are mostly earned in lessons, and a remount marks pending rewards as already seen. */}
                 {currentUser && <GamificationRewardToasts />}
@@ -66,3 +67,7 @@ export default function NavigationWrapper() {
     </ReturnProvider>
   );
 }
+
+const AssistantDock = lazy(() =>
+  import("~/modules/Assistant/AssistantDock").then((m) => ({ default: m.AssistantDock })),
+);

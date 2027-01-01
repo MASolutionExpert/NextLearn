@@ -1,7 +1,7 @@
-import { createRoutesStub } from "react-router";
 import { DEFAULT_REPORT_SORT, REPORT_SORT_DIRECTIONS, REPORT_SORT_FIELDS } from "@repo/shared";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { createRoutesStub } from "react-router";
 import { expect, it, vi } from "vitest";
 
 import ReportsPage from "./Reports.page";
@@ -107,7 +107,7 @@ it("sends the selected activity period with the existing applied scope and keeps
   const Stub = createRoutesStub([{ path: "/reports", Component: ReportsPage }]);
   render(<Stub initialEntries={[`/reports?reportConfig=${singleCourseConfiguration}`]} />);
   const user = userEvent.setup();
-  await user.click(screen.getByRole("button", { name: "january activity" }));
+  await user.click(await screen.findByRole("button", { name: "january activity" }));
   expect(report).toHaveBeenLastCalledWith(
     expect.objectContaining({
       activityPeriod: { from: "2026-01-01", to: "2026-01-31" },

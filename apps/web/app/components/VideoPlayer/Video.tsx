@@ -1,5 +1,5 @@
 import { VIDEO_EMBED_PROVIDERS } from "@repo/shared";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useThumbnail } from "~/api/queries/useThumbnail";
@@ -11,7 +11,6 @@ import {
   getVideoAspectRatio,
   isVerticalVideoAspectRatio,
 } from "./aspectRatio";
-import { VideoPlayer } from "./VideoPlayer";
 
 import type { VideoCoverageTrackingOptions } from "./videoCoverage.types";
 import type { CSSProperties, SyntheticEvent } from "react";
@@ -146,18 +145,28 @@ export function Video({
       <div className="relative w-full overflow-hidden rounded-none bg-black" style={wrapperStyle}>
         {isActive && resolvedUrl ? (
           <div className="relative size-full rounded-none bg-black">
-            <VideoPlayer
-              provider={resolvedProvider ?? VIDEO_EMBED_PROVIDERS.UNKNOWN}
-              url={resolvedUrl}
-              autoPlay
-              focusOnMount
-              onAspectRatioChange={setAspectRatio}
-              onEnded={handleEnded}
-              coverageTracking={coverageTracking}
-              pauseRequestId={pauseRequestId}
-              resumeRequestId={resumeRequestId}
-              className="size-full"
-            />
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  aria-busy="true"
+                  className="min-h-24 animate-pulse bg-neutral-100"
+                />
+              }
+            >
+              <VideoPlayer
+                provider={resolvedProvider ?? VIDEO_EMBED_PROVIDERS.UNKNOWN}
+                url={resolvedUrl}
+                autoPlay
+                focusOnMount
+                onAspectRatioChange={setAspectRatio}
+                onEnded={handleEnded}
+                coverageTracking={coverageTracking}
+                pauseRequestId={pauseRequestId}
+                resumeRequestId={resumeRequestId}
+                className="size-full"
+              />
+            </Suspense>
           </div>
         ) : (
           <button
@@ -187,3 +196,5 @@ export function Video({
     </div>
   );
 }
+
+const VideoPlayer = lazy(() => import("./VideoPlayer").then((m) => ({ default: m.VideoPlayer })));

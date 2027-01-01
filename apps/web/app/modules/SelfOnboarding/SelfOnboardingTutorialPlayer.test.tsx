@@ -33,7 +33,7 @@ vi.mock("~/components/VideoPlayer/VideoPlayer", () => ({
 }));
 
 describe("Helpdesk chapter playback", () => {
-  it("keeps chapter-list seeking when the popup's extra timeline is hidden", () => {
+  it("keeps chapter-list seeking when the popup's extra timeline is hidden", async () => {
     renderWith().render(
       <HelpdeskTutorialPlayer
         tutorial={helpdeskTutorialFixture}
@@ -43,14 +43,14 @@ describe("Helpdesk chapter playback", () => {
     );
     expect(screen.queryByLabelText("Video timeline")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Review publication 0:12/ }));
-    expect(screen.getByTestId("helpdesk-player")).toHaveAttribute("data-seek", "12.345");
+    expect(await screen.findByTestId("helpdesk-player")).toHaveAttribute("data-seek", "12.345");
   });
 
-  it("uses direct Bunny HLS and preserves millisecond search/chapter offsets", () => {
+  it("uses direct Bunny HLS and preserves millisecond search/chapter offsets", async () => {
     renderWith().render(
       <HelpdeskTutorialPlayer tutorial={helpdeskTutorialFixture} startMs={12_345} />,
     );
-    const player = screen.getByTestId("helpdesk-player");
+    const player = await screen.findByTestId("helpdesk-player");
     expect(player).toHaveAttribute("data-url", helpdeskTutorialFixture.videoUrl);
     expect(player).toHaveAttribute("data-poster", helpdeskTutorialFixture.posterUrl);
     expect(player).toHaveAttribute("data-provider", VIDEO_EMBED_PROVIDERS.BUNNY);

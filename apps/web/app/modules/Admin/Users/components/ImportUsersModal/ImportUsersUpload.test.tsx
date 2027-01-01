@@ -108,9 +108,9 @@ describe("ImportUsersUpload", () => {
     expect(filename).toBe("users-import-sample.csv");
   });
 
-  it("downloads a localized polish csv sample file", async () => {
-    await i18next.changeLanguage("pl");
-    useLanguageStore.getState().setLanguage("pl");
+  it("downloads a localized Persian csv sample file", async () => {
+    await i18next.changeLanguage("fa");
+    useLanguageStore.getState().setLanguage("fa");
     renderImportUsersUpload();
 
     fireEvent.click(screen.getByTestId(USERS_IMPORT_MODAL_HANDLES.SAMPLE_DOWNLOAD));
@@ -120,9 +120,9 @@ describe("ImportUsersUpload", () => {
     await expect(readBlobText(blob)).resolves.toBe(
       [
         "nationalId,phone,password,firstName,lastName,email,role,groups,language",
-        'XXXXXXXXXX,09XXXXXXXXX,,Jan,Kowalski,jan.kowalski@example.com,student,"grupa1,grupa2",pl',
+        'XXXXXXXXXX,09XXXXXXXXX,,نمونه,دانشجو,student@example.com,student,"گروه 1,گروه2",fa',
       ].join("\n"),
     );
-    expect(filename).toBe("przyklad-importu-uzytkownikow.csv");
+    expect(filename).toBe("نمونه-ورود-کاربران.csv");
   });
 });

@@ -26,12 +26,16 @@ export const buildPermissionMatrix = ({
   roles,
   permissionsOrder,
 }: BuildPermissionMatrixParams): PermissionMatrixRow[] => {
+  const indexed = roles.map(({ slug, permissions }) => ({
+    slug,
+    permissions: new Set(permissions),
+  }));
   return permissionsOrder
     .filter((permission) => !HIDDEN_PERMISSION_MATRIX_ROWS.has(permission))
     .map((permission) => ({
       permission,
-      grants: roles.reduce<Record<string, boolean>>((acc, role) => {
-        acc[role.slug] = role.permissions.includes(permission);
+      grants: indexed.reduce<Record<string, boolean>>((acc, role) => {
+        acc[role.slug] = role.permissions.has(permission);
         return acc;
       }, {}),
     }));

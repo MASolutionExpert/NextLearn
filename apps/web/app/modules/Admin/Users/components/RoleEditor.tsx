@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { ApiClient } from "~/api/api-client";
 import { Button } from "~/components/ui/button";
 import { getPrimarySystemRoleLabel } from "~/utils/getSystemRoleLabel";
+
 import { PermissionsMatrix } from "./PermissionsMatrix";
 
 const matrixKey = ["users", "permission-matrix"] as const;
@@ -108,21 +109,26 @@ export function RoleEditor() {
         permissionsOrder={
           role?.editable.length ? order.filter((key) => role.editable.includes(key)) : order
         }
-        control={(key, description) =>
-          role?.editable.includes(key) ? (
-            <input
-              type="checkbox"
-              className="size-5 accent-primary"
-              aria-label={description}
-              data-permission={key}
-              disabled={save.isPending}
-              checked={selected.includes(key)}
-              onChange={(e) => {
-                save.reset();
-                setDraft(e.target.checked ? [...selected, key] : selected.filter((k) => k !== key));
-              }}
-            />
-          ) : null
+        control={
+          !role
+            ? undefined
+            : (key, description) =>
+                role.editable.includes(key) ? (
+                  <input
+                    type="checkbox"
+                    className="size-5 accent-primary"
+                    aria-label={description}
+                    data-permission={key}
+                    disabled={save.isPending}
+                    checked={selected.includes(key)}
+                    onChange={(e) => {
+                      save.reset();
+                      setDraft(
+                        e.target.checked ? [...selected, key] : selected.filter((k) => k !== key),
+                      );
+                    }}
+                  />
+                ) : undefined
         }
       />
     </div>

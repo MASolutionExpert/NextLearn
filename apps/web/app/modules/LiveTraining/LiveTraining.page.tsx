@@ -1,12 +1,13 @@
-import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import {
   LIVE_TRAINING_DELIVERY_TYPES,
   LIVE_TRAINING_PARTICIPANT_ROLES,
   LIVE_TRAINING_SESSION_STATUSES,
 } from "@repo/shared";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 
+import { ApiClient } from "~/api/api-client";
 import { useDeleteLiveTraining } from "~/api/mutations/live-training/useDeleteLiveTraining";
 import { useEndLiveTrainingSession } from "~/api/mutations/live-training/useEndLiveTrainingSession";
 import { useJoinLiveTrainingSession } from "~/api/mutations/live-training/useJoinLiveTrainingSession";
@@ -19,14 +20,12 @@ import { useLiveKitConfigured } from "~/api/queries/useLiveKitConfigured";
 import { usePublicGlobalSettingsSuspense } from "~/api/queries/usePublicGlobalSettingsSuspense";
 import { acquireSocket, releaseSocket } from "~/api/socket";
 import { invalidateLiveTrainingData } from "~/api/utils/invalidateLiveTrainingData";
-import { ApiClient } from "~/api/api-client";
 import { PageWrapper } from "~/components/PageWrapper";
 import { Skeleton } from "~/components/ui/skeleton";
 import { useToast } from "~/components/ui/use-toast";
 import { RequireAuthenticatedUser } from "~/Guards/RequireAuthenticatedUser";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 import { LiveTrainingDeleteDialog } from "~/modules/LiveTraining/components/LiveTrainingDeleteDialog";
-import { LiveTrainingRoom } from "~/modules/LiveTraining/components/LiveTrainingMeeting/LiveTrainingRoom";
 import { LiveTrainingSessionStage } from "~/modules/LiveTraining/components/LiveTrainingSessionStage";
 import { LiveTrainingWorkspace } from "~/modules/LiveTraining/components/LiveTrainingWorkspace";
 import { canReadLiveTrainingPage } from "~/modules/LiveTraining/utils/liveTrainingAccess";
@@ -423,15 +422,27 @@ function LiveTrainingContent({ id }: { id: string }) {
         </div>
       )}
       {meetingCredentials && liveTraining && visibleActions && (
-        <LiveTrainingRoom
-          credentials={meetingCredentials}
-          liveTraining={liveTraining}
-          canViewAllMaterials={visibleActions.canViewAllMaterials}
-          isFinishingSession={isFinishingSession}
-          onFinishSession={handleFinishSession}
-          onLeave={handleLeaveSession}
-        />
+        <Suspense
+          fallback={
+            <div role="status" aria-busy="true" className="min-h-24 animate-pulse bg-neutral-100" />
+          }
+        >
+          <LiveTrainingRoom
+            credentials={meetingCredentials}
+            liveTraining={liveTraining}
+            canViewAllMaterials={visibleActions.canViewAllMaterials}
+            isFinishingSession={isFinishingSession}
+            onFinishSession={handleFinishSession}
+            onLeave={handleLeaveSession}
+          />
+        </Suspense>
       )}
     </PageWrapper>
   );
 }
+
+const LiveTrainingRoom = lazy(() =>
+  import("~/modules/LiveTraining/components/LiveTrainingMeeting/LiveTrainingRoom").then((m) => ({
+    default: m.LiveTrainingRoom,
+  })),
+);

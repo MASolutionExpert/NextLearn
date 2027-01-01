@@ -1,10 +1,10 @@
-import { useLocation, useNavigate } from "react-router";
 import { isAxiosError } from "axios";
 import { Maximize2, Minus, X } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router";
 import { useStore } from "zustand";
 
 import { useAssistantThread } from "~/api/queries/assistant/useAssistantThread";
@@ -15,7 +15,6 @@ import { AI_COURSE_CREATION_PATH } from "~/modules/Admin/AddCourse/utils/addCour
 import { openCreatorDrawers } from "~/modules/CourseAuthoring/authoringSessionVisibility";
 
 import { readAssistantSessionValue, writeAssistantSessionValue } from "./assistantSessionStorage";
-import { AssistantConversation } from "./components/AssistantConversation";
 import { BUBBLE_SIZE, useAssistantBubbleDrag } from "./useAssistantBubbleDrag";
 import {
   ASSISTANT_SESSION_CHANGED,
@@ -203,13 +202,23 @@ function ScopedAssistantDock({ sessionKey }: { sessionKey: string }) {
               <Minus className="size-4" />
             </Button>
           </header>
-          <AssistantConversation
-            key={selection}
-            threadId={selection}
-            compact
-            initialDraft={draft}
-            onDraftChange={setDraft}
-          />
+          <Suspense
+            fallback={
+              <div
+                role="status"
+                aria-busy="true"
+                className="min-h-24 animate-pulse bg-neutral-100"
+              />
+            }
+          >
+            <AssistantConversation
+              key={selection}
+              threadId={selection}
+              compact
+              initialDraft={draft}
+              onDraftChange={setDraft}
+            />
+          </Suspense>
         </section>
       )}
       <motion.button
@@ -265,3 +274,7 @@ function ScopedAssistantDock({ sessionKey }: { sessionKey: string }) {
     document.body,
   );
 }
+
+const AssistantConversation = lazy(() =>
+  import("./components/AssistantConversation").then((m) => ({ default: m.AssistantConversation })),
+);

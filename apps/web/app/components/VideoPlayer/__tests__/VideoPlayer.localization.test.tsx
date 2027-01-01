@@ -20,17 +20,17 @@ afterEach(async () => {
 describe("VideoPlayer localization with a real Video.js player", () => {
   it("names sliders and the player region in the UI language on first render", async () => {
     await act(async () => {
-      await i18next.changeLanguage("pl");
+      await i18next.changeLanguage("fa");
     });
 
     renderWith({ withQuery: true }).render(
       <VideoPlayer provider={VIDEO_EMBED_PROVIDERS.SELF} url="https://example.com/video.mp4" />,
     );
 
-    expect(await screen.findByRole("slider", { name: "Pasek postępu" })).toBeInTheDocument();
-    expect(screen.getByRole("slider", { name: "Poziom głośności" })).toBeInTheDocument();
+    expect(await screen.findByRole("slider", { name: "نوار پیشرفت" })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "سطح صدا" })).toBeInTheDocument();
     await waitFor(() =>
-      expect(document.querySelector(".video-js")).toHaveAttribute("aria-label", "Odtwarzacz wideo"),
+      expect(document.querySelector(".video-js")).toHaveAttribute("aria-label", "پخش‌کنندهٔ ویدیو"),
     );
   });
 });

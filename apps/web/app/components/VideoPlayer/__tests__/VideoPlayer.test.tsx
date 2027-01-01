@@ -177,12 +177,12 @@ describe("VideoPlayer language", () => {
 
   it("names the player and its controls in the current UI language", async () => {
     await act(async () => {
-      await i18next.changeLanguage("pl");
+      await i18next.changeLanguage("fa");
     });
     await renderPlayer();
 
-    expect(screen.getByRole("button", { name: "Odtwarzacz wideo" })).toBeInTheDocument();
-    expect(player.language).toHaveBeenLastCalledWith("pl");
+    expect(screen.getByRole("button", { name: "پخش کننده ویدئو" })).toBeInTheDocument();
+    expect(player.language).toHaveBeenLastCalledWith("fa");
   });
 
   it("switches the controls language when the UI language changes", async () => {
@@ -190,10 +190,10 @@ describe("VideoPlayer language", () => {
     expect(player.language).toHaveBeenLastCalledWith("en");
 
     await act(async () => {
-      await i18next.changeLanguage("pl");
+      await i18next.changeLanguage("fa");
     });
 
-    expect(player.language).toHaveBeenLastCalledWith("pl");
+    expect(player.language).toHaveBeenLastCalledWith("fa");
   });
 });
 

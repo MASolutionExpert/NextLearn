@@ -9,8 +9,11 @@ export const REPORT_OPTIONS_QUERY_KEY = ["reports", "options"];
 export function useReportOptions(language: SupportedLanguages, search: string) {
   return useQuery({
     queryKey: [...REPORT_OPTIONS_QUERY_KEY, language, search],
-    queryFn: async () => {
-      const response = await ApiClient.api.reportControllerGetReportOptions({ language, search });
+    queryFn: async ({ signal }) => {
+      const response = await ApiClient.api.reportControllerGetReportOptions(
+        { language, search },
+        { signal },
+      );
       return response.data.data;
     },
   });

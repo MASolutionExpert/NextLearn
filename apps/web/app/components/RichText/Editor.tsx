@@ -107,8 +107,11 @@ const Editor = ({
 }: EditorProps) => {
   const { t } = useTranslation();
   const mediaPolicy = useRichTextContentPolicy();
-  const sanitizedContent = sanitizeRichText(content ?? "");
-  const safeContent = mediaPolicy ? mediaPolicy(sanitizedContent) : sanitizedContent;
+  const sanitizedContent = useMemo(() => sanitizeRichText(content ?? ""), [content]);
+  const safeContent = useMemo(
+    () => (mediaPolicy ? mediaPolicy(sanitizedContent) : sanitizedContent),
+    [mediaPolicy, sanitizedContent],
+  );
   const editorRef = useRef<TiptapEditor | null>(null);
   const lastEmittedContentRef = useRef(content ?? "");
   const [pendingDrop, setPendingDrop] = useState<{ files: File[]; position: number } | null>(null);
@@ -253,8 +256,8 @@ const Editor = ({
     if (
       editor &&
       content !== undefined &&
-      content !== editor.getHTML() &&
-      content !== lastEmittedContentRef.current
+      content !== lastEmittedContentRef.current &&
+      content !== editor.getHTML()
     ) {
       editor.commands.setContent(safeContent || "", { emitUpdate: false });
       lastEmittedContentRef.current = content || "";

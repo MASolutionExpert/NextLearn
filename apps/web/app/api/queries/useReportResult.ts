@@ -11,8 +11,8 @@ export function useReportResult(query: ReportsQuery, enabled = true) {
     queryKey: [...REPORT_RESULT_QUERY_KEY, query],
     enabled,
     placeholderData: keepPreviousData,
-    queryFn: async () => {
-      const response = await ApiClient.api.reportControllerRunReport(query);
+    queryFn: async ({ signal }) => {
+      const response = await ApiClient.api.reportControllerRunReport(query, { signal });
       return response.data.data;
     },
   });

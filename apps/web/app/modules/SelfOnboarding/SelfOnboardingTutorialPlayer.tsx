@@ -1,9 +1,8 @@
 import { VIDEO_EMBED_PROVIDERS } from "@repo/shared";
 import { Check, Clock3, ListVideo, Play } from "lucide-react";
-import { useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { VideoPlayer } from "~/components/VideoPlayer/VideoPlayer";
 import { cn } from "~/lib/utils";
 
 import { formatHelpdeskTime, helpdeskDomainLabel } from "./self-onboarding.helpers";
@@ -42,16 +41,26 @@ export function HelpdeskTutorialPlayer({ tutorial, startMs, showChapterTimeline 
       <div className="grid min-w-0 md:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0 bg-neutral-950">
           <div className="relative aspect-video w-full">
-            <VideoPlayer
-              url={tutorial.videoUrl}
-              poster={tutorial.posterUrl}
-              provider={VIDEO_EMBED_PROVIDERS.BUNNY}
-              fill
-              autoPlay={false}
-              seekTo={seek.seconds}
-              seekRequestId={seek.id}
-              onTimeUpdate={reportTime}
-            />
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  aria-busy="true"
+                  className="min-h-24 animate-pulse bg-neutral-100"
+                />
+              }
+            >
+              <VideoPlayer
+                url={tutorial.videoUrl}
+                poster={tutorial.posterUrl}
+                provider={VIDEO_EMBED_PROVIDERS.BUNNY}
+                fill
+                autoPlay={false}
+                seekTo={seek.seconds}
+                seekRequestId={seek.id}
+                onTimeUpdate={reportTime}
+              />
+            </Suspense>
           </div>
           {showChapterTimeline && (
             <>
@@ -135,3 +144,7 @@ export function HelpdeskTutorialPlayer({ tutorial, startMs, showChapterTimeline 
     </>
   );
 }
+
+const VideoPlayer = lazy(() =>
+  import("~/components/VideoPlayer/VideoPlayer").then((m) => ({ default: m.VideoPlayer })),
+);

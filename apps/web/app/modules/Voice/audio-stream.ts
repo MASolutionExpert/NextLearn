@@ -1,5 +1,5 @@
 import { VOICE_ENDPOINTING_MODE, VOICE_SOCKET_EVENT } from "@repo/shared";
-import { MicVAD } from "@ricky0123/vad-web";
+
 
 import { acquireSocket, releaseSocket } from "~/api/socket";
 
@@ -27,6 +27,7 @@ import type {
   StreamInitPayload,
   VoiceEndpointingMode,
 } from "@repo/shared";
+import type { MicVAD } from "@ricky0123/vad-web";
 import type { Socket } from "socket.io-client";
 
 export type SocketEmitSpec = {
@@ -218,7 +219,9 @@ export class RealtimePCMStreamerWorklet {
       if (this.endpointingMode === VOICE_ENDPOINTING_MODE.PROVIDER) {
         await this.startContinuousCapture();
       } else {
+        const generation = this.captureGeneration;
         await this.ensureMicVad();
+        if (!this.isCaptureGenerationActive(generation)) return;
         await this.micVad?.start();
       }
     } catch (error) {
@@ -254,7 +257,9 @@ export class RealtimePCMStreamerWorklet {
     }
 
     const captureGeneration = this.captureGeneration;
-    this.micVad = await MicVAD.new({
+    const { MicVAD } = await import("@ricky0123/vad-web");
+    if (!this.isCaptureGenerationActive(captureGeneration)) return;
+    const vad = await MicVAD.new({
       model: "v5",
       startOnLoad: false,
       submitUserSpeechOnPause: true,
@@ -423,6 +428,11 @@ export class RealtimePCMStreamerWorklet {
         this.vadEndDeferral = createVadEndDeferralState();
       },
     });
+    if (!this.isCaptureGenerationActive(captureGeneration)) {
+      await vad.destroy();
+      return;
+    }
+    this.micVad = vad;
   }
 
   async stop<TStopContext>(context?: TStopContext): Promise<unknown | null> {

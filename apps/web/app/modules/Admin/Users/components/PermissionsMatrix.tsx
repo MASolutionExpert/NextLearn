@@ -1,5 +1,5 @@
-import { Check, Minus } from "lucide-react";
-import { Fragment, useMemo } from "react";
+import { Check, ChevronDown, Minus } from "lucide-react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Badge } from "~/components/ui/badge";
@@ -29,6 +29,7 @@ export const PermissionsMatrix = ({
   formatPermissionDescription,
   formatGroupLabel,
 }: PermissionsMatrixProps) => {
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const { t } = useTranslation();
 
   const rows = useMemo(
@@ -91,46 +92,69 @@ export const PermissionsMatrix = ({
             </tr>
           </thead>
           <tbody className="[&_tr:last-child]:border-0">
-            {groupedRows.map((group) => (
-              <Fragment key={group.group}>
-                <tr className="border-b bg-neutral-300/90 transition-colors hover:bg-neutral-300/90">
-                  <td
-                    colSpan={roles.length + 1}
-                    className="border-y border-neutral-400 p-4 py-2 align-middle text-xs font-semibold uppercase tracking-wide text-neutral-800"
-                  >
-                    {getGroupLabel(group.group)}
-                  </td>
-                </tr>
-                {group.items.map((row) => (
-                  <tr
-                    key={row.permission}
-                    className="border-b bg-background transition-colors hover:bg-neutral-50/60"
-                  >
-                    <td className="p-4 align-middle font-medium text-neutral-800">
-                      <p className="text-sm font-normal text-neutral-700">
-                        {getPermissionDescription(row.permission)}
-                      </p>
-                    </td>
-                    {roles.map((role) => {
-                      const granted = row.grants[role.slug];
-                      return (
-                        <td
-                          key={`${row.permission}-${role.slug}`}
-                          className="p-4 text-center align-middle"
+            {groupedRows.map((group, index) => {
+              const open = !!control || (expanded[group.group] ?? index === 0);
+              return (
+                <Fragment key={group.group}>
+                  <tr className="border-b bg-neutral-300/90 transition-colors hover:bg-neutral-300/90">
+                    <td
+                      colSpan={roles.length + 1}
+                      className="border-y border-neutral-400 p-4 py-2 align-middle text-xs font-semibold uppercase tracking-wide text-neutral-800"
+                    >
+                      {control ? (
+                        getGroupLabel(group.group)
+                      ) : (
+                        <button
+                          type="button"
+                          className="flex w-full items-center gap-2 text-start"
+                          data-permission-group={group.group}
+                          aria-expanded={open}
+                          onClick={() => setExpanded((prev) => ({ ...prev, [group.group]: !open }))}
                         >
-                          {control?.(row.permission, getPermissionDescription(row.permission)) ??
-                            (granted ? (
-                              <Check className="mx-auto size-4 text-primary-700" />
-                            ) : (
-                              <Minus className="mx-auto size-4 text-neutral-500" />
-                            ))}
-                        </td>
-                      );
-                    })}
+                          <ChevronDown
+                            aria-hidden
+                            className={open ? "size-4" : "size-4 -rotate-90 rtl:rotate-90"}
+                          />
+                          {getGroupLabel(group.group)} ({group.items.length})
+                        </button>
+                      )}
+                    </td>
                   </tr>
-                ))}
-              </Fragment>
-            ))}
+                  {open &&
+                    group.items.map((row) => (
+                      <tr
+                        key={row.permission}
+                        className="border-b bg-background transition-colors hover:bg-neutral-50/60"
+                      >
+                        <td className="p-4 align-middle font-medium text-neutral-800">
+                          <p className="text-sm font-normal text-neutral-700">
+                            {getPermissionDescription(row.permission)}
+                          </p>
+                        </td>
+                        {roles.map((role) => {
+                          const granted = row.grants[role.slug];
+                          return (
+                            <td
+                              key={`${row.permission}-${role.slug}`}
+                              className="p-4 text-center align-middle"
+                            >
+                              {control?.(
+                                row.permission,
+                                getPermissionDescription(row.permission),
+                              ) ??
+                                (granted ? (
+                                  <Check className="mx-auto size-4 text-primary-700" />
+                                ) : (
+                                  <Minus className="mx-auto size-4 text-neutral-500" />
+                                ))}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>

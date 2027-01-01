@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWith } from "~/utils/testUtils";
@@ -48,11 +48,11 @@ describe("Video", () => {
 
     await user.keyboard(key);
 
-    expect(screen.getByTestId("video-player")).toBeInTheDocument();
-    expect(videoPlayerMock).toHaveBeenLastCalledWith(
-      expect.objectContaining({ autoPlay: true, focusOnMount: true }),
-      expect.anything(),
-    );
+    expect(await screen.findByTestId("video-player")).toBeInTheDocument();
+    expect(videoPlayerMock.mock.calls.at(-1)?.[0]).toMatchObject({
+      autoPlay: true,
+      focusOnMount: true,
+    });
   });
 
   it("disables the play button when there is no video source", () => {

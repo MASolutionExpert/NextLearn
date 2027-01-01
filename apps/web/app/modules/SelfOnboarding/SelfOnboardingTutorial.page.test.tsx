@@ -1,7 +1,7 @@
-import { createRoutesStub } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
+import { createRoutesStub } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
@@ -44,7 +44,7 @@ describe("Helpdesk tutorial deep links", () => {
   it("resolves the stable chapter ID into the server-provided timestamp", async () => {
     setup("review");
     expect(await screen.findByRole("heading", { name: "Publish a course" })).toBeInTheDocument();
-    expect(screen.getByTestId("helpdesk-player")).toHaveAttribute("data-seek", "12.345");
+    expect(await screen.findByTestId("helpdesk-player")).toHaveAttribute("data-seek", "12.345");
   });
   it("handles a missing chapter honestly without inventing a seek position", async () => {
     setup("removed-chapter");
@@ -53,6 +53,6 @@ describe("Helpdesk tutorial deep links", () => {
         "This chapter is no longer available. Showing the video from the beginning.",
       ),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("helpdesk-player")).toHaveAttribute("data-seek", "0");
+    expect(await screen.findByTestId("helpdesk-player")).toHaveAttribute("data-seek", "0");
   });
 });

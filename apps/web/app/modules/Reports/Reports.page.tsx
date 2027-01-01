@@ -1,7 +1,7 @@
-import { useSearchParams } from "react-router";
 import { DEFAULT_REPORT_SORT, PERMISSIONS } from "@repo/shared";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 
 import { useReportOptions } from "~/api/queries/useReportOptions";
 import { useReportResult } from "~/api/queries/useReportResult";
@@ -54,8 +54,8 @@ export default function ReportsPage() {
   const { t } = useTranslation();
   const language = useLanguageStore((state) => state.language);
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialConfiguration = parseReportConfiguration(
-    searchParams.get(REPORT_CONFIGURATION_SEARCH_PARAM),
+  const [initialConfiguration] = useState(() =>
+    parseReportConfiguration(searchParams.get(REPORT_CONFIGURATION_SEARCH_PARAM)),
   );
   const [draft, setDraft] = useState<ReportConfiguration>(
     () => initialConfiguration ?? DEFAULT_REPORT_CONFIGURATION,

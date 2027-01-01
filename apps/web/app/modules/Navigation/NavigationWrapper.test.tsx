@@ -20,6 +20,10 @@ const state = vi.hoisted(() => ({
   renderedPaths: [] as string[],
 }));
 vi.mock("~/api/queries", () => ({ useCurrentUser: () => ({ data: state.user }) }));
+vi.mock("~/api/queries/useCurrentUser", () => ({ useCurrentUser: () => ({ data: state.user }) }));
+vi.mock("~/api/queries/useGlobalSettings", () => ({
+  useGlobalSettings: () => ({ data: { assistantWidgetEnabled: true } }),
+}));
 vi.mock("~/api/queries/useCurrentUserSessionSuspense", () => ({
   useCurrentUserSessionSuspense: () => ({ data: state.user }),
 }));
@@ -89,9 +93,9 @@ beforeEach(() => {
   state.renderedPaths = [];
 });
 describe("Assistant shared application host", () => {
-  it("keeps a single dock mounted across content, user, admin and lesson pages", () => {
+  it("keeps a single dock mounted across content, user, admin and lesson pages", async () => {
     renderLayout();
-    const dock = screen.getByTestId("persistent-dock");
+    const dock = await screen.findByTestId("persistent-dock");
     for (const path of [
       "/settings",
       "/admin/users",
@@ -111,11 +115,11 @@ describe("Assistant shared application host", () => {
     expect(screen.queryByText("Page content: /admin/users")).not.toBeInTheDocument();
     expect(screen.getByText("Page content: /")).toBeVisible();
   });
-  it("keeps the sidebar mounted while a page suspends", () => {
+  it("keeps the sidebar mounted while a page suspends", async () => {
     renderLayout("/course/course-id");
     expect(screen.getByRole("navigation")).toBeVisible();
     expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
-    expect(screen.getByTestId("persistent-dock")).toBeVisible();
+    expect(await screen.findByTestId("persistent-dock")).toBeVisible();
   });
   it("does not mount a dock for anonymous visitors", () => {
     state.user = null;

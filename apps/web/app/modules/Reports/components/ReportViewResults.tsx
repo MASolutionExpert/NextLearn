@@ -1,11 +1,9 @@
+import { lazy, Suspense, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
 
 import { ACTIVITY_SUBJECTS } from "../constants/courseActivity.constants";
 
-import { ReportActivityTrendChart } from "./ReportActivityTrendChart";
-import { ReportBreakdownChart } from "./ReportBreakdownChart";
-import { ReportCourseActivity } from "./ReportCourseActivity";
 import { ReportCourseResultsTable } from "./ReportCourseResultsTable";
 import { ReportLearningFunnel } from "./ReportLearningFunnel";
 import { ReportHeadlineMetrics, ReportOutcomeMetrics } from "./ReportMetrics";
@@ -14,7 +12,6 @@ import { ReportPathCards } from "./ReportPathCards";
 import type { ReportBreakdownItem } from "../types/reportCharts.types";
 import type { ReportActivityPeriod, ReportResult } from "../types/reports-api.types";
 import type { ReportView } from "../types/reports.types";
-import type { ReactNode } from "react";
 
 type ReportViewResultsProps = {
   view: ReportView;
@@ -61,11 +58,21 @@ export function ReportViewResults({
           <>
             <ReportHeadlineMetrics metrics={result.metrics} />
             <div className="grid gap-4 lg:grid-cols-3">
-              <ReportBreakdownChart
-                className="min-w-0 lg:col-span-2"
-                breakdowns={result.breakdowns}
-                kinds={["courses", "groups"]}
-              />
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    aria-busy="true"
+                    className="min-h-24 animate-pulse bg-neutral-100"
+                  />
+                }
+              >
+                <ReportBreakdownChart
+                  className="min-w-0 lg:col-span-2"
+                  breakdowns={result.breakdowns}
+                  kinds={["courses", "groups"]}
+                />
+              </Suspense>
               <ReportOutcomeMetrics
                 metrics={result.metrics}
                 aiMentorConversations={insights?.aiMentorConversations}
@@ -73,7 +80,17 @@ export function ReportViewResults({
             </div>
             {insights && (
               <div className="grid gap-4 lg:grid-cols-2">
-                <ReportActivityTrendChart trend={insights.activityTrend} />
+                <Suspense
+                  fallback={
+                    <div
+                      role="status"
+                      aria-busy="true"
+                      className="min-h-24 animate-pulse bg-neutral-100"
+                    />
+                  }
+                >
+                  <ReportActivityTrendChart trend={insights.activityTrend} />
+                </Suspense>
                 <ReportLearningFunnel funnel={insights.funnel} />
               </div>
             )}
@@ -83,22 +100,42 @@ export function ReportViewResults({
         .with("developmentPaths", () => (
           <>
             <ReportPathCards paths={result.breakdowns.paths} onPathSelect={onPathSelect} />
-            <ReportCourseActivity
-              {...activityProps}
-              subject={ACTIVITY_SUBJECTS.PATH}
-              data={isPlaceholderData ? undefined : result.pathActivity}
-            />
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  aria-busy="true"
+                  className="min-h-24 animate-pulse bg-neutral-100"
+                />
+              }
+            >
+              <ReportCourseActivity
+                {...activityProps}
+                subject={ACTIVITY_SUBJECTS.PATH}
+                data={isPlaceholderData ? undefined : result.pathActivity}
+              />
+            </Suspense>
             {hasSubject && renderRecordsTable(t("reports.results.tableTitle"))}
           </>
         ))
         .with("course", () => (
           <>
             <ReportCourseResultsTable courses={result.breakdowns.courses} isFetching={isFetching} />
-            <ReportCourseActivity
-              {...activityProps}
-              subject={ACTIVITY_SUBJECTS.COURSE}
-              data={isPlaceholderData ? undefined : result.courseActivity}
-            />
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  aria-busy="true"
+                  className="min-h-24 animate-pulse bg-neutral-100"
+                />
+              }
+            >
+              <ReportCourseActivity
+                {...activityProps}
+                subject={ACTIVITY_SUBJECTS.COURSE}
+                data={isPlaceholderData ? undefined : result.courseActivity}
+              />
+            </Suspense>
             {hasSubject && renderRecordsTable(t("reports.results.tableTitle"))}
           </>
         ))
@@ -107,3 +144,15 @@ export function ReportViewResults({
     </div>
   );
 }
+
+const ReportActivityTrendChart = lazy(() =>
+  import("./ReportActivityTrendChart").then((m) => ({ default: m.ReportActivityTrendChart })),
+);
+
+const ReportBreakdownChart = lazy(() =>
+  import("./ReportBreakdownChart").then((m) => ({ default: m.ReportBreakdownChart })),
+);
+
+const ReportCourseActivity = lazy(() =>
+  import("./ReportCourseActivity").then((m) => ({ default: m.ReportCourseActivity })),
+);

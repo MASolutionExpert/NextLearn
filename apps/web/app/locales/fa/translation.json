@@ -3032,11 +3032,11 @@
         "import": "حساب‌های تکراری و ردیف‌های دارای گروه ناشناس ثبت نمی‌شوند. فقط از نقش‌های مجاز استفاده کنید."
       },
       "sampleFile": {
-        "filename": "User-import-sample.cs",
+        "filename": "نمونه-ورود-کاربران.csv",
         "row": {
           "firstName": "نمونه",
           "lastName": "دانشجو",
-          "email": "نمونه: Student@example.com",
+          "email": "student@example.com",
           "groupOne": "گروه 1",
           "groupTwo": "گروه2"
         }

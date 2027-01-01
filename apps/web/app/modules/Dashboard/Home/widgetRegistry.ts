@@ -17,7 +17,7 @@ import { DASHBOARD_WIDGET_DATA_SCOPES, type DashboardWidgetModule } from "./type
 import { WidgetAdminDeadlineRisks } from "./widgets/admin-deadline-risks";
 import { WidgetAdminTrainingCompletion } from "./widgets/admin-training-completion";
 import { WidgetEventCalendar } from "./widgets/event-calendar";
-import { WidgetStudentAiMentorPractice } from "./widgets/student-ai-mentor-practice";
+import { WidgetStudentAiMentorPractice } from "./widgets/LazyStudentAiMentorPractice";
 import { WidgetStudentCertificates } from "./widgets/student-certificates";
 import { WidgetStudentContinueLearning } from "./widgets/student-continue-learning";
 import { WidgetStudentCourseCompletion } from "./widgets/student-course-completion";

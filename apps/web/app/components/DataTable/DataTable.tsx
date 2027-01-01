@@ -106,6 +106,11 @@ export function DataTable<TData>({
                 return (
                   <TableCell
                     key={cell.id}
+                    style={
+                      rows.length > 60 && !isSelectCell
+                        ? { contentVisibility: "auto", containIntrinsicBlockSize: "auto 32px" }
+                        : undefined
+                    }
                     className={cn("py-2 [overflow-wrap:anywhere] [&_img]:max-w-full", {
                       "size-12": isSelectCell,
                     })}
