@@ -47,7 +47,8 @@ export async function truncateAllTables(
   // Drizzle's lookup keys include the schema. Quote each identifier independently.
   const schema = connection._.schema;
   if (!schema) throw new Error("Missing test database schema");
-  const tableNames = Object.values(schema)
+  const tables: { dbName: string; schema?: string }[] = Object.values(schema);
+  const tableNames = tables
     .filter(({ dbName }) => dbName !== "tenants")
     .map(
       ({ schema, dbName }) => sql`${sql.identifier(schema ?? "public")}.${sql.identifier(dbName)}`,
