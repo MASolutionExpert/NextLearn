@@ -7,7 +7,11 @@ export function FormValidationError({ message, testId }: FormValidationErrorProp
   if (!message) return null;
 
   return (
-    <div className="text-sm text-red-500" data-testid={testId}>
+    <div
+      role="alert"
+      className="min-w-0 text-sm text-error-600 [overflow-wrap:anywhere]"
+      data-testid={testId}
+    >
       {message}
     </div>
   );

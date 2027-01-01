@@ -2,6 +2,8 @@ import { addDays, eachDayOfInterval, isSameDay, startOfDay } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useRef, useLayoutEffect } from "react";
 import { dateMatchModifiers } from "react-day-picker";
+import { useTranslation } from "react-i18next";
+
 import { cn } from "~/lib/utils";
 import {
   faDate,
@@ -13,6 +15,7 @@ import {
   solarMonth,
   solarGrid,
 } from "~/utils/persianCalendar";
+
 import type { DayPickerProps, Matcher } from "react-day-picker";
 
 const months = [
@@ -32,13 +35,20 @@ const months = [
 const matches = (date: Date, test?: Matcher | Matcher[]) =>
   test !== undefined && dateMatchModifiers(date, Array.isArray(test) ? test : [test]);
 
-export function PersianMonth(p: Extract<DayPickerProps, { mode: "single" }> & { getDayTestId?: (day: Date) => string }) {
+export function PersianMonth(
+  p: Extract<DayPickerProps, { mode: "single" }> & { getDayTestId?: (day: Date) => string },
+) {
+  const { t } = useTranslation();
   const today = startOfDay(p.today ?? new Date());
   const min = p.fromDate ?? new Date(p.fromYear ?? 1900, 0, 1);
   const max = p.toDate ?? new Date(p.toYear ?? 2100, 11, 31);
   const [anchor, setAnchor] = useState(p.defaultMonth ?? p.selected ?? today);
   const shown = p.month ?? anchor;
-  const first = solarStart(shown < min ? min : shown > max ? max : shown);
+  const bound = (date: Date) => {
+    if (date < min) return min;
+    return date > max ? max : date;
+  };
+  const first = solarStart(bound(shown));
   const { year, month } = solarParts(first);
   const next = solarNext(first);
   const days = eachDayOfInterval(solarGrid(first));
@@ -46,7 +56,7 @@ export function PersianMonth(p: Extract<DayPickerProps, { mode: "single" }> & { 
   const upper = solarParts(max).year;
   const blocked = (d: Date) => d < min || d > max || matches(d, p.disabled);
   const go = (d: Date) => {
-    const bounded = d < min ? min : d > max ? max : d;
+    const bounded = bound(d);
     setAnchor(bounded);
     p.onMonthChange?.(bounded);
   };
@@ -61,22 +71,28 @@ export function PersianMonth(p: Extract<DayPickerProps, { mode: "single" }> & { 
     }
   });
   const primary =
-    days.find((d) => !blocked(d) && isSameDay(d, p.selected ?? today)) ??
-    days.find((d) => !blocked(d) && d >= first);
+    days.find(
+      (d) =>
+        !blocked(d) &&
+        !matches(d, p.hidden) &&
+        d >= first &&
+        d < next &&
+        isSameDay(d, p.selected ?? today),
+    ) ?? days.find((d) => !blocked(d) && !matches(d, p.hidden) && d >= first && d < next);
   return (
     <div dir="rtl" ref={root} className={cn("mx-auto w-72 max-w-full p-2 text-sm", p.className)}>
       <div className="flex items-center justify-between gap-1">
         <button
           type="button"
-          className="rounded p-1 disabled:opacity-30"
-          aria-label="ماه قبل"
+          className="grid size-9 place-items-center rounded focus-visible:ring-2 disabled:opacity-30"
+          aria-label={t("solarCalendar.previous")}
           disabled={first <= min}
           onClick={() => go(solarPrevious(first))}
         >
           <ChevronRight size={18} />
         </button>
         <select
-          aria-label="ماه"
+          aria-label={t("solarCalendar.month")}
           className="bg-transparent py-1"
           value={month}
           onChange={(e) => go(solarMonth(year, Number(e.target.value)))}
@@ -91,7 +107,7 @@ export function PersianMonth(p: Extract<DayPickerProps, { mode: "single" }> & { 
           })}
         </select>
         <select
-          aria-label="سال"
+          aria-label={t("solarCalendar.year")}
           className="bg-transparent py-1"
           value={year}
           onChange={(e) => go(solarMonth(Number(e.target.value), month))}
@@ -104,8 +120,8 @@ export function PersianMonth(p: Extract<DayPickerProps, { mode: "single" }> & { 
         </select>
         <button
           type="button"
-          className="rounded p-1 disabled:opacity-30"
-          aria-label="ماه بعد"
+          className="grid size-9 place-items-center rounded focus-visible:ring-2 disabled:opacity-30"
+          aria-label={t("solarCalendar.next")}
           disabled={next > max}
           onClick={() => go(next)}
         >
@@ -158,8 +174,18 @@ export function PersianMonth(p: Extract<DayPickerProps, { mode: "single" }> & { 
                 )[e.key];
                 if (!delta) return;
                 e.preventDefault();
-                const dest = addDays(date, delta);
-                if (blocked(dest)) return;
+                let dest = addDays(date, delta);
+                for (
+                  let skipped = 0;
+                  skipped < 31 &&
+                  dest >= min &&
+                  dest <= max &&
+                  (blocked(dest) || matches(dest, p.hidden));
+                  skipped++
+                ) {
+                  dest = addDays(dest, delta);
+                }
+                if (blocked(dest) || matches(dest, p.hidden)) return;
                 if (dest < first || dest >= next) {
                   pending.current = dest;
                   go(dest);

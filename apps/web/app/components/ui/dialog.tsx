@@ -19,7 +19,8 @@ const dialogContentVariants = cva(
   {
     variants: {
       variant: {
-        default: null,
+        default:
+          "max-h-[calc(100dvh-2rem)] grid-cols-[minmax(0,1fr)] overflow-y-auto overscroll-contain",
         mobileDrawer:
           "!bottom-0 !left-0 !right-0 !top-auto max-h-[85dvh] w-full !max-w-none gap-0 overflow-hidden rounded-t-xl border-x-0 border-b-0 p-0 !translate-x-0 !translate-y-0 data-[state=closed]:!slide-out-to-bottom data-[state=open]:!slide-in-from-bottom data-[state=closed]:!slide-out-to-left-0 data-[state=open]:!slide-in-from-left-0 data-[state=closed]:sm:!slide-out-to-top-[48%] data-[state=open]:sm:!slide-in-from-top-[48%] data-[state=closed]:sm:!slide-out-to-left-1/2 data-[state=open]:sm:!slide-in-from-left-1/2 sm:!bottom-auto sm:!left-1/2 sm:!right-auto sm:!top-1/2 sm:max-h-[82vh] sm:rounded-lg sm:border sm:!translate-x-[-50%] sm:!translate-y-[-50%]",
       },
@@ -65,7 +66,7 @@ const DialogContent = React.forwardRef<
       >
         {children}
         {!noCloseButton && (
-          <DialogPrimitive.Close className="absolute end-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+          <DialogPrimitive.Close className="absolute end-3 top-3 grid size-8 place-items-center rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
             <X className="size-4" />
             <span className="sr-only">{t("common.button.close")}</span>
           </DialogPrimitive.Close>
@@ -86,10 +87,7 @@ DialogHeader.displayName = "DialogHeader";
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-x-2 rtl:gap-y-2 rtl:flex-wrap",
-      className,
-    )}
+    className={cn("flex flex-col-reverse sm:flex-row sm:justify-end gap-2 flex-wrap", className)}
     {...props}
   />
 );
@@ -102,7 +100,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-lg font-semibold leading-none tracking-tight rtl:leading-8 rtl:pe-7",
+      "text-lg font-semibold leading-7 tracking-tight rtl:leading-8 pe-7 [overflow-wrap:anywhere]",
       className,
     )}
     {...props}

@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -6,7 +6,8 @@ import { renderWith } from "~/utils/testUtils";
 
 import { DatePicker } from "./DatePicker";
 
-const dayCell = (day: number) => screen.getByRole("gridcell", { name: String(day) });
+const dayCell = (day: number) =>
+  within(screen.getByRole("gridcell", { name: String(day) })).getByRole("button");
 
 describe("DatePicker", () => {
   it("disables days outside the allowed range and returns the picked day", async () => {

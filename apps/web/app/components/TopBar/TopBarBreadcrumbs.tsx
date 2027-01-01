@@ -106,7 +106,7 @@ export const TopBarBreadcrumbs = ({ breadcrumbs }: { breadcrumbs: TopBarBreadcru
                   )}
                 >
                   {parent && <ArrowLeft aria-hidden className="size-4 shrink-0" />}
-                  <span className="truncate">{label}</span>
+                  <bdi className="truncate">{label}</bdi>
                 </Link>
               </BreadcrumbItem>
               <BreadcrumbSeparator
@@ -118,7 +118,7 @@ export const TopBarBreadcrumbs = ({ breadcrumbs }: { breadcrumbs: TopBarBreadcru
           );
         })}
         <BreadcrumbItem className={cn("min-w-0", parents.length && "max-md:sr-only")}>
-          <span aria-current="page" title={title} className="truncate text-primary-700">
+          <span aria-current="page" title={title} dir="auto" className="truncate text-primary-700">
             {title}
           </span>
         </BreadcrumbItem>

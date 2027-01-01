@@ -1,4 +1,10 @@
 {
+  "solarCalendar": {
+    "previous": "ماه قبل",
+    "month": "ماه",
+    "year": "سال",
+    "next": "ماه بعد"
+  },
   "meetings": {
     "courseHosts": "میزبان‌ها",
     "courseOwner": "میزبان اصلی دوره",

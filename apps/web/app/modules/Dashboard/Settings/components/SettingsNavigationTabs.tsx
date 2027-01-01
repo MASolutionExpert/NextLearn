@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useSearchParams } from "react-router";
 import { Building2, SlidersHorizontal, Palette, Plug, ToggleRight, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { match } from "ts-pattern";
 
 import { Card, CardContent } from "~/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/tabs";
+import { TabStrip } from "~/components/ui/TabStrip";
 
 import { SETTINGS_PAGE_HANDLES } from "../../../../../e2e/data/settings/handles";
 import { SETTINGS_TAB_QUERY_PARAM, SETTINGS_TABS } from "../constants";
@@ -75,58 +74,6 @@ export function SettingsNavigationTabs({
 
   const header = <h4 className="h4 text-neutral-950">{t("settings.title")}</h4>;
 
-  const strip = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
-  const rtl = i18n.dir() === "rtl";
-  const activeKey = searchParams.get(SETTINGS_TAB_QUERY_PARAM);
-  const tabCount = allTabs.length;
-  useEffect(() => {
-    const el = strip.current;
-    if (!el) return;
-    const update = () => {
-      const offset = Math.abs(el.scrollLeft);
-      setEdges({ start: offset > 1, end: el.scrollWidth - el.clientWidth - offset > 1 });
-    };
-    const active = el.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
-    if (active) {
-      const bounds = el.getBoundingClientRect(),
-        tab = active.getBoundingClientRect();
-      if (tab.left < bounds.left || tab.right > bounds.right)
-        el.scrollLeft += tab.left - bounds.left + (tab.width - bounds.width) / 2;
-    }
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
-    observer?.observe(el);
-    if (el.firstElementChild) observer?.observe(el.firstElementChild);
-    return () => {
-      observer?.disconnect();
-      el.removeEventListener("scroll", update);
-    };
-  }, [activeKey, tabCount, rtl, i18n.language]);
-  const arrow = (end: boolean) => {
-    const Icon = end !== rtl ? ChevronRight : ChevronLeft;
-    return (
-      <button
-        type="button"
-        aria-label={t(end ? "settings.scrollNext" : "settings.scrollPrevious")}
-        aria-controls="settings-tab-strip"
-        disabled={end ? !edges.end : !edges.start}
-        className="grid size-9 shrink-0 place-items-center rounded-lg border bg-white text-primary-700 disabled:opacity-30"
-        onClick={() => {
-          const el = strip.current;
-          if (el)
-            el.scrollBy({
-              left: (end !== rtl ? 1 : -1) * Math.max(100, el.clientWidth * 0.78),
-              behavior: "smooth",
-            });
-        }}
-      >
-        <Icon className="size-4" aria-hidden />
-      </button>
-    );
-  };
-  const overflow = edges.start || edges.end;
   if (isSupportMode && allTabs.length === 0) {
     return (
       <div className="flex w-full flex-col gap-y-6">
@@ -157,6 +104,7 @@ export function SettingsNavigationTabs({
 
   return (
     <Tabs
+      activationMode="manual"
       dir={i18n.dir()}
       value={activeTab}
       onValueChange={handleTabChange}
@@ -169,18 +117,23 @@ export function SettingsNavigationTabs({
         data-testid={SETTINGS_PAGE_HANDLES.TABS}
         className="flex w-full min-w-0 items-center gap-1 border-b"
       >
-        {overflow && arrow(false)}
-        <div
-          ref={strip}
-          dir={rtl ? "rtl" : "ltr"}
-          id="settings-tab-strip"
-          className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:thin]"
-        >
-          <TabsList className="h-auto w-max min-w-max !max-w-none !overflow-visible justify-start gap-2 rounded-none bg-transparent p-0">
+        <TabStrip name="settings-tab" active={activeTab}>
+          {" "}
+          <TabsList
+            aria-label={t("settings.title")}
+            className="h-auto w-max min-w-max !max-w-none !overflow-visible justify-start gap-2 rounded-none bg-transparent p-0"
+          >
             {allTabs.map(({ value, label, icon: Icon }) => (
               <TabsTrigger
                 key={value}
                 value={value}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={(event) => {
+                  if (event.detail > 0) {
+                    event.currentTarget.focus({ preventScroll: true });
+                    if (activeTab !== value) handleTabChange(value);
+                  }
+                }}
                 data-testid={match(value)
                   .with(SETTINGS_TABS.ENVIRONMENTS, () => "settings-environments-tab")
                   .with(SETTINGS_TABS.ACCOUNT, () => SETTINGS_PAGE_HANDLES.ACCOUNT_TAB)
@@ -205,8 +158,7 @@ export function SettingsNavigationTabs({
               </TabsTrigger>
             ))}
           </TabsList>
-        </div>
-        {overflow && arrow(true)}
+        </TabStrip>
       </div>
 
       {!hideAccountTab && (

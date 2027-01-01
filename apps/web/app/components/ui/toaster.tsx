@@ -30,19 +30,19 @@ export function Toaster() {
             data-variant={props.variant ?? "default"}
             {...props}
           >
-            <div className="flex items-center gap-1">
+            <div className="flex min-w-0 items-center gap-1">
               {match(props.variant)
                 .with("success", () => (
                   <Icon
                     name="InputRoundedMarkerSuccess"
-                    className="mr-2 size-4 text-green-500 shrink-0"
+                    className="me-2 size-4 text-green-500 shrink-0"
                   />
                 ))
                 .with("loading", () => (
-                  <Loader2 className="mr-2 size-4 animate-spin text-blue-500 shrink-0" />
+                  <Loader2 className="me-2 size-4 animate-spin text-blue-500 shrink-0" />
                 ))
                 .otherwise(() => null)}
-              <div className="flex flex-col">
+              <div className="flex min-w-0 flex-col">
                 {title && <ToastTitle data-testid={TOAST_HANDLES.TITLE}>{title}</ToastTitle>}
                 {description && (
                   <ToastDescription data-testid={TOAST_HANDLES.DESCRIPTION}>

@@ -1,4 +1,10 @@
 {
+  "solarCalendar": {
+    "previous": "Previous month",
+    "month": "Month",
+    "year": "Year",
+    "next": "Next month"
+  },
   "meetings": {
     "courseHosts": "Hosts",
     "courseOwner": "Course owner",

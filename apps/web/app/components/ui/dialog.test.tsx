@@ -25,10 +25,10 @@ afterEach(async () => {
 describe("DialogContent", () => {
   it("names the close button in the current language", async () => {
     await act(async () => {
-      await i18next.changeLanguage("pl");
+      await i18next.changeLanguage("fa");
     });
     renderDialog();
-    expect(screen.getByRole("button", { name: "Zamknij" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "بستن" })).toBeInTheDocument();
   });
 
   it("renders no close button with noCloseButton", () => {
