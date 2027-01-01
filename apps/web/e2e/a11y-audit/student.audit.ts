@@ -3,7 +3,6 @@ import { USER_ROLE } from "~/config/userRoles";
 import { ARTICLES_PAGE_HANDLES } from "../data/articles/handles";
 import { COURSE_OVERVIEW_HANDLES, COURSES_PAGE_HANDLES } from "../data/courses/handles";
 import { DASHBOARD_WIDGET_HANDLES } from "../data/dashboard/handles";
-import { FORUM_HANDLES } from "../data/forum/handles";
 import { LEADERBOARD_HANDLES } from "../data/gamification/handles";
 import { LEARNING_HANDLES } from "../data/learning/handles";
 import { LEARNING_PATHS_PAGE_HANDLES } from "../data/learning-paths/handles";
@@ -20,7 +19,6 @@ import { openLessonFromSidebarFlow } from "../flows/learning/open-lesson-from-si
 import { startLearningFlow } from "../flows/learning/start-learning.flow";
 import { submitQuizFlow } from "../flows/learning/submit-quiz.flow";
 import { overrideContentModuleState } from "../utils/content-features";
-import { setForumFeatureState } from "../utils/forum-features";
 import { ensureLeaderboardFeatures } from "../utils/leaderboard-features";
 import {
   createAllRenderedQuestionTypesQuizCourse,
@@ -201,12 +199,6 @@ const STUDENT_COMMUNITY_VIEWS: AuditedView[] = [
     ready: (page) => page.getByTestId(QA_PAGE_HANDLES.PAGE),
   },
   {
-    viewId: "student-forum",
-    viewName: "Forum",
-    path: "/forum",
-    ready: (page) => page.getByTestId(FORUM_HANDLES.PAGE),
-  },
-  {
     viewId: "student-leaderboard",
     viewName: "Leaderboard",
     path: "/leaderboards",
@@ -224,11 +216,6 @@ test("student community and planning pages", async ({
       await overrideContentModuleState(workerTenantApiClient, contentModule, { enabled: true }),
     );
   }
-  const { forumEnabled } = (
-    await workerTenantApiClient.api.settingsControllerGetPublicGlobalSettings()
-  ).data.data;
-  await setForumFeatureState(workerTenantApiClient, { forumEnabled: true });
-  cleanup.add(() => setForumFeatureState(workerTenantApiClient, { forumEnabled }));
   cleanup.add(await overrideLearningPathsEnabled(workerTenantApiClient));
   cleanup.add(
     await ensureLeaderboardFeatures(workerTenantApiClient, {

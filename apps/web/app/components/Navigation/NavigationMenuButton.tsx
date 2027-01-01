@@ -1,4 +1,5 @@
-import { Direction } from "radix-ui";
+import * as Direction from "@radix-ui/react-direction";
+
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
 import { cn } from "~/lib/utils";
 

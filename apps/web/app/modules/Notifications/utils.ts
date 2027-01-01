@@ -36,14 +36,11 @@ export const buildAnnouncementScheduledAt = (date: string, time: string) =>
 const isInAppPath = (path: string) => /^\/(?![/\\])/.test(path);
 
 export const getNotificationHref = (announcement: NotificationAnnouncement) => {
+  if (announcement.sourceType === ANNOUNCEMENT_SOURCE_TYPES.FORUM) return null;
   if (announcement.linkPath && isInAppPath(announcement.linkPath)) return announcement.linkPath;
 
   if (announcement.sourceType === ANNOUNCEMENT_SOURCE_TYPES.COURSE_CHAT && announcement.sourceId) {
     return `/course/${announcement.sourceId}`;
-  }
-
-  if (announcement.sourceType === ANNOUNCEMENT_SOURCE_TYPES.FORUM && announcement.sourceId) {
-    return `/forum/topics/${announcement.sourceId}`;
   }
 
   return null;

@@ -1,5 +1,4 @@
-import { section } from "./returns";
-import { Direction } from "radix-ui";
+import * as Direction from "@radix-ui/react-direction";
 import { NavLink, useLocation } from "react-router";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
@@ -7,6 +6,7 @@ import { cn } from "~/lib/utils";
 
 import { NavigationIcon } from "./NavigationIcon";
 import { navigationItemClassName, navigationItemIconClassName } from "./navigationStyles";
+import { section } from "./returns";
 
 import type { Dispatch, SetStateAction } from "react";
 import type { MenuItemType } from "~/config/navigationConfig";

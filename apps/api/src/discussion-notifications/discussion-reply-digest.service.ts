@@ -20,8 +20,6 @@ import {
   DISCUSSION_REPLY_THREAD_FIELD,
 } from "src/discussion-notifications/discussion-notifications.constants";
 import { DiscussionNotificationsRepository } from "src/discussion-notifications/discussion-notifications.repository";
-import { getForumTopicPath } from "src/forum/forum.constants";
-import { ForumRepository } from "src/forum/forum.repository";
 import { OutboxPublisher } from "src/outbox/outbox.publisher";
 import { SettingsService } from "src/settings/settings.service";
 import { dbAls } from "src/storage/db/db-als.store";
@@ -38,7 +36,6 @@ import type {
 
 type DigestRun = {
   tenantOrigin: string;
-  forumEnabled: boolean;
   courseDiscussionsEnabled: boolean;
   now: Date;
 };
@@ -50,7 +47,6 @@ export class DiscussionReplyDigestService {
   constructor(
     private readonly discussionNotificationsRepository: DiscussionNotificationsRepository,
     private readonly courseChatRepository: CourseChatRepository,
-    private readonly forumRepository: ForumRepository,
     private readonly settingsService: SettingsService,
     private readonly outboxPublisher: OutboxPublisher,
     @Inject("DB") private readonly db: DatabasePg,
@@ -72,7 +68,6 @@ export class DiscussionReplyDigestService {
     ]);
     const run = {
       tenantOrigin,
-      forumEnabled: globalSettings.forumEnabled === true,
       courseDiscussionsEnabled: globalSettings.courseDiscussionsEnabled === true,
       now,
     };
@@ -176,7 +171,7 @@ export class DiscussionReplyDigestService {
       reply_count: replies.length,
       reply_authors: uniq(replies.map(({ authorFullName }) => authorFullName)).join(", "),
       latest_reply: truncate(latestReply.content, { length: DISCUSSION_REPLY_EXCERPT_LENGTH }),
-      discussion_link: `${run.tenantOrigin}${this.getDiscussionPath(thread, digest.threadId)}`,
+      discussion_link: `${run.tenantOrigin}${this.getDiscussionPath(thread)}`,
       [DISCUSSION_REPLY_THREAD_FIELD]: digest.threadId,
     };
 
@@ -205,13 +200,7 @@ export class DiscussionReplyDigestService {
     userId: UUIDType,
     run: DigestRun,
   ): Promise<DiscussionEmailRecipient | null> {
-    if (thread.scope === DISCUSSION_SCOPES.GENERAL) {
-      if (!run.forumEnabled) return null;
-
-      const [forumReader] = await this.forumRepository.findEmailRecipients([userId]);
-
-      return forumReader ?? null;
-    }
+    if (thread.scope === DISCUSSION_SCOPES.GENERAL) return null;
 
     if (!run.courseDiscussionsEnabled || !thread.courseId) return null;
 
@@ -231,9 +220,9 @@ export class DiscussionReplyDigestService {
     return course?.title ?? null;
   }
 
-  private getDiscussionPath(thread: DiscussionDigestThread, threadId: UUIDType) {
+  private getDiscussionPath(thread: DiscussionDigestThread) {
     return thread.courseId
       ? getCourseDiscussionThreadPath(thread.courseId, thread.firstMessageId)
-      : getForumTopicPath(threadId);
+      : "/courses";
   }
 }

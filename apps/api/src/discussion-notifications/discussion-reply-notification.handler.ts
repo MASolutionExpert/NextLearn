@@ -5,35 +5,24 @@ import { getLocalizedUserMentionContentAnnouncement } from "src/course-chat/chat
 import { CourseChatRepository } from "src/course-chat/course-chat.repository";
 import { DiscussionReplyNotificationService } from "src/discussion-notifications/discussion-reply-notification.service";
 import { CourseChatReplyCreatedEvent } from "src/events/course-chat/course-chat-reply-created.event";
-import { ForumReplyCreatedEvent } from "src/events/forum/forum-reply-created.event";
-import { getLocalizedForumMentionContentAnnouncement } from "src/forum/forum-mention.localizations";
-import { ForumRepository } from "src/forum/forum.repository";
 import { OutboxEventsHandler } from "src/outbox/outbox.decorators";
 
 import type { CourseChatReplyCreatedData } from "src/events/course-chat/course-chat-reply-created.event";
-import type { ForumReplyCreatedData } from "src/events/forum/forum-reply-created.event";
 import type { OutboxEventsHandlerOf } from "src/outbox/outbox.types";
 
-type DiscussionReplyCreatedEvent = CourseChatReplyCreatedEvent | ForumReplyCreatedEvent;
 
 @Injectable()
-@OutboxEventsHandler(CourseChatReplyCreatedEvent, ForumReplyCreatedEvent)
+@OutboxEventsHandler(CourseChatReplyCreatedEvent)
 export class DiscussionReplyNotificationHandler
-  implements OutboxEventsHandlerOf<DiscussionReplyCreatedEvent>
+  implements OutboxEventsHandlerOf<CourseChatReplyCreatedEvent>
 {
   constructor(
     private readonly courseChatRepository: CourseChatRepository,
-    private readonly forumRepository: ForumRepository,
     private readonly discussionReplyNotificationService: DiscussionReplyNotificationService,
   ) {}
 
-  async handleOutboxEvent(event: DiscussionReplyCreatedEvent) {
-    if (event instanceof CourseChatReplyCreatedEvent) {
-      await this.notifyAboutCourseReply(event.courseChatReplyCreatedData);
-      return;
-    }
-
-    await this.notifyAboutForumReply(event.forumReplyCreatedData);
+  async handleOutboxEvent(event: CourseChatReplyCreatedEvent) {
+    await this.notifyAboutCourseReply(event.courseChatReplyCreatedData);
   }
 
   private async notifyAboutCourseReply(reply: CourseChatReplyCreatedData) {
@@ -60,27 +49,4 @@ export class DiscussionReplyNotificationHandler
     );
   }
 
-  private async notifyAboutForumReply(reply: ForumReplyCreatedData) {
-    const topicTitle = await this.forumRepository.findTopicTitle(reply.topicId);
-
-    if (!topicTitle) return;
-
-    await this.discussionReplyNotificationService.notifyParticipants(
-      {
-        threadId: reply.topicId,
-        replyId: reply.postId,
-        actorUserId: reply.actorUserId,
-        mentionedUserIds: reply.mentionedUserIds ?? [],
-        content: getLocalizedForumMentionContentAnnouncement(topicTitle),
-        sourceType: ANNOUNCEMENT_SOURCE_TYPES.FORUM,
-        sourceId: reply.topicId,
-        linkPath: null,
-      },
-      async (userIds) => {
-        const forumUsers = await this.forumRepository.findMentionableUsers(userIds);
-
-        return forumUsers.map(({ id }) => id);
-      },
-    );
-  }
 }

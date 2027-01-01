@@ -10,7 +10,6 @@ import { DiscussionReplyDigestService } from "src/discussion-notifications/discu
 import { DiscussionReplyNotificationHandler } from "src/discussion-notifications/discussion-reply-notification.handler";
 import { DiscussionReplyNotificationService } from "src/discussion-notifications/discussion-reply-notification.service";
 import { DiscussionUnsubscribeService } from "src/discussion-notifications/discussion-unsubscribe.service";
-import { ForumModule } from "src/forum/forum.module";
 import { SettingsModule } from "src/settings/settings.module";
 
 @Module({
@@ -18,7 +17,6 @@ import { SettingsModule } from "src/settings/settings.module";
     AnnouncementsModule,
     CourseChatModule,
     DiscussionEmailLinksModule,
-    ForumModule,
     SettingsModule,
   ],
   controllers: [DiscussionNotificationsController],

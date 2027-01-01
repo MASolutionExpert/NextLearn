@@ -99,9 +99,6 @@ export class SettingsService {
     return this.featureSettingsService.updateGlobalCourseDiscussionsEnabled(actor);
   }
 
-  async updateGlobalForumEnabled(actor?: CurrentUserType) {
-    return this.featureSettingsService.updateGlobalForumEnabled(actor);
-  }
 
   async setInterfaceFeature(
     key: "assistantWidgetEnabled" | "mentorAuthoringEnabled" | "helpTutorialsEnabled",

@@ -10,7 +10,6 @@ export const optionalPublicGrants = [
   P.ARTICLE_READ_PUBLIC,
   P.QA_READ_PUBLIC,
   P.CALENDAR_READ,
-  P.FORUM_READ,
   P.ANNOUNCEMENT_READ,
 ];
 const maximum = new Map<string, Set<PermissionKey>>(

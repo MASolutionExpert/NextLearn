@@ -1,4 +1,4 @@
-import { Direction } from "radix-ui";
+import * as Direction from "@radix-ui/react-direction";
 import { useEffect, type ReactNode } from "react";
 
 import i18n from "i18n";

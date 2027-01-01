@@ -21,7 +21,6 @@ export const GLOBAL_SETTING_TOGGLES = [
     settingKey: "courseDiscussionsEnabled",
     initialValue: false,
   },
-  { endpoint: "/api/settings/admin/forum", settingKey: "forumEnabled", initialValue: false },
   {
     endpoint: "/api/settings/admin/live-training",
     settingKey: "liveTrainingEnabled",

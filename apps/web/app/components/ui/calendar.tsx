@@ -1,6 +1,6 @@
+import * as Direction from "@radix-ui/react-direction";
 import { format } from "date-fns";
 import { faIR } from "date-fns/locale";
-import { Direction } from "radix-ui";
 import { createContext, useContext } from "react";
 import { Day, DayButton, DayPicker } from "react-day-picker";
 
@@ -27,7 +27,8 @@ function CalendarButton(props: DayButtonProps) {
 
 function StreakDay(props: DayProps) {
   const { dates } = useContext(CalendarContext);
-  const completed = !props.modifiers.hidden && dates?.includes(format(props.day.date, "yyyy-MM-dd"));
+  const completed =
+    !props.modifiers.hidden && dates?.includes(format(props.day.date, "yyyy-MM-dd"));
   return (
     <Day
       {...props}
@@ -38,7 +39,14 @@ function StreakDay(props: DayProps) {
         completed && props.modifiers.outside && "border-success-200 bg-success-200",
       )}
     >
-      {completed ? <Checkmark className="size-6 text-white" aria-label={format(props.day.date, "yyyy-MM-dd")} /> : props.children}
+      {completed ? (
+        <Checkmark
+          className="size-6 text-white"
+          aria-label={format(props.day.date, "yyyy-MM-dd")}
+        />
+      ) : (
+        props.children
+      )}
     </Day>
   );
 }
@@ -57,7 +65,9 @@ function Calendar({
   getDayTestId,
   ...props
 }: CalendarProps) {
-  const direction = Direction.useDirection(props.dir === "rtl" || props.dir === "ltr" ? props.dir : undefined);
+  const direction = Direction.useDirection(
+    props.dir === "rtl" || props.dir === "ltr" ? props.dir : undefined,
+  );
   if (props.mode === "single" && (direction === "rtl" || props.locale?.code === "fa-IR"))
     return (
       <PersianMonth
@@ -78,13 +88,20 @@ function Calendar({
         className={cn("w-min max-w-[320px] md:w-full", className)}
         classNames={{
           months: "flex flex-col sm:flex-row gap-4",
-          month: cn("relative space-y-4", streak && "rounded-2xl border border-primary-500 px-2.5 pb-4 lg:px-6"),
+          month: cn(
+            "relative space-y-4",
+            streak && "rounded-2xl border border-primary-500 px-2.5 pb-4 lg:px-6",
+          ),
           button_previous: cn(navigation, "start-0"),
           button_next: cn(navigation, "end-0"),
-          month_caption: cn("flex h-10 items-center justify-center", streak && "border-b border-primary-500"),
+          month_caption: cn(
+            "flex h-10 items-center justify-center",
+            streak && "border-b border-primary-500",
+          ),
           caption_label: props.captionLayout === "dropdown" ? "sr-only" : "truncate body-lg-md",
           dropdowns: "flex items-center justify-center gap-mds-8",
-          dropdown: "h-9 cursor-pointer appearance-none rounded-mds-field border border-mds-border-strong bg-mds-bg-field bg-mds-select-chevron bg-[length:16px] bg-[position:right_10px_center] bg-no-repeat ps-mds-12 pe-mds-32 rtl:bg-[position:left_10px_center] text-sm font-semibold text-mds-text focus:ring-1 focus:ring-mds-focus-ring",
+          dropdown:
+            "h-9 cursor-pointer appearance-none rounded-mds-field border border-mds-border-strong bg-mds-bg-field bg-mds-select-chevron bg-[length:16px] bg-[position:right_10px_center] bg-no-repeat ps-mds-12 pe-mds-32 rtl:bg-[position:left_10px_center] text-sm font-semibold text-mds-text focus:ring-1 focus:ring-mds-focus-ring",
           month_grid: "w-full border-collapse",
           weekdays: "flex pb-mds-8",
           weekday: "flex-1 text-center text-xs font-semibold uppercase text-mds-text-muted",
@@ -92,8 +109,12 @@ function Calendar({
           day: streak
             ? "flex size-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 p-0 text-sm"
             : "relative flex flex-1 justify-center p-0 text-center text-sm",
-          day_button: cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-9 rounded-full p-0 font-normal text-mds-text hover:bg-mds-bg-subtle"),
-          selected: "[&>button]:bg-primary-700 [&>button]:text-white [&>button:hover]:bg-primary-600",
+          day_button: cn(
+            buttonVariants({ variant: "ghost", size: "icon" }),
+            "size-9 rounded-full p-0 font-normal text-mds-text hover:bg-mds-bg-subtle",
+          ),
+          selected:
+            "[&>button]:bg-primary-700 [&>button]:text-white [&>button:hover]:bg-primary-600",
           today: "[&:not([aria-selected])>button]:bg-mds-bg-subtle",
           outside: "text-neutral-500 opacity-50",
           disabled: "text-neutral-300 opacity-50",

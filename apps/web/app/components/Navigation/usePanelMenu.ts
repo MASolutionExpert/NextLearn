@@ -1,5 +1,6 @@
 import { PERMISSIONS } from "@repo/shared";
 import { useTranslation } from "react-i18next";
+
 import { useCurrentUser } from "~/api/queries";
 import { useGlobalSettings } from "~/api/queries/useGlobalSettings";
 import { useLearningPaths } from "~/api/queries/useLearningPaths";
@@ -8,6 +9,7 @@ import { getNavigationConfig, mapNavigationItems } from "~/config/navigationConf
 import { usePermissions } from "~/hooks/usePermissions";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
 import { areLeaderboardsEnabled } from "~/modules/Gamification/Leaderboard/leaderboard.utils";
+
 import type { NavigationGroups } from "~/config/navigationConfig";
 export function usePanelMenu(menuItems?: NavigationGroups[]) {
   const { t } = useTranslation();
@@ -53,22 +55,20 @@ export function usePanelMenu(menuItems?: NavigationGroups[]) {
 
   if (!menuItems) {
     menuItems = mapNavigationItems(
-      getNavigationConfig(
-        t,
-        globalSettings?.QAEnabled,
-        globalSettings?.newsEnabled,
-        globalSettings?.articlesEnabled,
-        isStripeConfigured?.enabled,
+      getNavigationConfig(t, {
+        isQAEnabled: globalSettings?.QAEnabled,
+        isNewsEnabled: globalSettings?.newsEnabled,
+        isArticlesEnabled: globalSettings?.articlesEnabled,
+        isStripeConfigured: isStripeConfigured?.enabled,
         isLearningPathsEnabled,
         shouldShowLearningPaths,
-        user?.roleSlugs ?? [],
-        areLeaderboardsEnabled(globalSettings),
-        globalSettings?.gamificationEnabled === true,
-        globalSettings?.forumEnabled === true,
-        Boolean(user?.isManagingTenantAdmin && !user?.isSupportMode),
-        permissions.includes(PERMISSIONS.AI_USE),
-        globalSettings?.liveTrainingEnabled === true,
-      ),
+        roleSlugs: user?.roleSlugs ?? [],
+        isLeaderboardsEnabled: areLeaderboardsEnabled(globalSettings),
+        isGamificationEnabled: globalSettings?.gamificationEnabled === true,
+        canManageTenants: Boolean(user?.isManagingTenantAdmin && !user?.isSupportMode),
+        canUseAi: permissions.includes(PERMISSIONS.AI_USE),
+        liveEnabled: globalSettings?.liveTrainingEnabled === true,
+      }),
     );
   }
 

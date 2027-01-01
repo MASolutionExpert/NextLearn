@@ -1,6 +1,6 @@
 "use client";
 
-import { Direction } from "radix-ui";
+import * as Direction from "@radix-ui/react-direction";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import * as React from "react";
 

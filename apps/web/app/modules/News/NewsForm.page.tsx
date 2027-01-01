@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate, useParams } from "react-router";
 import {
   ALLOWED_LESSON_IMAGE_FILE_TYPES,
   ENTITY_TYPES,
@@ -10,7 +9,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-use";
+import { useLocation, useNavigate, useParams } from "react-router";
 
 import { useInitVideoUpload } from "~/api/mutations/admin/useInitVideoUpload";
 import { useToast } from "~/components/ui/use-toast";
@@ -63,7 +62,7 @@ function NewsFormPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const createdNewsId = location.state?.usr?.createdNewsId as string | undefined;
+  const createdNewsId = location.state?.createdNewsId as string | undefined;
   const id = newsId ?? createdNewsId;
 
   const isEdit = Boolean(newsId);

@@ -207,20 +207,11 @@ describe("getNavigationConfig", () => {
   const t = ((key: string) => key) as TFunction;
 
   const getManageSection = (canManageTenants = false) =>
-    getNavigationConfig(
-      t,
-      false,
-      false,
-      false,
-      true,
-      false,
-      false,
-      [],
-      false,
-      true,
-      false,
+    getNavigationConfig(t, {
+      isStripeConfigured: true,
+      isGamificationEnabled: true,
       canManageTenants,
-    ).find((group) => group.title === "navigationSideBar.manage");
+    }).find((group) => group.title === "navigationSideBar.manage");
 
   it("ends the Manage section with organizations", () => {
     const paths = getManageSection(true)?.items.map((item) => item.path);
@@ -229,18 +220,9 @@ describe("getNavigationConfig", () => {
   });
 
   it("groups quiz grading, gamification and activity logs under Oversight", () => {
-    const oversight = getNavigationConfig(
-      t,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      [],
-      false,
-      true,
-    ).find((group) => group.title === "navigationSideBar.oversight");
+    const oversight = getNavigationConfig(t, { isGamificationEnabled: true }).find(
+      (group) => group.title === "navigationSideBar.oversight",
+    );
 
     expect(oversight?.isExpandable).toBe(true);
     expect(oversight?.items.map((item) => item.path)).toEqual([
@@ -270,21 +252,7 @@ describe("getNavigationConfig", () => {
   });
 
   const forRoles = (roleSlugs: string[], canUseAi = false) =>
-    getNavigationConfig(
-      t,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      roleSlugs,
-      false,
-      false,
-      false,
-      false,
-      canUseAi,
-    );
+    getNavigationConfig(t, { roleSlugs, canUseAi });
 
   it("keeps all menu paths and their order identical for every role", () => {
     const paths = (slug: string) =>
@@ -381,9 +349,7 @@ describe("getNavigationConfig", () => {
 
   it("shows leaderboards only when enabled and gates them by the leaderboard permission", () => {
     const leaderboardsItem = (isLeaderboardsEnabled: boolean) =>
-      mapNavigationItems(
-        getNavigationConfig(t, false, false, false, false, false, false, [], isLeaderboardsEnabled),
-      )
+      mapNavigationItems(getNavigationConfig(t, { isLeaderboardsEnabled }))
         .flatMap((group) => group.items)
         .find((item) => item.path === "leaderboards");
 
@@ -393,43 +359,16 @@ describe("getNavigationConfig", () => {
     });
   });
 
-  it("shows the forum only when it is enabled and gates it by the forum read permission", () => {
-    const forumItem = (isForumEnabled: boolean) =>
-      mapNavigationItems(
-        getNavigationConfig(
-          t,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          [],
-          false,
-          false,
-          isForumEnabled,
-        ),
-      )
+  it("keeps retired forum pages out of navigation", () => {
+    expect(
+      mapNavigationItems(getNavigationConfig(t))
         .flatMap((group) => group.items)
-        .find((item) => item.path === "forum");
-
-    expect(forumItem(false)).toBeUndefined();
-    expect(forumItem(true)?.accessRequirement).toEqual({ allOf: [PERMISSIONS.FORUM_READ] });
-    expect(findMatchingRoute("forum/topics/topic-id")).toEqual({
-      allOf: [PERMISSIONS.FORUM_READ],
-    });
+        .some((item) => item.path === "forum"),
+    ).toBe(false);
   });
 
   const getCourseItems = (isLearningPathsEnabled: boolean, shouldShowLearningPaths: boolean) =>
-    getNavigationConfig(
-      t,
-      false,
-      false,
-      false,
-      false,
-      isLearningPathsEnabled,
-      shouldShowLearningPaths,
-    )[0].items;
+    getNavigationConfig(t, { isLearningPathsEnabled, shouldShowLearningPaths })[0].items;
 
   it("should hide learning paths when the feature is disabled", () => {
     const items = getCourseItems(false, true);

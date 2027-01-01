@@ -42,11 +42,9 @@ export default function SettingsPage() {
     canUpdateLearningProgress,
     canManageUsers,
     canManageSettings,
-    canReadForum,
     canReadCourseDiscussions,
   } = useMemo(() => {
     return {
-      canReadForum: hasPermission(permissions, PERMISSIONS.FORUM_READ),
       canReadCourseDiscussions: hasPermission(permissions, PERMISSIONS.COURSE_DISCUSSION_READ),
       canManageEnvs: hasPermission(permissions, PERMISSIONS.ENV_MANAGE),
       canManageCourses: hasAnyPermission(permissions, [
@@ -113,7 +111,7 @@ export default function SettingsPage() {
         }
       >
         <SettingsNavigationTabs
-          environmentsContent={canManageEnvs ? <Environments /> : null}
+          environmentsContent={canManageEnvs && <Environments />}
           canManageSettings={canManageSettings}
           isSupportMode={isSupportMode}
           hideAccountTab={isSupportMode}
@@ -125,10 +123,9 @@ export default function SettingsPage() {
                 canManageCourses={canManageCourses}
                 canResetOnboarding={canUpdateLearningProgress}
                 canManageUsers={canManageUsers}
-                hasDiscussions={
-                  Boolean(globalSettings?.forumEnabled && canReadForum) ||
-                  Boolean(globalSettings?.courseDiscussionsEnabled && canReadCourseDiscussions)
-                }
+                hasDiscussions={Boolean(
+                  globalSettings?.courseDiscussionsEnabled && canReadCourseDiscussions,
+                )}
                 settings={isUserSettings(userSettings) ? userSettings : { language: "en" }}
               />
             )

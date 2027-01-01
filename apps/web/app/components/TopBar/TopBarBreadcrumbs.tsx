@@ -1,15 +1,17 @@
 import { ArrowLeft, Home } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useLocation, useNavigate } from "react-router";
+
+import { restore, useTrail } from "~/components/Navigation/returns";
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "~/components/ui/breadcrumb";
-import { restore, useTrail } from "~/components/Navigation/returns";
 import { cn } from "~/lib/utils";
+
 import type { TopBarBreadcrumb } from "./TopBar.types";
 
 export const TopBarBreadcrumbs = ({ breadcrumbs }: { breadcrumbs: TopBarBreadcrumb[] }) => {
@@ -46,20 +48,17 @@ export const TopBarBreadcrumbs = ({ breadcrumbs }: { breadcrumbs: TopBarBreadcru
   const home = t("navigationSideBar.dashboard");
   const editor = /^\/admin\/beta-courses\/[^/]+$/.test(pathname);
   let title = current.title;
-  if (editor && (trail.source || trail.course)) {
-    parents.push(
-      trail.source
-        ? { title: t("quizLibrary.title"), href: trail.source }
-        : { title: current.title, href: trail.course! },
-    );
-    if (!trail.source) title = t("modernCourseView.contents.edit");
+  if (editor && trail.source) {
+    parents.push({ title: t("quizLibrary.title"), href: trail.source });
+  } else if (editor && trail.course) {
+    parents.push({ title: current.title, href: trail.course });
+    title = t("modernCourseView.contents.edit");
   }
   if (!parents.length && trail.root && trail.root !== pathname && trail.root !== "/dashboard") {
     const labels: Record<string, string> = {
       "/courses": t("navigationSideBar.courses"),
       "/meetings": t("meetings.title"),
       "/admin/automations": t("automationWorkspace.title"),
-      "/forum": t("navigationSideBar.forum"),
       "/admin/ai-conversations": t("navigationSideBar.ai"),
       "/assistant": t("navigationSideBar.aiAssistant"),
     };

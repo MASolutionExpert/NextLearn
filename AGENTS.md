@@ -1,4 +1,5 @@
 # NextLearn project rules
+- Read docs/LEAN-ROADMAP.fa.md before phase work. Update its status, test evidence, deployment, rollback, remaining work and next step in every phase handoff, including interruptions. Verify the pushed revision against origin/main.
 
 - Extend the original page, route, menu and components for every role. Keep one implementation of each workflow, including Users, Create and Import. Enforce data scope and actions on the server and reflect permissions in the shared UI. Never add a parallel role-specific screen, duplicate menu, placeholder or workaround. Explain major structural changes and agree on them with the owner before implementation.
 

@@ -11,7 +11,6 @@ import { DISCUSSION_REPLY_DIGEST_DELAY_MINUTES } from "src/discussion-notificati
 import { DiscussionNotificationsRepository } from "src/discussion-notifications/discussion-notifications.repository";
 import { getLocalizedDiscussionReplyTitleAnnouncement } from "src/discussion-notifications/discussion-reply.localizations";
 import { UserNotificationsCreatedEvent } from "src/events/announcement/user-notifications-created.event";
-import { ForumRepository } from "src/forum/forum.repository";
 import { OutboxPublisher } from "src/outbox/outbox.publisher";
 
 import type { UUIDType } from "src/common";
@@ -25,7 +24,6 @@ export class DiscussionReplyNotificationService {
   constructor(
     private readonly discussionNotificationsRepository: DiscussionNotificationsRepository,
     private readonly announcementsRepository: AnnouncementsRepository,
-    private readonly forumRepository: ForumRepository,
     private readonly outboxPublisher: OutboxPublisher,
   ) {}
 
@@ -47,7 +45,7 @@ export class DiscussionReplyNotificationService {
 
     if (!inAppRecipientIds.length && !emailRecipients.length) return;
 
-    const actorFullName = await this.forumRepository.findUserFullName(reply.actorUserId);
+    const actorFullName = await this.discussionNotificationsRepository.findUserFullName(reply.actorUserId);
 
     if (!actorFullName) return;
 

@@ -28,6 +28,16 @@ import type {
 export class DiscussionNotificationsRepository {
   constructor(@Inject("DB") private readonly db: DatabasePg) {}
 
+  async findUserFullName(userId: UUIDType): Promise<string | null> {
+    const [user] = await this.db
+      .select({ firstName: users.firstName, lastName: users.lastName })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    return user ? `${user.firstName} ${user.lastName}` : null;
+  }
+
   async findFollowerIds(threadId: UUIDType, replyId: UUIDType): Promise<UUIDType[]> {
     const replyCreatedAt = this.db
       .select({ createdAt: courseChatMessages.createdAt })

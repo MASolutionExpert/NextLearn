@@ -20,7 +20,7 @@ export function parseGlobalSettings(
       globalSettings.modernCourseListEnabled ?? DEFAULT_GLOBAL_SETTINGS.modernCourseListEnabled,
     courseDiscussionsEnabled:
       globalSettings.courseDiscussionsEnabled ?? DEFAULT_GLOBAL_SETTINGS.courseDiscussionsEnabled,
-    forumEnabled: globalSettings.forumEnabled ?? DEFAULT_GLOBAL_SETTINGS.forumEnabled,
+    forumEnabled: false,
     gamificationEnabled:
       globalSettings.gamificationEnabled ?? DEFAULT_GLOBAL_SETTINGS.gamificationEnabled,
     leaderboardsEnabled:

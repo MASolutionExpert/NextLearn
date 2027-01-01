@@ -1566,8 +1566,7 @@
     "activityLogs": "سوابق فعالیت",
     "reports": "گزارش‌ها",
     "leaderboards": "جدول رتبه‌بندی",
-    "gamification": "امتیازها و دستاوردها",
-    "forum": "انجمن"
+    "gamification": "امتیازها و دستاوردها"
   },
   "microsoftCalendar": {
     "title": "تقویم مایکروسافت",
@@ -5485,9 +5484,7 @@
       "studentsWithOverdueCourseNotification": "دانشجویان با اعلان دوره‌های Overdue",
       "studentsWithOverdueCourseNotificationDescription": "دریافت اعلان زمانی که دانشجویان دوره‌های بیش از حد",
       "publicCoursePreview": "مشاهده محتوا قبل از ثبت‌نام در یک دوره",
-      "publicCoursePreviewDescription": "اجازه می‌دهد تا به کاربران محتواهای باز از دوره‌های رایگان قبل از ثبت‌نام. ردیابی و پیگیری پیشرفت هنوز نیاز به ثبت‌نام دارد.",
-      "forum": "امکان پذیر کردن انجمن",
-      "forumDescription": "اجازه دهید همه افراد در سازمان موضوعات و پاسخ را شروع کنند. کاربران ثبت‌نام نیز بحث‌های دوره خود را در آنجا مشاهده می‌کنند."
+      "publicCoursePreviewDescription": "اجازه می‌دهد تا به کاربران محتواهای باز از دوره‌های رایگان قبل از ثبت‌نام. ردیابی و پیگیری پیشرفت هنوز نیاز به ثبت‌نام دارد."
     },
     "toast": {
       "newUserNotificationsPreferenceChangeSuccess": "تنظیمات اطلاع رسانی کاربر جدید با موفقیت به‌روز شده است",
@@ -5501,8 +5498,7 @@
       "finishedCourseNotificationsPreferenceChangeError": "شکست برای به‌روزرسانی تنظیمات اطلاع رسانی پایان دوره",
       "overdueCourseNotificationsPreferenceChangeSuccess": "تنظیمات اطلاع رسانی Overdue دوره با موفقیت به‌روز شده است",
       "overdueCourseNotificationsPreferenceChangeError": "شکست برای به‌روزرسانی تنظیمات اطلاع رسانی Overdue",
-      "publicCoursePreviewPreferenceChangeSuccess": "دوره پیش نمایش مقدماتی",
-      "forumPreferenceChangeSuccess": "اولویت انجمن با موفقیت به‌روز شده است"
+      "publicCoursePreviewPreferenceChangeSuccess": "دوره پیش نمایش مقدماتی"
     }
   },
   "registrationFormBuilder": {
@@ -9893,71 +9889,6 @@
       }
     },
     "requiresGamification": "ابتدا روی Gamification کلیک کنید."
-  },
-  "forum": {
-    "title": "انجمن",
-    "description": "سوال بپرسید و دانش خود را با همه در سازمان خود به اشتراک بگذارید.",
-    "newTopic": "موضوع جدید",
-    "searchPlaceholder": "موضوعات جست‌وجو",
-    "courseDiscussions": {
-      "title": "بحث‌های دوره",
-      "heading": "بحث: {{course}}",
-      "messages_one": "{{count}} پیام",
-      "messages_other": "{{count}} پیام‌های پیام",
-      "viewAll": "همه بحث‌های دوره ای ({{count}})",
-      "searchPlaceholder": "دوره‌های جست‌وجو",
-      "empty": "هیچ کدام از دوره‌های شما هنوز بحثی ندارند.",
-      "noResults": "البته بحث‌ها با جست‌وجوی شما مطابقت ندارد."
-    },
-    "sort": {
-      "label": "دسته بندی موضوعات",
-      "lastActivity": "آخرین فعالیت",
-      "newest": "جدید ترین",
-      "mostReplies": "اکثر پاسخ‌ها"
-    },
-    "empty": "هنوز موضوعات نیست. اول را شروع کنید.",
-    "noResults": "هیچ موضوعی با فیلترهای شما مطابقت ندارد.",
-    "replies_one": "{{count}} پاسخ",
-    "replies_other": "{{count}} پاسخ‌ها",
-    "lastActivity": "آخرین فعالیت {{time}}",
-    "deletedPost": "این پست حذف شد.",
-    "deletePost": "حذف پست",
-    "createDialog": {
-      "title": "موضوع جدید",
-      "titleLabel": "عنوان",
-      "titlePlaceholder": "موضوع شما در مورد چیست؟",
-      "contentLabel": "پیام",
-      "contentPlaceholder": "اولین پست را بنویسید",
-      "submit": "ایجاد موضوع"
-    },
-    "topic": {
-      "backToForum": "بازگشت به انجمن",
-      "noReplies": "هنوز پاسخی نداده اند.",
-      "replyPlaceholder": "یک پاسخ بنویسید",
-      "replySubmit": "پاسخ",
-      "closed": "پاسخ‌ها بسته می‌شوند زیرا اولین پست حذف شده است."
-    },
-    "deleteDialog": {
-      "title": "این پست را حذف کنید؟",
-      "description": "این پست برای همه حذف خواهد شد. این را نمی‌توان انجام داد."
-    },
-    "toast": {
-      "createTopicError": "این موضوع نمی‌تواند ایجاد شود.",
-      "createPostError": "پاسخ را نمی‌توان ارسال کرد.",
-      "deletePostError": "پست را نمی‌توان حذف کرد.",
-      "mentioned": "کسی در انجمن به شما اشاره کرد.",
-      "reactionError": "واکنش شما ذخیره نشد."
-    },
-    "errors": {
-      "topicNotFound": "این موضوع وجود ندارد یا شما به آن دسترسی ندارید.",
-      "courseDiscussionNotFound": "این بحث البته وجود ندارد یا شما به آن دسترسی ندارید.",
-      "postNotFound": "این پست دیگر وجود ندارد.",
-      "cannotDeletePost": "شما فقط می‌توانید پست‌های خود را حذف کنید.",
-      "topicDeleted": "پاسخ‌ها بسته می‌شوند زیرا اولین پست حذف شده است.",
-      "emptyTitle": "یک عنوان وارد کنید.",
-      "emptyContent": "یک پیام وارد کنید.",
-      "invalidReaction": "یکی از واکنش‌های موجود را انتخاب کنید."
-    }
   },
   "a11y": {
     "goToHomepage": "به صفحه اصلی بروید",

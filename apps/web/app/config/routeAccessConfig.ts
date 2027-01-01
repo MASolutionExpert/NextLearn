@@ -116,14 +116,6 @@ export const routeAccessConfig = createRouteConfig({
   "design-system": PUBLIC,
 
   "helpdesk/tutorials/:key": AUTHENTICATED_USER_ACCESS,
-  forum: { allOf: [PERMISSIONS.FORUM_READ] },
-  "forum/topics/:topicId": { allOf: [PERMISSIONS.FORUM_READ] },
-  "forum/courses": {
-    allOf: [PERMISSIONS.FORUM_READ, PERMISSIONS.COURSE_DISCUSSION_READ],
-  },
-  "forum/courses/:courseId": {
-    allOf: [PERMISSIONS.FORUM_READ, PERMISSIONS.COURSE_DISCUSSION_READ],
-  },
   assistant: { allOf: [PERMISSIONS.AI_USE] },
   "assistant/:threadId": { allOf: [PERMISSIONS.AI_USE] },
 

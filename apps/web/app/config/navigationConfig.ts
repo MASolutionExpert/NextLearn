@@ -40,22 +40,36 @@ export type NavigationGroups = {
   items: NavigationItem[];
 };
 
+type NavigationOptions = {
+  isQAEnabled?: boolean;
+  isNewsEnabled?: boolean;
+  isArticlesEnabled?: boolean;
+  isStripeConfigured?: boolean;
+  isLearningPathsEnabled?: boolean;
+  shouldShowLearningPaths?: boolean;
+  isLeaderboardsEnabled?: boolean;
+  isGamificationEnabled?: boolean;
+  canManageTenants?: boolean;
+  canUseAi?: boolean;
+  liveEnabled?: boolean;
+  roleSlugs?: readonly string[];
+};
+
 export const getNavigationConfig = (
   t: TFunction,
-  isQAEnabled = false,
-  isNewsEnabled = false,
-  isArticlesEnabled = false,
-  isStripeConfigured = false,
-  isLearningPathsEnabled = false,
-  shouldShowLearningPaths = false,
-  _roleSlugs: readonly string[] = [],
-  isLeaderboardsEnabled = false,
-  isGamificationEnabled = false,
-  isForumEnabled = false,
-  // Tenants are managed only by the managing tenant's admins, and never in support mode.
-  canManageTenants = false,
-  canUseAi = false,
-  liveEnabled = false,
+  {
+    isQAEnabled = false,
+    isNewsEnabled = false,
+    isArticlesEnabled = false,
+    isStripeConfigured = false,
+    isLearningPathsEnabled = false,
+    shouldShowLearningPaths = false,
+    isLeaderboardsEnabled = false,
+    isGamificationEnabled = false,
+    canManageTenants = false,
+    canUseAi = false,
+    liveEnabled = false,
+  }: NavigationOptions = {},
 ): NavigationGroups[] => {
   const isAnyContentFeatureEnabled = isQAEnabled || isNewsEnabled || isArticlesEnabled;
 
@@ -138,16 +152,6 @@ export const getNavigationConfig = (
                 path: "leaderboards",
                 iconName: "Medal",
                 testId: NAVIGATION_HANDLES.LEADERBOARDS_LINK,
-              },
-            ] satisfies NavigationItem[])
-          : []),
-        ...(isForumEnabled
-          ? ([
-              {
-                label: t("navigationSideBar.forum"),
-                path: "forum",
-                iconName: "MessageSquareText",
-                testId: NAVIGATION_HANDLES.FORUM_LINK,
               },
             ] satisfies NavigationItem[])
           : []),

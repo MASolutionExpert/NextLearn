@@ -91,13 +91,6 @@ export function routes(includeDevRoutes = false): RouteConfigEntry[] {
                   path: "leaderboards",
                   file: "modules/Gamification/Leaderboard/Leaderboard.page.tsx",
                 },
-                { path: "forum", file: "modules/Forum/ForumTopics.page.tsx" },
-                { path: "forum/topics/:topicId", file: "modules/Forum/ForumTopic.page.tsx" },
-                { path: "forum/courses", file: "modules/Forum/ForumCourseDiscussionList.page.tsx" },
-                {
-                  path: "forum/courses/:courseId",
-                  file: "modules/Forum/ForumCourseDiscussion.page.tsx",
-                },
                 { path: "quiz-grading", file: "modules/QuizGrading/QuizGradingQueue.page.tsx" },
                 {
                   path: "quiz-grading/:answerId",

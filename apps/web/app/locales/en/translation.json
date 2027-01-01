@@ -1566,8 +1566,7 @@
     "activityLogs": "Activity Logs",
     "reports": "Reports",
     "leaderboards": "Leaderboards",
-    "gamification": "Gamification",
-    "forum": "Forum"
+    "gamification": "Gamification"
   },
   "microsoftCalendar": {
     "title": "Microsoft Calendar",
@@ -5485,9 +5484,7 @@
       "studentsWithOverdueCourseNotification": "Students with overdue courses notifications",
       "studentsWithOverdueCourseNotificationDescription": "Receive notifications when students have overdue courses",
       "publicCoursePreview": "View content items before enrolling in a course",
-      "publicCoursePreviewDescription": "Lets signed-in users open content items of free courses before they enroll. Quizzes and progress tracking still require enrolling.",
-      "forum": "Enable forum",
-      "forumDescription": "Let everyone in the organization start topics and reply. Enrolled users also see their course discussions there"
+      "publicCoursePreviewDescription": "Lets signed-in users open content items of free courses before they enroll. Quizzes and progress tracking still require enrolling."
     },
     "toast": {
       "newUserNotificationsPreferenceChangeSuccess": "New user notification preferences have been successfully updated",
@@ -5501,8 +5498,7 @@
       "finishedCourseNotificationsPreferenceChangeError": "Failed to update finished course notification preferences",
       "overdueCourseNotificationsPreferenceChangeSuccess": "Overdue course notification preferences have been successfully updated",
       "overdueCourseNotificationsPreferenceChangeError": "Failed to update overdue course notification preferences",
-      "publicCoursePreviewPreferenceChangeSuccess": "Course preview preference updated",
-      "forumPreferenceChangeSuccess": "Forum preference has been updated successfully"
+      "publicCoursePreviewPreferenceChangeSuccess": "Course preview preference updated"
     }
   },
   "registrationFormBuilder": {
@@ -9893,71 +9889,6 @@
       }
     },
     "requiresGamification": "Turn on Gamification first."
-  },
-  "forum": {
-    "title": "Forum",
-    "description": "Ask questions and share knowledge with everyone in your organization.",
-    "newTopic": "New topic",
-    "searchPlaceholder": "Search topics",
-    "courseDiscussions": {
-      "title": "Course discussions",
-      "heading": "Discussion: {{course}}",
-      "messages_one": "{{count}} message",
-      "messages_other": "{{count}} messages",
-      "viewAll": "All course discussions ({{count}})",
-      "searchPlaceholder": "Search courses",
-      "empty": "None of your courses has a discussion yet.",
-      "noResults": "No course discussions match your search."
-    },
-    "sort": {
-      "label": "Sort topics",
-      "lastActivity": "Latest activity",
-      "newest": "Newest",
-      "mostReplies": "Most replies"
-    },
-    "empty": "No topics yet. Start the first one.",
-    "noResults": "No topics match your filters.",
-    "replies_one": "{{count}} reply",
-    "replies_other": "{{count}} replies",
-    "lastActivity": "Last activity {{time}}",
-    "deletedPost": "This post was deleted.",
-    "deletePost": "Delete post",
-    "createDialog": {
-      "title": "New topic",
-      "titleLabel": "Title",
-      "titlePlaceholder": "What is your topic about?",
-      "contentLabel": "Message",
-      "contentPlaceholder": "Write the first post",
-      "submit": "Create topic"
-    },
-    "topic": {
-      "backToForum": "Back to forum",
-      "noReplies": "No replies yet.",
-      "replyPlaceholder": "Write a reply",
-      "replySubmit": "Reply",
-      "closed": "Replies are closed because the first post was deleted."
-    },
-    "deleteDialog": {
-      "title": "Delete this post?",
-      "description": "The post will be removed for everyone. This can't be undone."
-    },
-    "toast": {
-      "createTopicError": "The topic could not be created.",
-      "createPostError": "The reply could not be sent.",
-      "deletePostError": "The post could not be deleted.",
-      "mentioned": "Someone mentioned you in the forum.",
-      "reactionError": "The reaction could not be saved."
-    },
-    "errors": {
-      "topicNotFound": "This topic doesn't exist or you don't have access to it.",
-      "courseDiscussionNotFound": "This course discussion doesn't exist or you don't have access to it.",
-      "postNotFound": "This post no longer exists.",
-      "cannotDeletePost": "You can only delete your own posts.",
-      "topicDeleted": "Replies are closed because the first post was deleted.",
-      "emptyTitle": "Enter a title.",
-      "emptyContent": "Enter a message.",
-      "invalidReaction": "Choose one of the available reactions."
-    }
   },
   "a11y": {
     "goToHomepage": "Go to homepage",

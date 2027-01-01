@@ -13,12 +13,16 @@ const buildAnnouncement = (overrides: Partial<NotificationAnnouncement>) =>
   }) as NotificationAnnouncement;
 
 describe("getNotificationHref", () => {
-  it("links a forum mention to its topic", () => {
+  it("keeps archived forum notifications inert", () => {
     expect(
       getNotificationHref(
-        buildAnnouncement({ sourceType: ANNOUNCEMENT_SOURCE_TYPES.FORUM, sourceId: "topic-1" }),
+        buildAnnouncement({
+          sourceType: ANNOUNCEMENT_SOURCE_TYPES.FORUM,
+          sourceId: "topic-1",
+          linkPath: "/forum/topics/topic-1",
+        }),
       ),
-    ).toBe("/forum/topics/topic-1");
+    ).toBeNull();
   });
 
   it("links a course discussion mention to its course", () => {
@@ -50,12 +54,12 @@ describe("getNotificationHref", () => {
       expect(
         getNotificationHref(
           buildAnnouncement({
-            sourceType: ANNOUNCEMENT_SOURCE_TYPES.FORUM,
+            sourceType: ANNOUNCEMENT_SOURCE_TYPES.COURSE_CHAT,
             sourceId: "topic-1",
             linkPath,
           }),
         ),
-      ).toBe("/forum/topics/topic-1");
+      ).toBe("/course/topic-1");
     },
   );
 

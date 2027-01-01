@@ -1,10 +1,10 @@
-import { Direction } from "radix-ui";
-import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs";
-import { Select, SelectTrigger } from "~/components/ui/select";
+import * as Direction from "@radix-ui/react-direction";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { Input } from "~/components/ui/input";
+import { Select, SelectTrigger } from "~/components/ui/select";
+import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { getDateLocale } from "~/utils/getDateLocale";
 
 import en from "./en/translation.json";

@@ -5,17 +5,14 @@ import {
   type LeaderboardVisibility,
 } from "@repo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ApiClient } from "~/api/api-client";
-import { useToast } from "~/components/ui/use-toast";
-import { globalSettingsQueryOptions } from "~/api/queries/useGlobalSettings";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
 
+import { ApiClient } from "~/api/api-client";
 import { useChangeArticlesSetting } from "~/api/mutations/admin/useChangeArticlesSetting";
 import { useChangeNewsSetting } from "~/api/mutations/admin/useChangeNewsSetting";
 import { useChangeQASetting } from "~/api/mutations/admin/useChangeQASetting";
 import { useToggleCourseDiscussions } from "~/api/mutations/admin/useToggleCourseDiscussions";
-import { useToggleForum } from "~/api/mutations/admin/useToggleForum";
 import { useToggleGamificationEnabled } from "~/api/mutations/admin/useToggleGamificationEnabled";
 import { useToggleLearningPathsEnabled } from "~/api/mutations/admin/useToggleLearningPathsEnabled";
 import { useToggleLiveTraining } from "~/api/mutations/admin/useToggleLiveTraining";
@@ -23,6 +20,8 @@ import { useTogglePublicCoursePreview } from "~/api/mutations/admin/useTogglePub
 import { useUnregisteredUserCoursesAccessibility } from "~/api/mutations/admin/useUnregisteredUserCoursesAccessibility";
 import { useUpdateLeaderboardSettings } from "~/api/mutations/admin/useUpdateLeaderboardSettings";
 import { useConfigurationState } from "~/api/queries/admin/useConfigurationState";
+import { globalSettingsQueryOptions } from "~/api/queries/useGlobalSettings";
+import { useToast } from "~/components/ui/use-toast";
 
 import {
   PLATFORM_FEATURE_IDS,
@@ -66,7 +65,6 @@ export function usePlatformFeatures(globalSettings: GlobalSettings, canManageEnv
     useUpdateLeaderboardSettings();
   const { mutate: toggleCourseDiscussions, isPending: isCourseDiscussionsPending } =
     useToggleCourseDiscussions();
-  const { mutate: toggleForum, isPending: isForumPending } = useToggleForum();
   const { mutate: toggleLiveTraining, isPending: isLiveTrainingPending } = useToggleLiveTraining();
   const { mutate: toggleCoursesForVisitors, isPending: isCoursesForVisitorsPending } =
     useUnregisteredUserCoursesAccessibility();
@@ -133,12 +131,6 @@ export function usePlatformFeatures(globalSettings: GlobalSettings, canManageEnv
         isPublic: false,
         isPending: isCourseDiscussionsPending,
         toggle: () => toggleCourseDiscussions(),
-      }))
-      .with(PLATFORM_FEATURE_IDS.FORUM, () => ({
-        isEnabled: globalSettings.forumEnabled,
-        isPublic: false,
-        isPending: isForumPending,
-        toggle: () => toggleForum(),
       }))
       .with(PLATFORM_FEATURE_IDS.NEWS, () => ({
         isEnabled: globalSettings.newsEnabled,

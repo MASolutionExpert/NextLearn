@@ -1,4 +1,3 @@
-import { FORUM_QUERY_KEY } from "~/api/queries/forum/forumQueryKeys";
 import { queryClient } from "~/api/queryClient";
 
 import {
@@ -48,13 +47,6 @@ export function invalidateCourseChatMessageCreated(params: {
   if (params.parentMessageId) {
     invalidateCourseChatReplies(params.parentMessageId);
   }
-
-  invalidateForumCourseDiscussions();
-}
-
-function invalidateForumCourseDiscussions() {
-  queryClient.invalidateQueries({ queryKey: [...FORUM_QUERY_KEY, "course-discussions"] });
-  queryClient.invalidateQueries({ queryKey: [...FORUM_QUERY_KEY, "course-discussion"] });
 }
 
 export function updateCourseChatUserPresence(params: {
@@ -142,6 +134,4 @@ export function updateDeletedMessageInCache(payload: DeleteMessageResponse["data
       queryKey: [...COURSE_CHAT_REPLIES_QUERY_KEY, payload.parentMessageId],
     });
   }
-
-  invalidateForumCourseDiscussions();
 }

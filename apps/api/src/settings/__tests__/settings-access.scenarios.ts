@@ -46,7 +46,6 @@ export const ADMIN_ONLY_SETTINGS_ENDPOINTS = [
     body: { featuredCourseId: null },
   },
   { method: HTTP_METHODS.PATCH, path: "/api/settings/admin/course-discussions", body: {} },
-  { method: HTTP_METHODS.PATCH, path: "/api/settings/admin/forum", body: {} },
   {
     method: HTTP_METHODS.PATCH,
     path: "/api/settings/admin/leaderboards",

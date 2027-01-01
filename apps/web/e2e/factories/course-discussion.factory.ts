@@ -1,5 +1,3 @@
-import { setForumFeatureState } from "../utils/forum-features";
-
 import type { FixtureApiClient } from "../utils/api-client";
 import type { CreateMessageBody } from "~/api/generated-api";
 
@@ -9,7 +7,10 @@ export class CourseDiscussionFactory {
   constructor(private readonly apiClient: FixtureApiClient) {}
 
   async setEnabled(enabled: boolean) {
-    await setForumFeatureState(this.apiClient, { courseDiscussionsEnabled: enabled });
+    const response = await this.apiClient.api.settingsControllerGetPublicGlobalSettings();
+    if (response.data.data.courseDiscussionsEnabled !== enabled) {
+      await this.apiClient.api.settingsControllerUpdateCourseDiscussionsEnabled();
+    }
   }
 
   async createMessage(courseId: string, input: CreateMessageBody) {

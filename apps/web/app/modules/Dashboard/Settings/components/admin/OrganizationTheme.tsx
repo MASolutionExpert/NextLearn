@@ -1,6 +1,5 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { useUnmount } from "react-use";
 
 import { useUpdateColorSchema } from "~/api/mutations";
 import { Button } from "~/components/ui/button";
@@ -46,9 +45,12 @@ export const OrganizationTheme = () => {
   const changeColorSchema = (changes: Partial<ColorSchema>) =>
     setColorSchema({ ...colorSchema, ...changes });
 
-  useUnmount(() => {
-    setColorSchema(savedColorSchema.current);
-  });
+  useEffect(
+    () => () => {
+      setColorSchema(savedColorSchema.current);
+    },
+    [setColorSchema],
+  );
 
   return (
     <Card data-testid={SETTINGS_PAGE_HANDLES.THEME_CARD}>

@@ -1,4 +1,4 @@
-import { Direction } from "radix-ui";
+import * as Direction from "@radix-ui/react-direction";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import * as React from "react";
 

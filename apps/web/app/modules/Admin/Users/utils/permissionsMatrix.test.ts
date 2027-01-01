@@ -12,6 +12,11 @@ const permissionsOrder = Object.values(PERMISSIONS) as PermissionKey[];
 const translationsByLocale = { en, fa };
 
 describe("permissionsMatrix utils", () => {
+  it("omits retired forum privileges while retaining course discussions", () => {
+    const rows = buildPermissionMatrix({ roles: [], permissionsOrder });
+    expect(rows.some((row) => row.permission.startsWith("forum."))).toBe(false);
+    expect(rows.some((row) => row.permission === PERMISSIONS.COURSE_DISCUSSION_READ)).toBe(true);
+  });
   it("builds matrix rows for role grants", () => {
     const rows = buildPermissionMatrix({
       permissionsOrder: [PERMISSIONS.USER_MANAGE, PERMISSIONS.USER_READ_SELF],

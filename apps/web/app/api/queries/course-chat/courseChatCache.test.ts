@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { FORUM_QUERY_KEY } from "~/api/queries/forum/forumQueryKeys";
 import { queryClient } from "~/api/queryClient";
 
 import {
@@ -28,23 +27,18 @@ const cacheReplies = (parentMessageId: string, replyId: string) => {
 };
 
 describe("course chat cache", () => {
-  const topicsKey = [...FORUM_QUERY_KEY, "topics", { page: 1 }];
-  const courseDiscussionsKey = [...FORUM_QUERY_KEY, "course-discussions", { page: 1 }];
-  const courseDiscussionKey = [...FORUM_QUERY_KEY, "course-discussion", COURSE_ID, "en"];
-
   beforeEach(() => {
     queryClient.clear();
-    for (const queryKey of [topicsKey, courseDiscussionsKey, courseDiscussionKey]) {
-      queryClient.setQueryData<object>(queryKey, {});
-    }
   });
 
-  it("refreshes only the forum's course discussion summaries after a new course message", () => {
+  it("refreshes only the current course after a new message", () => {
+    const current = getCourseChatMessagesQueryKey(COURSE_ID, 1);
+    const other = getCourseChatMessagesQueryKey("other", 1);
+    queryClient.setQueryData<object>(current, {});
+    queryClient.setQueryData<object>(other, {});
     invalidateCourseChatMessageCreated({ courseId: COURSE_ID });
-
-    expect(isInvalidated(courseDiscussionsKey)).toBe(true);
-    expect(isInvalidated(courseDiscussionKey)).toBe(true);
-    expect(isInvalidated(topicsKey)).toBe(false);
+    expect(isInvalidated(current)).toBe(true);
+    expect(isInvalidated(other)).toBe(false);
   });
 
   it("reloads only the replies that hold the message whose reactions changed", () => {
@@ -55,8 +49,6 @@ describe("course chat cache", () => {
 
     expect(isInvalidated(reactedRepliesKey)).toBe(true);
     expect(isInvalidated(otherRepliesKey)).toBe(false);
-    expect(isInvalidated(courseDiscussionsKey)).toBe(false);
-    expect(isInvalidated(topicsKey)).toBe(false);
   });
 
   it("reloads a message after someone else's reaction instead of copying their own flags", () => {

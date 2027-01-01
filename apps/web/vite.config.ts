@@ -4,7 +4,6 @@ import path from "path";
 import { reactRouter } from "@react-router/dev/vite";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
 import { defineConfig, loadEnv } from "vite";
-import { cjsInterop } from "vite-plugin-cjs-interop";
 import { VitePWA } from "vite-plugin-pwa";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import svgr from "vite-plugin-svgr";
@@ -21,9 +20,6 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   return {
     plugins: [
       svgr(),
-      cjsInterop({
-        dependencies: ["react-use"],
-      }),
       reactRouter(),
       // React Router removes the temporary server output during SPA generation. Only copy browser assets.
       !isSsrBuild &&
@@ -135,7 +131,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
       },
     },
     optimizeDeps: {
-      include: ["react-router", "crypto-js", "posthog-js", "posthog-js/react"],
+      include: ["react-router", "posthog-js", "posthog-js/react"],
       exclude: ["fsevents"],
     },
   };
